@@ -8,7 +8,7 @@
             <!--begin::Info-->
             <div class="d-flex align-items-center flex-wrap mr-2">
                 <!--begin::Page Title-->
-                <h5 class="text-dark font-weight-bold mt-2 mb-2 mr-5">Users</h5>
+                <h5 class="text-dark font-weight-bold mt-2 mb-2 mr-5">Companies</h5>
                 <!--end::Page Title-->
                 <!--begin::Actions-->
                 <div class="subheader-separator subheader-separator-ver mt-2 mb-2 mr-4 bg-gray-200"></div>
@@ -225,34 +225,7 @@
     </div>
 </div>
 
-<div class="modal fade" id="passChangeModal" tabindex="-1" role="dialog" aria-labelledby="passChangeModalLabel"
-    aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="passChangeModalLabel">Change Password</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <i aria-hidden="true" class="ki ki-close"></i>
-                </button>
-            </div>
-            <form action="{{ url('change/password') }}" method="post" id="changePasswordForm">
-                <div class="modal-body">
-                    @csrf
-                    <input type="hidden" name="user_id" id="changePassUser" />
-                    <div class="form-group">
-                        <label>Change:</label>
-                        <input type="password" name="password" minlength="8" id="password"
-                            class="form-control form-control-solid" required placeholder="Enter new password" />
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <button type="submit" class="btn btn-primary mr-2">Change</button>
-                    <button type="reset" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
+
 <!--end::Content-->
 @include('admin.includes.footer')
 
@@ -260,7 +233,7 @@
 {{-- <script src="{{ asset('/assets/js/pages/crud/datatables/basic/paginations.js?v=7.0.5') }}"></script> --}}
 
 <script>
-    $("#users_menu").addClass("menu-item-active");
+    $("#companies_menu").addClass("menu-item-active");
 
     $(document).on('click', '.edit-user', function() {
         let user = $(this).attr('user_id');
