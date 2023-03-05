@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\CompaniesController as AdminCompaniesController;
+use App\Http\Controllers\Admin\UsersController as AdminUsersController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -28,6 +29,16 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth']], function(){
     Route::post('register/comapny',[AdminCompaniesController::class,'register']);
     Route::get('get/company/{id}',[AdminCompaniesController::class,'get']);
     Route::post('update/company',[AdminCompaniesController::class,'update']);
+
+
+
+      Route::get('users',[AdminUsersController::class,'index']);
+      Route::post('/create/user',[AdminUsersController::class,'create']);
+      Route::get('/get/user/{id}',[AdminUsersController::class,'get']);
+      Route::post('/update/user',[AdminUsersController::class,'update']);
+      Route::get('/user/delete/{id}',[AdminUsersController::class,'delete']);
+      Route::post('/change/password',[AdminUsersController::class,'change_password']);
+
 });
 
 

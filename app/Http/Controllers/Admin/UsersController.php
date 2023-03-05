@@ -1,0 +1,134 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\User;
+use App\Models\Company;
+use Illuminate\Http\Request;
+use Yajra\DataTables\DataTables;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Auth;
+
+class UsersController extends Controller
+{
+
+    public function fileStore($fileName){
+        $fileStoreName = "";
+        if (request()->hasFile($fileName)) {
+            $fileExt = request()->file($fileName)->getClientOriginalExtension();
+            $fileStoreName = time() . '.' . $fileExt;
+            request()->file($fileName)->storeAs('public/user-profile-images', $fileStoreName);
+            $fileStoreName = 'storage/user-profile-images/' . $fileStoreName;
+        }
+        return $fileStoreName;
+    }
+
+    public function index(Request $request){
+        if($request->ajax()){
+            $users = User::where('type','!=', 'SuperAdmin')->with('company')->get();
+            return DataTables::of($users)->make(true);
+        }
+        $companies = Company::get();
+        $types = User::userTypes();
+        return view('admin/users',compact('companies','types'));
+    }
+
+    public function profile(Request $request){
+        if(count($request->all())){
+            $user = User::find(Auth::id());
+            if (request()->hasFile('profile_avatar')) {
+                $user->image = $this->fileStore('profile_avatar');
+            }
+            if($request->profile_avatar_remove == 1){
+                $user->image = "";
+            }
+            $user->name = $request->name;
+            $user->phone = $request->phone;
+            $user->address = $request->address;
+            if($user->save()){
+                return redirect('/profile/personal')->with('success','Profile updated successfully.');
+            }
+            return redirect('/profile/personal')->with('error','Something went wrong.');
+        }
+        return view('personal_info');
+    }
+
+    public function get($id){
+        return User::find($id);
+    }
+
+    public function create(Request $request){
+        $user = User::where('email',$request->email)->first();
+        if(isset($user->id)){
+            return redirect('admin/users')->with('error','Email already exists.');
+        }
+        // dd($request->all());
+        $user = new User();
+        $user->name = $request->name;
+        $user->email = $request->email;
+        $user->password = Hash::make($request->password);
+        $user->phone = $request->phone;
+        $user->address = $request->address;
+        $user->type = $request->type;
+        $user->image = "storage/user-profile-images/default.png";
+        $user->company_id = $request->company_id;
+        if($user->save()){
+            return redirect('admin/users')->with('success','User created successfully.');
+        }
+        return redirect('admin/users')->with('error','Something went wrong.');
+    }
+    public function update(Request $request){
+        $user = User::where('email',$request->email)->where('id','!=',$request->user_id)->first();
+        if(isset($user->id)){
+            return redirect('admin/users')->with('error','Email already exists.');
+        }
+        $user = User::find($request->user_id);
+        $user->name = $request->name;
+        $user->email = $request->email;
+        $user->phone = $request->phone;
+        $user->address = $request->address;
+        $user->type = $request->type;
+        $user->company_id = $request->company_id;
+        if($user->save()){
+            return redirect('admin/users')->with('success','User updated successfully.');
+        }
+        return redirect('admin/users')->with('error','Something went wrong.');
+    }
+
+    public function change_password(Request $request){
+        $user = User::find($request->user_id);
+        if($user == null){
+            return redirect()->back()->with('error','Record not found.');
+        }
+        if($request->oldPassword)
+            if(!Hash::check($request->oldPassword,$user->password)){
+                return redirect()->back()->with('error','Old Password is not correct.');
+            }
+        $user->password = Hash::make($request->password);
+        if($user->save()){
+            if($user->type == 2){
+                $user->tokens->each(function($token, $key) {
+                    $token->delete();
+                });
+            }
+        //    Notification::send($user, new PasswordChanged($request->password));
+            return redirect()->back()->with('success',$user->name . "'s password changed successfully.");
+        }
+        return redirect()->back()->with('error','Something went wrong.');
+    }
+
+    public function delete($id){
+        $user = User::find($id);
+        if($user == null){
+            return redirect('admin/users')->with('error','User not found.');
+        }
+        $user->email = $user->email . "-" . $id . "removed";
+        $user->save();
+        if($user->delete()){
+            // Warehouse::where('user_id',$id)->update(['user_id',null]);
+            return redirect('admin/users')->with('success','User deleted successfully.');
+        }
+        return redirect('admin/users')->with('error','Something went wrong.');
+    }
+}
