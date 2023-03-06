@@ -11,7 +11,7 @@ use Config;
 
 class LoginController extends Controller
 {
-    // use curl;
+    use curl;
 
     public function index(){
         if(!Auth::check())
@@ -29,7 +29,7 @@ class LoginController extends Controller
         }else if (!(Hash::check($request->password, $user->password))) {
             return response()->json(['result' => "invalid"]);
         }else if (Auth::attempt(['email' => $request->username, 'password' => $request->password])) {
-            // $this->adminLogin();
+             $this->adminLogin();
             return response()->json(['result' => "login"]);
         } else {
             response()->json(['result' => "invalid"]);
@@ -37,17 +37,17 @@ class LoginController extends Controller
         
     }
      
-    // public function adminLogin()
-    // {
-    //     $adminEmail =  Config::get('constants.Constants.adminEmail');
-    //     $adminPassword = Config::get('constants.Constants.adminPassword');
-    //     $data = 'email=' . $adminEmail . '&password=' . $adminPassword;
-    //     $response = static::curl('/api/session', 'POST', '', $data, array(Config::get('constants.Constants.urlEncoded')));
-    //     $res = json_decode($response->response);
-    //     if(!isset($res->id))
-    //         return redirect()->back()->with('error','Internet Connection error.');
-    //     session(['tc_id' => $res->id]);
-    // }
+    public function adminLogin()
+    {
+        $adminEmail =  Config::get('constants.Constants.adminEmail');
+        $adminPassword = Config::get('constants.Constants.adminPassword');
+        $data = 'email=' . $adminEmail . '&password=' . $adminPassword;
+        $response = static::curl('/api/session', 'POST', '', $data, array(Config::get('constants.Constants.urlEncoded')));
+        $res = json_decode($response->response);
+        if(!isset($res->id))
+            return redirect()->back()->with('error','Internet Connection error.');
+        session(['tc_id' => $res->id]);
+    }
 
     public function logout()
     {

@@ -9,9 +9,15 @@ use Illuminate\Http\Request;
 use Yajra\DataTables\DataTables;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
-
+use App\Services\TcUserService;
 class UsersController extends Controller
 {
+
+    protected $TcUserService;
+    public function __construct(TcUserService $TcUserService)
+    {
+        $this->TcUserService = $TcUserService;
+    }
 
     public function fileStore($fileName){
         $fileStoreName = "";
@@ -59,13 +65,14 @@ class UsersController extends Controller
     }
 
     public function create(Request $request){
+        $tc_user_id = $this->TcUserService->createTcUser($request);
         $user = User::where('email',$request->email)->first();
         if(isset($user->id)){
             return redirect('admin/users')->with('error','Email already exists.');
         }
-        // dd($request->all());
         $user = new User();
         $user->name = $request->name;
+        $user->tc_user_id = $tc_user_id;
         $user->email = $request->email;
         $user->password = Hash::make($request->password);
         $user->phone = $request->phone;
@@ -91,6 +98,7 @@ class UsersController extends Controller
         $user->type = $request->type;
         $user->company_id = $request->company_id;
         if($user->save()){
+            $this->TcUserService->updateTcUser($user);
             return redirect('admin/users')->with('success','User updated successfully.');
         }
         return redirect('admin/users')->with('error','Something went wrong.');
@@ -107,6 +115,7 @@ class UsersController extends Controller
             }
         $user->password = Hash::make($request->password);
         if($user->save()){
+            $this->TcUserService->tcPassChange($user,$request->password);
             if($user->type == 2){
                 $user->tokens->each(function($token, $key) {
                     $token->delete();
@@ -126,7 +135,7 @@ class UsersController extends Controller
         $user->email = $user->email . "-" . $id . "removed";
         $user->save();
         if($user->delete()){
-            // Warehouse::where('user_id',$id)->update(['user_id',null]);
+            $this->TcUserService->deteleTcUser($user);
             return redirect('admin/users')->with('success','User deleted successfully.');
         }
         return redirect('admin/users')->with('error','Something went wrong.');
