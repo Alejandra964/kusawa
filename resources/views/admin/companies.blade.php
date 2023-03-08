@@ -119,11 +119,7 @@
                             <input type="email" name="email" class="form-control form-control-solid" required
                                 placeholder="Enter email" />
                         </div>
-                        <div class="form-group">
-                            <label>Password:</label>
-                            <input type="password" minlength="8" name="password"
-                                class="form-control form-control-solid" required placeholder="Enter password" />
-                        </div>
+        
                         <div class="form-group">
                             <label>Phone:</label>
                             <input type="text" name="phone" class="form-control form-control-solid" required
@@ -131,8 +127,7 @@
                         </div>
                         <div class="form-group">
                             <label>Address:</label>
-                            <input type="text" name="address" class="form-control form-control-solid" required
-                                placeholder="Entere address" />
+                    
                         </div>
 
                     </div>
@@ -184,9 +179,10 @@
                         </div>
                         <div class="form-group">
                             <label>Address:</label>
-                            <input type="text" name="address" id="address"
+                                <textarea name="address" id="address"
                                 class="form-control form-control-solid" value="Loading..." required
-                                placeholder="Loading..." />
+                                placeholder="Loading...">
+                                </textarea>
                         </div>
                     </div>
                     <div class="card-footer">
