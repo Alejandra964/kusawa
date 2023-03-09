@@ -85,8 +85,8 @@ table.summary td {padding:3px 8px;}
                 </div>
                 <div class="card card-custom col-sm-12">
                     {{-- <h3 class="p-3">Main LPG Graph</h3> --}}
-                    <div id="d3body" class="text-center">
-                    </div>
+                    {{-- <div id="d3body" class="text-center">
+                    </div> --}}
                 </div>
                 </div>
             </div>
@@ -105,245 +105,245 @@ table.summary td {padding:3px 8px;}
 <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
 
 <script>
-d3.json("{{url('admin/dashboard/charts')}}").then(data => {
-  const root = d3.hierarchy(data)
-    .sum(d => d.value)
-    .sort((a, b) => b.value - a.value); 
+// d3.json("{{url('admin/dashboard/charts')}}").then(data => {
+//   const root = d3.hierarchy(data)
+//     .sum(d => d.value)
+//     .sort((a, b) => b.value - a.value); 
 
-  const width = document.documentElement.clientWidth; // <svg> 元素的固定宽度
-  const height =document.documentElement.clientHeight; // <svg> 元素的固定高度
-  const svg = d3.create("svg")
-    .attr("viewBox", [-30, -220, (width+100), (height+904)])
+//   const width = document.documentElement.clientWidth; // <svg> 元素的固定宽度
+//   const height =document.documentElement.clientHeight; // <svg> 元素的固定高度
+//   const svg = d3.create("svg")
+//     .attr("viewBox", [-30, -220, (width+100), (height+904)])
 
-  const container = svg.append('g')
-    .attr('class', 'container')
-    .attr("transform", `translate(${width / 2}, ${(height / 2)+200})`);
+//   const container = svg.append('g')
+//     .attr('class', 'container')
+//     .attr("transform", `translate(${width / 2}, ${(height / 2)+200})`);
 
-  const tree = d3.partition()
-    .size([2 * Math.PI, root.height + 1])(root); // 旭日图是环形，采用角度坐标 [360, radius]
-  tree.each(d => {
-    d.current = {
-      x0: d.x0,
-      x1: d.x1,
-      y0: d.y0,
-      y1: d.y1
-    };
-  });
+//   const tree = d3.partition()
+//     .size([2 * Math.PI, root.height + 1])(root); // 旭日图是环形，采用角度坐标 [360, radius]
+//   tree.each(d => {
+//     d.current = {
+//       x0: d.x0,
+//       x1: d.x1,
+//       y0: d.y0,
+//       y1: d.y1
+//     };
+//   });
 
-  const radius = width > height ? height / (root.height -0.5) : width / (root.height-0.5);
-  const arc = d3.arc()
-    .startAngle(d => d.x0)
-    .endAngle(d => d.x1)
-    .padAngle(d => Math.min((d.x1 - d.x0) / 2, 0.005))
-    .padRadius(radius)
-    .innerRadius(d => d.y0 * radius)
-    .outerRadius(d => Math.max(d.y0 * radius, d.y1 * radius - 1))
+//   const radius = width > height ? height / (root.height -0.5) : width / (root.height-0.5);
+//   const arc = d3.arc()
+//     .startAngle(d => d.x0)
+//     .endAngle(d => d.x1)
+//     .padAngle(d => Math.min((d.x1 - d.x0) / 2, 0.005))
+//     .padRadius(radius)
+//     .innerRadius(d => d.y0 * radius)
+//     .outerRadius(d => Math.max(d.y0 * radius, d.y1 * radius - 1))
 
-  function arcVisible(d) {
-    return d.y1 <= 5 && d.y0 >= 1 && d.x1 > d.x0;
-  }
-  function labelVisible(d) {
-    return d.y1 <= 3 && d.y0 >= 1 && (d.y1 - d.y0) * (d.x1 - d.x0) > 0.003;
-  }
+//   function arcVisible(d) {
+//     return d.y1 <= 5 && d.y0 >= 1 && d.x1 > d.x0;
+//   }
+//   function labelVisible(d) {
+//     return d.y1 <= 3 && d.y0 >= 1 && (d.y1 - d.y0) * (d.x1 - d.x0) > 0.003;
+//   }
 
-  function labelTransform(d) {
-    const x = (d.x0 + d.x1) / 2 * 180 / Math.PI;
-    const y = (d.y0 + d.y1) / 2 * radius;
-    return `rotate(${x - 90}) translate(${y},0) rotate(${x < 180 ? 0 : 180})`;
+//   function labelTransform(d) {
+//     const x = (d.x0 + d.x1) / 2 * 180 / Math.PI;
+//     const y = (d.y0 + d.y1) / 2 * radius;
+//     return `rotate(${x - 90}) translate(${y},0) rotate(${x < 180 ? 0 : 180})`;
 
-  }
+//   }
 
-  const color = d3.scaleOrdinal(d3.quantize(d3.interpolateRainbow, data.children.length + 1));
+//   const color = d3.scaleOrdinal(d3.quantize(d3.interpolateRainbow, data.children.length + 1));
 
-  const path = container.append("g")
-    .attr('class', 'path')
-    .selectAll("path")
-    .data(tree.descendants().slice(1))
-    .join("path")
-    .attr("fill", d => { while (d.depth > 1) d = d.parent; return color(d.data.name); }) 
-    .attr("fill-opacity", d => arcVisible(d.current) ? (d.children ? 0.6 : 0.4) : 0) 
-    .attr("d", d => arc(d)) 
+//   const path = container.append("g")
+//     .attr('class', 'path')
+//     .selectAll("path")
+//     .data(tree.descendants().slice(1))
+//     .join("path")
+//     .attr("fill", d => { while (d.depth > 1) d = d.parent; return color(d.data.name); }) 
+//     .attr("fill-opacity", d => arcVisible(d.current) ? (d.children ? 0.6 : 0.4) : 0) 
+//     .attr("d", d => arc(d)) 
 
-  path.filter(d => d.children)
-    .style("cursor", "pointer")
-    .on("click", clicked);
+//   path.filter(d => d.children)
+//     .style("cursor", "pointer")
+//     .on("click", clicked);
 
-  const label = container.append("g")
-    .attr('class', 'label')
-    .attr("text-anchor", "middle")
-    .attr("pointer-events", "none")
-    .style("user-select", "none") 
-    .selectAll("text")
-    .data(tree.descendants().slice(1))
-    .join("text")
-    .attr("dy", "0.25em")
-    .attr("fill-opacity", d => +labelVisible(d)) 
-    .attr("transform", d => labelTransform(d))
-    // .text(d => d.data.name)
-    .text(d => d.data.name)
-    .style("font-size", "14px");
-  function centerArc(node) {
-    const nodes = node.ancestors();
-    let centerRadius = radius / nodes.length; 
+//   const label = container.append("g")
+//     .attr('class', 'label')
+//     .attr("text-anchor", "middle")
+//     .attr("pointer-events", "none")
+//     .style("user-select", "none") 
+//     .selectAll("text")
+//     .data(tree.descendants().slice(1))
+//     .join("text")
+//     .attr("dy", "0.25em")
+//     .attr("fill-opacity", d => +labelVisible(d)) 
+//     .attr("transform", d => labelTransform(d))
+//     // .text(d => d.data.name)
+//     .text(d => d.data.name)
+//     .style("font-size", "14px");
+//   function centerArc(node) {
+//     const nodes = node.ancestors();
+//     let centerRadius = radius / nodes.length; 
 
-    const arc = d3.arc()
-      .startAngle(0)
-      .endAngle(2 * Math.PI)
-      .innerRadius(d => d.y0 * centerRadius)
-      .outerRadius(d => Math.max(d.y0 * centerRadius, d.y1 * centerRadius)) 
+//     const arc = d3.arc()
+//       .startAngle(0)
+//       .endAngle(2 * Math.PI)
+//       .innerRadius(d => d.y0 * centerRadius)
+//       .outerRadius(d => Math.max(d.y0 * centerRadius, d.y1 * centerRadius)) 
 
-    return arc
-  }
-  svg.append("defs")
-    .append("filter")
-    .attr('id', "shadow")
-    .append('feDropShadow')
-    .attr('in', 'SourceGraphic')
-    .attr('stdDeviation', '5 5')
+//     return arc
+//   }
+//   svg.append("defs")
+//     .append("filter")
+//     .attr('id', "shadow")
+//     .append('feDropShadow')
+//     .attr('in', 'SourceGraphic')
+//     .attr('stdDeviation', '5 5')
 
-  function centerColor(node) {
-    const nodes = node.ancestors();
-    const color = d3.quantize(d3.interpolate("rgb(255, 255, 255)", "rgb(255, 255, 255)"), nodes.length + 1); 
-    console.log(color);
-    return color
-  }
-  function centerLabelArc(node, d) {
-    const nodes = node.ancestors();
-    let centerRadius = radius / nodes.length; 
+//   function centerColor(node) {
+//     const nodes = node.ancestors();
+//     const color = d3.quantize(d3.interpolate("rgb(255, 255, 255)", "rgb(255, 255, 255)"), nodes.length + 1); 
+//     console.log(color);
+//     return color
+//   }
+//   function centerLabelArc(node, d) {
+//     const nodes = node.ancestors();
+//     let centerRadius = radius / nodes.length; 
 
-    const path = d3.path();
-    if (d.parent) {
-      path.arc(0, 0, (d.y0 + d.y1) / 2 * centerRadius, -Math.PI, 0)
-    } else {
-      path.moveTo(-centerRadius / 2, 0);
-      path.lineTo(centerRadius / 2, 0)
-    }
+//     const path = d3.path();
+//     if (d.parent) {
+//       path.arc(0, 0, (d.y0 + d.y1) / 2 * centerRadius, -Math.PI, 0)
+//     } else {
+//       path.moveTo(-centerRadius / 2, 0);
+//       path.lineTo(centerRadius / 2, 0)
+//     }
 
-    return path
-  }
+//     return path
+//   }
 
-  const center = container.append('g')
-    .attr('class', 'center')
+//   const center = container.append('g')
+//     .attr('class', 'center')
 
   
-  const centerPath = center.append("g")
-    .attr('class', 'center-path')
+//   const centerPath = center.append("g")
+//     .attr('class', 'center-path')
 
-  centerPath.selectAll("path")
-    .data(tree.ancestors(), d => d.data.name)
-    .join("path")
-    .attr("fill", 'rgb(255, 255, 255)')
-    .style("cursor", "pointer")
-    .attr("pointer-events", "all")
-    .attr("d", d => centerArc(tree)(d)) 
-    // .attr('filter', 'url(#shadow)')
-    .on("click", clicked);
-    // var g = svg
-    // .selectAll("g")
-    // .data(path.filter(d => d.data.depth ==4)
-    // )
-    // .enter()
-    // .append("g");
-    // d3.selectAll().data(function(d) { return d.size; })
-    //   d3.selectAll("input").on("change", function change() {
-    //     var value = this.value === "count"
-    //         ? function() { return 1; }
-    //         : function(d) { return (d.size-2); };
-    d3.selectAll("path").size()
-    const centerLabel = center.append("g")
-        .attr('class', 'center-label')
-        .attr("pointer-events", "none")
-        .style("user-select", "none") 
+//   centerPath.selectAll("path")
+//     .data(tree.ancestors(), d => d.data.name)
+//     .join("path")
+//     .attr("fill", 'rgb(255, 255, 255)')
+//     .style("cursor", "pointer")
+//     .attr("pointer-events", "all")
+//     .attr("d", d => centerArc(tree)(d)) 
+//     // .attr('filter', 'url(#shadow)')
+//     .on("click", clicked);
+//     // var g = svg
+//     // .selectAll("g")
+//     // .data(path.filter(d => d.data.depth ==4)
+//     // )
+//     // .enter()
+//     // .append("g");
+//     // d3.selectAll().data(function(d) { return d.size; })
+//     //   d3.selectAll("input").on("change", function change() {
+//     //     var value = this.value === "count"
+//     //         ? function() { return 1; }
+//     //         : function(d) { return (d.size-2); };
+//     d3.selectAll("path").size()
+//     const centerLabel = center.append("g")
+//         .attr('class', 'center-label')
+//         .attr("pointer-events", "none")
+//         .style("user-select", "none") 
 
-    centerLabel.selectAll("path")
-        .data(tree.ancestors(), d => d.data) 
-        .join("path")
-        // .style("stroke", "#AAAAAA")
-        .attr("d", d => centerLabelArc(tree, d))
-        .attr('id', d => d.data.name)
+//     centerLabel.selectAll("path")
+//         .data(tree.ancestors(), d => d.data) 
+//         .join("path")
+//         // .style("stroke", "#AAAAAA")
+//         .attr("d", d => centerLabelArc(tree, d))
+//         .attr('id', d => d.data.name)
 
-    centerLabel.selectAll('text')
-        .data(tree.ancestors(), d => d.data.name)
-        .join("text")
-        .attr('dy', "0.25em")
-        .attr("text-anchor", "middle")
-        .attr("font-size", 16)
-        .append("textPath")
-        .attr("xlink:href", d => `#${d.data.name}`)
-        .attr("startOffset", "50%")
-        .text(d => d.data.name);
+//     centerLabel.selectAll('text')
+//         .data(tree.ancestors(), d => d.data.name)
+//         .join("text")
+//         .attr('dy', "0.25em")
+//         .attr("text-anchor", "middle")
+//         .attr("font-size", 16)
+//         .append("textPath")
+//         .attr("xlink:href", d => `#${d.data.name}`)
+//         .attr("startOffset", "50%")
+//         .text(d => d.data.name);
 
-    function clicked(event, p) {
-    const t = d3.transition().duration(500); // 设置过渡时间
-    tree.each(d => d.target = {
-      x0: Math.max(0, Math.min(1, (d.x0 - p.x0) / (p.x1 - p.x0))) * 2 * Math.PI,
-      x1: Math.max(0, Math.min(1, (d.x1 - p.x0) / (p.x1 - p.x0))) * 2 * Math.PI,
-      y0: Math.max(0, d.y0 - p.depth),
-      y1: Math.max(0, d.y1 - p.depth)
-    });
+//     function clicked(event, p) {
+//     const t = d3.transition().duration(500); // 设置过渡时间
+//     tree.each(d => d.target = {
+//       x0: Math.max(0, Math.min(1, (d.x0 - p.x0) / (p.x1 - p.x0))) * 2 * Math.PI,
+//       x1: Math.max(0, Math.min(1, (d.x1 - p.x0) / (p.x1 - p.x0))) * 2 * Math.PI,
+//       y0: Math.max(0, d.y0 - p.depth),
+//       y1: Math.max(0, d.y1 - p.depth)
+//     });
 
-    path.transition(t)
-      .tween("changePath", d => {
-        const i = d3.interpolate(d.current, d.target); 
-        return t => d.current = i(t);
-      })
-      .filter(function (d) {
-        return +this.getAttribute("fill-opacity") || arcVisible(d.target);
-      })
-      .attr("fill-opacity", d => arcVisible(d.target) ? (d.children ? 0.6 : 0.4) : 0)
-      .attrTween("d", d => () => arc(d.current));
-    label.filter(function (d) {
-      return +this.getAttribute("fill-opacity") || labelVisible(d.target); 
-    })
-      .transition(t)
-      .attr("fill-opacity", d => +labelVisible(d.target))
-      .attrTween("transform", d => () => labelTransform(d.current));
+//     path.transition(t)
+//       .tween("changePath", d => {
+//         const i = d3.interpolate(d.current, d.target); 
+//         return t => d.current = i(t);
+//       })
+//       .filter(function (d) {
+//         return +this.getAttribute("fill-opacity") || arcVisible(d.target);
+//       })
+//       .attr("fill-opacity", d => arcVisible(d.target) ? (d.children ? 0.6 : 0.4) : 0)
+//       .attrTween("d", d => () => arc(d.current));
+//     label.filter(function (d) {
+//       return +this.getAttribute("fill-opacity") || labelVisible(d.target); 
+//     })
+//       .transition(t)
+//       .attr("fill-opacity", d => +labelVisible(d.target))
+//       .attrTween("transform", d => () => labelTransform(d.current));
 
-    centerPath.selectAll('path')
-      .data(p.ancestors(), d => d.data.name) // 更新绑定的数据
-      .join("path")
-      .attr("fill", (d, i) => {
-        if (!d.parent) {
-          return 'rgb(255, 255, 255)'
-        } else {
-          return centerColor(p)[i]
-        }
-      })
-      .style("cursor", "pointer")
-      .attr("pointer-events", "all")
-      .attr("d", d => centerArc(p)(d))
-      .on("click", clicked)
-      .attr('filter', d => {
-        if(p===d) return
-        // return 'url(#shadow)'
-      })
+//     centerPath.selectAll('path')
+//       .data(p.ancestors(), d => d.data.name) // 更新绑定的数据
+//       .join("path")
+//       .attr("fill", (d, i) => {
+//         if (!d.parent) {
+//           return 'rgb(255, 255, 255)'
+//         } else {
+//           return centerColor(p)[i]
+//         }
+//       })
+//       .style("cursor", "pointer")
+//       .attr("pointer-events", "all")
+//       .attr("d", d => centerArc(p)(d))
+//       .on("click", clicked)
+//       .attr('filter', d => {
+//         if(p===d) return
+//         // return 'url(#shadow)'
+//       })
 
-    centerLabel.selectAll('path')
-      .data(p.ancestors(), d => d.data.name) 
-      .join("path")
-      .attr('fill', 'none')
-      // .style("stroke", "#AAAAAA")
-      .attr("d", d => centerLabelArc(p, d))
-      .attr('id', d => d.data.name)
+//     centerLabel.selectAll('path')
+//       .data(p.ancestors(), d => d.data.name) 
+//       .join("path")
+//       .attr('fill', 'none')
+//       // .style("stroke", "#AAAAAA")
+//       .attr("d", d => centerLabelArc(p, d))
+//       .attr('id', d => d.data.name)
 
-    const text = centerLabel.selectAll('text')
-      .data(p.ancestors(), d => d.data.name) 
+//     const text = centerLabel.selectAll('text')
+//       .data(p.ancestors(), d => d.data.name) 
 
-    text.enter()
-      .append('text')
-      .attr('dy', "0.25em")
-      .attr("text-anchor", "middle")
-      .attr("font-size", 16)
-      .append("textPath")
-      .attr("xlink:href", d => `#${d.data.name}`)
-      .attr("startOffset", "50%")
-      .text(d => d.data.name);
+//     text.enter()
+//       .append('text')
+//       .attr('dy', "0.25em")
+//       .attr("text-anchor", "middle")
+//       .attr("font-size", 16)
+//       .append("textPath")
+//       .attr("xlink:href", d => `#${d.data.name}`)
+//       .attr("startOffset", "50%")
+//       .text(d => d.data.name);
 
-    text.exit().remove();
-  }
+//     text.exit().remove();
+//   }
 
-    d3.select("#d3body").append(() => svg.node())
+//     d3.select("#d3body").append(() => svg.node())
 
-});
+// });
 
 </script>

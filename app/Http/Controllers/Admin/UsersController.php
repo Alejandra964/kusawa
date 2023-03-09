@@ -10,6 +10,8 @@ use Yajra\DataTables\DataTables;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
 use App\Services\TcUserService;
+use URL;
+
 class UsersController extends Controller
 {
 
@@ -33,7 +35,10 @@ class UsersController extends Controller
     public function index(Request $request){
         if($request->ajax()){
             $users = User::where('type','!=', 'SuperAdmin')->with('company')->get();
-            return DataTables::of($users)->make(true);
+            return DataTables::of($users)->editColumn('image',function ($img){
+                $path = URL::asset('assets/media/user-profile-images/'.$img->image) ;
+                return "<img src='".$path."' height='120' width='120'>";
+            })->escapeColumns([])->make(true);
         }
         $companies = Company::get();
         $types = User::userTypes();
@@ -57,7 +62,7 @@ class UsersController extends Controller
             }
             return redirect('/profile/personal')->with('error','Something went wrong.');
         }
-        return view('personal_info');
+        return view('admin/personal_info');
     }
 
     public function get($id){
@@ -65,6 +70,7 @@ class UsersController extends Controller
     }
 
     public function create(Request $request){
+        // dd($request->all());
         $tc_user_id = $this->TcUserService->createTcUser($request);
         $user = User::where('email',$request->email)->first();
         if(isset($user->id)){
@@ -78,7 +84,11 @@ class UsersController extends Controller
         $user->phone = $request->phone;
         $user->address = $request->address;
         $user->type = $request->type;
-        $user->image = "storage/user-profile-images/default.png";
+        $image = time().''.rand(10,10000).'.'.$request->file('profile_avatar')->getClientOriginalExtension();
+        $request->profile_avatar->move(public_path('assets/media/user-profile-images'), $image);
+        $user->image = $image;
+
+        // $user->image = "storage/user-profile-images/default.png";
         $user->company_id = $request->company_id;
         if($user->save()){
             return redirect('admin/users')->with('success','User created successfully.');
@@ -97,13 +107,32 @@ class UsersController extends Controller
         $user->address = $request->address;
         $user->type = $request->type;
         $user->company_id = $request->company_id;
+        if ($request->file('profile_avatar')) {
+            $image = time().''.rand(10,10000).'.'.$request->file('profile_avatar')->getClientOriginalExtension();
+            $request->profile_avatar->move(public_path('assets/media/user-profile-images'), $image);
+            $user->image = $image;
+        }
+
         if($user->save()){
             $this->TcUserService->updateTcUser($user);
             return redirect('admin/users')->with('success','User updated successfully.');
         }
         return redirect('admin/users')->with('error','Something went wrong.');
     }
+    public function changeStatus($id){
+        // dd($id);
+        $user=User::find($id);
+        if($user->blocked==1){
+            $user->blocked=0;
+            $message= trans('Unblocked Successfully');
+        }else{
+            $user->blocked=1;
+            $message= trans('Blocked Successfully');
+        }
+        $user->save();
+        return response()->json($message);
 
+    }
     public function change_password(Request $request){
         $user = User::find($request->user_id);
         if($user == null){
