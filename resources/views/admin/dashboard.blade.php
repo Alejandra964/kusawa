@@ -2,10 +2,10 @@
 @include('admin/includes.header')
 {{-- {!! json_encode($data) !!} --}}
 <style>
-path {
+/* path {
   stroke: #fff;
   fill-rule: evenodd;
-}
+} */
 
 
 .tooltip {
@@ -100,7 +100,7 @@ table.summary td {padding:3px 8px;}
 
 @include('admin.includes.footer')
 {{-- <script src="http://d3js.org/d3.v3.min.js" charset="utf-8"></script> --}}
-<script src="https://cdn.jsdelivr.net/npm/d3@6.3.1/dist/d3.js"></script>
+{{-- <script src="https://cdn.jsdelivr.net/npm/d3@6.3.1/dist/d3.js"></script> --}}
 
 <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
 

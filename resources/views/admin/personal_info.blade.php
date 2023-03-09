@@ -74,8 +74,9 @@
                                     </div>
                                 </div>
                                 <div class="form-group row">
-                                    <label class="col-xl-3 col-lg-3 col-form-label">Avatar</label>
+                                    <label class="col-xl-3 col-lg-3 col-form-label">Logo</label>
                                     <div class="col-lg-9 col-xl-6">
+
                                         <div class="image-input image-input-outline" id="kt_profile_avatar"
                                             style="background-image: url({{ asset(auth::user()->image) }})">
                                             <div class="image-input-wrapper"
