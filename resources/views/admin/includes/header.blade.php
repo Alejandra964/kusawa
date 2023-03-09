@@ -27,7 +27,7 @@
             <!--begin::Topbar-->
             <div class="topbar" >
                 <!--begin::User-->
-                <a class="topbar-item" href="{{ url('/profile/personal') }}">
+                <a class="topbar-item" href="{{ url('/admin/profile/personal') }}">
                     <div class="btn btn-icon w-auto btn-clean d-flex align-items-center btn-lg px-2" >
                         <span class="text-muted font-weight-bold font-size-base d-none d-md-inline mr-1">Hi,</span>
                         <span class="text-dark-50 font-weight-bolder font-size-base d-none d-md-inline mr-3">{{ Auth::user()->name }}</span>
