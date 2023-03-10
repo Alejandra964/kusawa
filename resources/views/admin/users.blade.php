@@ -219,36 +219,23 @@
                             <label>Address:</label>
                             <input type="text" name="address" id="address" class="form-control form-control-solid" value="Loading..." required placeholder="Loading..." />
                         </div>
-                        <div class="form-group row">
-                            <label class="col-xl-3 col-lg-3 col-form-label">Logo</label>
-                            <div class="col-lg-9 col-xl-6">
-                                <div class="image-input image-input-outline logo" id="kt_profile_avatar" style="background-image: url({{ asset(auth::user()->image) }})">
-                                    <div class="image-input-wrapper"
-                                        style="background-image: url({{ asset(auth::user()->image) }})">
-                                    </div>
-                                    <label
-                                        class="btn btn-xs btn-icon btn-circle btn-white btn-hover-text-primary btn-shadow"
-                                        data-action="change" data-toggle="tooltip" title=""
-                                        data-original-title="Change avatar">
-                                        <i class="fa fa-pen icon-sm text-muted"></i>
-                                        <input type="file" name="profile_avatar" accept=".png, .jpg, .jpeg">
-                                        <input type="hidden" name="profile_avatar_remove">
-                                    </label>
-                                    <span
-                                        class="btn btn-xs btn-icon btn-circle btn-white btn-hover-text-primary btn-shadow"
-                                        data-action="cancel" data-toggle="tooltip" title=""
-                                        data-original-title="Cancel avatar">
-                                        <i class="ki ki-bold-close icon-xs text-muted"></i>
-                                    </span>
-                                    {{-- <span
-                                        class="btn btn-xs btn-icon btn-circle btn-white btn-hover-text-primary btn-shadow"
-                                        data-action="remove" data-toggle="tooltip" title=""
-                                        data-original-title="Remove avatar">
-                                        <i class="ki ki-bold-close icon-xs text-muted"></i>
-                                    </span> --}}
+                        <div class="col-lg-9 col-xl-6">
+                            <div class="image-input image-input-outline logo" id="kt_profile_avatar1" style="background-image: url({{ asset(auth::user()->image) }})">
+                                <div class="image-input-wrapper" style="background-image: url({{ asset(auth::user()->image) }})">
                                 </div>
-                                <span class="form-text text-muted">Allowed file types: png, jpg, jpeg.</span>
+                                <label class="btn btn-xs btn-icon btn-circle btn-white btn-hover-text-primary btn-shadow" data-action="change" data-toggle="tooltip" title="" data-original-title="Change avatar">
+                                    <i class="fa fa-pen icon-sm text-muted"></i>
+                                    <input type="file" name="profile_avatar" accept=".png, .jpg, .jpeg">
+                                    <input type="hidden" name="profile_avatar_remove">
+                                </label>
+                                {{-- <span class="btn btn-xs btn-icon btn-circle btn-white btn-hover-text-primary btn-shadow" data-action="cancel" data-toggle="tooltip" title="" data-original-title="Cancel avatar">
+                                    <i class="ki ki-bold-close icon-xs text-muted"></i>
+                                </span>
+                                <span class="btn btn-xs btn-icon btn-circle btn-white btn-hover-text-primary btn-shadow" data-action="remove" data-toggle="tooltip" title="" data-original-title="Remove avatar">
+                                    <i class="ki ki-bold-close icon-xs text-muted"></i>
+                                </span> --}}
                             </div>
+                            <span class="form-text text-muted">Allowed file types: png, jpg, jpeg.</span>
                         </div>
                         <div class="form-group">
                             <label>Assign Company:</label>
@@ -347,7 +334,7 @@ var KTProfile = function() {
     // Elements
     var avatar;
     var offcanvas;
-
+    var logo;
     // Private functions
     var _initAside = function() {
         // Mobile offcanvas for mobile mode
@@ -361,6 +348,8 @@ var KTProfile = function() {
 
     var _initForm = function() {
         avatar = new KTImageInput('kt_profile_avatar');
+        avatar = new KTImageInput('kt_profile_avatar1');
+
     }
 
     return {
@@ -371,14 +360,14 @@ var KTProfile = function() {
                 }
             };
         }();
-jQuery(document).ready(function() {
+    $(document).ready(function() {
             KTProfile.init();
         });
     $("#users_menu").addClass("menu-item-active");
 
     $(document).on('click','.edit-user',function (){
         let user = $(this).attr('user_id');
-        $("input[type=checkbox]").removeAttr('checked')
+        // $("input[type=checkbox]").removeAttr('checked')
         $.ajax({
             url: "{{ url('admin/get/user') }}" + "/" + user,
             method : "GET",
