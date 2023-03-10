@@ -100,7 +100,7 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="userAddModalLabel">Add User</h5>
+                <h5 class="modal-title" id="userAddModalLabel">Add Company</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <i aria-hidden="true" class="ki ki-close"></i>
                 </button>
@@ -127,16 +127,17 @@
                         </div>
                         <div class="form-group">
                             <label>Address:</label>
-                            <input type="text" name="address" class="form-control form-control-solid" required
-                            placeholder="Enter Address" />
-
+                            <textarea name="address" id="address"
+                            class="form-control form-control-solid"  required
+                            placeholder="Enter Address">
+                            </textarea>
                         </div>
-                        <div class="form-group">
+                        {{-- <div class="form-group">
                             <label>Address:</label>
                             <input type="text" name="address" class="form-control form-control-solid" required
                             placeholder="Enter Address" />
 
-                        </div>
+                        </div> --}}
                         <div class="form-group row">
                             <label class="col-xl-3 col-lg-3 col-form-label">Logo</label>
                             <div class="col-lg-9 col-xl-6">
@@ -189,7 +190,7 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="userEditModalLabel">Edit User</h5>
+                <h5 class="modal-title" id="userEditModalLabel">Edit Company</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <i aria-hidden="true" class="ki ki-close"></i>
                 </button>
@@ -420,9 +421,9 @@ var KTProfile = function() {
                         // console.log(row.blocked);
                         
                     if (row.blocked == 1) {
-                        html += ' &nbsp;<a class="switch switch-sm switch-danger" title="Block" user_id="'+ data +'" href="javascript:;" > <label> <input class="block-customer" type="checkbox" checked="checked" name="status" /> <span></span> </label> </a> '
+                        html += ' &nbsp;<a class="switch switch-sm switch-danger" title="" user_id="'+ data +'" href="javascript:;" > <label> <input class="block-customer" type="checkbox" checked="checked" name="status" /> <span></span> </label> </a> '
                     }else{
-                        html += ' &nbsp;<a  user_id="'+ data +'" title="Un-Block" class="switch switch-sm " href="javascript:;" > <label> <input class="block-customer" type="checkbox"   name="status" /> <span></span> </label> </a>'
+                        html += ' &nbsp;<a  user_id="'+ data +'" title="" class="switch switch-sm " href="javascript:;" > <label> <input class="block-customer" type="checkbox"   name="status" /> <span></span> </label> </a>'
                     }
                     html += '</div>'
                     return html;
@@ -486,10 +487,13 @@ var KTProfile = function() {
             console.log($(this).find('[class*="block-customer"]'))
             if ($(this).find('[class*="block-customer"]').is(':checked')){
                 console.log("Add")
+                $(this).attr('title', 'blocked')
+
                 $(this).addClass('switch-danger')
             }else{
                 console.log("Remove")
                 $(this).removeClass('switch-danger')
+                $(this).attr('title', 'un-blocked')
             }
            $.ajax({
             type:"put",
