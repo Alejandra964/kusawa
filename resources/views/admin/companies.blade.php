@@ -421,9 +421,9 @@ var KTProfile = function() {
                         // console.log(row.blocked);
                         
                     if (row.blocked == 1) {
-                        html += ' &nbsp;<a class="switch switch-sm switch-danger" title="" user_id="'+ data +'" href="javascript:;" > <label> <input class="block-customer" type="checkbox" checked="checked" name="status" /> <span></span> </label> </a> '
+                        html += ' &nbsp;<a class="switch switch-sm switch-danger" title="blocked" user_id="'+ data +'" href="javascript:;" > <label> <input class="block-customer" type="checkbox" checked="checked" name="status" /> <span></span> </label> </a> '
                     }else{
-                        html += ' &nbsp;<a  user_id="'+ data +'" title="" class="switch switch-sm " href="javascript:;" > <label> <input class="block-customer" type="checkbox"   name="status" /> <span></span> </label> </a>'
+                        html += ' &nbsp;<a  user_id="'+ data +'" title="un-blocked" class="switch switch-sm " href="javascript:;" > <label> <input class="block-customer" type="checkbox"   name="status" /> <span></span> </label> </a>'
                     }
                     html += '</div>'
                     return html;
