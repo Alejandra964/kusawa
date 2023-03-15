@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\CompaniesController as AdminCompaniesController;
 use App\Http\Controllers\Admin\UsersController as AdminUsersController;
 use App\Http\Controllers\Admin\WarehouseController as AdminWarehouseController;
+use App\Http\Controllers\Admin\DeviceController as AdminDeviceController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -52,6 +53,13 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth']], function(){
       Route::get('/get/warehouse/{id}',[AdminWarehouseController::class,'get']);
       Route::post('/update/warehouse',[AdminWarehouseController::class,'update']);
       Route::get('/warehouse/delete/{id}',[AdminWarehouseController::class,'delete']);
+
+
+      Route::get('/devices',[AdminDeviceController::class,'index']);
+      Route::post('/create/device',[AdminDeviceController::class,'create']);
+      Route::get('/get/device/{id}',[AdminDeviceController::class,'get']);
+      Route::post('/update/device',[AdminDeviceController::class,'update']);
+      Route::get('/device/delete/{id}',[AdminDeviceController::class,'delete']);
 
 
 
