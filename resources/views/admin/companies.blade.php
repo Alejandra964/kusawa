@@ -132,12 +132,6 @@
                             placeholder="Enter Address">
                             </textarea>
                         </div>
-                        {{-- <div class="form-group">
-                            <label>Address:</label>
-                            <input type="text" name="address" class="form-control form-control-solid" required
-                            placeholder="Enter Address" />
-
-                        </div> --}}
                         <div class="form-group row">
                             <label class="col-xl-3 col-lg-3 col-form-label">Logo</label>
                             <div class="col-lg-9 col-xl-6">
