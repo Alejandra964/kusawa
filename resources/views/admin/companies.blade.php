@@ -127,7 +127,10 @@
                         </div>
                         <div class="form-group">
                             <label>Address:</label>
-                    
+                            <textarea name="address" id="address"
+                            class="form-control form-control-solid" value="Loading..." required
+                            placeholder="Loading...">
+                            </textarea>
                         </div>
 
                     </div>
