@@ -21,7 +21,8 @@ class LoginController extends Controller
     }
 
     public function login(Request $request){
-        $user = User::where('email',$request->username)->where('type','!=',2)->first();
+        $user = User::where('email',$request->username)->where('type','=','superadmin')->first();
+        // dd($user);
         if($user == null){
             return response()->json(['result' => "exist"]);
         }else if ($user->blocked == 1) {

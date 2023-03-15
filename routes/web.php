@@ -27,9 +27,10 @@ Route::get('/logout',[LoginController::class,'logout']);
 Route::group(['prefix' => 'admin', 'middleware' => ['auth']], function(){
     Route::get('dashboard',[AdminDashboardController::class,'index']);
     Route::get('companies',[AdminCompaniesController::class,'index']);
-    Route::post('register/comapny',[AdminCompaniesController::class,'register']);
+    Route::post('register/company',[AdminCompaniesController::class,'register']);
     Route::get('get/company/{id}',[AdminCompaniesController::class,'get']);
     Route::post('update/company',[AdminCompaniesController::class,'update']);
+    Route::put('company-status/{id}', [AdminCompaniesController::class, 'changeStatus']);
 
 
 
@@ -39,6 +40,11 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth']], function(){
       Route::post('/update/user',[AdminUsersController::class,'update']);
       Route::get('/user/delete/{id}',[AdminUsersController::class,'delete']);
       Route::post('/change/password',[AdminUsersController::class,'change_password']);
+      Route::put('user-status/{id}', [AdminUsersController::class, 'changeStatus']);
+      Route::get('/profile/personal',[AdminUsersController::class,'profile']);
+      Route::post('/profile/personal',[AdminUsersController::class,'profile']);
+  
+
 
       // Warehouse
       Route::get('/warehouses',[AdminWarehouseController::class,'index']);

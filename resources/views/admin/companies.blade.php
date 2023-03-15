@@ -100,13 +100,13 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="userAddModalLabel">Add User</h5>
+                <h5 class="modal-title" id="userAddModalLabel">Add Company</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <i aria-hidden="true" class="ki ki-close"></i>
                 </button>
             </div>
             <div class="modal-body">
-                <form class="form" action="{{ url('admin/register/comapny') }}" method="POST">
+                <form class="form" action="{{ url('admin/register/company') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     <div class="card-body">
                         <div class="form-group">
@@ -128,9 +128,41 @@
                         <div class="form-group">
                             <label>Address:</label>
                             <textarea name="address" id="address"
-                            class="form-control form-control-solid" value="Loading..." required
-                            placeholder="Loading...">
+                            class="form-control form-control-solid"  required
+                            placeholder="Enter Address">
                             </textarea>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-xl-3 col-lg-3 col-form-label">Logo</label>
+                            <div class="col-lg-9 col-xl-6">
+                                <div class="image-input image-input-outline" id="kt_profile_avatar"
+                                    style="background-image: url({{ asset(auth::user()->image) }})">
+                                    <div class="image-input-wrapper"
+                                        style="background-image: url({{ asset(auth::user()->image) }})">
+                                    </div>
+                                    <label
+                                        class="btn btn-xs btn-icon btn-circle btn-white btn-hover-text-primary btn-shadow"
+                                        data-action="change" data-toggle="tooltip" title=""
+                                        data-original-title="Change avatar">
+                                        <i class="fa fa-pen icon-sm text-muted"></i>
+                                        <input type="file" name="profile_avatar" accept=".png, .jpg, .jpeg">
+                                        <input type="hidden" name="profile_avatar_remove">
+                                    </label>
+                                    <span
+                                        class="btn btn-xs btn-icon btn-circle btn-white btn-hover-text-primary btn-shadow"
+                                        data-action="cancel" data-toggle="tooltip" title=""
+                                        data-original-title="Cancel avatar">
+                                        <i class="ki ki-bold-close icon-xs text-muted"></i>
+                                    </span>
+                                    <span
+                                        class="btn btn-xs btn-icon btn-circle btn-white btn-hover-text-primary btn-shadow"
+                                        data-action="remove" data-toggle="tooltip" title=""
+                                        data-original-title="Remove avatar">
+                                        <i class="ki ki-bold-close icon-xs text-muted"></i>
+                                    </span>
+                                </div>
+                                <span class="form-text text-muted">Allowed file types: png, jpg, jpeg.</span>
+                            </div>
                         </div>
 
                     </div>
@@ -152,18 +184,18 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="userEditModalLabel">Edit User</h5>
+                <h5 class="modal-title" id="userEditModalLabel">Edit Company</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <i aria-hidden="true" class="ki ki-close"></i>
                 </button>
             </div>
             <div class="modal-body">
-                <form class="form" id="editForm" action="{{ url('admin/update/company') }}" method="POST">
+                <form class="form" id="editForm" action="{{ url('admin/update/company') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     <div class="card-body">
                         <input type="hidden" name="user_id" id="user_id" />
                         <div class="form-group">
-                            <label>Compnay Name:</label>
+                            <label>Company Name:</label>
                             <input type="text" name="name" id="name"
                                 class="form-control form-control-solid" value="Loading..." required
                                 placeholder="Loading..." />
@@ -186,6 +218,37 @@
                                 class="form-control form-control-solid" value="Loading..." required
                                 placeholder="Loading...">
                                 </textarea>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-xl-3 col-lg-3 col-form-label">Logo</label>
+                            <div class="col-lg-9 col-xl-6">
+                                <div class="image-input image-input-outline logo" id="kt_profile_avatar1" style="background-image: url({{ asset(auth::user()->image) }})">
+                                    <div class="image-input-wrapper"
+                                        style="background-image: url({{ asset(auth::user()->image) }})">
+                                    </div>
+                                    <label
+                                        class="btn btn-xs btn-icon btn-circle btn-white btn-hover-text-primary btn-shadow"
+                                        data-action="change" data-toggle="tooltip" title=""
+                                        data-original-title="Change avatar">
+                                        <i class="fa fa-pen icon-sm text-muted"></i>
+                                        <input type="file" name="profile_avatar" accept=".png, .jpg, .jpeg">
+                                        <input type="hidden" name="profile_avatar_remove">
+                                    </label>
+                                    <span
+                                        class="btn btn-xs btn-icon btn-circle btn-white btn-hover-text-primary btn-shadow"
+                                        data-action="cancel" data-toggle="tooltip" title=""
+                                        data-original-title="Cancel avatar">
+                                        <i class="ki ki-bold-close icon-xs text-muted"></i>
+                                    </span>
+                                    {{-- <span
+                                        class="btn btn-xs btn-icon btn-circle btn-white btn-hover-text-primary btn-shadow"
+                                        data-action="remove" data-toggle="tooltip" title=""
+                                        data-original-title="Remove avatar">
+                                        <i class="ki ki-bold-close icon-xs text-muted"></i>
+                                    </span> --}}
+                                </div>
+                                <span class="form-text text-muted">Allowed file types: png, jpg, jpeg.</span>
+                            </div>
                         </div>
                     </div>
                     <div class="card-footer">
@@ -232,11 +295,47 @@
 {{-- <script src="{{ asset('/assets/js/pages/crud/datatables/basic/paginations.js?v=7.0.5') }}"></script> --}}
 
 <script>
+    "use strict";
+
+// Class definition
+var KTProfile = function() {
+    // Elements
+    var avatar;
+    var offcanvas;
+    var logo;
+    // Private functions
+    var _initAside = function() {
+        // Mobile offcanvas for mobile mode
+        offcanvas = new KTOffcanvas('kt_profile_aside', {
+            overlay: true,
+            baseClass: 'offcanvas-mobile',
+            //closeBy: 'kt_user_profile_aside_close',
+            toggleBy: 'kt_subheader_mobile_toggle'
+        });
+    }
+
+    var _initForm = function() {
+        avatar = new KTImageInput('kt_profile_avatar');
+        logo = new KTImageInput('kt_profile_avatar1');
+    }
+
+    return {
+        // public functions
+        init: function() {
+            _initAside();
+            _initForm();
+                }
+            };
+        }();
+
+        jQuery(document).ready(function() {
+            KTProfile.init();
+        });
     $("#companies_menu").addClass("menu-item-active");
 
     $(document).on('click', '.edit-user', function() {
         let user = $(this).attr('user_id');
-        $("input[type=checkbox]").removeAttr('checked')
+        // $("input[type=checkbox]").removeAttr('checked')
         $.ajax({
             url: "{{ url('admin/get/company') }}" + "/" + user,
             method: "GET",
@@ -250,6 +349,8 @@
                 $("#selectWarehouse").val(data.warehouse_id)
                 $("#phone").val(data.contact_no)
                 $("#address").val(data.address)
+                // console.log(data.logo);
+                $(".logo").css('background-image', 'url(' + '/assets/media/company-profile-images'+'/' + data.logo+ ')');
             }
         });
   
@@ -282,7 +383,11 @@
                 render: function(data, type, row, meta) {
                     return meta.row + meta.settings._iDisplayStart + 1;
                 }
-            }, {
+            },{
+                data: 'logo',
+                title: 'Logo'
+
+            },  {
                 data: 'name',
                 title: 'Name'
             }, {
@@ -306,8 +411,14 @@
                     let html = ''
                     html += '<div class="row">'
                     html += '<a href="javascript:;" user_id=' + data +
-                        ' class="edit-user btn btn-sm btn-clean btn-icon mr-2" title="Edit details">	                            <span class="svg-icon svg-icon-md">	                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">	                                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">	                                        <rect x="0" y="0" width="24" height="24"></rect>	                                        <path d="M8,17.9148182 L8,5.96685884 C8,5.56391781 8.16211443,5.17792052 8.44982609,4.89581508 L10.965708,2.42895648 C11.5426798,1.86322723 12.4640974,1.85620921 13.0496196,2.41308426 L15.5337377,4.77566479 C15.8314604,5.0588212 16,5.45170806 16,5.86258077 L16,17.9148182 C16,18.7432453 15.3284271,19.4148182 14.5,19.4148182 L9.5,19.4148182 C8.67157288,19.4148182 8,18.7432453 8,17.9148182 Z" fill="#000000" fill-rule="nonzero" transform="translate(12.000000, 10.707409) rotate(-135.000000) translate(-12.000000, -10.707409) "></path>	                                        <rect fill="#000000" opacity="0.3" x="5" y="20" width="15" height="2" rx="1"></rect>	                                    </g>	                                </svg>	                            </span>	                        </a>'
-                   
+                        ' class="edit-user btn btn-sm btn-clean btn-icon mr-2" title="Edit details">	                            <span class="svg-icon svg-icon-md">	                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">	                                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">	                                        <rect x="0" y="0" width="24" height="24"></rect>	                                        <path d="M8,17.9148182 L8,5.96685884 C8,5.56391781 8.16211443,5.17792052 8.44982609,4.89581508 L10.965708,2.42895648 C11.5426798,1.86322723 12.4640974,1.85620921 13.0496196,2.41308426 L15.5337377,4.77566479 C15.8314604,5.0588212 16,5.45170806 16,5.86258077 L16,17.9148182 C16,18.7432453 15.3284271,19.4148182 14.5,19.4148182 L9.5,19.4148182 C8.67157288,19.4148182 8,18.7432453 8,17.9148182 Z" fill="#000000" fill-rule="nonzero" transform="translate(12.000000, 10.707409) rotate(-135.000000) translate(-12.000000, -10.707409) "></path>	                                        <rect fill="#000000" opacity="0.3" x="5" y="20" width="15" height="2" rx="1"></rect>	                                    </g>	                                </svg>	                            </span></a>'
+                        // console.log(row.blocked);
+                        
+                    if (row.blocked == 1) {
+                        html += ' &nbsp;<a class="switch switch-sm switch-danger" title="blocked" user_id="'+ data +'" href="javascript:;" > <label> <input class="block-customer" type="checkbox" checked="checked" name="status" /> <span></span> </label> </a> '
+                    }else{
+                        html += ' &nbsp;<a  user_id="'+ data +'" title="un-blocked" class="switch switch-sm " href="javascript:;" > <label> <input class="block-customer" type="checkbox"   name="status" /> <span></span> </label> </a>'
+                    }
                     html += '</div>'
                     return html;
                 }
@@ -365,5 +476,30 @@
             ],
 
         });
+        $(document).on('change','.switch', function() {
+            var id = $(this).attr('user_id');
+            console.log($(this).find('[class*="block-customer"]'))
+            if ($(this).find('[class*="block-customer"]').is(':checked')){
+                console.log("Add")
+                $(this).attr('title', 'blocked')
+
+                $(this).addClass('switch-danger')
+            }else{
+                console.log("Remove")
+                $(this).removeClass('switch-danger')
+                $(this).attr('title', 'un-blocked')
+            }
+           $.ajax({
+            type:"put",
+            data: { _token : '{{ csrf_token() }}' },
+            url:"{{url('/admin/company-status')}}"+"/"+id,
+            success:function(response){
+                toastr.success(response)
+            },
+            error:function(err){
+                console.log(err);
+            }
+        })
+    })
     });
 </script>
