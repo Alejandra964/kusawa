@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\CompaniesController as AdminCompaniesController;
 use App\Http\Controllers\Admin\UsersController as AdminUsersController;
 use App\Http\Controllers\Admin\WarehouseController as AdminWarehouseController;
 use App\Http\Controllers\Admin\DeviceController as AdminDeviceController;
+use App\Http\Controllers\Admin\ForkliftController as AdminForkliftsController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -19,52 +20,57 @@ use App\Http\Controllers\Admin\DeviceController as AdminDeviceController;
 */
 
 
-Route::get('/',[LoginController::class,'index']);
-Route::post('/login',[LoginController::class,'login']);
-Route::get('/logout',[LoginController::class,'logout']);
+Route::get('/', [LoginController::class, 'index']);
+Route::post('/login', [LoginController::class, 'login']);
+Route::get('/logout', [LoginController::class, 'logout']);
 
 
 
-Route::group(['prefix' => 'admin', 'middleware' => ['auth']], function(){
-    Route::get('dashboard',[AdminDashboardController::class,'index']);
-    Route::get('companies',[AdminCompaniesController::class,'index']);
-    Route::post('register/company',[AdminCompaniesController::class,'register']);
-    Route::get('get/company/{id}',[AdminCompaniesController::class,'get']);
-    Route::post('update/company',[AdminCompaniesController::class,'update']);
-    Route::put('company-status/{id}', [AdminCompaniesController::class, 'changeStatus']);
+Route::group(['prefix' => 'admin', 'middleware' => ['auth']], function () {
+  Route::get('dashboard', [AdminDashboardController::class, 'index']);
+
+  Route::get('companies', [AdminCompaniesController::class, 'index']);
+  Route::post('register/company', [AdminCompaniesController::class, 'register']);
+  Route::get('get/company/{id}', [AdminCompaniesController::class, 'get']);
+  Route::post('update/company', [AdminCompaniesController::class, 'update']);
+  Route::put('company-status/{id}', [AdminCompaniesController::class, 'changeStatus']);
+
+  Route::get('company/overview/{id}', [AdminCompaniesController::class, 'overView']);
+  Route::get('company/{id}/users', [AdminCompaniesController::class, 'companyUsers']);
+  Route::get('company/{id}/warehouses', [AdminCompaniesController::class, 'companyWarehouses']);
+  Route::get('company/{id}/forklifts', [AdminCompaniesController::class, 'companyForklifts']);
+
+  Route::get('users', [AdminUsersController::class, 'index']);
+  Route::post('/create/user', [AdminUsersController::class, 'create']);
+  Route::get('/get/user/{id}', [AdminUsersController::class, 'get']);
+  Route::post('/update/user', [AdminUsersController::class, 'update']);
+  Route::get('/user/delete/{id}', [AdminUsersController::class, 'delete']);
+  Route::post('/change/password', [AdminUsersController::class, 'change_password']);
+  Route::put('user-status/{id}', [AdminUsersController::class, 'changeStatus']);
+  Route::get('/profile/personal', [AdminUsersController::class, 'profile']);
+  Route::post('/profile/personal', [AdminUsersController::class, 'profile']);
 
 
 
-      Route::get('users',[AdminUsersController::class,'index']);
-      Route::post('/create/user',[AdminUsersController::class,'create']);
-      Route::get('/get/user/{id}',[AdminUsersController::class,'get']);
-      Route::post('/update/user',[AdminUsersController::class,'update']);
-      Route::get('/user/delete/{id}',[AdminUsersController::class,'delete']);
-      Route::post('/change/password',[AdminUsersController::class,'change_password']);
-      Route::put('user-status/{id}', [AdminUsersController::class, 'changeStatus']);
-      Route::get('/profile/personal',[AdminUsersController::class,'profile']);
-      Route::post('/profile/personal',[AdminUsersController::class,'profile']);
-  
+  // Warehouse
+  Route::get('/warehouses', [AdminWarehouseController::class, 'index']);
+  Route::post('/create/warehouse', [AdminWarehouseController::class, 'create']);
+  Route::get('/get/warehouse/{id}', [AdminWarehouseController::class, 'get']);
+  Route::post('/update/warehouse', [AdminWarehouseController::class, 'update']);
+  Route::get('/warehouse/delete/{id}', [AdminWarehouseController::class, 'delete']);
+  Route::get('/get/company/warehouses/{id}', [AdminWarehouseController::class, 'compayWarehouses']);
 
 
-      // Warehouse
-      Route::get('/warehouses',[AdminWarehouseController::class,'index']);
-      Route::post('/create/warehouse',[AdminWarehouseController::class,'create']);
-      Route::get('/get/warehouse/{id}',[AdminWarehouseController::class,'get']);
-      Route::post('/update/warehouse',[AdminWarehouseController::class,'update']);
-      Route::get('/warehouse/delete/{id}',[AdminWarehouseController::class,'delete']);
+  Route::get('/devices', [AdminDeviceController::class, 'index']);
+  Route::post('/create/device', [AdminDeviceController::class, 'create']);
+  Route::get('/get/device/{id}', [AdminDeviceController::class, 'get']);
+  Route::post('/update/device', [AdminDeviceController::class, 'update']);
+  Route::get('/device/delete/{id}', [AdminDeviceController::class, 'delete']);
 
 
-      Route::get('/devices',[AdminDeviceController::class,'index']);
-      Route::post('/create/device',[AdminDeviceController::class,'create']);
-      Route::get('/get/device/{id}',[AdminDeviceController::class,'get']);
-      Route::post('/update/device',[AdminDeviceController::class,'update']);
-      Route::get('/device/delete/{id}',[AdminDeviceController::class,'delete']);
-
-
-
+  Route::get('/forklifts', [AdminForkliftsController::class, 'index']);
+  Route::post('/create/forklift', [AdminForkliftsController::class, 'create']);
+  Route::get('/get/forklift/{id}', [AdminForkliftsController::class, 'get']);
+  Route::post('/update/forklift', [AdminForkliftsController::class, 'update']);
+  Route::get('/forklift/delete/{id}', [AdminForkliftsController::class, 'delete']);
 });
-
-
-
-?>

@@ -15,4 +15,9 @@ class Warehouse extends Model
         "geofence",
         'company_id'
     ];
+
+    public function company()
+    {
+        return $this->hasOne("App\Models\Company", "id", "company_id");
+    }
 }

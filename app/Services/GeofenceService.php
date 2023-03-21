@@ -42,8 +42,6 @@ class GeofenceService
         $new_data->id = $request->geofence_id;
         $geofence = self::curl('/api/geofences/' . $request->geofence_id, 'PUT', $sessionId, json_encode($new_data), array('Content-Type: application/json', 'Accept: application/json'));
         $geofence = json_decode($geofence->response);
-        // dd($geofence);
-
         return $geofence;
     }
 
@@ -52,9 +50,20 @@ class GeofenceService
         $sessionId = session('cookie');
 
         $geofence = self::curl('/api/geofences/' . $id, 'DELETE', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
-        // $geofence = json_decode($geofence->response);
-        // dd($geofence);
 
         return $geofence;
+    }
+
+    public function unAssignGeofence($device_id,$geo_id){
+        $sessionId = Session('cookie');
+        $data='{"deviceId":"'.$device_id.'","geofenceId":"'.$geo_id.'"}';
+        return static::curl('/api/permissions', 'DELETE', $sessionId, $data,array('Content-Type: application/json', 'Accept: application/json'));
+    }    
+
+    public function assignGeofence($device_id,$geo_id){
+        $sessionId = Session('cookie');
+        $data='{"deviceId":"'.$device_id.'","geofenceId":"'.$geo_id.'"}';
+        return static::curl('/api/permissions', 'POST', $sessionId, $data,array('Content-Type: application/json', 'Accept: application/json'));
+
     }
 }

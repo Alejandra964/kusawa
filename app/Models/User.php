@@ -50,6 +50,11 @@ class User extends Authenticatable
         ];
     }
 
+    public function forklift()
+    {
+        return $this->hasOne(Forklift::class, 'operator_id');
+    }
+
     public function company()
     {
         return $this->hasOne("App\Models\Company", "id", "company_id");
