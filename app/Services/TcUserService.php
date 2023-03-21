@@ -26,14 +26,13 @@ class TcUserService
         $user = self::curl('/api/users', 'POST', $sessionId, json_encode($tc_user), array('Content-Type: application/json', 'Accept: application/json'));
 
         $assign = new stdClass();
-        $assign->userId = json_decode($user->response)->id;
+        $assign->userId = isset(json_decode($user->response)->id) ? json_decode($user->response)->id : false;
         // $assign->deviceId = json_decode($device->response)->id;
         // $attach  = self::curl('/api/permissions',"POST", $sessionId, json_encode($assign), array('Content-Type: application/json', 'Accept: application/json'));
         // $attach = json_decode($attach->response);
 
         return $assign->userId;
     }
-
 
     public function updateTcUser($request)
     {
@@ -67,7 +66,6 @@ class TcUserService
     //     return json_decode($device->response);
     // }
 
-
     public function tcPassChange($data, $password)
     {
         $sessionId = session('cookie');
@@ -86,4 +84,68 @@ class TcUserService
         self::curl('/api/users/' . $request->tc_user_id, 'DELETE', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
         return true;
     }
+
+    public function assginDeviceToTcUser($tc_user_id, $tc_device_id)
+    {
+        $sessionId = session('cookie');
+        $assign = new stdClass();
+        $assign->userId = $tc_user_id;
+        $assign->deviceId =  $tc_device_id;
+        $attach  = self::curl('/api/permissions',"POST", $sessionId, json_encode($assign), array('Content-Type: application/json', 'Accept: application/json'));
+    }
+
+
+    public function unAssignDeviceFromTcUser($tc_user_id, $tc_device_id)
+    {
+        $sessionId = session('cookie');
+        $assign = new stdClass();
+        $assign->userId = $tc_user_id;
+        $assign->deviceId =  $tc_device_id;
+        $attach  = self::curl('/api/permissions',"POST", $sessionId, json_encode($assign), array('Content-Type: application/json', 'Accept: application/json'));
+    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    public function assignGeofence($device_id,$geo_id){
+        $sessionId = Session('cookie');
+        $data='{"deviceId":"'.$device_id.'","geofenceId":"'.$geo_id.'"}';
+        $permission = static::curl('/api/permissions', 'POST', $sessionId, $data,array('Content-Type: application/json', 'Accept: application/json'));
+        // $permission=json_decode($permission->response);
+        // print_r($permission);die();
+
+        return $permission;
+    }
+    public function unassignGeofence($device_id,$geo_id){
+        $sessionId = Session('cookie');
+        $data='{"deviceId":"'.$device_id.'","geofenceId":"'.$geo_id.'"}';
+        $permission = static::curl('/api/permissions', 'DELETE', $sessionId, $data,array('Content-Type: application/json', 'Accept: application/json'));
+        // $permission=json_decode($permission->response);
+        // print_r($permission);die();
+
+        return $permission;
+    }    
+
+
+
+
+
+
+
+    
 }

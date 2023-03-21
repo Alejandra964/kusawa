@@ -20,11 +20,12 @@ class WarehouseController extends Controller
     public function index(Request $request)
     {
         if ($request->ajax()) {
-            $data = Warehouse::all();
+            $data = Warehouse::with('Company')->get();
             return DataTables::of($data)->addIndexColumn()->make(true);
         }
         $companies = Company::all();
-        return view('admin/warehouses', compact('companies'));
+        $totalWarehouses = Warehouse::count();
+        return view('admin/warehouses', compact('companies','totalWarehouses'));
     }
 
     public function create(Request $request)
@@ -148,6 +149,12 @@ class WarehouseController extends Controller
 
         return $response;
     }
+        
+    public function compayWarehouses($id)
+    {
+        $warehouse = Warehouse::where('company_id', $id)->get();
+        return $warehouse;
+    }
 
-   
+
 }

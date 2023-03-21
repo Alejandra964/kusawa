@@ -78,14 +78,11 @@
                 <div class="card-body " style="overflow: auto;">
                     <!--begin: Datatable-->
                     <table class="table table-separate table-head-custom table-checkable" id="users_datatable">
-
                     </table>
                     <!--end: Datatable-->
                 </div>
                 <!--end::Body-->
             </div>
-
-
             <!--end::Dashboard-->
         </div>
         <!--end::Container-->
