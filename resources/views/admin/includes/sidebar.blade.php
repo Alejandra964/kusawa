@@ -45,25 +45,25 @@ License: You must have a valid license purchased only from themeforest(the above
 
         .aside-menu .menu-nav>.menu-item:not(.menu-item-parent):not(.menu-item-open):not(.menu-item-here):not(.menu-item-active):hover>.menu-heading,
         .aside-menu .menu-nav>.menu-item:not(.menu-item-parent):not(.menu-item-open):not(.menu-item-here):not(.menu-item-active):hover>.menu-link {
-            background-color: #389CFF;
+            background-color: #1376d9;
         }
 
         span svg path {
-            fill: #389CFF !important;
+            fill: #1376d9 !important;
         }
 
         .aside-menu .menu-nav>.menu-item .menu-submenu .menu-item:not(.menu-item-parent):not(.menu-item-open):not(.menu-item-here):not(.menu-item-active):hover {
-            background-color: #389CFF;
+            background-color: #1376d9;
         }
 
         .aside-menu .menu-nav>.menu-item .menu-submenu .menu-item:not(.menu-item-parent):not(.menu-item-open):not(.menu-item-here):not(.menu-item-active):hover>.menu-heading,
         .aside-menu .menu-nav>.menu-item .menu-submenu .menu-item:not(.menu-item-parent):not(.menu-item-open):not(.menu-item-here):not(.menu-item-active):hover>.menu-link {
-            background-color: #389CFF;
+            background-color: #1376d9;
         }
 
         .aside-menu .menu-nav>.menu-item.menu-item-here>.menu-heading,
         .aside-menu .menu-nav>.menu-item.menu-item-here>.menu-link {
-            background-color: #389CFF;
+            background-color: #1376d9;
         }
 
         .aside-menu .menu-nav>.menu-item.menu-item-active>.menu-heading .menu-text,
@@ -78,17 +78,17 @@ License: You must have a valid license purchased only from themeforest(the above
 
         .aside-menu .menu-nav>.menu-item.menu-item-active>.menu-heading,
         .aside-menu .menu-nav>.menu-item.menu-item-active>.menu-link {
-            background-color: #389CFF;
+            background-color: #1376d9;
             color: white !important;
         }
 
         .aside-menu .menu-nav>.menu-item.menu-item-open>.menu-link {
-            background-color: #389CFF;
+            background-color: #1376d9;
         }
 
         .aside-menu .menu-nav>.menu-item .menu-submenu .menu-item.menu-item-active>.menu-heading,
         .aside-menu .menu-nav>.menu-item .menu-submenu .menu-item.menu-item-active>.menu-link {
-            background-color: #389CFF;
+            background-color: #1376d9;
 
         }
 
