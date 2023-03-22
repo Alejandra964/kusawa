@@ -4341,6 +4341,10 @@ input[type="button"].btn-block {
       color: #ffffff; }
 
 .card {
+  border: 0.5px solid #F0F0F0 ; 
+  box-shadow: 0px 2px 10px rgba(80, 80, 80, 0.25); 
+  border-radius: 20px;
+
   position: relative;
   display: -webkit-box;
   display: -ms-flexbox;
@@ -4353,8 +4357,9 @@ input[type="button"].btn-block {
   word-wrap: break-word;
   background-color: #ffffff;
   background-clip: border-box;
-  border: 1px solid #EBEDF3;
-  border-radius: 0.42rem; }
+  /* border: 1px solid #EBEDF3; */
+  /* border-radius: 0.42rem;  */
+}
   .card > hr {
     margin-right: 0;
     margin-left: 0; }

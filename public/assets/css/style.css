@@ -1,0 +1,77 @@
+
+.dark-head-items{
+    padding: 1rem;
+}
+.dark-head-items a{
+    text-decoration: none;
+    color: white;
+}
+.forklift-logo{
+    font-weight: 700;
+    color: black;
+    font-size: 14px;
+}
+body {
+
+    background: #F5F5F5 !important;
+}
+.bold-20{
+    font-weight: 600;
+    font-size:x-large;
+}
+#chart > div > div{
+    top: auto !important;
+}
+.bold-40{
+    font-weight: 500;
+}.hours{
+    font-size: small;
+    font-weight: normal;
+}
+/* .card-sides{
+    border: 0.5px solid #F0F0F0 ; box-shadow: 0px 2px 10px rgba(80, 80, 80, 0.25); border-radius: 20px;
+} */
+.greater-90{
+    color: #FF0000;
+font-weight: 500;
+font-size: 16px;
+display: inline-block;
+/* line-height: 15px; */
+width: 100%;
+}.spa-num{
+    font-weight: 500;
+font-size: 32px;
+color: #FF0000;
+display: inline-block;
+width: 100%;
+}.spa-num-blue{
+    font-weight: 500;
+font-size: 32px;
+color: #389CFF;
+display: inline-block;
+width: 100%;
+}.spa-third{
+    font-style: normal;
+font-weight: 400;
+font-size: 18px;
+display: inline-block;
+width: 100%;
+
+}.expire-20::before{
+    content: '';
+    position: absolute;
+    border: 1px dashed;
+    width: 0%;
+    left: 0;
+    height: 100%;
+}
+.fw-600{
+    font-weight: 600;
+    color: black;
+}
+
+@media (min-width: 992px) { 
+    .card-ins{
+        min-height:150px;
+    } 
+}
