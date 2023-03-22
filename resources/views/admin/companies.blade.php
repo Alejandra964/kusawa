@@ -47,7 +47,7 @@
                 <div class="card-header flex-wrap border-0 pt-6 pb-0">
                     <div class="card-title">
                         <h3 class="card-label">Companies
-                            <span class="d-block text-muted pt-2 font-size-sm">Companies made easy</span>
+                            {{-- <span class="d-block text-muted pt-2 font-size-sm">Companies made easy</span> --}}
                         </h3>
                     </div>
                     <div class="card-toolbar">
@@ -77,6 +77,55 @@
                 <!--end::Header-->
                 <!--begin::Body-->
                 <div class="card-body " style="overflow: auto;">
+
+
+
+
+
+
+                    <div class="row">
+                        <div class="col-xl-4">
+                            <!--begin::Stats Widget 13-->
+                            <a href="#"
+                                class="card card-custom  card-stretch gutter-b"
+                                style="background: #6384b3">
+                                <!--begin::Body-->
+                                <div class="card-body">
+                                    <span class="svg-icon svg-icon-2x svg-icon-white">
+                                        <!--begin::Svg Icon | path:assets/media/svg/icons/Communication/Group.svg-->
+                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                            xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px"
+                                            viewBox="0 0 24 24" version="1.1">
+                                            <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                                <polygon points="0 0 24 0 24 24 0 24"></polygon>
+                                                <path
+                                                    d="M18,14 C16.3431458,14 15,12.6568542 15,11 C15,9.34314575 16.3431458,8 18,8 C19.6568542,8 21,9.34314575 21,11 C21,12.6568542 19.6568542,14 18,14 Z M9,11 C6.790861,11 5,9.209139 5,7 C5,4.790861 6.790861,3 9,3 C11.209139,3 13,4.790861 13,7 C13,9.209139 11.209139,11 9,11 Z"
+                                                    fill="#000000" fill-rule="nonzero" opacity="0.3"></path>
+                                                <path
+                                                    d="M17.6011961,15.0006174 C21.0077043,15.0378534 23.7891749,16.7601418 23.9984937,20.4 C24.0069246,20.5466056 23.9984937,21 23.4559499,21 L19.6,21 C19.6,18.7490654 18.8562935,16.6718327 17.6011961,15.0006174 Z M0.00065168429,20.1992055 C0.388258525,15.4265159 4.26191235,13 8.98334134,13 C13.7712164,13 17.7048837,15.2931929 17.9979143,20.2 C18.0095879,20.3954741 17.9979143,21 17.2466999,21 C13.541124,21 8.03472472,21 0.727502227,21 C0.476712155,21 -0.0204617505,20.45918 0.00065168429,20.1992055 Z"
+                                                    fill="#000000" fill-rule="nonzero"></path>
+                                            </g>
+                                        </svg>
+                                        <!--end::Svg Icon-->
+                                    </span>
+                                    <div class="text-inverse-danger font-weight-bolder font-size-h5 mb-2 mt-5">
+                                        {{ $totalCompanies }}</div>
+                                    <div class="font-weight-bold text-inverse-danger font-size-sm">Total Companies
+                                    </div>
+                                </div>
+                                <!--end::Body-->
+                            </a>
+                            <!--end::Stats Widget 13-->
+                        </div>
+
+                    </div>
+
+
+
+
+
+
+
                     <!--begin: Datatable-->
                     <table class="table table-separate table-head-custom table-checkable" id="users_datatable">
 
@@ -106,7 +155,8 @@
                 </button>
             </div>
             <div class="modal-body">
-                <form class="form" action="{{ url('admin/register/company') }}" method="POST" enctype="multipart/form-data">
+                <form class="form" action="{{ url('admin/register/company') }}" method="POST"
+                    enctype="multipart/form-data">
                     @csrf
                     <div class="card-body">
                         <div class="form-group">
@@ -119,7 +169,7 @@
                             <input type="email" name="email" class="form-control form-control-solid" required
                                 placeholder="Enter email" />
                         </div>
-        
+
                         <div class="form-group">
                             <label>Phone:</label>
                             <input type="text" name="phone" class="form-control form-control-solid" required
@@ -127,17 +177,10 @@
                         </div>
                         <div class="form-group">
                             <label>Address:</label>
-                            <textarea name="address" id="address"
-                            class="form-control form-control-solid"  required
-                            placeholder="Enter Address">
+                            <textarea name="address" id="address" class="form-control form-control-solid" required
+                                placeholder="Enter Address">
                             </textarea>
                         </div>
-                        {{-- <div class="form-group">
-                            <label>Address:</label>
-                            <input type="text" name="address" class="form-control form-control-solid" required
-                            placeholder="Enter Address" />
-
-                        </div> --}}
                         <div class="form-group row">
                             <label class="col-xl-3 col-lg-3 col-form-label">Logo</label>
                             <div class="col-lg-9 col-xl-6">
@@ -196,7 +239,8 @@
                 </button>
             </div>
             <div class="modal-body">
-                <form class="form" id="editForm" action="{{ url('admin/update/company') }}" method="POST" enctype="multipart/form-data">
+                <form class="form" id="editForm" action="{{ url('admin/update/company') }}" method="POST"
+                    enctype="multipart/form-data">
                     @csrf
                     <div class="card-body">
                         <input type="hidden" name="user_id" id="user_id" />
@@ -220,15 +264,15 @@
                         </div>
                         <div class="form-group">
                             <label>Address:</label>
-                                <textarea name="address" id="address"
-                                class="form-control form-control-solid" value="Loading..." required
+                            <textarea name="address" id="address" class="form-control form-control-solid" value="Loading..." required
                                 placeholder="Loading...">
                                 </textarea>
                         </div>
                         <div class="form-group row">
                             <label class="col-xl-3 col-lg-3 col-form-label">Logo</label>
                             <div class="col-lg-9 col-xl-6">
-                                <div class="image-input image-input-outline logo" id="kt_profile_avatar1" style="background-image: url({{ asset(auth::user()->image) }})">
+                                <div class="image-input image-input-outline logo" id="kt_profile_avatar1"
+                                    style="background-image: url({{ asset(auth::user()->image) }})">
                                     <div class="image-input-wrapper"
                                         style="background-image: url({{ asset(auth::user()->image) }})">
                                     </div>
@@ -303,40 +347,40 @@
 <script>
     "use strict";
 
-// Class definition
-var KTProfile = function() {
-    // Elements
-    var avatar;
-    var offcanvas;
-    var logo;
-    // Private functions
-    var _initAside = function() {
-        // Mobile offcanvas for mobile mode
-        offcanvas = new KTOffcanvas('kt_profile_aside', {
-            overlay: true,
-            baseClass: 'offcanvas-mobile',
-            //closeBy: 'kt_user_profile_aside_close',
-            toggleBy: 'kt_subheader_mobile_toggle'
-        });
-    }
+    // Class definition
+    var KTProfile = function() {
+        // Elements
+        var avatar;
+        var offcanvas;
+        var logo;
+        // Private functions
+        var _initAside = function() {
+            // Mobile offcanvas for mobile mode
+            offcanvas = new KTOffcanvas('kt_profile_aside', {
+                overlay: true,
+                baseClass: 'offcanvas-mobile',
+                //closeBy: 'kt_user_profile_aside_close',
+                toggleBy: 'kt_subheader_mobile_toggle'
+            });
+        }
 
-    var _initForm = function() {
-        avatar = new KTImageInput('kt_profile_avatar');
-        logo = new KTImageInput('kt_profile_avatar1');
-    }
+        var _initForm = function() {
+            avatar = new KTImageInput('kt_profile_avatar');
+            logo = new KTImageInput('kt_profile_avatar1');
+        }
 
-    return {
-        // public functions
-        init: function() {
-            _initAside();
-            _initForm();
-                }
-            };
-        }();
+        return {
+            // public functions
+            init: function() {
+                _initAside();
+                _initForm();
+            }
+        };
+    }();
 
-        jQuery(document).ready(function() {
-            KTProfile.init();
-        });
+    jQuery(document).ready(function() {
+        KTProfile.init();
+    });
     $("#companies_menu").addClass("menu-item-active");
 
     $(document).on('click', '.edit-user', function() {
@@ -356,10 +400,11 @@ var KTProfile = function() {
                 $("#phone").val(data.contact_no)
                 $("#address").val(data.address)
                 // console.log(data.logo);
-                $(".logo").css('background-image', 'url(' + '/assets/media/company-profile-images'+'/' + data.logo+ ')');
+                $(".logo").css('background-image', 'url(' + '/assets/media/company-profile-images' +
+                    '/' + data.logo + ')');
             }
         });
-  
+
     });
     $(document).on('click', '.delete-user', function() {
         let user = $(this).attr('user_id');
@@ -389,11 +434,11 @@ var KTProfile = function() {
                 render: function(data, type, row, meta) {
                     return meta.row + meta.settings._iDisplayStart + 1;
                 }
-            },{
+            }, {
                 data: 'logo',
                 title: 'Logo'
 
-            },  {
+            }, {
                 data: 'name',
                 title: 'Name'
             }, {
@@ -418,14 +463,23 @@ var KTProfile = function() {
                     html += '<div class="row">'
                     html += '<a href="javascript:;" user_id=' + data +
                         ' class="edit-user btn btn-sm btn-clean btn-icon mr-2" title="Edit details">	                            <span class="svg-icon svg-icon-md">	                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">	                                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">	                                        <rect x="0" y="0" width="24" height="24"></rect>	                                        <path d="M8,17.9148182 L8,5.96685884 C8,5.56391781 8.16211443,5.17792052 8.44982609,4.89581508 L10.965708,2.42895648 C11.5426798,1.86322723 12.4640974,1.85620921 13.0496196,2.41308426 L15.5337377,4.77566479 C15.8314604,5.0588212 16,5.45170806 16,5.86258077 L16,17.9148182 C16,18.7432453 15.3284271,19.4148182 14.5,19.4148182 L9.5,19.4148182 C8.67157288,19.4148182 8,18.7432453 8,17.9148182 Z" fill="#000000" fill-rule="nonzero" transform="translate(12.000000, 10.707409) rotate(-135.000000) translate(-12.000000, -10.707409) "></path>	                                        <rect fill="#000000" opacity="0.3" x="5" y="20" width="15" height="2" rx="1"></rect>	                                    </g>	                                </svg>	                            </span></a>'
-                        // console.log(row.blocked);
-                        
+                    // console.log(row.blocked);
+
                     if (row.blocked == 1) {
-                        html += ' &nbsp;<a class="switch switch-sm switch-danger" title="blocked" user_id="'+ data +'" href="javascript:;" > <label> <input class="block-customer" type="checkbox" checked="checked" name="status" /> <span></span> </label> </a> '
-                    }else{
-                        html += ' &nbsp;<a  user_id="'+ data +'" title="un-blocked" class="switch switch-sm " href="javascript:;" > <label> <input class="block-customer" type="checkbox"   name="status" /> <span></span> </label> </a>'
+                        html +=
+                            ' &nbsp;<a class="switch switch-sm switch-danger" title="blocked" user_id="' +
+                            data +
+                            '" href="javascript:;" > <label> <input class="block-customer" type="checkbox" checked="checked" name="status" /> <span></span> </label> </a> '
+                    } else {
+                        html += ' &nbsp;<a  user_id="' + data +
+                            '" title="un-blocked" class="switch switch-sm " href="javascript:;" > <label> <input class="block-customer" type="checkbox"   name="status" /> <span></span> </label> </a>'
                     }
-                    html += '</div>'
+
+
+                    let url = "{{url('admin/company/overview')}}" + "/" + data;
+                    html += '<a href="' + url +'" class="btn btn-sm btn-clean btn-icon" title="View Orders"><span class="svg-icon svg-icon-primary svg-icon-2x"><!--begin::Svg Icon | path:C:\wamp64\www\keenthemes\themes\metronic\theme\html\demo1\dist/../src/media/svg/icons\General\Visible.svg--><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1"> <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">        <rect x="0" y="0" width="24" height="24"/>        <path d="M3,12 C3,12 5.45454545,6 12,6 C16.9090909,6 21,12 21,12 C21,12 16.9090909,18 12,18 C5.45454545,18 3,12 3,12 Z" fill="#000000" fill-rule="nonzero" opacity="0.3"/>        <path d="M12,15 C10.3431458,15 9,13.6568542 9,12 C9,10.3431458 10.3431458,9 12,9 C13.6568542,9 15,10.3431458 15,12 C15,13.6568542 13.6568542,15 12,15 Z" fill="#000000" opacity="0.3"/>    </g></svg><!--end::Svg Icon--></span> </a>'
+                   
+                    html += '</div>' 
                     return html;
                 }
             }],
@@ -482,30 +536,32 @@ var KTProfile = function() {
             ],
 
         });
-        $(document).on('change','.switch', function() {
+        $(document).on('change', '.switch', function() {
             var id = $(this).attr('user_id');
             console.log($(this).find('[class*="block-customer"]'))
-            if ($(this).find('[class*="block-customer"]').is(':checked')){
+            if ($(this).find('[class*="block-customer"]').is(':checked')) {
                 console.log("Add")
                 $(this).attr('title', 'blocked')
 
                 $(this).addClass('switch-danger')
-            }else{
+            } else {
                 console.log("Remove")
                 $(this).removeClass('switch-danger')
                 $(this).attr('title', 'un-blocked')
             }
-           $.ajax({
-            type:"put",
-            data: { _token : '{{ csrf_token() }}' },
-            url:"{{url('/admin/company-status')}}"+"/"+id,
-            success:function(response){
-                toastr.success(response)
-            },
-            error:function(err){
-                console.log(err);
-            }
+            $.ajax({
+                type: "put",
+                data: {
+                    _token: '{{ csrf_token() }}'
+                },
+                url: "{{ url('/admin/company-status') }}" + "/" + id,
+                success: function(response) {
+                    toastr.success(response)
+                },
+                error: function(err) {
+                    console.log(err);
+                }
+            })
         })
-    })
     });
 </script>

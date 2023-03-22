@@ -1,0 +1,485 @@
+@include('admin.includes.sidebar')
+@include('admin.includes.header')
+<!--begin::Content-->
+<div class="content d-flex flex-column flex-column-fluid" id="kt_content">
+    <!--begin::Subheader-->
+    <div class="subheader py-2 py-lg-4 subheader-solid" id="kt_subheader">
+        <div class="container-fluid d-flex align-items-center justify-content-between flex-wrap flex-sm-nowrap">
+            <!--begin::Info-->
+            <div class="d-flex align-items-center flex-wrap mr-2">
+                <!--begin::Page Title-->
+                <h5 class="text-dark font-weight-bold mt-2 mb-2 mr-5">Companies</h5>
+                <!--end::Page Title-->
+                <!--begin::Actions-->
+                <div class="subheader-separator subheader-separator-ver mt-2 mb-2 mr-4 bg-gray-200"></div>
+                {{-- <span class="text-muted font-weight-bold mr-4">#XRS-45670</span>
+                <a href="#" class="btn btn-light-warning font-weight-bolder btn-sm">Add New</a> --}}
+                <!--end::Actions-->
+            </div>
+            <!--end::Info-->
+        </div>
+    </div>
+    <!--end::Subheader-->
+    <!--begin::Entry-->
+    <div class="d-flex flex-column-fluid">
+        <!--begin::Container-->
+        <div class="container">
+            <!--begin::Dashboard-->
+            <div class="card card-custom">
+                <!--begin::Header-->
+                @if (session('success'))
+                    <div class="alert alert-success m-2">
+                        {{ session('success') }}
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                @endif
+
+                @if (session('error'))
+                    <div class="alert alert-danger m-2">
+                        {{ session('error') }}
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                @endif
+                <div class="card-header flex-wrap border-0 pt-6 pb-0">
+                    <div class="card-title">
+                        <h3 class="card-label">Warehouses
+                            {{-- <span class="d-block text-muted pt-2 font-size-sm">Warehouse management made easy</span> --}}
+                        </h3>
+                    </div>
+                    <div class="card-toolbar">
+                        <!--begin::Button-->
+
+                        <button id="add-warehouse" data-toggle="modal" data-target="#warehouseAddModal"
+                            class="btn btn-primary font-weight-bolder">
+                            <span class="svg-icon svg-icon-md">
+                                <!--begin::Svg Icon | path:assets/media/svg/icons/Design/Flatten.svg-->
+                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                                    width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
+                                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                        <rect x="0" y="0" width="24" height="24"></rect>
+                                        <circle fill="#000000" cx="9" cy="15" r="6"></circle>
+                                        <path
+                                            d="M8.8012943,7.00241953 C9.83837775,5.20768121 11.7781543,4 14,4 C17.3137085,4 20,6.6862915 20,10 C20,12.2218457 18.7923188,14.1616223 16.9975805,15.1987057 C16.9991904,15.1326658 17,15.0664274 17,15 C17,10.581722 13.418278,7 9,7 C8.93357256,7 8.86733422,7.00080962 8.8012943,7.00241953 Z"
+                                            fill="#000000" opacity="0.3"></path>
+                                    </g>
+                                </svg>
+                                <!--end::Svg Icon-->
+                            </span>Add New
+                        </button>
+
+                        <!--end::Button-->
+                    </div>
+                </div>
+                <!--end::Header-->
+                <!--begin::Body-->
+                <div class="card-body " style="overflow: auto;">
+
+
+                    <div class="row">
+                        <div class="col-xl-4">
+                            <!--begin::Stats Widget 13-->
+                            <a href="#"
+                                class="card card-custom  card-stretch gutter-b"
+                                style="background: #6384b3">
+                                <!--begin::Body-->
+                                <div class="card-body">
+                                    <span class="svg-icon svg-icon-2x svg-icon-white">
+                                        <!--begin::Svg Icon | path:assets/media/svg/icons/Communication/Group.svg-->
+                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                            xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px"
+                                            viewBox="0 0 24 24" version="1.1">
+                                            <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                                <polygon points="0 0 24 0 24 24 0 24"></polygon>
+                                                <path
+                                                    d="M18,14 C16.3431458,14 15,12.6568542 15,11 C15,9.34314575 16.3431458,8 18,8 C19.6568542,8 21,9.34314575 21,11 C21,12.6568542 19.6568542,14 18,14 Z M9,11 C6.790861,11 5,9.209139 5,7 C5,4.790861 6.790861,3 9,3 C11.209139,3 13,4.790861 13,7 C13,9.209139 11.209139,11 9,11 Z"
+                                                    fill="#000000" fill-rule="nonzero" opacity="0.3"></path>
+                                                <path
+                                                    d="M17.6011961,15.0006174 C21.0077043,15.0378534 23.7891749,16.7601418 23.9984937,20.4 C24.0069246,20.5466056 23.9984937,21 23.4559499,21 L19.6,21 C19.6,18.7490654 18.8562935,16.6718327 17.6011961,15.0006174 Z M0.00065168429,20.1992055 C0.388258525,15.4265159 4.26191235,13 8.98334134,13 C13.7712164,13 17.7048837,15.2931929 17.9979143,20.2 C18.0095879,20.3954741 17.9979143,21 17.2466999,21 C13.541124,21 8.03472472,21 0.727502227,21 C0.476712155,21 -0.0204617505,20.45918 0.00065168429,20.1992055 Z"
+                                                    fill="#000000" fill-rule="nonzero"></path>
+                                            </g>
+                                        </svg>
+                                        <!--end::Svg Icon-->
+                                    </span>
+                                    <div class="text-inverse-danger font-weight-bolder font-size-h5 mb-2 mt-5">
+                                        {{ $totalWarehouses }}</div>
+                                    <div class="font-weight-bold text-inverse-danger font-size-sm">Total Warehouses
+                                    </div>
+                                </div>
+                                <!--end::Body-->
+                            </a>
+                            <!--end::Stats Widget 13-->
+                        </div>
+                    </div>
+
+
+                    <!--begin: Datatable-->
+                    <table class="table table-separate table-head-custom table-checkable" id="warehouse_datatable">
+
+                    </table>
+                    <!--end: Datatable-->
+                </div>
+                <!--end::Body-->
+            </div>
+
+
+            <!--end::Dashboard-->
+        </div>
+        <!--end::Container-->
+    </div>
+    <!--end::Entry-->
+</div>
+
+<!-- Modal-->
+<div class="modal fade" id="warehouseAddModal" tabindex="-1" role="dialog" aria-labelledby="warehouseAddModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="warehouseAddModalLabel">Add </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <i aria-hidden="true" class="ki ki-close"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form class="form" id="addForm" action="{{ url('admin/create/warehouse') }}" method="POST">
+                    @csrf
+                    <div class="card-body">
+                        <label>Company:</label>
+                        <select class="form-control form-control-solid" id="selectCompany" name="company_id"
+                            required>
+                            <option hidden value="">--Select Company--</option>
+                            @foreach ($companies as $key => $value)
+                                <option value="{{ $value->id }}">{{ $value->name }}</option>
+                            @endforeach
+                        </select>
+                        <div class="form-group">
+                            <label>Warehouse Name:</label>
+                            <input type="text" name="name" id="warehouseName"
+                                class="form-control form-control-solid" required placeholder="Enter full name" />
+                        </div>
+
+                        <div class="form-group">
+                            <label>Geofence:</label>
+                            <span class="btn btn-sm btn-danger" id="geo_reset" style="float:right">Reset Map</span>
+                        </div>
+
+                        <div id="map" style="height: 470px;"></div>
+
+
+                    </div>
+                    <div class="card-footer">
+                        <input type="hidden" name="geofence" id="geofence_area">
+                        <input type="hidden" name="warehouse_id" id="warehouse_id">
+                        <input type="hidden" name="geofence_id" id="geofence_id">
+                        <button type="button" id="form_submit" class="btn btn-primary mr-2">Submit</button>
+                        <button type="reset" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    </div>
+                </form>
+            </div>
+            {{-- <div class="modal-footer">
+                <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary font-weight-bold">Save changes</button>
+            </div> --}}
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="warehouseDeleteModal" tabindex="-1" role="dialog"
+    aria-labelledby="warehouseDeleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="warehouseDeleteModalLabel">Delete Warehouse</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <i aria-hidden="true" class="ki ki-close"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure to delete this warehouse ? </p>
+            </div>
+            <div class="modal-footer">
+                <a id="deleteUrl" class="btn btn-primary font-weight-bold">Yes</a>
+                <button type="button" class="btn btn-light-primary font-weight-bold"
+                    data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!--end::Content-->
+@include('admin.includes.footer')
+
+<script src="{{ asset('/assets/plugins/custom/datatables/datatables.bundle.js?v=7.0.5') }}"></script>
+{{-- <script src="{{ asset('/assets/js/pages/crud/datatables/basic/paginations.js?v=7.0.5') }}"></script> --}}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.8.0/dist/leaflet.css"
+    integrity="sha512-hoalWLoI8r4UszCkZ5kL8vayOGVae1oxXe/2A4AO6J9+580uKHDO3JdHb7NzwwzK5xr/Fs0W40kiNHxM9vyTtQ=="
+    crossorigin="" />
+<script src="https://unpkg.com/leaflet@1.8.0/dist/leaflet.js"
+    integrity="sha512-BB3hKbKWOc9Ez/TAwyWxNXeoV9c1v6FIeYiBieIWkpLjauysF18NzgR1MBNBXf8/KABdlkX68nAhlwcDFLGPCQ=="
+    crossorigin=""></script>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.css">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.js"></script>
+<script>
+    $("#warehouses_menu").addClass("menu-item-active");
+
+
+    var leaflet = L.map('map', {
+        center: [45.521743896993634, -74.18518066406251],
+        zoom: 9,
+        fullscreenControl: true,
+    })
+
+    var leafletTitleLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    }).addTo(leaflet);
+    var Stadia_AlidadeSmoothDark = L.tileLayer(
+        'https://tiles.stadiamaps.com/tiles/alidade_smooth_dark/{z}/{x}/{y}{r}.png?api_key=d289f31a-a71d-4025-9b8d-c4716090f011', {
+            // 'Stadia-Auth':'d289f31a-a71d-4025-9b8d-c4716090f011',
+            attribution: '© <a href="https://stadiamaps.com/">Stadia Maps</a>, © <a href="https://openmaptiles.org/">OpenMapTiles</a> © <a href="http://openstreetmap.org">OpenStreetMap</a> contributors'
+        });
+    var osm = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"),
+        mqi = L.tileLayer("https://{s}.mqcdn.com/tiles/1.0.0/sat/{z}/{x}/{y}.png", {
+            subdomains: ['otile1', 'otile2', 'otile3', 'otile4']
+        });
+
+
+
+    var googleStreets = L.tileLayer('https://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+        maxZoom: 20,
+        subdomains: ['mt0', 'mt1', 'mt2', 'mt3']
+    });
+    // set custom SVG icon marker
+    var googleHybrid = L.tileLayer('https://{s}.google.com/vt/lyrs=s,h&x={x}&y={y}&z={z}', {
+        maxZoom: 20,
+        subdomains: ['mt0', 'mt1', 'mt2', 'mt3']
+    });
+    var googleSat = L.tileLayer('https://{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', {
+        maxZoom: 20,
+        subdomains: ['mt0', 'mt1', 'mt2', 'mt3']
+    });
+    var googleTerrain = L.tileLayer('https://{s}.google.com/vt/lyrs=p&x={x}&y={y}&z={z}', {
+        maxZoom: 20,
+        subdomains: ['mt0', 'mt1', 'mt2', 'mt3']
+    });
+    var baseMaps = {
+        "Street View": googleStreets,
+        "Open Hybrid View": googleHybrid,
+        "Google View": googleSat,
+        "Terrain View": googleTerrain,
+        "Dark Mode": Stadia_AlidadeSmoothDark
+    };
+    L.control.layers(baseMaps).addTo(leaflet);
+
+    var lat, lng;
+    var latlngs = [];
+    var selectedLatLong = '';
+    var rad, markers = [];
+    var polygon, polyline;
+    var mp;
+
+    $("#warehouseAddModal").on('shown.bs.modal', function(e) {
+        leaflet.invalidateSize();
+    });
+    $(document).on('click', '#add-warehouse', function() {
+        $("#warehouseAddModalLabel").html("Add Warehouse")
+        $("#addForm").attr('action', "{{ url('/admin/create/warehouse') }}")
+    });
+    $(document).on('click', '.edit-warehouse', function() {
+        let warehouse_id = $(this).attr('warehouse_id');
+        $.ajax({
+            url: "{{ url('admin/get/warehouse') }}" + "/" + warehouse_id,
+            method: "GET",
+            beforeSend: function() {
+                $("#warehouseAddModalLabel").html("Edit Warehouse")
+                $("#addForm").attr('action', "{{ url('/admin/update/warehouse') }}")
+                $("#warehouseAddModal").modal('show');
+            },
+            success: function(data) {
+                $("#warehouseName").val(data.name)
+                $("#selectCompany").val(data.company_id)
+                $("#warehouse_id").val(data.id)
+                $("#geofence_id").val(data.geofence_id)
+                $("#geofence_area").val(data.geofence)
+                selectedLatLong += "POLYGON(("
+
+                for (let i = 0; i < data.latLongs.length; i++) {
+                    selectedLatLong += data.latLongs[i][0] + ' ' + data.latLongs[i][1] + ', ';
+
+                    let latlng = L.latLng(data.latLongs[i][0], data.latLongs[i][1]);
+                    leaflet.fire('click', {
+                        latlng: latlng
+                    });
+
+                }
+            }
+        });
+
+    });
+
+
+    leaflet.on("click", function(e) {
+        leaflet.eachLayer(function(layer) {
+            if (layer == polygon)
+                leaflet.removeLayer(polygon);
+        });
+
+        if (selectedLatLong == '') {
+            selectedLatLong += "POLYGON(("
+        }
+
+
+        mp = new L.Marker([e.latlng.lat, e.latlng.lng]).addTo(leaflet);
+        markers.push(mp);
+        latlngs.push([e.latlng.lat, e.latlng.lng]);
+        selectedLatLong += e.latlng.lat + ' ' + e.latlng.lng + ', ';
+        polygon = new L.polygon(latlngs, {
+            color: 'red'
+            // .addTo(leaflet);
+        }).addTo(leaflet);
+
+        $("#geofence_area").val(selectedLatLong.substring(0, selectedLatLong.length - 2) + "))");
+
+        console.log(selectedLatLong);
+
+    });
+
+
+    $("#form_submit").click(function() {
+        if ($("#selectCompany").val() == '' || $("#warehouseName").val() == '') {
+            sweetAlert("Error", "All the feild are mandatory to fill", "error");
+        } else if ($("#geofence_area").val() == '') {
+            sweetAlert("Error", "Please create a geofence on map", "error");
+        } else {
+            $("#addForm").submit()
+        }
+    });
+
+    $("#geo_reset").click(function() {
+        $("#geofence_area").val('');
+        selectedLatLong = '';
+        latlngs = [];
+        leaflet.eachLayer(function(layer) {
+            leaflet.removeLayer(layer);
+        });
+        leafletTitleLayer.addTo(leaflet);
+
+
+    });
+
+
+    $(document).on('click', '.delete-warehouse', function() {
+        let warehouse_id = $(this).attr('warehouse_id');
+        $("#deleteUrl").attr('href', "{{ url('admin/warehouse/delete') }}" + "/" + warehouse_id);
+        $("#warehouseDeleteModal").modal('show');
+    });
+    $(document).ready(function() {
+        var table = $('#warehouse_datatable').DataTable({
+            paging: true,
+            // pageLength : parseInt(vv),
+            responsive: false,
+            processing: false,
+            serverSide: false,
+
+            ajax: {
+                url: "{{ url('/admin/warehouses') }}"
+            },
+
+            columns: [{
+                "data": "id",
+                "title": "#",
+                render: function(data, type, row, meta) {
+                    return meta.row + meta.settings._iDisplayStart + 1;
+                }
+            }, {
+                data: 'name',
+                title: 'Name'
+            }, {
+                data: 'Comapny',
+                title: 'Company',
+                render: function(data, type, row) {
+                    if (row.company == null) {
+                        return "<span class='text-danger'>Not Assigned</span>"
+                    } else {
+                        return row.company.name
+                    }
+                }
+
+            }, {
+                data: "id",
+                title: "Action",
+                width: 150,
+                render: function(data, type, row) {
+                    let permission_icon =
+                        '{{ asset('/assets/media/svg/icons/Communication/Shield-user.svg') }}'
+                    let html = ''
+                    html += '<div class="row">'
+                    html += '<a href="javascript:;" warehouse_id=' + data +
+                        ' class="edit-warehouse btn btn-sm btn-clean btn-icon mr-2" title="Edit details">	                            <span class="svg-icon svg-icon-md">	                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">	                                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">	                                        <rect x="0" y="0" width="24" height="24"></rect>	                                        <path d="M8,17.9148182 L8,5.96685884 C8,5.56391781 8.16211443,5.17792052 8.44982609,4.89581508 L10.965708,2.42895648 C11.5426798,1.86322723 12.4640974,1.85620921 13.0496196,2.41308426 L15.5337377,4.77566479 C15.8314604,5.0588212 16,5.45170806 16,5.86258077 L16,17.9148182 C16,18.7432453 15.3284271,19.4148182 14.5,19.4148182 L9.5,19.4148182 C8.67157288,19.4148182 8,18.7432453 8,17.9148182 Z" fill="#000000" fill-rule="nonzero" transform="translate(12.000000, 10.707409) rotate(-135.000000) translate(-12.000000, -10.707409) "></path>	                                        <rect fill="#000000" opacity="0.3" x="5" y="20" width="15" height="2" rx="1"></rect>	                                    </g>	                                </svg>	                            </span>	                        </a>'
+                    html += '&nbsp;<a href="javascript:;" warehouse_id=' + data +
+                        ' class="delete-warehouse btn btn-sm btn-clean btn-icon" title="Delete">	                            <span class="svg-icon svg-icon-md">	                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">	                                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">	                                        <rect x="0" y="0" width="24" height="24"></rect>	                                        <path d="M6,8 L6,20.5 C6,21.3284271 6.67157288,22 7.5,22 L16.5,22 C17.3284271,22 18,21.3284271 18,20.5 L18,8 L6,8 Z" fill="#000000" fill-rule="nonzero"></path>	                                        <path d="M14,4.5 L14,4 C14,3.44771525 13.5522847,3 13,3 L11,3 C10.4477153,3 10,3.44771525 10,4 L10,4.5 L5.5,4.5 C5.22385763,4.5 5,4.72385763 5,5 L5,5.5 C5,5.77614237 5.22385763,6 5.5,6 L18.5,6 C18.7761424,6 19,5.77614237 19,5.5 L19,5 C19,4.72385763 18.7761424,4.5 18.5,4.5 L14,4.5 Z" fill="#000000" opacity="0.3"></path>	                                    </g>	                                </svg>	                            </span>	                        </a>'
+
+                    html += '</div>'
+                    return html;
+                }
+            }],
+
+            "autoWidth": false,
+
+            "lengthMenu": [
+                [10, 25, 50, -1],
+                [10, 25, 50, "All"]
+            ],
+            dom: 'Bfrtip',
+            buttons: [{
+                    extend: 'pdfHtml5',
+                    text: 'Export PDF',
+                    title: $('h3').text(),
+                    orientation: 'landscape',
+                    pageSize: 'LEGAL',
+                    exportOptions: {
+                        columns: ':visible:not(:last-child)'
+                    },
+                    customize: function(doc) {
+                        doc.content[1].table.widths = Array(doc.content[1].table.body[0]
+                            .length + 1).join('*').split('');
+                        doc.defaultStyle.alignment = 'center';
+                        doc.styles.tableHeader.alignment = 'center';
+
+                    },
+
+                }, {
+                    extend: 'print',
+                    text: 'Print PDF',
+                    title: $('h3').text(),
+                    // pageSize: 'LEGAL',
+                    exportOptions: {
+                        columns: ':visible:not(:last-child)',
+                    },
+                }, {
+                    extend: 'excel',
+                    text: window.csvButtonTrans,
+                    title: $('h3').text(),
+                    exportOptions: {
+                        columns: ':visible:not(:last-child)'
+                    }
+                },
+                {
+                    extend: 'copy',
+                    text: window.csvButtonTrans,
+                    title: $('h3').text(),
+                    exportOptions: {
+                        columns: ':visible:not(:last-child)'
+                    }
+                }
+
+            ],
+
+        });
+    });
+</script>
