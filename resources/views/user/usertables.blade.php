@@ -1,103 +1,12 @@
 
 @include('user/includes.sidebar')
 @include('user/includes.header')
-<style>
-     th.th-lg{
- padding: 10px 5px !important;
- text-align: center;
- background: #389CFF !important;
- color: white;
- width: 350px !important;
 
-}
-th.th-lg > div{
-    width: 100px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-th.th-lg span{
-    font-size: smaller;
-}
- .table-bordered td{
-  padding: 1rem .25rem;
-}
-.card-header{
-    padding: 15px 20px;
- /* text-align: center; */
- background: #389CFF !important;
- color: white;
-}
-
-
-.scroll-inner::-webkit-scrollbar-track
-{
-	-webkit-box-shadow: inset 0 0 6px rgba(0,0,0,0.3);
-	border-radius: 10px;
-	background-color: #ffff;
-}
-.three-tabs > p{
-  margin: 0.15rem;
-}
-.three-tabs > span > svg{
-  margin-right: 0.15rem;
-}
-.three-tabs > span{
-  display: flex;
-  /* justify-content: space-evenly; */
-}
-.scroll-inner::-webkit-scrollbar
-{
-	width: 8px;
-  height: 8px;
-	background-color: #fff;
-}
-
-.scroll-inner::-webkit-scrollbar-thumb
-{
-	border-radius: 10px;
-	-webkit-box-shadow: inset 0 0 6px rgba(0,0,0,.3);
-	background-color: #389CFF;
-}
-
-.sec-header{
-  background-color: #ffffff;
-  box-shadow: 0px 0px 40px 0px rgba(82, 63, 105, 0.1);
-  display: flex;
-    -webkit-box-pack: justify;
-    -ms-flex-pack: justify;
-    justify-content: space-between;
-    height: 65px;
-    position: relative;
-    z-index: 2;
-}
-</style>
-{{-- <div class="table-pagination">
-  <nav aria-label="Table navigation">
-    <ul class="pagination justify-content-end">
-      <li class="page-item disabled">
-        <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Previous</a>
-      </li>
-      <li class="page-item active" aria-current="page">
-        <a class="page-link" href="#">1</a>
-      </li>
-      <li class="page-item">
-        <a class="page-link" href="#">2</a>
-      </li>
-      <li class="page-item">
-        <a class="page-link" href="#">3</a>
-      </li>
-      <li class="page-item">
-        <a class="page-link" href="#">Next</a>
-      </li>
-    </ul>
-  </nav>
-</div> --}}
 <div class="sec-header">
   <!--begin::Container-->
-  <div class="container-fluid d-flex align-items-stretch justify-content-between">
+  <div class="container-fluid row d-flex align-items-stretch justify-content-between">
       <!--begin::Header Menu Wrapper-->
-      <div class=" " id="kt_header_menu_wrapper">
+      <div class="col-md-9" id="kt_header_menu_wrapper">
           <!--begin::Header Menu-->
           <div id="kt_header_menu" class="d-flex h-100 align-items-center">
               <!--begin::Header Nav-->
@@ -146,25 +55,25 @@ th.th-lg span{
       </div>
       <!--end::Header Menu Wrapper-->
       <!--begin::Topbar-->
-      <div class="topbar row align-items-center" >
+      <div class="nav col-md-3 align-items-center" >
           <!-- Right navbar links -->
           {{-- <ul class="navbar-nav ml-auto">
               <!-- Navbar Search -->
               <li class="nav-item"> --}}
-                <div class="col-6">
-                  <a class="topbar-item m-auto" data-widget="fullscreen" href="#" role="button">
+                <div class="col-6 text-end">
+                  <a class="nav-item m-auto" href="#" role="button">
                     10 of 129
                   </a>
                 </div>
-                  <div class="col-3 p-1">
-                  <a href="" class="topbar-item"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <div class="col-3 text-end p-1">
+                  <a href="" class="nav-item"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <circle cx="20" cy="20" r="19.5" fill="white" stroke="#979797"/>
                     <path opacity="0.7" fill-rule="evenodd" clip-rule="evenodd" d="M21.59 26L23 24.5754L18.42 19.9378L23 15.3002L21.59 13.8756L15.59 19.9378L21.59 26Z" fill="#407BFF" stroke="#407BFF"/>
                     </svg>                    
                       </a>
-                  </div>
-                  <div class="col-3 p-1">
-                  <a class="topbar-item m-auto" href="#">
+                  </div> 
+                  <div class="col-3 text-first p-1">
+                  <a class="nav-item m-auto" href="#">
                     <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <circle cx="20" cy="20" r="19.5" fill="white" stroke="#979797"/>
                       <path opacity="0.7" fill-rule="evenodd" clip-rule="evenodd" d="M17.41 14L16 15.4246L20.58 20.0622L16 24.6998L17.41 26.1244L23.41 20.0622L17.41 14Z" fill="#407BFF" stroke="#407BFF"/>
