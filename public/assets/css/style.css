@@ -47,7 +47,7 @@ width: 100%;
 }.spa-num-blue{
     font-weight: 500;
 font-size: 32px;
-color: #389CFF;
+color: #1376d9;
 display: inline-block;
 width: 100%;
 }.spa-third{
@@ -72,7 +72,7 @@ width: 100%;
 th.th-lg{
     padding: 10px 5px !important;
     text-align: center;
-    background: #389CFF !important;
+    background: #1376d9 !important;
     color: white;
     width: 350px !important;
    
@@ -92,7 +92,7 @@ th.th-lg{
    .card-header{
        padding: 15px 20px;
     /* text-align: center; */
-    background: #389CFF !important;
+    background: #1376d9 !important;
     color: white;
    }
    
@@ -124,7 +124,7 @@ th.th-lg{
    {
        border-radius: 10px;
        -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,.3);
-       background-color: #389CFF;
+       background-color: #1376d9;
    }
    
    .sec-header{

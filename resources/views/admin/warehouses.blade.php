@@ -84,7 +84,7 @@
                             <!--begin::Stats Widget 13-->
                             <a href="#"
                                 class="card card-custom  card-stretch gutter-b"
-                                style="background: #6384b3">
+                                style="background: #1376d9">
                                 <!--begin::Body-->
                                 <div class="card-body">
                                     <span class="svg-icon svg-icon-2x svg-icon-white">

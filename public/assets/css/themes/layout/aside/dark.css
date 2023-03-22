@@ -8,11 +8,11 @@
       .aside .aside-menu.ps > .ps__rail-x:hover > .ps__thumb-x, .aside .aside-menu.ps > .ps__rail-x:focus > .ps__thumb-x {
         opacity: 1; }
     .aside .aside-menu.ps > .ps__rail-x > .ps__thumb-x {
-      background-color: #389CFF;
+      background-color: #1376d9;
       opacity: 1; }
       .aside .aside-menu.ps > .ps__rail-x > .ps__thumb-x:hover, .aside .aside-menu.ps > .ps__rail-x > .ps__thumb-x:focus {
         opacity: 1;
-        background-color: #389CFF; }
+        background-color: #1376d9; }
   .aside .aside-menu.ps > .ps__rail-y {
     background-color: transparent; }
     .aside .aside-menu.ps > .ps__rail-y:hover, .aside .aside-menu.ps > .ps__rail-y:focus {
@@ -21,11 +21,11 @@
       .aside .aside-menu.ps > .ps__rail-y:hover > .ps__thumb-y, .aside .aside-menu.ps > .ps__rail-y:focus > .ps__thumb-y {
         opacity: 1; }
     .aside .aside-menu.ps > .ps__rail-y > .ps__thumb-y {
-      background: #389CFF;
+      background: #1376d9;
       opacity: 1; }
       .aside .aside-menu.ps > .ps__rail-y > .ps__thumb-y:hover, .aside .aside-menu.ps > .ps__rail-y > .ps__thumb-y:focus {
         opacity: 1;
-        background: #389CFF; }
+        background: #1376d9; }
 
 .aside-menu {
   background-color: #1e1e2d ; }
