@@ -68,7 +68,7 @@
                                     </g>
                                 </svg>
                                 <!--end::Svg Icon-->
-                            </span>Register Company
+                            </span>Register Forklift
                         </button>
 
                         <!--end::Button-->

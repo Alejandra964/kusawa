@@ -30,9 +30,6 @@ Route::get('/usertable',function(){
   return view('user.usertables');
 });
 
-
-
-
 Route::group(['prefix' => 'admin', 'middleware' => ['auth']], function () {
   Route::get('dashboard', [AdminDashboardController::class, 'index']);
 
