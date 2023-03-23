@@ -192,24 +192,10 @@
                             <!--end::Stats Widget 13-->
                         </div>
 
-                    </div>
-                    <br>
-                    <div>
-                        <h3 class="card-label"> Company Users</h3>
-                    </div>
-                    <hr>
-                    <!--begin: Datatable-->
-                    <table class="table table-separate table-head-custom table-checkable" id="users_datatable">
-
-                    </table>
-                    <!--end: Datatable-->
-
-                    <br><br>
-                    <div class="row">
-                        <div class="col-xl-4">
+                        <div class="col-xl-3">
                             <!--begin::Stats Widget 13-->
                             <a href="#" class="card card-custom card-stretch gutter-b"
-                                style="background: #6384b3">
+                                style="background: #FFA800">
                                 <!--begin::Body-->
                                 <div class="card-body">
                                     <span class="svg-icon svg-icon-2x svg-icon-white">
@@ -239,25 +225,10 @@
                             <!--end::Stats Widget 13-->
                         </div>
 
-                    </div>
-
-                    <div>
-                        <h3 class="card-label"> Company Warehouses</h3>
-                    </div>
-                    <hr>
-
-
-
-                    <!--begin: Datatable-->
-                    <table class="table table-separate table-head-custom table-checkable" id="warehouse_datatable">
-                    </table>
-                    <!--end: Datatable-->
-                    <br> <br>
-                    <div class="row">
-                        <div class="col-xl-4">
+                        <div class="col-xl-3">
                             <!--begin::Stats Widget 13-->
                             <a href="#" class="card card-custom  card-stretch gutter-b "
-                                style="background: #6384b3">
+                                style="background: rgba(159,197,28,255); ">
                                 <!--begin::Body-->
                                 <div class="card-body">
                                     <span class="svg-icon svg-icon-2x svg-icon-white">
@@ -287,10 +258,140 @@
                             <!--end::Stats Widget 13-->
                         </div>
                     </div>
+                    <br>
 
-                    <div>
-                        <h3 class="card-label"> Company Forklifts</h3>
+                    <div class="navbar navbar-expand-lg navbar-light">
+                        <h3 class="card-label"> Company Users</h3>
+                        <button class="navbar-toggler" type="button" data-toggle="collapse"
+                            data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
+                            aria-label="Toggle navigation">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+                        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                            <ul class="navbar-nav">
+                                <li class="nav-item">
+                                    <button id="addUser" data-toggle="modal" data-target="#userAddModal"
+                                        class="btn btn-primary font-weight-bolder">
+                                        <span class="svg-icon svg-icon-md">
+                                            <!--begin::Svg Icon | path:assets/media/svg/icons/Design/Flatten.svg-->
+                                            <svg xmlns="http://www.w3.org/2000/svg"
+                                                xmlns:xlink="http://www.w3.org/1999/xlink" width="24px"
+                                                height="24px" viewBox="0 0 24 24" version="1.1">
+                                                <g stroke="none" stroke-width="1" fill="none"
+                                                    fill-rule="evenodd">
+                                                    <rect x="0" y="0" width="24"
+                                                        height="24"></rect>
+                                                    <circle fill="#000000" cx="9" cy="15"
+                                                        r="6"></circle>
+                                                    <path
+                                                        d="M8.8012943,7.00241953 C9.83837775,5.20768121 11.7781543,4 14,4 C17.3137085,4 20,6.6862915 20,10 C20,12.2218457 18.7923188,14.1616223 16.9975805,15.1987057 C16.9991904,15.1326658 17,15.0664274 17,15 C17,10.581722 13.418278,7 9,7 C8.93357256,7 8.86733422,7.00080962 8.8012943,7.00241953 Z"
+                                                        fill="#000000" opacity="0.3"></path>
+                                                </g>
+                                            </svg>
+                                            <!--end::Svg Icon-->
+                                        </span>Add User
+                                    </button>
+
+                                </li>
+                            </ul>
+                        </div>
                     </div>
+
+
+
+                    <hr>
+                    <!--begin: Datatable-->
+                    <table class="table table-separate table-head-custom table-checkable" id="users_datatable">
+
+                    </table>
+                    <!--end: Datatable-->
+                    <br><br>
+
+
+                    <div class="navbar navbar-expand-lg navbar-light">
+                        <h3 class="card-label"> Company Warehouses</h3>
+                        <button class="navbar-toggler" type="button" data-toggle="collapse"
+                            data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
+                            aria-label="Toggle navigation">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+                        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                            <ul class="navbar-nav">
+                                <li class="nav-item">
+                                    <button id="add-warehouse" data-toggle="modal" data-target="#warehouseAddModal"
+                                        class="btn btn-primary font-weight-bolder">
+                                        <span class="svg-icon svg-icon-md">
+                                            <!--begin::Svg Icon | path:assets/media/svg/icons/Design/Flatten.svg-->
+                                            <svg xmlns="http://www.w3.org/2000/svg"
+                                                xmlns:xlink="http://www.w3.org/1999/xlink" width="24px"
+                                                height="24px" viewBox="0 0 24 24" version="1.1">
+                                                <g stroke="none" stroke-width="1" fill="none"
+                                                    fill-rule="evenodd">
+                                                    <rect x="0" y="0" width="24"
+                                                        height="24"></rect>
+                                                    <circle fill="#000000" cx="9" cy="15"
+                                                        r="6"></circle>
+                                                    <path
+                                                        d="M8.8012943,7.00241953 C9.83837775,5.20768121 11.7781543,4 14,4 C17.3137085,4 20,6.6862915 20,10 C20,12.2218457 18.7923188,14.1616223 16.9975805,15.1987057 C16.9991904,15.1326658 17,15.0664274 17,15 C17,10.581722 13.418278,7 9,7 C8.93357256,7 8.86733422,7.00080962 8.8012943,7.00241953 Z"
+                                                        fill="#000000" opacity="0.3"></path>
+                                                </g>
+                                            </svg>
+                                            <!--end::Svg Icon-->
+                                        </span>Add Warehouse
+                                    </button>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+
+                    <hr>
+
+                    <!--begin: Datatable-->
+                    <table class="table table-separate table-head-custom table-checkable" id="warehouse_datatable">
+                    </table>
+                    <!--end: Datatable-->
+                    <br> <br>
+
+
+
+
+                    <div class="navbar navbar-expand-lg navbar-light">
+                        <h3 class="card-label"> Company Forklifts</h3>
+                        <button class="navbar-toggler" type="button" data-toggle="collapse"
+                            data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
+                            aria-label="Toggle navigation">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+                        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                            <ul class="navbar-nav">
+                                <li class="nav-item">
+                                    <button data-toggle="modal"id="forkliftAddButton"  data-target="#forkliftAddModal"
+                                        class="btn btn-primary font-weight-bolder">
+                                        <span class="svg-icon svg-icon-md">
+                                            <!--begin::Svg Icon | path:assets/media/svg/icons/Design/Flatten.svg-->
+                                            <svg xmlns="http://www.w3.org/2000/svg"
+                                                xmlns:xlink="http://www.w3.org/1999/xlink" width="24px"
+                                                height="24px" viewBox="0 0 24 24" version="1.1">
+                                                <g stroke="none" stroke-width="1" fill="none"
+                                                    fill-rule="evenodd">
+                                                    <rect x="0" y="0" width="24"
+                                                        height="24"></rect>
+                                                    <circle fill="#000000" cx="9" cy="15"
+                                                        r="6"></circle>
+                                                    <path
+                                                        d="M8.8012943,7.00241953 C9.83837775,5.20768121 11.7781543,4 14,4 C17.3137085,4 20,6.6862915 20,10 C20,12.2218457 18.7923188,14.1616223 16.9975805,15.1987057 C16.9991904,15.1326658 17,15.0664274 17,15 C17,10.581722 13.418278,7 9,7 C8.93357256,7 8.86733422,7.00080962 8.8012943,7.00241953 Z"
+                                                        fill="#000000" opacity="0.3"></path>
+                                                </g>
+                                            </svg>
+                                            <!--end::Svg Icon-->
+                                        </span>Add Forklifts
+                                    </button>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
                     <hr>
 
                     <!--begin: Datatable-->
@@ -481,7 +582,8 @@
                         </div>
                         <div class="form-group" style="display:none">
                             <label>Assign Company:</label>
-                            <select  type="hidden" class="form-control form-control-solid" id="selectWarehouse" name="company_id">
+                            <select type="hidden" class="form-control form-control-solid" id="selectWarehouse"
+                                name="company_id">
                                 <option selected value="{{ $company->id }}">{{ $company->name }}</option>
                             </select>
                         </div>
@@ -688,7 +790,7 @@
                         </div>
 
                         <div class="form-group" style="display:none">
-                            <select class="form-control form-control-solid"  type="hidden" name="company_id"
+                            <select class="form-control form-control-solid" type="hidden" name="company_id"
                                 id="forklift_company">
                                 <option selected value="{{ $company->id }}">{{ $company->name }}</option>
                             </select>
@@ -696,7 +798,8 @@
 
                         <div class="form-group">
                             <label>Assign Warehouse:</label>
-                            <select class="form-control form-control-solid" name="warehouse_id" id="warhouse_create">
+                            <select class="form-control form-control-solid" name="warehouse_id"
+                                id="warehouse_create">
                                 <option>--- Select Company First ---</option>
                             </select>
                         </div>
@@ -1227,6 +1330,32 @@
         }
     });
 
+
+
+    $("#forkliftAddButton").click(function() {
+        alert();
+        $.ajax({
+            url: "{{ url('/admin/company/') }}" + "/" + {{ $company->id }} + "/warehouses",
+            method: "GET",
+            success: function(response) {
+                var options = '';
+                if (response.length == 0 && selctedOption == null) {
+                    options += '<option> No Warehouse Available </option>';
+                } else {
+                    options += '<option value="">---Select Warehouse---</option>';
+                }
+                for (var j = 0, len = response.length; j < len; ++j) {
+                    options += '<option value="' + response[j]['id'] + '">' + response[j]['name'] +
+                        '</option>';
+                }
+                $("#warehouse_id").html(options);
+            }
+        });
+    });
+
+
+
+
     $("#geo_reset").click(function() {
         $("#geofence_area").val('');
         selectedLatLong = '';
@@ -1351,18 +1480,6 @@
     });
 
 
-
-
-
-
-
-
-
-
-
-
-
-
     $('#forklift_company').on('change', function() {
         var value = this.value;
         $.ajax({
@@ -1380,7 +1497,8 @@
                         '</option>';
                 }
 
-                $("#warhouse_create").html(options);
+                $("#warehouse_create").html(options);
+
             }
         });
     });
