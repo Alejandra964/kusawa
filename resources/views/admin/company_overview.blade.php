@@ -1665,7 +1665,7 @@
 
             }, {
                 data: 'operator_id',
-                title: 'Operator'
+                title: 'Operator',
 
             }, {
                 data: "id",
