@@ -265,7 +265,7 @@
                             <label>Assign Device:</label>
 
                             <select class="form-control form-control-solid" id="device_id" name="device_id">
-                                <option>Not Assigned</option>
+                                <option value="">Not Assigned</option>
                                 @foreach ($devices as $key => $value)
                                     <option value="{{ $value->id }}">{{ $value->name }}</option>
                                 @endforeach
@@ -494,7 +494,7 @@
             method: "GET",
             success: function(response) {
                 var options = '';
-                if (response.length == 0 && selctedOption == null) {
+                if (response.length == 0) {
                     options += '<option> No Warehouse Available </option>';
                 } else {
                     options += '<option>---Select Warehouse---</option>';
@@ -505,6 +505,28 @@
                 }
 
                 $("#warhouse_create").html(options);
+            }
+        });
+    });
+
+    $('#company_id').on('change', function() {
+        var value = this.value;
+        $.ajax({
+            url: "{{ url('admin/get/company/warehouses') }}" + "/" + value,
+            method: "GET",
+            success: function(response) {
+                var options = '';
+                if (response.length == 0) {
+                    options += '<option> No Warehouse Available </option>';
+                } else {
+                    options += '<option>---Select Warehouse---</option>';
+                }
+                for (var j = 0, len = response.length; j < len; ++j) {
+                    options += '<option value="' + response[j]['id'] + '">' + response[j]['name'] +
+                        '</option>';
+                }
+
+                $("#ware_house_id").html(options);
             }
         });
     });
@@ -523,10 +545,10 @@
 
                 $("#hidden_forklift_id").val(data['forklift'].id);
                 var options = '';
-                if (data['warehouses'].length == 0 && selctedOption == null) {
-                    options += '<option value="Not Assigned"> No Warehouse Available </option>';
+                if (data['warehouses'].length == 0) {
+                    options += '<option value=""> No Warehouse Available </option>';
                 } else {
-                    options += '<option value="Not Assigned">---Select Warehouse---</option>';
+                    options += '<option value="">---Select Warehouse---</option>';
                 }
                 for (var j = 0, len = data['warehouses'].length; j < len; ++j) {
                     options += '<option value="' + data['warehouses'][j]['id'] + '">' +
@@ -535,21 +557,23 @@
                 }
 
                 $("#ware_house_id").html(options);
-
+                
                 $("#ware_house_id").val(data['forklift'].warehouse_id)
-
+                
                 $("#make").val(data['forklift'].make)
                 $("#model").val(data['forklift'].model)
                 $("#city").val(data['forklift'].city)
-
-
-                $('#device_id').append('<option value="' + data['device'].id +
+                
+                if(data['device'] != null){
+                    $('#device_id').append('<option value="' + data['device'].id +
                     '" selected="selected">' + data['device'].name + '</option>');
+                }
+                // console.log("HELLO");
 
-
-                $("#device_id").val(data['forklift'].device_id)
-                $("#company_id").val(data['forklift'].company_id)
-
+                    
+                    $("#device_id").val(data['forklift'].device_id)
+                    $("#company_id").val(data['forklift'].company_id)
+                    
 
                 if (data['operator'] != undefined) {
                     $('#operator_id').append('<option value="' + data['operator'].id +
@@ -575,7 +599,7 @@
     $(document).on('change', '.switch', function() {
         var id = $(this).attr('forklift_id');
         $(this).is(':checked')
-        
+
         if ($(this).find('[class*="forklift-status"]').is(':checked')) {
             $(this).addClass('switch-danger')
             $(this).attr('title', 'Disabled')
@@ -667,7 +691,12 @@
 
             }, {
                 data: 'operator_id',
-                title: 'Operator'
+                title: 'Operator',
+                render: function(data, type, row) {
+                    if (data != null)
+                        return row.operator.name;
+                    return 'Not Assigned'
+                }
 
             }, {
                 data: "id",
@@ -702,7 +731,7 @@
                 [10, 25, 50, -1],
                 [10, 25, 50, "All"]
             ],
-            dom: 'Bfrtip', 
+            dom: 'Bfrtip',
             buttons: [{
                     extend: 'pdfHtml5',
                     text: 'Export PDF',

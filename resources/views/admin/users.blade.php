@@ -617,6 +617,10 @@
                 title: 'Address'
 
             }, {
+                data: 'type',
+                title: 'Type'
+
+            }, {
                 data: 'id',
                 title: 'Company',
                 render: function(data, type, row) {
