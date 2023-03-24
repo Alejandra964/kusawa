@@ -6,15 +6,18 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Services\GeofenceService;
 use App\Models\Warehouse;
+use App\Models\Forklift;
 use Yajra\DataTables\DataTables;
 use App\Models\Company;
 
 class WarehouseController extends Controller
 {
+    protected $Forklift;
     protected $GeofenceService;
-    public function __construct(GeofenceService $GeofenceService)
+    public function __construct(GeofenceService $GeofenceService, Forklift $Forklift)
     {
         $this->GeofenceService = $GeofenceService;
+        $this->Forklift = $Forklift;
     }
 
     public function index(Request $request)
@@ -44,14 +47,16 @@ class WarehouseController extends Controller
 
     public function update(Request $request)
     {
-        // dd($request->all());
         $geofence = $this->GeofenceService->updateGeofence($request);
+        //  dd($geofence);
+
         $warehouse = Warehouse::find($request->warehouse_id);
         $warehouse->name = $request->name;
         $warehouse->geofence = $geofence->area;
         $warehouse->company_id = $request->company_id;
         $warehouse->geofence_id = $geofence->id;
         if ($warehouse->save()) {
+            Forklift::where('warehouse_id' ,$request->warehouse_id)->update(["company_id" => $request->company_id]);
             return redirect('/admin/warehouses')->with('success', 'Warehouse updated successfully');
         }
         return redirect()->back()->with('error', 'Something went wrong');
@@ -65,6 +70,7 @@ class WarehouseController extends Controller
         $warehouse = Warehouse::find($id);
         $this->GeofenceService->deleteGeofence($warehouse->geofence_id);
         if ($warehouse->delete()) {
+            Forklift::where('warehouse_id' ,$id)->update(["warehouse_id" => null]);
             return redirect('/admin/warehouses')->with('success', 'Warehouse deleted successfully');
         }
         return redirect()->back()->with('error', 'Something went wrong');
