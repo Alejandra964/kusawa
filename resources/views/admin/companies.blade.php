@@ -539,7 +539,6 @@
         });
         $(document).on('change', '.switch', function() {
             var id = $(this).attr('user_id');
-            console.log($(this).find('[class*="block-customer"]'))
             if ($(this).find('[class*="block-customer"]').is(':checked')) {
                 console.log("Add")
                 $(this).attr('title', 'blocked')

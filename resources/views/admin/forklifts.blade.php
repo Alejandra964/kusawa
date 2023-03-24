@@ -131,24 +131,24 @@
                         <div class="form-group">
                             <label>{{ __('messages.make') }}</label>
                             <input type="text" name="make" class="form-control form-control-solid" required
-                                placeholder="Enter Manufacturer Company Name" />
+                                 />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.model') }}</label>
                             <input type="model" name="model" class="form-control form-control-solid" required
-                                placeholder="Enter Model Name" />
+                                />
                         </div>
 
                         <div class="form-group">
                             <label>{{ __('messages.registration_date') }}</label>
                             <input type="date" name="reg_date" class="form-control form-control-solid" required
-                                placeholder="Enter Registration Date" />
+                                />
                         </div>
 
                         <div class="form-group">
                             <label>{{ __('messages.registration') }}#</label>
                             <input type="Text" name="reg_no" class="form-control form-control-solid" required
-                                placeholder="Enter phone" />
+                                 />
                         </div>
 
                         <div class="form-group">
@@ -162,7 +162,7 @@
                         </div>
 
                         <div class="form-group">
-                            <label>>{{ __('messages.assign_warehouse') }}:</label>
+                            <label>{{ __('messages.assign_warehouse') }}:</label>
                             <select class="form-control form-control-solid" name="warehouse_id" id="warhouse_create">
                                 <option value="">--- Select Company First ---</option>
                             </select>
@@ -197,10 +197,6 @@
                     </div>
                 </form>
             </div>
-            {{-- <div class="modal-footer">
-                <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">Close</button>
-                <button type="button" class="btn btn-primary font-weight-bold">Save changes</button>
-            </div> --}}
         </div>
     </div>
 </div>
@@ -224,25 +220,25 @@
                             <label>{{ __('messages.make') }}</label>
                             <input type="text" name="make" id="make"
                                 class="form-control form-control-solid" required
-                                placeholder="Enter Manufacturer Company Name" />
+                                 />
                         </div>
                         <div class="form-group">
-                            <label>>{{ __('messages.model') }}</label>
+                            <label>{{ __('messages.model') }}</label>
                             <input type="model" name="model" id="model"
-                                class="form-control form-control-solid" required placeholder="Enter Model Name" />
+                                class="form-control form-control-solid" required />
                         </div>
 
                         <div class="form-group">
-                            <label>>{{ __('messages.registration_date') }}</label>
+                            <label>{{ __('messages.registration_date') }}</label>
                             <input type="date" name="reg_date" id="reg_date"
                                 class="form-control form-control-solid" required
-                                placeholder="Enter Registration Date" />
+                                />
                         </div>
 
                         <div class="form-group">
                             <label>{{ __('messages.registration') }}#</label>
                             <input type="Text" name="reg_no" id="reg_no"
-                                class="form-control form-control-solid" required placeholder="Enter phone" />
+                                class="form-control form-control-solid" required  />
                         </div>
 
                         <div class="form-group">
@@ -275,7 +271,7 @@
                         <div class="form-group">
                             <label>{{ __('messages.operator') }}:</label>
                             <select class="form-control form-control-solid" id="operator_id" name="operator_id">
-                                <option>Not Assigned</option>
+                                <option value="">Not Assigned</option>
                                 @foreach ($drivers as $key => $value)
                                     <option value="{{ $value->id }}">{{ $value->name }}</option>
                                 @endforeach
