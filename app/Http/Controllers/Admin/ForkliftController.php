@@ -44,9 +44,6 @@ class ForkliftController extends Controller
                 $query->whereNotNull('operator_id');
             })
             ->get();
-
-
-
         return view('admin/forklifts', compact('companies', 'drivers', 'devices'));
     }
 
@@ -86,6 +83,12 @@ class ForkliftController extends Controller
         $data['operator'] = User::find($data['forklift']->operator_id);
         $data['device'] = Device::find($data['forklift']->device_id);
         $data['warehouses'] = Warehouse::where('company_id', $data['forklift']->company_id)->get();
+
+        $data['availableOperators'] = User::where('type', 'Forklift Operator')->where('company_id', $data['forklift']->company_id)
+        ->whereDoesntHave('forklift', function ($query)  {
+            $query->whereNotNull('operator_id');
+        })
+        ->get();
         return $data;
     }
 
@@ -178,4 +181,5 @@ class ForkliftController extends Controller
         // dd($data);
         return $data;
     }
+
 }

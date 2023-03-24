@@ -86,7 +86,7 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth']], function () {
   Route::get('/get/forklift/{id}', [AdminForkliftsController::class, 'get']);
   Route::post('/update/forklift', [AdminForkliftsController::class, 'update']);
   Route::get('/forklift/delete/{id}', [AdminForkliftsController::class, 'delete']);
-
+  Route::get('/get/company/operators/{id}', [AdminCompaniesController::class, 'companyOperators']);
 
   Route::put('/forklift-status/{id}', [AdminForkliftsController::class, 'changeStatus']);
   

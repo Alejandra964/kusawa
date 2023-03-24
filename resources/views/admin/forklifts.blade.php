@@ -130,25 +130,21 @@
                     <div class="card-body">
                         <div class="form-group">
                             <label>{{ __('messages.make') }}</label>
-                            <input type="text" name="make" class="form-control form-control-solid" required
-                                 />
+                            <input type="text" name="make" class="form-control form-control-solid" required />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.model') }}</label>
-                            <input type="model" name="model" class="form-control form-control-solid" required
-                                />
+                            <input type="model" name="model" class="form-control form-control-solid" required />
                         </div>
 
                         <div class="form-group">
                             <label>{{ __('messages.registration_date') }}</label>
-                            <input type="date" name="reg_date" class="form-control form-control-solid" required
-                                />
+                            <input type="date" name="reg_date" class="form-control form-control-solid" required />
                         </div>
 
                         <div class="form-group">
                             <label>{{ __('messages.registration') }}#</label>
-                            <input type="Text" name="reg_no" class="form-control form-control-solid" required
-                                 />
+                            <input type="Text" name="reg_no" class="form-control form-control-solid" required />
                         </div>
 
                         <div class="form-group">
@@ -182,18 +178,20 @@
                         <div class="form-group">
                             <label>{{ __('messages.assign_driver') }}:</label>
 
-                            <select class="form-control form-control-solid" name="operator_id">
-                                <option value="">Not Assigned</option>
-                                @foreach ($drivers as $key => $value)
+                            <select class="form-control form-control-solid" id="operator_id_create"
+                                name="operator_id">
+                                <option value="">-- Select Company First ---</option>
+                                {{-- @foreach ($drivers as $key => $value)
                                     <option value="{{ $value->id }}">{{ $value->name }}</option>
-                                @endforeach
+                                @endforeach --}}
                             </select>
                         </div>
                     </div>
 
                     <div class="card-footer">
                         <button type="submit" class="btn btn-primary mr-2">{{ __('messages.register') }}</button>
-                        <button type="reset" class="btn btn-secondary" data-dismiss="modal">{{ __('messages.cancel') }}</button>
+                        <button type="reset" class="btn btn-secondary"
+                            data-dismiss="modal">{{ __('messages.cancel') }}</button>
                     </div>
                 </form>
             </div>
@@ -219,8 +217,7 @@
                         <div class="form-group">
                             <label>{{ __('messages.make') }}</label>
                             <input type="text" name="make" id="make"
-                                class="form-control form-control-solid" required
-                                 />
+                                class="form-control form-control-solid" required />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.model') }}</label>
@@ -231,14 +228,13 @@
                         <div class="form-group">
                             <label>{{ __('messages.registration_date') }}</label>
                             <input type="date" name="reg_date" id="reg_date"
-                                class="form-control form-control-solid" required
-                                />
+                                class="form-control form-control-solid" required />
                         </div>
 
                         <div class="form-group">
                             <label>{{ __('messages.registration') }}#</label>
                             <input type="Text" name="reg_no" id="reg_no"
-                                class="form-control form-control-solid" required  />
+                                class="form-control form-control-solid" required />
                         </div>
 
                         <div class="form-group">
@@ -272,16 +268,17 @@
                             <label>{{ __('messages.operator') }}:</label>
                             <select class="form-control form-control-solid" id="operator_id" name="operator_id">
                                 <option value="">Not Assigned</option>
-                                @foreach ($drivers as $key => $value)
+                                {{-- @foreach ($drivers as $key => $value)
                                     <option value="{{ $value->id }}">{{ $value->name }}</option>
-                                @endforeach
+                                @endforeach --}}
                             </select>
                         </div>
                     </div>
 
                     <div class="card-footer">
                         <button type="submit" class="btn btn-primary mr-2">{{ __('messages.update') }}</button>
-                        <button type="reset" class="btn btn-secondary" data-dismiss="modal">{{ __('messages.cancel') }}</button>
+                        <button type="reset" class="btn btn-secondary"
+                            data-dismiss="modal">{{ __('messages.cancel') }}</button>
                     </div>
                 </form>
             </div>
@@ -503,6 +500,30 @@
                 $("#warhouse_create").html(options);
             }
         });
+
+
+
+
+        $.ajax({
+            url: "{{ url('admin/get/company/operators') }}" + "/" + value,
+            method: "GET",
+            success: function(response) {
+                var options = '';
+                if (response.length == 0) {
+                    options += '<option> No Operator Available </option>';
+                } else {
+                    options += '<option>---Select Operator---</option>';
+                }
+                for (var j = 0, len = response.length; j < len; ++j) {
+                    options += '<option value="' + response[j]['id'] + '">' + response[j]['name'] +
+                        '</option>';
+                }
+
+                $("#operator_id_create").html(options);
+            }
+        });
+
+
     });
 
     $('#company_id').on('change', function() {
@@ -525,12 +546,14 @@
                 $("#ware_house_id").html(options);
             }
         });
+
     });
 
 
     $(document).on('click', '.edit-forklift', function() {
         let user = $(this).attr('forklift_id');
         // $("input[type=checkbox]").removeAttr('checked')
+
         $.ajax({
             url: "{{ url('admin/get/forklift') }}" + "/" + user,
             method: "GET",
@@ -553,32 +576,37 @@
                 }
 
                 $("#ware_house_id").html(options);
-                
+
                 $("#ware_house_id").val(data['forklift'].warehouse_id)
-                
+
                 $("#make").val(data['forklift'].make)
                 $("#model").val(data['forklift'].model)
                 $("#city").val(data['forklift'].city)
-                
-                if(data['device'] != null){
+
+                if (data['device'] != null) {
                     $('#device_id').append('<option value="' + data['device'].id +
-                    '" selected="selected">' + data['device'].name + '</option>');
+                        '" selected="selected">' + data['device'].name + '</option>');
                 }
                 // console.log("HELLO");
 
-                    
-                    $("#device_id").val(data['forklift'].device_id)
-                    $("#company_id").val(data['forklift'].company_id)
-                    
+
+                $("#device_id").val(data['forklift'].device_id)
+                $("#company_id").val(data['forklift'].company_id)
+
+                options = "";
+                for (var j = 0, len = data['availableOperators'].length; j < len; ++j) {
+                    options += '<option value="' + data['availableOperators'][j]['id'] + '">' +
+                        data['availableOperators'][j]['name'] +
+                        '</option>';
+                }
+
 
                 if (data['operator'] != undefined) {
                     $('#operator_id').append('<option value="' + data['operator'].id +
                         '" selected="selected">' + data['operator'].name + '</option>');
                 }
-
-
-
-
+                
+                $("#operator_id").html(options);
                 $("#operator_id").val(data['forklift'].operator_id)
                 $("#reg_no").val(data['forklift'].reg_no)
                 $("#reg_date").val(data['forklift'].reg_date)
@@ -693,7 +721,7 @@
                         return row.operator.name;
                     return 'Not Assigned'
                 }
-                
+
             }, {
                 data: "id",
                 title: '{{ __('messages.action') }}',
@@ -763,7 +791,7 @@
                 },
                 {
                     extend: 'copy',
-                    text:'{{ __('messages.Copy') }}',
+                    text: '{{ __('messages.Copy') }}',
                     title: $('h3').text(),
                     exportOptions: {
                         columns: ':visible:not(:last-child)'

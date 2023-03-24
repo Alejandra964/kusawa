@@ -431,7 +431,7 @@
     $(document).ready(function() {
         KTProfile.init();
     });
-    $("#users_menu").addClass("menu-item-active");
+    $("#operators_menu").addClass("menu-item-active");
 
     $(document).on('click', '.edit-user', function() {
         let user = $(this).attr('user_id');
