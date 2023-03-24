@@ -177,7 +177,7 @@
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.address') }}:</label>
-                            <textarea name="address" id="address" class="form-control form-control-solid" required
+                            <textarea name="address" class="form-control form-control-solid" required
                                 placeholder="Enter Address">
                             </textarea>
                         </div>
@@ -264,7 +264,7 @@
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.address') }}:</label>
-                            <textarea name="address" id="address" class="form-control form-control-solid" value="Loading..." required
+                            <textarea name="address" id="address" class="form-control form-control-solid" required
                                 placeholder="Loading...">
                                 </textarea>
                         </div>

@@ -46,7 +46,7 @@
                 @endif
                 <div class="card-header flex-wrap border-0 pt-6 pb-0">
                     <div class="card-title">
-                        <h3 class="card-label">{{ __('messages.user_managment') }}
+                        <h3 class="card-label">{{ __('messages.user_managment') }} </h3> 
                             {{-- <span class="d-block text-muted pt-2 font-size-sm">User management made easy</span></h3> --}}
                     </div>
                     <div class="card-toolbar">
@@ -269,7 +269,7 @@
                         <div class="form-group">
                             <label>{{ __('messages.address') }}:</label>
                             {{-- <input type="text" name="address" class="form-control form-control-solid" required placeholder="Entere address" /> --}}
-                            <textarea name="address" id="address" class="form-control form-control-solid" required
+                            <textarea name="address" class="form-control form-control-solid" required
                                 placeholder="Enter Address">
                             </textarea>
                         </div>
@@ -370,7 +370,7 @@
                         <div class="form-group">
                             <label>{{ __('messages.address') }}:</label>
                             {{-- <input type="text" name="address" id="address" class="form-control form-control-solid" value="Loading..." required placeholder="Loading..." /> --}}
-                            <textarea name="address" id="address" class="form-control form-control-solid" value="Loading..." required
+                            <textarea name="address" id="address" class="form-control form-control-solid" required
                                 placeholder="Loading...">
                                 </textarea>
                         </div>
