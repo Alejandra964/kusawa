@@ -145,4 +145,14 @@ class CompaniesController extends Controller
             return "<img src='" . $path . "' height='120' width='120'>";
         })->escapeColumns([])->make(true);  
     }
+
+    public function companyOperators($company_id)
+    {
+        $operators = User::where('type', 'Forklift Operator')->where('company_id', $company_id)
+        ->whereDoesntHave('forklift', function ($query)  use ($company_id) {
+            $query->whereNotNull('operator_id');
+        })
+        ->get();
+        return $operators;
+    }
 }
