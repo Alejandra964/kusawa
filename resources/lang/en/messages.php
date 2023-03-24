@@ -38,16 +38,15 @@ return [
     'total_warehouse'=>'Total Warehouse',
     'add_new'=>'Add New',
     'warehouse'=>'Warehouse',
-    'forklift'=>'Forklift',
-    'register_company'=>'Register Company',
+    'register_forklifts'=>'Register Forklifts',
     'make'=>'Make',
     'model'=>'Model',
     'registration'=>'Registration ',
     'operator'=>'Operator',
     'assign_company'=>'Assign Company',
     'assign_warehouse'=>'Assign Warehouse',
-    'assign_device:'=>'Assign Device:',
-    'assign_driver'=>'Assign Driver:',
+    'assign_device'=>'Assign Device',
+    'assign_driver'=>'Assign Driver',
     'register'=>'Register',
     'cancel'=>'Cancel',
     'add_forklift'=>'Add Forklift',
@@ -80,7 +79,11 @@ return [
     'company_name'=>'Company Name',
     'edit_company'=>'Edit Company',
     'type'=>'Type',
-    
+    'all_forklift'=>'All Forklifts',
+    'registration_date'=>'Registration Date',
+    'edit_forklift'=>'Edit forklift',
+    'del_forklift'=>'Delete forklift',
+    'sure_del_forklift'=>'Are you sure to delete this forklift ?',
 
 
 

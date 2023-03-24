@@ -8,7 +8,7 @@
             <!--begin::Info-->
             <div class="d-flex align-items-center flex-wrap mr-2">
                 <!--begin::Page Title-->
-                <h5 class="text-dark font-weight-bold mt-2 mb-2 mr-5">{{ __('messages.forklift') }}</h5>
+                <h5 class="text-dark font-weight-bold mt-2 mb-2 mr-5">{{ __('messages.forklifts') }}</h5>
                 <!--end::Page Title-->
                 <!--begin::Actions-->
                 <div class="subheader-separator subheader-separator-ver mt-2 mb-2 mr-4 bg-gray-200"></div>
@@ -30,7 +30,7 @@
 
                 <div class="card-header flex-wrap border-0 pt-6 pb-0">
                     <div class="card-title">
-                        <h3 class="card-label">All Forklifts
+                        <h3 class="card-label">{{ __('messages.all_forklift') }}
                     </div>
 
                 </div>
@@ -64,7 +64,7 @@
                 @endif
                 <div class="card-header flex-wrap border-0 pt-6 pb-0">
                     <div class="card-title">
-                        <h3 class="card-label">{{ __('messages.forklift') }}
+                        <h3 class="card-label">{{ __('messages.forklifts') }}
                             {{-- <span class="d-block text-muted pt-2 font-size-sm">Forklifts made easy</span> --}}
                         </h3>
                     </div>
@@ -86,7 +86,7 @@
                                     </g>
                                 </svg>
                                 <!--end::Svg Icon-->
-                            </span>{{ __('messages.register_company') }}
+                            </span>{{ __('messages.add_forklift') }}
                         </button>
 
                         <!--end::Button-->
@@ -140,13 +140,13 @@
                         </div>
 
                         <div class="form-group">
-                            <label>{{ __('messages.registration') }}</label>
+                            <label>{{ __('messages.registration_date') }}</label>
                             <input type="date" name="reg_date" class="form-control form-control-solid" required
                                 placeholder="Enter Registration Date" />
                         </div>
 
                         <div class="form-group">
-                            <label>{{ __('messages.registration') }}</label>
+                            <label>{{ __('messages.registration') }}#</label>
                             <input type="Text" name="reg_no" class="form-control form-control-solid" required
                                 placeholder="Enter phone" />
                         </div>
@@ -169,7 +169,7 @@
                         </div>
 
                         <div class="form-group">
-                            <label>{{ __('messages.assign_device') }}:</label>
+                            <label>{{ __('messages.assign_device') }}</label>
 
                             <select class="form-control form-control-solid" name="device_id">
                                 <option>Not Assigned</option>
@@ -209,7 +209,7 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="forkliftEditModalLabel">Edit Forklift</h5>
+                <h5 class="modal-title" id="forkliftEditModalLabel">{{ __('messages.edit_forklift') }}</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <i aria-hidden="true" class="ki ki-close"></i>
                 </button>
@@ -221,32 +221,32 @@
                     <input type="hidden" name="hidden_id" id="hidden_forklift_id" />
                     <div class="card-body">
                         <div class="form-group">
-                            <label>Make</label>
+                            <label>{{ __('messages.make') }}</label>
                             <input type="text" name="make" id="make"
                                 class="form-control form-control-solid" required
                                 placeholder="Enter Manufacturer Company Name" />
                         </div>
                         <div class="form-group">
-                            <label>Model</label>
+                            <label>>{{ __('messages.model') }}</label>
                             <input type="model" name="model" id="model"
                                 class="form-control form-control-solid" required placeholder="Enter Model Name" />
                         </div>
 
                         <div class="form-group">
-                            <label>Registration Date</label>
+                            <label>>{{ __('messages.registration_date') }}</label>
                             <input type="date" name="reg_date" id="reg_date"
                                 class="form-control form-control-solid" required
                                 placeholder="Enter Registration Date" />
                         </div>
 
                         <div class="form-group">
-                            <label>Registration#</label>
+                            <label>{{ __('messages.registration') }}#</label>
                             <input type="Text" name="reg_no" id="reg_no"
                                 class="form-control form-control-solid" required placeholder="Enter phone" />
                         </div>
 
                         <div class="form-group">
-                            <label>Assign Company:</label>
+                            <label>{{ __('messages.assign_company') }}:</label>
                             <select class="form-control form-control-solid" name="company_id" id="company_id">
                                 <option>Not Assigned</option>
                                 @foreach ($companies as $key => $value)
@@ -256,13 +256,13 @@
                         </div>
 
                         <div class="form-group">
-                            <label>Assign Warehouse:</label>
+                            <label>{{ __('messages.assign_warehouse') }}:</label>
                             <select class="form-control form-control-solid" name="warehouse_id" id="ware_house_id">
                             </select>
                         </div>
 
                         <div class="form-group">
-                            <label>Assign Device:</label>
+                            <label>{{ __('messages.assign_device') }}:</label>
 
                             <select class="form-control form-control-solid" id="device_id" name="device_id">
                                 <option value="">Not Assigned</option>
@@ -273,7 +273,7 @@
                         </div>
 
                         <div class="form-group">
-                            <label>Assign Operator:</label>
+                            <label>{{ __('messages.operator') }}:</label>
                             <select class="form-control form-control-solid" id="operator_id" name="operator_id">
                                 <option>Not Assigned</option>
                                 @foreach ($drivers as $key => $value)
@@ -284,8 +284,8 @@
                     </div>
 
                     <div class="card-footer">
-                        <button type="submit" class="btn btn-primary mr-2">Update</button>
-                        <button type="reset" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary mr-2">{{ __('messages.update') }}</button>
+                        <button type="reset" class="btn btn-secondary" data-dismiss="modal">{{ __('messages.cancel') }}</button>
                     </div>
                 </form>
             </div>
@@ -298,18 +298,18 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="forkliftDeleteModalLabel">Delete forklift</h5>
+                <h5 class="modal-title" id="forkliftDeleteModalLabel">{{ __('messages.del_forklift') }}</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <i aria-hidden="true" class="ki ki-close"></i>
                 </button>
             </div>
             <div class="modal-body">
-                <p>Are you sure to delete this forklift ? </p>
+                <p>{{ __('messages.sure_del_forklift') }} </p>
             </div>
             <div class="modal-footer">
-                <a id="deleteUrl" class="btn btn-primary font-weight-bold">Yes</a>
+                <a id="deleteUrl" class="btn btn-primary font-weight-bold">{{ __('messages.yes') }}</a>
                 <button type="button" class="btn btn-light-primary font-weight-bold"
-                    data-dismiss="modal">Close</button>
+                    data-dismiss="modal">{{ __('messages.close') }}</button>
             </div>
         </div>
     </div>
@@ -691,7 +691,7 @@
 
             }, {
                 data: 'operator_id',
-                title: '{{ __('messages.operator') }}' ,
+                title: '{{ __('messages.operator') }}',
                 render: function(data, type, row) {
                     if (data != null)
                         return row.operator.name;

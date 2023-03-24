@@ -39,14 +39,14 @@ return [
     'add_new'=>'Agregar nueva',
     'warehouse'=>'Depósito',
     'forklift'=>'Máquina elevadora',
-    'register_company'=>'Registrar Empresa',
+    'register_forklifts'=>'Register Forklifts',
     'make'=>'Hacer',
     'model'=>'Modelo',
     'registration'=>'Registro ',
     'operator'=>'Operador',
     'assign_company'=>'Asignar empresa',
     'assign_warehouse'=>'Asignar Almacén',
-    'assign_device:'=>'Asignar dispositivo',
+    'assign_device'=>'Asignar dispositivo',
     'assign_driver'=>'Asignar conductor',
     'register'=>'Registro',
     'cancel'=>'Cancelar',
@@ -80,6 +80,12 @@ return [
     'company_name'=>'Nombre De Empresa',
     'edit_company'=>'Editar empresa',
     'type'=>'Tipo',
+    'all_forklift'=>'Todas las carretillas elevadoras',
+    'registration_date'=>'Fecha de Registro',
+    'edit_forklift'=>'Editar montacargas',
+    'del_forklift'=>'Eliminar carretilla elevadora',
+    'sure_del_forklift'=>'¿Estás segura de eliminar esta carretilla elevadora?',
+
 
     
 

@@ -11,8 +11,13 @@ class DashboardController extends Controller
 {
     public function index(){
         if (Auth::check()) {
-            App::setLocale('sp');
-            session()->put('locale', 'sp');
+            if(!(session()->get('locale'))){
+                
+                App::setLocale('sp');
+                session()->put('locale', 'sp');
+               
+            }
+            
             return view('admin/dashboard');
         }
     }

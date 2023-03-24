@@ -210,23 +210,14 @@
                                         <div class="font-weight-bold text-inverse-danger font-size-sm">{{ __('messages.total_op') }}
                                         </div>
                                     </div>
-                                </div>
+                                </a>
+                            </div>
                                 <!--end::Body-->
-                            </a>
+                            
                             <!--end::Stats Widget 13-->
-                        </div>
+                        
 
                     </div>
-
-
-
-
-
-
-
-
-
-
 
                     <table class="table table-separate table-head-custom table-checkable" id="users_datatable">
 
@@ -235,7 +226,6 @@
                 </div>
                 <!--end::Body-->
             </div>
-
 
             <!--end::Dashboard-->
         </div>
@@ -491,7 +481,6 @@
             </form>
         </div>
     </div>
-</div>
 </div>
 <!--end::Content-->
 @include('admin.includes.footer')
