@@ -8,7 +8,7 @@
             <!--begin::Info-->
             <div class="d-flex align-items-center flex-wrap mr-2">
                 <!--begin::Page Title-->
-                <h5 class="text-dark font-weight-bold mt-2 mb-2 mr-5">Forklift</h5>
+                <h5 class="text-dark font-weight-bold mt-2 mb-2 mr-5">{{ __('messages.forklift') }}</h5>
                 <!--end::Page Title-->
                 <!--begin::Actions-->
                 <div class="subheader-separator subheader-separator-ver mt-2 mb-2 mr-4 bg-gray-200"></div>
@@ -64,7 +64,7 @@
                 @endif
                 <div class="card-header flex-wrap border-0 pt-6 pb-0">
                     <div class="card-title">
-                        <h3 class="card-label">Forklifts
+                        <h3 class="card-label">{{ __('messages.forklift') }}
                             {{-- <span class="d-block text-muted pt-2 font-size-sm">Forklifts made easy</span> --}}
                         </h3>
                     </div>
@@ -86,7 +86,7 @@
                                     </g>
                                 </svg>
                                 <!--end::Svg Icon-->
-                            </span>Add New
+                            </span>{{ __('messages.register_company') }}
                         </button>
 
                         <!--end::Button-->
@@ -118,7 +118,7 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="forkliftAddModalLabel">Add Forklift</h5>
+                <h5 class="modal-title" id="forkliftAddModalLabel">{{ __('messages.add_forklift') }}</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <i aria-hidden="true" class="ki ki-close"></i>
                 </button>
@@ -129,30 +129,30 @@
                     @csrf
                     <div class="card-body">
                         <div class="form-group">
-                            <label>Make</label>
+                            <label>{{ __('messages.make') }}</label>
                             <input type="text" name="make" class="form-control form-control-solid" required
                                 placeholder="Enter Manufacturer Company Name" />
                         </div>
                         <div class="form-group">
-                            <label>Model</label>
+                            <label>{{ __('messages.model') }}</label>
                             <input type="model" name="model" class="form-control form-control-solid" required
                                 placeholder="Enter Model Name" />
                         </div>
 
                         <div class="form-group">
-                            <label>Registration Date</label>
+                            <label>{{ __('messages.registration') }}</label>
                             <input type="date" name="reg_date" class="form-control form-control-solid" required
                                 placeholder="Enter Registration Date" />
                         </div>
 
                         <div class="form-group">
-                            <label>Registration#</label>
+                            <label>{{ __('messages.registration') }}</label>
                             <input type="Text" name="reg_no" class="form-control form-control-solid" required
                                 placeholder="Enter phone" />
                         </div>
 
                         <div class="form-group">
-                            <label>Assign Company:</label>
+                            <label>{{ __('messages.assign_company') }}:</label>
                             <select class="form-control form-control-solid" name="company_id" id="forklift_create">
                                 <option>Not Assigned</option>
                                 @foreach ($companies as $key => $value)
@@ -162,14 +162,14 @@
                         </div>
 
                         <div class="form-group">
-                            <label>Assign Warehouse:</label>
+                            <label>>{{ __('messages.assign_warehouse') }}:</label>
                             <select class="form-control form-control-solid" name="warehouse_id" id="warhouse_create">
                                 <option value="">--- Select Company First ---</option>
                             </select>
                         </div>
 
                         <div class="form-group">
-                            <label>Assign Device:</label>
+                            <label>{{ __('messages.assign_device') }}:</label>
 
                             <select class="form-control form-control-solid" name="device_id">
                                 <option>Not Assigned</option>
@@ -180,7 +180,7 @@
                         </div>
 
                         <div class="form-group">
-                            <label>Assign Driver:</label>
+                            <label>{{ __('messages.assign_driver') }}:</label>
 
                             <select class="form-control form-control-solid" name="operator_id">
                                 <option value="">Not Assigned</option>
@@ -192,8 +192,8 @@
                     </div>
 
                     <div class="card-footer">
-                        <button type="submit" class="btn btn-primary mr-2">Register</button>
-                        <button type="reset" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary mr-2">{{ __('messages.register') }}</button>
+                        <button type="reset" class="btn btn-secondary" data-dismiss="modal">{{ __('messages.cancel') }}</button>
                     </div>
                 </form>
             </div>
@@ -645,18 +645,18 @@
                 }
             }, {
                 data: 'make',
-                title: 'Make'
+                title: '{{ __('messages.make') }}'
 
             }, {
                 data: 'model',
-                title: 'Model'
+                title: '{{ __('messages.model') }}'
             }, {
                 data: 'reg_date',
-                title: 'Registration&nbsp;Date'
+                title: '{{ __('messages.registration') }}'
 
             }, {
                 data: 'device_id',
-                title: 'Device',
+                title: '{{ __('messages.devices') }}',
                 render: function(data, type, row) {
                     if (row.device == null) {
                         return "<span class=''>Not Assigned</span>"
@@ -666,7 +666,7 @@
                 }
             }, {
                 data: 'warehouse_id',
-                title: 'Warehouse',
+                title: '{{ __('messages.warehouse') }}',
                 render: function(data, type, row) {
                     if (row.warehouse == null) {
                         return "<span class=''>Not Assigned</span>"
@@ -676,11 +676,11 @@
                 }
             }, {
                 data: 'reg_no',
-                title: 'Registration#'
+                title: '{{ __('messages.registration') }}'
 
             }, {
                 data: 'company_id',
-                title: 'Company',
+                title: '{{ __('messages.companies') }}',
                 render: function(data, type, row) {
                     if (row.company == null) {
                         return "<span class=''>Not Assigned</span>"
@@ -691,16 +691,16 @@
 
             }, {
                 data: 'operator_id',
-                title: 'Operator',
+                title: '{{ __('messages.operator') }}'
                 render: function(data, type, row) {
                     if (data != null)
                         return row.operator.name;
                     return 'Not Assigned'
                 }
-
+                
             }, {
                 data: "id",
-                title: "Action",
+                title: '{{ __('messages.action') }}',
                 width: 150,
                 render: function(data, type, row) {
                     let permission_icon =
@@ -734,7 +734,7 @@
             dom: 'Bfrtip',
             buttons: [{
                     extend: 'pdfHtml5',
-                    text: 'Export PDF',
+                    text: '{{ __('messages.export') }}',
                     title: $('h3').text(),
                     orientation: 'landscape',
                     pageSize: 'LEGAL',
@@ -751,7 +751,7 @@
 
                 }, {
                     extend: 'print',
-                    text: 'Print PDF',
+                    text: '{{ __('messages.print_pdf') }}',
                     title: $('h3').text(),
                     // pageSize: 'LEGAL',
                     exportOptions: {
@@ -759,7 +759,7 @@
                     },
                 }, {
                     extend: 'excel',
-                    text: window.csvButtonTrans,
+                    text: '{{ __('messages.Excel') }}',
                     title: $('h3').text(),
                     exportOptions: {
                         columns: ':visible:not(:last-child)'
@@ -767,7 +767,7 @@
                 },
                 {
                     extend: 'copy',
-                    text: window.csvButtonTrans,
+                    text:'{{ __('messages.Copy') }}',
                     title: $('h3').text(),
                     exportOptions: {
                         columns: ':visible:not(:last-child)'

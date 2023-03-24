@@ -32,6 +32,7 @@ Route::get('/usertable',function(){
 
 Route::group(['prefix' => 'admin', 'middleware' => ['auth']], function () {
   Route::get('dashboard', [AdminDashboardController::class, 'index']);
+  Route::get('change/lang', [AdminDashboardController::class,'lang_change'])->name('LangChange');
 
   Route::get('companies', [AdminCompaniesController::class, 'index']);
   Route::post('register/company', [AdminCompaniesController::class, 'register']);

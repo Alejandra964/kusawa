@@ -8,7 +8,7 @@
             <!--begin::Info-->
             <div class="d-flex align-items-center flex-wrap mr-2">
                 <!--begin::Page Title-->
-                <h5 class="text-dark font-weight-bold mt-2 mb-2 mr-5">Warehouses</h5>
+                <h5 class="text-dark font-weight-bold mt-2 mb-2 mr-5">{{ __('messages.companies') }}</h5>
                 <!--end::Page Title-->
                 <!--begin::Actions-->
                 <div class="subheader-separator subheader-separator-ver mt-2 mb-2 mr-4 bg-gray-200"></div>
@@ -46,7 +46,7 @@
                 @endif
                 <div class="card-header flex-wrap border-0 pt-6 pb-0">
                     <div class="card-title">
-                        <h3 class="card-label">Warehouses
+                        <h3 class="card-label">{{ __('messages.warehouse') }}
                             {{-- <span class="d-block text-muted pt-2 font-size-sm">Warehouse management made easy</span> --}}
                         </h3>
                     </div>
@@ -68,7 +68,7 @@
                                     </g>
                                 </svg>
                                 <!--end::Svg Icon-->
-                            </span>Add New
+                            </span>{{ __('messages.add_new') }}
                         </button>
 
                         <!--end::Button-->
@@ -106,7 +106,7 @@
                                     </span>
                                     <div class="text-inverse-danger font-weight-bolder font-size-h5 mb-2 mt-5">
                                         {{ $totalWarehouses }}</div>
-                                    <div class="font-weight-bold text-inverse-danger font-size-sm">Total Warehouses
+                                    <div class="font-weight-bold text-inverse-danger font-size-sm">{{ __('messages.total_warehouse') }}
                                     </div>
                                 </div>
                                 <!--end::Body-->
@@ -139,7 +139,7 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="warehouseAddModalLabel">Add </h5>
+                <h5 class="modal-title" id="warehouseAddModalLabel">{{ __('messages.add') }} </h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <i aria-hidden="true" class="ki ki-close"></i>
                 </button>
@@ -148,7 +148,7 @@
                 <form class="form" id="addForm" action="{{ url('admin/create/warehouse') }}" method="POST">
                     @csrf
                     <div class="card-body">
-                        <label>Company:</label>
+                        <label>{{ __('messages.companies') }}:</label>
                         <select class="form-control form-control-solid" id="selectCompany" name="company_id"
                             required>
                             <option hidden value="">--Select Company--</option>
@@ -157,14 +157,14 @@
                             @endforeach
                         </select>
                         <div class="form-group">
-                            <label>Warehouse Name:</label>
+                            <label>{{ __('messages.warehouse_name') }}:</label>
                             <input type="text" name="name" id="warehouseName"
                                 class="form-control form-control-solid" required placeholder="Enter full name" />
                         </div>
 
                         <div class="form-group">
-                            <label>Geofence:</label>
-                            <span class="btn btn-sm btn-danger" id="geo_reset" style="float:right">Reset Map</span>
+                            <label>{{ __('messages.geofence') }}:</label>
+                            <span class="btn btn-sm btn-danger" id="geo_reset" style="float:right">{{ __('messages.reset_map') }}</span>
                         </div>
 
                         <div id="map" style="height: 470px;"></div>
@@ -175,8 +175,8 @@
                         <input type="hidden" name="geofence" id="geofence_area">
                         <input type="hidden" name="warehouse_id" id="warehouse_id">
                         <input type="hidden" name="geofence_id" id="geofence_id">
-                        <button type="button" id="form_submit" class="btn btn-primary mr-2">Submit</button>
-                        <button type="reset" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                        <button type="button" id="form_submit" class="btn btn-primary mr-2">{{ __('messages.submit') }}</button>
+                        <button type="reset" class="btn btn-secondary" data-dismiss="modal">{{ __('messages.cancel') }}</button>
                     </div>
                 </form>
             </div>
@@ -198,12 +198,12 @@
                 </button>
             </div>
             <div class="modal-body">
-                <p>Are you sure to delete this warehouse ? </p>
+                <p>{{ __('messages.del_warehouse') }} </p>
             </div>
             <div class="modal-footer">
                 <a id="deleteUrl" class="btn btn-primary font-weight-bold">Yes</a>
                 <button type="button" class="btn btn-light-primary font-weight-bold"
-                    data-dismiss="modal">Close</button>
+                    data-dismiss="modal">{{ __('messages.Close') }}</button>
             </div>
         </div>
     </div>
@@ -287,7 +287,7 @@
         leaflet.invalidateSize();
     });
     $(document).on('click', '#add-warehouse', function() {
-        $("#warehouseAddModalLabel").html("Add Warehouse")
+        $("#warehouseAddModalLabel").html('{{ __('messages.add_warehouse') }}')
         $("#addForm").attr('action', "{{ url('/admin/create/warehouse') }}")
     });
     $(document).on('click', '.edit-warehouse', function() {
@@ -398,10 +398,10 @@
                 }
             }, {
                 data: 'name',
-                title: 'Name'
+                title: '{{ __('messages.name') }}'
             }, {
                 data: 'Comapny',
-                title: 'Company',
+                title: '{{ __('messages.companies') }}',
                 render: function(data, type, row) {
                     if (row.company == null) {
                         return "<span class='text-danger'>Not Assigned</span>"
@@ -412,7 +412,7 @@
 
             }, {
                 data: "id",
-                title: "Action",
+                title: "{{ __('messages.action') }}",
                 width: 150,
                 render: function(data, type, row) {
                     let permission_icon =
@@ -455,7 +455,7 @@
 
                 }, {
                     extend: 'print',
-                    text: 'Print PDF',
+                    text: '{{ __('messages.print_pdf') }}',
                     title: $('h3').text(),
                     // pageSize: 'LEGAL',
                     exportOptions: {
@@ -463,7 +463,7 @@
                     },
                 }, {
                     extend: 'excel',
-                    text: window.csvButtonTrans,
+                    text: '{{ __('messages.Excel') }}',
                     title: $('h3').text(),
                     exportOptions: {
                         columns: ':visible:not(:last-child)'
@@ -471,7 +471,7 @@
                 },
                 {
                     extend: 'copy',
-                    text: window.csvButtonTrans,
+                    text: '{{ __('messages.Copy') }}',
                     title: $('h3').text(),
                     exportOptions: {
                         columns: ':visible:not(:last-child)'
