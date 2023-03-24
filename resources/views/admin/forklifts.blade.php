@@ -572,10 +572,11 @@
     //     $("#forkliftDeleteModal").modal('show');
     // });
 
-    $(document).on('change', '.forklift-status', function() {
+    $(document).on('change', '.switch', function() {
         var id = $(this).attr('forklift_id');
-        console.log($(this).find('[class*="forklift-status"]'))
-        if ($(this).is(':checked')) {
+        $(this).is(':checked')
+        
+        if ($(this).find('[class*="forklift-status"]').is(':checked')) {
             $(this).addClass('switch-danger')
             $(this).attr('title', 'Disabled')
 
@@ -597,8 +598,8 @@
             error: function(err) {
                 console.log(err);
             }
-        })
-    })
+        });
+    });
 
     $(document).ready(function() {
         var table = $('#forklift_datatable').DataTable({
@@ -683,10 +684,12 @@
 
                     if (row.disabled == 1) {
                         html +=
-                            ' &nbsp;<a class="switch switch-sm switch-danger" title="Disabled"' +
-                            ' href="javascript:;" > <label> <input class="forklift-status" forklift_id="' + data + '" type="checkbox" checked="checked" name="status" /> <span></span> </label> </a> '
+                            ' &nbsp;<a class="switch switch-sm switch-danger " title="blocked" forklift_id="' +
+                            data +
+                            '" href="javascript:;" > <label> <input class="forklift-status" type="checkbox" checked="checked" name="status" /> <span></span> </label> </a> '
                     } else {
-                        html += ' &nbsp;<a  title="Enabled" class="switch switch-sm " href="javascript:;" > <label> <input class="forklift-status" type="checkbox"  forklift_id="' +data +  '" name="status" /> <span></span> </label> </a>'
+                        html += ' &nbsp;<a  forklift_id="' + data +
+                            '" title="un-blocked" class="switch switch-sm" href="javascript:;" > <label> <input class="forklift-status" type="checkbox"   name="status" /> <span></span> </label> </a>'
                     }
                     html += '</div>'
                     return html;

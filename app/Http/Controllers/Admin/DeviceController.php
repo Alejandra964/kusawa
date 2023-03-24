@@ -43,7 +43,7 @@ class DeviceController extends Controller
             $device->device_contact = $request->phone;
             $device->tc_device_id =  $tc_response->id;
             if ($device->save()) {
-                return redirect('admin/devices')->with('success', 'Device registered successfully.');
+                return redirect()->back()->with('success', 'Device registered successfully.');
             }
         }
         return redirect('/admin/devices')->with('error', 'Something went wrong.');
@@ -68,9 +68,9 @@ class DeviceController extends Controller
             $user->device_contact = $request->phone;
             $user->unique_identifier = $request->unique_identifier;
             if ($user->save()) {
-                return redirect('/admin/devices')->with('success', 'Device updated successfully.');
+                return redirect()->back()->with('success', 'Device updated successfully.');
             }
         }
-        return redirect('/admin/devices')->with('error', 'Something went wrong.');
+        return redirect()->back()->with('error', 'Something went wrong.');
     }
 }

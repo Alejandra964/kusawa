@@ -72,9 +72,9 @@ class ForkliftController extends Controller
         $forklift->company_id = $request->company_id;
         $forklift->operator_id = $request->operator_id;
         if ($forklift->save()) {
-            return redirect('admin/forklifts')->with('success', 'Compnay registered successfully.');
+            return redirect()->back()->with('success', 'Compnay registered successfully.');
         }
-        return redirect('/admin/forklifts')->with('error', 'Something went wrong.');
+        return redirect()->back()->with('error', 'Something went wrong.');
     }
 
 
@@ -94,10 +94,10 @@ class ForkliftController extends Controller
         // dd($forklift);
         if ($forklift->disabled == 1) {
             $forklift->disabled = 0;
-            $message = trans('Unblocked Successfully');
+            $message = trans('Enabled Successfully');
         } else {
             $forklift->disabled = 1;
-            $message = trans('Blocked Successfully');
+            $message = trans('Disabled Successfully');
         }
         $forklift->save();
         return response()->json($message);
@@ -142,9 +142,9 @@ class ForkliftController extends Controller
         $forklift->company_id = $request->company_id;
         $forklift->operator_id = $request->operator_id;
         if ($forklift->save()) {
-            return redirect('admin/forklifts')->with('success', 'Compnay registered successfully.');
+            return redirect()->back()->with('success', 'Compnay registered successfully.');
         }
-        return redirect('/admin/forklifts')->with('error', 'Something went wrong.');
+        return redirect()->back()->with('error', 'Something went wrong.');
     }
     public function positions()
     {

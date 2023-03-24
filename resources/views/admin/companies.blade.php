@@ -88,7 +88,7 @@
                             <!--begin::Stats Widget 13-->
                             <a href="#"
                                 class="card card-custom  card-stretch gutter-b"
-                                style="background: #6384b3">
+                                style="background: #1376d9">
                                 <!--begin::Body-->
                                 <div class="card-body">
                                     <span class="svg-icon svg-icon-2x svg-icon-white">
@@ -264,7 +264,7 @@
                         </div>
                         <div class="form-group">
                             <label>Address:</label>
-                            <textarea name="address" id="address" class="form-control form-control-solid" value="Loading..." required
+                            <textarea name="address" id="address" class="form-control form-control-solid"  required
                                 placeholder="Loading...">
                                 </textarea>
                         </div>
@@ -398,7 +398,8 @@
                 $("#email").val(data.email)
                 $("#selectWarehouse").val(data.warehouse_id)
                 $("#phone").val(data.contact_no)
-                $("#address").val(data.address)
+                // $("#address").val(data.address)
+                $("textarea#address").text(data.address);
                 // console.log(data.logo);
                 $(".logo").css('background-image', 'url(' + '/assets/media/company-profile-images' +
                     '/' + data.logo + ')');

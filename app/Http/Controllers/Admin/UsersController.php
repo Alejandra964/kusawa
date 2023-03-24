@@ -65,9 +65,9 @@ class UsersController extends Controller
             $user->phone = $request->phone;
             $user->address = $request->address;
             if ($user->save()) {
-                return redirect('/profile/personal')->with('success', 'Profile updated successfully.');
+                return redirect()->back()->with('success', 'Profile updated successfully.');
             }
-            return redirect('/profile/personal')->with('error', 'Something went wrong.');
+            return redirect()->back()->with('error', 'Something went wrong.');
         }
         return view('admin/personal_info');
     }
@@ -81,7 +81,7 @@ class UsersController extends Controller
     {
         $user = User::where('email', $request->email)->first();
         if (isset($user->id)) {
-            return redirect('admin/users')->with('error', 'Email already exists.');
+            return redirect()->back()->with('error', 'Email already exists.');
         }
         $tc_user_id = $this->TcUserService->createTcUser($request);
         if ($tc_user_id) {
@@ -103,17 +103,17 @@ class UsersController extends Controller
             // $user->image = "storage/user-profile-images/default.png";
             $user->company_id = $request->company_id;
             if ($user->save()) {
-                return redirect('admin/users')->with('success', 'User created successfully.');
+                return redirect()->back()->with('success', 'User created successfully.');
             }
         }
 
-        return redirect('admin/users')->with('error', 'Something went wrong.');
+        return redirect()->back()->with('error', 'Something went wrong.');
     }
     public function update(Request $request)
     {
         $user = User::where('email', $request->email)->where('id', '!=', $request->user_id)->first();
         if (isset($user->id)) {
-            return redirect('admin/users')->with('error', 'Email already exists.');
+            return redirect()->back()->with('error', 'Email already exists.');
         }
         $user = User::find($request->user_id);
         $user->name = $request->name;
@@ -130,9 +130,9 @@ class UsersController extends Controller
 
         if ($user->save()) {
             $this->TcUserService->updateTcUser($user);
-            return redirect('admin/users')->with('success', 'User updated successfully.');
+            return redirect()->back()->with('success', 'User updated successfully.');
         }
-        return redirect('admin/users')->with('error', 'Something went wrong.');
+        return redirect()->back()->with('error', 'Something went wrong.');
     }
     public function changeStatus($id)
     {
@@ -176,14 +176,14 @@ class UsersController extends Controller
     {
         $user = User::find($id);
         if ($user == null) {
-            return redirect('admin/users')->with('error', 'User not found.');
+            return redirect()->back()->with('error', 'User not found.');
         }
         $user->email = $user->email . "-" . $id . "removed";
         $user->save();
         if ($user->delete()) {
             $this->TcUserService->deteleTcUser($user);
-            return redirect('admin/users')->with('success', 'User deleted successfully.');
+            return redirect()->back()->with('success', 'User deleted successfully.');
         }
-        return redirect('admin/users')->with('error', 'Something went wrong.');
+        return redirect()->back()->with('error', 'Something went wrong.');
     }
 }

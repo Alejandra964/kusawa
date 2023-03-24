@@ -32,7 +32,7 @@ class CompaniesController extends Controller
     {
         $user = Company::where('email', $request->email)->first();
         if (isset($user->id)) {
-            return redirect('/admin/companies')->with('error', 'Email already exists.');
+            return redirect()->back()->with('error', 'Email already exists.');
         }
         $user = new Company();
         $user->name = $request->name;
@@ -43,9 +43,9 @@ class CompaniesController extends Controller
         $request->profile_avatar->move(public_path('assets/media/company-profile-images'), $image);
         $user->logo = $image;
         if ($user->save()) {
-            return redirect('admin/companies')->with('success', 'Compnay registered successfully.');
+            return redirect()->back()->with('success', 'Compnay registered successfully.');
         }
-        return redirect('/admin/companies')->with('error', 'Something went wrong.');
+        return redirect()->back()->with('error', 'Something went wrong.');
     }
 
     public function get($id)
@@ -72,7 +72,7 @@ class CompaniesController extends Controller
     {
         $user = Company::where('email', $request->email)->where('id', '!=', $request->user_id)->first();
         if (isset($user->id)) {
-            return redirect('/admin/companies')->with('error', 'Email already exists.');
+            return redirect()->back()->with('error', 'Email already exists.');
         }
         $user = Company::find($request->user_id);
         $user->name = $request->name;
@@ -86,9 +86,9 @@ class CompaniesController extends Controller
         }
 
         if ($user->save()) {
-            return redirect('/admin/companies')->with('success', 'User updated successfully.');
+            return redirect()->back()->with('success', 'User updated successfully.');
         }
-        return redirect('/admin/companies')->with('error', 'Something went wrong.');
+        return redirect()->back()->with('error', 'Something went wrong.');
     }
 
     function overView($id)
