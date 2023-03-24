@@ -492,6 +492,7 @@
         </div>
     </div>
 </div>
+</div>
 <!--end::Content-->
 @include('admin.includes.footer')
 
@@ -597,7 +598,7 @@
                 , title: '{{ __('messages.name') }}'
             }, {
                 data: 'type',
-                title: 'Type'
+                title: '{{ __('messages.type') }}'
 
             }, {
                 data: 'email'

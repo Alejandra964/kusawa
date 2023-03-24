@@ -79,6 +79,7 @@ return [
     'add_company'=>'Add Company',
     'company_name'=>'Company Name',
     'edit_company'=>'Edit Company',
+    'type'=>'Type',
     
 
 

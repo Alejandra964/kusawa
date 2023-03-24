@@ -79,6 +79,7 @@ return [
     'add_company'=>'Agregar empresa',
     'company_name'=>'Nombre De Empresa',
     'edit_company'=>'Editar empresa',
+    'type'=>'Tipo',
 
     
 
