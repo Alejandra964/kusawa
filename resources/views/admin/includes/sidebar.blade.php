@@ -134,6 +134,13 @@ License: You must have a valid license purchased only from themeforest(the above
         }
 
     </style>
+    <script type="text/javascript">  
+    var url = "{{ route('LangChange') }}";
+
+        window.test = function(e) {
+            window.location.href = url + "?lang="+ e.value;
+        } 
+</script>
 
 </head>
 <!--end::Head-->
@@ -224,11 +231,11 @@ License: You must have a valid license purchased only from themeforest(the above
                                         </svg>
                                         <!--end::Svg Icon-->
                                     </span>
-                                    <span class="menu-text ">Dashboard</span>
+                                    <span class="menu-text ">{{ __('messages.dashboard') }}</span>
                                 </a>
                             </li>
                             <li class="menu-section">
-                                <h4 class="menu-text ">Options</h4>
+                                <h4 class="menu-text ">{{ __('messages.options') }}</h4>
                                 <i class="menu-icon ki ki-bold-more-hor icon-md"></i>
                             </li>
 
@@ -245,7 +252,7 @@ License: You must have a valid license purchased only from themeforest(the above
                                             </g>
                                             </svg>
                                         <!--end::Svg Icon--></span>
-                                    <span class="menu-text ">Companies</span>
+                                    <span class="menu-text ">{{ __('messages.companies') }}</span>
                                     {{-- <i class="menu-arrow"></i> --}}
                                 </a>
                             </li>
@@ -265,7 +272,7 @@ License: You must have a valid license purchased only from themeforest(the above
                                             </g>
                                         </svg>
                                         <!--end::Svg Icon--></span>
-                                    <span class="menu-text ">Users</span>
+                                    <span class="menu-text ">{{ __('messages.users') }}</span>
                                     {{-- <i class="menu-arrow"></i> --}}
                                 </a>
                             </li>
@@ -283,7 +290,7 @@ License: You must have a valid license purchased only from themeforest(the above
                                             </g>
                                         </svg>
                                         <!--end::Svg Icon--></span>
-                                    <span class="menu-text ">Tracking Device</span>
+                                    <span class="menu-text ">{{ __('messages.tracking_device') }}</span>
                                     {{-- <i class="menu-arrow"></i> --}}
                                 </a>
                             </li>
@@ -301,7 +308,7 @@ License: You must have a valid license purchased only from themeforest(the above
                                             </g>
                                         </svg>
                                         <!--end::Svg Icon--></span>
-                                    <span class="menu-text ">Warehouse</span>
+                                    <span class="menu-text ">{{ __('messages.warehouse') }}</span>
                                     {{-- <i class="menu-arrow"></i> --}}
                                 </a>
                             </li>
@@ -323,7 +330,7 @@ License: You must have a valid license purchased only from themeforest(the above
                                             </g>
                                         </svg>
                                         <!--end::Svg Icon--></span>
-                                    <span class="menu-text ">Forklifts</span>
+                                    <span class="menu-text ">{{ __('messages.forklifts') }}</span>
                                     {{-- <i class="menu-arrow"></i> --}}
                                 </a>
                             </li>

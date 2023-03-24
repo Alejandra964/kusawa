@@ -8,7 +8,7 @@
             <!--begin::Info-->
             <div class="d-flex align-items-center flex-wrap mr-2">
                 <!--begin::Page Title-->
-                <h5 class="text-dark font-weight-bold mt-2 mb-2 mr-5">Devices</h5>
+                <h5 class="text-dark font-weight-bold mt-2 mb-2 mr-5">{{ __('messages.devices') }}</h5>
                 <!--end::Page Title-->
                 <!--begin::Actions-->
                 <div class="subheader-separator subheader-separator-ver mt-2 mb-2 mr-4 bg-gray-200"></div>
@@ -45,7 +45,7 @@
                 @endif
                 <div class="card-header flex-wrap border-0 pt-6 pb-0">
                     <div class="card-title">
-                        <h3 class="card-label">Devices
+                        <h3 class="card-label">{{ __('messages.devices') }}
                             {{-- <span class="d-block text-muted pt-2 font-size-sm">Devices made easy</span> --}}
                         </h3>
                     </div>
@@ -67,7 +67,7 @@
                                     </g>
                                 </svg>
                                 <!--end::Svg Icon-->
-                            </span>Register Device
+                            </span>{{ __('messages.register_d') }}
                         </button>
 
                         <!--end::Button-->
@@ -96,7 +96,7 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="userAddModalLabel">Add Device</h5>
+                <h5 class="modal-title" id="userAddModalLabel">{{ __('messages.add_device') }}</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <i aria-hidden="true" class="ki ki-close"></i>
                 </button>
@@ -106,24 +106,24 @@
                     @csrf
                     <div class="card-body">
                         <div class="form-group">
-                            <label>Device Name:</label>
+                            <label>{{ __('messages.device_name') }}:</label>
                             <input type="text" value="{{ $errors->first('name') }}" name="name" class="form-control form-control-solid" required
                                 placeholder="Enter device name" />
                         </div>
                         <div class="form-group">
-                            <label>Unique Identifier:</label>
+                            <label>{{ __('messages.unique_id') }}:</label>
                             <input type="text" name="unique_identifier" class="form-control form-control-solid" required
                                 placeholder="Enter unique identifier" />
                         </div>
                         <div class="form-group">
-                            <label>Phone:</label>
+                            <label>{{ __('messages.phone') }}:</label>
                             <input type="text" name="phone"  value="{{ $errors->first('phone') }}" class="form-control form-control-solid" required
                                 placeholder="Enter phone" />
                         </div>
                     </div>
                     <div class="card-footer">
-                        <button type="submit" class="btn btn-primary mr-2">Register</button>
-                        <button type="reset" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary mr-2">{{ __('messages.submit') }}</button>
+                        <button type="reset" class="btn btn-secondary" data-dismiss="modal">{{ __('messages.cancel') }}</button>
                     </div>
                 </form>
             </div>
@@ -139,7 +139,7 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="userEditModalLabel">Edit Device</h5>
+                <h5 class="modal-title" id="userEditModalLabel">{{ __('messages.edit_device') }}</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <i aria-hidden="true" class="ki ki-close"></i>
                 </button>
@@ -151,26 +151,26 @@
                     <div class="card-body">
                         <input type="hidden" name="device_id" id="device_id" />
                         <div class="form-group">
-                            <label>Device Name:</label>
+                            <label>{{ __('messages.device_name') }}:</label>
                             <input type="text" name="name" id="name"
                                 class="form-control form-control-solid" value="Loading..." required
                                 placeholder="Loading..." />
                         </div>
                         <div class="form-group">
-                            <label>Unique Identifier:</label>
+                            <label>{{ __('messages.unique_id') }}:</label>
                             <input type="text" name="unique_identifier"  id="unique_identifier" class="form-control form-control-solid" required
                                 placeholder="Enter unique identifier" />
                         </div>
                         <div class="form-group">
-                            <label>Phone:</label>
+                            <label>{{ __('messages.phone') }}:</label>
                             <input type="text" name="phone" id="phone"
                                 class="form-control form-control-solid" value="Loading..." required
                                 placeholder="Loading..." />
                         </div>
                     </div>
                     <div class="card-footer">
-                        <button type="submit" class="btn btn-primary mr-2">Update</button>
-                        <button type="reset" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary mr-2">{{ __('messages.update') }}</button>
+                        <button type="reset" class="btn btn-secondary" data-dismiss="modal">{{ __('messages.cancel') }}</button>
                     </div>
                 </form>
             </div>
@@ -187,18 +187,18 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="userDeleteModalLabel">Delete User</h5>
+                <h5 class="modal-title" id="userDeleteModalLabel">{{ __('messages.del_User') }}</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <i aria-hidden="true" class="ki ki-close"></i>
                 </button>
             </div>
             <div class="modal-body">
-                <p>Are you sure to delete this user ? </p>
+                <p>{{ __('messages.sure_del_user') }} </p>
             </div>
             <div class="modal-footer">
-                <a id="deleteUrl" class="btn btn-primary font-weight-bold">Yes</a>
+                <a id="deleteUrl" class="btn btn-primary font-weight-bold">{{ __('messages.yes') }}</a>
                 <button type="button" class="btn btn-light-primary font-weight-bold"
-                    data-dismiss="modal">Close</button>
+                    data-dismiss="modal">{{ __('messages.close') }}</button>
             </div>
         </div>
     </div>
@@ -294,17 +294,17 @@
                 }
             }, {
                 data: 'name',
-                title: 'Name'
+                title: '{{ __('messages.name') }}'
             }, {
                 data: 'unique_identifier',
-                title: 'Unique Identifier'
+                title: '{{ __('messages.unique_id') }}'
 
             }, {
                 data: 'device_contact',
-                title: 'Contact&nbsp;#'
+                title: '{{ __('messages.contact') }}'
             }, {
                 data: "id",
-                title: "Action",
+                title: '{{ __('messages.action') }}',
                 width: 150,
                 render: function(data, type, row) {
                     let permission_icon =
@@ -338,7 +338,7 @@
             dom: 'Bfrtip',
             buttons: [{
                     extend: 'pdfHtml5',
-                    text: 'Export PDF',
+                    text: '{{ __('messages.export') }}',
                     title: $('h3').text(),
                     orientation: 'landscape',
                     pageSize: 'LEGAL',
@@ -355,7 +355,7 @@
 
                 }, {
                     extend: 'print',
-                    text: 'Print PDF',
+                    text: '{{ __('messages.print_pdf') }}',
                     title: $('h3').text(),
                     // pageSize: 'LEGAL',
                     exportOptions: {
@@ -363,7 +363,7 @@
                     },
                 }, {
                     extend: 'excel',
-                    text: window.csvButtonTrans,
+                    text: '{{ __('messages.Excel') }}',
                     title: $('h3').text(),
                     exportOptions: {
                         columns: ':visible:not(:last-child)'
@@ -371,7 +371,7 @@
                 },
                 {
                     extend: 'copy',
-                    text: window.csvButtonTrans,
+                    text: '{{ __('messages.Copy') }}',
                     title: $('h3').text(),
                     exportOptions: {
                         columns: ':visible:not(:last-child)'

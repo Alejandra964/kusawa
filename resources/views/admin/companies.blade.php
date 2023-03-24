@@ -8,7 +8,7 @@
             <!--begin::Info-->
             <div class="d-flex align-items-center flex-wrap mr-2">
                 <!--begin::Page Title-->
-                <h5 class="text-dark font-weight-bold mt-2 mb-2 mr-5">Companies</h5>
+                <h5 class="text-dark font-weight-bold mt-2 mb-2 mr-5">{{ __('messages.companies') }}</h5>
                 <!--end::Page Title-->
                 <!--begin::Actions-->
                 <div class="subheader-separator subheader-separator-ver mt-2 mb-2 mr-4 bg-gray-200"></div>
@@ -46,7 +46,7 @@
                 @endif
                 <div class="card-header flex-wrap border-0 pt-6 pb-0">
                     <div class="card-title">
-                        <h3 class="card-label">Companies
+                        <h3 class="card-label">{{ __('messages.companies') }}
                             {{-- <span class="d-block text-muted pt-2 font-size-sm">Companies made easy</span> --}}
                         </h3>
                     </div>
@@ -68,7 +68,7 @@
                                     </g>
                                 </svg>
                                 <!--end::Svg Icon-->
-                            </span>Register Company
+                            </span>{{ __('messages.register_company') }}
                         </button>
 
                         <!--end::Button-->
@@ -110,7 +110,7 @@
                                     </span>
                                     <div class="text-inverse-danger font-weight-bolder font-size-h5 mb-2 mt-5">
                                         {{ $totalCompanies }}</div>
-                                    <div class="font-weight-bold text-inverse-danger font-size-sm">Total Companies
+                                    <div class="font-weight-bold text-inverse-danger font-size-sm">{{ __('messages.total_companies') }}
                                     </div>
                                 </div>
                                 <!--end::Body-->
@@ -149,7 +149,7 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="userAddModalLabel">Add Company</h5>
+                <h5 class="modal-title" id="userAddModalLabel">{{ __('messages.add_company') }}</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <i aria-hidden="true" class="ki ki-close"></i>
                 </button>
@@ -160,29 +160,29 @@
                     @csrf
                     <div class="card-body">
                         <div class="form-group">
-                            <label>Company Name:</label>
+                            <label>{{ __('messages.company_name') }}:</label>
                             <input type="text" name="name" class="form-control form-control-solid" required
                                 placeholder="Enter full name" />
                         </div>
                         <div class="form-group">
-                            <label>Email address:</label>
+                            <label>{{ __('messages.email_address') }}:</label>
                             <input type="email" name="email" class="form-control form-control-solid" required
                                 placeholder="Enter email" />
                         </div>
 
                         <div class="form-group">
-                            <label>Phone:</label>
+                            <label>{{ __('messages.phone') }}:</label>
                             <input type="text" name="phone" class="form-control form-control-solid" required
                                 placeholder="Enter phone" />
                         </div>
                         <div class="form-group">
-                            <label>Address:</label>
+                            <label>{{ __('messages.address') }}:</label>
                             <textarea name="address" id="address" class="form-control form-control-solid" required
                                 placeholder="Enter Address">
                             </textarea>
                         </div>
                         <div class="form-group row">
-                            <label class="col-xl-3 col-lg-3 col-form-label">Logo</label>
+                            <label class="col-xl-3 col-lg-3 col-form-label">{{ __('messages.logo') }}</label>
                             <div class="col-lg-9 col-xl-6">
                                 <div class="image-input image-input-outline" id="kt_profile_avatar"
                                     style="background-image: url({{ asset(auth::user()->image) }})">
@@ -210,14 +210,14 @@
                                         <i class="ki ki-bold-close icon-xs text-muted"></i>
                                     </span>
                                 </div>
-                                <span class="form-text text-muted">Allowed file types: png, jpg, jpeg.</span>
+                                <span class="form-text text-muted">{{ __('messages.allowed_file') }}.</span>
                             </div>
                         </div>
 
                     </div>
                     <div class="card-footer">
-                        <button type="submit" class="btn btn-primary mr-2">Register</button>
-                        <button type="reset" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary mr-2">{{ __('messages.register') }}</button>
+                        <button type="reset" class="btn btn-secondary" data-dismiss="modal">{{ __('messages.cancel') }}</button>
                     </div>
                 </form>
             </div>
@@ -233,7 +233,7 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="userEditModalLabel">Edit Company</h5>
+                <h5 class="modal-title" id="userEditModalLabel">{{ __('messages.edit_company') }}</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <i aria-hidden="true" class="ki ki-close"></i>
                 </button>
@@ -245,31 +245,31 @@
                     <div class="card-body">
                         <input type="hidden" name="user_id" id="user_id" />
                         <div class="form-group">
-                            <label>Company Name:</label>
+                            <label>{{ __('messages.company_name') }}:</label>
                             <input type="text" name="name" id="name"
                                 class="form-control form-control-solid" value="Loading..." required
                                 placeholder="Loading..." />
                         </div>
                         <div class="form-group">
-                            <label>Email address:</label>
+                            <label>{{ __('messages.email_address') }}:</label>
                             <input type="email" name="email" id="email"
                                 class="form-control form-control-solid" value="Loading..." required
                                 placeholder="Loading..." />
                         </div>
                         <div class="form-group">
-                            <label>Phone:</label>
+                            <label>{{ __('messages.phone') }}:</label>
                             <input type="text" name="phone" id="phone"
                                 class="form-control form-control-solid" value="Loading..." required
                                 placeholder="Loading..." />
                         </div>
                         <div class="form-group">
-                            <label>Address:</label>
-                            <textarea name="address" id="address" class="form-control form-control-solid"  required
+                            <label>{{ __('messages.address') }}:</label>
+                            <textarea name="address" id="address" class="form-control form-control-solid" value="Loading..." required
                                 placeholder="Loading...">
                                 </textarea>
                         </div>
                         <div class="form-group row">
-                            <label class="col-xl-3 col-lg-3 col-form-label">Logo</label>
+                            <label class="col-xl-3 col-lg-3 col-form-label">{{ __('messages.logo') }}</label>
                             <div class="col-lg-9 col-xl-6">
                                 <div class="image-input image-input-outline logo" id="kt_profile_avatar1"
                                     style="background-image: url({{ asset(auth::user()->image) }})">
@@ -297,13 +297,13 @@
                                         <i class="ki ki-bold-close icon-xs text-muted"></i>
                                     </span> --}}
                                 </div>
-                                <span class="form-text text-muted">Allowed file types: png, jpg, jpeg.</span>
+                                <span class="form-text text-muted">{{ __('messages.allowed_file') }}</span>
                             </div>
                         </div>
                     </div>
                     <div class="card-footer">
-                        <button type="submit" class="btn btn-primary mr-2">Update</button>
-                        <button type="reset" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary mr-2">{{ __('messages.update') }}</button>
+                        <button type="reset" class="btn btn-secondary" data-dismiss="modal">{{ __('messages.cancel') }}</button>
                     </div>
                 </form>
             </div>
@@ -320,18 +320,18 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="userDeleteModalLabel">Delete User</h5>
+                <h5 class="modal-title" id="userDeleteModalLabel">{{ __('messages.del_User') }}</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <i aria-hidden="true" class="ki ki-close"></i>
                 </button>
             </div>
             <div class="modal-body">
-                <p>Are you sure to delete this user ? </p>
+                <p>{{ __('messages.sure_del_user') }}</p>
             </div>
             <div class="modal-footer">
-                <a id="deleteUrl" class="btn btn-primary font-weight-bold">Yes</a>
+                <a id="deleteUrl" class="btn btn-primary font-weight-bold">{{ __('messages.yes') }}</a>
                 <button type="button" class="btn btn-light-primary font-weight-bold"
-                    data-dismiss="modal">Close</button>
+                    data-dismiss="modal">{{ __('messages.Close') }}</button>
             </div>
         </div>
     </div>
@@ -437,25 +437,25 @@
                 }
             }, {
                 data: 'logo',
-                title: 'Logo'
+                title: '{{ __('messages.logo') }}'
 
             }, {
                 data: 'name',
-                title: 'Name'
+                title: '{{ __('messages.name') }}'
             }, {
                 data: 'email',
-                title: 'Email'
+                title: '{{ __('messages.email') }}'
 
             }, {
                 data: 'contact_no',
-                title: 'Contact&nbsp;#'
+                title: '{{ __('messages.contact') }}'
             }, {
                 data: 'address',
-                title: 'Address'
+                title: '{{ __('messages.address') }}'
 
             }, {
                 data: "id",
-                title: "Action",
+                title: "{{ __('messages.action') }}",
                 width: 150,
                 render: function(data, type, row) {
                     let permission_icon =
@@ -494,7 +494,7 @@
             dom: 'Bfrtip',
             buttons: [{
                     extend: 'pdfHtml5',
-                    text: 'Export PDF',
+                    text: '{{ __('messages.export') }}',
                     title: $('h3').text(),
                     orientation: 'landscape',
                     pageSize: 'LEGAL',
@@ -511,7 +511,7 @@
 
                 }, {
                     extend: 'print',
-                    text: 'Print PDF',
+                    text: '{{ __('messages.print_pdf') }}',
                     title: $('h3').text(),
                     // pageSize: 'LEGAL',
                     exportOptions: {
@@ -519,7 +519,7 @@
                     },
                 }, {
                     extend: 'excel',
-                    text: window.csvButtonTrans,
+                    text: '{{ __('messages.Excel') }}',
                     title: $('h3').text(),
                     exportOptions: {
                         columns: ':visible:not(:last-child)'
@@ -527,7 +527,7 @@
                 },
                 {
                     extend: 'copy',
-                    text: window.csvButtonTrans,
+                    text: '{{ __('messages.Copy') }}',
                     title: $('h3').text(),
                     exportOptions: {
                         columns: ':visible:not(:last-child)'
