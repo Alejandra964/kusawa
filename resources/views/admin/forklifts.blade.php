@@ -691,7 +691,7 @@
 
             }, {
                 data: 'operator_id',
-                title: '{{ __('messages.operator') }}'
+                title: '{{ __('messages.operator') }}' ,
                 render: function(data, type, row) {
                     if (data != null)
                         return row.operator.name;
