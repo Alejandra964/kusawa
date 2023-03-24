@@ -57,7 +57,9 @@ class GeofenceService
     public function unAssignGeofence($device_id,$geo_id){
         $sessionId = Session('cookie');
         $data='{"deviceId":"'.$device_id.'","geofenceId":"'.$geo_id.'"}';
-        return static::curl('/api/permissions', 'DELETE', $sessionId, $data,array('Content-Type: application/json', 'Accept: application/json'));
+        $data =  static::curl('/api/permissions', 'DELETE', $sessionId, $data,array('Content-Type: application/json', 'Accept: application/json'));
+        return $data;
+        // dd($data);
     }    
 
     public function assignGeofence($device_id,$geo_id){

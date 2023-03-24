@@ -31,6 +31,7 @@ class ForkliftController extends Controller
     {
         if ($request->ajax()) {
             $forklifts = Forklift::with('company', 'device', 'operator', 'warehouse')->get();
+            // dd($forklifts);
             return DataTables::of($forklifts)->editColumn('logo', function ($img) {
                 $path = URL::asset('assets/media/company-profile-images/' . $img->logo);
                 return "<img src='" . $path . "' height='120' width='120'>";
@@ -107,15 +108,16 @@ class ForkliftController extends Controller
     public function update(Request $request)
     {
         $forklift = Forklift::find($request->hidden_id);
-
+        
         $oldOperator = User::find($forklift->operator_id);
         $oldDevice = Device::find($forklift->device_id);
-        $oldWarehouse= Device::find($forklift->warehouse_id);
+        $oldWarehouse= Warehouse::find($forklift->warehouse_id);
         $newDevice = Device::find($request->device_id);
         if($oldOperator && $oldDevice){
             $this->TcUserService->unAssignDeviceFromTcUser($oldOperator->tc_user_id, $oldDevice->tc_device_id);
         }
-
+        
+        // dd($oldDevice , $oldWarehouse);
         if($oldDevice && $oldWarehouse){
             $this->GeofenceService->unAssignGeofence($oldDevice->tc_device_id, $oldWarehouse->geofence_id);
         }
@@ -142,7 +144,7 @@ class ForkliftController extends Controller
         $forklift->company_id = $request->company_id;
         $forklift->operator_id = $request->operator_id;
         if ($forklift->save()) {
-            return redirect()->back()->with('success', 'Compnay registered successfully.');
+            return redirect()->back()->with('success', 'Forklift updated successfully.');
         }
         return redirect()->back()->with('error', 'Something went wrong.');
     }

@@ -40,7 +40,7 @@ class WarehouseController extends Controller
         $warehouse->company_id = $request->company_id;
         $warehouse->geofence_id = $geofence->id;
         if ($warehouse->save()) {
-            return redirect('/admin/warehouses')->with('success', 'Warehouse created successfully');
+            return redirect()->back()->with('success', 'Warehouse created successfully');
         }
         return redirect()->back()->with('error', 'Something went wrong');
     }
@@ -57,7 +57,7 @@ class WarehouseController extends Controller
         $warehouse->geofence_id = $geofence->id;
         if ($warehouse->save()) {
             Forklift::where('warehouse_id' ,$request->warehouse_id)->update(["company_id" => $request->company_id]);
-            return redirect('/admin/warehouses')->with('success', 'Warehouse updated successfully');
+            return redirect()->back()->with('success', 'Warehouse updated successfully');
         }
         return redirect()->back()->with('error', 'Something went wrong');
     }
@@ -71,7 +71,7 @@ class WarehouseController extends Controller
         $this->GeofenceService->deleteGeofence($warehouse->geofence_id);
         if ($warehouse->delete()) {
             Forklift::where('warehouse_id' ,$id)->update(["warehouse_id" => null]);
-            return redirect('/admin/warehouses')->with('success', 'Warehouse deleted successfully');
+            return redirect()->back()->with('success', 'Warehouse deleted successfully');
         }
         return redirect()->back()->with('error', 'Something went wrong');
     }
