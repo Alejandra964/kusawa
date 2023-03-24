@@ -47,7 +47,6 @@ class User extends Authenticatable
         return [
             "Admin",
             "Manager",
-            "Forklift Operator",
         ];
     }
 

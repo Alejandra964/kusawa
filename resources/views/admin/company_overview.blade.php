@@ -833,10 +833,6 @@
                     </div>
                 </form>
             </div>
-            {{-- <div class="modal-footer">
-                <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">Close</button>
-                <button type="button" class="btn btn-primary font-weight-bold">Save changes</button>
-            </div> --}}
         </div>
     </div>
 </div>
@@ -1172,7 +1168,6 @@
         });
         $(document).on('change', '.switch-user', function() {
             var id = $(this).attr('user_id');
-            console.log($(this).find('[class*="block-customer"]'))
             if ($(this).find('[class*="block-customer"]').is(':checked')) {
                 console.log("Add")
                 $(this).addClass('switch-danger')

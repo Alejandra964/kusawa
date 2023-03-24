@@ -36,7 +36,7 @@ class UsersController extends Controller
     public function index(Request $request)
     {
         if ($request->ajax()) {
-            $users = User::where('type', '!=', 'SuperAdmin')->with('company')->get();
+            $users = User::where('type', '!=', 'SuperAdmin')->where('type', '!=', 'Forklift Operator')->with('company')->get();
             return DataTables::of($users)->editColumn('image', function ($img) {
                 $path = URL::asset('assets/media/user-profile-images/' . $img->image);
                 return "<img src='" . $path . "' height='120' width='120'>";
@@ -44,11 +44,24 @@ class UsersController extends Controller
         }
         $companies = Company::get();
         $types = User::userTypes();
-        $totalUsers = (User::count()) - 1;
-        $totalAdmins = User::where('type','Admin')->count();
-        $totalOperators = User::where('type','Forklift Operator')->count();
-        $totalManagers = User::where('type','Manager')->count();
-        return view('admin/users', compact('companies', 'types','totalUsers','totalAdmins', 'totalOperators', 'totalManagers'));
+        $totalUsers = (User::where('type', '!=', 'Forklift Operator')->count()) - 1;
+        $totalAdmins = User::where('type', 'Admin')->count();
+        $totalManagers = User::where('type', 'Manager')->count();
+        return view('admin/users', compact('companies', 'types', 'totalUsers', 'totalAdmins', 'totalManagers'));
+    }
+
+    public function operators(Request $request)
+    {
+        if ($request->ajax()) {
+            $users = User::where('type', 'Forklift Operator')->with('company')->get();
+            return DataTables::of($users)->editColumn('image', function ($img) {
+                $path = URL::asset('assets/media/user-profile-images/' . $img->image);
+                return "<img src='" . $path . "' height='120' width='120'>";
+            })->escapeColumns([])->make(true);
+        }
+        $companies = Company::get();
+        $totalOperators = User::where('type', 'Forklift Operator')->count();
+        return view('admin/operators', compact('companies', 'totalOperators'));
     }
 
     public function profile(Request $request)
@@ -98,17 +111,82 @@ class UsersController extends Controller
                 $request->profile_avatar->move(public_path('assets/media/user-profile-images'), $image);
                 $user->image = $image;
             }
-
-
-            // $user->image = "storage/user-profile-images/default.png";
             $user->company_id = $request->company_id;
             if ($user->save()) {
                 return redirect()->back()->with('success', 'User created successfully.');
             }
         }
-
         return redirect()->back()->with('error', 'Something went wrong.');
     }
+
+
+
+    public function createOperator(Request $request)
+    {
+        $user = User::where('email', $request->email)->first();
+        if (isset($user->id)) {
+            return redirect()->back()->with('error', 'Email already exists.');
+        }
+        $tc_user_id = $this->TcUserService->createTcUser($request);
+        if ($tc_user_id) {
+            $user = new User();
+            $user->name = $request->name;
+            $user->tc_user_id = $tc_user_id;
+            $user->email = $request->email;
+            $user->password = Hash::make($request->password);
+            $user->phone = $request->phone;
+            $user->address = $request->address;
+            $user->operator_id = $request->operator_id;
+            $user->ibutton_key = $request->ibutton_key;
+            $user->license = $request->license;
+            $user->training_certificate = $request->training_certificate;
+            $user->date_of_joining = $request->date_of_joining;
+            $user->type = "Forklift Operator";
+            if ($request->file('profile_avatar')) {
+                $image = time() . '' . rand(10, 10000) . '.' . $request->file('profile_avatar')->getClientOriginalExtension();
+                $request->profile_avatar->move(public_path('assets/media/user-profile-images'), $image);
+                $user->image = $image;
+            }
+            $user->company_id = $request->company_id;
+            if ($user->save()) {
+                return redirect()->back()->with('success', 'User created successfully.');
+            }
+        }
+        return redirect()->back()->with('error', 'Something went wrong.');
+    }
+
+    public function updateOperator(Request $request)
+    {
+        $user = User::where('email', $request->email)->where('id', '!=', $request->user_id)->first();
+        if (isset($user->id)) {
+            return redirect()->back()->with('error', 'Email already exists.');
+        }
+        $user = User::find($request->user_id);
+        $user->name = $request->name;
+        $user->email = $request->email;
+        $user->phone = $request->phone;
+        $user->address = $request->address;
+        $user->operator_id = $request->operator_id;
+        $user->ibutton_key = $request->ibutton_key;
+        $user->license = $request->license;
+        $user->training_certificate = $request->training_certificate;
+        $user->date_of_joining = $request->date_of_joining;
+        $user->type = "Forklift Operator";
+        $user->company_id = $request->company_id;
+        if ($request->file('profile_avatar')) {
+            $image = time() . '' . rand(10, 10000) . '.' . $request->file('profile_avatar')->getClientOriginalExtension();
+            $request->profile_avatar->move(public_path('assets/media/user-profile-images'), $image);
+            $user->image = $image;
+        }
+
+        if ($user->save()) {
+            $this->TcUserService->updateTcUser($user);
+            return redirect()->back()->with('success', 'User updated successfully.');
+        }
+        return redirect()->back()->with('error', 'Something went wrong.');
+    }
+
+
     public function update(Request $request)
     {
         $user = User::where('email', $request->email)->where('id', '!=', $request->user_id)->first();
