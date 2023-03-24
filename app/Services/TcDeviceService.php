@@ -63,6 +63,14 @@ class TcDeviceService
 
     }
 
+    public function positions($data){
+        $sessionId = session('cookie');
+        $tc_device = new stdClass();
+        $data =  self::curl('/api/positions?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
+        return json_decode($data->response);
+
+    }
+
 
  
 

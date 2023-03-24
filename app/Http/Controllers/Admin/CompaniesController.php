@@ -58,9 +58,11 @@ class CompaniesController extends Controller
         if ($company->blocked == 1) {
             $company->blocked = 0;
             $message = trans('Unblocked Successfully');
+            User::where('company_id', $id)->update(["blocked" => 0]);
         } else {
             $company->blocked = 1;
             $message = trans('Blocked Successfully');
+            User::where('company_id', $id)->update(["blocked" => 1]);
         }
         $company->save();
         return response()->json($message);

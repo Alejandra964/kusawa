@@ -13,16 +13,18 @@ use Yajra\DataTables\DataTables;
 use URL;
 use App\Services\GeofenceService;
 use App\Services\TcUserService;
-
+use App\Services\TcDeviceService;
 class ForkliftController extends Controller
 {
     protected $TcUserService;
     protected $GeofenceService;
+    protected $TcDeviceService;
 
-    public function __construct(TcUserService $TcUserService, GeofenceService $GeofenceService)
+    public function __construct(TcUserService $TcUserService, GeofenceService $GeofenceService, TcDeviceService $TcDeviceService)
     {
         $this->TcUserService = $TcUserService;
         $this->GeofenceService = $GeofenceService;
+        $this->TcDeviceService = $TcDeviceService;
     }
 
     public function index(Request $request)
@@ -86,6 +88,22 @@ class ForkliftController extends Controller
         return $data;
     }
 
+    public function changeStatus($id)
+    {
+        $forklift = Forklift::find($id);
+        // dd($forklift);
+        if ($forklift->disabled == 1) {
+            $forklift->disabled = 0;
+            $message = trans('Unblocked Successfully');
+        } else {
+            $forklift->disabled = 1;
+            $message = trans('Blocked Successfully');
+        }
+        $forklift->save();
+        return response()->json($message);
+    }
+
+
     public function update(Request $request)
     {
         $forklift = Forklift::find($request->hidden_id);
@@ -127,5 +145,35 @@ class ForkliftController extends Controller
             return redirect('admin/forklifts')->with('success', 'Compnay registered successfully.');
         }
         return redirect('/admin/forklifts')->with('error', 'Something went wrong.');
+    }
+    public function positions()
+    {
+        $forklifts = Forklift::where('id','>',0)->where('device_id','!=', 'Not Assigned')->with('device', 'company')->get();
+        $device_ids = '';
+        $data = [];
+        foreach($forklifts as $value){
+            $device_ids .= 'deviceId=' . $value->device->tc_device_id . "&";
+        }
+        $device_ids = substr($device_ids, 0, -1);
+        $positions = $this->TcDeviceService->positions($device_ids);
+        foreach($forklifts as $key => $value){
+            foreach($positions as $val){
+                if( $value->device->tc_device_id == $val->deviceId){
+                    $data [$key]['id'] = $value->device->tc_device_id;
+                    $data [$key]['make'] = $value->make;
+                    $data [$key]['model'] = $value->model;
+                    $data [$key]['reg_date'] = $value->reg_date;
+                    $data [$key]['reg_date'] = $value->reg_date;
+                    $data [$key]['company'] = $value->company == null ? "Not Assigned" : $value->company;
+                    $data [$key]['longitude'] = $val->longitude;
+                    $data [$key]['latitude'] = $val->latitude;
+                    $data [$key]['speed'] = $val->speed;
+                    $data [$key]['time'] = date('Y-m-d h:i A',strtotime($val->serverTime));
+                    // $data[$key]['position']  = $val;
+                }
+            }
+        }
+        // dd($data);
+        return $data;
     }
 }
