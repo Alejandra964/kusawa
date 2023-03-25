@@ -110,6 +110,8 @@ class UsersController extends Controller
                 $image = time() . '' . rand(10, 10000) . '.' . $request->file('profile_avatar')->getClientOriginalExtension();
                 $request->profile_avatar->move(public_path('assets/media/user-profile-images'), $image);
                 $user->image = $image;
+            }else{
+                $user->image = 'default.jpg';
             }
             $user->company_id = $request->company_id;
             if ($user->save()) {

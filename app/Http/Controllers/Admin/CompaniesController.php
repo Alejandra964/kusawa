@@ -30,6 +30,7 @@ class CompaniesController extends Controller
 
     public function register(Request $request)
     {
+        // dd($request->all());
         $user = Company::where('email', $request->email)->first();
         if (isset($user->id)) {
             return redirect()->back()->with('error', 'Email already exists.');
@@ -39,9 +40,14 @@ class CompaniesController extends Controller
         $user->email = $request->email;
         $user->contact_no = $request->phone;
         $user->address = $request->address;
-        $image = time() . '' . rand(10, 10000) . '.' . $request->file('profile_avatar')->getClientOriginalExtension();
-        $request->profile_avatar->move(public_path('assets/media/company-profile-images'), $image);
-        $user->logo = $image;
+        if (request()->hasFile('profile_avatar')) {
+            $image = time() . '' . rand(10, 10000) . '.' . $request->file('profile_avatar')->getClientOriginalExtension();
+            $request->profile_avatar->move(public_path('assets/media/company-profile-images'), $image);
+            $user->logo = $image;
+        }else{
+            $user->logo = 'default.jpg';
+        }
+        
         if ($user->save()) {
             return redirect()->back()->with('success', 'Compnay registered successfully.');
         }
