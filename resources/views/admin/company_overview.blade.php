@@ -8,7 +8,7 @@
             <!--begin::Info-->
             <div class="d-flex align-items-center flex-wrap mr-2">
                 <!--begin::Page Title-->
-                <h5 class="text-dark font-weight-bold mt-2 mb-2 mr-5">Company Overiew</h5>
+                <h5 class="text-dark font-weight-bold mt-2 mb-2 mr-5">{{ __('messages.company_overiew')}}</h5>
                 <!--end::Page Title-->
                 <!--begin::Actions-->
                 <div class="subheader-separator subheader-separator-ver mt-2 mb-2 mr-4 bg-gray-200"></div>
@@ -43,7 +43,7 @@
                 @endif
                 <div class="card-header flex-wrap border-0 pt-6 pb-0">
                     <div class="card-title">
-                        <h3 class="card-label">Name: {{ $company->name }}
+                        <h3 class="card-label">{{ __('messages.name')}}: {{ $company->name }}
                             {{-- <span class="d-block text-muted pt-2 font-size-sm">Companies made easy</span> --}}
                         </h3>
                     </div>
@@ -84,7 +84,7 @@
                                     </span>
                                     <div class="text-inverse-danger font-weight-bolder font-size-h5 mb-2 mt-5">
                                         {{ $totalUsers }}</div>
-                                    <div class="font-weight-bold text-inverse-danger font-size-sm">Total Users
+                                    <div class="font-weight-bold text-inverse-danger font-size-sm">{{ __('messages.total_users')}}
                                     </div>
                                 </div>
                                 <!--end::Body-->
@@ -117,7 +117,7 @@
                                     </span>
                                     <div class="text-inverse-danger font-weight-bolder font-size-h5 mb-2 mt-5">
                                         {{ $totalAdmins }}</div>
-                                    <div class="font-weight-bold text-inverse-danger font-size-sm">Total Admins
+                                    <div class="font-weight-bold text-inverse-danger font-size-sm">{{ __('messages.total_admin')}}
                                     </div>
                                 </div>
                                 <!--end::Body-->
@@ -149,7 +149,7 @@
                                     </span>
                                     <div class="text-inverse-danger font-weight-bolder font-size-h5 mb-2 mt-5">
                                         {{ $totalManagers }}</div>
-                                    <div class="font-weight-bold text-inverse-danger font-size-sm">Total Managers
+                                    <div class="font-weight-bold text-inverse-danger font-size-sm">{{ __('messages.total_manager')}}
                                     </div>
                                 </div>
                                 <!--end::Body-->
@@ -181,7 +181,7 @@
                                     </span>
                                     <div class="text-inverse-danger font-weight-bolder font-size-h5 mb-2 mt-5">
                                         {{ $totalOperators }}</div>
-                                    <div class="font-weight-bold text-inverse-danger font-size-sm">Total Operators
+                                    <div class="font-weight-bold text-inverse-danger font-size-sm">{{ __('messages.total_operators')}}
                                     </div>
                                 </div>
                                 <!--end::Body-->
@@ -211,7 +211,7 @@
                                     </span>
                                     <div class="text-inverse-danger font-weight-bolder font-size-h5 mb-2 mt-5">
                                         {{ $totalWarehouses }}</div>
-                                    <div class="font-weight-bold text-inverse-danger font-size-sm">Total Warehouses
+                                    <div class="font-weight-bold text-inverse-danger font-size-sm">{{ __('messages.total_warehouse')}}
                                     </div>
                                 </div>
                                 <!--end::Body-->
@@ -242,7 +242,7 @@
                                     </span>
                                     <div class="text-inverse-danger font-weight-bolder font-size-h5 mb-2 mt-5">
                                         {{ $totalForklifts }}</div>
-                                    <div class="font-weight-bold text-inverse-danger font-size-sm">Total Forklifts
+                                    <div class="font-weight-bold text-inverse-danger font-size-sm">{{ __('messages.total_forklifts')}}
                                     </div>
                                 </div>
                                 <!--end::Body-->
@@ -253,7 +253,7 @@
                     <br>
 
                     <div class="navbar navbar-expand-lg navbar-light">
-                        <h3 class="card-label"> Company Users</h3>
+                        <h3 class="card-label"> {{ __('messages.companies')}}{{ __('messages.users')}}</h3>
                         <button class="navbar-toggler" type="button" data-toggle="collapse"
                             data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
                             aria-label="Toggle navigation">
@@ -281,7 +281,7 @@
                                                 </g>
                                             </svg>
                                             <!--end::Svg Icon-->
-                                        </span>Add User
+                                        </span>{{ __('messages.add_user')}}
                                     </button>
 
                                 </li>
@@ -301,7 +301,7 @@
 
 
                     <div class="navbar navbar-expand-lg navbar-light">
-                        <h3 class="card-label"> Company Warehouses</h3>
+                        <h3 class="card-label"> {{ __('messages.companies')}}{{ __('messages.warehouse')}}</h3>
                         <button class="navbar-toggler" type="button" data-toggle="collapse"
                             data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
                             aria-label="Toggle navigation">
@@ -329,7 +329,7 @@
                                                 </g>
                                             </svg>
                                             <!--end::Svg Icon-->
-                                        </span>Add Warehouse
+                                        </span>{{ __('messages.add_warehouse')}}
                                     </button>
                                 </li>
                             </ul>
@@ -349,7 +349,7 @@
 
 
                     <div class="navbar navbar-expand-lg navbar-light">
-                        <h3 class="card-label"> Company Forklifts</h3>
+                        <h3 class="card-label"> {{ __('messages.companies')}}{{ __('messages.forklifts')}}</h3>
                         <button class="navbar-toggler" type="button" data-toggle="collapse"
                             data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
                             aria-label="Toggle navigation">
@@ -377,7 +377,7 @@
                                                 </g>
                                             </svg>
                                             <!--end::Svg Icon-->
-                                        </span>Add Forklifts
+                                        </span>{{ __('messages.add_forklifts')}}
                                     </button>
                                 </li>
                             </ul>
@@ -409,7 +409,7 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="userAddModalLabel">Add User</h5>
+                <h5 class="modal-title" id="userAddModalLabel">{{ __('messages.add_user')}}</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <i aria-hidden="true" class="ki ki-close"></i>
                 </button>
@@ -420,30 +420,30 @@
                     @csrf
                     <div class="card-body">
                         <div class="form-group">
-                            <label>Full Name:</label>
+                            <label>{{ __('messages.full_name')}}:</label>
                             <input type="text" name="name" class="form-control form-control-solid" required />
                         </div>
                         <div class="form-group">
-                            <label>Email address:</label>
+                            <label>{{ __('messages.email_address')}}:</label>
                             <input type="email" name="email" class="form-control form-control-solid" required />
                         </div>
                         <div class="form-group">
-                            <label>Password:</label>
+                            <label>{{ __('messages.password')}}:</label>
                             <input type="password" minlength="8" name="password"
                                 class="form-control form-control-solid" required />
                         </div>
                         <div class="form-group">
-                            <label>Phone:</label>
+                            <label>{{ __('messages.phone')}}:</label>
                             <input type="text" name="phone" class="form-control form-control-solid" required />
                         </div>
                         <div class="form-group">
-                            <label>Address:</label>
+                            <label>{{ __('messages.address')}}:</label>
                             {{-- <input type="text" name="address" class="form-control form-control-solid" required placeholder="Entere address" /> --}}
                             <textarea name="address" id="address" class="form-control form-control-solid" required>
                             </textarea>
                         </div>
                         <div class="form-group row">
-                            <label class="col-xl-3 col-lg-3 col-form-label">Image</label>
+                            <label class="col-xl-3 col-lg-3 col-form-label">{{ __('messages.image')}}</label>
                             <div class="col-lg-9 col-xl-6">
                                 <div class="image-input image-input-outline" id="kt_profile_avatar"
                                     style="background-image: url({{ asset(auth::user()->image) }})">
@@ -471,7 +471,7 @@
                                         <i class="ki ki-bold-close icon-xs text-muted"></i>
                                     </span>
                                 </div>
-                                <span class="form-text text-muted">Allowed file types: png, jpg, jpeg.</span>
+                                <span class="form-text text-muted">{{ __('messages.allowed_file')}}</span>
                             </div>
                         </div>
 
@@ -482,7 +482,7 @@
                         </div>
 
                         <div class="form-group">
-                            <label>Designation</label>
+                            <label>{{ __('messages.designation')}}</label>
                             <select class="form-control form-control-solid" name="type">
                                 <option hidden value="">--Select Designation--</option>
                                 @foreach ($types as $key => $value)
@@ -493,8 +493,8 @@
 
                     </div>
                     <div class="card-footer">
-                        <button type="submit" class="btn btn-primary mr-2">Submit</button>
-                        <button type="reset" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary mr-2">{{ __('messages.submit')}}</button>
+                        <button type="reset" class="btn btn-secondary" data-dismiss="modal">{{ __('messages.cancel')}}</button>
                     </div>
                 </form>
             </div>
@@ -510,7 +510,7 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="userEditModalLabel">Edit User</h5>
+                <h5 class="modal-title" id="userEditModalLabel">{{ __('messages.edit_user')}}</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <i aria-hidden="true" class="ki ki-close"></i>
                 </button>
@@ -522,25 +522,25 @@
                     <div class="card-body">
                         <input type="hidden" name="user_id" id="user_id" />
                         <div class="form-group">
-                            <label>Full Name:</label>
+                            <label>{{ __('messages.full_name')}}:</label>
                             <input type="text" name="name" id="name"
                                 class="form-control form-control-solid" value="Loading..." required
                                 placeholder="Loading..." />
                         </div>
                         <div class="form-group">
-                            <label>Email address:</label>
+                            <label>{{ __('messages.email_address')}}:</label>
                             <input type="email" name="email" id="email"
                                 class="form-control form-control-solid" value="Loading..." required
                                 placeholder="Loading..." />
                         </div>
                         <div class="form-group">
-                            <label>phone:</label>
+                            <label>{{ __('messages.phone')}}:</label>
                             <input type="text" name="phone" id="phone"
                                 class="form-control form-control-solid" value="Loading..." required
                                 placeholder="Loading..." />
                         </div>
                         <div class="form-group">
-                            <label>Address:</label>
+                            <label>{{ __('messages.address')}}:</label>
                             <textarea name="address" id="edit_user_address" class="form-control form-control-solid" value="Loading..." required
                                 placeholder="Loading...">
                                 </textarea>
@@ -566,10 +566,10 @@
                                     <i class="ki ki-bold-close icon-xs text-muted"></i>
                                 </span> --}}
                             </div>
-                            <span class="form-text text-muted">Allowed file types: png, jpg, jpeg.</span>
+                            <span class="form-text text-muted">{{ __('messages.allowed_file')}}</span>
                         </div>
                         <div class="form-group" style="display:none">
-                            <label>Assign Company:</label>
+                            <label>{{ __('messages.assign_company')}}:</label>
                             <select type="hidden" class="form-control form-control-solid" id="selectWarehouse"
                                 name="company_id">
                                 <option selected value="{{ $company->id }}">{{ $company->name }}</option>
@@ -577,7 +577,7 @@
                         </div>
 
                         <div class="form-group">
-                            <label>Designation</label>
+                            <label>{{ __('messages.designation')}}</label>
                             <select class="form-control form-control-solid" id="userType" name="type">
                                 <option hidden value="">--Select Designation--</option>
                                 @foreach ($types as $key => $value)
@@ -589,8 +589,8 @@
 
                     </div>
                     <div class="card-footer">
-                        <button type="submit" class="btn btn-primary mr-2">Submit</button>
-                        <button type="reset" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary mr-2">{{ __('messages.submit')}}</button>
+                        <button type="reset" class="btn btn-secondary" data-dismiss="modal">{{ __('messages.cancel')}}</button>
                     </div>
                 </form>
             </div>
@@ -607,18 +607,18 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="userDeleteModalLabel">Delete User</h5>
+                <h5 class="modal-title" id="userDeleteModalLabel">{{ __('messages.del_User')}}</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <i aria-hidden="true" class="ki ki-close"></i>
                 </button>
             </div>
             <div class="modal-body">
-                <p>Are you sure to delete this user ? </p>
+                <p>{{ __('messages.sure_del_user')}} </p>
             </div>
             <div class="modal-footer">
                 <a id="useDeleteUrl" class="btn btn-primary font-weight-bold">Yes</a>
                 <button type="button" class="btn btn-light-primary font-weight-bold"
-                    data-dismiss="modal">Close</button>
+                    data-dismiss="modal">{{ __('messages.close')}} </button>
             </div>
         </div>
     </div>
@@ -629,7 +629,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="passChangeModalLabel">Change Password</h5>
+                <h5 class="modal-title" id="passChangeModalLabel">{{ __('messages.change_password')}} </h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <i aria-hidden="true" class="ki ki-close"></i>
                 </button>
@@ -639,14 +639,14 @@
                     @csrf
                     <input type="hidden" name="user_id" id="changePassUser" />
                     <div class="form-group">
-                        <label>Change:</label>
+                        <label>{{ __('messages.change')}} :</label>
                         <input type="password" name="password" minlength="8" id="password"
                             class="form-control form-control-solid" required />
                     </div>
                 </div>
                 <div class="card-footer">
-                    <button type="submit" class="btn btn-primary mr-2">Change</button>
-                    <button type="reset" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary mr-2">{{ __('messages.change')}} </button>
+                    <button type="reset" class="btn btn-secondary" data-dismiss="modal">{{ __('messages.cancel')}} </button>
                 </div>
             </form>
         </div>
@@ -668,7 +668,7 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="warehouseAddModalLabel">Add </h5>
+                <h5 class="modal-title" id="warehouseAddModalLabel">{{ __('messages.add')}} </h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <i aria-hidden="true" class="ki ki-close"></i>
                 </button>
@@ -684,14 +684,14 @@
                             </select>
                         </div>
                         <div class="form-group">
-                            <label>Warehouse Name:</label>
+                            <label>{{ __('messages.warehouse')}} {{ __('messages.name')}}:</label>
                             <input type="text" name="name" id="warehouseName"
                                 class="form-control form-control-solid" required />
                         </div>
 
                         <div class="form-group">
-                            <label>Geofence:</label>
-                            <span class="btn btn-sm btn-danger" id="geo_reset" style="float:right">Reset Map</span>
+                            <label>{{ __('messages.geofence')}}:</label>
+                            <span class="btn btn-sm btn-danger" id="geo_reset" style="float:right">{{ __('messages.reset_map')}}</span>
                         </div>
 
                         <div id="map" style="height: 470px;"></div>
@@ -702,8 +702,8 @@
                         <input type="hidden" name="geofence" id="geofence_area">
                         <input type="hidden" name="warehouse_id" id="warehouse_id">
                         <input type="hidden" name="geofence_id" id="geofence_id">
-                        <button type="button" id="form_submit" class="btn btn-primary mr-2">Submit</button>
-                        <button type="reset" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                        <button type="button" id="form_submit" class="btn btn-primary mr-2">{{ __('messages.submit')}}</button>
+                        <button type="reset" class="btn btn-secondary" data-dismiss="modal">{{ __('messages.cancel')}}</button>
                     </div>
                 </form>
             </div>
@@ -719,18 +719,18 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="warehouseDeleteModalLabel">Delete Warehouse</h5>
+                <h5 class="modal-title" id="warehouseDeleteModalLabel">{{ __('messages.warehouse_del')}}</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <i aria-hidden="true" class="ki ki-close"></i>
                 </button>
             </div>
             <div class="modal-body">
-                <p>Are you sure to delete this warehouse ? </p>
+                <p>{{ __('messages.del_warehouse')}} </p>
             </div>
             <div class="modal-footer">
-                <a id="deleteUrl" class="btn btn-primary font-weight-bold">Yes</a>
+                <a id="deleteUrl" class="btn btn-primary font-weight-bold">{{ __('messages.yes')}}</a>
                 <button type="button" class="btn btn-light-primary font-weight-bold"
-                    data-dismiss="modal">Close</button>
+                    data-dismiss="modal">{{ __('messages.close')}}</button>
             </div>
         </div>
     </div>
@@ -744,7 +744,7 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="forkliftAddModalLabel">Add Forklift</h5>
+                <h5 class="modal-title" id="forkliftAddModalLabel">{{ __('messages.add_forklift')}}</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <i aria-hidden="true" class="ki ki-close"></i>
                 </button>
@@ -755,21 +755,21 @@
                     @csrf
                     <div class="card-body">
                         <div class="form-group">
-                            <label>Make</label>
+                            <label>{{ __('messages.make')}}</label>
                             <input type="text" name="make" class="form-control form-control-solid" required />
                         </div>
                         <div class="form-group">
-                            <label>Model</label>
+                            <label>{{ __('messages.model')}}</label>
                             <input type="model" name="model" class="form-control form-control-solid" required />
                         </div>
 
                         <div class="form-group">
-                            <label>Registration Date</label>
+                            <label>{{ __('messages.registration_date')}}</label>
                             <input type="date" name="reg_date" class="form-control form-control-solid" required />
                         </div>
 
                         <div class="form-group">
-                            <label>Registration#</label>
+                            <label>{{ __('messages.registration')}}#</label>
                             <input type="Text" name="reg_no" class="form-control form-control-solid" required />
                         </div>
 
@@ -781,7 +781,7 @@
                         </div>
 
                         <div class="form-group">
-                            <label>Assign Warehouse:</label>
+                            <label>{{ __('messages.assign_warehouse')}}:</label>
                             <select class="form-control form-control-solid" name="warehouse_id"
                                 id="warehouse_create">
                                 <option value="">--- Select Company First ---</option>
@@ -789,7 +789,7 @@
                         </div>
 
                         <div class="form-group">
-                            <label>Assign Device:</label>
+                            <label>{{ __('messages.assign_device')}}:</label>
 
                             <select class="form-control form-control-solid" name="device_id">
                                 <option value="">Not Assigned</option>
@@ -800,7 +800,7 @@
                         </div>
 
                         <div class="form-group">
-                            <label>Assign Operator:</label>
+                            <label>{{ __('messages.assign_operator')}}:</label>
 
                             <select class="form-control form-control-solid" id="operator_id_create"
                                 name="operator_id">
@@ -810,8 +810,8 @@
                     </div>
 
                     <div class="card-footer">
-                        <button type="submit" class="btn btn-primary mr-2">Register</button>
-                        <button type="reset" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary mr-2">{{ __('messages.register')}}</button>
+                        <button type="reset" class="btn btn-secondary" data-dismiss="modal">{{ __('messages.cancel')}}</button>
                     </div>
                 </form>
             </div>
@@ -823,7 +823,7 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="forkliftEditModalLabel">Edit Forklift</h5>
+                <h5 class="modal-title" id="forkliftEditModalLabel">{{ __('messages.edit_forklift')}}</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <i aria-hidden="true" class="ki ki-close"></i>
                 </button>
@@ -835,24 +835,24 @@
                     <input type="hidden" name="hidden_id" id="hidden_forklift_id" />
                     <div class="card-body">
                         <div class="form-group">
-                            <label>Make</label>
+                            <label>{{ __('messages.make')}}</label>
                             <input type="text" name="make" id="make"
                                 class="form-control form-control-solid" required />
                         </div>
                         <div class="form-group">
-                            <label>Model</label>
+                            <label>{{ __('messages.model')}}</label>
                             <input type="model" name="model" id="model"
                                 class="form-control form-control-solid" required />
                         </div>
 
                         <div class="form-group">
-                            <label>Registration Date</label>
+                            <label>{{ __('messages.registration_date')}}</label>
                             <input type="date" name="reg_date" id="reg_date"
                                 class="form-control form-control-solid" required />
                         </div>
 
                         <div class="form-group">
-                            <label>Registration#</label>
+                            <label>{{ __('messages.registration')}}#</label>
                             <input type="Text" name="reg_no" id="reg_no"
                                 class="form-control form-control-solid" required />
                         </div>
@@ -865,13 +865,13 @@
                         </div>
 
                         <div class="form-group">
-                            <label>Assign Warehouse:</label>
+                            <label>{{ __('messages.assign_warehouse')}}:</label>
                             <select class="form-control form-control-solid" name="warehouse_id" id="ware_house_id">
                             </select>
                         </div>
 
                         <div class="form-group">
-                            <label>Assign Device:</label>
+                            <label>{{ __('messages.assign_device')}}:</label>
 
                             <select class="form-control form-control-solid" id="device_id" name="device_id">
                                 <option value="">Not Assigned</option>
@@ -882,7 +882,7 @@
                         </div>
 
                         <div class="form-group">
-                            <label>Assign Operator:</label>
+                            <label>{{ __('messages.assign_operator')}}:</label>
                             <select class="form-control form-control-solid" id="operator_id" name="operator_id">
                                 <option value="">Not Assigned</option>
                                 @foreach ($forkliftDrivers as $key => $value)
@@ -893,8 +893,8 @@
                     </div>
 
                     <div class="card-footer">
-                        <button type="submit" class="btn btn-primary mr-2">Update</button>
-                        <button type="reset" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary mr-2">{{ __('messages.update')}}</button>
+                        <button type="reset" class="btn btn-secondary" data-dismiss="modal">{{ __('messages.cancel')}}</button>
                     </div>
                 </form>
             </div>
@@ -1025,28 +1025,28 @@
                 }
             }, {
                 data: 'image',
-                title: 'Image'
+                title: '{{ __('messages.image')}}'
             }, {
                 data: 'name',
-                title: 'Name'
+                title: '{{ __('messages.name')}}'
             }, {
                 data: 'email',
-                title: 'Email'
+                title: '{{ __('messages.email')}}'
 
             }, {
                 data: 'phone',
-                title: 'phone&nbsp;#'
+                title: '{{ __('messages.phone')}}#'
             }, {
                 data: 'address',
-                title: 'Address'
+                title: '{{ __('messages.address')}}'
 
             }, {
                 data: 'type',
-                title: 'Type'
+                title: '{{ __('messages.type')}}'
 
             }, {
                 data: 'id',
-                title: 'Company',
+                title: '{{ __('messages.company')}}',
                 render: function(data, type, row) {
                     if (row.company == null) {
                         return "<span class='text-danger'>Not Assigned</span>"
@@ -1057,7 +1057,7 @@
 
             }, {
                 data: "id",
-                title: "Action",
+                title: "{{ __('messages.action')}}",
                 width: 150,
                 render: function(data, type, row) {
                     let permission_icon =
@@ -1096,7 +1096,7 @@
             dom: 'Bfrtip',
             buttons: [{
                     extend: 'pdfHtml5',
-                    text: 'Export PDF',
+                    text: '{{ __('messages.export')}}',
                     title: $('h3').text(),
                     orientation: 'landscape',
                     pageSize: 'LEGAL',
@@ -1113,7 +1113,7 @@
 
                 }, {
                     extend: 'print',
-                    text: 'Print PDF',
+                    text: '{{ __('messages.print_pdf')}}',
                     title: $('h3').text(),
                     // pageSize: 'LEGAL',
                     exportOptions: {
@@ -1121,7 +1121,7 @@
                     },
                 }, {
                     extend: 'excel',
-                    text: window.csvButtonTrans,
+                    text: '{{ __('messages.Excel')}}',
                     title: $('h3').text(),
                     exportOptions: {
                         columns: ':visible:not(:last-child)'
@@ -1129,7 +1129,7 @@
                 },
                 {
                     extend: 'copy',
-                    text: window.csvButtonTrans,
+                    text: '{{ __('messages.Copy')}}',
                     title: $('h3').text(),
                     exportOptions: {
                         columns: ':visible:not(:last-child)'
@@ -1386,10 +1386,10 @@
                 }
             }, {
                 data: 'name',
-                title: 'Name'
+                title: '{{ __('messages.name')}}'
             }, {
                 data: 'Comapny',
-                title: 'Company',
+                title: '{{ __('messages.companies')}}',
                 render: function(data, type, row) {
                     if (row.company == null) {
                         return "<span class='text-danger'>Not Assigned</span>"
@@ -1400,7 +1400,7 @@
 
             }, {
                 data: "id",
-                title: "Action",
+                title: '{{ __('messages.action')}}',
                 width: 150,
                 render: function(data, type, row) {
                     let permission_icon =
@@ -1443,7 +1443,7 @@
 
                 }, {
                     extend: 'print',
-                    text: 'Print PDF',
+                    text: '{{ __('messages.print_pdf')}}',
                     title: $('h3').text(),
                     // pageSize: 'LEGAL',
                     exportOptions: {
@@ -1451,7 +1451,7 @@
                     },
                 }, {
                     extend: 'excel',
-                    text: window.csvButtonTrans,
+                    text: '{{ __('messages.Excel')}}',
                     title: $('h3').text(),
                     exportOptions: {
                         columns: ':visible:not(:last-child)'
@@ -1459,7 +1459,7 @@
                 },
                 {
                     extend: 'copy',
-                    text: window.csvButtonTrans,
+                    text: '{{ __('messages.Copy')}}',
                     title: $('h3').text(),
                     exportOptions: {
                         columns: ':visible:not(:last-child)'
@@ -1622,18 +1622,18 @@
                 }
             }, {
                 data: 'make',
-                title: 'Make'
+                title:  '{{ __('messages.make')}}'
 
             }, {
                 data: 'model',
-                title: 'Model'
+                title: '{{ __('messages.model')}}'
             }, {
                 data: 'reg_date',
-                title: 'Registration&nbsp;Date'
+                title: '{{ __('messages.registration_date')}}'
 
             }, {
                 data: 'device_id',
-                title: 'Device',
+                title: '{{ __('messages.devices')}}',
                 render: function(data, type, row) {
                     if (row.device == null) {
                         return "<span class=''>Not Assigned</span>"
@@ -1643,7 +1643,7 @@
                 }
             }, {
                 data: 'warehouse_id',
-                title: 'Warehouse',
+                title: '{{ __('messages.warehouse')}}',
                 render: function(data, type, row) {
                     if (row.warehouse == null) {
                         return "<span class=''>Not Assigned</span>"
@@ -1653,11 +1653,11 @@
                 }
             }, {
                 data: 'reg_no',
-                title: 'Registration#'
+                title: '{{ __('messages.registration')}}#'
 
             }, {
                 data: 'company_id',
-                title: 'Company',
+                title: '{{ __('messages.companies')}}',
                 render: function(data, type, row) {
                     if (row.company == null) {
                         return "<span class=''>Not Assigned</span>"
@@ -1676,7 +1676,7 @@
                 }
             }, {
                 data: "id",
-                title: "Action",
+                title: '{{ __('messages.action') }}',
                 width: 150,
                 render: function(data, type, row) {
                     let permission_icon =
@@ -1709,7 +1709,7 @@
             dom: 'Bfrtip',
             buttons: [{
                     extend: 'pdfHtml5',
-                    text: 'Export PDF',
+                    text: '{{ __('messages.export') }}',
                     title: $('h3').text(),
                     orientation: 'landscape',
                     pageSize: 'LEGAL',
@@ -1726,7 +1726,7 @@
 
                 }, {
                     extend: 'print',
-                    text: 'Print PDF',
+                    text: '{{ __('messages.print_pdf') }}',
                     title: $('h3').text(),
                     // pageSize: 'LEGAL',
                     exportOptions: {
@@ -1734,7 +1734,7 @@
                     },
                 }, {
                     extend: 'excel',
-                    text: window.csvButtonTrans,
+                    text: '{{ __('messages.Excel') }}',
                     title: $('h3').text(),
                     exportOptions: {
                         columns: ':visible:not(:last-child)'
@@ -1742,7 +1742,7 @@
                 },
                 {
                     extend: 'copy',
-                    text: window.csvButtonTrans,
+                    text:'{{ __('messages.Copy') }}',
                     title: $('h3').text(),
                     exportOptions: {
                         columns: ':visible:not(:last-child)'
