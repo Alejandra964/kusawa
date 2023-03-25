@@ -62,7 +62,7 @@
                         </div>
                         <!--end::Header-->
                         <!--begin::Form-->
-                        <form method="post" action="{{ url('/profile/personal') }}" id="personalInfoForm"
+                        <form method="post" action="{{ url('/admin/profile/personal') }}" id="personalInfoForm"
                             enctype='multipart/form-data'>
                             @csrf
                             <!--begin::Body-->
@@ -70,25 +70,24 @@
                                 <div class="row">
                                     <label class="col-xl-3"></label>
                                     <div class="col-lg-9 col-xl-6">
-                                        <h5 class="font-weight-bold mb-6">User Info</h5>
+                                        <h5 class="font-weight-bold mb-6 text-capitalize">{{auth::user()->type}} Info</h5>
                                     </div>
                                 </div>
                                 <div class="form-group row">
                                     <label class="col-xl-3 col-lg-3 col-form-label">Logo</label>
                                     <div class="col-lg-9 col-xl-6">
 
-                                        <div class="image-input image-input-outline" id="kt_profile_avatar"
-                                            style="background-image: url({{ asset(auth::user()->image) }})">
-                                            <div class="image-input-wrapper"
-                                                style="background-image: url({{ asset(auth::user()->image) }})">
+                                        <div class="image-input image-input-outline" id="kt_profile_avatar" name="kt_profile_avatar"
+                                            style="background-image: url({{asset('assets/media/user-profile-images/'.auth::user()->image )}})">
+                                            <div class="image-input-wrapper" name="kt_profile_avatar"
+                                                style="background-image: url({{asset('assets/media/user-profile-images/'.auth::user()->image )}})">
                                             </div>
                                             <label
                                                 class="btn btn-xs btn-icon btn-circle btn-white btn-hover-text-primary btn-shadow"
                                                 data-action="change" data-toggle="tooltip" title=""
                                                 data-original-title="Change avatar">
                                                 <i class="fa fa-pen icon-sm text-muted"></i>
-                                                <input type="file" name="profile_avatar" accept=".png, .jpg, .jpeg">
-                                                <input type="hidden" name="profile_avatar_remove">
+                                                <input type="file" name="profile_avatar" accept=".png, .jpg, .jpeg" value="{{asset('assets/media/user-profile-images/'.auth::user()->image )}}">
                                             </label>
                                             <span
                                                 class="btn btn-xs btn-icon btn-circle btn-white btn-hover-text-primary btn-shadow"
@@ -96,12 +95,7 @@
                                                 data-original-title="Cancel avatar">
                                                 <i class="ki ki-bold-close icon-xs text-muted"></i>
                                             </span>
-                                            <span
-                                                class="btn btn-xs btn-icon btn-circle btn-white btn-hover-text-primary btn-shadow"
-                                                data-action="remove" data-toggle="tooltip" title=""
-                                                data-original-title="Remove avatar">
-                                                <i class="ki ki-bold-close icon-xs text-muted"></i>
-                                            </span>
+                                            
                                         </div>
                                         <span class="form-text text-muted">Allowed file types: png, jpg, jpeg.</span>
                                     </div>
@@ -173,29 +167,18 @@
                     <i aria-hidden="true" class="ki ki-close"></i>
                 </button>
             </div>
-            <form action="{{ url('change/password') }}" method="post" id="changePasswordForm">
+            <form action="{{ url('admin/super/password/') }}" method="post" id="changePasswordForm">
                 <div class="modal-body">
                     @csrf
-                    <input type="hidden" name="user_id" value="{{ Auth::id() }}" />
+                    <input type="hidden" name="user_id" id="changePassUser" value="{{ auth::user()->id }}" />
                     <div class="form-group">
-                        <label>Old Password:</label>
-                        <input type="password" name="oldPassword"  minlength="8" id="oldPassword"
-                            class="form-control form-control-solid" required placeholder="Enter old password" />
-                    </div>
-                    <div class="form-group">
-                        <label>New Password:</label>
-                        <input type="password" name="password" minlength="8" id="password"
-                            class="form-control form-control-solid" required placeholder="Enter new password" />
-                    </div>
-                    <div class="form-group">
-                        <label>Confirm Password:</label>
-                        <input type="password" name="cpassword" minlength="8" id="cpassword"
-                            class="form-control form-control-solid" required placeholder="Confirm Password" />
+                        <label>{{ __('messages.change') }}:</label>
+                        <input type="password" name="password" minlength="8" id="password" class="form-control form-control-solid" required placeholder="Enter new password" />
                     </div>
                 </div>
                 <div class="card-footer">
-                    <button type="button" id="submitPasChange" class="btn btn-primary mr-2">Change</button>
-                    <button type="reset" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary mr-2">{{ __('messages.change') }}</button>
+                    <button type="reset" class="btn btn-secondary" data-dismiss="modal">{{ __('messages.cancel') }}</button>
                 </div>
             </form>
         </div>
