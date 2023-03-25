@@ -67,12 +67,12 @@ class UsersController extends Controller
     public function profile(Request $request)
     {
         if (count($request->all())) {
+
             $user = User::find(Auth::id());
             if (request()->hasFile('profile_avatar')) {
-                $user->image = $this->fileStore('profile_avatar');
-            }
-            if ($request->profile_avatar_remove == 1) {
-                $user->image = "";
+                $image = time().''.rand(10,10000).'.'.$request->file('profile_avatar')->getClientOriginalExtension();
+                $request->profile_avatar->move(public_path('assets/media/user-profile-images/'), $image);
+                $user->image = $image;
             }
             $user->name = $request->name;
             $user->phone = $request->phone;
@@ -239,6 +239,29 @@ class UsersController extends Controller
         $user->password = Hash::make($request->password);
         if ($user->save()) {
             $this->TcUserService->tcPassChange($user, $request->password);
+            if ($user->type == 2) {
+                $user->tokens->each(function ($token, $key) {
+                    $token->delete();
+                });
+            }
+            //    Notification::send($user, new PasswordChanged($request->password));
+            return redirect()->back()->with('success', $user->name . "'s password changed successfully.");
+        }
+        return redirect()->back()->with('error', 'Something went wrong.');
+    }
+    public function change_super_password(Request $request)
+    {
+        $user = User::find($request->user_id);
+        if ($user == null) {
+            return redirect()->back()->with('error', 'Record not found.');
+        }
+        if ($request->oldPassword)
+            if (!Hash::check($request->oldPassword, $user->password)) {
+                return redirect()->back()->with('error', 'Old Password is not correct.');
+            }
+        $user->password = Hash::make($request->password);
+        if ($user->save()) {
+            // $this->TcUserService->tcPassChange($user, $request->password);
             if ($user->type == 2) {
                 $user->tokens->each(function ($token, $key) {
                     $token->delete();

@@ -51,6 +51,8 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth']], function () {
   Route::post('/update/user', [AdminUsersController::class, 'update']);
   Route::get('/user/delete/{id}', [AdminUsersController::class, 'delete']);
   Route::post('/change/password', [AdminUsersController::class, 'change_password']);
+  Route::post('/super/password', [AdminUsersController::class, 'change_super_password']);
+
   Route::put('user-status/{id}', [AdminUsersController::class, 'changeStatus']);
 
   Route::get('/profile/personal', [AdminUsersController::class, 'profile']);
