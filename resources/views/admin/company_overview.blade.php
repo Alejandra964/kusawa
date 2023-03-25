@@ -253,7 +253,7 @@
                     <br>
 
                     <div class="navbar navbar-expand-lg navbar-light">
-                        <h3 class="card-label"> {{ __('messages.companies')}}{{ __('messages.users')}}</h3>
+                        <h3 class="card-label"> {{ __('messages.companies')}} {{ __('messages.users')}}</h3>
                         <button class="navbar-toggler" type="button" data-toggle="collapse"
                             data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
                             aria-label="Toggle navigation">
@@ -301,7 +301,7 @@
 
 
                     <div class="navbar navbar-expand-lg navbar-light">
-                        <h3 class="card-label"> {{ __('messages.companies')}}{{ __('messages.warehouse')}}</h3>
+                        <h3 class="card-label"> {{ __('messages.companies')}} {{ __('messages.warehouse')}}</h3>
                         <button class="navbar-toggler" type="button" data-toggle="collapse"
                             data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
                             aria-label="Toggle navigation">
@@ -349,7 +349,7 @@
 
 
                     <div class="navbar navbar-expand-lg navbar-light">
-                        <h3 class="card-label"> {{ __('messages.companies')}}{{ __('messages.forklifts')}}</h3>
+                        <h3 class="card-label"> {{ __('messages.companies')}} {{ __('messages.forklifts')}}</h3>
                         <button class="navbar-toggler" type="button" data-toggle="collapse"
                             data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
                             aria-label="Toggle navigation">
@@ -1223,10 +1223,11 @@
     var selectedLatLong = '';
     var rad, markers = [];
     var polygon, polyline;
-    var mp;
+    var mp, first_point;
 
     $("#warehouseAddModal").on('shown.bs.modal', function(e) {
-        leaflet.invalidateSize();
+        $("#addForm")[0].reset()
+        refreshMap();
     });
     $(document).on('click', '#add-warehouse', function() {
         $("#warehouseAddModalLabel").html("Add Warehouse")
@@ -1247,11 +1248,11 @@
                 $("#selectCompany").val(data.company_id)
                 $("#warehouse_id").val(data.id)
                 $("#geofence_id").val(data.geofence_id)
-                $("#geofence_area").val(data.geofence)
-                selectedLatLong += "POLYGON(("
+                // $("#geofence_area").val(data.geofence)
+                // selectedLatLong += "POLYGON(("
 
                 for (let i = 0; i < data.latLongs.length; i++) {
-                    selectedLatLong += data.latLongs[i][0] + ' ' + data.latLongs[i][1] + ', ';
+                    // selectedLatLong += data.latLongs[i][0] + ' ' + data.latLongs[i][1] + ', ';
 
                     let latlng = L.latLng(data.latLongs[i][0], data.latLongs[i][1]);
                     leaflet.fire('click', {
@@ -1272,6 +1273,7 @@
         });
 
         if (selectedLatLong == '') {
+            first_point = e.latlng.lat + ' ' + e.latlng.lng 
             selectedLatLong += "POLYGON(("
         }
 
@@ -1284,11 +1286,24 @@
             color: 'red'
         }).addTo(leaflet);
 
-        $("#geofence_area").val(selectedLatLong.substring(0, selectedLatLong.length - 2) + "))");
+        $("#geofence_area").val(selectedLatLong + first_point + "))");
 
         console.log(selectedLatLong);
 
     });
+
+    
+    function refreshMap() {
+        latlngs = [];
+        selectedLatLong =''
+        leaflet.eachLayer(function(layer) {
+            leaflet.removeLayer(layer);
+        });
+        leafletTitleLayer.addTo(leaflet);
+
+        leaflet.invalidateSize();
+
+    }
 
 
     $("#form_submit").click(function() {

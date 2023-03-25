@@ -270,8 +270,8 @@ License: You must have a valid license purchased only from themeforest(the above
                                     </svg>
                                 </span><span class="menu-text">{{ __('messages.users') }}</span><i class="menu-arrow"></i></a>
                                 <div class="menu-submenu " style="display: none; overflow: hidden;" kt-hidden-height="80"><i class="menu-arrow"></i><ul class="menu-subnav">
-                                    <li class="menu-item " aria-haspopup="true"><a href="{{ url('admin/users') }}" class="menu-link "><i class="menu-bullet menu-bullet-dot"><span></span></i><span class="menu-text ">Managing Users</span></a></li>
-                                    <li class="menu-item " aria-haspopup="true"><a href="{{ url('admin/operators') }}" class="menu-link "><i class="menu-bullet menu-bullet-dot"><span></span></i><span class="menu-text ">Operators</span></a></li></ul></div></li>
+                                    <li class="menu-item " aria-haspopup="true"><a href="{{ url('admin/users') }}" class="menu-link "><i class="menu-bullet menu-bullet-dot"><span></span></i><span class="menu-text ">{{ __('messages.user_managment') }}</span></a></li>
+                                    <li class="menu-item " aria-haspopup="true"><a href="{{ url('admin/operators') }}" class="menu-link "><i class="menu-bullet menu-bullet-dot"><span></span></i><span class="menu-text ">{{ __('messages.operator') }}</span></a></li></ul></div></li>
                            
                             {{-- <li class="menu-item menu-item-submenu" id="users_menu" aria-haspopup="true" data-menu-toggle="hover">
                                 <a href="{{ url('admin/users') }}" class="menu-link menu-toggle">

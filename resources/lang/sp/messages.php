@@ -31,7 +31,7 @@ return [
     'total_manager'=>'Gerente Total',
     'total_op'=>'Operaciones Totales',
     'add_user'=>'Agregar Usuario',
-    'user_managment'=>'Gestión de usuarios',
+    'user_managment'=>'Usuarios de gestión',
     'devices'=>'Dispositivos',
     'register_d'=>'Registrar dispositivo',
     'unique_id'=>'Identificador único',
