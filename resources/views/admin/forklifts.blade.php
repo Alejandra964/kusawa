@@ -593,19 +593,26 @@
                 $("#device_id").val(data['forklift'].device_id)
                 $("#company_id").val(data['forklift'].company_id)
 
-                options = "";
+                options = '';
+
+
+                if (data['availableOperators'].length == 0 && data['operator'] == undefined) {
+                    options += '<option value=""> No Operator Available </option>';
+                } else {
+                    options += '<option value=""> ---Select Operator--- </option>';
+                }
                 for (var j = 0, len = data['availableOperators'].length; j < len; ++j) {
                     options += '<option value="' + data['availableOperators'][j]['id'] + '">' +
                         data['availableOperators'][j]['name'] +
                         '</option>';
                 }
 
-
                 if (data['operator'] != undefined) {
-                    $('#operator_id').append('<option value="' + data['operator'].id +
-                        '" selected="selected">' + data['operator'].name + '</option>');
+                  
+                    options +='<option value="' + data['operator'].id +
+                        '" selected="selected">' + data['operator'].name + '</option>';
                 }
-                
+
                 $("#operator_id").html(options);
                 $("#operator_id").val(data['forklift'].operator_id)
                 $("#reg_no").val(data['forklift'].reg_no)
@@ -614,11 +621,6 @@
         });
 
     });
-    // $(document).on('click', '.delete-user', function() {
-    //     let user = $(this).attr('forklift_id');
-    //     $("#deleteUrl").attr('href', "{{ url('user/delete') }}" + "/" + user);
-    //     $("#forkliftDeleteModal").modal('show');
-    // });
 
     $(document).on('change', '.switch', function() {
         var id = $(this).attr('forklift_id');
