@@ -1046,7 +1046,7 @@
 
             }, {
                 data: 'id',
-                title: '{{ __('messages.company')}}',
+                title: '{{ __('messages.companies')}}',
                 render: function(data, type, row) {
                     if (row.company == null) {
                         return "<span class='text-danger'>Not Assigned</span>"
