@@ -150,9 +150,8 @@ class WarehouseController extends Controller
         $response['geofence'] = $warehouse['geofence'];
         $response['company_id'] = $warehouse['company_id'];
         $response['id'] = $warehouse['id'];
-
         $response['geofence_id'] = $warehouse['geofence_id'];
-
+        unset($response['latLongs'][ count($response['latLongs']) -1 ]);
         return $response;
     }
         
