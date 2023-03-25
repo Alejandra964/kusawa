@@ -29,7 +29,7 @@ return [
     'total_users'=>'Total Users',
     'total_admin'=>'Total Admins',
     'total_manager'=>'Total Managers',
-    'total_op'=>'Total Operations',
+    'total_op'=>'Total Operators',
     'add_user'=>'Add User',
     'user_managment'=>'User Management',
     'devices'=>'Devices',
