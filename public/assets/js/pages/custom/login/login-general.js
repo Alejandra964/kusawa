@@ -112,8 +112,10 @@ var KTLogin = function() {
 									$("#kt_login_signin_submit").removeAttr('disabled');
 								});
 							}
-							if(data.result == "login"){
+							if(data.result == "superadmin"){
 								window.location.href  =  "admin/dashboard";
+							}else if(data.result == "user"){
+								window.location.href  =  "user/dashboard";
 							}
 						}
 					});

@@ -20,7 +20,7 @@ class LoginController extends Controller
     }
 
     public function login(Request $request){
-        $user = User::where('email',$request->username)->where('type','=','superadmin')->first();
+        $user = User::where('email',$request->username)->first();
         if($user == null){
             return response()->json(['result' => "exist"]);
         }else if ($user->blocked == 1) {
@@ -29,7 +29,12 @@ class LoginController extends Controller
             return response()->json(['result' => "invalid"]);
         }else if (Auth::attempt(['email' => $request->username, 'password' => $request->password])) {
              $this->adminLogin();
-            return response()->json(['result' => "login"]);
+             if($user->type=='superadmin'){
+                return response()->json(['result' => "superadmin"]);
+             }else if($user->type=='user'){
+                return response()->json(['result' => "user"]);
+             } 
+             
         } else {
             response()->json(['result' => "invalid"]);
         }

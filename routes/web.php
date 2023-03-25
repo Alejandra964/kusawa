@@ -8,6 +8,8 @@ use App\Http\Controllers\Admin\UsersController as AdminUsersController;
 use App\Http\Controllers\Admin\WarehouseController as AdminWarehouseController;
 use App\Http\Controllers\Admin\DeviceController as AdminDeviceController;
 use App\Http\Controllers\Admin\ForkliftController as AdminForkliftsController;
+use App\Http\Controllers\User\DashboardController as UserDashboardController;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -30,7 +32,8 @@ Route::get('/usertable',function(){
   return view('user.usertables');
 });
 
-Route::group(['prefix' => 'admin', 'middleware' => ['auth']], function () {
+
+Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::get('dashboard', [AdminDashboardController::class, 'index']);
   Route::get('change/lang', [AdminDashboardController::class,'lang_change'])->name('LangChange');
 
@@ -97,3 +100,10 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth']], function () {
   Route::get('/forklifts/positions', [AdminForkliftsController::class, 'positions']);
   
 });
+ 
+Route::group([ 'middleware' => ['userauth','auth']], function () {
+  Route::get('/user/dashboard', [UserDashboardController::class, 'index']);  
+  Route::get('change/lang', [UserDashboardController::class,'lang_change'])->name('User.LangChange');
+});
+
+//Route::get('/mmm',[UserDashboardController::class,'index']);
