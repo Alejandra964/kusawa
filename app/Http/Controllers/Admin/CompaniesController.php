@@ -119,7 +119,7 @@ class CompaniesController extends Controller
 
     public function companyUsers($id)
     {
-        $users = User::where('type', '!=', 'SuperAdmin')->where('company_id', $id)->with('company')->get();
+        $users = User::where('type', '!=', 'SuperAdmin')->where('company_id', $id)->where('type', '!=', 'Forklift Operator')->with('company')->get();
         return DataTables::of($users)->editColumn('image', function ($img) {
             $path = URL::asset('assets/media/user-profile-images/' . $img->image);
             return "<img src='" . $path . "' height='120' width='120'>";

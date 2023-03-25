@@ -17,12 +17,10 @@ class LoginController extends Controller
         if(!Auth::check())
             return view('login');
         return redirect('admin/dashboard');
-
     }
 
     public function login(Request $request){
         $user = User::where('email',$request->username)->where('type','=','superadmin')->first();
-        // dd($user);
         if($user == null){
             return response()->json(['result' => "exist"]);
         }else if ($user->blocked == 1) {
@@ -35,7 +33,6 @@ class LoginController extends Controller
         } else {
             response()->json(['result' => "invalid"]);
         }
-        
     }
      
     public function adminLogin()

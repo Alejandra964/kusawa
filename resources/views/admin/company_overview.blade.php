@@ -197,10 +197,14 @@
                                 <div class="card-body">
                                     <span class="svg-icon svg-icon-2x svg-icon-white">
                                         <!--begin::Svg Icon | path:assets/media/svg/icons/Communication/Group.svg-->
-                                        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
+                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                            xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px"
+                                            viewBox="0 0 24 24" version="1.1">
                                             <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-                                                <rect x="0" y="0" width="24" height="24"/>
-                                                <path d="M3.95709826,8.41510662 L11.47855,3.81866389 C11.7986624,3.62303967 12.2013376,3.62303967 12.52145,3.81866389 L20.0429,8.41510557 C20.6374094,8.77841684 21,9.42493654 21,10.1216692 L21,19.0000642 C21,20.1046337 20.1045695,21.0000642 19,21.0000642 L4.99998155,21.0000673 C3.89541205,21.0000673 2.99998155,20.1046368 2.99998155,19.0000673 L2.99999828,10.1216672 C2.99999935,9.42493561 3.36258984,8.77841732 3.95709826,8.41510662 Z M10,13 C9.44771525,13 9,13.4477153 9,14 L9,17 C9,17.5522847 9.44771525,18 10,18 L14,18 C14.5522847,18 15,17.5522847 15,17 L15,14 C15,13.4477153 14.5522847,13 14,13 L10,13 Z" fill="#000000"/>
+                                                <rect x="0" y="0" width="24" height="24" />
+                                                <path
+                                                    d="M3.95709826,8.41510662 L11.47855,3.81866389 C11.7986624,3.62303967 12.2013376,3.62303967 12.52145,3.81866389 L20.0429,8.41510557 C20.6374094,8.77841684 21,9.42493654 21,10.1216692 L21,19.0000642 C21,20.1046337 20.1045695,21.0000642 19,21.0000642 L4.99998155,21.0000673 C3.89541205,21.0000673 2.99998155,20.1046368 2.99998155,19.0000673 L2.99999828,10.1216672 C2.99999935,9.42493561 3.36258984,8.77841732 3.95709826,8.41510662 Z M10,13 C9.44771525,13 9,13.4477153 9,14 L9,17 C9,17.5522847 9.44771525,18 10,18 L14,18 C14.5522847,18 15,17.5522847 15,17 L15,14 C15,13.4477153 14.5522847,13 14,13 L10,13 Z"
+                                                    fill="#000000" />
                                             </g>
                                         </svg>
                                         <!--end::Svg Icon-->
@@ -223,10 +227,15 @@
                                 <div class="card-body">
                                     <span class="svg-icon svg-icon-2x svg-icon-white">
                                         <!--begin::Svg Icon | path:assets/media/svg/icons/Communication/Group.svg-->
-                                        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
+                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                            xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px"
+                                            viewBox="0 0 24 24" version="1.1">
                                             <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-                                                <rect x="0" y="0" width="24" height="24"/>
-                                                <path d="M14,13.381038 L14,3.47213595 L7.99460483,15.4829263 L14,13.381038 Z M4.88230018,17.2353996 L13.2844582,0.431083506 C13.4820496,0.0359007077 13.9625881,-0.12427877 14.3577709,0.0733126292 C14.5125928,0.15072359 14.6381308,0.276261584 14.7155418,0.431083506 L23.1176998,17.2353996 C23.3152912,17.6305824 23.1551117,18.1111209 22.7599289,18.3087123 C22.5664522,18.4054506 22.3420471,18.4197165 22.1378777,18.3482572 L14,15.5 L5.86212227,18.3482572 C5.44509941,18.4942152 4.98871325,18.2744737 4.84275525,17.8574509 C4.77129597,17.6532815 4.78556182,17.4288764 4.88230018,17.2353996 Z" fill="#000000" fill-rule="nonzero" transform="translate(14.000087, 9.191034) rotate(-315.000000) translate(-14.000087, -9.191034) "/>
+                                                <rect x="0" y="0" width="24" height="24" />
+                                                <path
+                                                    d="M14,13.381038 L14,3.47213595 L7.99460483,15.4829263 L14,13.381038 Z M4.88230018,17.2353996 L13.2844582,0.431083506 C13.4820496,0.0359007077 13.9625881,-0.12427877 14.3577709,0.0733126292 C14.5125928,0.15072359 14.6381308,0.276261584 14.7155418,0.431083506 L23.1176998,17.2353996 C23.3152912,17.6305824 23.1551117,18.1111209 22.7599289,18.3087123 C22.5664522,18.4054506 22.3420471,18.4197165 22.1378777,18.3482572 L14,15.5 L5.86212227,18.3482572 C5.44509941,18.4942152 4.98871325,18.2744737 4.84275525,17.8574509 C4.77129597,17.6532815 4.78556182,17.4288764 4.88230018,17.2353996 Z"
+                                                    fill="#000000" fill-rule="nonzero"
+                                                    transform="translate(14.000087, 9.191034) rotate(-315.000000) translate(-14.000087, -9.191034) " />
                                             </g>
                                         </svg>
                                         <!--end::Svg Icon-->
@@ -349,7 +358,7 @@
                         <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
                             <ul class="navbar-nav">
                                 <li class="nav-item">
-                                    <button data-toggle="modal"id="forkliftAddButton"  data-target="#forkliftAddModal"
+                                    <button data-toggle="modal"id="forkliftAddButton" data-target="#forkliftAddModal"
                                         class="btn btn-primary font-weight-bolder">
                                         <span class="svg-icon svg-icon-md">
                                             <!--begin::Svg Icon | path:assets/media/svg/icons/Design/Flatten.svg-->
@@ -412,29 +421,25 @@
                     <div class="card-body">
                         <div class="form-group">
                             <label>Full Name:</label>
-                            <input type="text" name="name" class="form-control form-control-solid" required
-                                placeholder="Enter full name" />
+                            <input type="text" name="name" class="form-control form-control-solid" required />
                         </div>
                         <div class="form-group">
                             <label>Email address:</label>
-                            <input type="email" name="email" class="form-control form-control-solid" required
-                                placeholder="Enter email" />
+                            <input type="email" name="email" class="form-control form-control-solid" required />
                         </div>
                         <div class="form-group">
                             <label>Password:</label>
                             <input type="password" minlength="8" name="password"
-                                class="form-control form-control-solid" required placeholder="Enter password" />
+                                class="form-control form-control-solid" required />
                         </div>
                         <div class="form-group">
                             <label>Phone:</label>
-                            <input type="text" name="phone" class="form-control form-control-solid" required
-                                placeholder="Enter phone" />
+                            <input type="text" name="phone" class="form-control form-control-solid" required />
                         </div>
                         <div class="form-group">
                             <label>Address:</label>
                             {{-- <input type="text" name="address" class="form-control form-control-solid" required placeholder="Entere address" /> --}}
-                            <textarea name="address" id="address" class="form-control form-control-solid" required
-                                placeholder="Enter Address">
+                            <textarea name="address" id="address" class="form-control form-control-solid" required>
                             </textarea>
                         </div>
                         <div class="form-group row">
@@ -636,7 +641,7 @@
                     <div class="form-group">
                         <label>Change:</label>
                         <input type="password" name="password" minlength="8" id="password"
-                            class="form-control form-control-solid" required placeholder="Enter new password" />
+                            class="form-control form-control-solid" required />
                     </div>
                 </div>
                 <div class="card-footer">
@@ -681,7 +686,7 @@
                         <div class="form-group">
                             <label>Warehouse Name:</label>
                             <input type="text" name="name" id="warehouseName"
-                                class="form-control form-control-solid" required placeholder="Enter full name" />
+                                class="form-control form-control-solid" required />
                         </div>
 
                         <div class="form-group">
@@ -751,25 +756,21 @@
                     <div class="card-body">
                         <div class="form-group">
                             <label>Make</label>
-                            <input type="text" name="make" class="form-control form-control-solid" required
-                                placeholder="Enter Manufacturer Company Name" />
+                            <input type="text" name="make" class="form-control form-control-solid" required />
                         </div>
                         <div class="form-group">
                             <label>Model</label>
-                            <input type="model" name="model" class="form-control form-control-solid" required
-                                placeholder="Enter Model Name" />
+                            <input type="model" name="model" class="form-control form-control-solid" required />
                         </div>
 
                         <div class="form-group">
                             <label>Registration Date</label>
-                            <input type="date" name="reg_date" class="form-control form-control-solid" required
-                                placeholder="Enter Registration Date" />
+                            <input type="date" name="reg_date" class="form-control form-control-solid" required />
                         </div>
 
                         <div class="form-group">
                             <label>Registration#</label>
-                            <input type="Text" name="reg_no" class="form-control form-control-solid" required
-                                placeholder="Enter phone" />
+                            <input type="Text" name="reg_no" class="form-control form-control-solid" required />
                         </div>
 
                         <div class="form-group" style="display:none">
@@ -799,13 +800,11 @@
                         </div>
 
                         <div class="form-group">
-                            <label>Assign Driver:</label>
+                            <label>Assign Operator:</label>
 
-                            <select class="form-control form-control-solid" name="operator_id">
+                            <select class="form-control form-control-solid" id="operator_id_create"
+                                name="operator_id">
                                 <option value="">Not Assigned</option>
-                                @foreach ($forkliftDrivers as $key => $value)
-                                    <option value="{{ $value->id }}">{{ $value->name }}</option>
-                                @endforeach
                             </select>
                         </div>
                     </div>
@@ -838,26 +837,24 @@
                         <div class="form-group">
                             <label>Make</label>
                             <input type="text" name="make" id="make"
-                                class="form-control form-control-solid" required
-                                placeholder="Enter Manufacturer Company Name" />
+                                class="form-control form-control-solid" required />
                         </div>
                         <div class="form-group">
                             <label>Model</label>
                             <input type="model" name="model" id="model"
-                                class="form-control form-control-solid" required placeholder="Enter Model Name" />
+                                class="form-control form-control-solid" required />
                         </div>
 
                         <div class="form-group">
                             <label>Registration Date</label>
                             <input type="date" name="reg_date" id="reg_date"
-                                class="form-control form-control-solid" required
-                                placeholder="Enter Registration Date" />
+                                class="form-control form-control-solid" required />
                         </div>
 
                         <div class="form-group">
                             <label>Registration#</label>
                             <input type="Text" name="reg_no" id="reg_no"
-                                class="form-control form-control-solid" required placeholder="Enter phone" />
+                                class="form-control form-control-solid" required />
                         </div>
 
                         <div class="form-group" style="display:none">
@@ -1285,7 +1282,6 @@
         selectedLatLong += e.latlng.lat + ' ' + e.latlng.lng + ', ';
         polygon = new L.polygon(latlngs, {
             color: 'red'
-            // .addTo(leaflet);
         }).addTo(leaflet);
 
         $("#geofence_area").val(selectedLatLong.substring(0, selectedLatLong.length - 2) + "))");
@@ -1308,7 +1304,6 @@
 
 
     $("#forkliftAddButton").click(function() {
-        alert();
         $.ajax({
             url: "{{ url('/admin/company/') }}" + "/" + {{ $company->id }} + "/warehouses",
             method: "GET",
@@ -1326,6 +1321,28 @@
                 $("#warehouse_id").html(options);
             }
         });
+
+
+        $.ajax({
+            url: "{{ url('admin/get/company/operators') }}" + "/" + {{ $company->id }},
+            method: "GET",
+            success: function(response) {
+                var options = '';
+                if (response.length == 0) {
+                    options += '<option> No Operator Available </option>';
+                } else {
+                    options += '<option>---Select Operator---</option>';
+                }
+                for (var j = 0, len = response.length; j < len; ++j) {
+                    options += '<option value="' + response[j]['id'] + '">' + response[j]['name'] +
+                        '</option>';
+                }
+
+                $("#operator_id_create").html(options);
+            }
+        });
+
+
     });
 
 
@@ -1512,22 +1529,37 @@
                 $("#city").val(data['forklift'].city)
 
 
-                $('#device_id').append('<option value="' + data['device'].id +
-                    '" selected="selected">' + data['device'].name + '</option>');
-
+                if (data['device'] != null) {
+                    $('#device_id').append('<option value="' + data['device'].id +
+                        '" selected="selected">' + data['device'].name + '</option>');
+                }
 
                 $("#device_id").val(data['forklift'].device_id)
                 $("#company_id").val(data['forklift'].company_id)
 
+                options = '';
+
+
+                if (data['availableOperators'].length == 0 && data['operator'] == undefined) {
+                    options += '<option value=""> No Operator Available </option>';
+                } else {
+                    options += '<option value=""> ---Select Operator--- </option>';
+                }
+                for (var j = 0, len = data['availableOperators'].length; j < len; ++j) {
+                    options += '<option value="' + data['availableOperators'][j]['id'] + '">' +
+                        data['availableOperators'][j]['name'] +
+                        '</option>';
+                }
 
                 if (data['operator'] != undefined) {
-                    $('#operator_id').append('<option value="' + data['operator'].id +
-                        '" selected="selected">' + data['operator'].name + '</option>');
+
+                    options += '<option value="' + data['operator'].id +
+                        '" selected="selected">' + data['operator'].name + '</option>';
                 }
 
 
 
-
+                $("#operator_id").html(options);
                 $("#operator_id").val(data['forklift'].operator_id)
                 $("#reg_no").val(data['forklift'].reg_no)
                 $("#reg_date").val(data['forklift'].reg_date)
@@ -1544,7 +1576,7 @@
     $(document).on('change', '.switch-forklift', function() {
         var id = $(this).attr('forklift_id');
         $(this).is(':checked')
-        
+
         if ($(this).find('[class*="forklift-status"]').is(':checked')) {
             $(this).addClass('switch-danger')
             $(this).attr('title', 'Disabled')
@@ -1636,8 +1668,12 @@
 
             }, {
                 data: 'operator_id',
-                title: 'Operator',
-
+                title: '{{ __('messages.operator') }}',
+                render: function(data, type, row) {
+                    if (data != null)
+                        return row.operator.name;
+                    return 'Not Assigned'
+                }
             }, {
                 data: "id",
                 title: "Action",
@@ -1649,9 +1685,7 @@
                     html += '<div class="row">'
                     html += '<a href="javascript:;" forklift_id=' + data +
                         ' class="edit-forklift btn btn-sm btn-clean btn-icon mr-2" title="Edit details">	                            <span class="svg-icon svg-icon-md">	                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">	                                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">	                                        <rect x="0" y="0" width="24" height="24"></rect>	                                        <path d="M8,17.9148182 L8,5.96685884 C8,5.56391781 8.16211443,5.17792052 8.44982609,4.89581508 L10.965708,2.42895648 C11.5426798,1.86322723 12.4640974,1.85620921 13.0496196,2.41308426 L15.5337377,4.77566479 C15.8314604,5.0588212 16,5.45170806 16,5.86258077 L16,17.9148182 C16,18.7432453 15.3284271,19.4148182 14.5,19.4148182 L9.5,19.4148182 C8.67157288,19.4148182 8,18.7432453 8,17.9148182 Z" fill="#000000" fill-rule="nonzero" transform="translate(12.000000, 10.707409) rotate(-135.000000) translate(-12.000000, -10.707409) "></path>	                                        <rect fill="#000000" opacity="0.3" x="5" y="20" width="15" height="2" rx="1"></rect>	                                    </g>	                                </svg>	                            </span></a>'
-                    // console.log(row.blocked);
 
-                    
                     if (row.disabled == 1) {
                         html +=
                             ' &nbsp;<a class="switch-forklift switch switch-sm switch-danger " title="Disabled" forklift_id="' +
