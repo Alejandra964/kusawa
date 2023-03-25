@@ -85,6 +85,24 @@ return [
     'edit_forklift'=>'Editar montacargas',
     'del_forklift'=>'Eliminar carretilla elevadora',
     'sure_del_forklift'=>'¿Estás segura de eliminar esta carretilla elevadora?',
+    'manage_operators'=>'Administrar Operadores',
+    'total_operators'=>'Operadoras Totales',
+    'i_button'=>'Tecla iButton',
+    'license'=>'Licencia',
+    'driving'=>'Conduciendo',
+    'operator_id'=>'Operador_ID',
+    'training'=>'Capacitación',
+    'certificate'=>'Certificado',
+    'joining_date'=>'Fecha de inscripción',
+    'identification_n'=>'Número de identificación',
+    'company_overiew'=>'Resumen de la empresa',
+    'total_forklifts'=>'Carretillas elevadoras totales',
+    'add_forklifts'=>'Añadir carretillas elevadoras',
+    'warehouse_del'=>'Eliminar almacén',
+    'assign_operator'=>'Asignar operador',
+    
+
+
 
 
     

@@ -46,7 +46,7 @@
                 @endif
                 <div class="card-header flex-wrap border-0 pt-6 pb-0">
                     <div class="card-title">
-                        <h3 class="card-label">{{ __('messages.user_managment') }} </h3>
+                        <h3 class="card-label">{{ __('messages.manage_operators') }} </h3>
                         {{-- <span class="d-block text-muted pt-2 font-size-sm">User management made easy</span></h3> --}}
                     </div>
                     <div class="card-toolbar">
@@ -154,27 +154,27 @@
                                  />
                         </div>
                         <div class="form-group">
-                            <label>Identification Number:</label>
+                            <label>{{ __('messages.identification_n') }}:</label>
                             <input type="text" name="operator_id" class="form-control form-control-solid" required
                                  />
                         </div>
                         <div class="form-group">
-                            <label>iButton Key</label>
+                            <label>{{ __('messages.i_button') }}</label>
                             <input type="text" name="ibutton_key" class="form-control form-control-solid" required
                                  />
                         </div>
                         <div class="form-group">
-                            <label>Driving License #</label>
+                            <label>{{ __('messages.driving') }} {{ __('messages.license') }}#</label>
                             <input type="text" name="license" class="form-control form-control-solid" required
                                  />
                         </div>
                         <div class="form-group">
-                            <label>Training Certificate</label>
+                            <label>{{ __('messages.training') }}{{ __('messages.certificate') }}</label>
                             <input type="text" name="training_certificate" class="form-control form-control-solid" required
                                  />
                         </div>
                         <div class="form-group">
-                            <label>Date of joining</label>
+                            <label>{{ __('messages.joining_date') }}</label>
                             <input type="date" name="date_of_joining" class="form-control form-control-solid" required
                                  />
                         </div>
@@ -501,23 +501,23 @@
 
             }, {
                 data: 'operator_id',
-                title: 'operator_id'
+                title: '{{ __('messages.operator_id') }}'
 
             }, {
                 data: 'ibutton_key',
-                title: 'ibutton_key'
+                title: '{{ __('messages.i_button') }}'
 
             }, {
                 data: 'license',
-                title: 'license'
+                title: '{{ __('messages.license') }}'
 
             }, {
                 data: 'training_certificate',
-                title: 'training_certificate'
+                title: '{{ __('messages.training') }}_{{ __('messages.certificate') }}'
 
             }, {
                 data: 'date_of_joining',
-                title: 'date_of_joining'
+                title: '{{ __('messages.joining_date') }}'
 
             }, {
                 data: 'phone',

@@ -84,6 +84,27 @@ return [
     'edit_forklift'=>'Edit forklift',
     'del_forklift'=>'Delete forklift',
     'sure_del_forklift'=>'Are you sure to delete this forklift ?',
+    'manage_operators'=>'Manage Operators',
+    'total_operators'=>'Total Operators',
+    'i_button'=>'iButton Key',
+    'license'=>'License',
+    'driving'=>'Driving',
+    'operator_id'=>'Operator_ID',
+    'training'=>'Training',
+    'certificate'=>'Certificate',
+    'joining_date'=>'Date of Joining',
+    'identification_n'=>'Identification Number',
+    'company_overiew'=>'Company Overiew',
+    'total_forklifts'=>'Total Forklifts',
+    'add_forklifts'=>'Add Forklifts',
+    'warehouse_del'=>'Delete Warehouse',
+    'assign_operator'=>'Assign Operator',
+
+    
+
+
+
+
 
 
 
