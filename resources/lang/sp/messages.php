@@ -90,7 +90,7 @@ return [
     'i_button'=>'Tecla iButton',
     'license'=>'Licencia',
     'driving'=>'Conduciendo',
-    'operator_id'=>'Operador_ID',
+    'operator_id'=>'identificación del operador',
     'training'=>'Capacitación',
     'certificate'=>'Certificado',
     'joining_date'=>'Fecha de inscripción',
@@ -100,6 +100,7 @@ return [
     'add_forklifts'=>'Añadir carretillas elevadoras',
     'warehouse_del'=>'Eliminar almacén',
     'assign_operator'=>'Asignar operador',
+    'add_operator'=>'Agregar operadora',
     
 
 
