@@ -90,7 +90,7 @@ return [
     'i_button'=>'iButton Key',
     'license'=>'License',
     'driving'=>'Driving',
-    'operator_id'=>'Operator_ID',
+    'operator_id'=>'Operator ID',
     'training'=>'Training',
     'certificate'=>'Certificate',
     'joining_date'=>'Date of Joining',
@@ -100,6 +100,7 @@ return [
     'add_forklifts'=>'Add Forklifts',
     'warehouse_del'=>'Delete Warehouse',
     'assign_operator'=>'Assign Operator',
+    'add_operator'=>'Add Operator',
 
     
 

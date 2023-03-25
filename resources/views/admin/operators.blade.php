@@ -67,7 +67,7 @@
                                     </g>
                                 </svg>
                                 <!--end::Svg Icon-->
-                            </span>{{ __('messages.add_user') }}
+                            </span>{{ __('messages.add_operator') }}
                         </button>
 
                         <!--end::Button-->
@@ -138,7 +138,7 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="userAddModalLabel">{{ __('messages.add_user') }}</h5>
+                <h5 class="modal-title" id="userAddModalLabel">{{ __('messages.add_operator') }}</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <i aria-hidden="true" class="ki ki-close"></i>
                 </button>
@@ -154,7 +154,7 @@
                                  />
                         </div>
                         <div class="form-group">
-                            <label>{{ __('messages.identification_n') }}:</label>
+                            <label>{{ __('messages.operator_id') }}:</label>
                             <input type="text" name="operator_id" class="form-control form-control-solid" required
                                  />
                         </div>
@@ -169,7 +169,7 @@
                                  />
                         </div>
                         <div class="form-group">
-                            <label>{{ __('messages.training') }}{{ __('messages.certificate') }}</label>
+                            <label>{{ __('messages.training') }}&nbsp{{ __('messages.certificate') }}</label>
                             <input type="text" name="training_certificate" class="form-control form-control-solid" required
                                  />
                         </div>
@@ -513,7 +513,7 @@
 
             }, {
                 data: 'training_certificate',
-                title: '{{ __('messages.training') }}_{{ __('messages.certificate') }}'
+                title: '{{ __('messages.training') }}&nbsp{{ __('messages.certificate') }}'
 
             }, {
                 data: 'date_of_joining',
