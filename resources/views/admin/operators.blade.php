@@ -196,8 +196,7 @@
                         <div class="form-group">
                             <label>{{ __('messages.address') }}:</label>
                             {{-- <input type="text" name="address" class="form-control form-control-solid" required placeholder="Entere address" /> --}}
-                            <textarea name="address" class="form-control form-control-solid" required placeholder="Enter Address">
-                            </textarea>
+                            <textarea name="address" class="form-control form-control-solid" required placeholder="Enter Address"></textarea>
                         </div>
                         <div class="form-group row">
                             <label class="col-xl-3 col-lg-3 col-form-label">{{ __('messages.image') }}</label>
@@ -452,7 +451,6 @@
                 $("textarea#address").val(data.address)
                 $(".logo").css('background-image', 'url(' + '/assets/media/user-profile-images' +
                     '/' + data.image + ')');
-
             }
         });
 
