@@ -29,7 +29,7 @@ class LoginController extends Controller
             return response()->json(['result' => "invalid"]);
         }else if (Auth::attempt(['email' => $request->username, 'password' => $request->password])) {
              $this->adminLogin();
-             if($user->type=='superadmin'){
+             if(strtolower($user->type)=='superadmin'){
                 return response()->json(['result' => "superadmin"]);
              }else if($user->type=='user'){
                 return response()->json(['result' => "user"]);

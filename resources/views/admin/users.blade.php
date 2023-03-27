@@ -46,8 +46,8 @@
                 @endif
                 <div class="card-header flex-wrap border-0 pt-6 pb-0">
                     <div class="card-title">
-                        <h3 class="card-label">{{ __('messages.user_managment') }} </h3> 
-                            {{-- <span class="d-block text-muted pt-2 font-size-sm">User management made easy</span></h3> --}}
+                        <h3 class="card-label">{{ __('messages.user_managment') }} </h3>
+                        {{-- <span class="d-block text-muted pt-2 font-size-sm">User management made easy</span></h3> --}}
                     </div>
                     <div class="card-toolbar">
                         <!--begin::Button-->
@@ -109,84 +109,86 @@
                                     </span>
                                     <div class="text-inverse-danger font-weight-bolder font-size-h5 mb-2 mt-5">
                                         {{ $totalUsers }}</div>
-                                    <div class="font-weight-bold text-inverse-danger font-size-sm">{{ __('messages.total_users') }}
+                                    <div class="font-weight-bold text-inverse-danger font-size-sm">
+                                        {{ __('messages.total_users') }}
                                     </div>
                                 </div>
                                 <!--end::Body-->
                             </a>
                             <!--end::Stats Widget 13-->
                         </div>
-                        
-                            <div class="col-xl-3">
-                                <!--begin::Stats Widget 13-->
-                                <a href="#"
-                                    class="card card-custom   card-stretch gutter-b"
-                                    style="background: rgba(97,189,181,255)">
-                                    <!--begin::Body-->
-                                    <div class="card-body">
-                                        <span class="svg-icon svg-icon-2x svg-icon-white">
-                                            <!--begin::Svg Icon | path:assets/media/svg/icons/Communication/Group.svg-->
-                                            <svg xmlns="http://www.w3.org/2000/svg"
-                                                xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px"
-                                                viewBox="0 0 24 24" version="1.1">
-                                                <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-                                                    <polygon points="0 0 24 0 24 24 0 24"></polygon>
-                                                    <path
-                                                        d="M18,14 C16.3431458,14 15,12.6568542 15,11 C15,9.34314575 16.3431458,8 18,8 C19.6568542,8 21,9.34314575 21,11 C21,12.6568542 19.6568542,14 18,14 Z M9,11 C6.790861,11 5,9.209139 5,7 C5,4.790861 6.790861,3 9,3 C11.209139,3 13,4.790861 13,7 C13,9.209139 11.209139,11 9,11 Z"
-                                                        fill="#000000" fill-rule="nonzero" opacity="0.3"></path>
-                                                    <path
-                                                        d="M17.6011961,15.0006174 C21.0077043,15.0378534 23.7891749,16.7601418 23.9984937,20.4 C24.0069246,20.5466056 23.9984937,21 23.4559499,21 L19.6,21 C19.6,18.7490654 18.8562935,16.6718327 17.6011961,15.0006174 Z M0.00065168429,20.1992055 C0.388258525,15.4265159 4.26191235,13 8.98334134,13 C13.7712164,13 17.7048837,15.2931929 17.9979143,20.2 C18.0095879,20.3954741 17.9979143,21 17.2466999,21 C13.541124,21 8.03472472,21 0.727502227,21 C0.476712155,21 -0.0204617505,20.45918 0.00065168429,20.1992055 Z"
-                                                        fill="#000000" fill-rule="nonzero"></path>
-                                                </g>
-                                            </svg>
-                                            <!--end::Svg Icon-->
-                                        </span>
-                                        <div class="text-inverse-danger font-weight-bolder font-size-h5 mb-2 mt-5">
-                                            {{ $totalAdmins }}</div>
-                                        <div class="font-weight-bold text-inverse-danger font-size-sm">{{ __('messages.total_admin') }}
-                                        </div>
-                                    </div>
-                                    <!--end::Body-->
-                                </a>
-                                <!--end::Stats Widget 13-->
-                            </div>
-                            <div class="col-xl-3">
-                                <!--begin::Stats Widget 13-->
-                                <a href="#" class="card card-custom  card-stretch gutter-b "
-                                    style="background: rgba(159,197,28,255); ">
-                                    <!--begin::Body-->
-                                    <div class="card-body">
-                                        <span class="svg-icon svg-icon-2x svg-icon-white">
-                                            <!--begin::Svg Icon | path:assets/media/svg/icons/Communication/Group.svg-->
-                                            <svg xmlns="http://www.w3.org/2000/svg"
-                                                xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px"
-                                                viewBox="0 0 24 24" version="1.1">
-                                                <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-                                                    <polygon points="0 0 24 0 24 24 0 24"></polygon>
-                                                    <path
-                                                        d="M18,14 C16.3431458,14 15,12.6568542 15,11 C15,9.34314575 16.3431458,8 18,8 C19.6568542,8 21,9.34314575 21,11 C21,12.6568542 19.6568542,14 18,14 Z M9,11 C6.790861,11 5,9.209139 5,7 C5,4.790861 6.790861,3 9,3 C11.209139,3 13,4.790861 13,7 C13,9.209139 11.209139,11 9,11 Z"
-                                                        fill="#000000" fill-rule="nonzero" opacity="0.3"></path>
-                                                    <path
-                                                        d="M17.6011961,15.0006174 C21.0077043,15.0378534 23.7891749,16.7601418 23.9984937,20.4 C24.0069246,20.5466056 23.9984937,21 23.4559499,21 L19.6,21 C19.6,18.7490654 18.8562935,16.6718327 17.6011961,15.0006174 Z M0.00065168429,20.1992055 C0.388258525,15.4265159 4.26191235,13 8.98334134,13 C13.7712164,13 17.7048837,15.2931929 17.9979143,20.2 C18.0095879,20.3954741 17.9979143,21 17.2466999,21 C13.541124,21 8.03472472,21 0.727502227,21 C0.476712155,21 -0.0204617505,20.45918 0.00065168429,20.1992055 Z"
-                                                        fill="#000000" fill-rule="nonzero"></path>
-                                                </g>
-                                            </svg>
-                                            <!--end::Svg Icon-->
-                                        </span>
-                                        <div class="text-inverse-danger font-weight-bolder font-size-h5 mb-2 mt-5">
-                                            {{ $totalManagers }}</div>
-                                        <div class="font-weight-bold text-inverse-danger font-size-sm">{{ __('messages.total_manager') }}
-                                        </div>
-                                    </div>
-                                    <!--end::Body-->
-                                </a>
-                                <!--end::Stats Widget 13-->
-                            </div>
 
+                        <div class="col-xl-3">
+                            <!--begin::Stats Widget 13-->
+                            <a href="#" class="card card-custom   card-stretch gutter-b"
+                                style="background: rgba(97,189,181,255)">
+                                <!--begin::Body-->
+                                <div class="card-body">
+                                    <span class="svg-icon svg-icon-2x svg-icon-white">
+                                        <!--begin::Svg Icon | path:assets/media/svg/icons/Communication/Group.svg-->
+                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                            xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px"
+                                            viewBox="0 0 24 24" version="1.1">
+                                            <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                                <polygon points="0 0 24 0 24 24 0 24"></polygon>
+                                                <path
+                                                    d="M18,14 C16.3431458,14 15,12.6568542 15,11 C15,9.34314575 16.3431458,8 18,8 C19.6568542,8 21,9.34314575 21,11 C21,12.6568542 19.6568542,14 18,14 Z M9,11 C6.790861,11 5,9.209139 5,7 C5,4.790861 6.790861,3 9,3 C11.209139,3 13,4.790861 13,7 C13,9.209139 11.209139,11 9,11 Z"
+                                                    fill="#000000" fill-rule="nonzero" opacity="0.3"></path>
+                                                <path
+                                                    d="M17.6011961,15.0006174 C21.0077043,15.0378534 23.7891749,16.7601418 23.9984937,20.4 C24.0069246,20.5466056 23.9984937,21 23.4559499,21 L19.6,21 C19.6,18.7490654 18.8562935,16.6718327 17.6011961,15.0006174 Z M0.00065168429,20.1992055 C0.388258525,15.4265159 4.26191235,13 8.98334134,13 C13.7712164,13 17.7048837,15.2931929 17.9979143,20.2 C18.0095879,20.3954741 17.9979143,21 17.2466999,21 C13.541124,21 8.03472472,21 0.727502227,21 C0.476712155,21 -0.0204617505,20.45918 0.00065168429,20.1992055 Z"
+                                                    fill="#000000" fill-rule="nonzero"></path>
+                                            </g>
+                                        </svg>
+                                        <!--end::Svg Icon-->
+                                    </span>
+                                    <div class="text-inverse-danger font-weight-bolder font-size-h5 mb-2 mt-5">
+                                        {{ $totalAdmins }}</div>
+                                    <div class="font-weight-bold text-inverse-danger font-size-sm">
+                                        {{ __('messages.total_admin') }}
+                                    </div>
+                                </div>
                                 <!--end::Body-->
-                            
+                            </a>
                             <!--end::Stats Widget 13-->
-                        
+                        </div>
+                        <div class="col-xl-3">
+                            <!--begin::Stats Widget 13-->
+                            <a href="#" class="card card-custom  card-stretch gutter-b "
+                                style="background: rgba(159,197,28,255); ">
+                                <!--begin::Body-->
+                                <div class="card-body">
+                                    <span class="svg-icon svg-icon-2x svg-icon-white">
+                                        <!--begin::Svg Icon | path:assets/media/svg/icons/Communication/Group.svg-->
+                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                            xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px"
+                                            viewBox="0 0 24 24" version="1.1">
+                                            <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                                <polygon points="0 0 24 0 24 24 0 24"></polygon>
+                                                <path
+                                                    d="M18,14 C16.3431458,14 15,12.6568542 15,11 C15,9.34314575 16.3431458,8 18,8 C19.6568542,8 21,9.34314575 21,11 C21,12.6568542 19.6568542,14 18,14 Z M9,11 C6.790861,11 5,9.209139 5,7 C5,4.790861 6.790861,3 9,3 C11.209139,3 13,4.790861 13,7 C13,9.209139 11.209139,11 9,11 Z"
+                                                    fill="#000000" fill-rule="nonzero" opacity="0.3"></path>
+                                                <path
+                                                    d="M17.6011961,15.0006174 C21.0077043,15.0378534 23.7891749,16.7601418 23.9984937,20.4 C24.0069246,20.5466056 23.9984937,21 23.4559499,21 L19.6,21 C19.6,18.7490654 18.8562935,16.6718327 17.6011961,15.0006174 Z M0.00065168429,20.1992055 C0.388258525,15.4265159 4.26191235,13 8.98334134,13 C13.7712164,13 17.7048837,15.2931929 17.9979143,20.2 C18.0095879,20.3954741 17.9979143,21 17.2466999,21 C13.541124,21 8.03472472,21 0.727502227,21 C0.476712155,21 -0.0204617505,20.45918 0.00065168429,20.1992055 Z"
+                                                    fill="#000000" fill-rule="nonzero"></path>
+                                            </g>
+                                        </svg>
+                                        <!--end::Svg Icon-->
+                                    </span>
+                                    <div class="text-inverse-danger font-weight-bolder font-size-h5 mb-2 mt-5">
+                                        {{ $totalManagers }}</div>
+                                    <div class="font-weight-bold text-inverse-danger font-size-sm">
+                                        {{ __('messages.total_manager') }}
+                                    </div>
+                                </div>
+                                <!--end::Body-->
+                            </a>
+                            <!--end::Stats Widget 13-->
+                        </div>
+
+                        <!--end::Body-->
+
+                        <!--end::Stats Widget 13-->
+
 
                     </div>
 
@@ -223,26 +225,28 @@
                     <div class="card-body">
                         <div class="form-group">
                             <label>{{ __('messages.full_name') }}:</label>
-                            <input type="text" name="name" class="form-control form-control-solid" required placeholder="Enter full name" />
+                            <input type="text" name="name" class="form-control form-control-solid" required
+                                placeholder="Enter full name" />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.email_address') }}:</label>
-                            <input type="email" name="email" class="form-control form-control-solid" required placeholder="Enter email" />
+                            <input type="email" name="email" class="form-control form-control-solid" required
+                                placeholder="Enter email" />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.password') }}:</label>
-                            <input type="password" minlength="8" name="password" class="form-control form-control-solid" required placeholder="Enter password" />
+                            <input type="password" minlength="8" name="password"
+                                class="form-control form-control-solid" required placeholder="Enter password" />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.phone') }}:</label>
-                            <input type="text" name="phone" class="form-control form-control-solid" required placeholder="Enter phone" />
+                            <input type="text" name="phone" class="form-control form-control-solid" required
+                                placeholder="Enter phone" />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.address') }}:</label>
                             {{-- <input type="text" name="address" class="form-control form-control-solid" required placeholder="Entere address" /> --}}
-                            <textarea name="address" class="form-control form-control-solid" required
-                                placeholder="Enter Address">
-                            </textarea>
+                            <textarea name="address" class="form-control form-control-solid" required placeholder="Enter Address"></textarea>
                         </div>
                         <div class="form-group row">
                             <label class="col-xl-3 col-lg-3 col-form-label">{{ __('messages.image') }}</label>
@@ -288,7 +292,7 @@
 
                         <div class="form-group">
                             <label>{{ __('messages.designation') }}</label>
-                            <select class="form-control form-control-solid"  name="type">
+                            <select class="form-control form-control-solid" name="type">
                                 <option hidden value="">--Select Designation--</option>
                                 @foreach ($types as $key => $value)
                                     <option value="{{ $value }}">{{ $value }}</option>
@@ -299,7 +303,8 @@
                     </div>
                     <div class="card-footer">
                         <button type="submit" class="btn btn-primary mr-2">{{ __('messages.submit') }}</button>
-                        <button type="reset" class="btn btn-secondary" data-dismiss="modal">{{ __('messages.cancel') }}</button>
+                        <button type="reset" class="btn btn-secondary"
+                            data-dismiss="modal">{{ __('messages.cancel') }}</button>
                     </div>
                 </form>
             </div>
@@ -328,22 +333,26 @@
                         <input type="hidden" name="user_id" id="user_id" />
                         <div class="form-group">
                             <label>{{ __('messages.full_name') }}:</label>
-                            <input type="text" name="name" id="name" class="form-control form-control-solid" value="Loading..." required placeholder="Loading..." />
+                            <input type="text" name="name" id="name"
+                                class="form-control form-control-solid" value="Loading..." required
+                                placeholder="Loading..." />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.email_address') }}:</label>
-                            <input type="email" name="email" id="email" class="form-control form-control-solid" value="Loading..." required placeholder="Loading..." />
+                            <input type="email" name="email" id="email"
+                                class="form-control form-control-solid" value="Loading..." required
+                                placeholder="Loading..." />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.phone') }}:</label>
-                            <input type="text" name="phone" id="phone" class="form-control form-control-solid" value="Loading..." required placeholder="Loading..." />
+                            <input type="text" name="phone" id="phone"
+                                class="form-control form-control-solid" value="Loading..." required
+                                placeholder="Loading..." />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.address') }}:</label>
                             {{-- <input type="text" name="address" id="address" class="form-control form-control-solid" value="Loading..." required placeholder="Loading..." /> --}}
-                            <textarea name="address" id="address" class="form-control form-control-solid" required
-                                placeholder="Loading...">
-                                </textarea>
+                            <textarea name="address" id="address" class="form-control form-control-solid" required placeholder="Loading..."></textarea>
                         </div>
                         <div class="col-lg-9 col-xl-6">
                             <div class="image-input image-input-outline logo" id="kt_profile_avatar1"
@@ -393,7 +402,8 @@
                     </div>
                     <div class="card-footer">
                         <button type="submit" class="btn btn-primary mr-2">{{ __('messages.submit') }}</button>
-                        <button type="reset" class="btn btn-secondary" data-dismiss="modal">{{ __('messages.cancel') }}</button>
+                        <button type="reset" class="btn btn-secondary"
+                            data-dismiss="modal">{{ __('messages.cancel') }}</button>
                     </div>
                 </form>
             </div>
@@ -420,7 +430,8 @@
             </div>
             <div class="modal-footer">
                 <a id="deleteUrl" class="btn btn-primary font-weight-bold">{{ __('messages.yes') }}</a>
-                <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">{{ __('messages.close') }}</button>
+                <button type="button" class="btn btn-light-primary font-weight-bold"
+                    data-dismiss="modal">{{ __('messages.close') }}</button>
             </div>
         </div>
     </div>
@@ -442,12 +453,14 @@
                     <input type="hidden" name="user_id" id="changePassUser" />
                     <div class="form-group">
                         <label>{{ __('messages.change') }}:</label>
-                        <input type="password" name="password" minlength="8" id="password" class="form-control form-control-solid" required placeholder="Enter new password" />
+                        <input type="password" name="password" minlength="8" id="password"
+                            class="form-control form-control-solid" required placeholder="Enter new password" />
                     </div>
                 </div>
                 <div class="card-footer">
                     <button type="submit" class="btn btn-primary mr-2">{{ __('messages.change') }}</button>
-                    <button type="reset" class="btn btn-secondary" data-dismiss="modal">{{ __('messages.cancel') }}</button>
+                    <button type="reset" class="btn btn-secondary"
+                        data-dismiss="modal">{{ __('messages.cancel') }}</button>
                 </div>
             </form>
         </div>
@@ -550,40 +563,40 @@
                 render: function(data, type, row, meta) {
                     return meta.row + meta.settings._iDisplayStart + 1;
                 }
-            },{
-                data: 'image'
-                , title: '{{ __('messages.image') }}'
             }, {
-                data: 'name'
-                , title: '{{ __('messages.name') }}'
+                data: 'image',
+                title: '{{ __('messages.image') }}'
+            }, {
+                data: 'name',
+                title: '{{ __('messages.name') }}'
             }, {
                 data: 'type',
                 title: '{{ __('messages.type') }}'
 
             }, {
-                data: 'email'
-                , title: '{{ __('messages.email') }}'
-               
-            }, {
-                data: 'phone'
-                , title: '{{ __('messages.phone') }}'
-            }, {
-                data: 'address'
-                , title: '{{ __('messages.address') }}'  
+                data: 'email',
+                title: '{{ __('messages.email') }}'
 
             }, {
-                data: 'id'
-                , title: '{{ __('messages.companies') }}' ,
-                render: function(data,type,row){
-                    if(row.company == null){
+                data: 'phone',
+                title: '{{ __('messages.phone') }}'
+            }, {
+                data: 'address',
+                title: '{{ __('messages.address') }}'
+
+            }, {
+                data: 'id',
+                title: '{{ __('messages.companies') }}',
+                render: function(data, type, row) {
+                    if (row.company == null) {
                         return "<span class='text-danger'>Not Assigned</span>"
                     } else {
                         return row.company.name
                     }
                 }
 
-            },{
-                data:"id",
+            }, {
+                data: "id",
                 title: '{{ __('messages.action') }}',
                 width: 150,
                 render: function(data, type, row) {
@@ -621,45 +634,45 @@
                 [10, 25, 50, "All"]
             ],
             dom: 'Bfrtip',
-            buttons: [
-                {
-                extend:'pdfHtml5',
-                text:'{{ __('messages.export') }}',
-                title:$('h3').text(),
-                orientation:'landscape',
-                pageSize: 'LEGAL',
-                exportOptions: {
-                    columns: ':visible:not(:last-child)' 
-                },
-                customize: function(doc) {
-                doc.content[1].table.widths =Array(doc.content[1].table.body[0].length + 1).join('*').split('');
-                doc.defaultStyle.alignment = 'center';
-                doc.styles.tableHeader.alignment = 'center';
-               
-            },
-            
-                },{
-                extend:'print',
-                text:'{{ __('messages.print_pdf') }}',
-                title:$('h3').text(),
-                // pageSize: 'LEGAL',
-                exportOptions: {
-                    columns: ':visible:not(:last-child)' ,
-                },
-                },{
-                extend: 'excel',
-                text: '{{ __('messages.Excel') }}',
-                title:$('h3').text(),
-                exportOptions: {
-                    columns: ':visible:not(:last-child)' 
+            buttons: [{
+                    extend: 'pdfHtml5',
+                    text: '{{ __('messages.export') }}',
+                    title: $('h3').text(),
+                    orientation: 'landscape',
+                    pageSize: 'LEGAL',
+                    exportOptions: {
+                        columns: ':visible:not(:last-child)'
+                    },
+                    customize: function(doc) {
+                        doc.content[1].table.widths = Array(doc.content[1].table.body[0]
+                            .length + 1).join('*').split('');
+                        doc.defaultStyle.alignment = 'center';
+                        doc.styles.tableHeader.alignment = 'center';
+
+                    },
+
+                }, {
+                    extend: 'print',
+                    text: '{{ __('messages.print_pdf') }}',
+                    title: $('h3').text(),
+                    // pageSize: 'LEGAL',
+                    exportOptions: {
+                        columns: ':visible:not(:last-child)',
+                    },
+                }, {
+                    extend: 'excel',
+                    text: '{{ __('messages.Excel') }}',
+                    title: $('h3').text(),
+                    exportOptions: {
+                        columns: ':visible:not(:last-child)'
                     }
                 },
                 {
-                extend: 'copy',
-                text: '{{ __('messages.Copy') }}',
-                title:$('h3').text(),
-                exportOptions: {
-                    columns: ':visible:not(:last-child)' 
+                    extend: 'copy',
+                    text: '{{ __('messages.Copy') }}',
+                    title: $('h3').text(),
+                    exportOptions: {
+                        columns: ':visible:not(:last-child)'
                     }
                 }
 
