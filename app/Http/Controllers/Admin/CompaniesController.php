@@ -45,7 +45,7 @@ class CompaniesController extends Controller
             $request->profile_avatar->move(public_path('assets/media/company-profile-images'), $image);
             $user->logo = $image;
         }else{
-            $user->logo = 'default.jpg';
+            $user->logo = 'default.png';
         }
         
         if ($user->save()) {
