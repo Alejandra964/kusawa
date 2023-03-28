@@ -1,19 +1,18 @@
 
-@include('user/includes.sidebar')
-@include('user/includes.header')
-
+@include('user/include.sidebar')
+@include('user/include.header')
 <div id="kt_app_content " class="app-content  flex-column-fluid pt-12">
     <!--begin::Content container-->
     <div id="kt_app_content_container" class="app-container  container-xxl ">
         <!--begin::Row-->
         <div class="row gy-5 g-xl-10">
             <!--begin::Col-->
-            <div class="col-xl-4 mb-xl-10">
+            <div class="col-xl-5 mb-xl-10">
 
                 <!--begin::Engage widget 1-->
-                <div class="card  h-md-100" dir="ltr" style="min-height: 400px;">
+                <div class="card mb-12 h-md-100" dir="ltr" style="min-height: 400px;">
                     <!--begin::Body-->
-                    <div class="card-body d-flex flex-column">
+                    <div class="card-body d-flex flex-column flex-center">
                         <!--begin::Heading-->
                         <div class="mb-2">
                             <!--begin::Title-->
@@ -39,14 +38,14 @@
             <!--end::Col-->
 
             <!--begin::Col-->
-            <div class="col-xl-8 mb-5 mb-xl-10">
+            <div class="col-xl-7 mb-5 mb-xl-10">
                 <!--begin::Row-->
                 <div class="row g-lg-5 g-xl-10">
 
-                    <div class="col-md-6 col-xl-6 mb-5 mb-xl-10">
+                    <div class="col-md-6 col-xl-7 mb-5 mb-xl-10">
 
                         <!--begin::Engage widget 1-->
-                        <div class="card h-md-100" dir="ltr" style="max-height: 400px;">
+                        <div class="card h-md-100" dir="ltr" style="min-height: 400px;">
                             <!--begin::Body-->
                             <div class="card-body d-flex flex-column">
                                 <!--begin::Heading-->
@@ -87,7 +86,7 @@
                     <!--end::Col-->
 
                     <!--begin::Col-->
-                    <div class="col-md-6 col-xl-6 mb-md-5 mb-xl-10">
+                    <div class="col-md-6 col-xl-5 mb-md-5 mb-xl-10">
 
                         <!--begin::Card widget 13-->
                         <div class="card card-sides overflow-hidden h-md-50 mb-5 mb-xl-10">
@@ -253,7 +252,7 @@
                 <div class="row">
                     <div class="col-md-6 mb-10">
                         <!--begin::Engage widget 1-->
-                        <div class="card h-md-100" dir="ltr" style="background: #F9B2B2; border: 0.5px solid #F0F0F0; box-shadow: 0px 2px 10px rgba(80, 80, 80, 0.25); border-radius: 20px;">
+                        <div class="card h-md-100" dir="ltr" style="background: #F9B2B2; border: 0.5px solid #F0F0F0; box-shadow: 0px 2px 10px rgba(80, 80, 80, 0.25); border-radius: 20px;min-height: 220px;">
                             <!--begin::Body-->
                             <div class="card-body p-5 d-flex flex-column flex-center">
                                 <!--begin::Heading-->
@@ -301,7 +300,7 @@
                                             <span class="greater-90">&#62;90 C</span>
                                             <span class="spa-num">40</span>
                                             <span class="spa-third">Alerts</span>
-                                            <span style="color:white; background: #FF7777;border-radius: 8px;background: #FF7777; border-radius: 8px; display: inline-block; width: max-content; padding: 0.25rem;">20% Vehicles</span>
+                                            <span style="color:white; background: #FF7777;border-radius: 8px;background: #FF7777; border-radius: 8px; display: inline-block;  padding: 0.25rem;">20% Vehicles</span>
                                         </div>
                                         
                                     
@@ -316,7 +315,7 @@
                     </div>
                     <div class="col-md-6 mb-10">
                         <!--begin::Engage widget 1-->
-                        <div class="card  h-md-100" dir="ltr" style="background: #CAA2FD; border: 0.5px solid #F0F0F0; box-shadow: 0px 2px 10px rgba(80, 80, 80, 0.25); border-radius: 20px;">
+                        <div class="card  h-md-100" dir="ltr" style="background: #CAA2FD; border: 0.5px solid #F0F0F0; min-height: 220px;box-shadow: 0px 2px 10px rgba(80, 80, 80, 0.25); border-radius: 20px;">
                             <!--begin::Body-->
                             <div class="card-body p-5 d-flex flex-column flex-center">
                                 <!--begin::Heading-->
@@ -341,7 +340,7 @@
                                             <span class="greater-90">&#62;90 C</span>
                                             <span class="spa-num">40</span>
                                             <span class="spa-third">Alerts</span>
-                                            <span style="color:white; background: #FF7777;border-radius: 8px;background: #FF7777; border-radius: 8px; display: inline-block; width: max-content; padding: 0.25rem;">20% Vehicles</span>
+                                            <span style="color:white; background: #FF7777;border-radius: 8px;background: #FF7777; border-radius: 8px; display: inline-block;  padding: 0.25rem;">20% Vehicles</span>
                                         </div>
                                         
                                     
@@ -367,7 +366,7 @@
                 <div class="row">
                     <div class="col-md-6 mb-10">
                         <!--begin::Engage widget 1-->
-                        <div class="card  h-md-100" dir="ltr" style="background: rgba(126, 255, 201, 0.76); border: 0.5px solid #F0F0F0; box-shadow: 0px 2px 10px rgba(80, 80, 80, 0.25); border-radius: 20px;">
+                        <div class="card  h-md-100" dir="ltr" style="background: rgba(126, 255, 201, 0.76); border: 0.5px solid #F0F0F0; min-height: 220px;box-shadow: 0px 2px 10px rgba(80, 80, 80, 0.25); border-radius: 20px;">
                             <!--begin::Body-->
                             <div class="card-body p-5 d-flex flex-column flex-center">
                                 <!--begin::Heading-->
@@ -417,7 +416,7 @@
                                             {{-- <span class="greater-90">&#62;90 C</span> --}}
                                             <span class="spa-num">38</span>
                                             <span class="spa-third">Hours</span>
-                                            <span style="color:white;background: #FF7777; border-radius: 8px; display: inline-block; width: max-content; padding: 0.25rem;">20% Vehicles</span>
+                                            <span style="color:white;background: #FF7777; border-radius: 8px; display: inline-block;  padding: 0.25rem;">20% Vehicles</span>
                                         </div>
                                         
                                     
@@ -432,7 +431,7 @@
                     </div>
                     <div class="col-md-6 mb-10">
                         <!--begin::Engage widget 1-->
-                        <div class="card  h-md-100" dir="ltr" style="background: rgba(255, 225, 117, 0.83); border: 0.5px solid #F0F0F0; box-shadow: 0px 2px 10px rgba(80, 80, 80, 0.25); border-radius: 20px;">
+                        <div class="card  h-md-100" dir="ltr" style="background: rgba(255, 225, 117, 0.83); border: 0.5px solid #F0F0F0; min-height: 220px;box-shadow: 0px 2px 10px rgba(80, 80, 80, 0.25); border-radius: 20px;">
                             <!--begin::Body-->
                             <div class="card-body p-5 d-flex flex-column flex-center">
                                 <!--begin::Heading-->
@@ -488,7 +487,7 @@
                                             {{-- <span class="greater-90">&#62;90 C</span> --}}
                                             <span class="spa-num">25</span>
                                             <span class="spa-third">Alerts</span>
-                                            <span style="color:white;background: #FF7777; border-radius: 8px; display: inline-block; width: max-content; padding: 0.25rem;">20% Vehicles</span>
+                                            <span style="color:white;background: #FF7777; border-radius: 8px; display: inline-block;  padding: 0.25rem;">20% Vehicles</span>
                                         </div>
                                         
                                     
@@ -514,7 +513,7 @@
                 <div class="row">
                     <div class="col-md-6 mb-10">
                         <!--begin::Engage widget 1-->
-                        <div class="card  h-md-100" dir="ltr" style="background: #59F8A9; border: 0.5px solid #F0F0F0; box-shadow: 0px 2px 10px rgba(80, 80, 80, 0.25); border-radius: 20px;">
+                        <div class="card  h-md-100" dir="ltr" style="background: #59F8A9; border: 0.5px solid #F0F0F0; min-height: 220px;box-shadow: 0px 2px 10px rgba(80, 80, 80, 0.25); border-radius: 20px;">
                             <!--begin::Body-->
                             <div class="card-body p-5 d-flex flex-column flex-center">
                                 <!--begin::Heading-->
@@ -554,7 +553,7 @@
                                             {{-- <span class="greater-90">&#62;90 C</span> --}}
                                             <span class="spa-num">38</span>
                                             <span class="spa-third">Hours</span>
-                                            <span style="color:white;background: #FF7777; border-radius: 8px; display: inline-block; width: max-content; padding: 0.25rem;">20% Vehicles</span>
+                                            <span style="color:white;background: #FF7777; border-radius: 8px; display: inline-block;  padding: 0.25rem;">20% Vehicles</span>
                                         </div>
                                         
                                     
@@ -569,7 +568,7 @@
                     </div>
                     <div class="col-md-6 mb-10">
                         <!--begin::Engage widget 1-->
-                        <div class="card  h-md-100" dir="ltr" style="background: rgba(126, 255, 255, 0.76); border: 0.5px solid #F0F0F0; box-shadow: 0px 2px 10px rgba(80, 80, 80, 0.25); border-radius: 20px;">
+                        <div class="card  h-md-100" dir="ltr" style="background: rgba(126, 255, 255, 0.76); border: 0.5px solid #F0F0F0; min-height: 220px;box-shadow: 0px 2px 10px rgba(80, 80, 80, 0.25); border-radius: 20px;">
                             <!--begin::Body-->
                             <div class="card-body p-5 d-flex flex-column flex-center">
                                 <!--begin::Heading-->
@@ -616,7 +615,7 @@
                                             {{-- <span class="greater-90">&#62;90 C</span> --}}
                                             <span class="spa-num">38</span>
                                             <span class="spa-third">Hours</span>
-                                            <span style="color:white;background: #FF7777; border-radius: 8px; display: inline-block; width: max-content; padding: 0.25rem;">20% Vehicles</span>
+                                            <span style="color:white;background: #FF7777; border-radius: 8px; display: inline-block;  padding: 0.25rem;">20% Vehicles</span>
                                         </div>
                                         
                                     
@@ -718,7 +717,7 @@
                 <div class="row">
                     <div class="col-md-12">
                         <!--begin::Engage widget 1-->
-                        <div class="card  h-md-100" dir="ltr" style="border: 0.5px solid #F0F0F0; box-shadow: 0px 2px 10px rgba(80, 80, 80, 0.25); border-radius: 20px;">
+                        <div class="card mb-12 h-md-100" dir="ltr" style="border: 0.5px solid #F0F0F0; box-shadow: 0px 2px 10px rgba(80, 80, 80, 0.25); border-radius: 20px;">
                             <!--begin::Body-->
                             <div class="card-body p-5 d-flex flex-column">
                                 <!--begin::Heading-->
@@ -750,7 +749,7 @@
                 <div class="row">
                     <div class="col-md-12">
                         <!--begin::Engage widget 1-->
-                        <div class="card  h-md-100" dir="ltr" style="border: 0.5px solid #F0F0F0; box-shadow: 0px 2px 10px rgba(80, 80, 80, 0.25); border-radius: 20px;">
+                        <div class="card mb-12 h-md-100" dir="ltr" style="border: 0.5px solid #F0F0F0; box-shadow: 0px 2px 10px rgba(80, 80, 80, 0.25); border-radius: 20px;">
                             <!--begin::Body-->
                             <div class="card-body p-5 d-flex flex-column ">
                                 <!--begin::Heading-->
@@ -905,4 +904,4 @@ chart.render();
 chart1.render();
 
     </script>
-@include('user.includes.footer')
+@include('user.include.footer')
