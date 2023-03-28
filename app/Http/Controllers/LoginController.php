@@ -31,10 +31,9 @@ class LoginController extends Controller
              $this->adminLogin();
              if(strtolower($user->type)=='superadmin'){
                 return response()->json(['result' => "superadmin"]);
-             }else if($user->type=='user'){
-                return response()->json(['result' => "user"]);
+             }else if(strtolower($user->type)=='admin'){
+                return response()->json(['result' => "admin"]);
              } 
-             
         } else {
             response()->json(['result' => "invalid"]);
         }

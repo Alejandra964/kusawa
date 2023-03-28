@@ -114,8 +114,8 @@ var KTLogin = function() {
 							}
 							if(data.result == "superadmin"){
 								window.location.href  =  "admin/dashboard";
-							}else if(data.result == "user"){
-								window.location.href  =  "user/dashboard";
+							}else if(data.result == "admin"){
+								window.location.href  =  "/dashboard";
 							}
 						}
 					});

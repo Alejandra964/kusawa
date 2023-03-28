@@ -95,15 +95,11 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
 
   Route::put('/forklift-status/{id}', [AdminForkliftsController::class, 'changeStatus']);
   
-  
-  // Tracking
   Route::get('/forklifts/positions', [AdminForkliftsController::class, 'positions']);
   
 });
  
 Route::group([ 'middleware' => ['userauth','auth']], function () {
-  Route::get('/user/dashboard', [UserDashboardController::class, 'index']);  
+  Route::get('/dashboard', [UserDashboardController::class, 'index']);  
   Route::get('change/lang', [UserDashboardController::class,'lang_change'])->name('User.LangChange');
 });
-
-//Route::get('/mmm',[UserDashboardController::class,'index']);
