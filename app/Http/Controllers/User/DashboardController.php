@@ -18,7 +18,7 @@ class DashboardController extends Controller
                 session()->put('locale', 'sp');
                
             }
-                return view('user.user_dashboard.dashboard');
+                return view('user.dashboard');
             
             
             

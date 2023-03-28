@@ -38,10 +38,6 @@ return new class extends Migration
             $table->string('unique_identifier')->nullable()->change();
             $table->string('tc_device_id')->nullable()->change();
         });
-
-
-
-
     }
 
     /**
