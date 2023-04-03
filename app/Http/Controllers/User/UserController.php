@@ -1,0 +1,305 @@
+<?php
+
+namespace App\Http\Controllers\User;
+use App\Http\Controllers\Controller;
+use App\Models\User;
+use App\Models\Company;
+use Illuminate\Http\Request;
+use Yajra\DataTables\DataTables;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Auth;
+use App\Services\TcUserService;
+use URL;
+
+class UserController extends Controller
+{
+    protected $TcUserService;
+    public function __construct(TcUserService $TcUserService)
+    {
+        $this->TcUserService = $TcUserService;
+    }
+
+    public function fileStore($fileName)
+    {
+        $fileStoreName = "";
+        if (request()->hasFile($fileName)) {
+            $fileExt = request()->file($fileName)->getClientOriginalExtension();
+            $fileStoreName = time() . '.' . $fileExt;
+            request()->file($fileName)->storeAs('public/user-profile-images', $fileStoreName);
+            $fileStoreName = 'storage/user-profile-images/' . $fileStoreName;
+        }
+        return $fileStoreName;
+    }
+
+    public function index(Request $request)
+    {
+        if ($request->ajax()) {
+            $users = User::where('type', '!=', 'SuperAdmin')
+                ->where('type', '!=', 'Forklift Operator')
+                ->where('company_id', Auth::user()->company_id)
+                ->where('id', '!=', Auth::user()->id)
+                ->get();
+            return DataTables::of($users)->editColumn('image', function ($img) {
+                $path = URL::asset('assets/media/user-profile-images/' . $img->image);
+                return "<img src='" . $path . "' height='120' width='120'>";
+            })->escapeColumns([])->make(true);
+        }
+        $companies = Company::get();
+        $types = User::userTypes();
+        $totalUsers = (User::where('type', '!=', 'Forklift Operator')
+            ->where('company_id', Auth::user()->company_id)
+            ->count())
+            - 1;
+        $totalAdmins = (User::where('type', 'Admin')
+            ->where('company_id', Auth::user()->company_id)
+            ->count()) - 1;
+        $totalManagers = User::where('type', 'Manager')
+            ->where('company_id', Auth::user()->company_id)->count();
+        return view('user/users', compact('companies', 'types', 'totalUsers', 'totalAdmins', 'totalManagers'));
+    }
+
+    public function profile(Request $request)
+    {
+        if (count($request->all())) {
+
+            $user = User::find(Auth::id());
+            if (request()->hasFile('profile_avatar')) {
+                $image = time() . '' . rand(10, 10000) . '.' . $request->file('profile_avatar')->getClientOriginalExtension();
+                $request->profile_avatar->move(public_path('assets/media/user-profile-images/'), $image);
+                $user->image = $image;
+            }
+            $user->name = $request->name;
+            $user->phone = $request->phone;
+            $user->address = $request->address;
+            if ($user->save()) {
+                return redirect()->back()->with('success', 'Profile updated successfully.');
+            }
+            return redirect()->back()->with('error', 'Something went wrong.');
+        }
+        return view('user/personal_info');
+    }
+
+    public function get($id)
+    {
+        return User::find($id);
+    }
+
+    public function create(Request $request)
+    {
+        $user = User::where('email', $request->email)->first();
+        if (isset($user->id)) {
+            return redirect()->back()->with('error', 'Email already exists.');
+        }
+        $tc_user_id = $this->TcUserService->createTcUser($request);
+        if ($tc_user_id) {
+            $user = new User();
+            $user->name = $request->name;
+            $user->tc_user_id = $tc_user_id;
+            $user->email = $request->email;
+            $user->password = Hash::make($request->password);
+            $user->phone = $request->phone;
+            $user->address = $request->address;
+            $user->type = $request->type;
+            if ($request->file('profile_avatar')) {
+                $image = time() . '' . rand(10, 10000) . '.' . $request->file('profile_avatar')->getClientOriginalExtension();
+                $request->profile_avatar->move(public_path('assets/media/user-profile-images'), $image);
+                $user->image = $image;
+            } else {
+                $user->image = 'default.jpg';
+            }
+            $user->company_id = Auth::user()->company_id;
+            if ($user->save()) {
+                return redirect()->back()->with('success', 'User created successfully.');
+            }
+        }
+        return redirect()->back()->with('error', 'Something went wrong.');
+    }
+
+
+    public function operators(Request $request)
+    {
+        if ($request->ajax()) {
+            $users = User::where('type', 'Forklift Operator')
+            ->where('company_id', Auth::user()->company_id)
+            ->with('company')->get();
+            return DataTables::of($users)->editColumn('image', function ($img) {
+                $path = URL::asset('assets/media/user-profile-images/' . $img->image);
+                return "<img src='" . $path . "' height='120' width='120'>";
+            })->escapeColumns([])->make(true);
+        }
+        $companies = Company::get();
+        $totalOperators = User::where('type', 'Forklift Operator')
+        ->where('company_id', Auth::user()->company_id)
+        ->count();
+        return view('user/operators', compact('companies', 'totalOperators'));
+    }
+
+    public function createOperator(Request $request)
+    {
+        $user = User::where('email', $request->email)->first();
+        if (isset($user->id)) {
+            return redirect()->back()->with('error', 'Email already exists.');
+        }
+        $tc_user_id = $this->TcUserService->createTcUser($request);
+        if ($tc_user_id) {
+            $user = new User();
+            $user->name = $request->name;
+            $user->tc_user_id = $tc_user_id;
+            $user->email = $request->email;
+            $user->password = Hash::make($request->password);
+            $user->phone = $request->phone;
+            $user->address = $request->address;
+            $user->operator_id = $request->operator_id;
+            $user->ibutton_key = $request->ibutton_key;
+            $user->license = $request->license;
+            $user->training_certificate = $request->training_certificate;
+            $user->date_of_joining = $request->date_of_joining;
+            $user->type = "Forklift Operator";
+            if ($request->file('profile_avatar')) {
+                $image = time() . '' . rand(10, 10000) . '.' . $request->file('profile_avatar')->getClientOriginalExtension();
+                $request->profile_avatar->move(public_path('assets/media/user-profile-images'), $image);
+                $user->image = $image;
+            }else {
+                $user->image = 'default.jpg';
+            }
+            $user->company_id = Auth::user()->company_id;
+            if ($user->save()) {
+                return redirect()->back()->with('success', 'User created successfully.');
+            }
+        }
+        return redirect()->back()->with('error', 'Something went wrong.');
+    }
+
+    public function updateOperator(Request $request)
+    {
+        $user = User::where('email', $request->email)->where('id', '!=', $request->user_id)->first();
+        if (isset($user->id)) {
+            return redirect()->back()->with('error', 'Email already exists.');
+        }
+        $user = User::find($request->user_id);
+        $user->name = $request->name;
+        $user->email = $request->email;
+        $user->phone = $request->phone;
+        $user->address = $request->address;
+        $user->operator_id = $request->operator_id;
+        $user->ibutton_key = $request->ibutton_key;
+        $user->license = $request->license;
+        $user->training_certificate = $request->training_certificate;
+        $user->date_of_joining = $request->date_of_joining;
+        $user->type = "Forklift Operator";
+        $user->company_id = Auth::user()->company_id;
+        if ($request->file('profile_avatar')) {
+            $image = time() . '' . rand(10, 10000) . '.' . $request->file('profile_avatar')->getClientOriginalExtension();
+            $request->profile_avatar->move(public_path('assets/media/user-profile-images'), $image);
+            $user->image = $image;
+        }
+
+        if ($user->save()) {
+            $this->TcUserService->updateTcUser($user);
+            return redirect()->back()->with('success', 'User updated successfully.');
+        }
+        return redirect()->back()->with('error', 'Something went wrong.');
+    }
+
+
+    public function update(Request $request)
+    {
+        $user = User::where('email', $request->email)->where('id', '!=', $request->user_id)->first();
+        if (isset($user->id)) {
+            return redirect()->back()->with('error', 'Email already exists.');
+        }
+        $user = User::find($request->user_id);
+        $user->name = $request->name;
+        $user->email = $request->email;
+        $user->phone = $request->phone;
+        $user->address = $request->address;
+        $user->type = $request->type;
+        $user->company_id = Auth::user()->company_id;
+        if ($request->file('profile_avatar')) {
+            $image = time() . '' . rand(10, 10000) . '.' . $request->file('profile_avatar')->getClientOriginalExtension();
+            $request->profile_avatar->move(public_path('assets/media/user-profile-images'), $image);
+            $user->image = $image;
+        }
+
+        if ($user->save()) {
+            $this->TcUserService->updateTcUser($user);
+            return redirect()->back()->with('success', 'User updated successfully.');
+        }
+        return redirect()->back()->with('error', 'Something went wrong.');
+    }
+    public function changeStatus($id)
+    {
+        // dd($id);
+        $user = User::find($id);
+        if ($user->blocked == 1) {
+            $user->blocked = 0;
+            $message = trans('Unblocked Successfully');
+        } else {
+            $user->blocked = 1;
+            $message = trans('Blocked Successfully');
+        }
+        $user->save();
+        return response()->json($message);
+    }
+    public function change_password(Request $request)
+    {
+        $user = User::find($request->user_id);
+        if ($user == null) {
+            return redirect()->back()->with('error', 'Record not found.');
+        }
+        if ($request->oldPassword)
+            if (!Hash::check($request->oldPassword, $user->password)) {
+                return redirect()->back()->with('error', 'Old Password is not correct.');
+            }
+        $user->password = Hash::make($request->password);
+        if ($user->save()) {
+            $this->TcUserService->tcPassChange($user, $request->password);
+            if ($user->type == 2) {
+                $user->tokens->each(function ($token, $key) {
+                    $token->delete();
+                });
+            }
+            //    Notification::send($user, new PasswordChanged($request->password));
+            return redirect()->back()->with('success', $user->name . "'s password changed successfully.");
+        }
+        return redirect()->back()->with('error', 'Something went wrong.');
+    }
+    public function change_super_password(Request $request)
+    {
+        $user = User::find($request->user_id);
+        if ($user == null) {
+            return redirect()->back()->with('error', 'Record not found.');
+        }
+        if ($request->oldPassword)
+            if (!Hash::check($request->oldPassword, $user->password)) {
+                return redirect()->back()->with('error', 'Old Password is not correct.');
+            }
+        $user->password = Hash::make($request->password);
+        if ($user->save()) {
+            // $this->TcUserService->tcPassChange($user, $request->password);
+            if ($user->type == 2) {
+                $user->tokens->each(function ($token, $key) {
+                    $token->delete();
+                });
+            }
+            //    Notification::send($user, new PasswordChanged($request->password));
+            return redirect()->back()->with('success', $user->name . "'s password changed successfully.");
+        }
+        return redirect()->back()->with('error', 'Something went wrong.');
+    }
+
+    public function delete($id)
+    {
+        $user = User::find($id);
+        if ($user == null) {
+            return redirect()->back()->with('error', 'User not found.');
+        }
+        $user->email = $user->email . "-" . $id . "removed";
+        $user->save();
+        if ($user->delete()) {
+            $this->TcUserService->deteleTcUser($user);
+            return redirect()->back()->with('success', 'User deleted successfully.');
+        }
+        return redirect()->back()->with('error', 'Something went wrong.');
+    }
+}

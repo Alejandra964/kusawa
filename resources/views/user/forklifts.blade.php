@@ -1,0 +1,586 @@
+@include('user.include.sidebar')
+@include('user.include.header')
+<!--begin::Content-->
+<div class="content d-flex flex-column flex-column-fluid" id="kt_content">
+    <!--begin::Subheader-->
+    <div class="subheader py-2 py-lg-4 subheader-solid" id="kt_subheader">
+        <div class="container-fluid d-flex align-items-center justify-content-between flex-wrap flex-sm-nowrap">
+            <!--begin::Info-->
+            <div class="d-flex align-items-center flex-wrap mr-2">
+                <!--begin::Page Title-->
+                <h5 class="text-dark font-weight-bold mt-2 mb-2 mr-5">{{ __('messages.forklifts') }}</h5>
+                <!--end::Page Title-->
+                <!--begin::Actions-->
+                <div class="subheader-separator subheader-separator-ver mt-2 mb-2 mr-4 bg-gray-200"></div>
+
+                <!--end::Actions-->
+            </div>
+            <!--end::Info-->
+        </div>
+    </div>
+    <!--end::Subheader-->
+    <!--begin::Entry-->
+    <div class="d-flex flex-column-fluid">
+        <!--begin::Container-->
+        <div class="container">
+            <!--begin::Dashboard-->
+
+            <div class="card card-custom">
+                <!--begin::Header-->
+
+                <div class="card-header flex-wrap border-0 pt-6 pb-0">
+                    <div class="card-title">
+                        <h3 class="card-label">{{ __('messages.all_forklift') }}
+                    </div>
+
+                </div>
+                <!--end::Header-->
+                <!--begin::Body-->
+                <div class="card-body " style="overflow: auto;">
+                    {{-- <div id="leaflet" style="height:500px; margin-bottom:30px;"> </div> --}}
+                    <div id="map" style="height:500px;"> </div>
+                </div>
+                <!--end::Body-->
+            </div>
+            <br>
+            <div class="card card-custom">
+                <!--begin::Header-->
+                @if (session('success'))
+                    <div class="alert alert-success m-2">
+                        {{ session('success') }}
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                @endif
+                @if (session('error'))
+                    <div class="alert alert-danger m-2">
+                        {{ session('error') }}
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                @endif
+                <div class="card-header flex-wrap border-0 pt-6 pb-0">
+                    <div class="card-title">
+                        <h3 class="card-label">{{ __('messages.forklifts') }}
+                            {{-- <span class="d-block text-muted pt-2 font-size-sm">Forklifts made easy</span> --}}
+                        </h3>
+                    </div>
+                </div>
+                <!--end::Header-->
+                <!--begin::Body-->
+                <div class="card-body " style="overflow: auto;">
+                    <!--begin: Datatable-->
+                    <table class="table table-separate table-head-custom table-checkable" id="forklift_datatable">
+                    </table>
+                    <!--end: Datatable-->
+                </div>
+                <!--end::Body-->
+            </div>
+            <!--end::Dashboard-->
+        </div>
+        <!--end::Container-->
+    </div>
+    <!--end::Entry-->
+</div>
+
+<!-- Modal-->
+
+<div class="modal fade" id="forkliftEditModal" tabindex="-1" role="dialog"
+    aria-labelledby="forkliftEditModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="forkliftEditModalLabel">{{ __('messages.edit_forklift') }}</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <i aria-hidden="true" class="ki ki-close"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form class="form" id="editForm" action="{{ url('update/forklift') }}" method="POST"
+                    enctype="multipart/form-data">
+                    @csrf
+                    <input type="hidden" name="hidden_id" id="hidden_forklift_id" />
+                    <div class="card-body">
+
+                        <div class="form-group">
+                            <label>{{ __('messages.assign_warehouse') }}:</label>
+                            <select class="form-control form-control-solid" name="warehouse_id" id="ware_house_id">
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>{{ __('messages.assign_device') }}:</label>
+                            <select class="form-control form-control-solid" id="device_id" name="device_id">
+                                <option value="">Not Assigned</option>
+                                @foreach ($devices as $key => $value)
+                                    <option value="{{ $value->id }}">{{ $value->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>{{ __('messages.operator') }}:</label>
+                            <select class="form-control form-control-solid" id="operator_id" name="operator_id">
+                                <option value="">Not Assigned</option>
+                                @foreach ($operators as $key => $value)
+                                    <option value="{{ $value->id }}">{{ $value->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button type="submit" class="btn btn-primary mr-2">{{ __('messages.update') }}</button>
+                        <button type="reset" class="btn btn-secondary"
+                            data-dismiss="modal">{{ __('messages.cancel') }}</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="forkliftDeleteModal" tabindex="-1" role="dialog"
+    aria-labelledby="forkliftDeleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="forkliftDeleteModalLabel">{{ __('messages.del_forklift') }}</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <i aria-hidden="true" class="ki ki-close"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>{{ __('messages.sure_del_forklift') }} </p>
+            </div>
+            <div class="modal-footer">
+                <a id="deleteUrl" class="btn btn-primary font-weight-bold">{{ __('messages.yes') }}</a>
+                <button type="button" class="btn btn-light-primary font-weight-bold"
+                    data-dismiss="modal">{{ __('messages.close') }}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!--end::Content-->
+@include('user.include.footer')
+
+<script src="{{ asset('/assets/plugins/custom/datatables/datatables.bundle.js?v=7.0.5') }}"></script>
+{{-- <script src="{{ asset('/assets/js/pages/crud/datatables/basic/paginations.js?v=7.0.5') }}"></script> --}}
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.8.0/dist/leaflet.css"
+    integrity="sha512-hoalWLoI8r4UszCkZ5kL8vayOGVae1oxXe/2A4AO6J9+580uKHDO3JdHb7NzwwzK5xr/Fs0W40kiNHxM9vyTtQ=="
+    crossorigin="" />
+<script src="https://unpkg.com/leaflet@1.8.0/dist/leaflet.js"
+    integrity="sha512-BB3hKbKWOc9Ez/TAwyWxNXeoV9c1v6FIeYiBieIWkpLjauysF18NzgR1MBNBXf8/KABdlkX68nAhlwcDFLGPCQ=="
+    crossorigin=""></script>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.1/MarkerCluster.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.1/leaflet.markercluster.js"></script>
+
+<script>
+    "use strict";
+
+    var leaflet = L.map('map', {
+        center: [45.521743896993634, -74.18518066406251],
+        zoom: 9,
+        fullscreenControl: true,
+    })
+
+    var leafletTitleLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    }).addTo(leaflet);
+    var Stadia_AlidadeSmoothDark = L.tileLayer(
+        'https://tiles.stadiamaps.com/tiles/alidade_smooth_dark/{z}/{x}/{y}{r}.png?api_key=d289f31a-a71d-4025-9b8d-c4716090f011', {
+            // 'Stadia-Auth':'d289f31a-a71d-4025-9b8d-c4716090f011',
+            attribution: '© <a href="https://stadiamaps.com/">Stadia Maps</a>, © <a href="https://openmaptiles.org/">OpenMapTiles</a> © <a href="http://openstreetmap.org">OpenStreetMap</a> contributors'
+        });
+    var osm = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"),
+        mqi = L.tileLayer("https://{s}.mqcdn.com/tiles/1.0.0/sat/{z}/{x}/{y}.png", {
+            subdomains: ['otile1', 'otile2', 'otile3', 'otile4']
+        });
+
+
+
+    var googleStreets = L.tileLayer('https://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+        maxZoom: 20,
+        subdomains: ['mt0', 'mt1', 'mt2', 'mt3']
+    });
+    // set custom SVG icon marker
+    var googleHybrid = L.tileLayer('https://{s}.google.com/vt/lyrs=s,h&x={x}&y={y}&z={z}', {
+        maxZoom: 20,
+        subdomains: ['mt0', 'mt1', 'mt2', 'mt3']
+    });
+    var googleSat = L.tileLayer('https://{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', {
+        maxZoom: 20,
+        subdomains: ['mt0', 'mt1', 'mt2', 'mt3']
+    });
+    var googleTerrain = L.tileLayer('https://{s}.google.com/vt/lyrs=p&x={x}&y={y}&z={z}', {
+        maxZoom: 20,
+        subdomains: ['mt0', 'mt1', 'mt2', 'mt3']
+    });
+    var baseMaps = {
+        "Street View": googleStreets,
+        "Open Hybrid View": googleHybrid,
+        "Google View": googleSat,
+        "Terrain View": googleTerrain,
+        "Dark Mode": Stadia_AlidadeSmoothDark
+    };
+    L.control.layers(baseMaps).addTo(leaflet);
+
+    setInterval(function() {
+        allPositions();
+    }, 5000);
+    var markers = [];
+    allPositions()
+    var caricon = "{{ asset('/assets/media/icons/forklift.png') }}";
+
+    function allPositions() {
+        $.ajax({
+            url: "{{ url('/forklifts/positions') }}",
+            method: "GET",
+            data: "json",
+            success: function(data) {
+                var leafletDriverIcon = L.divIcon({
+                    html: `<span class="svg-icon svg-icon-danger svg-icon-3x"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><rect x="0" y="24" width="24" height="0"/><path d="M5,10.5 C5,6 8,3 12.5,3 C17,3 20,6.75 20,10.5 C20,12.8325623 17.8236613,16.03566 13.470984,20.1092932 C12.9154018,20.6292577 12.0585054,20.6508331 11.4774555,20.1594925 C7.15915182,16.5078313 5,13.2880005 5,10.5 Z M12.5,12 C13.8807119,12 15,10.8807119 15,9.5 C15,8.11928813 13.8807119,7 12.5,7 C11.1192881,7 10,8.11928813 10,9.5 C10,10.8807119 11.1192881,12 12.5,12 Z" fill="#F64E60" fill-rule="nonzero"/></g></svg></span>`,
+                    // icon: caricon,
+                    bgPos: [10, 10],
+                    iconAnchor: [20, 37],
+                    popupAnchor: [0, -37],
+                    className: 'leaflet-marker'
+                });
+                var i = 0;
+                var markerCoords = [];
+                data.forEach(data => {
+                    var coordinates = [data.latitude, data.longitude];
+                    markerCoords.push(coordinates);
+
+                    data.speed = (data.speed * 1.85).toFixed(2) + " km/h"
+
+                    // set custom SVG icon marker
+                    // Check if a marker already exists for this data
+                    if (markers[i]) {
+                        markers[i].setLatLng(coordinates);
+                        $("#driver_marker" + data.id).html("<b>Company:</b> " + data.company +
+                            "<br>" +
+                            "<b>Make:</b> " + data.make + "<br>" +
+                            "<b>Model:</b> " + data.model + "<br>" +
+                            "<b>Reg. date:</b> " + data.reg_date + "<br>" +
+                            "<b>Speed:</b> " + data.speed + "<br>" +
+                            "<b>Last Update:</b> " + data.time)
+                    } else {
+                        // Create a new marker
+                        const marker = L.marker(coordinates, {
+                            icon: leafletDriverIcon
+                        }).addTo(leaflet);
+                        marker.bindPopup(`<div id="driver_marker${data.id}"><b>Company:</b> ${data.company}<br>
+                        <b>Make:</b> ${data.make}<br>
+                        <b>Model:</b> ${data.model}<br>
+                        <b>Reg. date:</b> ${data.reg_date}<br>
+                        <b>Speed:</b> ${data.speed}<br>
+                        <b>Last Update:</b> ${data.time} </div>`);
+                        markers[i] = marker;
+                    }
+                    i++
+                });
+            }
+        });
+
+
+    }
+
+    // Class definition
+    var KTProfile = function() {
+        // Elements
+        var avatar;
+        var offcanvas;
+        var logo;
+        // Private functions
+        var _initAside = function() {
+            // Mobile offcanvas for mobile mode
+            offcanvas = new KTOffcanvas('kt_profile_aside', {
+                overlay: true,
+                baseClass: 'offcanvas-mobile',
+                //closeBy: 'kt_user_profile_aside_close',
+                toggleBy: 'kt_subheader_mobile_toggle'
+            });
+        }
+
+        var _initForm = function() {
+            avatar = new KTImageInput('kt_profile_avatar');
+            logo = new KTImageInput('kt_profile_avatar1');
+        }
+
+        return {
+            // public functions
+            init: function() {
+                _initAside();
+                _initForm();
+            }
+        };
+    }();
+
+    jQuery(document).ready(function() {
+        KTProfile.init();
+
+
+    });
+    $("#forklifts_menu").addClass("menu-item-active");
+
+
+    $(document).on('click', '.edit-forklift', function() {
+        let user = $(this).attr('forklift_id');
+        // $("input[type=checkbox]").removeAttr('checked')
+
+        $.ajax({
+            url: "{{ url('get/forklift') }}" + "/" + user,
+            method: "GET",
+            beforeSend: function() {
+                $("#forkliftEditModal").modal('show');
+            },
+            success: function(data) {
+
+                $("#hidden_forklift_id").val(data['forklift'].id);
+                var options = '';
+                if (data['warehouses'].length == 0) {
+                    options += '<option value=""> No Warehouse Available </option>';
+                } else {
+                    options += '<option value="">---Select Warehouse---</option>';
+                }
+                for (var j = 0, len = data['warehouses'].length; j < len; ++j) {
+                    options += '<option value="' + data['warehouses'][j]['id'] + '">' +
+                        data['warehouses'][j]['name'] +
+                        '</option>';
+                }
+
+                $("#ware_house_id").html(options);
+
+                $("#ware_house_id").val(data['forklift'].warehouse_id)
+
+                $("#make").val(data['forklift'].make)
+                $("#model").val(data['forklift'].model)
+                $("#city").val(data['forklift'].city)
+
+                if (data['device'] != null) {
+                    $('#device_id').append('<option value="' + data['device'].id +
+                        '" selected="selected">' + data['device'].name + '</option>');
+                }
+
+
+                $("#device_id").val(data['forklift'].device_id)
+                $("#company_id").val(data['forklift'].company_id)
+
+                options = '';
+
+
+                if (data['availableOperators'].length == 0 && data['operator'] == undefined) {
+                    options += '<option value=""> No Operator Available </option>';
+                } else {
+                    options += '<option value=""> ---Select Operator--- </option>';
+                }
+                for (var j = 0, len = data['availableOperators'].length; j < len; ++j) {
+                    options += '<option value="' + data['availableOperators'][j]['id'] + '">' +
+                        data['availableOperators'][j]['name'] +
+                        '</option>';
+                }
+
+                if (data['operator'] != undefined) {
+                  
+                    options +='<option value="' + data['operator'].id +
+                        '" selected="selected">' + data['operator'].name + '</option>';
+                }
+
+                $("#operator_id").html(options);
+                $("#operator_id").val(data['forklift'].operator_id)
+                $("#reg_no").val(data['forklift'].reg_no)
+                $("#reg_date").val(data['forklift'].reg_date)
+            }
+        });
+
+    });
+
+    $(document).on('change', '.switch', function() {
+        var id = $(this).attr('forklift_id');
+        $(this).is(':checked')
+
+        if ($(this).find('[class*="forklift-status"]').is(':checked')) {
+            $(this).addClass('switch-danger')
+            $(this).attr('title', 'Disabled')
+
+        } else {
+            console.log("Remove")
+            $(this).removeClass('switch-danger')
+            $(this).attr('title', 'Enabled')
+
+        }
+        $.ajax({
+            type: "put",
+            data: {
+                _token: '{{ csrf_token() }}'
+            },
+            url: "{{ url('/forklift-status') }}" + "/" + id,
+            success: function(response) {
+                toastr.success(response)
+            },
+            error: function(err) {
+                console.log(err);
+            }
+        });
+    });
+
+    $(document).ready(function() {
+        var table = $('#forklift_datatable').DataTable({
+            paging: true,
+            // pageLength : parseInt(vv),
+            responsive: false,
+            processing: false,
+            serverSide: false,
+
+            ajax: {
+                url: "{{ url('/forklifts') }}"
+            },
+
+            columns: [{
+                "data": "id",
+                "title": "#",
+                render: function(data, type, row, meta) {
+                    return meta.row + meta.settings._iDisplayStart + 1;
+                }
+            }, {
+                data: 'make',
+                title: '{{ __('messages.make') }}'
+
+            }, {
+                data: 'model',
+                title: '{{ __('messages.model') }}'
+            }, {
+                data: 'reg_date',
+                title: '{{ __('messages.registration') }}'
+
+            }, {
+                data: 'device_id',
+                title: '{{ __('messages.devices') }}',
+                render: function(data, type, row) {
+                    if (row.device == null) {
+                        return "<span class=''>Not Assigned</span>"
+                    } else {
+                        return row.device.name
+                    }
+                }
+            }, {
+                data: 'warehouse_id',
+                title: '{{ __('messages.warehouse') }}',
+                render: function(data, type, row) {
+                    if (row.warehouse == null) {
+                        return "<span class=''>Not Assigned</span>"
+                    } else {
+                        return row.warehouse.name
+                    }
+                }
+            }, {
+                data: 'reg_no',
+                title: '{{ __('messages.registration') }}'
+
+            }, {
+                data: 'company_id',
+                title: '{{ __('messages.companies') }}',
+                render: function(data, type, row) {
+                    if (row.company == null) {
+                        return "<span class=''>Not Assigned</span>"
+                    } else {
+                        return row.company.name
+                    }
+                }
+
+            }, {
+                data: 'operator_id',
+                title: '{{ __('messages.operator') }}',
+                render: function(data, type, row) {
+                    if (data != null)
+                        return row.operator.name;
+                    return 'Not Assigned'
+                }
+
+            }, {
+                data: "id",
+                title: '{{ __('messages.action') }}',
+                width: 150,
+                render: function(data, type, row) {
+                    let permission_icon =
+                        "{{ asset('/assets/media/svg/icons/Communication/Shield-user.svg') }}"
+                    let html = ''
+                    html += '<div class="row">'
+                    html += '<a href="javascript:;" forklift_id=' + data +
+                        ' class="edit-forklift btn btn-sm btn-clean btn-icon mr-2" title="Edit details">	                            <span class="svg-icon svg-icon-md">	                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">	                                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">	                                        <rect x="0" y="0" width="24" height="24"></rect>	                                        <path d="M8,17.9148182 L8,5.96685884 C8,5.56391781 8.16211443,5.17792052 8.44982609,4.89581508 L10.965708,2.42895648 C11.5426798,1.86322723 12.4640974,1.85620921 13.0496196,2.41308426 L15.5337377,4.77566479 C15.8314604,5.0588212 16,5.45170806 16,5.86258077 L16,17.9148182 C16,18.7432453 15.3284271,19.4148182 14.5,19.4148182 L9.5,19.4148182 C8.67157288,19.4148182 8,18.7432453 8,17.9148182 Z" fill="#000000" fill-rule="nonzero" transform="translate(12.000000, 10.707409) rotate(-135.000000) translate(-12.000000, -10.707409) "></path>	                                        <rect fill="#000000" opacity="0.3" x="5" y="20" width="15" height="2" rx="1"></rect>	                                    </g>	                                </svg>	                            </span></a>'
+                    // console.log(row.blocked);
+
+                    if (row.disabled == 1) {
+                        html +=
+                            ' &nbsp;<a class="switch switch-sm switch-danger " title="blocked" forklift_id="' +
+                            data +
+                            '" href="javascript:;" > <label> <input class="forklift-status" type="checkbox" checked="checked" name="status" /> <span></span> </label> </a> '
+                    } else {
+                        html += ' &nbsp;<a  forklift_id="' + data +
+                            '" title="un-blocked" class="switch switch-sm" href="javascript:;" > <label> <input class="forklift-status" type="checkbox"   name="status" /> <span></span> </label> </a>'
+                    }
+                    html += '</div>'
+                    return html;
+                }
+            }],
+
+            "autoWidth": false,
+
+            "lengthMenu": [
+                [10, 25, 50, -1],
+                [10, 25, 50, "All"]
+            ],
+            dom: 'Bfrtip',
+            buttons: [{
+                    extend: 'pdfHtml5',
+                    text: '{{ __('messages.export') }}',
+                    title: $('h3').text(),
+                    orientation: 'landscape',
+                    pageSize: 'LEGAL',
+                    exportOptions: {
+                        columns: ':visible:not(:last-child)'
+                    },
+                    customize: function(doc) {
+                        doc.content[1].table.widths = Array(doc.content[1].table.body[0]
+                            .length + 1).join('*').split('');
+                        doc.defaultStyle.alignment = 'center';
+                        doc.styles.tableHeader.alignment = 'center';
+
+                    },
+
+                }, {
+                    extend: 'print',
+                    text: '{{ __('messages.print_pdf') }}',
+                    title: $('h3').text(),
+                    // pageSize: 'LEGAL',
+                    exportOptions: {
+                        columns: ':visible:not(:last-child)',
+                    },
+                }, {
+                    extend: 'excel',
+                    text: '{{ __('messages.Excel') }}',
+                    title: $('h3').text(),
+                    exportOptions: {
+                        columns: ':visible:not(:last-child)'
+                    }
+                },
+                {
+                    extend: 'copy',
+                    text: '{{ __('messages.Copy') }}',
+                    title: $('h3').text(),
+                    exportOptions: {
+                        columns: ':visible:not(:last-child)'
+                    }
+                }
+
+            ],
+
+        });
+    });
+</script>
