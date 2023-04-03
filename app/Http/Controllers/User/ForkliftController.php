@@ -1,0 +1,150 @@
+<?php
+
+namespace App\Http\Controllers\User;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use App\Models\Company;
+use App\Models\User;
+use App\Models\Device;
+use App\Models\Forklift;
+use App\Models\Warehouse;
+use Yajra\DataTables\DataTables;
+use URL;
+use App\Services\GeofenceService;
+use App\Services\TcUserService;
+use App\Services\TcDeviceService;
+use Illuminate\Support\Facades\Auth;
+
+class ForkliftController extends Controller
+{
+    protected $TcUserService;
+    protected $GeofenceService;
+    protected $TcDeviceService;
+
+    public function __construct(TcUserService $TcUserService, GeofenceService $GeofenceService, TcDeviceService $TcDeviceService)
+    {
+        $this->TcUserService = $TcUserService;
+        $this->GeofenceService = $GeofenceService;
+        $this->TcDeviceService = $TcDeviceService;
+    }
+
+    public function index(Request $request)
+    {
+        if ($request->ajax()) {
+            $forklifts = Forklift::where('company_id', Auth::user()->company_id)->with('company', 'device', 'operator', 'warehouse')->get();
+            // dd($forklifts);
+            return DataTables::of($forklifts)->editColumn('logo', function ($img) {
+                $path = URL::asset('assets/media/company-profile-images/' . $img->logo);
+                return "<img src='" . $path . "' height='120' width='120'>";
+            })->escapeColumns([])->make(true);
+        }
+        $companies = Company::get();
+        $devices = Device::whereDoesntHave('forklift')->get();
+        $warehouses = Warehouse::where('company_id', Auth::user()->company_id)->get();
+        $operators = User::where('type', 'Forklift Operator')->where('company_id', Auth::user()->company_id)
+            ->whereDoesntHave('forklift', function ($query) {
+                $query->whereNotNull('operator_id');
+            })
+            ->get();
+        return view('user/forklifts', compact('companies', 'devices', 'warehouses', 'operators'));
+    }
+
+    public function get($id)
+    {
+        $data['forklift'] = Forklift::find($id);
+        $data['operator'] = User::find($data['forklift']->operator_id);
+        $data['device'] = Device::find($data['forklift']->device_id);
+        $data['warehouses'] = Warehouse::where('company_id', $data['forklift']->company_id)->get();
+
+        $data['availableOperators'] = User::where('type', 'Forklift Operator')->where('company_id', $data['forklift']->company_id)
+            ->whereDoesntHave('forklift', function ($query) {
+                $query->whereNotNull('operator_id');
+            })
+            ->get();
+        return $data;
+    }
+
+    public function changeStatus($id)
+    {
+        $forklift = Forklift::find($id);
+        if ($forklift->disabled == 1) {
+            $forklift->disabled = 0;
+            $message = trans('Enabled Successfully');
+        } else {
+            $forklift->disabled = 1;
+            $message = trans('Disabled Successfully');
+        }
+        $forklift->save();
+        return response()->json($message);
+    }
+
+
+    public function update(Request $request)
+    {
+        $forklift = Forklift::find($request->hidden_id);
+
+        $oldOperator = User::find($forklift->operator_id);
+        $oldDevice = Device::find($forklift->device_id);
+        $oldWarehouse = Warehouse::find($forklift->warehouse_id);
+        $newDevice = Device::find($request->device_id);
+        if ($oldOperator && $oldDevice) {
+            $this->TcUserService->unAssignDeviceFromTcUser($oldOperator->tc_user_id, $oldDevice->tc_device_id);
+        }
+
+        // dd($oldDevice , $oldWarehouse);
+        if ($oldDevice && $oldWarehouse) {
+            $this->GeofenceService->unAssignGeofence($oldDevice->tc_device_id, $oldWarehouse->geofence_id);
+        }
+
+
+
+        if (!empty($request->device_id) && !empty($request->operator_id)) {
+            $newOperator = User::find($request->operator_id);
+            $this->TcUserService->assginDeviceToTcUser($newOperator->tc_user_id, $newDevice->tc_device_id);
+        }
+
+        if (!empty($request->device_id)  && !empty($request->warehouse_id)) {
+            $newWarehouse = Warehouse::find($request->warehouse_id);
+            $this->GeofenceService->assignGeofence($newDevice->tc_device_id, $newWarehouse->geofence_id);
+        }
+
+
+      
+        $forklift->warehouse_id = $request->warehouse_id;
+      
+        $forklift->operator_id = $request->operator_id;
+        if ($forklift->save()) {
+            return redirect()->back()->with('success', 'Forklift updated successfully.');
+        }
+        return redirect()->back()->with('error', 'Something went wrong.');
+    }
+    public function positions()
+    {
+        $forklifts = Forklift::where('id', '>', 0)->where('device_id', '!=', 'Not Assigned')->with('device', 'company')->get();
+        $device_ids = '';
+        $data = [];
+        foreach ($forklifts as $value) {
+            $device_ids .= 'deviceId=' . $value->device->tc_device_id . "&";
+        }
+        $device_ids = substr($device_ids, 0, -1);
+        $positions = $this->TcDeviceService->positions($device_ids);
+        foreach ($forklifts as $key => $value) {
+            foreach ($positions as $val) {
+                if ($value->device->tc_device_id == $val->deviceId) {
+                    $data[$key]['id'] = $value->device->tc_device_id;
+                    $data[$key]['make'] = $value->make;
+                    $data[$key]['model'] = $value->model;
+                    $data[$key]['reg_date'] = $value->reg_date;
+                    $data[$key]['reg_date'] = $value->reg_date;
+                    $data[$key]['company'] = $value->company == null ? "Not Assigned" : $value->company;
+                    $data[$key]['longitude'] = $val->longitude;
+                    $data[$key]['latitude'] = $val->latitude;
+                    $data[$key]['speed'] = $val->speed;
+                    $data[$key]['time'] = date('Y-m-d h:i A', strtotime($val->serverTime));
+                }
+            }
+        }
+        return $data;
+    }
+}

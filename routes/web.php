@@ -9,6 +9,9 @@ use App\Http\Controllers\Admin\WarehouseController as AdminWarehouseController;
 use App\Http\Controllers\Admin\DeviceController as AdminDeviceController;
 use App\Http\Controllers\Admin\ForkliftController as AdminForkliftsController;
 use App\Http\Controllers\User\DashboardController as UserDashboardController;
+use App\Http\Controllers\User\UserController;
+use App\Http\Controllers\User\WarehouseController as UserWarehouseController;
+use App\Http\Controllers\User\ForkliftController as UserForkliftsController;
 
 /*
 |--------------------------------------------------------------------------
@@ -92,14 +95,46 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::post('/update/forklift', [AdminForkliftsController::class, 'update']);
   Route::get('/forklift/delete/{id}', [AdminForkliftsController::class, 'delete']);
   Route::get('/get/company/operators/{id}', [AdminCompaniesController::class, 'companyOperators']);
-
   Route::put('/forklift-status/{id}', [AdminForkliftsController::class, 'changeStatus']);
-  
   Route::get('/forklifts/positions', [AdminForkliftsController::class, 'positions']);
   
 });
  
 Route::group([ 'middleware' => ['userauth','auth']], function () {
-  Route::get('/dashboard', [UserDashboardController::class, 'index']);  
+  Route::get('/dashboard', [UserDashboardController::class, 'index']);
   Route::get('change/lang', [UserDashboardController::class,'lang_change'])->name('User.LangChange');
+
+  Route::get('users', [UserController::class, 'index']);
+  Route::post('/create/user', [UserController::class, 'create']);
+  Route::get('/get/user/{id}', [UserController::class, 'get']);
+  Route::post('/update/user', [UserController::class, 'update']);
+  Route::get('/user/delete/{id}', [UserController::class, 'delete']);
+  Route::post('/change/password', [UserController::class, 'change_password']);
+  Route::put('user-status/{id}', [UserController::class, 'changeStatus']);
+
+
+
+  Route::get('operators', [UserController::class, 'operators']);
+  Route::post('/create/operator', [UserController::class, 'createOperator']);
+  Route::post('/update/operator', [UserController::class, 'updateOperator']);
+
+
+  Route::get('/warehouses', [UserWarehouseController::class, 'index']);
+  Route::post('/create/warehouse', [UserWarehouseController::class, 'create']);
+  Route::get('/get/warehouse/{id}', [UserWarehouseController::class, 'get']);
+  Route::post('/update/warehouse', [UserWarehouseController::class, 'update']);
+  Route::get('/warehouse/delete/{id}', [UserWarehouseController::class, 'delete']);
+  Route::get('/get/company/warehouses/{id}', [UserWarehouseController::class, 'compayWarehouses']);
+
+
+
+  Route::get('/forklifts', [UserForkliftsController::class, 'index']);
+  Route::post('/create/forklift', [UserForkliftsController::class, 'create']);
+  Route::get('/get/forklift/{id}', [UserForkliftsController::class, 'get']);
+  Route::post('/update/forklift', [UserForkliftsController::class, 'update']);
+  Route::get('/forklift/delete/{id}', [UserForkliftsController::class, 'delete']);
+  Route::put('/forklift-status/{id}', [UserForkliftsController::class, 'changeStatus']);
+  Route::get('/forklifts/positions', [UserForkliftsController::class, 'positions']);
+
+
 });
