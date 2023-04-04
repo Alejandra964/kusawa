@@ -137,6 +137,7 @@ Route::group([ 'middleware' => ['userauth','auth']], function () {
   Route::get('/forklifts/positions', [UserForkliftsController::class, 'positions']);
 
   Route::get('/inspections', [UserInspectionController::class, 'index']);
+  Route::get('/inspection/details/{id}', [UserInspectionController::class, 'details']);
 
 
 });

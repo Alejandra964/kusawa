@@ -46,7 +46,7 @@ class AuthenticationController extends Controller
         $response->status_code = $code;
         $response->message = $message;
         $response->error = $error;
-        $response->data = json_encode($data);
+        $response->data = $data;
         return $response;
     }
 

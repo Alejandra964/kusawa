@@ -30,4 +30,10 @@ class InspectionController extends Controller
         }
         return view('user/inspections');
     }
+
+    public function details($id)
+    {
+        $detail = ForkliftInspection::where('id', $id)->with('forklift','operator')->first();
+        return view('user/inspection_detail', compact('detail'));
+    }
 }
