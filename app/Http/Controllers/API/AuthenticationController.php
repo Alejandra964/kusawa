@@ -9,14 +9,10 @@ use App\Http\Requests\Validate;
 use App\Http\Requests\ValidationRules;
 use App\Http\Requests\ValidationMessages;
 use App\Http\Resources\ErrorResource;
-use App\Notifications\PasswordReset;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Config;
 use App\Helpers\Curl;
-use App\Models\Warehouse;
-use App\Notifications\PasswordChanged;
+
 use stdClass;
 
 
@@ -70,8 +66,6 @@ class AuthenticationController extends Controller
         }
     }
 
-
-
     public function login(Request $request, Validate $validate)
     {
         $validationErrors = $validate->validate($request, $this->rules->driverLoginAuthenticationValidationRules(), $this->validationMessages->driverLoginAuthenticationValidationMessages());
@@ -101,6 +95,4 @@ class AuthenticationController extends Controller
         Auth::logout();
         return $this->apiJsonResponse(200, "Success", '', "Logout Successfully");
     }
-
-
 }

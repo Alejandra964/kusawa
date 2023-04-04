@@ -1,0 +1,81 @@
+<?php
+
+namespace App\Http\Controllers\API;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use App\Models\ForkliftInspection;
+use App\Http\Requests\Validate;
+use App\Http\Requests\ValidationRules;
+use App\Http\Requests\ValidationMessages;
+use App\Http\Resources\ErrorResource;
+use App\Helpers\Curl;
+use \stdClass;
+
+class InspectionController extends Controller
+{
+    protected $rules;
+    protected $validationMessages;
+    use curl;
+
+    public function __construct(ValidationRules $rules, ValidationMessages $validationMessages)
+    {
+        $this->rules = $rules;
+        $this->validationMessages = $validationMessages;
+    }
+
+    public function apiJsonResponse($code, $message, $data, $error)
+    {
+        $response = new stdClass();
+        $response->status_code = $code;
+        $response->message = $message;
+        $response->error = $error;
+        $response->data = json_encode($data);
+        return $response;
+    }
+
+    public function store(Request $request, Validate $validate)
+    {
+        $validationErrors = $validate->validate($request, $this->rules->inspectionValidationRules(), $this->validationMessages->inspectionValidationMessages());
+        if ($validationErrors) {
+            return (new ErrorResource($validationErrors))->response()->setStatusCode(400);
+        }
+        $forkliftInspection = new ForkliftInspection;
+        $forkliftInspection->operator_id = $request->user()->id;
+        $forkliftInspection->forklift_id = 1;
+        $forkliftInspection->radiator_level = $request->radiator_level;
+        $forkliftInspection->radiator_level_remark = $request->radiator_level_remark;
+        $forkliftInspection->engine_oil = $request->engine_oil;
+        $forkliftInspection->engine_oil_remark = $request->engine_oil_remark;
+        $forkliftInspection->hydraulic_oil = $request->hydraulic_oil;
+        $forkliftInspection->hydraulic_oil_remark = $request->hydraulic_oil_remark;
+        $forkliftInspection->brake_fluid = $request->brake_fluid;
+        $forkliftInspection->brake_fluid_remark = $request->brake_fluid_remark;
+        $forkliftInspection->battery_electrolyte = $request->battery_electrolyte;
+        $forkliftInspection->battery_electrolyte_remark = $request->battery_electrolyte_remark;
+        $forkliftInspection->fuel = $request->fuel;
+        $forkliftInspection->fuel_remark = $request->fuel_remark;
+        $forkliftInspection->Leaks = $request->Leaks;
+        $forkliftInspection->Leaks_remark = $request->Leaks_remark;
+        $forkliftInspection->mast_chains = $request->mast_chains;
+        $forkliftInspection->mast_chains_remark = $request->mast_chains_remark;
+        $forkliftInspection->hydraulic_drive = $request->hydraulic_drive;
+        $forkliftInspection->hydraulic_drive_remark = $request->hydraulic_drive_remark;
+        $forkliftInspection->hydraulic_hoses = $request->hydraulic_hoses;
+        $forkliftInspection->hydraulic_hoses_remark = $request->hydraulic_hoses_remark;
+        $forkliftInspection->mirrors = $request->mirrors;
+        $forkliftInspection->mirrors_remark = $request->mirrors_remark;
+        $forkliftInspection->pedals = $request->pedals;
+        $forkliftInspection->pedals_remark = $request->pedals_remark;
+        $forkliftInspection->tires = $request->tires;
+        $forkliftInspection->tires_remark = $request->tires_remark;
+        $forkliftInspection->forks = $request->forks;
+        $forkliftInspection->forks_remark = $request->forks_remark;
+        $forkliftInspection->retro_horn = $request->retro_horn;
+        $forkliftInspection->retro_horn_remark = $request->retro_horn_remark;
+        $forkliftInspection->flasher_beacon = $request->flasher_beacon;
+        $forkliftInspection->flasher_beacon_remark = $request->flasher_beacon_remark;
+        $forkliftInspection->save();
+        return $this->apiJsonResponse(200, "Success", "", "");
+    }
+}

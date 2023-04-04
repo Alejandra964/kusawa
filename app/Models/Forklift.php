@@ -30,5 +30,10 @@ class Forklift extends Model
     {
         return $this->belongsTo(Warehouse::class);
     }
+
+    public function inspections()
+    {
+        return $this->hasOne(ForkliftInspection::class);
+    }
     
 }
