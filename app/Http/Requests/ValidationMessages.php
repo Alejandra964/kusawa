@@ -18,6 +18,14 @@ class ValidationMessages
     }
 
 
+    public function inspectionValidationMessages(): array
+    {
+        return ( [
+            'required' => 'The :attribute field is required.',
+            'string' => 'The :attribute field must be a string.',
+            'max' => 'The :attribute field must not exceed :max characters.',
+        ]);
+    }
 
 
 }

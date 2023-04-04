@@ -62,4 +62,5 @@ class User extends Authenticatable
         return $this->hasOne("App\Models\Company", "id", "company_id");
     }
 
+    
 }

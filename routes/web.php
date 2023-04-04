@@ -12,7 +12,7 @@ use App\Http\Controllers\User\DashboardController as UserDashboardController;
 use App\Http\Controllers\User\UserController;
 use App\Http\Controllers\User\WarehouseController as UserWarehouseController;
 use App\Http\Controllers\User\ForkliftController as UserForkliftsController;
-
+use App\Http\Controllers\User\InspectionController as UserInspectionController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -135,6 +135,8 @@ Route::group([ 'middleware' => ['userauth','auth']], function () {
   Route::get('/forklift/delete/{id}', [UserForkliftsController::class, 'delete']);
   Route::put('/forklift-status/{id}', [UserForkliftsController::class, 'changeStatus']);
   Route::get('/forklifts/positions', [UserForkliftsController::class, 'positions']);
+
+  Route::get('/inspections', [UserInspectionController::class, 'index']);
 
 
 });
