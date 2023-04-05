@@ -13,6 +13,7 @@ use App\Http\Controllers\User\UserController;
 use App\Http\Controllers\User\WarehouseController as UserWarehouseController;
 use App\Http\Controllers\User\ForkliftController as UserForkliftsController;
 use App\Http\Controllers\User\InspectionController as UserInspectionController;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -24,13 +25,14 @@ use App\Http\Controllers\User\InspectionController as UserInspectionController;
 |
 */
 
-
 Route::get('/',[LoginController::class,'index']);
 Route::post('/login',[LoginController::class,'login']);
 Route::get('/logout',[LoginController::class,'logout']);
+
 Route::get('/admindash',function(){
   return view('user.dashboard');
 });
+
 Route::get('/usertable',function(){
   return view('user.usertables');
 });
@@ -64,14 +66,9 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::get('/profile/personal', [AdminUsersController::class, 'profile']);
   Route::post('/profile/personal', [AdminUsersController::class, 'profile']);
 
-
-
-
   Route::get('operators', [AdminUsersController::class, 'operators']);
   Route::post('/create/operator', [AdminUsersController::class, 'createOperator']);
   Route::post('/update/operator', [AdminUsersController::class, 'updateOperator']);
-
-
 
   // Warehouse
   Route::get('/warehouses', [AdminWarehouseController::class, 'index']);
@@ -81,13 +78,11 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::get('/warehouse/delete/{id}', [AdminWarehouseController::class, 'delete']);
   Route::get('/get/company/warehouses/{id}', [AdminWarehouseController::class, 'compayWarehouses']);
 
-
   Route::get('/devices', [AdminDeviceController::class, 'index']);
   Route::post('/create/device', [AdminDeviceController::class, 'create']);
   Route::get('/get/device/{id}', [AdminDeviceController::class, 'get']);
   Route::post('/update/device', [AdminDeviceController::class, 'update']);
   Route::get('/device/delete/{id}', [AdminDeviceController::class, 'delete']);
-
 
   Route::get('/forklifts', [AdminForkliftsController::class, 'index']);
   Route::post('/create/forklift', [AdminForkliftsController::class, 'create']);
@@ -112,12 +107,9 @@ Route::group([ 'middleware' => ['userauth','auth']], function () {
   Route::post('/change/password', [UserController::class, 'change_password']);
   Route::put('user-status/{id}', [UserController::class, 'changeStatus']);
 
-
-
   Route::get('operators', [UserController::class, 'operators']);
   Route::post('/create/operator', [UserController::class, 'createOperator']);
   Route::post('/update/operator', [UserController::class, 'updateOperator']);
-
 
   Route::get('/warehouses', [UserWarehouseController::class, 'index']);
   Route::post('/create/warehouse', [UserWarehouseController::class, 'create']);
@@ -125,8 +117,6 @@ Route::group([ 'middleware' => ['userauth','auth']], function () {
   Route::post('/update/warehouse', [UserWarehouseController::class, 'update']);
   Route::get('/warehouse/delete/{id}', [UserWarehouseController::class, 'delete']);
   Route::get('/get/company/warehouses/{id}', [UserWarehouseController::class, 'compayWarehouses']);
-
-
 
   Route::get('/forklifts', [UserForkliftsController::class, 'index']);
   Route::post('/create/forklift', [UserForkliftsController::class, 'create']);
@@ -138,6 +128,8 @@ Route::group([ 'middleware' => ['userauth','auth']], function () {
 
   Route::get('/inspections', [UserInspectionController::class, 'index']);
   Route::get('/inspection/details/{id}', [UserInspectionController::class, 'details']);
-
+  Route::get('custom/inspections', [UserInspectionController::class, 'customInspections']);
+  Route::post('/create/custom/inspection/questions', [UserInspectionController::class, 'storeCustomQuestions']);
+  Route::get('/inspection/details/{id}', [UserInspectionController::class, 'details']);
 
 });

@@ -200,7 +200,7 @@ class UsersController extends Controller
         $user->email = $request->email;
         $user->phone = $request->phone;
         $user->address = $request->address;
-        $user->type = $request->type;
+        $user->type = "Forklift Operator";
         $user->company_id = $request->company_id;
         if ($request->file('profile_avatar')) {
             $image = time() . '' . rand(10, 10000) . '.' . $request->file('profile_avatar')->getClientOriginalExtension();
@@ -241,11 +241,11 @@ class UsersController extends Controller
         $user->password = Hash::make($request->password);
         if ($user->save()) {
             $this->TcUserService->tcPassChange($user, $request->password);
-            if ($user->type == 2) {
-                $user->tokens->each(function ($token, $key) {
-                    $token->delete();
-                });
-            }
+            // if ($user->type == 2) {
+            //     $user->tokens->each(function ($token, $key) {
+            //         $token->delete();
+            //     });
+            // }
             //    Notification::send($user, new PasswordChanged($request->password));
             return redirect()->back()->with('success', $user->name . "'s password changed successfully.");
         }
