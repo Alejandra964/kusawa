@@ -31,7 +31,7 @@ class InspectionController extends Controller
         $response->message = $message;
         $response->error = $error;
         $response->data = $data;
-        return $response;
+        return response()->json($response, $response->status_code);
     }
 
     public function store(Request $request, Validate $validate)
