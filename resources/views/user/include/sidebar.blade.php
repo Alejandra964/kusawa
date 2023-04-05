@@ -329,7 +329,6 @@
                                             <g stroke="none" stroke-width="1" fill="#FFFFFF" fill-rule="evenodd">
                                                 <rect x="0" y="0" width="24" height="24">
                                                 </rect>
-
                                                 <path
                                                     d="M18,14 C16.3431458,14 15,12.6568542 15,11 C15,9.34314575 16.3431458,8 18,8 C19.6568542,8 21,9.34314575 21,11 C21,12.6568542 19.6568542,14 18,14 Z M9,11 C6.790861,11 5,9.209139 5,7 C5,4.790861 6.790861,3 9,3 C11.209139,3 13,4.790861 13,7 C13,9.209139 11.209139,11 9,11 Z"
                                                     fill="#000000" fill-rule="nonzero" opacity="0.3" />
@@ -347,7 +346,7 @@
                                                     class="menu-bullet menu-bullet-dot"><span></span></i><span
                                                     class="menu-text ">Routine Inspections</span></a></li>
                                         <li class="menu-item " aria-haspopup="true"><a
-                                                href="{{ url('/operators') }}" class="menu-link "><i
+                                                href="{{ url('/custom/inspections') }}" class="menu-link "><i
                                                     class="menu-bullet menu-bullet-dot"><span></span></i><span
                                                     class="menu-text ">Custom Inspections</span></a></li>
                                     </ul>

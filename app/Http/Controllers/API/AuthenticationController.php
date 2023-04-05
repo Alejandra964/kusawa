@@ -12,8 +12,11 @@ use App\Http\Resources\ErrorResource;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Config;
 use App\Helpers\Curl;
-
+use App\Models\Forklift;
+use Illuminate\Support\Facades\URL;
+use PHPUnit\Framework\Constraint\Operator;
 use stdClass;
+use Laravel\Passport\Token;
 
 
 
@@ -50,22 +53,6 @@ class AuthenticationController extends Controller
         return response()->json($response, $response->status_code);
     }
 
-    public function adminLogin()
-    {
-        try {
-            $adminEmail =  Config::get('constants.Constants.adminEmail');
-            $adminPassword = Config::get('constants.Constants.adminPassword');
-            $data = 'email=' . $adminEmail . '&password=' . $adminPassword;
-            $response = static::curl('/api/session', 'POST', '', $data, array(Config::get('constants.Constants.urlEncoded')));
-            $res = json_decode($response->response);
-            if (!isset($res->id)) {
-                return $this->apiJsonResponse(408, "Something went wrong", '', 'Request timed out');
-            }
-        } catch (\Throwable $e) {
-            return $this->apiJsonResponse(400, "Something went wrong", '', $e->getMessage());
-        }
-    }
-
     public function login(Request $request, Validate $validate)
     {
         $validationErrors = $validate->validate($request, $this->rules->driverLoginAuthenticationValidationRules(), $this->validationMessages->driverLoginAuthenticationValidationMessages());
@@ -90,9 +77,52 @@ class AuthenticationController extends Controller
         }
     }
 
-    public function logout()
+    public function logout(Request $request)
     {
-        Auth::logout();
+
+        $accessToken = $request->user()->token();
+
+        Token::where('id', $accessToken->id)->update(['revoked' => true]);
+
+        $accessToken->revoke();
+
         return $this->apiJsonResponse(200, "Success", '', "Logout Successfully");
+    }
+
+    public function profile(Request $request)
+    {
+        try {
+            $data = new stdClass();
+            $data->name = $request->user()->name;
+            $data->address = $request->user()->address;
+            $data->email = $request->user()->email;
+            $data->phone = $request->user()->phone;
+            $data->date_of_joining = $request->user()->date_of_joining;
+            $data->training_certificate = $request->user()->training_certificate;
+            $data->license = $request->user()->license;
+            $data->ibutton_key = $request->user()->ibutton_key;
+            $data->image =  URL::asset('assets/media/user-profile-images/' . $request->user()->image);
+            return $this->apiJsonResponse(200, "Login Success", $data, "");
+        } catch (\Throwable $e) {
+            return $this->apiJsonResponse(400, "Something went wrong", '', $e->getMessage());
+        }
+    }
+
+
+    public function dashboard(Request $request)
+    {
+
+        try {
+            $forklift = Forklift::where('operator_id', $request->user()->id)->with('warehouse')->first();
+            $data = new stdClass();
+            $data->make = $forklift->make;
+            $data->model = $forklift->model;
+            $data->reg_date = $forklift->reg_date;
+            $data->reg_no = $forklift->reg_no;
+            $data->warehouse = $forklift->warehouse->name;
+            return $this->apiJsonResponse(200, "Login Success", $data, "");
+        } catch (\Throwable $e) {
+            return $this->apiJsonResponse(400, "Something went wrong", '', $e->getMessage());
+        }
     }
 }
