@@ -37,7 +37,7 @@ class AuthenticationController extends Controller
         $response->message = "Unauthorized";
         $response->error = "user access token is required";
         $response->data = "";
-        return $response;
+        return response()->json($response, $response->status_code);
     }
 
     public function apiJsonResponse($code, $message, $data, $error)
@@ -47,7 +47,7 @@ class AuthenticationController extends Controller
         $response->message = $message;
         $response->error = $error;
         $response->data = $data;
-        return $response;
+        return response()->json($response, $response->status_code);
     }
 
     public function adminLogin()

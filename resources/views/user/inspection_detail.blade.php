@@ -43,7 +43,7 @@
                 @endif
                 <div class="card-header flex-wrap border-0 pt-6 pb-0">
                     <div class="card-title">
-                        <h3 class="card-label">Inspections
+                        <h3 class="card-label">Inspection Details
                             {{-- <span class="d-block text-muted pt-2 font-size-sm">Warehouse management made easy</span> --}}
                         </h3>
                     </div>
@@ -58,6 +58,49 @@
                 <!--begin::Body-->
                 <div class="card-body " style="overflow: auto;">
 
+                    <div class="row">
+
+                        <div class="col-xl-3">
+                            <!--begin::Stats Widget 13-->
+                            <a href="#" class="card card-custom  card-stretch gutter-b" style="background: #1376d9">
+                                <!--begin::Body-->
+                                <div class="card-body">
+                       
+                                    <div class="text-inverse-danger font-weight-bolder font-size-h5 mb-2 mt-5">
+                                        Operator Name</div>
+                                    <div class="font-weight-bold text-inverse-danger font-size-sm">
+                                        {{ $detail['operator']->name }}
+                                    </div>
+                                </div>
+                                <!--end::Body-->
+                            </a>
+                            <!--end::Stats Widget 13-->
+                        </div>
+
+                        <div class="col-xl-3">
+                            <!--begin::Stats Widget 13-->
+                            <a href="#" class="card card-custom   card-stretch gutter-b" style="background: rgba(97,189,181,255)">
+                                <!--begin::Body-->
+                                <div class="card-body">
+                                  
+                                    <div class="text-inverse-danger font-weight-bolder font-size-h5 mb-2 mt-5">
+                                        Forklift Reg#</div>
+                                    <div class="font-weight-bold text-inverse-danger font-size-sm">
+                                        {{ $detail['forklift']->reg_no }}
+                                    </div>
+                                </div>
+                                <!--end::Body-->
+                            </a>
+                            <!--end::Stats Widget 13-->
+                        </div>
+                 
+
+                        <!--end::Body-->
+
+                        <!--end::Stats Widget 13-->
+
+
+                    </div>
 
                     <!--begin: Datatable-->
                     <table class="table table-separate table-head-custom table-checkable">
@@ -140,6 +183,26 @@
                                 <td>{{ $detail['tires'] }}</td>
                                 <td>{{ $detail['tires_remark'] }}</td>
                             </tr>
+
+                            <tr>
+                                <td>Forks</td>
+                                <td>{{ $detail['forks'] }}</td>
+                                <td>{{ $detail['forks_remark'] }}</td>
+                            </tr>
+
+                            <tr>
+                                <td>Retro Horn</td>
+                                <td>{{ $detail['retro_horn'] }}</td>
+                                <td>{{ $detail['retro_horn_remark'] }}</td>
+                            </tr>
+
+                            <tr>
+                                <td>Flasher Beacon</td>
+                                <td>{{ $detail['flasher_beacon'] }}</td>
+                                <td>{{ $detail['flasher_beacon_remark'] }}</td>
+                            </tr>
+
+ 
                         </tbody>
                     </table>
                     <!--end: Datatable-->
