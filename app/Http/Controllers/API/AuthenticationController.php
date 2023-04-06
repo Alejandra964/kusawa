@@ -102,7 +102,7 @@ class AuthenticationController extends Controller
             $data->license = $request->user()->license;
             $data->ibutton_key = $request->user()->ibutton_key;
             $data->image =  URL::asset('assets/media/user-profile-images/' . $request->user()->image);
-            return $this->apiJsonResponse(200, "Login Success", $data, "");
+            return $this->apiJsonResponse(200, "Success", $data, "");
         } catch (\Throwable $e) {
             return $this->apiJsonResponse(400, "Something went wrong", '', $e->getMessage());
         }
@@ -120,7 +120,7 @@ class AuthenticationController extends Controller
             $data->reg_date = $forklift->reg_date;
             $data->reg_no = $forklift->reg_no;
             $data->warehouse = $forklift->warehouse->name;
-            return $this->apiJsonResponse(200, "Login Success", $data, "");
+            return $this->apiJsonResponse(200, "Success", $data, "");
         } catch (\Throwable $e) {
             return $this->apiJsonResponse(400, "Something went wrong", '', $e->getMessage());
         }

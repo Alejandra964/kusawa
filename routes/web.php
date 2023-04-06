@@ -130,6 +130,6 @@ Route::group([ 'middleware' => ['userauth','auth']], function () {
   Route::get('/inspection/details/{id}', [UserInspectionController::class, 'details']);
   Route::get('custom/inspections', [UserInspectionController::class, 'customInspections']);
   Route::post('/create/custom/inspection/questions', [UserInspectionController::class, 'storeCustomQuestions']);
-  Route::get('/inspection/details/{id}', [UserInspectionController::class, 'details']);
+  Route::get('custom/inspection/details/{id}', [UserInspectionController::class, 'customInspectionDetails']);
 
 });
