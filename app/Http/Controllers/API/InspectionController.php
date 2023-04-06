@@ -10,6 +10,7 @@ use App\Http\Requests\ValidationRules;
 use App\Http\Requests\ValidationMessages;
 use App\Http\Resources\ErrorResource;
 use App\Helpers\Curl;
+use App\Models\CustomInspectionQuestions;
 use \stdClass;
 
 class InspectionController extends Controller
@@ -78,4 +79,28 @@ class InspectionController extends Controller
         $forkliftInspection->save();
         return $this->apiJsonResponse(200, "Success", "", "");
     }
+
+    public function customInspections(Request $request, Validate $validate)
+    {
+        try {
+            $inspections = ForkliftInspection::where('custom', 1)->where('operator_id',  $request->user()->id )->where('submitted', 0)->get();
+            return $this->apiJsonResponse(200, "Success", $inspections, "");
+        } catch (\Throwable $e) {
+            return $this->apiJsonResponse(400, "Something went wrong", '', $e->getMessage());
+        }
+    }
+
+
+    public function customInspectionsDetails($id)
+    {
+        try {
+            $details = CustomInspectionQuestions::where('inspection_id', $id)->get();
+            return $this->apiJsonResponse(200, "Success", $details, "");
+        } catch (\Throwable $e) {
+            return $this->apiJsonResponse(400, "Something went wrong", '', $e->getMessage());
+        }
+    }
+
+
+    
 }

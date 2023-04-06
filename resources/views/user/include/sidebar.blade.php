@@ -182,8 +182,6 @@
                             src="{{ asset('/assets/media/logos/geoliftec-logo.png') }}" />
 
                     </a>
-                    <!--end::Logo-->
-                    <!--begin::Toggle-->
                     <button class="brand-toggle btn btn-sm px-0" id="kt_aside_toggle">
                         <span class="svg-icon svg-icon svg-icon-xl">
                             <!--begin::Svg Icon | path:assets/media/svg/icons/Navigation/Angle-double-left.svg-->
@@ -215,7 +213,7 @@
                         <!--begin::Menu Nav-->
                         <ul class="menu-nav">
                             <li class="menu-item " id="dashboard_menu" aria-haspopup="true">
-                                <a href="{{ url('admin/dashboard') }}" class="menu-link">
+                                <a href="{{ url('dashboard') }}" class="menu-link">
                                     <span class="svg-icon menu-icon">
                                         <!--begin::Svg Icon | path:assets/media/svg/icons/Design/Layers.svg-->
                                         <svg xmlns="http://www.w3.org/2000/svg"

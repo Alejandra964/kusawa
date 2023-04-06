@@ -62,10 +62,11 @@
 
                         <div class="col-xl-3">
                             <!--begin::Stats Widget 13-->
-                            <a href="#" class="card card-custom  card-stretch gutter-b" style="background: #1376d9">
+                            <a href="#" class="card card-custom  card-stretch gutter-b"
+                                style="background: #1376d9">
                                 <!--begin::Body-->
                                 <div class="card-body">
-                       
+
                                     <div class="text-inverse-danger font-weight-bolder font-size-h5 mb-2 mt-5">
                                         Operator Name</div>
                                     <div class="font-weight-bold text-inverse-danger font-size-sm">
@@ -79,21 +80,22 @@
 
                         <div class="col-xl-3">
                             <!--begin::Stats Widget 13-->
-                            <a href="#" class="card card-custom   card-stretch gutter-b" style="background: rgba(97,189,181,255)">
+                            <a href="#" class="card card-custom   card-stretch gutter-b"
+                                style="background: rgba(97,189,181,255)">
                                 <!--begin::Body-->
                                 <div class="card-body">
-                                  
+
                                     <div class="text-inverse-danger font-weight-bolder font-size-h5 mb-2 mt-5">
                                         Forklift Reg#</div>
                                     <div class="font-weight-bold text-inverse-danger font-size-sm">
-                                        {{ $detail['forklift']->reg_no }}
+                                        {{ $detail['forklift']->reg_no ?? '' }}
                                     </div>
                                 </div>
                                 <!--end::Body-->
                             </a>
                             <!--end::Stats Widget 13-->
                         </div>
-                 
+
 
                         <!--end::Body-->
 
@@ -107,7 +109,7 @@
                         <thead>
                             <tr>
                                 <th>
-                                    Name
+                                    Question
                                 </th>
                                 <th>
                                     Condition
@@ -118,91 +120,19 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                <td>Radiator Level</td>
-                                <td>{{ $detail['radiator_level'] }}</td>
-                                <td>{{ $detail['radiator_level_remark'] }}</td>
-                            </tr>
-                            <tr>
-                                <td>Engine Oil</td>
-                                <td>{{ $detail['engine_oil'] }}</td>
-                                <td>{{ $detail['engine_oil_remark'] }}</td>
-                            </tr>
-                            <tr>
-                                <td>Hydraulic Oil</td>
-                                <td>{{ $detail['hydraulic_oil'] }}</td>
-                                <td>{{ $detail['hydraulic_oil_remark'] }}</td>
-                            </tr>
-                            <tr>
-                                <td>Brake Fluid</td>
-                                <td>{{ $detail['brake_fluid'] }}</td>
-                                <td>{{ $detail['brake_fluid_remark'] }}</td>
-                            </tr>
-                            <tr>
-                                <td>Battery Electrolyte</td>
-                                <td>{{ $detail['battery_electrolyte'] }}</td>
-                                <td>{{ $detail['battery_electrolyte_remark'] }}</td>
-                            </tr>
-                            <tr>
-                                <td>Fuel</td>
-                                <td>{{ $detail['fuel'] }}</td>
-                                <td>{{ $detail['fuel_remark'] }}</td>
-                            </tr>
-                            <tr>
-                                <td>Leaks</td>
-                                <td>{{ $detail['Leaks'] }}</td>
-                                <td>{{ $detail['Leaks_remark'] }}</td>
-                            </tr>
-                            <tr>
-                                <td>Mast Chains</td>
-                                <td>{{ $detail['mast_chains'] }}</td>
-                                <td>{{ $detail['mast_chains_remark'] }}</td>
-                            </tr>
-                            <tr>
-                                <td>Hydraulic Drive</td>
-                                <td>{{ $detail['hydraulic_drive'] }}</td>
-                                <td>{{ $detail['hydraulic_drive_remark'] }}</td>
-                            </tr>
-                            <tr>
-                                <td>Hydraulic Hoses</td>
-                                <td>{{ $detail['hydraulic_hoses'] }}</td>
-                                <td>{{ $detail['hydraulic_hoses_remark'] }}</td>
-                            </tr>
-                            <tr>
-                                <td>Mirrors</td>
-                                <td>{{ $detail['mirrors'] }}</td>
-                                <td>{{ $detail['mirrors_remark'] }}</td>
-                            </tr>
-                            <tr>
-                                <td>Pedals</td>
-                                <td>{{ $detail['pedals'] }}</td>
-                                <td>{{ $detail['pedals_remark'] }}</td>
-                            </tr>
-                            <tr>
-                                <td>Tires</td>
-                                <td>{{ $detail['tires'] }}</td>
-                                <td>{{ $detail['tires_remark'] }}</td>
-                            </tr>
-
-                            <tr>
-                                <td>Forks</td>
-                                <td>{{ $detail['forks'] }}</td>
-                                <td>{{ $detail['forks_remark'] }}</td>
-                            </tr>
-
-                            <tr>
-                                <td>Retro Horn</td>
-                                <td>{{ $detail['retro_horn'] }}</td>
-                                <td>{{ $detail['retro_horn_remark'] }}</td>
-                            </tr>
-
-                            <tr>
-                                <td>Flasher Beacon</td>
-                                <td>{{ $detail['flasher_beacon'] }}</td>
-                                <td>{{ $detail['flasher_beacon_remark'] }}</td>
-                            </tr>
-
- 
+                            @foreach ($questions as $question)
+                                <tr>
+                                    <td>
+                                        {{$question->question}}
+                                    </td>
+                                    <td>
+                                        {{$question->condition}}
+                                    </td>
+                                    <td>
+                                        {{$question->remark}}
+                                    </td>
+                                </tr>
+                            @endforeach
                         </tbody>
                     </table>
                     <!--end: Datatable-->
@@ -237,8 +167,5 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.js"></script>
 <script>
-    $("#warehouses_menu").addClass("menu-item-active");
-    $(document).ready(function() {
-        var table = $('#inspections_datatable').DataTable();
-    });
+
 </script>

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\User;
 use App\Http\Controllers\Controller;
 use App\Models\ForkliftInspection;
 use App\Models\CustomInspectionQuestions;
+use App\Models\Forklift;
 use Illuminate\Http\Request;
 use Yajra\DataTables\DataTables;
 use Illuminate\Support\Facades\Auth;
@@ -43,37 +44,39 @@ class InspectionController extends Controller
     public function customInspections(Request $request)
     {
         if ($request->ajax()) {
-            $users = ForkliftInspection::with('forklift', 'operator')->get();
+            $users = ForkliftInspection::where('custom',1)->with('forklift', 'operator')->get();
             return DataTables::of($users)->make(true);
         }
-        $operators = User::where('type', 'Forklift Operator')->where('company_id', Auth::user()->company_id)->get();
+        $operatorIds = Forklift::pluck('operator_id');
+        $operators = User::whereIn('id', $operatorIds)
+            ->where('type', 'Forklift Operator')
+            ->where('company_id', Auth::user()->company_id)
+            ->get();
+
+
         return view('user/custom_inspections', compact('operators'));
     }
 
     public function storeCustomQuestions(Request $request)
     {
-
-
-
-
         foreach ($request->operators as $operator) {
+            $forklift = Forklift::where('operator_id',$operator)->with('warehouse')->first();
             $forkliftInspection = new ForkliftInspection;
             $forkliftInspection->operator_id = $operator;
+            $forkliftInspection->forklift_id = $forklift->id;
             $forkliftInspection->custom = 1;
             $forkliftInspection->submitted = 0;
-            $id = $forkliftInspection->save();
+            $forkliftInspection->save();
+            $id = $forkliftInspection->id;
 
             foreach ($request->question as $question) {
                 $customInspectionQuestion = new CustomInspectionQuestions;
                 $customInspectionQuestion->question = $question;
                 $customInspectionQuestion->inspection_id = $id;
+                $customInspectionQuestion->save();
             }
         }
-
-        if ($customInspectionQuestion->save()) {
-            return redirect()->back()->with('success', 'Forklift updated successfully.');
-        }
-        return redirect()->back()->with('error', 'Something went wrong.');
+        return redirect()->back()->with('success', 'Forklift updated successfully.');
     }
 
     public function customInspectionDetails($id)
