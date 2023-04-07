@@ -4,10 +4,18 @@ namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Services\DashboardService;
 use Auth;
 use App;
 class DashboardController extends Controller
-{
+{ 
+    protected $DashboardService;
+
+    public function __construct(DashboardService $DashboardService)
+    {
+        $this->DashboardService = $DashboardService;
+    }
+
 
     public function index(){
         //dd('ddd');
@@ -16,7 +24,7 @@ class DashboardController extends Controller
                 App::setLocale('sp');
                 session()->put('locale', 'sp');
             }
-                return view('user.dashboard');
+                return view('user.dashboard');  
         }
     }
 
@@ -27,6 +35,13 @@ class DashboardController extends Controller
         session()->put('locale', $request->lang);  
         return redirect()->back();
     }
+
+    public function idle_time(Request $request)
+    {
+        $this->DashboardService->idle_time();
+       
+    }
+
 
    
 }
