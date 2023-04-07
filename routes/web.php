@@ -98,6 +98,9 @@ Route::group(['middleware' => ['userauth', 'auth']], function () {
   Route::get('/dashboard', [UserDashboardController::class, 'index']);
   Route::get('change/lang', [UserDashboardController::class, 'lang_change'])->name('User.LangChange');
   Route::get('devices/idle', [UserDashboardController::class, 'idle_time']);
+  Route::get('devices/alarms', [UserDashboardController::class, 'alarms']);
+  Route::get('devices/status', [UserDashboardController::class, 'status']);
+  Route::get('devices/shifts', [UserDashboardController::class, 'shifts']);
 
   Route::get('users', [UserController::class, 'index']);
   Route::post('/create/user', [UserController::class, 'create']);

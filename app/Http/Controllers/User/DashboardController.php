@@ -38,7 +38,25 @@ class DashboardController extends Controller
 
     public function idle_time(Request $request)
     {
-        $this->DashboardService->idle_time();
+        return $this->DashboardService->idle_time();
+       
+    }
+
+    public function alarms(Request $request)
+    {
+        return $this->DashboardService->alarms();
+       
+    }
+
+    public function status(Request $request)
+    {
+        return $this->DashboardService->status();
+       
+    }
+
+    public function shifts(Request $request)
+    {
+        return $this->DashboardService->shifts();
        
     }
 

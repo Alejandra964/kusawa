@@ -1,5 +1,35 @@
 @include('user/include.sidebar')
 @include('user/include.header')
+
+<head>
+    <style>
+        .spinner {
+            margin: 75px auto;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 5px solid #ccc;
+            border-top-color: #333;
+            animation: spinner 1s ease-in-out infinite;
+        }
+
+
+
+        .spinner::before {
+
+            display: none;
+
+        }
+
+
+
+        @keyframes spinner {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
 <div id="kt_app_content " class="app-content  flex-column-fluid pt-12">
     <!--begin::Content container-->
     <div id="kt_app_content_container" class="app-container  container-xxl ">
@@ -15,7 +45,7 @@
                         <!--begin::Heading-->
                         <div class="mb-2">
                             <!--begin::Title-->
-                            <p class="fs-4 bold-20">Fleet Status</p>
+                            <p class="fs-4 bold-20 m-5">Fleet Status</p>
 
                             <!--end::Title-->
 
@@ -55,7 +85,10 @@
 
                                     <!--begin::Illustration-->
                                     <div class="py-10 text-center">
-                                        <div id="area-chart"></div>
+                                        <div id="area-chart">
+                                            <div class="spinner"></div>
+
+                                        </div>
                                     </div>
                                     <!--end::Illustration-->
                                 </div>
@@ -104,7 +137,7 @@
                                     <!--end::Statistics-->
 
                                     <!--begin::Description-->
-                                    <h2 class="">Idling Hours</h2>
+                                    <h2 class="">Idle Time</h2>
                                     <!--end::Description-->
                                 </div>
                                 <!--end::Statistics-->
@@ -189,7 +222,7 @@
                                             d="M51.2736 34.8605C49.4979 34.8605 48.0536 33.4754 48.0536 31.7723C48.0536 30.07 49.4979 28.6849 51.2736 28.6849C53.0493 28.6849 54.4929 30.0708 54.4929 31.7723C54.4929 33.4754 53.0485 34.8605 51.2736 34.8605Z"
                                             fill="#4A5254" />
                                     </svg>
-                                    <p class="bold-20">20 <span class="hours">hrs</span></p>
+                                    <p class="bold-20" id="idle_time"></p>
                                 </div>
                                 <!--end::Chart-->
                             </div>
@@ -371,8 +404,8 @@
                                             </g>
                                         </svg>
                                         <div class="col-8 text-end">
-                                            <span class="greater-90">&#62;90 C</span>
-                                            <span class="spa-num">40</span>
+                                            {{-- <span class="greater-90">&#62;90 C</span> --}}
+                                            <span class="spa-num" id="temperature">40</span>
                                             <span class="spa-third">Alerts</span>
                                             <span
                                                 style="color:white; background: #FF7777;border-radius: 8px;background: #FF7777; border-radius: 8px; display: inline-block;  padding: 0.25rem;">20%
@@ -429,8 +462,8 @@
                                         </svg>
 
                                         <div class="col-7 text-end">
-                                            <span class="greater-90">&#62;90 C</span>
-                                            <span class="spa-num">40</span>
+                                            {{-- <span class="greater-90">&#62;90 C</span> --}}
+                                            <span class="spa-num" id="oil">40</span>
                                             <span class="spa-third">Alerts</span>
                                             <span
                                                 style="color:white; background: #FF7777;border-radius: 8px;background: #FF7777; border-radius: 8px; display: inline-block;  padding: 0.25rem;">20%
@@ -537,8 +570,8 @@
 
                                         <div class="col-7 text-end">
                                             {{-- <span class="greater-90">&#62;90 C</span> --}}
-                                            <span class="spa-num">38</span>
-                                            <span class="spa-third">Hours</span>
+                                            <span class="spa-num" id="transmission">38</span>
+                                            <span class="spa-third">Alerts</span>
                                             <span
                                                 style="color:white;background: #FF7777; border-radius: 8px; display: inline-block;  padding: 0.25rem;">20%
                                                 Vehicles</span>
@@ -658,7 +691,7 @@
 
                                         <div class="col-7 text-end">
                                             {{-- <span class="greater-90">&#62;90 C</span> --}}
-                                            <span class="spa-num">25</span>
+                                            <span class="spa-num" id="braking">25</span>
                                             <span class="spa-third">Alerts</span>
                                             <span
                                                 style="color:white;background: #FF7777; border-radius: 8px; display: inline-block;  padding: 0.25rem;">20%
@@ -756,8 +789,8 @@
 
                                         <div class="col-7 text-end">
                                             {{-- <span class="greater-90">&#62;90 C</span> --}}
-                                            <span class="spa-num">38</span>
-                                            <span class="spa-third">Hours</span>
+                                            <span class="spa-num" id="acceleration">38</span>
+                                            <span class="spa-third">Alerts</span>
                                             <span
                                                 style="color:white;background: #FF7777; border-radius: 8px; display: inline-block;  padding: 0.25rem;">20%
                                                 Vehicles</span>
@@ -857,8 +890,8 @@
 
                                         <div class="col-7 text-end">
                                             {{-- <span class="greater-90">&#62;90 C</span> --}}
-                                            <span class="spa-num">38</span>
-                                            <span class="spa-third">Hours</span>
+                                            <span class="spa-num" id="impacts">38</span>
+                                            <span class="spa-third">Alerts</span>
                                             <span
                                                 style="color:white;background: #FF7777; border-radius: 8px; display: inline-block;  padding: 0.25rem;">20%
                                                 Vehicles</span>
@@ -1039,126 +1072,153 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.37.1/apexcharts.min.js"></script>
 {{-- <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script> --}}
 <script type="text/javascript">
-    var options = {
-        series: [76, 67, 61, 90],
-        chart: {
-            width: 380,
-            type: "donut"
-        },
-        colors: ["#A2A29D", "#F6D22B", "#0EBF67", "#8427FB"],
-        dataLabels: {
-            enabled: false
-        },
-        plotOptions: {
-            pie: {
-                donut: {
-                    labels: {
-                        show: true,
-                        name: {
-                            show: false,
-                            fontSize: '1px !important',
-                            fontFamily: 'Rubik',
-                            color: '#000',
-                            offsetY: -10
-                        },
-                        value: {
-                            show: true,
-                            fontSize: '16px',
-                            fontFamily: 'Helvetica, Arial, sans-serif',
-                            color: undefined,
-                            offsetY: 16,
-                            formatter: function(val) {
-                                console.log(val);
-                                return val
-                            }
-                        },
-                        total: {
-                            show: true,
-                            label: 'Total',
-                            color: '#373d3f',
-                            formatter: function(w) {
-                                return 'Fork Lifter'
-                            }
+    var chart;
+
+    $(document).ready(function() {
+        chart = new ApexCharts(document.querySelector("#chart"), {
+            // initialize the chart with initial data
+            series: [0, 0, 0, 0],
+            chart: {
+                width: 380,
+                type: "donut"
+            },
+            colors: ["#A2A29D", "#F6D22B", "#0EBF67", "#8427FB"],
+            dataLabels: {
+                enabled: false
+            },
+            plotOptions: {
+                pie: {
+                    donut: {
+                        labels: {
+                            // your label options here
                         }
                     }
                 }
-            }
-        },
-        labels: [
-            '<div class="d-inline-block"><span class="fs-5 bold-20 d-inline-block w-100">40</span>working</div>',
-            '<div class="d-inline-block"><span class="fs-5 bold-20 d-inline-block w-100">40</span>Idling</div>',
-            '<div class="d-inline-block"><span class="fs-5 bold-20 d-inline-block w-100">40</span>Shutdown</div>',
-            '<div class="d-inline-block"><span class="fs-5 bold-20 d-inline-block w-100">40</span>In maintenance</div>'
-        ],
-
-
-        tooltip: {
-            enabled: true,
-            y: {
-                formatter: function(val) {
-                    return val + ".00" + " Rs"
-                },
-                title: {
-                    formatter: function(seriesName) {
-                        return ''
-                    }
-                }
-            }
-        },
-        legend: {
-            show: true,
-        }
-    };
-    var options1 = {
-        chart: {
-            height: 280,
-            type: "area",
-            toolbar: {
-                show: false
             },
-            zoom: {
-                enabled: false
+            labels: [
+                '<div class="d-inline-block"><span class="fs-5 bold-20 d-inline-block w-100">0</span>working</div>',
+                '<div class="d-inline-block"><span class="fs-5 bold-20 d-inline-block w-100">0</span>Idling</div>',
+                '<div class="d-inline-block"><span class="fs-5 bold-20 d-inline-block w-100">0</span>Shutdown</div>',
+                '<div class="d-inline-block"><span class="fs-5 bold-20 d-inline-block w-100">0</span>In maintenance</div>'
+            ],
+            tooltip: {
+                // your tooltip options here
+            },
+            legend: {
+                show: true,
             }
-        },
+        });
+        chart.render();
+        getStatus();
+        setInterval(getStatus, 5000);
+    });
 
-        dataLabels: {
-            enabled: false
-        },
-        series: [{
-            name: "Series 1",
-            data: [45, 52, 38, 45, 19, 23, 2]
-        }],
-
-        fill: {
-            type: "gradient",
-            gradient: {
-                shadeIntensity: 1,
-                opacityFrom: 0.7,
-                opacityTo: 0.9,
-                stops: [0, 90, 100]
+    function getStatus() {
+        $.ajax({
+            url: "{{ url('/devices/status') }}",
+            method: "GET",
+            dataType: "json",
+            success: function(data) {
+                chart.updateSeries([data.moving, data.idle, data.inActive, data
+                    .stopped
+                ]); // update the chart data values
+                chart.updateOptions({ // update the chart options (labels and tooltip)
+                    labels: [
+                        '<div class="d-inline-block"><span class="fs-5 bold-20 d-inline-block w-100">' +
+                        data.moving + '</span>working</div>',
+                        '<div class="d-inline-block"><span class="fs-5 bold-20 d-inline-block w-100">' +
+                        data.idle + '</span>Idling</div>',
+                        '<div class="d-inline-block"><span class="fs-5 bold-20 d-inline-block w-100">' +
+                        data.inActive + '</span>Shutdown</div>',
+                        '<div class="d-inline-block"><span class="fs-5 bold-20 d-inline-block w-100">' +
+                        data.stopped + '</span>In maintenance</div>'
+                    ],
+                    tooltip: {
+                        y: {
+                            formatter: function(val) {
+                                return val + ".00" + " Rs"
+                            }
+                        }
+                    }
+                });
             }
-        },
-        xaxis: {
-            title: 'Shift Hours',
-            categories: [
-                "01",
-                "02",
-                "03",
-                "04",
-                "05",
-                "06",
-                "07"
-            ]
-        }
-    };
+        });
+    }
+    shifts()    
+    // setInterval(shifts, 10000);
+
+    function shifts() {
+        $.ajax({
+            url: "{{ url('/devices/shifts') }}",
+            method: "GET",
+            dataType: "json",
+            success: function(data) {
+                $("#area-chart").html('')
+                console.log(data);
+                var options1 = {
+                    chart: {
+                        height: 280,
+                        type: "area",
+                        toolbar: {
+                            show: false
+                        },
+                        zoom: {
+                            enabled: false
+                        }
+                    },
+
+                    dataLabels: {
+                        enabled: false
+                    },
+                    series: [{
+                        name: "Series 1",
+                        data: data
+                    }],
+
+                    fill: {
+                        type: "gradient",
+                        gradient: {
+                            shadeIntensity: 1,
+                            opacityFrom: 0.7,
+                            opacityTo: 0.9,
+                            stops: [0, 3, 6, 9, 12, 15, 18, 21, 24]
+                        }
+                    },
+                    xaxis: {
+                        title: 'Shift Hours',
+                        categories: [
+                            "00",
+                            "03",
+                            "06",
+                            "09",
+                            "12",
+                            "15",
+                            "18",
+                            "21",
+                            "24",
+                        ]
+                    },
+                };
 
 
+                var new_options = {
+                    scales: {
+                        yAxes: [{
+                            ticks: {
+                                stepSize: 1 // Limit y-axis to integer values only
+                            }
+                        }]
+                    }
+                };
+                var chart1 = new ApexCharts(document.querySelector("#area-chart"), options1);
+                chart1.render();
 
-    var chart = new ApexCharts(document.querySelector("#chart"), options);
-    var chart1 = new ApexCharts(document.querySelector("#area-chart"), options1);
+                chart1.updateOptions(new_options);
 
-    chart.render();
-    chart1.render();
+            }
+        });
+
+    }
 </script>
 
 
@@ -1166,7 +1226,7 @@
     $(document).ready(function() {
 
         getIdleTime();
-        // setInterval(getIdleTime, 5000);
+        // setInterval(getIdleTime, 3000);
 
         function getIdleTime() {
             $.ajax({
@@ -1175,6 +1235,26 @@
                 dataType: "json",
                 success: function(data) {
                     console.log(data);
+                    $("#idle_time").html(data.idle_time)
+                }
+            });
+        }
+
+        getAlarms();
+        setInterval(getAlarms, 5000);
+
+        function getAlarms() {
+            $.ajax({
+                url: "{{ url('/devices/alarms') }}",
+                method: "GET",
+                dataType: "json",
+                success: function(data) {
+                    $("#temperature").html(data.temperature)
+                    $("#oil").html(data.oil)
+                    $("#acceleration").html(data.acceleration)
+                    $("#braking").html(data.braking)
+                    $("#impacts").html(data.impacts)
+                    $("#transmission").html(data.transmission)
                 }
             });
         }

@@ -9,6 +9,7 @@ use DateTimeZone;
 use DateTime;
 use stdClass;
 use Config;
+use Illuminate\Support\Facades\DB;
 
 class DashboardService
 {
@@ -31,17 +32,52 @@ class DashboardService
 
     public function idle_time()
     {
-        $sessionId = session('cookie');
-        $tc_device = new stdClass();
 
+        $devices = \DB::connection('server_db')->table('tc_devices')->get();
+        $device_ids = [];
+        foreach ($devices as $key => $value) {
+            array_push($device_ids, $value->id);
+        }
+        $from = date('Y-m-d', strtotime('now'));
+        $from .= ' 00:00:00';
+        $to  = date('Y-m-d H:i:s', strtotime('+1 day'));
+        $events = \DB::connection('server_db')->table('tc_events')
+            ->whereIn('deviceid', $device_ids)
+            ->where('eventtime', '>', $from)
+            ->where('eventtime', '<', $to)
+            ->whereIn('type', ['ignitionOn', 'ignitionOff', 'deviceMoving', 'deviceStopped'])
+            ->orderBy('deviceid', 'ASC')
+            ->orderBy('eventtime', 'ASC')
+            ->get();
+        $idle_time = 0;
+        $time = null;
+        foreach ($events as $key => $value) {
+            $event_time = $value->eventtime;
+            $event_type = $value->type;
+            if ($event_type == "igntionOn") {
+                $time = $event_time;
+            }
+            if ($event_type == "deviceMoving" || $event_type == "ignitionOff") {
+                if (isset($events[$key - 1]) && $events[$key - 1]->type != 'deviceMoving') {
+                    $idle_time +=  round(abs(strtotime($time) - strtotime($event_time)));
+                }
+            }
+            if ($event_type == "deviceStopped") {
+                $time = $event_time;
+            }
+        }
+        $idle_time =  gmdate('H:i:s', $idle_time);
+        return response()->json(['idle_time' => $idle_time]);
+    }
+
+    public function alarms()
+    {
+        $sessionId = session('cookie');
         $current_date = date('Y-m-d');
         $from = $current_date . 'T00:00:00Z';
         $to = $current_date . 'T23:59:59Z';
-        $min_duration = 1;
-
         $device = static::curl('/api/devices?all=true', 'GET', $sessionId, '', array());
         $device = json_decode($device->response);
-
         $device_ids = '';
         foreach ($device as $key => $value) {
             $device_ids .= 'deviceId=' . $value->id;
@@ -49,156 +85,98 @@ class DashboardService
                 $device_ids .= "&";
             }
         }
-
-        // dd($device_ids);
-
         $data = $device_ids . '&from=' . $from . '&to=' . $to;
         $events = static::curl('/api/reports/events?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
         $events = json_decode($events->response);
-        // dd($events);
-
-        $ignitionOff = null;
-        $geofenceEnter = null;
-        $ignitionOn = null;
-        $moving = false;
-        $idle = false;
-        $stopped = false;
-        $ignition = false;
-        $moving_time = 0;
-        $stop_time = 0;
-        $idle_time = 0;
-        $idle_total = 0;
-
-        // foreach ($events as $key => $value) {
-
-        //     // if ($value->type == "geofenceEnter") {
-        //     //     $i++;
-        //     //     $geofenceIds .= "id=" . $value->geofenceId . "&";
-        //     //     $deviceMoving = $value->eventTime;
-        //     //     $moving = true;
-        //     //     $idle = false;
-        //     //     // dd($value);
-        //     //     $deviceMoving = $value->eventTime;
-        //     //     // $geofences[$i]['geofence_id'] = ;
-        //     //     // $data = static::curl('/api/geofences?id=' . $value->geofenceId, 'GET', $sessionId, '', array());
-        //     //     // $data = json_decode($data->response);
-        //     //     $geofences[$i]['geofence'] = $value->geofenceId;
-        //     //     $geofenceEnter = $value->eventTime;
-        //     //     $geofences[$i]['enter_time'] = date('Y-m-d h:i:s A', strtotime($geofenceEnter));
-        //     //     $geofences[$i]['start_position'] = $value->positionId;
-        //     //     // dd($value);
-        //     // }
-        //     // if ($value->type == "geofenceExit") {
-        //     //     // dd($value);
-        //     //     // print_r(strtotime($geofenceEnter) - strtotime($value->eventTime));print_r("-----");
-        //     //     // print_r(abs(strtotime($geofenceEnter) - strtotime($value->eventTime)));print_r("-----");
-        //     //     // print_r(strtotime(abs(strtotime($geofenceEnter) - strtotime($value->eventTime))));print_r("-----");
-        //     //     // print_r(date('h:i:s',strtotime(abs(strtotime($geofenceEnter) - strtotime($value->eventTime)))));print_r("-----");die();
-        //     //     $geofences[$i]['duration'] = date('i:s', abs(strtotime($geofenceEnter) - strtotime($value->eventTime)));
-        //     //     $geofences[$i]['exit_time'] = date('Y-m-d h:i:s A', strtotime($value->eventTime));
-        //     //     $geofences[$i]['end_position'] = $value->positionId;
-        //     //     if ($moving_time != 0)
-        //     //         $geofences[$i]['moving_time'] = date('i:s', $moving_time);
-        //     //     else
-        //     //         $geofences[$i]['moving_time'] = $geofences[$i]['duration'];
-        //     //     $geofences[$i]['idle_time'] = date('i:s', $idle_total);
-        //     //     $geofences[$i]['stop_time'] = date('i:s', $stop_time);
-        //     //     $geofenceEnter = null;
-        //     //     $moving_time = 0;
-        //     //     $idle_time = 0;
-        //     //     $stop_time = 0;
-        //     // }
-        //     // if (1) {
-        //     if ($value->type == "ignitionOn") {
-        //         $idle = true;
-        //         $ignition = true;
-        //         // $stopped = false;
-        //         $ignitionOn = $value->eventTime;
-        //         // if ($ignitionOff != null)
-        //         //     $stop_time +=  round(abs(strtotime($ignitionOff) - strtotime($value->eventTime)));
-        //         $ignitionOff = null;
-        //     }
-        //     if ($value->type == "deviceMoving") {
-        //         // $deviceMoving = $value->eventTime;
-        //         // $moving = true;
-        //         $idle = false;
-        //             $idle_time = round(abs(strtotime($ignitionOn) - strtotime($value->eventTime)));
-        //         $idle_total += $idle_time;
-        //     }
-        //     // if ($idle == true) {
-        //     // }
-        //     if ($value->type == "deviceStopped") {
-        //         // $moving_time += round(abs(strtotime($deviceMoving) - strtotime($value->eventTime)));
-        //         // $deviceMoving = $value->eventTime;
-        //         // $moving = false;
-        //         $idle = true;
-        //     }
-        //     if ($value->type == "ignitionOff") {
-        //         $ignition = false;
-        //         $ignitionOn = null;
-        //         $stopped = true;
-        //         $ignitionOff = $value->eventTime;
-        //         $idle = false;
-        //     }
-        //     // }
-        // }
-        $ignitionOnTime = 0;
-        $deviceStoppedTime = 0;
-        $timeDifference =  0;
-        
+        $data = [];
+        $data['temperature'] = 0;
+        $data['oil'] = 0;
+        $data['transmission'] = 0;
+        $data['braking'] = 0;
+        $data['acceleration'] = 0;
+        $data['impacts'] = 0;
         foreach ($events as $event) {
-            $eventType = $event->type;
-            $eventTime = $event->eventTime;
-
-            if ($eventType == 'ignitionOn') {
-                $ignitionOnTime = $eventTime;
+            if ($event->type == 'ignitionOn') {
+                $data['temperature']++;
             }
-
-            if ($eventType == 'deviceStopped') {
-                $deviceStoppedTime = $eventTime;
+            if ($event->type == 'deviceMoving') {
+                $data['transmission']++;
             }
+            if ($event->type == 'deviceStopped') {
+                $data['braking']++;
+            }
+            if ($event->type == 'ignitionOff') {
+                $data['acceleration']++;
+            }
+            if ($event->type == 'deviceUnknown') {
+                $data['impacts']++;
+            }
+            if ($event->type == 'deviceUnknown' || $event->type == 'deviceMoving') {
+                $data['impacts']++;
+            }
+        }
+        return $data;
+    }
 
-            if ($eventType == 'deviceMoving') {
-                if ($ignitionOnTime > 0) {
-                    // Calculate the time difference between ignitionOn and deviceMoving
-                    $timeDifference +=  round(abs(strtotime($eventTime) - strtotime($ignitionOnTime)));
-// dd($timeDifference);
-                    // $timeDifference = $eventTime - $ignitionOnTime;
-                    // echo "Time between ignitionOn and deviceMoving: " . $timeDifference . " seconds\n";
-                    $idle_total += $timeDifference;
-
-                    // Reset the ignitionOnTime to 0
-                    $ignitionOnTime = 0;
+    public function status()
+    {
+        $sessionId = Session('cookie');
+        $position_response = static::curl('/api/positions', 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
+        $position_response = json_decode($position_response->response);
+        $count['moving'] = 0;
+        $count['idle'] = 0;
+        $count['inActive'] = 0;
+        $count['stopped'] = 0;
+        foreach ($position_response as $key => $value) {
+            if (strtotime($value->serverTime) <= strtotime('-1 hour')) {
+                $count['inActive']++;
+            } else {
+                if ($value->attributes->motion == 1) {
+                    $count['moving']++;
                 }
-            }
-
-            if ($eventType == 'ignitionOff' || $eventType == 'deviceMoving') {
-                if ($deviceStoppedTime > 0) {
-                    // Calculate the time difference between deviceStopped and ignitionOff or deviceMoving
-                    $timeDifference +=  round(abs(strtotime($eventTime) - strtotime($deviceStoppedTime)));
-
-                    // $timeDifference = $eventTime - $deviceStoppedTime;
-                    // echo "Time between deviceStopped and " . ($eventType == 'ignitionOff' ? 'ignitionOff' : 'deviceMoving') . ": " . $timeDifference . " seconds\n";
-
-                    $idle_total += $timeDifference;
-
-                    // Reset the deviceStoppedTime to 0
-                    $deviceStoppedTime = 0;
+                if (isset($value->attributes->ignition) && $value->attributes->ignition == 1 && $value->attributes->motion == 0  && (strtotime($value->serverTime) >= strtotime('-1 hour'))) {
+                    $count['idle']++;
+                }
+                if ((!isset($value->attributes->motion) || (isset($value->attributes->motion) && $value->attributes->motion == 0)) && (!isset($value->attributes->ignition) || (isset($value->attributes->ignition) && $value->attributes->ignition == 0)) && (strtotime($value->serverTime) >= strtotime('-1 hour'))) {
+                    $count['stopped']++;
                 }
             }
         }
-        // dd($idle_total);
-        $idle_total = $idle_total / 1000;
+        return $count;
+    }
 
-        $hours = floor($idle_total / 3600); // Get the number of hours
-        $minutes = floor(($idle_total / 60) % 60); // Get the number of minutes
-        
-        $timeFormatted = $hours . ':' . str_pad($minutes, 2, '0', STR_PAD_LEFT); // Format the time
-        dd($timeFormatted);
-        
-        // $data = 'deviceId=23&from=' . $from . '&to=' . $to . '&minDuration=' . $min_duration;
+    public function shifts()
+    {
+        $sessionId = Session('cookie');
 
-        // $data =  self::curl('/api/reports/stops?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
-        // return json_decode($data->response);
+
+        $device = static::curl('/api/devices?all=true', 'GET', $sessionId, '', array());
+        $devices = json_decode($device->response);
+
+        $device_ids = '';
+        foreach ($devices as $key => $value) {
+            $device_ids .= 'deviceId=' . $value->id;
+            if ($key < (count($devices) - 1)) {
+                $device_ids .= "&";
+            }
+        }
+        $from = date('Y-m-d', strtotime('now'));
+        $from = date('Y-m-d H:i:s', strtotime('-3 hours' . $from));
+        $current_time = time();
+        $report = [];
+        for ($i = 0; $i < 8; $i++) {
+            $from = date('Y-m-d H:i:s', strtotime('+3 hours'  . $from));
+            $to = date('Y-m-d H:i:s', strtotime('+3 hours'  . $from));
+            if (strtotime($from) > $current_time) {
+                break;
+            }
+            $from_time = str_replace(' ', 'T', $from) . "Z";
+            $to_time = str_replace(' ', 'T', $to) . "Z";
+            $data = $device_ids . '&from=' . $from_time . '&to=' . $to_time;
+            $summary = static::curl('/api/reports/summary?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
+            $summary = json_decode($summary->response);
+            array_push($report, count($summary));
+        }
+        return $report;
     }
 }
