@@ -93,6 +93,21 @@ return [
             // 'trust_server_certificate' => env('DB_TRUST_SERVER_CERTIFICATE', 'false'),
         ],
 
+        'server_db' => [
+            'driver' => 'mysql',
+            'host' => '154.38.165.94',
+            'port' => '3306',
+            'database' => 'traccar',
+            'username' => 'taxi',
+            'password' => 'lahoRe@123',
+            'charset' => 'utf8mb4',
+            'collation' => 'utf8mb4_unicode_ci',
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'strict' => true,
+            'engine' => null,
+        ]
+
     ],
 
     /*

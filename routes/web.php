@@ -25,22 +25,22 @@ use App\Http\Controllers\User\InspectionController as UserInspectionController;
 |
 */
 
-Route::get('/',[LoginController::class,'index']);
-Route::post('/login',[LoginController::class,'login']);
-Route::get('/logout',[LoginController::class,'logout']);
+Route::get('/', [LoginController::class, 'index']);
+Route::post('/login', [LoginController::class, 'login']);
+Route::get('/logout', [LoginController::class, 'logout']);
 
-Route::get('/admindash',function(){
+Route::get('/admindash', function () {
   return view('user.dashboard');
 });
 
-Route::get('/usertable',function(){
+Route::get('/usertable', function () {
   return view('user.usertables');
 });
 
 
 Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::get('dashboard', [AdminDashboardController::class, 'index']);
-  Route::get('change/lang', [AdminDashboardController::class,'lang_change'])->name('LangChange');
+  Route::get('change/lang', [AdminDashboardController::class, 'lang_change'])->name('LangChange');
 
   Route::get('companies', [AdminCompaniesController::class, 'index']);
   Route::post('register/company', [AdminCompaniesController::class, 'register']);
@@ -92,12 +92,15 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::get('/get/company/operators/{id}', [AdminCompaniesController::class, 'companyOperators']);
   Route::put('/forklift-status/{id}', [AdminForkliftsController::class, 'changeStatus']);
   Route::get('/forklifts/positions', [AdminForkliftsController::class, 'positions']);
-  
 });
- 
-Route::group([ 'middleware' => ['userauth','auth']], function () {
+
+Route::group(['middleware' => ['userauth', 'auth']], function () {
   Route::get('/dashboard', [UserDashboardController::class, 'index']);
-  Route::get('change/lang', [UserDashboardController::class,'lang_change'])->name('User.LangChange');
+  Route::get('change/lang', [UserDashboardController::class, 'lang_change'])->name('User.LangChange');
+  Route::get('devices/idle', [UserDashboardController::class, 'idle_time']);
+  Route::get('devices/alarms', [UserDashboardController::class, 'alarms']);
+  Route::get('devices/status', [UserDashboardController::class, 'status']);
+  Route::get('devices/shifts', [UserDashboardController::class, 'shifts']);
 
   Route::get('users', [UserController::class, 'index']);
   Route::post('/create/user', [UserController::class, 'create']);
@@ -131,5 +134,4 @@ Route::group([ 'middleware' => ['userauth','auth']], function () {
   Route::get('custom/inspections', [UserInspectionController::class, 'customInspections']);
   Route::post('/create/custom/inspection/questions', [UserInspectionController::class, 'storeCustomQuestions']);
   Route::get('custom/inspection/details/{id}', [UserInspectionController::class, 'customInspectionDetails']);
-
 });
