@@ -83,13 +83,19 @@ class InspectionController extends Controller
     public function customInspections(Request $request, Validate $validate)
     {
         try {
-            $inspections = ForkliftInspection::where('custom', 1)->where('operator_id',  $request->user()->id )->where('submitted', 0)->get();
-            return $this->apiJsonResponse(200, "Success", $inspections, "");
+            $inspections = ForkliftInspection::where('custom', 1)->where('operator_id',  $request->user()->id)->where('submitted', 0)->get();
+            $response = new stdClass();
+            foreach ($inspections as $inspection) {
+                $response->id = $inspection->id;
+                $response->operator_id = $inspection->operator_id;
+                $response->forklift_id = $inspection->forklift_id;
+                $response->created_at = $inspection->created_at;
+            }
+            return $this->apiJsonResponse(200, "Success", $response, "");
         } catch (\Throwable $e) {
             return $this->apiJsonResponse(400, "Something went wrong", '', $e->getMessage());
         }
     }
-
 
     public function customInspectionsDetails($id)
     {
@@ -100,7 +106,4 @@ class InspectionController extends Controller
             return $this->apiJsonResponse(400, "Something went wrong", '', $e->getMessage());
         }
     }
-
-
-    
 }
