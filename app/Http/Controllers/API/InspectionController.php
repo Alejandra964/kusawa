@@ -84,14 +84,15 @@ class InspectionController extends Controller
     {
         try {
             $inspections = ForkliftInspection::where('custom', 1)->where('operator_id',  $request->user()->id)->where('submitted', 0)->get();
-            $response = new stdClass();
-            foreach ($inspections as $inspection) {
+           
+            $responseArray = [] ;
+            foreach ($inspections as $key=>$inspection) {
+                $response = new stdClass();
                 $response->id = $inspection->id;
-                $response->operator_id = $inspection->operator_id;
-                $response->forklift_id = $inspection->forklift_id;
-                $response->created_at = $inspection->created_at;
+                $response->created_at = $inspection->created_at->format('d-M-Y');
+                $responseArray[$key] = $response;
             }
-            return $this->apiJsonResponse(200, "Success", $response, "");
+            return $this->apiJsonResponse(200, "Success", $responseArray, "");
         } catch (\Throwable $e) {
             return $this->apiJsonResponse(400, "Something went wrong", '', $e->getMessage());
         }
@@ -101,7 +102,16 @@ class InspectionController extends Controller
     {
         try {
             $details = CustomInspectionQuestions::where('inspection_id', $id)->get();
-            return $this->apiJsonResponse(200, "Success", $details, "");
+            $responseArray = [] ;
+            foreach ($details as $key=>$detail) {
+                $response = new stdClass();
+                $response->id = $detail->id;
+                $response->question = $detail->question;
+                $response->condition = $detail->condition;
+                $response->remark = $detail->remark;
+                $responseArray[$key] = $response;
+            }
+            return $this->apiJsonResponse(200, "Success", $responseArray, "");
         } catch (\Throwable $e) {
             return $this->apiJsonResponse(400, "Something went wrong", '', $e->getMessage());
         }
