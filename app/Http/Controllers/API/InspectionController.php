@@ -116,4 +116,26 @@ class InspectionController extends Controller
             return $this->apiJsonResponse(400, "Something went wrong", '', $e->getMessage());
         }
     }
+
+    public function storeCustomInspectionsDetails(Request $request)
+    {
+        try {
+            // $details = CustomInspectionQuestions::where('inspection_id', $id)->get();
+            // $responseArray = [] ;
+            // foreach ($details as $key=>$detail) {
+            //     $response = new stdClass();
+            //     $response->id = $detail->id;
+            //     $response->question = $detail->question;
+            //     $response->condition = $detail->condition;
+            //     $response->remark = $detail->remark;
+            //     $responseArray[$key] = $response;
+            // }
+            return $this->apiJsonResponse(200, "Success", $request->all(), "");
+        } catch (\Throwable $e) {
+            return $this->apiJsonResponse(400, "Something went wrong", '', $e->getMessage());
+        }
+    }
+
+
+    
 }
