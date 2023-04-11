@@ -120,7 +120,7 @@ class InspectionController extends Controller
     public function storeCustomInspectionsDetails(Request $request)
     {
         try {
-            foreach ($request->all() as $item) {
+            foreach ($request->data as $item) {
                 $question = CustomInspectionQuestions::find($item['id']);
                 $question->remark = $item['remark'];
                 $question->condition = $item['condition'];
@@ -129,9 +129,10 @@ class InspectionController extends Controller
             $inspection = ForkliftInspection::find($question->inspection_id);
             $inspection->submitted = 1;
             $inspection->save();
-            return $this->apiJsonResponse(200, "Success", $item, "");
+            return $this->apiJsonResponse(200, "Success", "", "");
         } catch (\Throwable $e) {
             return $this->apiJsonResponse(400, "Something went wrong", '', $e->getMessage());
         }
     }
+
 }
