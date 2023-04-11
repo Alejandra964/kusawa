@@ -147,12 +147,12 @@
 
                         <div id="req_input" class="datainputs">
                             <label>
-                                <h4> Q) </h4>
+                                <h4> Write Question </h4>
                             </label>
-                            <input name="question[]" required placeholder="Enter Question" type="text">
+                            <input class="form-control form-control" name="question[]" required placeholder="Enter Question" type="text">
                         </div>
 
-                        <a href="#" id="addmore" class="add_input">Add question</a>
+                        <a href="#" id="addmore" class="add_input border border-primary">Add question</a>
 
                     </div>
                     <div class="card-footer">
@@ -186,8 +186,8 @@
         $("#addmore").click(function() {
             questionNo++;
             $("#req_input").append(
-                '<div class="required_inp"><label><h4>Q)</h4></label><input  required placeholder="Enter Question" name="question[]" type="text">' +
-                '<input type="button" class="inputRemove" value="Remove"/></div>');
+                '<div class="required_inp"><label><h4>Add another question</h4></label><input class="form-control form-control" required placeholder="Enter Question" name="question[]" type="text">' +
+                '<input type="button" class="inputRemove btn btn-primary" style="height:40px; width: fit-content;" value="Remove"/></div>');
         });
         $('body').on('click', '.inputRemove', function() {
             $(this).parent('div.required_inp').remove()

@@ -52,7 +52,7 @@ class InspectionController extends Controller
             ->where('type', 'Forklift Operator')
             ->where('company_id', Auth::user()->company_id)
             ->get();
-
+        //dd($operators);
 
         return view('user/custom_inspections', compact('operators'));
     }
@@ -60,7 +60,7 @@ class InspectionController extends Controller
     public function storeCustomQuestions(Request $request)
     {
         foreach ($request->operators as $operator) {
-            $forklift = Forklift::where('operator_id',$operator)->with('warehouse')->first();
+            $forklift = Forklift::where('operator_id',$operator)->with('warehouse','operator')->first();
             $forkliftInspection = new ForkliftInspection;
             $forkliftInspection->operator_id = $operator;
             $forkliftInspection->forklift_id = $forklift->id;
@@ -68,7 +68,9 @@ class InspectionController extends Controller
             $forkliftInspection->submitted = 0;
             $forkliftInspection->save();
             $id = $forkliftInspection->id;
-
+            if($forklift->fcm_token!=null){
+                $this->messageToOperator($forklift->fcm_token);
+            }
             foreach ($request->question as $question) {
                 $customInspectionQuestion = new CustomInspectionQuestions;
                 $customInspectionQuestion->question = $question;
@@ -84,5 +86,40 @@ class InspectionController extends Controller
         $detail = ForkliftInspection::where('id', $id)->with('forklift', 'operator')->first();
         $questions = CustomInspectionQuestions::where('inspection_id', $id)->get();
         return view('user/custom_inspection_details', compact('questions','detail'));
+    }
+    public function messageToOperator($operator_fcm){
+            
+        $SERVER_API_KEY = env('FIREBASE_SERVER_API_KEY');
+        $data = [
+            "to" => $operator_fcm,
+           
+            "data"=>[
+                
+                    "title" => 'Inspection due',
+                    "body" => 'please fill inspection details',
+                    'icon'=>'',  
+                
+            ]
+        ];
+        $dataString = json_encode($data);
+        $headers = [
+            'Authorization: key=' . $SERVER_API_KEY,
+            'Content-Type: application/json',
+        ];
+        $ch = curl_init();
+
+        curl_setopt($ch, CURLOPT_URL, 'https://fcm.googleapis.com/fcm/send');
+        curl_setopt($ch, CURLOPT_POST, true);
+        curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+        curl_setopt($ch, CURLOPT_POSTFIELDS, $dataString);
+
+        $response = curl_exec($ch);
+        if ($response === false) {
+            $error = curl_error($ch);
+        }
+       
+        $responseData = json_decode($response, true);
+    
     }
 }
