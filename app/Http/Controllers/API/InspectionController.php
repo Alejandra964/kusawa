@@ -84,9 +84,9 @@ class InspectionController extends Controller
     {
         try {
             $inspections = ForkliftInspection::where('custom', 1)->where('operator_id',  $request->user()->id)->where('submitted', 0)->get();
-           
-            $responseArray = [] ;
-            foreach ($inspections as $key=>$inspection) {
+
+            $responseArray = [];
+            foreach ($inspections as $key => $inspection) {
                 $response = new stdClass();
                 $response->id = $inspection->id;
                 $response->created_at = $inspection->created_at->format('d-M-Y');
@@ -102,8 +102,8 @@ class InspectionController extends Controller
     {
         try {
             $details = CustomInspectionQuestions::where('inspection_id', $id)->get();
-            $responseArray = [] ;
-            foreach ($details as $key=>$detail) {
+            $responseArray = [];
+            foreach ($details as $key => $detail) {
                 $response = new stdClass();
                 $response->id = $detail->id;
                 $response->question = $detail->question;
@@ -120,22 +120,18 @@ class InspectionController extends Controller
     public function storeCustomInspectionsDetails(Request $request)
     {
         try {
-            // $details = CustomInspectionQuestions::where('inspection_id', $id)->get();
-            // $responseArray = [] ;
-            // foreach ($details as $key=>$detail) {
-            //     $response = new stdClass();
-            //     $response->id = $detail->id;
-            //     $response->question = $detail->question;
-            //     $response->condition = $detail->condition;
-            //     $response->remark = $detail->remark;
-            //     $responseArray[$key] = $response;
-            // }
-            return $this->apiJsonResponse(200, "Success", $request->all(), "");
+            foreach ($request->all() as $item) {
+                $question = CustomInspectionQuestions::find($item['id']);
+                $question->remark = $item['remark'];
+                $question->condition = $item['condition'];
+                $question->save();
+            }
+            $inspection = ForkliftInspection::find($question->inspection_id);
+            $inspection->submitted = 1;
+            $inspection->save();
+            return $this->apiJsonResponse(200, "Success", $item, "");
         } catch (\Throwable $e) {
             return $this->apiJsonResponse(400, "Something went wrong", '', $e->getMessage());
         }
     }
-
-
-    
 }
