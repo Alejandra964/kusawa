@@ -9,6 +9,7 @@ use DateTimeZone;
 use DateTime;
 use stdClass;
 use Config;
+
 class TcDeviceService
 {
     use Curl;
@@ -41,38 +42,89 @@ class TcDeviceService
         $sessionId = session('cookie');
         return self::curl('/api/devices', 'POST', $sessionId, $data, array('Content-Type: application/json', 'Accept: application/json'));
     }
-    
-    public function delete($id){
+
+    public function delete($id)
+    {
         $sessionId = Session('cookie');
-        $deleted =  static::curl('/api/devices/'.$id,'DELETE',$sessionId,'',array('Content-Type: application/json', 'Accept: application/json'));
-        if($deleted->responseCode == 204){
+        $deleted =  static::curl('/api/devices/' . $id, 'DELETE', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
+        if ($deleted->responseCode == 204) {
             return response()->json(['result' => true]);
         }
-        return response()->json(['result' => false ]);
+        return response()->json(['result' => false]);
     }
 
 
-    public function update($request){
+    public function update($request)
+    {
         $sessionId = session('cookie');
         $tc_device = new stdClass();
-        $tc_device->id = $request->user_id ;
+        $tc_device->id = $request->user_id;
         $tc_device->phone = $request->phone;
         $tc_device->name =  $request->name;
         $tc_device->uniqueId =  $request->unique_identifier;
         return self::curl('/api/devices/' . $request->device_id, 'PUT', $sessionId, json_encode($tc_device), array('Content-Type: application/json', 'Accept: application/json'));
-
     }
 
-    public function positions($data){
+    public function positions()
+    {
         $sessionId = session('cookie');
         $tc_device = new stdClass();
-        $data =  self::curl('/api/positions?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
+        $data =  self::curl('/api/positions', 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
+        // dd($data);
         return json_decode($data->response);
-
     }
 
-
- 
-
-
+    public function alarms($device_ids, $from, $to)
+    {
+        $sessionId = session('cookie');
+        // $current_date = date('Y-m-d', strtotime('now'));
+        // $from = $current_date . 'T00:00:00Z';
+        // $to = $current_date . 'T23:59:59Z';
+        // $device = static::curl('/api/devices?all=true', 'GET', $sessionId, '', array());
+        // $device = json_decode($device->response);
+        // $device_ids = '';
+        // foreach ($device as $key => $value) {
+        //     $device_ids .= 'deviceId=' . $value->id;
+        //     if ($key < (count($device) - 1)) {
+        //         $device_ids .= "&";
+        //     }
+        // }
+        $data = $device_ids . '&from=' . $from . '&to=' . $to;
+        $events = static::curl('/api/reports/events?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
+        $events = json_decode($events->response);
+        $device_array = [];
+        // dd($events);
+        // $data['harshAcceleration'] = 0;
+        $i = 0;
+        $data = [];
+        foreach ($events as $key => $event) {
+            if ($key == 0) {
+                $data[$i]['deviceId']  = $event->deviceId;
+                array_push($device_array, $event->deviceId);
+                $data[$i]['hardBreaking'] = 0;
+                $data[$i]['harshAcceleration'] = 0;
+                $data[$i]['impacts'] = 0;
+            }
+            
+            if ($event->type == 'deviceOnline') {
+                $data[$i]['hardBreaking']++;
+            }
+            if ($event->type == 'deviceMoving') {
+                $data[$i]['harshAcceleration']++;
+            }
+            if ($event->type == 'deviceOffline') {
+                $data[$i]['impacts']++;
+            }
+            if ($key > 0 && !in_array($event->deviceId, $device_array)) {
+                $i++;
+                $data[$i]['deviceId']  = $event->deviceId;
+                $data[$i]['hardBreaking'] = 0;
+                $data[$i]['harshAcceleration'] = 0;
+                $data[$i]['impacts'] = 0;
+                array_push($device_array, $event->deviceId);
+            }
+        }
+        // dd($data);
+        return $data;
+    }
 }

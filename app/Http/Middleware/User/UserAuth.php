@@ -15,11 +15,14 @@ class UserAuth
      */
     public function handle(Request $request, Closure $next): Response
     {  
-         
-        if(strtolower(Auth::user()->type)=='admin'){
-            return $next($request);
+        if(Auth::check()){
+            if(strtolower(Auth::user()->type)=='admin'){
+                return $next($request);
+            }else{
+                return redirect()->back();
+            }
         }else{
-            return redirect()->back();
+            return redirect('/');
         }
        
         

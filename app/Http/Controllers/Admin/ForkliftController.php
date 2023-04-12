@@ -14,6 +14,7 @@ use URL;
 use App\Services\GeofenceService;
 use App\Services\TcUserService;
 use App\Services\TcDeviceService;
+
 class ForkliftController extends Controller
 {
     protected $TcUserService;
@@ -49,15 +50,17 @@ class ForkliftController extends Controller
 
     public function create(Request $request)
     {
-
+        // dd($request->all());
         $newDevice = Device::find($request->device_id);
-        if(!empty($request->device_id) && !empty($request->operator_id)){
+        if (!empty($request->device_id) && !empty($request->operator_id)) {
             $newOperator = User::find($request->operator_id);
-            $this->TcUserService->assginDeviceToTcUser($newOperator->tc_user_id, $newDevice->tc_device_id);
+            if ($newOperator != null)
+                $this->TcUserService->assginDeviceToTcUser($newOperator->tc_user_id, $newDevice->tc_device_id);
         }
-        if(!empty($request->device_id)  && !empty($request->warehouse_id)){
+        if (!empty($request->device_id)  && !empty($request->warehouse_id)) {
             $newWarehouse = Warehouse::find($request->warehouse_id);
-            $this->GeofenceService->assignGeofence($newDevice->tc_device_id, $newWarehouse->geofence_id);
+            if ($newWarehouse != null)
+                $this->GeofenceService->assignGeofence($newDevice->tc_device_id, $newWarehouse->geofence_id);
         }
 
         $forklift = new Forklift();
@@ -85,10 +88,10 @@ class ForkliftController extends Controller
         $data['warehouses'] = Warehouse::where('company_id', $data['forklift']->company_id)->get();
 
         $data['availableOperators'] = User::where('type', 'Forklift Operator')->where('company_id', $data['forklift']->company_id)
-        ->whereDoesntHave('forklift', function ($query)  {
-            $query->whereNotNull('operator_id');
-        })
-        ->get();
+            ->whereDoesntHave('forklift', function ($query) {
+                $query->whereNotNull('operator_id');
+            })
+            ->get();
         return $data;
     }
 
@@ -111,30 +114,34 @@ class ForkliftController extends Controller
     public function update(Request $request)
     {
         $forklift = Forklift::find($request->hidden_id);
-        
+
         $oldOperator = User::find($forklift->operator_id);
         $oldDevice = Device::find($forklift->device_id);
-        $oldWarehouse= Warehouse::find($forklift->warehouse_id);
+        $oldWarehouse = Warehouse::find($forklift->warehouse_id);
         $newDevice = Device::find($request->device_id);
-        if($oldOperator && $oldDevice){
+        if ($oldOperator && $oldDevice) {
             $this->TcUserService->unAssignDeviceFromTcUser($oldOperator->tc_user_id, $oldDevice->tc_device_id);
         }
-        
+
         // dd($oldDevice , $oldWarehouse);
-        if($oldDevice && $oldWarehouse){
+        if ($oldDevice && $oldWarehouse) {
             $this->GeofenceService->unAssignGeofence($oldDevice->tc_device_id, $oldWarehouse->geofence_id);
         }
 
-        
 
-        if(!empty($request->device_id) && !empty($request->operator_id)){
+
+        if (!empty($request->device_id) && !empty($request->operator_id)) {
             $newOperator = User::find($request->operator_id);
-            $this->TcUserService->assginDeviceToTcUser($newOperator->tc_user_id, $newDevice->tc_device_id);
+            if ($newOperator != null)
+
+                $this->TcUserService->assginDeviceToTcUser($newOperator->tc_user_id, $newDevice->tc_device_id);
         }
-        
-        if(!empty($request->device_id)  && !empty($request->warehouse_id)){
+
+        if (!empty($request->device_id)  && !empty($request->warehouse_id)) {
             $newWarehouse = Warehouse::find($request->warehouse_id);
-            $this->GeofenceService->assignGeofence($newDevice->tc_device_id, $newWarehouse->geofence_id);
+            if ($newWarehouse != null)
+
+                $this->GeofenceService->assignGeofence($newDevice->tc_device_id, $newWarehouse->geofence_id);
         }
 
 
@@ -153,27 +160,27 @@ class ForkliftController extends Controller
     }
     public function positions()
     {
-        $forklifts = Forklift::where('id','>',0)->where('device_id','!=', 'Not Assigned')->with('device', 'company')->get();
+        $forklifts = Forklift::where('id', '>', 0)->where('device_id', '!=', 'Not Assigned')->with('device', 'company')->get();
         $device_ids = '';
         $data = [];
-        foreach($forklifts as $value){
+        foreach ($forklifts as $value) {
             $device_ids .= 'deviceId=' . $value->device->tc_device_id . "&";
         }
         $device_ids = substr($device_ids, 0, -1);
         $positions = $this->TcDeviceService->positions($device_ids);
-        foreach($forklifts as $key => $value){
-            foreach($positions as $val){
-                if( $value->device->tc_device_id == $val->deviceId){
-                    $data [$key]['id'] = $value->device->tc_device_id;
-                    $data [$key]['make'] = $value->make;
-                    $data [$key]['model'] = $value->model;
-                    $data [$key]['reg_date'] = $value->reg_date;
-                    $data [$key]['reg_date'] = $value->reg_date;
-                    $data [$key]['company'] = $value->company == null ? "Not Assigned" : $value->company;
-                    $data [$key]['longitude'] = $val->longitude;
-                    $data [$key]['latitude'] = $val->latitude;
-                    $data [$key]['speed'] = $val->speed;
-                    $data [$key]['time'] = date('Y-m-d h:i A',strtotime($val->serverTime));
+        foreach ($forklifts as $key => $value) {
+            foreach ($positions as $val) {
+                if ($value->device->tc_device_id == $val->deviceId) {
+                    $data[$key]['id'] = $value->device->tc_device_id;
+                    $data[$key]['make'] = $value->make;
+                    $data[$key]['model'] = $value->model;
+                    $data[$key]['reg_date'] = $value->reg_date;
+                    $data[$key]['reg_date'] = $value->reg_date;
+                    $data[$key]['company'] = $value->company == null ? "Not Assigned" : $value->company;
+                    $data[$key]['longitude'] = $val->longitude;
+                    $data[$key]['latitude'] = $val->latitude;
+                    $data[$key]['speed'] = $val->speed;
+                    $data[$key]['time'] = date('Y-m-d h:i A', strtotime($val->serverTime));
                     // $data[$key]['position']  = $val;
                 }
             }
@@ -181,5 +188,4 @@ class ForkliftController extends Controller
         // dd($data);
         return $data;
     }
-
 }

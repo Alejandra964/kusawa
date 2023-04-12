@@ -6,6 +6,8 @@ use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Auth;
+use Illuminate\Support\Facades\Auth as FacadesAuth;
+
 class AdminAuth
 {
     /**
@@ -15,11 +17,15 @@ class AdminAuth
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if(strtolower(Auth::user()->type)=='superadmin'){
-            return $next($request);
-            
+        if(FacadesAuth::check()){
+            if(strtolower(Auth::user()->type)=='superadmin'){
+                return $next($request);
+                
+            }else{
+                return redirect()->back();
+            }
         }else{
-            return redirect()->back();
+            return redirect('/');
         }
         
     }

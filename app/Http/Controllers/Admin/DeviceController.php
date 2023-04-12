@@ -35,6 +35,7 @@ class DeviceController extends Controller
         }
         //    $this->TcDeviceService->deviceAdd($request);
         $tc_response = $this->TcDeviceService->deviceAdd($request);
+        // dd($tc_response);
         if ($tc_response->responseCode == 200 || $tc_response->responseCode == 201) {
             $tc_response = json_decode($tc_response->response);
             $device = new Device();
