@@ -13,6 +13,7 @@ use App\Http\Controllers\User\UserController;
 use App\Http\Controllers\User\WarehouseController as UserWarehouseController;
 use App\Http\Controllers\User\ForkliftController as UserForkliftsController;
 use App\Http\Controllers\User\InspectionController as UserInspectionController;
+use App\Http\Controllers\User\ReportsController as UserReportsController;
 
 /*
 |--------------------------------------------------------------------------
@@ -33,9 +34,9 @@ Route::get('/admindash', function () {
   return view('user.dashboard');
 });
 
-Route::get('/usertable', function () {
-  return view('user.usertables');
-});
+// Route::get('/usertable', function () {
+//   return view('user.usertables');
+// });
 
 
 Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
@@ -94,7 +95,7 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::get('/forklifts/positions', [AdminForkliftsController::class, 'positions']);
 });
 
-Route::group(['middleware' => ['userauth', 'auth']], function () {
+Route::group(['middleware' => ['userauth']], function () {
   Route::get('/dashboard', [UserDashboardController::class, 'index']);
   Route::get('change/lang', [UserDashboardController::class, 'lang_change'])->name('User.LangChange');
   Route::get('devices/idle', [UserDashboardController::class, 'idle_time']);
@@ -134,4 +135,9 @@ Route::group(['middleware' => ['userauth', 'auth']], function () {
   Route::get('custom/inspections', [UserInspectionController::class, 'customInspections']);
   Route::post('/create/custom/inspection/questions', [UserInspectionController::class, 'storeCustomQuestions']);
   Route::get('custom/inspection/details/{id}', [UserInspectionController::class, 'customInspectionDetails']);
+  
+  //Reports
+  Route::get('operational/control', [UserReportsController::class, 'control']);
+  Route::post('get/alarms', [UserReportsController::class, 'getAlarms']);
+
 });

@@ -261,6 +261,9 @@
 
                     // set custom SVG icon marker
                     // Check if a marker already exists for this data
+                    if(data.company != "Not Assigned"){
+                        data.company = data.company.name
+                    }
                     if (markers[i]) {
                         markers[i].setLatLng(coordinates);
                         $("#driver_marker" + data.id).html("<b>Company:</b> " + data.company +
@@ -498,7 +501,7 @@
                 data: 'operator_id',
                 title: '{{ __('messages.operator') }}',
                 render: function(data, type, row) {
-                    if (data != null)
+                    if (row.operator != null)
                         return row.operator.name;
                     return 'Not Assigned'
                 }

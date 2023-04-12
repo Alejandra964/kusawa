@@ -124,11 +124,7 @@ class ForkliftController extends Controller
         $forklifts = Forklift::where('id', '>', 0)->where('device_id', '!=', 'Not Assigned')->with('device', 'company')->get();
         $device_ids = '';
         $data = [];
-        foreach ($forklifts as $value) {
-            $device_ids .= 'deviceId=' . $value->device->tc_device_id . "&";
-        }
-        $device_ids = substr($device_ids, 0, -1);
-        $positions = $this->TcDeviceService->positions($device_ids);
+        $positions = $this->TcDeviceService->positions();
         foreach ($forklifts as $key => $value) {
             foreach ($positions as $val) {
                 if ($value->device->tc_device_id == $val->deviceId) {
