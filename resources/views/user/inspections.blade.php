@@ -43,7 +43,7 @@
                 @endif
                 <div class="card-header flex-wrap border-0 pt-6 pb-0">
                     <div class="card-title">
-                        <h3 class="card-label">Inspections
+                        <h3 class="card-label">{{ __('messages.inspections') }}
                             {{-- <span class="d-block text-muted pt-2 font-size-sm">Warehouse management made easy</span> --}}
                         </h3>
                     </div>
@@ -119,7 +119,7 @@
                 }
             }, {
                 data: 'forklift_id',
-                title: 'Forklift Reg#',
+                title: '{{ __('messages.forklift_re') }}',
                 render: function(data, type, row) {
                     if (row.forklift == null) {
                         return "<span class='text-danger'>Not Assigned</span>"
@@ -129,7 +129,7 @@
                 }
             }, {
                 data: 'operator_id',
-                title: 'Operator',
+                title: '{{ __('messages.operator') }}',
                 render: function(data, type, row) {
                     if (row.operator == null) {
                         return "<span class='text-danger'>Not Assigned</span>"
@@ -140,7 +140,7 @@
 
             }, {
                 data: "id",
-                title: "Operator",
+                title: "{{ __('messages.operator') }}",
                 width: 150,
                 render: function(data, type, row) {
                     let url = "{{ url('/inspection/details') }}" + "/" + data;
@@ -161,7 +161,7 @@
             dom: 'Bfrtip',
             buttons: [{
                     extend: 'pdfHtml5',
-                    text: 'Export PDF',
+                    text: '{{ __('messages.exprt') }}',
                     title: $('h3').text(),
                     orientation: 'landscape',
                     pageSize: 'LEGAL',
