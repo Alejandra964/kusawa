@@ -338,18 +338,18 @@
                                                     fill="#000000" fill-rule="nonzero" />
                                             </g>
                                         </svg>
-                                    </span><span class="menu-text">Inspections</span><i class="menu-arrow"></i></a>
+                                    </span><span class="menu-text">{{ __('messages.inspections') }}</span><i class="menu-arrow"></i></a>
                                 <div class="menu-submenu " style="display: none; overflow: hidden;"
                                     kt-hidden-height="80"><i class="menu-arrow"></i>
                                     <ul class="menu-subnav">
                                         <li class="menu-item " aria-haspopup="true"><a
                                                 href="{{ url('/inspections') }}" class="menu-link "><i
                                                     class="menu-bullet menu-bullet-dot"><span></span></i><span
-                                                    class="menu-text ">Routine Inspections</span></a></li>
+                                                    class="menu-text ">{{ __('messages.routine_inspections') }}</span></a></li>
                                         <li class="menu-item " aria-haspopup="true"><a
                                                 href="{{ url('/custom/inspections') }}" class="menu-link "><i
                                                     class="menu-bullet menu-bullet-dot"><span></span></i><span
-                                                    class="menu-text ">Custom Inspections</span></a></li>
+                                                    class="menu-text ">{{ __('messages.custom_inspectins') }}</span></a></li>
                                     </ul>
                                 </div>
                             </li>
@@ -371,14 +371,14 @@
                                                     fill="#000000" fill-rule="nonzero" />
                                             </g>
                                         </svg>
-                                    </span><span class="menu-text">Operations</span><i class="menu-arrow"></i></a>
+                                    </span><span class="menu-text">{{ __('messages.operations') }}</span><i class="menu-arrow"></i></a>
                                 <div class="menu-submenu " style="display: none; overflow: hidden;"
                                     kt-hidden-height="80"><i class="menu-arrow"></i>
                                     <ul class="menu-subnav">
                                         <li class="menu-item " aria-haspopup="true"><a
                                                 href="{{ url('/operational/control') }}" class="menu-link "><i
                                                     class="menu-bullet menu-bullet-dot"><span></span></i><span
-                                                    class="menu-text ">Control</span></a></li>
+                                                    class="menu-text ">{{ __('messages.control') }}</span></a></li>
                                         {{-- <li class="menu-item " aria-haspopup="true"><a
                                                 href="{{ url('/custom/inspections') }}" class="menu-link "><i
                                                     class="menu-bullet menu-bullet-dot"><span></span></i><span

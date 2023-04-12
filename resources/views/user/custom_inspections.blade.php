@@ -82,7 +82,7 @@
                 @endif
                 <div class="card-header flex-wrap border-0 pt-6 pb-0">
                     <div class="card-title">
-                        <h3 class="card-label">Custom Inspections</h3>
+                        <h3 class="card-label">{{ __('messages.custom_inspectins') }}</h3>
                     </div>
                     <div class="card-toolbar">
                         <button id="add-warehouse" data-toggle="modal" data-target="#warehouseAddModal"
@@ -125,7 +125,7 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="warehouseAddModalLabel">{{ __('messages.add') }} Inspection Questions </h5>
+                <h5 class="modal-title" id="warehouseAddModalLabel">{{ __('messages.add') }} {{ __('messages.inspections') }} {{ __('messages.question') }}</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <i aria-hidden="true" class="ki ki-close"></i>
                 </button>
@@ -147,16 +147,16 @@
 
                         <div id="req_input" class="datainputs">
                             <label>
-                                <h4> Write Question </h4>
+                                <h4>  {{ __('messages.write') }} {{ __('messages.question') }} </h4>
                             </label>
-                            <input class="form-control form-control" name="question[]" required placeholder="Enter Question" type="text">
+                            <input class="form-control form-control" name="question[]" required placeholder="{{ __('messages.enter') }} {{ __('messages.question') }}" type="text">
                         </div>
 
-                        <a href="#" id="addmore" class="add_input border border-primary">Add question</a>
+                        <a href="#" id="addmore" class="add_input border border-primary">{{ __('messages.add') }} {{ __('messages.question') }}</a>
 
                     </div>
                     <div class="card-footer">
-                        <input type="submit" class="btn btn-primary mr-2" />
+                        <input type="submit" class="btn btn-primary mr-2" value="{{ __('messages.submit') }}"/>
                     </div>
                 </form>
             </div>
@@ -186,8 +186,8 @@
         $("#addmore").click(function() {
             questionNo++;
             $("#req_input").append(
-                '<div class="required_inp"><label><h4>Add another question</h4></label><input class="form-control form-control" required placeholder="Enter Question" name="question[]" type="text">' +
-                '<input type="button" class="inputRemove btn btn-primary" style="height:40px; width: fit-content;" value="Remove"/></div>');
+                '<div class="required_inp"><label><h4>{{ __('messages.add_question') }} {{ __('messages.question') }}</h4></label><input class="form-control form-control" required placeholder=" {{ __('messages.enter') }} {{ __('messages.question') }}" name="question[]" type="text">' +
+                '<input type="button" class="inputRemove btn btn-primary" style="height:40px; width: fit-content;" value="{{ __('messages.remove') }}"/></div>');
         });
         $('body').on('click', '.inputRemove', function() {
             $(this).parent('div.required_inp').remove()
@@ -211,7 +211,7 @@
                 }
             }, {
                 data: 'forklift_id',
-                title: 'Forklift Reg#',
+                title: '{{ __('messages.forklift_re') }}',
                 render: function(data, type, row) {
                     if (row.forklift == null) {
                         return "<span class='text-danger'>Not Assigned</span>"
@@ -221,7 +221,7 @@
                 }
             }, {
                 data: 'operator_id',
-                title: 'Operator',
+                title: '{{ __('messages.operator') }}',
                 render: function(data, type, row) {
                     if (row.operator == null) {
                         return "<span class='text-danger'>Not Assigned</span>"
@@ -232,7 +232,7 @@
 
             }, {
                 data: 'operator_id',
-                title: 'Status',
+                title: '{{ __('messages.status') }}',
                 render: function(data, type, row) {
                     if (row.submitted == 0) {
                         return "<span class='text-danger'>Pending</span>"
@@ -243,7 +243,7 @@
 
             }, {
                 data: "id",
-                title: "Operator",
+                title: "{{ __('messages.operator') }}",
                 width: 150,
                 render: function(data, type, row) {
                     let url = "{{ url('custom/inspection/details') }}" + "/" + data;
@@ -264,7 +264,7 @@
             dom: 'Bfrtip',
             buttons: [{
                     extend: 'pdfHtml5',
-                    text: 'Export PDF',
+                    text: '{{ __('messages.export') }} ',
                     title: $('h3').text(),
                     orientation: 'landscape',
                     pageSize: 'LEGAL',
