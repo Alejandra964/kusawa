@@ -3,7 +3,7 @@
 namespace App\Http\Requests;
 
 
-class ValidationMessages 
+class ValidationMessages
 {
 
 
@@ -20,12 +20,17 @@ class ValidationMessages
 
     public function inspectionValidationMessages(): array
     {
-        return ( [
+        return ([
             'required' => 'The :attribute field is required.',
             'string' => 'The :attribute field must be a string.',
             'max' => 'The :attribute field must not exceed :max characters.',
         ]);
     }
 
-
+    public function driverFcmTokenUpdateValidationMessages(): array
+    {
+        return ([
+            'fcm_token.required' => "fcm token is required",
+        ]);
+    }
 }

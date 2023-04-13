@@ -125,4 +125,20 @@ class AuthenticationController extends Controller
             return $this->apiJsonResponse(400, "Something went wrong", '', $e->getMessage());
         }
     }
+
+    public function updateFcmToken(Request $request, Validate $validate)
+    {
+        $validationErrors = $validate->validate($request, $this->rules->driverFcmTokenUpdateValidationRules(), $this->validationMessages->driverFcmTokenUpdateValidationMessages());
+        if ($validationErrors) {
+            return (new ErrorResource($validationErrors))->response()->setStatusCode(400);
+        }
+        try {
+            $operator = User::find($request->user()->id);
+            $operator->fcm_token = $request->fcm_token;
+            $operator->save();
+            return $this->apiJsonResponse(200, "Token update successfully", "" , "");
+        } catch (\Throwable $e) {
+            return $this->apiJsonResponse(400, "Something went wrong", '', $e->getMessage());
+        }
+    }
 }

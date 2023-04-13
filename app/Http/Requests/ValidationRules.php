@@ -12,6 +12,13 @@ class ValidationRules
             'password' => 'required',
         ];
     }
+    
+    public function driverFcmTokenUpdateValidationRules(): array
+    {
+        return [
+            'fcm_token' => 'required',
+        ];
+    }
 
     public function inspectionValidationRules(): array
     {
@@ -50,5 +57,4 @@ class ValidationRules
             'flasher_beacon_remark' => 'nullable|string|max:255',
         ];
     }
-
 }
