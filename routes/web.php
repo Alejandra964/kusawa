@@ -139,5 +139,6 @@ Route::group(['middleware' => ['userauth']], function () {
   //Reports
   Route::get('operational/control', [UserReportsController::class, 'control']);
   Route::post('get/alarms', [UserReportsController::class, 'getAlarms']);
+  
 
 });

@@ -45,7 +45,7 @@
                         <!--begin::Heading-->
                         <div class="mb-2">
                             <!--begin::Title-->
-                            <p class="fs-4 bold-20 m-5">Fleet Status</p>
+                            <p class="fs-4 bold-20 m-5">{{ __('messages.fleet_status')}}</p>
 
                             <!--end::Title-->
 
@@ -80,7 +80,7 @@
                                 <!--begin::Heading-->
                                 <div class="mb-2">
                                     <!--begin::Title-->
-                                    <p class="fs-4 bold-20">Use of the fleet during the shift</p>
+                                    <p class="fs-4 bold-20">{{ __('messages.use_of_fleet') }}</p>
                                     <!--end::Title-->
 
                                     <!--begin::Illustration-->
@@ -137,7 +137,7 @@
                                     <!--end::Statistics-->
 
                                     <!--begin::Description-->
-                                    <h2 class="">Idle Time</h2>
+                                    <h2 class="">{{ __('messages.idle') }}</h2>
                                     <!--end::Description-->
                                 </div>
                                 <!--end::Statistics-->
@@ -239,7 +239,7 @@
                             <!--begin::Title-->
                             <div class="card-title p-3 m-0">
                                 <!--begin::Amount-->
-                                <p class="fs-4 bold-20">Checklist Summary</p>
+                                <p class="fs-4 bold-20">{{ __('messages.summary') }}</p>
                             </div>
                             <!--end::Title-->
                             <!--end::Header-->
@@ -249,7 +249,7 @@
                                 <!--begin::Title-->
                                 <div class="d-flex flex-column w-100">
                                     <span class="text-dark mr-2 font-size-lg font-weight-bolder p-3">
-                                        No Observation: 60
+                                        {{ __('messages.observation') }}: 60
                                     </span>
 
                                     <div class="progress progress-xs ">
@@ -257,7 +257,7 @@
                                             aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
                                     </div>
                                     <span class="text-dark mr-2 font-size-lg font-weight-bolder p-3">
-                                        With Observation: 20
+                                        {{ __('messages.with_observation') }}: 20
                                     </span>
 
                                     <div class="progress progress-xs">
@@ -331,7 +331,7 @@
                             <div class="card-body p-5 d-flex flex-column flex-center">
                                 <!--begin::Heading-->
                                 <div class="mb-2 card-ins">
-                                    <span class="fs-5 bold-40">Temperature Alarm</span>
+                                    <span class="fs-5 bold-40"> {{ __('messages.temp_alarm') }}</span>
 
                                     <div class="row d-flex justify-content-around align-items-center">
                                         <svg class="col-4" width="30" height="67" viewBox="0 0 37 80"
@@ -406,10 +406,10 @@
                                         <div class="col-8 text-end">
                                             {{-- <span class="greater-90">&#62;90 C</span> --}}
                                             <span class="spa-num" id="temperature">40</span>
-                                            <span class="spa-third">Alerts</span>
+                                            <span class="spa-third">{{ __('messages.alert') }}</span>
                                             <span
                                                 style="color:white; background: #FF7777;border-radius: 8px;background: #FF7777; border-radius: 8px; display: inline-block;  padding: 0.25rem;">20%
-                                                Vehicles</span>
+                                                {{ __('messages.vehicle') }}</span>
                                         </div>
 
 
@@ -430,7 +430,7 @@
                             <div class="card-body p-5 d-flex flex-column flex-center">
                                 <!--begin::Heading-->
                                 <div class="mb-2 card-ins">
-                                    <span class="fs-5 bold-40">Oil Pressure Alarm</span>
+                                    <span class="fs-5 bold-40">{{ __('messages.oil_reserved') }}</span>
 
                                     <div class="row d-flex justify-content-around align-items-center">
                                         <svg class="col-5 p-0" width="109" height="55" viewBox="0 0 109 55"
@@ -464,10 +464,10 @@
                                         <div class="col-7 text-end">
                                             {{-- <span class="greater-90">&#62;90 C</span> --}}
                                             <span class="spa-num" id="oil">40</span>
-                                            <span class="spa-third">Alerts</span>
+                                            <span class="spa-third">{{ __('messages.alert') }}</span>
                                             <span
                                                 style="color:white; background: #FF7777;border-radius: 8px;background: #FF7777; border-radius: 8px; display: inline-block;  padding: 0.25rem;">20%
-                                                Vehicles</span>
+                                                {{ __('messages.vehicle') }}</span>
                                         </div>
 
 
@@ -499,7 +499,7 @@
                             <div class="card-body p-5 d-flex flex-column flex-center">
                                 <!--begin::Heading-->
                                 <div class="mb-2 card-ins">
-                                    <span class="fs-5 bold-40">Transmission Alarm</span>
+                                    <span class="fs-5 bold-40">{{ __('messages.transmission_alarm') }}</span>
 
                                     <div class="row d-flex justify-content-around align-items-center">
 
@@ -571,10 +571,10 @@
                                         <div class="col-7 text-end">
                                             {{-- <span class="greater-90">&#62;90 C</span> --}}
                                             <span class="spa-num" id="transmission">38</span>
-                                            <span class="spa-third">Alerts</span>
+                                            <span class="spa-third">{{ __('messages.alert') }}</span>
                                             <span
                                                 style="color:white;background: #FF7777; border-radius: 8px; display: inline-block;  padding: 0.25rem;">20%
-                                                Vehicles</span>
+                                                {{ __('messages.vehicle') }}</span>
                                         </div>
 
 
@@ -595,7 +595,7 @@
                             <div class="card-body p-5 d-flex flex-column flex-center">
                                 <!--begin::Heading-->
                                 <div class="mb-5">
-                                    <p class="fs-5 bold-40">Hard Braking</p>
+                                    <p class="fs-5 bold-40">{{ __('messages.hard_braking') }}</p>
 
                                     <div class="row d-flex justify-content-around align-items-center">
                                         <svg class="col-5 p-0" width="90" height="105" viewBox="0 0 90 99"
@@ -692,10 +692,10 @@
                                         <div class="col-7 text-end">
                                             {{-- <span class="greater-90">&#62;90 C</span> --}}
                                             <span class="spa-num" id="braking">25</span>
-                                            <span class="spa-third">Alerts</span>
+                                            <span class="spa-third">{{ __('messages.alert') }}</span>
                                             <span
                                                 style="color:white;background: #FF7777; border-radius: 8px; display: inline-block;  padding: 0.25rem;">20%
-                                                Vehicles</span>
+                                                {{ __('messages.vehicle') }}</span>
                                         </div>
 
 
@@ -727,7 +727,7 @@
                             <div class="card-body p-5 d-flex flex-column flex-center">
                                 <!--begin::Heading-->
                                 <div class="mb-2 card-ins">
-                                    <span class="fs-5 bold-40">Excessive Acceleration</span>
+                                    <span class="fs-5 bold-40"> {{ __('messages.excessive_acceleration') }}</span>
 
                                     <div class="row d-flex justify-content-around align-items-center">
                                         <svg class="col-5 p-0" width="74" height="87" viewBox="0 0 74 68"
@@ -790,10 +790,10 @@
                                         <div class="col-7 text-end">
                                             {{-- <span class="greater-90">&#62;90 C</span> --}}
                                             <span class="spa-num" id="acceleration">38</span>
-                                            <span class="spa-third">Alerts</span>
+                                            <span class="spa-third">{{ __('messages.alert') }}</span>
                                             <span
                                                 style="color:white;background: #FF7777; border-radius: 8px; display: inline-block;  padding: 0.25rem;">20%
-                                                Vehicles</span>
+                                                {{ __('messages.vehicle') }}</span>
                                         </div>
 
 
@@ -814,7 +814,7 @@
                             <div class="card-body p-5 d-flex flex-column flex-center">
                                 <!--begin::Heading-->
                                 <div class="mb-2 card-ins">
-                                    <p class="fs-5 bold-40">Impacts</p>
+                                    <p class="fs-5 bold-40">{{ __('messages.impact') }}</p>
 
                                     <div class="row d-flex justify-content-around align-items-center">
 
@@ -891,10 +891,10 @@
                                         <div class="col-7 text-end">
                                             {{-- <span class="greater-90">&#62;90 C</span> --}}
                                             <span class="spa-num" id="impacts">38</span>
-                                            <span class="spa-third">Alerts</span>
+                                            <span class="spa-third">{{ __('messages.alert') }}</span>
                                             <span
                                                 style="color:white;background: #FF7777; border-radius: 8px; display: inline-block;  padding: 0.25rem;">20%
-                                                Vehicles</span>
+                                                {{ __('messages.vehicle') }}</span>
                                         </div>
 
 
@@ -926,19 +926,19 @@
                             <div class="card-body p-5 d-flex flex-column flex-center">
                                 <!--begin::Heading-->
                                 <div class="mb-2 card-ins">
-                                    <p class="fs-5 bold-40">Maintenance Reminder</p>
+                                    <p class="fs-5 bold-40">{{ __('messages.maintenance_reminder') }}</p>
                                     <div class="row d-flex justify-content-center align-items-center">
                                         <div class="col-6">
                                             <div class="row p-0 text-center">
                                                 <div class="col-12 spa-num-blue"><span>40</span></div>
-                                                <div class="col-12 p-0"><span>Up To Date</span></div>
+                                                <div class="col-12 p-0"><span>{{ __('messages.up_to_date') }}</span></div>
                                             </div>
                                         </div>
 
                                         <div class="col-6 expire-20">
                                             <div class="row text-center">
                                                 <div class="col-12  spa-num"><span>20</span></div>
-                                                <div class="col-12"><span>Expired</span></div>
+                                                <div class="col-12"><span>{{ __('messages.expire') }}</span></div>
                                             </div>
                                         </div>
                                     </div>
@@ -958,20 +958,20 @@
                             <div class="card-body p-5 d-flex flex-column flex-center">
                                 <!--begin::Heading-->
                                 <div class="mb-2 card-ins">
-                                    <p class="fs-5 bold-40">Operator Documentation</p>
+                                    <p class="fs-5 bold-40">{{ __('messages.operator_documentation') }}</p>
 
                                     <div class="row d-flex justify-content-center align-items-center">
                                         <div class="col-6">
                                             <div class="row p-0 text-center">
                                                 <div class="col-12 spa-num-blue"><span>40</span></div>
-                                                <div class="col-12 p-0"><span>Up To Date</span></div>
+                                                <div class="col-12 p-0"><span>{{ __('messages.up_to_date') }}</span></div>
                                             </div>
                                         </div>
 
                                         <div class="col-6 expire-20">
                                             <div class="row text-center">
                                                 <div class="col-12 spa-num"><span>20</span></div>
-                                                <div class="col-12"><span>Expired</span></div>
+                                                <div class="col-12"><span>{{ __('messages.expire') }}</span></div>
                                             </div>
                                         </div>
 
@@ -1004,7 +1004,7 @@
                             <div class="card-body p-5 d-flex flex-column">
                                 <!--begin::Heading-->
                                 <div class="mb-2 card-ins">
-                                    <p class="fs-5 bold-20">Effective Use</p>
+                                    <p class="fs-5 bold-20">{{ __('messages.effective_use') }}</p>
 
                                     <div class="row d-flex text-center align-items-center">
                                         <div class="col-12">
@@ -1040,7 +1040,7 @@
                             <div class="card-body p-5 d-flex flex-column ">
                                 <!--begin::Heading-->
                                 <div class="mb-2 card-ins">
-                                    <p class="fs-5 bold-40">Effective Utilization</p>
+                                    <p class="fs-5 bold-40">{{ __('messages.effective_utilization') }}</p>
 
                                     <div class="row d-flex text-center align-items-center">
                                         <div class="col-12">

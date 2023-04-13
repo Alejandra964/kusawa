@@ -87,13 +87,13 @@ class InspectionController extends Controller
         $questions = CustomInspectionQuestions::where('inspection_id', $id)->get();
         return view('user/custom_inspection_details', compact('questions','detail'));
     }
-    public function messageToOperator($operator_fcm){
-            
+    public function messageToOperator($fcm_token){
+        //dd(env('FIREBASE_SERVER_API_KEY')); 
         $SERVER_API_KEY = env('FIREBASE_SERVER_API_KEY');
         $data = [
-            "to" => $operator_fcm,
+            "to" => $fcm_token,
            
-            "data"=>[
+            "notification"=>[
                 
                     "title" => 'Inspection due',
                     "body" => 'please fill inspection details',
