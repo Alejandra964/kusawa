@@ -68,7 +68,9 @@ class InspectionController extends Controller
             $forkliftInspection->submitted = 0;
             $forkliftInspection->save();
             $id = $forkliftInspection->id;
+            
             if($forklift->operator->fcm_token!=null){
+                
                 $this->messageToOperator($forklift->operator->fcm_token);
             }
             foreach ($request->question as $question) {
@@ -88,7 +90,6 @@ class InspectionController extends Controller
         return view('user/custom_inspection_details', compact('questions','detail'));
     }
     public function messageToOperator($fcm_token){
-
         //dd(env('FIREBASE_SERVER_API_KEY')); 
         $SERVER_API_KEY = env('FIREBASE_SERVER_API_KEY');
         $data = [
@@ -121,6 +122,6 @@ class InspectionController extends Controller
         }
        
         $responseData = json_decode($response, true);
-    
+        
     }
 }
