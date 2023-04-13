@@ -26,4 +26,6 @@ Route::middleware('auth:api')->group(function () {
     Route::get('get/custom/inspections', [InspectionController::class, 'customInspections']);
     Route::get('get/custom/inspection/details/{id}', [InspectionController::class, 'customInspectionsDetails']);
     Route::post('store/custom/inspection/details', [InspectionController::class, 'storeCustomInspectionsDetails']);
+    Route::post('update/fcm/token', [AuthenticationController::class, 'updateFcmToken']);
+    
 });
