@@ -124,7 +124,7 @@ return [
     'brand'=>'Brand',
     'model'=>'Model',
     'today'=>'Today',
-    'yesterday'=>'yesterday',
+    'yesterday'=>'Yesterday',
     'month'=>'Month',
     'week'=>'Week',
     'last_reading'=>'Last Reading',
@@ -163,6 +163,7 @@ return [
     'operator_documentation'=>'Operator Documentation',
     'effective_use'=>'Effective Use',
     'effective_utilization'=>'Effective Utilization',
+    'reports' => 'Reports'
     
 
     

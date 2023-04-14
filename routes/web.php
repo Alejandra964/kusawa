@@ -137,8 +137,17 @@ Route::group(['middleware' => ['userauth']], function () {
   Route::get('custom/inspection/details/{id}', [UserInspectionController::class, 'customInspectionDetails']);
   
   //Reports
+  
   Route::get('operational/control', [UserReportsController::class, 'control']);
+  Route::get('operational/maintainence', [UserReportsController::class, 'maintenance']);
+  Route::get('operational/productivity', [UserReportsController::class, 'productivity']);
+  Route::get('operational/security', [UserReportsController::class, 'security']);
+
+
   Route::post('get/alarms', [UserReportsController::class, 'getAlarms']);
+  Route::post('get/maintenance/alarms', [UserReportsController::class, 'maintenanceAlarms']);
+  
+
  
   
 

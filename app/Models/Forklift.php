@@ -35,5 +35,15 @@ class Forklift extends Model
     {
         return $this->hasOne(ForkliftInspection::class);
     }
+
+    public function total_inspections()
+    {
+        return $this->hasMany(ForkliftInspection::class);
+    }
+
+    public function observed_inspections()
+    {
+        return $this->hasMany(ForkliftInspection::class)->where('forks', '!=', null);
+    }
     
 }
