@@ -9,6 +9,7 @@ use DateTimeZone;
 use DateTime;
 use stdClass;
 use Config;
+use Dflydev\DotAccessData\Data;
 
 class TcDeviceService
 {
@@ -68,10 +69,57 @@ class TcDeviceService
     public function positions()
     {
         $sessionId = session('cookie');
-        $tc_device = new stdClass();
+        // $tc_device = new stdClass();
         $data =  self::curl('/api/positions', 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
         // dd($data);
         return json_decode($data->response);
+    }
+
+    public function devicePosition($device)
+    {
+        $sessionId = session('cookie');
+        // $tc_device = new stdClass();
+        $data =  self::curl('/api/positions?' . $device, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
+        // dd($data);
+        return json_decode($data->response);
+    }
+    public function devicePositions($device,$from, $to)
+    {
+        $sessionId = session('cookie');
+        // $tc_device = new stdClass();
+        $data = $device . '&from=' . $from . '&to=' . $to;
+
+        $data =  self::curl('/api/positions?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
+        $data = json_decode($data->response);
+        $latlongs =[];
+        foreach($data as $value){
+            array_push($latlongs, [$value->latitude, $value->longitude]);
+        }
+        // dd($latlongs);
+        return $latlongs;
+    }
+    public function getDevicePathIgnition($device,$from, $to)
+    {
+        $sessionId = session('cookie');
+        // $tc_device = new stdClass();
+        $data = $device . '&from=' . $from . '&to=' . $to . "&type=ignitionOn";
+        $events = static::curl('/api/reports/events?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
+        $events = json_decode($events->response);
+        $latlongs =[];
+        if(count($events) == 0 ){
+            return $latlongs;
+        }        
+        $from_date = date('Y-m-d', strtotime($events[count($events) -1]->eventTime));
+        $to_date = date('Y-m-d', strtotime('now'));
+        $from = $from_date . 'T00:00:00Z';
+        $to = $to_date . 'T23:59:59Z';
+        $data = $device . '&from=' . $from . '&to=' . $to ;
+        $data =  self::curl('/api/positions?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
+        $data = json_decode($data->response) ;
+        foreach($data as $key => $value){
+            array_push($latlongs, [$value->latitude, $value->longitude]);
+        }
+        return $latlongs;
     }
 
     public function alarms($device_ids, $from, $to)
@@ -104,6 +152,9 @@ class TcDeviceService
                 array_push($device_array, $event->deviceId);
                 $data[$i]['hardBreaking'] = 0;
                 $data[$i]['harshAcceleration'] = 0;
+                $data[$i]['transmission'] = 0;
+                $data[$i]['oil'] = 0;
+                $data[$i]['temperature'] = 0;
                 $data[$i]['impacts'] = 0;
             }
             
@@ -116,11 +167,23 @@ class TcDeviceService
             if ($event->type == 'deviceOffline') {
                 $data[$i]['impacts']++;
             }
+            if ($event->type == 'deviceUnknown') {
+                $data[$i]['transmission']++;
+            }
+            if ($event->type == 'ignitionOn') {
+                $data[$i]['oil']++;
+            }
+            if ($event->type == 'ignitionOff') {
+                $data[$i]['temperature']++;
+            }
             if ($key > 0 && !in_array($event->deviceId, $device_array)) {
                 $i++;
                 $data[$i]['deviceId']  = $event->deviceId;
                 $data[$i]['hardBreaking'] = 0;
                 $data[$i]['harshAcceleration'] = 0;
+                $data[$i]['transmission'] = 0;
+                $data[$i]['oil'] = 0;
+                $data[$i]['temperature'] = 0;
                 $data[$i]['impacts'] = 0;
                 array_push($device_array, $event->deviceId);
             }
@@ -128,4 +191,72 @@ class TcDeviceService
         // dd($data);
         return $data;
     }
+
+    public function maintenanceAlarms($device_ids)
+    {
+        $sessionId = session('cookie');
+        $current_date = date('Y-m-d', strtotime('now'));
+        $from = $current_date . 'T00:00:00Z';
+        $to = $current_date . 'T23:59:59Z';
+        // $device = static::curl('/api/devices?all=true', 'GET', $sessionId, '', array());
+        // $device = json_decode($device->response);
+        // $device_ids = '';
+        // foreach ($device as $key => $value) {
+        //     $device_ids .= 'deviceId=' . $value->id;
+        //     if ($key < (count($device) - 1)) {
+        //         $device_ids .= "&";
+        //     }
+        // }
+        $data = $device_ids . '&from=' . $from . '&to=' . $to;
+        $events = static::curl('/api/reports/events?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
+        $events = json_decode($events->response);
+        // dd($events);
+        $data = [];
+        $device_array = [];
+        $i = 0;
+        foreach ($events as $key => $event) {
+
+            if ($key == 0) {
+                $data[$i]['deviceId']  = $event->deviceId;
+                array_push($device_array, $event->deviceId);
+                $data[$i]['temperature'] = 0;
+                $data[$i]['oil'] = 0;
+                $data[$i]['transmission'] = 0;
+                $data[$i]['braking'] = 0;
+                $data[$i]['acceleration'] = 0;
+                $data[$i]['impacts'] = 0;
+            }
+            if ($event->type == 'ignitionOn') {
+                $data[$i]['temperature']++;
+            }
+            if ($event->type == 'deviceMoving') {
+                $data[$i]['transmission']++;
+            }
+            if ($event->type == 'deviceStopped') {
+                $data[$i]['braking']++;
+            }
+            if ($event->type == 'ignitionOff') {
+                $data[$i]['acceleration']++;
+            }
+            if ($event->type == 'deviceUnknown') {
+                $data[$i]['impacts']++;
+            }
+            if ($event->type == 'deviceUnknown' || $event->type == 'deviceMoving') {
+                $data[$i]['impacts']++;
+            }
+            if ($key > 0 && !in_array($event->deviceId, $device_array)) {
+                $i++;
+                $data[$i]['deviceId']  = $event->deviceId;
+                $data[$i]['temperature'] = 0;
+                $data[$i]['oil'] = 0;
+                $data[$i]['transmission'] = 0;
+                $data[$i]['braking'] = 0;
+                $data[$i]['acceleration'] = 0;
+                $data[$i]['impacts'] = 0;
+                array_push($device_array, $event->deviceId);
+            }
+        }
+        return $data;
+    }
+
 }

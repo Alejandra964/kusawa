@@ -162,6 +162,7 @@ return [
     'transmission_alarm'=>'Alarma de transmisión',
     'hard_braking'=>'Frenado duro',
     'excessive_acceleration'=>'Aceleración excesiva',
+    'reports' => 'Informes'
     
 
 

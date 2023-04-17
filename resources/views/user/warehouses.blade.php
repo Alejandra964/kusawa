@@ -265,10 +265,8 @@
     var polygon, polyline;
     var mp , first_point;
 
-    $("#warehouseAddModal").on('shown.bs.modal', function(e) {
-        $("#addForm")[0].reset()
-        refreshMap();
-    });
+    
+    
     $(document).on('click', '#add-warehouse', function() {
         $("#warehouseAddModalLabel").html('{{ __('messages.add_warehouse') }}')
         $("#addForm").attr('action', "{{ url('/create/warehouse') }}")

@@ -38,6 +38,11 @@
     <!--end::Layout Themes-->
     <link rel="shortcut icon" href="{{ asset('/assets/media/logos/geoliftec-logo.png') }}" />
 
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
+
+
 
 </head>
 <div class="sec-header">
@@ -51,36 +56,43 @@
                 <ul class="nav">
 
                     <li class="nav-item dropdown">
-                        <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#" role="button"
-                            aria-haspopup="true" aria-expanded="false">
+                        <a class="nav-link h-100 dropdown-toggle active" data-toggle="dropdown" href="#"
+                            role="button" aria-haspopup="true" aria-expanded="false">
                             {{ __('messages.operational') }}
                         </a>
                         <div class="dropdown-menu">
-                            <a class="dropdown-item active" href="{{ url('operational/control') }}"> {{ __('messages.control') }}</a>
-                            <a class="dropdown-item" href="{{ url('operational/maintainence') }}"> {{ __('messages.maintainance') }}</a>
+                            <a class="dropdown-item active" href="{{ url('operational/control') }}">
+                                {{ __('messages.control') }}</a>
+                            <a class="dropdown-item" href="{{ url('operational/maintainence') }}">
+                                {{ __('messages.maintainance') }}</a>
                             <a class="dropdown-item" href="{{ url('operational/productivity') }}">Productivity</a>
                             {{-- <div class="dropdown-divider"></div> --}}
-                            <a class="dropdown-item" href="{{ url('operational/security') }}">{{ __('messages.security') }}</a>
+                            <a class="dropdown-item"
+                                href="{{ url('operational/security') }}">{{ __('messages.security') }}</a>
                         </div>
                     </li>
                     <li class="nav-item dropdown">
                         <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#" role="button"
                             aria-haspopup="true" aria-expanded="false">
-                             {{ __('messages.documents') }}
+                            {{ __('messages.documents') }}
                         </a>
                         <div class="dropdown-menu">
-                            <a class="dropdown-item" href="{{ url('documents/forklifts') }}">{{ __('messages.forklifts') }}</a>
-                            <a class="dropdown-item" href="{{ url('documents/operator') }}">{{ __('messages.operator') }}</a>
+                            <a class="dropdown-item"
+                                href="{{ url('documents/forklifts') }}">{{ __('messages.forklifts') }}</a>
+                            <a class="dropdown-item"
+                                href="{{ url('documents/operator') }}">{{ __('messages.operator') }}</a>
                         </div>
                     </li>
                     <li class="nav-item dropdown">
                         <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#" role="button"
                             aria-haspopup="true" aria-expanded="false">
-                         {{ __('messages.scoring') }}
+                            {{ __('messages.scoring') }}
                         </a>
                         <div class="dropdown-menu">
-                            <a class="dropdown-item" href="{{ url('scoring/forklifts') }}">{{ __('messages.forklifts') }}</a>
-                            <a class="dropdown-item" href="{{ url('scoring/operator') }}">{{ __('messages.operator') }}</a>
+                            <a class="dropdown-item"
+                                href="{{ url('scoring/forklifts') }}">{{ __('messages.forklifts') }}</a>
+                            <a class="dropdown-item"
+                                href="{{ url('scoring/operator') }}">{{ __('messages.operator') }}</a>
                         </div>
                     </li>
                 </ul>
@@ -134,24 +146,28 @@
 
 <div id="kt_app_content " class="app-content  flex-column-fluid pt-12">
     <!--begin::Content container-->
-    <div id="kt_app_content_container" class="app-container  container-xxl ">
+    <div id="kt_app_content_container" class="app-container  mx-5">
 
         {{-- <div class="container-fluid"> --}}
         <div class="row" id="table-responsive">
             <div class="col-lg-4 mb-5">
                 <div class="card">
                     <div class="card-header pb-0">
-                        <h4 class="card-title">{{ __('messages.forklifts') }} ID: <span id="fork_id"> SURMER -30147 </span></h4>
+                        <h4 class="card-title">{{ __('messages.forklifts') }} ID: <span id="fork_id"> SURMER -30147
+                            </span></h4>
                     </div>
                     <div class="card-body p-0">
                         <div id="kt_card_widget_13_chart"
                             class="row d-flex justify-content-center align-items-center min-h-auto p-6 mb-3"
                             style="">
                             <div class="col-md-9 p-0">
-                                <span><b>{{ __('messages.location') }}: </b> <span id="fork_loc">Islamabad, Pakistan</span> </span><br>
-                                <span><b>{{ __('messages.brand') }}: </b> <span id="fork_brand">Toyota</span> </span><br>
-                                <span><b>{{ __('messages.model') }}: </b> <span id="fork_model">452-92</span> </span><br>
-                                <span><b>Type: </b> <span id="fork_type"></span> Fuel</span><br>
+                                <span><b>{{ __('messages.location') }}: </b> <span id="fork_loc">Islamabad,
+                                        Pakistan</span> </span><br>
+                                <span><b>{{ __('messages.brand') }}: </b> <span id="fork_brand">Toyota</span>
+                                </span><br>
+                                <span><b>{{ __('messages.model') }}: </b> <span id="fork_model">452-92</span>
+                                </span><br>
+                                <span><b>Type: </b> <span id="fork_type">Fuel</span> </span><br>
                             </div>
                             <div class="col-md-3 p-0 d-flex">
                                 <svg width="103" height="70" viewBox="0 0 103 70" fill="none"
@@ -237,10 +253,14 @@
                             <table class="table table-bordered">
                                 <thead>
                                     <tr>
-                                        <th class="info-table-header  cursor-pointer" scope="col">{{ __('messages.today') }}</th>
-                                        <th class="info-table-header  cursor-pointer" scope="col">{{ __('messages.yesterday') }}</th>
-                                        <th class="info-table-header  cursor-pointer" scope="col">{{ __('messages.week') }}</th>
-                                        <th class="info-table-header  cursor-pointer" scope="col">{{ __('messages.month') }}</th>
+                                        <th class="info-table-header  cursor-pointer" time="Today" scope="col">
+                                            {{ __('messages.today') }}</th>
+                                        <th class="info-table-header  cursor-pointer" time="Yesterday"
+                                            scope="col">{{ __('messages.yesterday') }}</th>
+                                        <th class="info-table-header  cursor-pointer" time="Week" scope="col">
+                                            {{ __('messages.week') }}</th>
+                                        <th class="info-table-header  cursor-pointer" time="Month" scope="col">
+                                            {{ __('messages.month') }}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -360,7 +380,7 @@
                                             d="M7.63019 14.6153L6.91293 14.7582L7.02008 15.2944C7.16732 16.0336 7.01863 16.7856 6.60144 17.4119L7.21009 17.8179C7.73588 17.0288 7.92297 16.0807 7.73734 15.1513L7.63019 14.6153Z"
                                             fill="#898989" />
                                     </svg> <span id="fork_alarms">0 </span>
-                                    </span>
+                                </span>
                             </div>
                         </div>
                         <div id="kt_card_widget_13_chart" class="row p-6">
@@ -389,7 +409,7 @@
                                     </svg> <span id="fork_speed">40Kph</span> </span>
                             </div>
                             <div class="col-lg-4 three-tabs spanflx p-0">
-                                <p class="fw-600">{{ __('messages.macine_state') }}</p> <span class="text-muted">
+                                <p class="fw-600">{{ __('messages.machine_state') }}</p> <span class="text-muted">
                                     <svg width="23" height="21" viewBox="0 0 23 21" fill="none"
                                         xmlns="http://www.w3.org/2000/svg">
                                         <mask id="mask0_35_54" style="mask-type:luminance" maskUnits="userSpaceOnUse"
@@ -401,13 +421,13 @@
                                                 d="M11.4922 8.37105C9.52286 8.37105 7.92097 9.97377 7.92097 11.9437C7.92097 13.9135 9.52286 15.516 11.4922 15.516C13.4612 15.516 15.0631 13.9135 15.0631 11.9437C15.0631 9.97377 13.4612 8.37105 11.4922 8.37105ZM11.4922 16.4879C10.8791 16.4879 10.2842 16.3677 9.72369 16.1307C9.18268 15.9018 8.69702 15.5741 8.28007 15.1569C7.86284 14.7397 7.53545 14.2537 7.30653 13.7127C7.06955 13.152 6.94938 12.557 6.94938 11.9437C6.94938 11.3303 7.06955 10.7354 7.30653 10.1746C7.53545 9.63331 7.86284 9.14737 8.28007 8.73014C8.69702 8.31319 9.18268 7.98552 9.72369 7.7566C10.2842 7.51962 10.8791 7.39917 11.4922 7.39917C12.105 7.39917 12.6999 7.51962 13.2604 7.7566C13.8014 7.98552 14.2871 8.31319 14.7043 8.73014C15.1213 9.14737 15.4489 9.63331 15.6776 10.1746C15.9146 10.7354 16.0347 11.3303 16.0347 11.9437C16.0347 12.557 15.9146 13.152 15.6776 13.7127C15.4489 14.2537 15.1213 14.7397 14.7043 15.1569C14.2871 15.5741 13.8014 15.9018 13.2604 16.1307C12.6999 16.3677 12.105 16.4879 11.4922 16.4879ZM1.07866 15.7641C1.54374 17.0611 2.26026 18.2783 3.1715 19.32L6.41282 17.6586C6.58333 17.5715 6.78917 17.5924 6.93853 17.7123C8.24224 18.7601 9.81687 19.3142 11.4922 19.3142C13.1672 19.3142 14.7419 18.7601 16.0459 17.7123C16.1949 17.5924 16.4008 17.5713 16.5713 17.6586L19.8129 19.32C20.7238 18.2783 21.4404 17.0611 21.9057 15.7641L18.8722 13.8034C18.7081 13.6971 18.6235 13.5033 18.6574 13.3105C18.7314 12.8919 18.769 12.4624 18.769 12.0343C18.769 9.01441 16.8697 6.27376 14.0431 5.21511C13.8618 5.14724 13.7383 4.97784 13.7286 4.78453L13.5472 1.16296C12.8713 1.03612 12.1817 0.97187 11.4922 0.97187C10.8024 0.97187 10.1128 1.03612 9.43691 1.16296L9.25556 4.78453C9.24582 4.97784 9.12204 5.14724 8.94069 5.21511C6.11436 6.27376 4.21513 9.01441 4.21513 12.0343C4.21513 12.4627 4.25268 12.8919 4.32667 13.3105C4.3606 13.503 4.27604 13.6971 4.11193 13.8034L1.07866 15.7641ZM3.06162 20.4084C2.93034 20.4084 2.80099 20.3553 2.7067 20.2546C2.10505 19.6112 1.57322 18.9011 1.12651 18.144C0.673116 17.3763 0.305674 16.5571 0.0344742 15.7099C-0.0325609 15.5007 0.0489382 15.2726 0.233354 15.1536L3.31975 13.1584C3.26913 12.787 3.24354 12.4101 3.24354 12.0343C3.24354 10.3206 3.76424 8.67701 4.74891 7.28152C5.22288 6.60977 5.79282 6.01341 6.44286 5.5094C7.01419 5.06658 7.63809 4.70219 8.30093 4.42376L8.48563 0.738499C8.49648 0.520148 8.65196 0.336288 8.86503 0.288724C9.72453 0.0970758 10.6082 0 11.4922 0C12.3759 0 13.2596 0.0970758 14.1191 0.288724C14.3321 0.336288 14.4876 0.520148 14.4985 0.738499L14.6832 4.42376C15.346 4.70219 15.9699 5.06658 16.5412 5.5094C17.1913 6.01341 17.7612 6.60977 18.2355 7.28152C19.2201 8.67701 19.7406 10.3206 19.7406 12.0343C19.7406 12.4101 19.715 12.7867 19.6644 13.1584L22.7508 15.1533C22.9352 15.2726 23.0167 15.5007 22.9499 15.7099C22.6784 16.5571 22.311 17.376 21.8576 18.144C21.4112 18.9011 20.8793 19.6112 20.2774 20.2546C20.1294 20.4129 19.8944 20.4538 19.7014 20.355L16.4027 18.6644C15.7518 19.1478 15.0378 19.5306 14.2757 19.8037C13.3839 20.1236 12.4474 20.2861 11.4922 20.2861C10.5367 20.2861 9.60019 20.1236 8.70843 19.8037C7.94629 19.5306 7.23227 19.1478 6.58139 18.6644L3.28304 20.355C3.21266 20.3909 3.13673 20.4084 3.06162 20.4084Z"
                                                 fill="#868686" />
                                         </g>
-                                    </svg> <span id="fork_state">{{ __('messages.macine_stop') }}</span> </span>
+                                    </svg> <span id="fork_state">{{ __('messages.machine_stop') }}</span> </span>
                             </div>
                         </div>
                         <div id="kt_card_widget_13_chart" class="row p-6">
                             <div class="col-12 p-1">
-                                <a href=""><svg width="18" height="18" viewBox="0 0 18 18"
-                                        fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <a href="javascript:void(0);" id="show-route"><svg width="18" height="18"
+                                        viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <mask id="mask0_35_74" style="mask-type:luminance" maskUnits="userSpaceOnUse"
                                             x="13" y="0" width="5" height="6">
                                             <path d="M13.5288 0H17.5134V5.79645H13.5288V0Z" fill="white" />
@@ -439,8 +459,9 @@
                                     </svg> {{ __('messages.route') }}</a>
                             </div>
                             <div class="col-12 p-1">
-                                <a href=""><svg width="16" height="16" viewBox="0 0 16 16"
-                                        fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <a href="javascript:void(0)" id="show-date-selectors-btn"><svg width="16"
+                                        height="16" viewBox="0 0 16 16" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg">
                                         <mask id="mask0_35_95" style="mask-type:luminance" maskUnits="userSpaceOnUse"
                                             x="0" y="0" width="16" height="16">
                                             <path d="M0 0H16V16H0V0Z" fill="white" />
@@ -451,6 +472,28 @@
                                                 fill="#389CFF" />
                                         </g>
                                     </svg> {{ __('messages.navigate_date') }}</a>
+
+                                <!-- Date selectors -->
+                                <div class="row mt-3 d-none" id="date-selectors">
+                                    <div class="col-5">
+                                        <div class="mb-3">
+                                            <label for="start-date" class="form-label">From Date</label>
+                                            <input type="date" class="form-control" id="start-date"
+                                                value="{{ date('Y-m-d', strtotime('now')) }}" name="start_date">
+                                        </div>
+                                    </div>
+                                    <div class="col-5">
+                                        <div class="mb-3">
+                                            <label for="end-date" class="form-label">To Date</label>
+                                            <input type="date" class="form-control" id="end-date"
+                                                value="{{ date('Y-m-d', strtotime('now')) }}" name="end_date">
+                                        </div>
+                                    </div>
+                                    <button id="date_navigate" class="btn btn-primary"
+                                        style="margin-top:25px; height:40px; width:45px;  ">
+                                        <i class="fas fa-search"></i>
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1135,7 +1178,9 @@
                                             <td>{{ $value->position->address != null ? $value->position->address : '-' }}
                                             </td>
                                             <td>{{ date('d-m-Y H:i:s', strtotime($value->position->serverTime)) }}</td>
-                                            <td> <img src="{{ asset('assets/media/icons/path.png') }}"
+                                            <td deviceId="{{ $value->position->deviceId }}" class="show-path"
+                                                onclick="buttonFunction(event,{{ $value->position->deviceId }})">
+                                                <img src="{{ asset('assets/media/icons/path.png') }}"
                                                     height="30" width="40" alt="Black and White Path Icon">
                                             </td>
                                             <td>{{ $value->forklift->warehouse != null ? $value->forklift->warehouse->geofence_id : 'Not Assigned' }}
@@ -1162,9 +1207,27 @@
 
     </div>
 </div>
+<div class="modal fade" id="mapModal" tabindex="-1" role="dialog" aria-labelledby="mapModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="mapModalLabel">Path since ignition on</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <i aria-hidden="true" class="ki ki-close"></i>
+                </button>
+            </div>
+            <div class="modal-body">
 
+                <div id="map" style="height: 470px;"></div>
+
+            </div>
+        </div>
+    </div>
+</div>
 <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>
-
+<script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 
 {{-- <script src="https://cdn.datatables.net/1.13.1/js/jquery.dataTables.min.js"></script>
 <script src="https://cdn.datatables.net/buttons/1.0.3/js/dataTables.buttons.min.js"></script>
@@ -1177,78 +1240,68 @@
 <script type="text/javascript" language="javascript" src="https://cdn.datatables.net/buttons/1.4.1/js/buttons.print.min.js"></script> --}}
 
 <script>
-    // var table = $('#forklift_table').DataTable({
-    //         "serverSide": false,
-    //         "responsive": true,
-    //         "rowReorder": true,
-    //         "autoWidth": true,
-    //         ajax: {
-    //             url: "{{ url('/operational/control') }}" ,
-    //             type: "GET",
-    //             dataType: "json",
-    //             //  success:function(){alert('hello');}
-    //         },
-    //         dom: 'Blfrtip',
-    //         buttons: [
-    //             'copy', 'csv', 'excel', 'pdf', 'print'
-    //         ],
-    //         // columns: [
-    //         //     {
-    //         //         "title": "#",
-    //         //         render: function (data, type, row, meta) {
-    //         //             return meta.row + meta.settings._iDisplayStart + 1;
-    //         //         }
-    //         //     },
-    //         //     {
-    //         //         data: 'duration',
-    //         //         title: 'Geofence Name',
-    //         //         render: function(data, type, row) {
-    //         //             return row.geofence.name;
-    //         //         }
+    var leaflet = L.map('map', {
+        center: [45.521743896993634, -74.18518066406251],
+        zoom: 9,
+        fullscreenControl: true,
+    })
 
-    //         //     },
-    //         //     {
-    //         //         data: 'enter_time',
-    //         //         title: 'Enter time'
-    //         //     },
-    //         //     {
-    //         //         data: 'exit_time',
-    //         //         title: 'Exit time',
-    //         //     },
-    //         //     {
-    //         //         data: 'duration',
-    //         //         title: 'Duration'
-    //         //     },
-    //         //     {
-    //         //         data: 'moving_time',
-    //         //         title: 'Moving Time',
-    //         //         render: function(data, type, row) {
-    //         //             var html = '<div class="text-nowrap align-middle">'+
-    //         //                 '<span class="text-succcess">' + row.moving_time + '</span>';
-    //         //             return html;
-    //         //         }
-    //         //     },
-    //         //     {
-    //         //         data: 'stop_time',
-    //         //         title: 'Stop time',
-    //         //         render: function(data, type, row) {
-    //         //             var html = '<div class="text-nowrap align-middle">'+
-    //         //                 '<span class="text-danger">' + row.stop_time + '</span>';
-    //         //             return html;
-    //         //         }
-    //         //     },
-    //         //     {
-    //         //         data: 'idle_time',
-    //         //         title: 'Idle time',
-    //         //         render: function(data, type, row) {
-    //         //             var html = '<div class="text-nowrap align-middle">'+
-    //         //                 '<span class="text-warning">' + row.idle_time + '</span>';
-    //         //             return html;
-    //         //         }
-    //         //     },
-    //         // ]
-    //     });
+    var leafletTitleLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    }).addTo(leaflet);
+    var Stadia_AlidadeSmoothDark = L.tileLayer(
+        'https://tiles.stadiamaps.com/tiles/alidade_smooth_dark/{z}/{x}/{y}{r}.png?api_key=d289f31a-a71d-4025-9b8d-c4716090f011', {
+            // 'Stadia-Auth':'d289f31a-a71d-4025-9b8d-c4716090f011',
+            attribution: '© <a href="https://stadiamaps.com/">Stadia Maps</a>, © <a href="https://openmaptiles.org/">OpenMapTiles</a> © <a href="http://openstreetmap.org">OpenStreetMap</a> contributors'
+        });
+    var osm = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"),
+        mqi = L.tileLayer("https://{s}.mqcdn.com/tiles/1.0.0/sat/{z}/{x}/{y}.png", {
+            subdomains: ['otile1', 'otile2', 'otile3', 'otile4']
+        });
+
+
+
+    var googleStreets = L.tileLayer('https://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+        maxZoom: 20,
+        subdomains: ['mt0', 'mt1', 'mt2', 'mt3']
+    });
+    // set custom SVG icon marker
+    var googleHybrid = L.tileLayer('https://{s}.google.com/vt/lyrs=s,h&x={x}&y={y}&z={z}', {
+        maxZoom: 20,
+        subdomains: ['mt0', 'mt1', 'mt2', 'mt3']
+    });
+    var googleSat = L.tileLayer('https://{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', {
+        maxZoom: 20,
+        subdomains: ['mt0', 'mt1', 'mt2', 'mt3']
+    });
+    var googleTerrain = L.tileLayer('https://{s}.google.com/vt/lyrs=p&x={x}&y={y}&z={z}', {
+        maxZoom: 20,
+        subdomains: ['mt0', 'mt1', 'mt2', 'mt3']
+    });
+    var baseMaps = {
+        "Street View": googleStreets,
+        "Open Hybrid View": googleHybrid,
+        "Google View": googleSat,
+        "Terrain View": googleTerrain,
+        "Dark Mode": Stadia_AlidadeSmoothDark
+    };
+    L.control.layers(baseMaps).addTo(leaflet);
+
+    var showDateSelectorsBtn = document.getElementById('show-date-selectors-btn');
+    var dateSelectors = document.getElementById('date-selectors');
+
+    showDateSelectorsBtn.addEventListener('click', function() {
+        dateSelectors.classList.toggle('d-none');
+    });
+
     $(document).on('ready', function() {
+
+        $("#reports_menu").addClass("menu-item-active");
+
+        const firstForklift = document.querySelector('.forklifts:first-child');
+        if (firstForklift) {
+            firstForklift.click();
+        }
 
         const headerCells = document.querySelectorAll('info-table-header');
         headerCells.forEach((cell) => {
@@ -1263,34 +1316,155 @@
     });
 
 
+    function refreshMap() {
+        setTimeout(function() {
+            leaflet.eachLayer(function(layer) {
+                leaflet.removeLayer(layer);
+            });
+            leafletTitleLayer.addTo(leaflet);
+            leaflet.invalidateSize();
+        }, 500);
+    }
+
+    function buttonFunction(event, id) {
+        event.stopPropagation();
+        $("#mapModal").modal("show");
+        refreshMap()
+        getPathSinceIgnition(id)
+
+    }
+
+    function getPathSinceIgnition(device) {
+        $.ajax({
+            url: '/get/device/path/ignition',
+            method: 'GET',
+            data: {
+                device
+            },
+            success: function(response) {
+                if (response.length == 0) {
+                    toastr.error('No data found!');
+
+                } else {
+                    const polyline = L.polyline(response, {
+                        color: 'red'
+                    }).addTo(leaflet);
+                    const startLatLng = response[0];
+                    const startMarker = L.marker(startLatLng).addTo(leaflet);
+                    startMarker.bindPopup('Ignition On').openPopup();
+                    leaflet.fitBounds(polyline.getBounds());
+                    toastr.success('Polyline drawn successfully!');
+
+                }
+            },
+            error: function(error) {
+                console.error(error);
+            }
+        });
+    }
+
+    function getPath(device, from, to) {
+        $.ajax({
+            url: '/get/device/path',
+            method: 'GET',
+            data: {
+                device,
+                from,
+                to
+            },
+            success: function(response) {
+                if (response.length == 0) {
+                    toastr.error('No data found!');
+
+                } else {
+                    const polyline = L.polyline(response, {
+                        color: 'red'
+                    }).addTo(leaflet);
+                    const startLatLng = response[0];
+                    const startMarker = L.marker(startLatLng).addTo(leaflet);
+                    startMarker.bindPopup('Start').openPopup();
+                    leaflet.fitBounds(polyline.getBounds());
+                    toastr.success('Polyline drawn successfully!');
+
+                }
+            },
+            error: function(error) {
+                console.error(error);
+            }
+        });
+    }
+
+    $("#show-route").on('click', function() {
+        let device = $("#tc_device_id").val()
+        $("#mapModal").modal("show");
+        refreshMap()
+        getPath(device, $("#start-date").val(), $("#end-date").val())
+    });
     $(".info-table-header").on('click', function() {
         $(".info-table-header").not(this).removeClass("active");
         $(this).addClass('active');
 
         // Get the selected header label
-        var selectedLabel = $(this).text();
+        var selectedLabel = $(this).attr('time');
 
         // Set the date range in the time cell based on the selected header label
         var currentDate = new Date();
         var dateString;
         var type;
-
+        let startDate, endDate, dateRange;
         switch (selectedLabel) {
             case "Today":
-                type = 'Today'
+                type = 'Today';
+                var today = new Date();
+                var starting_date = today.toLocaleDateString();
+                var ending_date = today.toLocaleDateString();
+                $("#start-date").val(today.toISOString().slice(0, 10))
+                $("#end-date").val(today.toISOString().slice(0, 10))
                 break;
             case "Yesterday":
-                type = 'Yesterday'
+                type = 'Yesterday';
+                var today = new Date();
+                var yesterday = new Date(today);
+                yesterday.setDate(today.getDate() - 1);
+                var starting_date = yesterday.toLocaleDateString();
+                var ending_date = yesterday.toLocaleDateString();
+                $("#start-date").val(yesterday.toISOString().slice(0, 10))
+                $("#end-date").val(yesterday.toISOString().slice(0, 10))
                 break;
             case "Week":
-                type = 'Week'
+                type = 'Week';
+                var today = new Date();
+                var week_ago = new Date(today);
+                week_ago.setDate(today.getDate() - 7);
+                var starting_date = week_ago.toLocaleDateString();
+                var ending_date = today.toLocaleDateString();
+                $("#start-date").val(week_ago.toISOString().slice(0, 10))
+                $("#end-date").val(today.toISOString().slice(0, 10))
                 break;
             case "Month":
-                type = 'Month'
-              
+                type = 'Month';
+                var today = new Date();
+                var month_ago = new Date(today);
+                month_ago.setDate(today.getDate() - 30);
+                var starting_date = month_ago.toLocaleDateString();
+                var ending_date = today.toLocaleDateString();
+                $("#start-date").val(month_ago.toISOString().slice(0, 10))
+                $("#end-date").val(today.toISOString().slice(0, 10))
                 break;
         }
+        var date_range = starting_date + ' - ' + ending_date;
 
+        ajaxCall(starting_date, ending_date)
+        // Set the date range in the time cell
+        $('td[colspan="4"]').text(date_range);
+    });
+
+    $("#date_navigate").on('click', function() {
+        ajaxCall($("#start-date").val(), $("#end-date").val());
+        // ajaxCall( ) 
+    });
+
+    function ajaxCall(from, to) {
         // Send the AJAX request
         $.ajax({
             type: "POST",
@@ -1300,7 +1474,9 @@
             },
             data: {
                 deviceId: $("#tc_device_id").val(),
-                type: type,
+                // type: type,
+                from: from,
+                to: to
             },
             success: function(response) {
                 // Do something with the response
@@ -1311,9 +1487,7 @@
             }
         });
 
-        // Set the date range in the time cell
-        $('td[colspan="4"]').text(dateString);
-    });
+    }
 
 
     $(".forklifts").on('click', function() {
