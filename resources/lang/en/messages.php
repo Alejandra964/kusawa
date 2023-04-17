@@ -163,7 +163,17 @@ return [
     'operator_documentation'=>'Operator Documentation',
     'effective_use'=>'Effective Use',
     'effective_utilization'=>'Effective Utilization',
-    'reports' => 'Reports'
+    'reports' => 'Reports',
+    'hi'=>'Hi',
+    'home'=>'Home',
+    'enter_address'=>'Enter Address',
+    'enter_password'=>'Enter Password',
+    'driving_license'=>'License#',
+    'training_certificate'=>'Training Certificate',
+    'Registration_date_forklift'=>'Registration date',
+    'not_assigned'=>'Not assigned',
+    'select_company_first'=>'-- Select Company First --',
+    'edit_warehouse'=>'Edit Warehouse',
     
 
     

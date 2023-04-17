@@ -159,22 +159,22 @@
                                  />
                         </div>
                         <div class="form-group">
-                            <label>{{ __('messages.i_button') }}</label>
+                            <label>{{ __('messages.i_button') }}:</label>
                             <input type="text" name="ibutton_key" class="form-control form-control-solid" required
                                  />
                         </div>
                         <div class="form-group">
-                            <label>{{ __('messages.driving') }} {{ __('messages.license') }}#</label>
+                            <label>{{ __('messages.driving_license') }}:</label>
                             <input type="text" name="license" class="form-control form-control-solid" required
                                  />
                         </div>
                         <div class="form-group">
-                            <label>{{ __('messages.training') }}&nbsp{{ __('messages.certificate') }}</label>
+                            <label>{{ __('messages.training_certificate') }}:</label>
                             <input type="text" name="training_certificate" class="form-control form-control-solid" required
                                  />
                         </div>
                         <div class="form-group">
-                            <label>{{ __('messages.joining_date') }}</label>
+                            <label>{{ __('messages.joining_date') }}:</label>
                             <input type="date" name="date_of_joining" class="form-control form-control-solid" required
                                  />
                         </div>
@@ -186,7 +186,7 @@
                         <div class="form-group">
                             <label>{{ __('messages.password') }}:</label>
                             <input type="password" minlength="8" name="password"
-                                class="form-control form-control-solid" required placeholder="Enter password" />
+                                class="form-control form-control-solid" required placeholder="{{ __('messages.enter_password')}}" />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.phone') }}:</label>
@@ -196,10 +196,10 @@
                         <div class="form-group">
                             <label>{{ __('messages.address') }}:</label>
                             {{-- <input type="text" name="address" class="form-control form-control-solid" required placeholder="Entere address" /> --}}
-                            <textarea name="address" class="form-control form-control-solid" required placeholder="Enter Address"></textarea>
+                            <textarea name="address" class="form-control form-control-solid" required placeholder="{{ __('messages.enter_address')}}"></textarea>
                         </div>
                         <div class="form-group row">
-                            <label class="col-xl-3 col-lg-3 col-form-label">{{ __('messages.image') }}</label>
+                            <label class="col-xl-3 col-lg-3 col-form-label">{{ __('messages.image') }}:</label>
                             <div class="col-lg-9 col-xl-6">
                                 <div class="image-input image-input-outline" id="kt_profile_avatar"
                                     style="background-image: url({{ asset(auth::user()->image) }})">

@@ -129,28 +129,28 @@
                     @csrf
                     <div class="card-body">
                         <div class="form-group">
-                            <label>{{ __('messages.make') }}</label>
+                            <label>{{ __('messages.make') }}:</label>
                             <input type="text" name="make" class="form-control form-control-solid" required />
                         </div>
                         <div class="form-group">
-                            <label>{{ __('messages.model') }}</label>
+                            <label>{{ __('messages.model') }}:</label>
                             <input type="model" name="model" class="form-control form-control-solid" required />
                         </div>
 
                         <div class="form-group">
-                            <label>{{ __('messages.registration_date') }}</label>
+                            <label>{{ __('messages.Registration_date_forklift') }}:</label>
                             <input type="date" name="reg_date" class="form-control form-control-solid" required />
                         </div>
 
                         <div class="form-group">
-                            <label>{{ __('messages.registration') }}#</label>
+                            <label>{{ __('messages.registration') }}#:</label>
                             <input type="Text" name="reg_no" class="form-control form-control-solid" required />
                         </div>
 
                         <div class="form-group">
                             <label>{{ __('messages.assign_company') }}:</label>
                             <select class="form-control form-control-solid" name="company_id" id="forklift_create">
-                                <option>Not Assigned</option>
+                                <option>{{__('messages.not_assigned')}}</option>
                                 @foreach ($companies as $key => $value)
                                     <option value="{{ $value->id }}">{{ $value->name }}</option>
                                 @endforeach
@@ -160,15 +160,15 @@
                         <div class="form-group">
                             <label>{{ __('messages.assign_warehouse') }}:</label>
                             <select class="form-control form-control-solid" name="warehouse_id" id="warhouse_create">
-                                <option value="">--- Select Company First ---</option>
+                                <option value="">{{__('messages.select_company_first')}}</option>
                             </select>
                         </div>
 
                         <div class="form-group">
-                            <label>{{ __('messages.assign_device') }}</label>
+                            <label>{{ __('messages.assign_device') }}:</label>
 
                             <select class="form-control form-control-solid" name="device_id">
-                                <option>Not Assigned</option>
+                                <option>{{__('messages.not_assigned')}}</option>
                                 @foreach ($devices as $key => $value)
                                     <option value="{{ $value->id }}">{{ $value->name }}</option>
                                 @endforeach
@@ -240,7 +240,7 @@
                         <div class="form-group">
                             <label>{{ __('messages.assign_company') }}:</label>
                             <select class="form-control form-control-solid" name="company_id" id="company_id">
-                                <option>Not Assigned</option>
+                                <option>{{__('messages.not_assigned')}}</option>
                                 @foreach ($companies as $key => $value)
                                     <option value="{{ $value->id }}">{{ $value->name }}</option>
                                 @endforeach
@@ -257,7 +257,7 @@
                             <label>{{ __('messages.assign_device') }}:</label>
 
                             <select class="form-control form-control-solid" id="device_id" name="device_id">
-                                <option value="">Not Assigned</option>
+                                <option value="">{{__('messages.not_assigned')}}</option>
                                 @foreach ($devices as $key => $value)
                                     <option value="{{ $value->id }}">{{ $value->name }}</option>
                                 @endforeach
@@ -267,7 +267,7 @@
                         <div class="form-group">
                             <label>{{ __('messages.operator') }}:</label>
                             <select class="form-control form-control-solid" id="operator_id" name="operator_id">
-                                <option value="">Not Assigned</option>
+                                <option value="">{{__('messages.not_assigned')}}</option>
                                 {{-- @foreach ($drivers as $key => $value)
                                     <option value="{{ $value->id }}">{{ $value->name }}</option>
                                 @endforeach --}}

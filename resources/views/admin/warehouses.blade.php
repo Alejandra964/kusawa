@@ -8,7 +8,7 @@
             <!--begin::Info-->
             <div class="d-flex align-items-center flex-wrap mr-2">
                 <!--begin::Page Title-->
-                <h5 class="text-dark font-weight-bold mt-2 mb-2 mr-5">{{ __('messages.companies') }}</h5>
+                <h5 class="text-dark font-weight-bold mt-2 mb-2 mr-5">{{ __('messages.warehouse_operations') }}</h5>
                 <!--end::Page Title-->
                 <!--begin::Actions-->
                 <div class="subheader-separator subheader-separator-ver mt-2 mb-2 mr-4 bg-gray-200"></div>
@@ -148,7 +148,7 @@
                         <label>{{ __('messages.companies') }}:</label>
                         <select class="form-control form-control-solid" id="selectCompany" name="company_id"
                             required>
-                            <option hidden value="">--Select Company--</option>
+                            <option hidden value="">{{__('messages.select_company_first')}}</option>
                             @foreach ($companies as $key => $value)
                                 <option value="{{ $value->id }}">{{ $value->name }}</option>
                             @endforeach
@@ -156,7 +156,7 @@
                         <div class="form-group">
                             <label>{{ __('messages.warehouse_name') }}:</label>
                             <input type="text" name="name" id="warehouseName"
-                                class="form-control form-control-solid" required placeholder="Enter full name" />
+                                class="form-control form-control-solid" required placeholder="{{__('messages.enter')}} {{__('messages.full_name')}}" />
                         </div>
 
                         <div class="form-group">
@@ -297,7 +297,7 @@
             url: "{{ url('admin/get/warehouse') }}" + "/" + warehouse_id,
             method: "GET",
             beforeSend: function() {
-                $("#warehouseAddModalLabel").html("Edit Warehouse")
+                $("#warehouseAddModalLabel").html("{{__('messages.edit_warehouse')}}")
                 $("#addForm").attr('action', "{{ url('/admin/update/warehouse') }}")
                 $("#warehouseAddModal").modal('show');
             },
