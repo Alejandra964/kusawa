@@ -13,6 +13,7 @@ use App\Http\Controllers\User\UserController;
 use App\Http\Controllers\User\WarehouseController as UserWarehouseController;
 use App\Http\Controllers\User\ForkliftController as UserForkliftsController;
 use App\Http\Controllers\User\InspectionController as UserInspectionController;
+use App\Http\Controllers\User\MaintenanceController as UserMaintenanceController;
 use App\Http\Controllers\User\ReportsController as UserReportsController;
 
 /*
@@ -142,8 +143,23 @@ Route::group(['middleware' => ['userauth']], function () {
   Route::get('operational/maintainence', [UserReportsController::class, 'maintenance']);
   Route::get('operational/productivity', [UserReportsController::class, 'productivity']);
   Route::get('operational/security', [UserReportsController::class, 'security']);
+  Route::get('documents/forklifts', [UserReportsController::class, 'forklift']);
+  Route::get('documents/operator', [UserReportsController::class, 'operator']);
+  Route::get('scoring/operator', [UserReportsController::class, 'operator_scoring']);
+  Route::get('scoring/forklifts', [UserReportsController::class, 'forklift_scoring']);
+  
+  Route::get('get/device/path', [UserReportsController::class, 'getDevicePath']);
+  Route::get('get/device/path/ignition', [UserReportsController::class, 'getDevicePathIgnition']);
 
 
+  //Maintenance
+  Route::get('/maintenance', [UserMaintenanceController::class, 'index']);
+  Route::post('/create/maintenance', [UserMaintenanceController::class, 'create']);
+  Route::get('/get/maintenance/{id}', [UserMaintenanceController::class, 'get']);
+  Route::post('/update/maintenance', [UserMaintenanceController::class, 'update']);
+  Route::post('/update/maintenance/status', [UserMaintenanceController::class, 'updateStatus']);
+  Route::get('/delete/maintenance/{id}', [UserMaintenanceController::class, 'delete']);
+ 
   Route::post('get/alarms', [UserReportsController::class, 'getAlarms']);
   Route::post('get/maintenance/alarms', [UserReportsController::class, 'maintenanceAlarms']);
   

@@ -9,6 +9,7 @@ use DateTimeZone;
 use DateTime;
 use stdClass;
 use Config;
+use Dflydev\DotAccessData\Data;
 
 class TcDeviceService
 {
@@ -68,10 +69,57 @@ class TcDeviceService
     public function positions()
     {
         $sessionId = session('cookie');
-        $tc_device = new stdClass();
+        // $tc_device = new stdClass();
         $data =  self::curl('/api/positions', 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
         // dd($data);
         return json_decode($data->response);
+    }
+
+    public function devicePosition($device)
+    {
+        $sessionId = session('cookie');
+        // $tc_device = new stdClass();
+        $data =  self::curl('/api/positions?' . $device, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
+        // dd($data);
+        return json_decode($data->response);
+    }
+    public function devicePositions($device,$from, $to)
+    {
+        $sessionId = session('cookie');
+        // $tc_device = new stdClass();
+        $data = $device . '&from=' . $from . '&to=' . $to;
+
+        $data =  self::curl('/api/positions?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
+        $data = json_decode($data->response);
+        $latlongs =[];
+        foreach($data as $value){
+            array_push($latlongs, [$value->latitude, $value->longitude]);
+        }
+        // dd($latlongs);
+        return $latlongs;
+    }
+    public function getDevicePathIgnition($device,$from, $to)
+    {
+        $sessionId = session('cookie');
+        // $tc_device = new stdClass();
+        $data = $device . '&from=' . $from . '&to=' . $to . "&type=ignitionOn";
+        $events = static::curl('/api/reports/events?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
+        $events = json_decode($events->response);
+        $latlongs =[];
+        if(count($events) == 0 ){
+            return $latlongs;
+        }        
+        $from_date = date('Y-m-d', strtotime($events[count($events) -1]->eventTime));
+        $to_date = date('Y-m-d', strtotime('now'));
+        $from = $from_date . 'T00:00:00Z';
+        $to = $to_date . 'T23:59:59Z';
+        $data = $device . '&from=' . $from . '&to=' . $to ;
+        $data =  self::curl('/api/positions?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
+        $data = json_decode($data->response) ;
+        foreach($data as $key => $value){
+            array_push($latlongs, [$value->latitude, $value->longitude]);
+        }
+        return $latlongs;
     }
 
     public function alarms($device_ids, $from, $to)

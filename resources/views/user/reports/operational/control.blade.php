@@ -38,6 +38,11 @@
     <!--end::Layout Themes-->
     <link rel="shortcut icon" href="{{ asset('/assets/media/logos/geoliftec-logo.png') }}" />
 
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
+
+
 
 </head>
 <div class="sec-header">
@@ -51,8 +56,8 @@
                 <ul class="nav">
 
                     <li class="nav-item dropdown">
-                        <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#" role="button"
-                            aria-haspopup="true" aria-expanded="false">
+                        <a class="nav-link h-100 dropdown-toggle active" data-toggle="dropdown" href="#"
+                            role="button" aria-haspopup="true" aria-expanded="false">
                             {{ __('messages.operational') }}
                         </a>
                         <div class="dropdown-menu">
@@ -421,8 +426,8 @@
                         </div>
                         <div id="kt_card_widget_13_chart" class="row p-6">
                             <div class="col-12 p-1">
-                                <a href=""><svg width="18" height="18" viewBox="0 0 18 18"
-                                        fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <a href="javascript:void(0);" id="show-route"><svg width="18" height="18"
+                                        viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <mask id="mask0_35_74" style="mask-type:luminance" maskUnits="userSpaceOnUse"
                                             x="13" y="0" width="5" height="6">
                                             <path d="M13.5288 0H17.5134V5.79645H13.5288V0Z" fill="white" />
@@ -473,15 +478,15 @@
                                     <div class="col-5">
                                         <div class="mb-3">
                                             <label for="start-date" class="form-label">From Date</label>
-                                            <input type="date" class="form-control" id="start-date" value="{{date('Y-m-d',strtotime('now'))}}"
-                                                name="start_date">
+                                            <input type="date" class="form-control" id="start-date"
+                                                value="{{ date('Y-m-d', strtotime('now')) }}" name="start_date">
                                         </div>
                                     </div>
                                     <div class="col-5">
                                         <div class="mb-3">
                                             <label for="end-date" class="form-label">To Date</label>
-                                            <input type="date" class="form-control" id="end-date" value="{{date('Y-m-d',strtotime('now'))}}"
-                                                name="end_date">
+                                            <input type="date" class="form-control" id="end-date"
+                                                value="{{ date('Y-m-d', strtotime('now')) }}" name="end_date">
                                         </div>
                                     </div>
                                     <button id="date_navigate" class="btn btn-primary"
@@ -1173,7 +1178,9 @@
                                             <td>{{ $value->position->address != null ? $value->position->address : '-' }}
                                             </td>
                                             <td>{{ date('d-m-Y H:i:s', strtotime($value->position->serverTime)) }}</td>
-                                            <td> <img src="{{ asset('assets/media/icons/path.png') }}"
+                                            <td deviceId="{{ $value->position->deviceId }}" class="show-path"
+                                                onclick="buttonFunction(event,{{ $value->position->deviceId }})">
+                                                <img src="{{ asset('assets/media/icons/path.png') }}"
                                                     height="30" width="40" alt="Black and White Path Icon">
                                             </td>
                                             <td>{{ $value->forklift->warehouse != null ? $value->forklift->warehouse->geofence_id : 'Not Assigned' }}
@@ -1200,9 +1207,27 @@
 
     </div>
 </div>
+<div class="modal fade" id="mapModal" tabindex="-1" role="dialog" aria-labelledby="mapModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="mapModalLabel">Path since ignition on</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <i aria-hidden="true" class="ki ki-close"></i>
+                </button>
+            </div>
+            <div class="modal-body">
 
+                <div id="map" style="height: 470px;"></div>
+
+            </div>
+        </div>
+    </div>
+</div>
 <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>
-
+<script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 
 {{-- <script src="https://cdn.datatables.net/1.13.1/js/jquery.dataTables.min.js"></script>
 <script src="https://cdn.datatables.net/buttons/1.0.3/js/dataTables.buttons.min.js"></script>
@@ -1215,78 +1240,52 @@
 <script type="text/javascript" language="javascript" src="https://cdn.datatables.net/buttons/1.4.1/js/buttons.print.min.js"></script> --}}
 
 <script>
-    // var table = $('#forklift_table').DataTable({
-    //         "serverSide": false,
-    //         "responsive": true,
-    //         "rowReorder": true,
-    //         "autoWidth": true,
-    //         ajax: {
-    //             url: "{{ url('/operational/control') }}" ,
-    //             type: "GET",
-    //             dataType: "json",
-    //             //  success:function(){alert('hello');}
-    //         },
-    //         dom: 'Blfrtip',
-    //         buttons: [
-    //             'copy', 'csv', 'excel', 'pdf', 'print'
-    //         ],
-    //         // columns: [
-    //         //     {
-    //         //         "title": "#",
-    //         //         render: function (data, type, row, meta) {
-    //         //             return meta.row + meta.settings._iDisplayStart + 1;
-    //         //         }
-    //         //     },
-    //         //     {
-    //         //         data: 'duration',
-    //         //         title: 'Geofence Name',
-    //         //         render: function(data, type, row) {
-    //         //             return row.geofence.name;
-    //         //         }
+    var leaflet = L.map('map', {
+        center: [45.521743896993634, -74.18518066406251],
+        zoom: 9,
+        fullscreenControl: true,
+    })
 
-    //         //     },
-    //         //     {
-    //         //         data: 'enter_time',
-    //         //         title: 'Enter time'
-    //         //     },
-    //         //     {
-    //         //         data: 'exit_time',
-    //         //         title: 'Exit time',
-    //         //     },
-    //         //     {
-    //         //         data: 'duration',
-    //         //         title: 'Duration'
-    //         //     },
-    //         //     {
-    //         //         data: 'moving_time',
-    //         //         title: 'Moving Time',
-    //         //         render: function(data, type, row) {
-    //         //             var html = '<div class="text-nowrap align-middle">'+
-    //         //                 '<span class="text-succcess">' + row.moving_time + '</span>';
-    //         //             return html;
-    //         //         }
-    //         //     },
-    //         //     {
-    //         //         data: 'stop_time',
-    //         //         title: 'Stop time',
-    //         //         render: function(data, type, row) {
-    //         //             var html = '<div class="text-nowrap align-middle">'+
-    //         //                 '<span class="text-danger">' + row.stop_time + '</span>';
-    //         //             return html;
-    //         //         }
-    //         //     },
-    //         //     {
-    //         //         data: 'idle_time',
-    //         //         title: 'Idle time',
-    //         //         render: function(data, type, row) {
-    //         //             var html = '<div class="text-nowrap align-middle">'+
-    //         //                 '<span class="text-warning">' + row.idle_time + '</span>';
-    //         //             return html;
-    //         //         }
-    //         //     },
-    //         // ]
-    //     });
+    var leafletTitleLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    }).addTo(leaflet);
+    var Stadia_AlidadeSmoothDark = L.tileLayer(
+        'https://tiles.stadiamaps.com/tiles/alidade_smooth_dark/{z}/{x}/{y}{r}.png?api_key=d289f31a-a71d-4025-9b8d-c4716090f011', {
+            // 'Stadia-Auth':'d289f31a-a71d-4025-9b8d-c4716090f011',
+            attribution: '© <a href="https://stadiamaps.com/">Stadia Maps</a>, © <a href="https://openmaptiles.org/">OpenMapTiles</a> © <a href="http://openstreetmap.org">OpenStreetMap</a> contributors'
+        });
+    var osm = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"),
+        mqi = L.tileLayer("https://{s}.mqcdn.com/tiles/1.0.0/sat/{z}/{x}/{y}.png", {
+            subdomains: ['otile1', 'otile2', 'otile3', 'otile4']
+        });
 
+
+
+    var googleStreets = L.tileLayer('https://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+        maxZoom: 20,
+        subdomains: ['mt0', 'mt1', 'mt2', 'mt3']
+    });
+    // set custom SVG icon marker
+    var googleHybrid = L.tileLayer('https://{s}.google.com/vt/lyrs=s,h&x={x}&y={y}&z={z}', {
+        maxZoom: 20,
+        subdomains: ['mt0', 'mt1', 'mt2', 'mt3']
+    });
+    var googleSat = L.tileLayer('https://{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', {
+        maxZoom: 20,
+        subdomains: ['mt0', 'mt1', 'mt2', 'mt3']
+    });
+    var googleTerrain = L.tileLayer('https://{s}.google.com/vt/lyrs=p&x={x}&y={y}&z={z}', {
+        maxZoom: 20,
+        subdomains: ['mt0', 'mt1', 'mt2', 'mt3']
+    });
+    var baseMaps = {
+        "Street View": googleStreets,
+        "Open Hybrid View": googleHybrid,
+        "Google View": googleSat,
+        "Terrain View": googleTerrain,
+        "Dark Mode": Stadia_AlidadeSmoothDark
+    };
+    L.control.layers(baseMaps).addTo(leaflet);
 
     var showDateSelectorsBtn = document.getElementById('show-date-selectors-btn');
     var dateSelectors = document.getElementById('date-selectors');
@@ -1297,11 +1296,11 @@
 
     $(document).on('ready', function() {
 
-    $("#reports_menu").addClass("menu-item-active");
+        $("#reports_menu").addClass("menu-item-active");
 
         const firstForklift = document.querySelector('.forklifts:first-child');
         if (firstForklift) {
-        firstForklift.click();
+            firstForklift.click();
         }
 
         const headerCells = document.querySelectorAll('info-table-header');
@@ -1317,6 +1316,90 @@
     });
 
 
+    function refreshMap() {
+        setTimeout(function() {
+            leaflet.eachLayer(function(layer) {
+                leaflet.removeLayer(layer);
+            });
+            leafletTitleLayer.addTo(leaflet);
+            leaflet.invalidateSize();
+        }, 500);
+    }
+
+    function buttonFunction(event, id) {
+        event.stopPropagation();
+        $("#mapModal").modal("show");
+        refreshMap()
+        getPathSinceIgnition(id)
+
+    }
+
+    function getPathSinceIgnition(device) {
+        $.ajax({
+            url: '/get/device/path/ignition',
+            method: 'GET',
+            data: {
+                device
+            },
+            success: function(response) {
+                if (response.length == 0) {
+                    toastr.error('No data found!');
+
+                } else {
+                    const polyline = L.polyline(response, {
+                        color: 'red'
+                    }).addTo(leaflet);
+                    const startLatLng = response[0];
+                    const startMarker = L.marker(startLatLng).addTo(leaflet);
+                    startMarker.bindPopup('Ignition On').openPopup();
+                    leaflet.fitBounds(polyline.getBounds());
+                    toastr.success('Polyline drawn successfully!');
+
+                }
+            },
+            error: function(error) {
+                console.error(error);
+            }
+        });
+    }
+
+    function getPath(device, from, to) {
+        $.ajax({
+            url: '/get/device/path',
+            method: 'GET',
+            data: {
+                device,
+                from,
+                to
+            },
+            success: function(response) {
+                if (response.length == 0) {
+                    toastr.error('No data found!');
+
+                } else {
+                    const polyline = L.polyline(response, {
+                        color: 'red'
+                    }).addTo(leaflet);
+                    const startLatLng = response[0];
+                    const startMarker = L.marker(startLatLng).addTo(leaflet);
+                    startMarker.bindPopup('Start').openPopup();
+                    leaflet.fitBounds(polyline.getBounds());
+                    toastr.success('Polyline drawn successfully!');
+
+                }
+            },
+            error: function(error) {
+                console.error(error);
+            }
+        });
+    }
+
+    $("#show-route").on('click', function() {
+        let device = $("#tc_device_id").val()
+        $("#mapModal").modal("show");
+        refreshMap()
+        getPath(device, $("#start-date").val(), $("#end-date").val())
+    });
     $(".info-table-header").on('click', function() {
         $(".info-table-header").not(this).removeClass("active");
         $(this).addClass('active');
@@ -1335,6 +1418,8 @@
                 var today = new Date();
                 var starting_date = today.toLocaleDateString();
                 var ending_date = today.toLocaleDateString();
+                $("#start-date").val(today.toISOString().slice(0, 10))
+                $("#end-date").val(today.toISOString().slice(0, 10))
                 break;
             case "Yesterday":
                 type = 'Yesterday';
@@ -1343,6 +1428,8 @@
                 yesterday.setDate(today.getDate() - 1);
                 var starting_date = yesterday.toLocaleDateString();
                 var ending_date = yesterday.toLocaleDateString();
+                $("#start-date").val(yesterday.toISOString().slice(0, 10))
+                $("#end-date").val(yesterday.toISOString().slice(0, 10))
                 break;
             case "Week":
                 type = 'Week';
@@ -1351,6 +1438,8 @@
                 week_ago.setDate(today.getDate() - 7);
                 var starting_date = week_ago.toLocaleDateString();
                 var ending_date = today.toLocaleDateString();
+                $("#start-date").val(week_ago.toISOString().slice(0, 10))
+                $("#end-date").val(today.toISOString().slice(0, 10))
                 break;
             case "Month":
                 type = 'Month';
@@ -1359,6 +1448,8 @@
                 month_ago.setDate(today.getDate() - 30);
                 var starting_date = month_ago.toLocaleDateString();
                 var ending_date = today.toLocaleDateString();
+                $("#start-date").val(month_ago.toISOString().slice(0, 10))
+                $("#end-date").val(today.toISOString().slice(0, 10))
                 break;
         }
         var date_range = starting_date + ' - ' + ending_date;
@@ -1367,9 +1458,9 @@
         // Set the date range in the time cell
         $('td[colspan="4"]').text(date_range);
     });
-    
+
     $("#date_navigate").on('click', function() {
-        ajaxCall($("#start-date").val() ,$("#end-date").val());
+        ajaxCall($("#start-date").val(), $("#end-date").val());
         // ajaxCall( ) 
     });
 
@@ -1385,7 +1476,7 @@
                 deviceId: $("#tc_device_id").val(),
                 // type: type,
                 from: from,
-                to:to
+                to: to
             },
             success: function(response) {
                 // Do something with the response

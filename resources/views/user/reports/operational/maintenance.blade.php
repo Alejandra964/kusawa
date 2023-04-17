@@ -38,33 +38,6 @@
     <!--end::Layout Themes-->
     <link rel="shortcut icon" href="{{ asset('/assets/media/logos/geoliftec-logo.png') }}" />
 
-    <style>
-        
-        .progress{
-  position: relative;
-  margin: 4px;
-  float:left;
-  text-align: center;
-}
-.barOverflow{ /* Wraps the rotating .bar */
-  position: relative;
-  overflow: hidden; /* Comment this line to understand the trick */
-  width: 90px; height: 45px; /* Half circle (overflow) */
-  margin-bottom: -14px; /* bring the numbers up */
-}
-.bar{
-  position: absolute;
-  top: 0; left: 0;
-  width: 90px; height: 90px; /* full circle! */
-  border-radius: 50%;
-  box-sizing: border-box;
-  border: 5px solid #eee;     /* half gray, */
-  border-bottom-color: #0bf;  /* half azure */
-  border-right-color: #0bf;
-}
-
-    </style>
-
 </head>
 <div class="sec-header">
     <!--begin::Container-->
@@ -77,7 +50,7 @@
                 <ul class="nav">
 
                     <li class="nav-item dropdown">
-                        <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#" role="button"
+                        <a class="nav-link h-100 dropdown-toggle active" data-toggle="dropdown" href="#" role="button"
                             aria-haspopup="true" aria-expanded="false">
                             {{ __('messages.operational') }}
                         </a>
@@ -302,7 +275,7 @@
                                         </div>
                                         <span>56.5</span>%
                                       </div> --}}
-                                      
+
                                     <span id="fork_temperature"> 0</span>
                                 </span>
                             </div>
@@ -315,18 +288,18 @@
                                         </div>
                                         <span>56.5</span>%
                                       </div> --}}
-                                      
+
                                     <span id="fork_oil"> 0</span>
                                 </span>
                             </div>
                             <div class="col-lg-4 three-tabs spanflx p-0 ">
                                 <p class="fw-600">Oil Pressure Transmission</p>
                                 <span class="text-muted">
-                                  
+
                                     <span id="fork_transmission"> 0</span>
                                 </span>
                             </div>
-                            
+
                         </div>
                         <div id="kt_card_widget_13_chart" class="row p-6">
                             <div class="col-lg-4 three-tabs spanflx p-0 ">
@@ -347,30 +320,30 @@
                         </div>
                         <hr>
                         <div id="kt_card_widget_13_chart" class="row p-6">
-                          <div class="col-md-6 text-center" style="border-right: 3px solid #b7b6b6;" >
-                              <div class="col-lg-12 three-tabs spanflx p-0 ">
-                                  <p class="fw-600">Preventive Maintenance</p>
-                                  <span class="text-muted justify-content-center">
-                                      <span id="odometer"> 0</span></span>
-                              </div>
-                              <div class="col-lg-12 three-tabs spanflx p-0 ">
-                                  <p class="fw-600">Update Odometer</p>
-                                  <span class="text-muted justify-content-center">
-                                      <span id="odometer"> 0</span></span>
-                              </div>
-
-                          </div>
-                          <div class="col-md-6">
-                            <div class="col-lg-12 three-tabs">
-                                <button class="btn btn-success my-1" type="button">Activate Cutting</button>
+                            <div class="col-md-6 text-center" style="border-right: 3px solid #b7b6b6;">
+                                <div class="col-lg-12 three-tabs spanflx p-0 ">
+                                    <p class="fw-600">Preventive Maintenance</p>
+                                    <span class="text-muted justify-content-center">
+                                        <span id="odometer"> 0</span></span>
+                                </div>
+                                <div class="col-lg-12 three-tabs spanflx p-0 ">
+                                    <p class="fw-600">Update Odometer</p>
+                                    <span class="text-muted justify-content-center">
+                                        <span id="odometer"> 0</span></span>
+                                </div>
 
                             </div>
-                            <div class="col-lg-12 three-tabs">
-                                <button class="btn btn-danger my-1" type="button">Disable Cutting</button>
+                            <div class="col-md-6">
+                                <div class="col-lg-12 three-tabs">
+                                    <button class="btn btn-success my-1" type="button">Activate Cutting</button>
+
+                                </div>
+                                <div class="col-lg-12 three-tabs">
+                                    <button class="btn btn-danger my-1" type="button">Disable Cutting</button>
+
+                                </div>
 
                             </div>
-
-                        </div>
                         </div>
                     </div>
                 </div>
@@ -1023,7 +996,7 @@
     //     });
 
 
-   
+
     $(document).on('ready', function() {
 
         $("#reports_menu").addClass("menu-item-active");
@@ -1118,11 +1091,11 @@
             },
             success: function(response) {
                 // Do something with the response
-                if(response.length > 0  ){
+                if (response.length > 0) {
                     $("#fork_temperature").html(response[0].temperature);
                     $("#fork_oil").html(response[0].oil);
                     $("#fork_transmission").html(response[0].transmission);
-                }else{
+                } else {
                     $("#fork_temperature").html(0);
                     $("#fork_oil").html(0);
                     $("#fork_transmission").html(0);

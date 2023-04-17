@@ -51,7 +51,7 @@
                 <ul class="nav">
 
                     <li class="nav-item dropdown">
-                        <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#" role="button"
+                        <a class="nav-link h-100 dropdown-toggle active" data-toggle="dropdown" href="#" role="button"
                             aria-haspopup="true" aria-expanded="false">
                             {{ __('messages.operational') }}
                         </a>
