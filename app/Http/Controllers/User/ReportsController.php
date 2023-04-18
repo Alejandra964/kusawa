@@ -5,6 +5,7 @@ namespace App\Http\Controllers\User;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Forklift;
+use App\Models\Maintenance;
 use App\Models\User;
 use App\Services\TcDeviceService;
 use stdClass;
@@ -119,7 +120,8 @@ class ReportsController extends Controller
 
     public function maintenance(Request $request)
     {
-        $forklift  = Forklift::where('id', '>', 0)->with('device', 'company', 'warehouse', 'operator')->withCount('total_inspections', 'observed_inspections')->get();
+        $forklift  = Forklift::where('id', '>', 0)->with('device', 'pending_maintenance' ,'company', 'warehouse', 'operator')->withCount('total_inspections', 'observed_inspections','preventive')->get();
+        // dd($forklift);
         $device_ids = '';
         $data =  $this->TcDeviceService->positions();
         $response = [];
@@ -179,7 +181,8 @@ class ReportsController extends Controller
         $from = $from_date . 'T00:00:00Z';
         $to = $to_date . 'T23:59:59Z';
         $data =  $this->TcDeviceService->alarms("deviceId=" . $request->deviceId, $from, $to);
-      
+        
+        $data[0]['maintenance'] = Maintenance::where('preventive',1)->where('status',1)->where('maintenance_at','>=',$from_date)->where('maintenance_at','<=',$to_date)->count();
         // dd($data);
        
         return $data;
@@ -245,7 +248,7 @@ class ReportsController extends Controller
     public function security(Request $request)
     {
         // if ($request->ajax()) {
-        $forklift  = Forklift::where('id', '>', 0)->with('device', 'company', 'warehouse', 'operator')->get();
+        $forklift  = Forklift::where('id', '>', 0)->with('device', 'company', 'warehouse', 'operator','daily_checklist','pending_maintenance')->get();
         $device_ids = '';
         $data =  $this->TcDeviceService->positions();
         $response = [];

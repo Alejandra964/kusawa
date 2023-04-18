@@ -95,8 +95,8 @@ class MaintenanceController extends Controller
             $data->hours = $request->hours;
             $data->odometer = null;
         }else{
-            $data->days = null;
-            $data->hours = null;
+            $data->days = 0;
+            $data->hours = 0;
             $data->odometer = $request->odometer;
         }
         if ($data->save()) {

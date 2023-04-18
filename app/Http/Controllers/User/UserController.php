@@ -162,6 +162,15 @@ class UserController extends Controller
             }else {
                 $user->image = 'default.jpg';
             }
+            if ($request->file('license_image')) {
+                $image = time() . '' . rand(10, 10000) . '.' . $request->file('license_image')->getClientOriginalExtension();
+                $request->license_image->move(public_path('assets/media/user-profile-images'), $image);
+                $user->license_image = $image;
+            }  if ($request->file('id_card')) {
+                $image = time() . '' . rand(10, 10000) . '.' . $request->file('id_card')->getClientOriginalExtension();
+                $request->id_card->move(public_path('assets/media/user-profile-images'), $image);
+                $user->id_card = $image;
+            }
             $user->company_id = Auth::user()->company_id;
             if ($user->save()) {
                 return redirect()->back()->with('success', 'User created successfully.');
@@ -192,6 +201,15 @@ class UserController extends Controller
             $image = time() . '' . rand(10, 10000) . '.' . $request->file('profile_avatar')->getClientOriginalExtension();
             $request->profile_avatar->move(public_path('assets/media/user-profile-images'), $image);
             $user->image = $image;
+        }
+        if ($request->file('license_image')) {
+            $image = time() . '' . rand(10, 10000) . '.' . $request->file('license_image')->getClientOriginalExtension();
+            $request->license_image->move(public_path('assets/media/user-profile-images'), $image);
+            $user->license_image = $image;
+        }  if ($request->file('id_card')) {
+            $image = time() . '' . rand(10, 10000) . '.' . $request->file('id_card')->getClientOriginalExtension();
+            $request->id_card->move(public_path('assets/media/user-profile-images'), $image);
+            $user->id_card = $image;
         }
 
         if ($user->save()) {
