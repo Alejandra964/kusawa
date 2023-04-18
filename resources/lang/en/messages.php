@@ -9,7 +9,7 @@ return [
     'companies'=>'Companies',
     'users'=>'Users',
     'tracking_device'=>'Tracking Device',
-    'warehouse'=>'Warehouse',
+    'warehouse_operations'=>'Warehouse',
     'forklifts'=>'Forklifts',
     'register_company'=>'Register Company',
     'total_companies'=>'Total Companies',
@@ -174,25 +174,84 @@ return [
     'not_assigned'=>'Not assigned',
     'select_company_first'=>'-- Select Company First --',
     'edit_warehouse'=>'Edit Warehouse',
+    //user->reports
+    'productivity'=>'Productivity', 
+    'odometer'=>'Odometer',
+    'hr_main'=>'Hrs to next Maintenance',
+    'scheduled_hrs'=>'Scheduled Hrs',
+    'preventive_maintenance'=>'Preventive Maintenance',
+    'update_odometer'=>'Update Odometer',
+    'activate_cutting'=>'Activate Cutting',
+    'disable_cutting'=>'Disable Cutting',
+    'temperature'=>'Temperature',
+    'Oil_pressure'=>'Oil Pressure',
+    'transmission_oil'=>'Transmission Oil',
+    'checklist'=>'Checklist',
+    'checklists_comments'=>'Checklists no comments',
+    'observed_checklist'=>'Observed Checklist',
+    'commulative_hours'=>'Commulative Hours',
+    'remaining_hours'=>'Remaining Hours',
+
+    'usage'=>'Usage',
+    'driving_productivity'=>'Driving Productivity',
+    'availability'=>'Availability',
+    'loadcontrol'=>'Load Control',
+    'idling'=>'Idling',
+    'ignition_productivity'=>'Ignition Productivity',
+    'productivity_driving'=>'Productivity Driving',
+    'productivity_load'=>'Productivity Load',
+
+    'seat_belt'=>'Seat belt',
+    'checklist_configured'=>'Checklist configured',
+    'checklist_registration'=>'Checklist Registration',
+    'checlist_configure'=>'Checklist not configured',
+    'restriction'=>'Does not use restriction',
+    'start_checklist'=>'Start Checklist',
+    'disable_checklist'=>'Disable checklist',
+    'disable_restriction'=>'Disable restriction',
+    'enable_restriction'=>'Enable restriction',
+    'security_elements'=>'Security Elements',
+    'daily_checklist'=>'Daily Checklist',
+    'items_without_problem'=>'Items Without Problem',
+    'items_with_problem'=>'Items with problem',
+    'hrs_remaining_maintenance'=>'Hrs Remaining Maintenance',
+
+    'number_of_faults'=>'Number of Faults',
+    'proper_maintenance'=>' Proper Maintenance',
+    'gas_emission_certificate'=>'Gas Emission Certificate',
+    'certificate_of_ability'=>'Certificate of Ability',
+
+    'status_of_assets'=>'Status of l Assets',
+    'owned'=>'Owned',
+    'state_of_vehicle'=>'State of Vehicle',
+    'active'=>'Active',
+    'gas_emission_certificate'=>'Gas Emission Certificate',
+    'current'=>'CURRENT',
+    'certificate_of_capacity'=>'Certificate of Capacity',
+    'expired'=>'EXPIRED',
+    'certification'=>'Certification',
+    'certification_status'=>'Certification status',
+    'last_renewal_date'=>'Last Renewal Date',
+    'duration'=>'Duration',
+    'expiration_date'=>' Expiration Date',
     
-
+    'operator_name'=>'Operator Name',
+    'id'=>'ID',
+    'cell_phone'=>'Cell phone',
+    'key_id_button'=>'Key ID button',
+    'driver_license'=>'Driver License',
+    'plant_where_you_work'=>'Plant where you work',
+    'Date_of_entry_to_work_with_the_company'=>'Date of entry to
+    work with the
+    company',
+    'id_button'=>'ID button',
+    'documentation'=>'Documentation',
     
-
-    
-
-
-
-
-
-
-
-
-    
-    
-
-    
-
-    
+    'speeding'=>'speeding',
+    'sudden_braking'=>'Sudden braking',
+    'daily_checklist'=>'Daily Checklist',
+    'documentation_up_to_date'=>'Documentation up to date',
+    'no'=>'No',
 
 ];
 ?>

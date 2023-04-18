@@ -173,14 +173,84 @@ return [
     'not_assigned'=>'Sin Asignar',
     'select_company_first'=>'-- Seleccionar Primero Empresa --',
     'edit_warehouse'=>'Editar Área de Trabajo',
+    //user->reports
+    'productivity'=>'Productivity', 
+    'odometer'=>'Cuentakilómetros',
+    'hr_main'=>'Horas hasta el próximo mantenimiento',
+    'scheduled_hrs'=>'Horas programadas',
+    'preventive_maintenance'=>'Preventive Maintenance',
+    'update_odometer'=>'Actualizar cuentakilómetros',
+    'activate_cutting'=>'Activar corte',
+    'disable_cutting'=>'Deshabilitar corte',
+    'temperature'=>'Temperatura',
+    'Oil_pressure'=>'Presión del aceite',
+    'transmission_oil'=>'Transmission Oil',
+    'checklist'=>'Lista de Verificación',
+    'checklists_comments'=>'Listas de verificación sin comentarios',
+    'observed_checklist'=>'Lista de verificación observada',
+    'commulative_hours'=>'Horas acumulativas',
+    'remaining_hours'=>'Horas restantes',
+
+    'usage'=>'Uso',
+    'driving_productivity'=>'Impulsando la productividad',
+    'availability'=>'Disponibilidad',
+    'loadcontrol'=>'Control de carga',
+    'idling'=>'De marcha en vacío',
+    'ignition_productivity'=>'Productividad de encendido',
+    'productivity_driving'=>'Impulso de la productividad',
+    'productivity_load'=>'Carga de productividad',
+
+    'seat_belt'=>'Cinturón de seguridad',
+    'checklist_configured'=>'Lista de verificación configurada',
+    'checklist_registration'=>'Registro de lista de verificación',
+    'checlist_configure'=>'Lista de verificación no configurada',
+    'restriction'=>'No usa restricción',
+    'start_checklist'=>'Lista de verificación de inicio',
+    'disable_checklist'=>'Deshabilitar lista de verificación',
+    'disable_restriction'=>'Deshabilitar restricción',
+    'enable_restriction'=>'Habilitar restricción',
+    'security_elements'=>'Elementos de seguridad',
+    'daily_checklist'=>'Lista de verificación diaria',
+    'items_without_problem'=>'Artículos sin problema',
+    'items_with_problem'=>'Artículos con problema',
+    'hrs_remaining_maintenance'=>'Horas restantes de mantenimiento',
+
+    'number_of_faults'=>'Número de fallas',
+    'proper_maintenance'=>'Mantenimiento adecuado',
+    'gas_emission_certificate'=>'Certificado de emisión de gases',
+    'certificate_of_ability'=>'Certificado de Habilidad',
     
+    'status_of_assets'=>'Estado de l Activos',
+    'owned'=>'propiedad',
+    'state_of_vehicle'=>'Estado del vehículo',
+    'active'=>'Activa',
+    'gas_emission_certificate'=>'Certificado de emisión de gases',
+    'current'=>'ACTUAL',
+    'certificate_of_capacity'=>'Certificado de Capacidad',
+    'expired'=>'VENCIÓ',
+    'certification'=>'Certificación',
+    'certification_status'=>'Estado de certificación',
+    'last_renewal_date'=>'Última fecha de renovación',
+    'duration'=>'Duración',
+    'expiration_date'=>' Fecha de caducidad',
 
+    'operator_name'=>'Nombre del operador',
+    'id'=>'ID',
+    'cell_phone'=>'Teléfono móvil',
+    'key_id_button'=>'Botón de identificación de clave',
+    'driver_license'=>'Licencia de conducir',
+    'plant_where_you_work'=>'Planta donde trabajas',
+    'Date_of_entry_to_work_with_the_company'=>'Fecha de entrada a
+    trabajar con el
+    compañía',
+    'id_button'=>'botón de identificación',
+    'documentation'=>'Documentación',
 
-
-
-    
-
-
+    'speeding'=>'exceso de velocidad',
+    'sudden_braking'=>'frenado repentino',
+    'daily_checklist'=>'Lista de verificación diaria',
+    'documentation_up_to_date'=>'Documentación al día',
+    'no'=>'No',
 
 ];
 ?>
