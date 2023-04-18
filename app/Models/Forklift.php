@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\DB;
 
 
 class Forklift extends Model
@@ -31,6 +32,11 @@ class Forklift extends Model
         return $this->belongsTo(Warehouse::class);
     }
 
+    public function daily_checklist()
+    {
+        return $this->hasOne(ForkliftInspection::class)->where('custom',null)->where('created_at','>=',date('Y-m-d',strtotime('now')));
+    }
+
     public function inspections()
     {
         return $this->hasOne(ForkliftInspection::class);
@@ -43,7 +49,53 @@ class Forklift extends Model
 
     public function observed_inspections()
     {
-        return $this->hasMany(ForkliftInspection::class)->where('forks', '!=', null);
+        return $this->hasMany(ForkliftInspection::class, 'forklift_id')
+            ->where(function ($query) {
+                $query->where('radiator_level', 'Bad')
+                    ->orWhere('engine_oil', 'Bad')
+                    ->orWhere('hydraulic_oil', 'Bad')
+                    ->orWhere('brake_fluid', 'Bad')
+                    ->orWhere('battery_electrolyte', 'Bad')
+                    ->orWhere('fuel', 'Bad')
+                    ->orWhere('Leaks', 'Bad')
+                    ->orWhere('mast_chains', 'Bad')
+                    ->orWhere('hydraulic_drive', 'Bad')
+                    ->orWhere('hydraulic_hoses', 'Bad')
+                    ->orWhere('mirrors', 'Bad')
+                    ->orWhere('pedals', 'Bad')
+                    ->orWhere('tires', 'Bad')
+                    ->orWhere('forks', 'Bad')
+                    ->orWhere('retro_horn', 'Bad')
+                    ->orWhere('flasher_beacon', 'Bad');
+            })
+            ->orWhere(function ($query) {
+                $query->where('custom', 1)
+                    ->whereIn('id', function ($subquery) {
+                        $subquery->select('inspection_id')
+                            ->from('custom_inspection_questions')
+                            ->where('condition', 'Bad');
+                    });
+            });
     }
-    
+
+    public function preventive()
+    {
+        return $this->hasMany(Maintenance::class)->where('preventive', 1);
+    }
+
+    public function corrective()
+    {
+        return $this->hasMany(Maintenance::class)->where('preventive', 0);
+    }
+
+    public function pending_maintenance()
+    {
+        return $this->hasOne(Maintenance::class, 'forklift_id')
+        ->where('preventive', 1)
+        ->where('status', 0)
+        ->where('type', 'Time')
+        ->where('maintenance_at', '>=', now())
+        ->latest('maintenance_at')
+        ->limit(1);
+    }
 }

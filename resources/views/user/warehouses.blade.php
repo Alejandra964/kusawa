@@ -265,11 +265,12 @@
     var polygon, polyline;
     var mp , first_point;
 
-    
-    
     $(document).on('click', '#add-warehouse', function() {
+        $("#addForm")[0].reset()
+        refreshMap();
         $("#warehouseAddModalLabel").html('{{ __('messages.add_warehouse') }}')
         $("#addForm").attr('action', "{{ url('/create/warehouse') }}")
+
     });
     $(document).on('click', '.edit-warehouse', function() {
         let warehouse_id = $(this).attr('warehouse_id');
@@ -279,6 +280,8 @@
             beforeSend: function() {
                 $("#warehouseAddModalLabel").html("Edit Warehouse")
                 $("#addForm").attr('action', "{{ url('/update/warehouse') }}")
+                $("#addForm")[0].reset()
+                refreshMap();
                 $("#warehouseAddModal").modal('show');
             },
             success: function(data) {

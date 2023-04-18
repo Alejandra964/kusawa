@@ -304,7 +304,7 @@
                                         <span>56.5</span>%
                                       </div> --}}
                                       
-                                    <span id="fork_transmission"> 0</span>
+                                    <span id="fork_availability"> -</span>
                                 </span>
                             </div>
                             
@@ -911,6 +911,7 @@
 
         $("#tc_device_id").val(data.forklift.device.tc_device_id)
         $("#fork_id").html(data.forklift.reg_no)
+        $("#fork_availability").html(data.forklift.status)
         $("#fork_loc").html(data.position.address == null ? "-" : data.position.address)
         $("#fork_brand").html(data.forklift.make)
         $("#fork_model").html(data.forklift.model)

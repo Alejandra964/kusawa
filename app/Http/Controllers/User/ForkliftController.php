@@ -79,6 +79,17 @@ class ForkliftController extends Controller
         return response()->json($message);
     }
 
+    public function changeAvailability(Request $request)
+    {
+        // dd($request->all());
+        $data = Forklift::find($request->forklift_id);
+        $data->status = $request->status;
+        if ($data->save()) {
+            return redirect()->back()->with('success', 'Status updated successfully.');
+        }
+        return redirect()->back()->with('error', 'Something went wrong.');
+    }
+
 
     public function update(Request $request)
     {

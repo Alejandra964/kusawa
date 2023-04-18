@@ -310,7 +310,7 @@
                             <div class="col-lg-4 three-tabs spanflx p-0 ">
                                 <p class="fw-600">Hrs to next Maintenance</p>
                                 <span class="text-muted justify-content-start">
-                                    <span id="odometer"> 0</span></span>
+                                    <span id="hrs_to_next_maintenance"> 0</span></span>
                             </div>
                             <div class="col-lg-4 three-tabs spanflx p-0 ">
                                 <p class="fw-600">Scheduled Hrs</p>
@@ -324,7 +324,7 @@
                                 <div class="col-lg-12 three-tabs spanflx p-0 ">
                                     <p class="fw-600">Preventive Maintenance</p>
                                     <span class="text-muted justify-content-center">
-                                        <span id="odometer"> 0</span></span>
+                                        <span id="preventive_maintenance"> 0</span></span>
                                 </div>
                                 <div class="col-lg-12 three-tabs spanflx p-0 ">
                                     <p class="fw-600">Update Odometer</p>
@@ -884,7 +884,7 @@
                                             <td>{{ $value->position->status }}</td>
                                             <td>{{ $value->forklift->reg_no }}</td>
                                             <td>{{ date('d-m-Y H:i:s', strtotime($value->position->serverTime)) }}</td>
-                                            <td>0</td>
+                                            <td>{{ $value->forklift->preventive_count }}</td>
                                             <td>{{ $value->temperature }}</td>
                                             <td>{{ $value->oil }}</td>
                                             <td>{{ $value->transmission }}</td>
@@ -893,7 +893,7 @@
                                             </td>
                                             <td>{{ $value->forklift->observed_inspections_count }}</td>
                                             <td>0</td>
-                                            <td>0</td>
+                                            <td id="{{ 'remaining-hours-' . $value->forklift->id}}">{{ $value->forklift->pending_maintenance == null ? "-" : now()->diffInHours( $value->forklift->pending_maintenance->maintenance_at); }}</td>
 
                                         </tr>
                                     @endforeach
@@ -1095,10 +1095,12 @@
                     $("#fork_temperature").html(response[0].temperature);
                     $("#fork_oil").html(response[0].oil);
                     $("#fork_transmission").html(response[0].transmission);
+                    $("#preventive_maintenance").html(response[0].maintenance);
                 } else {
                     $("#fork_temperature").html(0);
                     $("#fork_oil").html(0);
                     $("#fork_transmission").html(0);
+                    $("#preventive_maintenance").html(0);
                 }
 
             },
@@ -1122,6 +1124,18 @@
         let contact = typeof data.position.attributes.ignition !== 'undefined' ? data.position.attributes
             .ignition : "Off";
 
+
+            var diffInHrs = '-'
+            if(data.forklift.pending_maintenance != null){
+
+                var date1 = new Date(data.forklift.pending_maintenance.maintenance_at);
+                var date2 = new Date();
+                
+                var diffInMs = date1 - date2;
+                diffInHrs = Math.floor(diffInMs / (1000 * 60 * 60));
+            }
+
+
         $("#tc_device_id").val(data.forklift.device.tc_device_id)
         $("#fork_id").html(data.forklift.reg_no)
         $("#fork_loc").html(data.position.address == null ? "-" : data.position.address)
@@ -1133,6 +1147,7 @@
         $("#contact").html(contact);
         $("#fork_speed").html((data.position.speed * 1.852).toFixed(2));
         $("#fork_state").html(data.position.attributes.motion ? "Machine in Motion" : "Machine Stopped");
+        $("#hrs_to_next_maintenance").html($("#remaining-hours-"+data.forklift.id).html());
         $(".info-table-header:first").trigger("click");
     });
 </script>

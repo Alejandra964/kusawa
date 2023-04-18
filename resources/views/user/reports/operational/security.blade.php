@@ -39,7 +39,7 @@
     <link rel="shortcut icon" href="{{ asset('/assets/media/logos/geoliftec-logo.png') }}" />
 
 
-  
+
 </head>
 <div class="sec-header">
     <!--begin::Container-->
@@ -52,8 +52,8 @@
                 <ul class="nav">
 
                     <li class="nav-item dropdown">
-                        <a class="nav-link h-100 dropdown-toggle active" data-toggle="dropdown" href="#" role="button"
-                            aria-haspopup="true" aria-expanded="false">
+                        <a class="nav-link h-100 dropdown-toggle active" data-toggle="dropdown" href="#"
+                            role="button" aria-haspopup="true" aria-expanded="false">
                             {{ __('messages.operational') }}
                         </a>
                         <div class="dropdown-menu">
@@ -271,13 +271,14 @@
                             <div class="col-lg-4 three-tabs spanflx p-0 ">
                                 <p class="fw-600">Seat Belt</p>
                                 <span class="text-muted">
-                                      
-                                    <span id="fork_temperature"> 
+
+                                    <span id="fork_temperature">
                                         <svg width="50" height="50">
-                                         <circle cx="25" cy="25" r="20" stroke="red" stroke-width="4" fill="red" /> 
-                                          <text fill="#ffffff" font-size="20" font-family="Verdana"
-                                         x="10" y="33">NO</text>
-                                       </svg></span>
+                                            <circle cx="25" cy="25" r="20" stroke="red"
+                                                stroke-width="4" fill="red" />
+                                            <text fill="#ffffff" font-size="20" font-family="Verdana" x="10"
+                                                y="33">NO</text>
+                                        </svg></span>
                                 </span>
                             </div>
                             <div class="col-lg-4 three-tabs spanflx p-0 ">
@@ -285,51 +286,55 @@
                                 <span class="text-muted">
                                     <span id="fork_oil">
                                         <svg width="50" height="50">
-                                         <circle cx="25" cy="25" r="20" stroke="red" stroke-width="4" fill="red" /> 
-                                          <text fill="#ffffff" font-size="20" font-family="Verdana"
-                                         x="10" y="33">NO</text>
-                                       </svg></span>
+                                            <circle cx="25" cy="25" r="20" stroke="red"
+                                                stroke-width="4" fill="red" />
+                                            <text fill="#ffffff" font-size="20" font-family="Verdana" x="10"
+                                                y="33">NO</text>
+                                        </svg></span>
                                 </span>
                             </div>
                             <div class="col-lg-4 three-tabs spanflx p-0 ">
                                 <p class="fw-600">Checklist configured</p>
                                 <span class="text-muted">
-                                    <span id="fork_transmission"> 
+                                    <span id="fork_transmission">
                                         <svg width="50" height="50">
-                                         <circle cx="25" cy="25" r="20" stroke="red" stroke-width="4" fill="red" /> 
-                                          <text fill="#ffffff" font-size="20" font-family="Verdana"
-                                         x="10" y="33">NO</text>
-                                       </svg></span>
+                                            <circle cx="25" cy="25" r="20" stroke="red"
+                                                stroke-width="4" fill="red" />
+                                            <text fill="#ffffff" font-size="20" font-family="Verdana" x="10"
+                                                y="33">NO</text>
+                                        </svg></span>
                                 </span>
                             </div>
                         </div>
                         <div id="kt_card_widget_13_chart" class="row p-6">
                             <div class="col-lg-4 three-tabs spanflx p-0 ">
-                                <p class="fw-600">Checklist Registration</p>    
+                                <p class="fw-600">Checklist Registration</p>
                                 <span class="text-muted">
-                                  
+
                                     <span id="fork_transmission"> 0</span>
                                 </span>
-                                
-                                  
+
+
                             </div>
                             <div class="col-lg-4 three-tabs spanflx  p-0">
                                 <p class="fw-600">Checklist not
                                     configured</p> <span class="text-muted">
-                                        <svg width="50" height="50">
-                                            <circle cx="25" cy="25" r="20" stroke="green" stroke-width="4" fill="green" /> 
-                                             <text fill="#ffffff" font-size="15" font-family="Verdana"
-                                            x="11" y="32">YES</text>
-                                          </svg> </span>
+                                    <svg width="50" height="50">
+                                        <circle cx="25" cy="25" r="20" stroke="green"
+                                            stroke-width="4" fill="green" />
+                                        <text fill="#ffffff" font-size="15" font-family="Verdana" x="11"
+                                            y="32">YES</text>
+                                    </svg> </span>
                             </div>
                             <div class="col-lg-4 three-tabs spanflx p-0">
                                 <p class="fw-600">Does not use
                                     restriction</p> <span class="text-muted">
                                     <svg width="50" height="50">
-                                        <circle cx="25" cy="25" r="20" stroke="red" stroke-width="4" fill="red" /> 
-                                         <text fill="#ffffff" font-size="20" font-family="Verdana"
-                                        x="10" y="33">NO</text>
-                                      </svg> </span>
+                                        <circle cx="25" cy="25" r="20" stroke="red"
+                                            stroke-width="4" fill="red" />
+                                        <text fill="#ffffff" font-size="20" font-family="Verdana" x="10"
+                                            y="33">NO</text>
+                                    </svg> </span>
                             </div>
                         </div>
                         <div id="kt_card_widget_13_chart" class="row p-6">
@@ -927,7 +932,7 @@
                                                 <span>Hrs Remaining Maintenance</span>
                                             </div>
                                         </th>
-                                    
+
 
                                     </tr>
                                 </thead>
@@ -935,25 +940,47 @@
                                     @foreach ($response as $value)
                                         <tr class="forklifts" data="{{ json_encode($value) }}"
                                             style="cursor:pointer">
-                                            
+
                                             <td>{{ $value->forklift->make }}</td>
                                             <td>{{ $value->forklift->model }}</td>
                                             <td>{{ $value->forklift->reg_no }}</td>
-                                            <td>{{ $value->forklift->operator != null ? ($value->forklift->operator->lisence == null ? $value->forklift->operator->lisence: '-') : '-' }}
+                                            <td>{{ $value->forklift->operator != null ? ($value->forklift->operator->operator_id != null ? $value->forklift->operator->operator_id : '-') : '-' }}
                                             </td>
                                             <td>{{ $value->position->address != null ? $value->position->address : '-' }}
                                             </td>
                                             <td>{{ date('d-m-Y H:i:s', strtotime($value->position->serverTime)) }}</td>
                                             <td> NO </td>
-                                            <td>{{ $value->forklift->operator != null ? ($value->forklift   == null ? "No" : "Yes") : 'No' }}
+                                            <td>{{ $value->forklift->operator != null ? ($value->forklift->operator->id_card != null || $value->forklift->operator->license_image != null ? 'YES' : 'NO') : '-' }}
+                                            </td>
+                                            <td>{{ $value->forklift->daily_checklist != null ? 'Yes' : 'No' }}</td>
 
-                                            <td>{{ $value->forklift->warehouse != null ? $value->forklift->warehouse->geofence_id : 'Not Assigned' }}
-                                            </td>
-                                            <td>{{ $value->forklift->warehouse != null ? $value->forklift->warehouse->geofence_id : 'Not Assigned' }}
-                                            </td>
-                                            <td>{{ isset($value->position->attributes->ignition) && $value->position->attributes->ignition ? 'On' : 'Off' }}
-                                            </td>
-                                            <td>{{ isset($value->braking) ? $value->braking : 0 }}</td>
+                                            @php
+                                                $badCount = 0;
+                                                $goodCount = 0;
+                                            @endphp
+                                            @if ($value->forklift->daily_checklist != null)
+                                                @php
+                                                    $array = json_decode($value->forklift->daily_checklist);
+                                                @endphp
+                                                @foreach ($array as $key => $val)
+                                                    @if (strpos($key, 'remark') === false)
+                                                        @if ($val === 'Bad')
+                                                            @php $badCount++ @endphp
+                                                        @elseif ($val === 'Good')
+                                                            @php $goodCount++ @endphp
+                                                        @endif
+                                                    @endif
+                                                @endforeach
+                                            @endif
+
+
+                                            <td> {{ $goodCount }}</td>
+                                            <td> {{ $badCount }}</td>
+                                            {{-- <td>{{ isset($value->position->attributes->ignition) && $value->position->attributes->ignition ? 'On' : 'Off' }}
+                                            </td> --}}
+                                            {{-- <td>{{ isset($value->braking) ? $value->braking : 0 }}</td> --}}
+                                            <td id="{{ 'remaining-hours-' . $value->forklift->id}}">{{ $value->forklift->pending_maintenance == null ? "-" : now()->diffInHours( $value->forklift->pending_maintenance->maintenance_at); }}</td>
+
                                         </tr>
                                     @endforeach
                                 </tbody>
@@ -1057,29 +1084,34 @@
 
     $(document).on('ready', function() {
 
-        $(".progress").each(function(){
-  var $bar = $(this).find(".bar");
-  var $val = $(this).find("span");
-  var perc = parseInt( $val.text(), 10);
- 
-  $({p:0}).animate({p:perc}, {
-    duration: 3000,
-    easing: "swing",
-    step: function(p) {
-      $bar.css({
-        transform: "rotate("+ (45+(p*1.8)) +"deg)", // 100%=180° so: ° = % * 1.8
-        // 45 is to add the needed rotation to have the green borders at the bottom
-      });
-      $val.text(p|0);
-    }
-  });
-}); 
+        $(".progress").each(function() {
+            var $bar = $(this).find(".bar");
+            var $val = $(this).find("span");
+            var perc = parseInt($val.text(), 10);
 
-    $("#reports_menu").addClass("menu-item-active");
+            $({
+                p: 0
+            }).animate({
+                p: perc
+            }, {
+                duration: 3000,
+                easing: "swing",
+                step: function(p) {
+                    $bar.css({
+                        transform: "rotate(" + (45 + (p * 1.8)) +
+                            "deg)", // 100%=180° so: ° = % * 1.8
+                        // 45 is to add the needed rotation to have the green borders at the bottom
+                    });
+                    $val.text(p | 0);
+                }
+            });
+        });
+
+        $("#reports_menu").addClass("menu-item-active");
 
         const firstForklift = document.querySelector('.forklifts:first-child');
         if (firstForklift) {
-        firstForklift.click();
+            firstForklift.click();
         }
 
         const headerCells = document.querySelectorAll('info-table-header');
@@ -1145,9 +1177,9 @@
         // Set the date range in the time cell
         $('td[colspan="4"]').text(date_range);
     });
-    
+
     $("#date_navigate").on('click', function() {
-        ajaxCall($("#start-date").val() ,$("#end-date").val());
+        ajaxCall($("#start-date").val(), $("#end-date").val());
         // ajaxCall( ) 
     });
 
@@ -1163,7 +1195,7 @@
                 deviceId: $("#tc_device_id").val(),
                 // type: type,
                 from: from,
-                to:to
+                to: to
             },
             success: function(response) {
                 // Do something with the response

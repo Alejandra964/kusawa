@@ -126,6 +126,7 @@ Route::group(['middleware' => ['userauth']], function () {
   Route::get('/forklifts', [UserForkliftsController::class, 'index']);
   Route::post('/create/forklift', [UserForkliftsController::class, 'create']);
   Route::get('/get/forklift/{id}', [UserForkliftsController::class, 'get']);
+  Route::post('/update/forklift/status', [UserForkliftsController::class, 'changeAvailability']);
   Route::post('/update/forklift', [UserForkliftsController::class, 'update']);
   Route::get('/forklift/delete/{id}', [UserForkliftsController::class, 'delete']);
   Route::put('/forklift-status/{id}', [UserForkliftsController::class, 'changeStatus']);

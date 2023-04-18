@@ -227,6 +227,70 @@
                                 <span class="form-text text-muted">{{ __('messages.allowed_file') }}</span>
                             </div>
                         </div>
+                        <div class="form-group row">
+                            <label class="col-xl-3 col-lg-3 col-form-label">Id Card</label>
+                            <div class="col-lg-9 col-xl-6">
+                                <div class="image-input image-input-outline" id="kt_id_card"
+                                    style="background-image: url({{ asset(auth::user()->image) }})">
+                                    <div class="image-input-wrapper"
+                                        style="background-image: url({{ asset(auth::user()->image) }})">
+                                    </div>
+                                    <label
+                                        class="btn btn-xs btn-icon btn-circle btn-white btn-hover-text-primary btn-shadow"
+                                        data-action="change" data-toggle="tooltip" title=""
+                                        data-original-title="Change avatar">
+                                        <i class="fa fa-pen icon-sm text-muted"></i>
+                                        <input type="file" name="id_card" accept=".png, .jpg, .jpeg">
+                                        <input type="hidden" name="id_card_remove">
+                                    </label>
+                                    <span
+                                        class="btn btn-xs btn-icon btn-circle btn-white btn-hover-text-primary btn-shadow"
+                                        data-action="cancel" data-toggle="tooltip" title=""
+                                        data-original-title="Cancel avatar">
+                                        <i class="ki ki-bold-close icon-xs text-muted"></i>
+                                    </span>
+                                    <span
+                                        class="btn btn-xs btn-icon btn-circle btn-white btn-hover-text-primary btn-shadow"
+                                        data-action="remove" data-toggle="tooltip" title=""
+                                        data-original-title="Remove avatar">
+                                        <i class="ki ki-bold-close icon-xs text-muted"></i>
+                                    </span>
+                                </div>
+                                <span class="form-text text-muted">{{ __('messages.allowed_file') }}</span>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-xl-3 col-lg-3 col-form-label">License Image</label>
+                            <div class="col-lg-9 col-xl-6">
+                                <div class="image-input image-input-outline" id="kt_license_image"
+                                    style="background-image: url({{ asset(auth::user()->image) }})">
+                                    <div class="image-input-wrapper"
+                                        style="background-image: url({{ asset(auth::user()->image) }})">
+                                    </div>
+                                    <label
+                                        class="btn btn-xs btn-icon btn-circle btn-white btn-hover-text-primary btn-shadow"
+                                        data-action="change" data-toggle="tooltip" title=""
+                                        data-original-title="Change avatar">
+                                        <i class="fa fa-pen icon-sm text-muted"></i>
+                                        <input type="file" name="license_image" accept=".png, .jpg, .jpeg">
+                                        <input type="hidden" name="license_image_remove">
+                                    </label>
+                                    <span
+                                        class="btn btn-xs btn-icon btn-circle btn-white btn-hover-text-primary btn-shadow"
+                                        data-action="cancel" data-toggle="tooltip" title=""
+                                        data-original-title="Cancel avatar">
+                                        <i class="ki ki-bold-close icon-xs text-muted"></i>
+                                    </span>
+                                    <span
+                                        class="btn btn-xs btn-icon btn-circle btn-white btn-hover-text-primary btn-shadow"
+                                        data-action="remove" data-toggle="tooltip" title=""
+                                        data-original-title="Remove avatar">
+                                        <i class="ki ki-bold-close icon-xs text-muted"></i>
+                                    </span>
+                                </div>
+                                <span class="form-text text-muted">{{ __('messages.allowed_file') }}</span>
+                            </div>
+                        </div>
 
      
                     </div>
@@ -252,7 +316,7 @@
                 </button>
             </div>
             <div class="modal-body">
-                <form class="form" id="editForm" action="{{ url('update/user') }}" method="POST"
+                <form class="form" id="editForm" action="{{ url('update/operator') }}" method="POST"
                     enctype="multipart/form-data">
                     @csrf
                     <div class="card-body">
@@ -292,6 +356,44 @@
                                     <i class="fa fa-pen icon-sm text-muted"></i>
                                     <input type="file" name="profile_avatar" accept=".png, .jpg, .jpeg">
                                     <input type="hidden" name="profile_avatar_remove">
+                                </label>
+               
+                            </div>
+                            <span class="form-text text-muted">{{ __('messages.allowed_file') }}</span>
+                        </div>
+    
+                        <div class="col-lg-9 col-xl-6">
+                            <div class="image-input image-input-outline id-card" id="kt_id_card1"
+                                style="background-image: url({{ asset(auth::user()->image) }})">
+                                <div class="image-input-wrapper"
+                                    style="background-image: url({{ asset(auth::user()->image) }})">
+                                </div>
+                                <label
+                                    class="btn btn-xs btn-icon btn-circle btn-white btn-hover-text-primary btn-shadow"
+                                    data-action="change" data-toggle="tooltip" title=""
+                                    data-original-title="Change avatar">
+                                    <i class="fa fa-pen icon-sm text-muted"></i>
+                                    <input type="file" name="id_card" accept=".png, .jpg, .jpeg">
+                                    <input type="hidden" name="id_card_remove">
+                                </label>
+               
+                            </div>
+                            <span class="form-text text-muted">{{ __('messages.allowed_file') }}</span>
+                        </div>
+    
+                        <div class="col-lg-9 col-xl-6">
+                            <div class="image-input image-input-outline license-image" id="kt_license_image1"
+                                style="background-image: url({{ asset(auth::user()->image) }})">
+                                <div class="image-input-wrapper"
+                                    style="background-image: url({{ asset(auth::user()->image) }})">
+                                </div>
+                                <label
+                                    class="btn btn-xs btn-icon btn-circle btn-white btn-hover-text-primary btn-shadow"
+                                    data-action="change" data-toggle="tooltip" title=""
+                                    data-original-title="Change avatar">
+                                    <i class="fa fa-pen icon-sm text-muted"></i>
+                                    <input type="file" name="license_image" accept=".png, .jpg, .jpeg">
+                                    <input type="hidden" name="license_image_remove">
                                 </label>
                
                             </div>
@@ -375,6 +477,8 @@
     var KTProfile = function() {
         // Elements
         var avatar;
+        var license;
+        var idCard;
         var offcanvas;
         var logo;
         // Private functions
@@ -391,6 +495,10 @@
         var _initForm = function() {
             avatar = new KTImageInput('kt_profile_avatar');
             avatar = new KTImageInput('kt_profile_avatar1');
+            license = new KTImageInput('kt_license_image');
+            license = new KTImageInput('kt_license_image1');
+            idCard = new KTImageInput('kt_id_card');
+            idCard = new KTImageInput('kt_id_card1');
 
         }
 
@@ -424,6 +532,10 @@
                 $("textarea#address").val(data.address)
                 $(".logo").css('background-image', 'url(' + '/assets/media/user-profile-images' +
                     '/' + data.image + ')');
+                $(".id-card").css('background-image', 'url(' + '/assets/media/user-profile-images' +
+                    '/' + data.id_card + ')');
+                $(".license-image").css('background-image', 'url(' + '/assets/media/user-profile-images' +
+                    '/' + data.license_image + ')');
             }
         });
 
