@@ -130,6 +130,12 @@ class ForkliftController extends Controller
         }
         return redirect()->back()->with('error', 'Something went wrong.');
     }
+    public function updateRestriction($forklift, $status)
+    {
+        $forklift = Forklift::find($forklift);
+        $forklift->restricted = $status;
+        return $forklift->save();
+    }
     public function positions()
     {
         $forklifts = Forklift::where('id', '>', 0)->where('device_id', '!=', 'Not Assigned')->with('device', 'company')->get();

@@ -104,7 +104,7 @@
               <li class="nav-item"> --}}
             <div class="col-6 text-end">
                 <a class="nav-item m-auto" href="#" role="button">
-                    10 of 129
+                    Showing  {{count($response)}} of {{count($response)}}
                 </a>
             </div>
             <div class="col-3 text-end p-1">
@@ -709,89 +709,7 @@
 <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>
 
 
-{{-- <script src="https://cdn.datatables.net/1.13.1/js/jquery.dataTables.min.js"></script>
-<script src="https://cdn.datatables.net/buttons/1.0.3/js/dataTables.buttons.min.js"></script>
-
-<link rel="stylesheet" href="https://cdn.datatables.net/1.13.1/css/jquery.dataTables.min.css">
-<link rel="stylesheet" href="https://cdn.datatables.net/buttons/1.0.3/css/buttons.dataTables.min.css">
-<script type="text/javascript" language="javascript" src="https://cdn.datatables.net/buttons/1.4.1/js/dataTables.buttons.min.js"></script>
-<script type="text/javascript" language="javascript" src="https://cdn.datatables.net/buttons/1.4.1/js/buttons.flash.min.js"></script>
-<script type="text/javascript" language="javascript" src="https://cdn.datatables.net/buttons/1.4.1/js/buttons.html5.min.js"></script>
-<script type="text/javascript" language="javascript" src="https://cdn.datatables.net/buttons/1.4.1/js/buttons.print.min.js"></script> --}}
-
 <script>
-    // var table = $('#forklift_table').DataTable({
-    //         "serverSide": false,
-    //         "responsive": true,
-    //         "rowReorder": true,
-    //         "autoWidth": true,
-    //         ajax: {
-    //             url: "{{ url('/operational/control') }}" ,
-    //             type: "GET",
-    //             dataType: "json",
-    //             //  success:function(){alert('hello');}
-    //         },
-    //         dom: 'Blfrtip',
-    //         buttons: [
-    //             'copy', 'csv', 'excel', 'pdf', 'print'
-    //         ],
-    //         // columns: [
-    //         //     {
-    //         //         "title": "#",
-    //         //         render: function (data, type, row, meta) {
-    //         //             return meta.row + meta.settings._iDisplayStart + 1;
-    //         //         }
-    //         //     },
-    //         //     {
-    //         //         data: 'duration',
-    //         //         title: 'Geofence Name',
-    //         //         render: function(data, type, row) {
-    //         //             return row.geofence.name;
-    //         //         }
-
-    //         //     },
-    //         //     {
-    //         //         data: 'enter_time',
-    //         //         title: 'Enter time'
-    //         //     },
-    //         //     {
-    //         //         data: 'exit_time',
-    //         //         title: 'Exit time',
-    //         //     },
-    //         //     {
-    //         //         data: 'duration',
-    //         //         title: 'Duration'
-    //         //     },
-    //         //     {
-    //         //         data: 'moving_time',
-    //         //         title: 'Moving Time',
-    //         //         render: function(data, type, row) {
-    //         //             var html = '<div class="text-nowrap align-middle">'+
-    //         //                 '<span class="text-succcess">' + row.moving_time + '</span>';
-    //         //             return html;
-    //         //         }
-    //         //     },
-    //         //     {
-    //         //         data: 'stop_time',
-    //         //         title: 'Stop time',
-    //         //         render: function(data, type, row) {
-    //         //             var html = '<div class="text-nowrap align-middle">'+
-    //         //                 '<span class="text-danger">' + row.stop_time + '</span>';
-    //         //             return html;
-    //         //         }
-    //         //     },
-    //         //     {
-    //         //         data: 'idle_time',
-    //         //         title: 'Idle time',
-    //         //         render: function(data, type, row) {
-    //         //             var html = '<div class="text-nowrap align-middle">'+
-    //         //                 '<span class="text-warning">' + row.idle_time + '</span>';
-    //         //             return html;
-    //         //         }
-    //         //     },
-    //         // ]
-    //     });
-
 
     $(document).on('ready', function() {
 

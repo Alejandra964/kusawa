@@ -116,6 +116,8 @@ var KTLogin = function() {
 								window.location.href  =  "admin/dashboard";
 							}else if(data.result == "admin"){
 								window.location.href  =  "/dashboard";
+							}else if(data.result == "manager"){
+								window.location.href  =  "/dashboard";
 							}
 						}
 					});

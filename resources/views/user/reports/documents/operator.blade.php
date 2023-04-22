@@ -596,11 +596,81 @@
                                             <td>{{ $value->name }}</td>
                                             <td>{{ $value->operator_id }}</td>
                                             <td>{{ $value->ibutton_key }}</td>
-                                            <td>{{ $value->license . ', ' . $value->training_certificate }}</td>
-                                            <td>Current</td>
-                                            <td>03</td>
-                                            <td>12-Feb-2023</td>
-                                            <td>12-Feb-2023</td>
+                                            <td>
+                                                @php
+                                                    $html = '';
+                                                    if ($value->id_card != null) {
+                                                        $html .= 'ID&nbsp;Card <br>';
+                                                    }
+                                                    if ($value->license_image != null) {
+                                                        $html .= 'Driver\'s&nbsp;License <br>';
+                                                    }
+                                                    if ($value->training_image != null) {
+                                                        $html .= 'Forklift&nbsp;Training';
+                                                    }
+                                                    
+                                                    echo $html;
+                                                @endphp
+                                            </td>
+                                            <td>
+                                                @php
+                                                    $html = '-';
+                                                    if ($value->id_expiry != null && $value->id_expiry < date('Y-m-d', strtotime('now'))) {
+                                                        $html = 'ID Expired';
+                                                    } elseif ($value->license_expiry != null && $value->license_expiry < date('Y-m-d', strtotime('now'))) {
+                                                        $html = 'License Expired';
+                                                    } elseif ($value->training_expiry != null && $value->training_expiry < date('Y-m-d', strtotime('now'))) {
+                                                        $html = 'Training Certificate Expired';
+                                                    }
+                                                    
+                                                    echo $html;
+                                                @endphp
+                                            </td>
+                                            <td>
+                                                @php
+                                                    $months = 0;
+                                                    $expiry = '';
+                                                    if ($value->id_expiry != null && $value->id_expiry > date('Y-m-d', strtotime('now'))) {
+                                                        $html = strtotime($value->id_expiry) - strtotime('now');
+                                                        $html = ceil($html / (30 * 24 * 60 * 60));
+                                                        if ($months == 0 || $months > $html) {
+                                                            $expiry = date('d-M-Y', strtotime($value->id_expiry));
+                                                            $months = $html;
+                                                        }
+                                                    }
+                                                    if ($value->license_expiry != null && $value->license_expiry > date('Y-m-d', strtotime('now'))) {
+                                                        $html = strtotime($value->license_expiry) - strtotime('now');
+                                                        $html = ceil($html / (30 * 24 * 60 * 60));
+                                                        if ($months == 0 || $months > $html) {
+                                                            $expiry = date('d-M-Y', strtotime($value->license_expiry));
+                                                            $months = $html;
+                                                        }
+                                                    }
+                                                    if ($value->training_expiry != null && $value->training_expiry > date('Y-m-d', strtotime('now'))) {
+                                                        $html = strtotime($value->training_expiry) - strtotime('now');
+                                                        $html = ceil($html / (30 * 24 * 60 * 60));
+                                                        if ($months == 0 || $months > $html) {
+                                                            $expiry = date('d-M-Y', strtotime($value->training_expiry));
+                                                            $months = $html;
+                                                        }
+                                                    }
+                                                    
+                                                    echo $months;
+                                                    
+                                                @endphp
+                                            </td>
+                                            <td>
+                                                @php
+                                                    $latestRenewDate = max($value->id_renew, $value->training_renew, $value->license_renew);
+                                                    $latestRenewDate = date('d-M-Y', strtotime($latestRenewDate));
+                                                    if ($latestRenewDate != '01-Jan-1970') {
+                                                        echo $latestRenewDate;
+                                                    } else {
+                                                        echo '-';
+                                                    }
+                                                @endphp
+                                            </td>
+                                            <td>{{ $expiry != "" ? $expiry : '-' }}</td>
 
                                         </tr>
                                     @endforeach
@@ -618,17 +688,6 @@
 
 <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>
 
-
-{{-- <script src="https://cdn.datatables.net/1.13.1/js/jquery.dataTables.min.js"></script>
-<script src="https://cdn.datatables.net/buttons/1.0.3/js/dataTables.buttons.min.js"></script>
-
-<link rel="stylesheet" href="https://cdn.datatables.net/1.13.1/css/jquery.dataTables.min.css">
-<link rel="stylesheet" href="https://cdn.datatables.net/buttons/1.0.3/css/buttons.dataTables.min.css">
-<script type="text/javascript" language="javascript" src="https://cdn.datatables.net/buttons/1.4.1/js/dataTables.buttons.min.js"></script>
-<script type="text/javascript" language="javascript" src="https://cdn.datatables.net/buttons/1.4.1/js/buttons.flash.min.js"></script>
-<script type="text/javascript" language="javascript" src="https://cdn.datatables.net/buttons/1.4.1/js/buttons.html5.min.js"></script>
-<script type="text/javascript" language="javascript" src="https://cdn.datatables.net/buttons/1.4.1/js/buttons.print.min.js"></script> --}}
-
 <script>
     $(document).on('ready', function() {
 
@@ -643,17 +702,15 @@
     });
 
 
+
+    var current_cert =
+        ' <svg width="50" height="50"><circle cx="26" cy="26" r="22" stroke="green"stroke-width="4" fill="green" /><text fill="#ffffff"font-size="9"font-family="Verdana" x="5" y="32">CURRENT</text></svg>'
+    var expired_cert =
+        ' <svg width="50" height="50"><circle cx="26" cy="26" r="22" stroke="red"stroke-width="4" fill="red" /><text fill="#ffffff"font-size="9"font-family="Verdana" x="5" y="32">EXPIRED</text></svg>'
+
     $(".operators").on('click', function() {
         var data = JSON.parse($(this).attr('data'));
         console.log(data);
-        // let serverTime = new Date(data.position.serverTime);
-        // let last_time =
-        //     `${serverTime.getDate()}-${serverTime.getMonth()+1}-${serverTime.getFullYear()} ${serverTime.getHours()}:${serverTime.getMinutes()}:${serverTime.getSeconds()}`;
-
-        // let braking = typeof data.braking !== 'undefined' ? data.braking : 0;
-        // let accelerations = typeof data.accelerations !== 'undefined' ? data.accelerations : 0;
-        // let contact = typeof data.position.attributes.ignition !== 'undefined' ? data.position.attributes
-        //     .ignition : "Off";
 
         $("#operator_name").html(data.name)
         $("#operator_phone").html(data.phone)
@@ -662,17 +719,34 @@
         $("#operator_key").html(data.ibutton_key)
         $("#operator_company").html(data.company.name)
         $("#operator_company_join").html(data.date_of_joining)
-        // $("#fork_id").html(data.forklift.reg_no)
-        // $("#fork_loc").html(data.position.address == null ? "-" : data.position.address)
-        // $("#fork_brand").html(data.forklift.make)
-        // $("#fork_model").html(data.forklift.model)
-        // $("#fork_type").html("Fuel")
-        // $("#fork_last_time").html(last_time)
-        // $("#fork_alarms").html(braking + accelerations);
-        // $("#contact").html(contact);
-        // $("#fork_speed").html((data.position.speed * 1.852).toFixed(2));
-        // $("#fork_state").html(data.position.attributes.motion ? "Machine in Motion" : "Machine Stopped");
-        // $(".info-table-header:first").trigger("click");
+        const now = new Date();
+        if (data.training_expiry != null) {
+            var certDate = new Date(data.training_expiry);
+            if (certDate < now) {
+                $("#operator_training").html(expired_cert)
+
+            } else {
+                $("#operator_training").html(current_cert)
+            }
+
+        } else {
+            $("#operator_training").html('-')
+
+        }
+
+        if (data.license_expiry != null) {
+            var certDate = new Date(data.license_expiry);
+            if (certDate < now) {
+                $("#operator_license").html(expired_cert)
+
+            } else {
+                $("#operator_license").html(current_cert)
+            }
+
+        } else {
+            $("#operator_license").html('-')
+
+        }
     });
 </script>
 

@@ -39,7 +39,7 @@
     <link rel="shortcut icon" href="{{ asset('/assets/media/logos/geoliftec-logo.png') }}" />
 
 
-  
+
 </head>
 <div class="sec-header">
     <!--begin::Container-->
@@ -68,8 +68,8 @@
                         </div>
                     </li>
                     <li class="nav-item dropdown">
-                        <a class="nav-link h-100 dropdown-toggle active" data-toggle="dropdown" href="#" role="button"
-                            aria-haspopup="true" aria-expanded="false">
+                        <a class="nav-link h-100 dropdown-toggle active" data-toggle="dropdown" href="#"
+                            role="button" aria-haspopup="true" aria-expanded="false">
                             {{ __('messages.documents') }}
                         </a>
                         <div class="dropdown-menu">
@@ -245,28 +245,6 @@
                             </div>
                         </div>
                         <input type="hidden" id="tc_device_id" value="0">
-                        <div id="kt_card_widget_13_chart" class="row table-responsive p-0 m-0 mb-3">
-                            <table class="table table-bordered">
-                                <thead>
-                                    <tr>
-                                        <th class="info-table-header  cursor-pointer" time="Today" scope="col">
-                                            {{ __('messages.today') }}</th>
-                                        <th class="info-table-header  cursor-pointer" time="Yesterday"
-                                            scope="col">{{ __('messages.yesterday') }}</th>
-                                        <th class="info-table-header  cursor-pointer" time="Week" scope="col">
-                                            {{ __('messages.week') }}</th>
-                                        <th class="info-table-header  cursor-pointer" time="Month" scope="col">
-                                            {{ __('messages.month') }}</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td colspan="4" width="40%" class="text-center" id="date_report">
-                                            {{ date('Y-m-d') }}</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
                         <div id="kt_card_widget_13_chart" class="row p-6 mb-3">
                             <div class="col-lg-6 three-tabs spanflx p-0 ">
                                 <p class="fw-600">{{ __('messages.status_of_assets') }}</p>
@@ -303,9 +281,9 @@
                                             x="5" y="32">{{ __('messages.expired') }}</text>
                                           </svg></span>
                             </div>
-                         
+
                         </div>
-                        
+
                     </div>
                 </div>
             </div>
@@ -552,14 +530,79 @@
                                     @foreach ($response as $value)
                                         <tr class="forklifts" data="{{ json_encode($value) }}"
                                             style="cursor:pointer">
-                                            
+
                                             <td>{{ $value->forklift->make }}</td>
                                             <td>{{ $value->forklift->reg_no }}</td>
-                                            <td>Gas Emission Certificate,</td>
-                                            <td>Expired </td>
-                                            <td>5  </td>
-                                            <td>12-Feb-2023</td>
-                                            <td> 12-Feb-2023 </td>
+                                            <td>
+                                                @if ($value->forklift->gas_certificate != null)
+                                                    Gas&nbsp;Emission&nbsp;Certificate
+                                                @endif
+                                                @if ($value->forklift->ability_certificate != null)
+                                                    <br>Ability&nbsp;Certificate
+                                                @endif
+                                                @if ($value->forklift->equipment_certificate != null)
+                                                    <br>Equipment&nbsp;Certificate
+                                                @endif
+                                            </td>
+                                            <td>
+                                                @php
+                                                    $html = '';
+                                                    if ($value->forklift->gas_certificate_expiry != null && $value->forklift->gas_certificate_expiry < date('Y-m-d', strtotime('now'))) {
+                                                        $html = 'Gas Certificate Expired';
+                                                    } elseif ($value->forklift->ability_certificate_expiry != null && $value->forklift->ability_certificate_expiry < date('Y-m-d', strtotime('now'))) {
+                                                        $html = 'Ability Certificate Expired';
+                                                    } elseif ($value->forklift->equipment_certificate_expiry != null && $value->forklift->equipment_certificate_expiry < date('Y-m-d', strtotime('now'))) {
+                                                        $html = 'Equipment Certificate Expired';
+                                                    }
+                                                    
+                                                    echo $html;
+                                                @endphp
+                                            </td>
+                                            <td>
+                                                @php
+                                                    $months = 0;
+                                                    $expiry = '';
+                                                    if ($value->forklift->gas_certificate_expiry != null && $value->forklift->gas_certificate_expiry > date('Y-m-d', strtotime('now'))) {
+                                                        $html = strtotime($value->forklift->gas_certificate_expiry) - strtotime('now');
+                                                        $html = ceil($html / (30 * 24 * 60 * 60));
+                                                        if ($months == 0 || $months > $html) {
+                                                            $expiry = date('d-M-Y', strtotime($value->forklift->gas_certificate_expiry));
+                                                            $months = $html;
+                                                        }
+                                                    }
+                                                    if ($value->forklift->ability_certificate_expiry != null && $value->forklift->ability_certificate_expiry > date('Y-m-d', strtotime('now'))) {
+                                                        $html = strtotime($value->forklift->ability_certificate_expiry) - strtotime('now');
+                                                        $html = ceil($html / (30 * 24 * 60 * 60));
+                                                        if ($months == 0 || $months > $html) {
+                                                            $expiry = date('d-M-Y', strtotime($value->forklift->ability_certificate_expiry));
+                                                            $months = $html;
+                                                        }
+                                                    }
+                                                    if ($value->forklift->equipment_certificate_expiry != null && $value->forklift->equipment_certificate_expiry > date('Y-m-d', strtotime('now'))) {
+                                                        $html = strtotime($value->forklift->equipment_certificate_expiry) - strtotime('now');
+                                                        $html = ceil($html / (30 * 24 * 60 * 60));
+                                                        if ($months == 0 || $months > $html) {
+                                                            $expiry = date('d-M-Y', strtotime($value->forklift->equipment_certificate_expiry));
+                                                            $months = $html;
+                                                        }
+                                                    }
+                                                    
+                                                    echo $months;
+                                                    
+                                                @endphp
+                                            </td>
+                                            <td>
+                                                @php
+                                                    $latestRenewDate = max($value->forklift->gas_certificate_renew, $value->forklift->ability_certificate_renew, $value->forklift->equipment_certificate_renew);
+                                                    $latestRenewDate = date('d-M-Y', strtotime($latestRenewDate));
+                                                    if ($latestRenewDate != '01-Jan-1970') {
+                                                        echo $latestRenewDate;
+                                                    } else {
+                                                        echo '-';
+                                                    }
+                                                @endphp
+                                            </td>
+                                            <td>{{ $expiry != "" ? $expiry : '-' }}</td>
                                         </tr>
                                     @endforeach
                                 </tbody>
@@ -575,225 +618,52 @@
 </div>
 
 <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>
-
-
-{{-- <script src="https://cdn.datatables.net/1.13.1/js/jquery.dataTables.min.js"></script>
-<script src="https://cdn.datatables.net/buttons/1.0.3/js/dataTables.buttons.min.js"></script>
-
-<link rel="stylesheet" href="https://cdn.datatables.net/1.13.1/css/jquery.dataTables.min.css">
-<link rel="stylesheet" href="https://cdn.datatables.net/buttons/1.0.3/css/buttons.dataTables.min.css">
-<script type="text/javascript" language="javascript" src="https://cdn.datatables.net/buttons/1.4.1/js/dataTables.buttons.min.js"></script>
-<script type="text/javascript" language="javascript" src="https://cdn.datatables.net/buttons/1.4.1/js/buttons.flash.min.js"></script>
-<script type="text/javascript" language="javascript" src="https://cdn.datatables.net/buttons/1.4.1/js/buttons.html5.min.js"></script>
-<script type="text/javascript" language="javascript" src="https://cdn.datatables.net/buttons/1.4.1/js/buttons.print.min.js"></script> --}}
-
 <script>
-    // var table = $('#forklift_table').DataTable({
-    //         "serverSide": false,
-    //         "responsive": true,
-    //         "rowReorder": true,
-    //         "autoWidth": true,
-    //         ajax: {
-    //             url: "{{ url('/operational/control') }}" ,
-    //             type: "GET",
-    //             dataType: "json",
-    //             //  success:function(){alert('hello');}
-    //         },
-    //         dom: 'Blfrtip',
-    //         buttons: [
-    //             'copy', 'csv', 'excel', 'pdf', 'print'
-    //         ],
-    //         // columns: [
-    //         //     {
-    //         //         "title": "#",
-    //         //         render: function (data, type, row, meta) {
-    //         //             return meta.row + meta.settings._iDisplayStart + 1;
-    //         //         }
-    //         //     },
-    //         //     {
-    //         //         data: 'duration',
-    //         //         title: 'Geofence Name',
-    //         //         render: function(data, type, row) {
-    //         //             return row.geofence.name;
-    //         //         }
-
-    //         //     },
-    //         //     {
-    //         //         data: 'enter_time',
-    //         //         title: 'Enter time'
-    //         //     },
-    //         //     {
-    //         //         data: 'exit_time',
-    //         //         title: 'Exit time',
-    //         //     },
-    //         //     {
-    //         //         data: 'duration',
-    //         //         title: 'Duration'
-    //         //     },
-    //         //     {
-    //         //         data: 'moving_time',
-    //         //         title: 'Moving Time',
-    //         //         render: function(data, type, row) {
-    //         //             var html = '<div class="text-nowrap align-middle">'+
-    //         //                 '<span class="text-succcess">' + row.moving_time + '</span>';
-    //         //             return html;
-    //         //         }
-    //         //     },
-    //         //     {
-    //         //         data: 'stop_time',
-    //         //         title: 'Stop time',
-    //         //         render: function(data, type, row) {
-    //         //             var html = '<div class="text-nowrap align-middle">'+
-    //         //                 '<span class="text-danger">' + row.stop_time + '</span>';
-    //         //             return html;
-    //         //         }
-    //         //     },
-    //         //     {
-    //         //         data: 'idle_time',
-    //         //         title: 'Idle time',
-    //         //         render: function(data, type, row) {
-    //         //             var html = '<div class="text-nowrap align-middle">'+
-    //         //                 '<span class="text-warning">' + row.idle_time + '</span>';
-    //         //             return html;
-    //         //         }
-    //         //     },
-    //         // ]
-    //     });
-
-
     $(document).on('ready', function() {
 
-        $(".progress").each(function(){
-  var $bar = $(this).find(".bar");
-  var $val = $(this).find("span");
-  var perc = parseInt( $val.text(), 10);
- 
-  $({p:0}).animate({p:perc}, {
-    duration: 3000,
-    easing: "swing",
-    step: function(p) {
-      $bar.css({
-        transform: "rotate("+ (45+(p*1.8)) +"deg)", // 100%=180° so: ° = % * 1.8
-        // 45 is to add the needed rotation to have the green borders at the bottom
-      });
-      $val.text(p|0);
-    }
-  });
-}); 
+        $(".progress").each(function() {
+            var $bar = $(this).find(".bar");
+            var $val = $(this).find("span");
+            var perc = parseInt($val.text(), 10);
 
-    $("#reports_menu").addClass("menu-item-active");
+            $({
+                p: 0
+            }).animate({
+                p: perc
+            }, {
+                duration: 3000,
+                easing: "swing",
+                step: function(p) {
+                    $bar.css({
+                        transform: "rotate(" + (45 + (p * 1.8)) +
+                            "deg)", // 100%=180° so: ° = % * 1.8
+                        // 45 is to add the needed rotation to have the green borders at the bottom
+                    });
+                    $val.text(p | 0);
+                }
+            });
+        });
+
+        $("#reports_menu").addClass("menu-item-active");
 
         const firstForklift = document.querySelector('.forklifts:first-child');
         if (firstForklift) {
-        firstForklift.click();
+            firstForklift.click();
         }
-
-        const headerCells = document.querySelectorAll('info-table-header');
-        headerCells.forEach((cell) => {
-            cell.addEventListener('click', () => {
-                // remove the "active" class from all cells
-                headerCells.forEach((cell) => cell.classList.remove('active'));
-
-                // add the "active" class to the clicked cell
-                cell.classList.add('active');
-            });
-        });
+        // 
     });
 
 
-    $(".info-table-header").on('click', function() {
-        $(".info-table-header").not(this).removeClass("active");
-        $(this).addClass('active');
-
-        // Get the selected header label
-        var selectedLabel = $(this).attr('time');
-
-        // Set the date range in the time cell based on the selected header label
-        var currentDate = new Date();
-        var dateString;
-        var type;
-        let startDate, endDate, dateRange;
-        switch (selectedLabel) {
-            case "Today":
-                type = 'Today';
-                var today = new Date();
-                var starting_date = today.toLocaleDateString();
-                var ending_date = today.toLocaleDateString();
-                break;
-            case "Yesterday":
-                type = 'Yesterday';
-                var today = new Date();
-                var yesterday = new Date(today);
-                yesterday.setDate(today.getDate() - 1);
-                var starting_date = yesterday.toLocaleDateString();
-                var ending_date = yesterday.toLocaleDateString();
-                break;
-            case "Week":
-                type = 'Week';
-                var today = new Date();
-                var week_ago = new Date(today);
-                week_ago.setDate(today.getDate() - 7);
-                var starting_date = week_ago.toLocaleDateString();
-                var ending_date = today.toLocaleDateString();
-                break;
-            case "Month":
-                type = 'Month';
-                var today = new Date();
-                var month_ago = new Date(today);
-                month_ago.setDate(today.getDate() - 30);
-                var starting_date = month_ago.toLocaleDateString();
-                var ending_date = today.toLocaleDateString();
-                break;
-        }
-        var date_range = starting_date + ' - ' + ending_date;
-
-        ajaxCall(starting_date, ending_date)
-        // Set the date range in the time cell
-        $('td[colspan="4"]').text(date_range);
-    });
-    
-    $("#date_navigate").on('click', function() {
-        ajaxCall($("#start-date").val() ,$("#end-date").val());
-        // ajaxCall( ) 
-    });
-
-    function ajaxCall(from, to) {
-        // Send the AJAX request
-        $.ajax({
-            type: "POST",
-            url: "{{ url('/get/alarms') }}",
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            },
-            data: {
-                deviceId: $("#tc_device_id").val(),
-                // type: type,
-                from: from,
-                to:to
-            },
-            success: function(response) {
-                // Do something with the response
-                $("#fork_alarms").html(response);
-            },
-            error: function() {
-                // Handle errors
-            }
-        });
-
-    }
 
 
+    var current_cert =
+        ' <svg width="50" height="50"><circle cx="26" cy="26" r="22" stroke="green"stroke-width="4" fill="green" /><text fill="#ffffff"font-size="9"font-family="Verdana" x="5" y="32">CURRENT</text></svg>'
+    var expired_cert =
+        ' <svg width="50" height="50"><circle cx="26" cy="26" r="22" stroke="red"stroke-width="4" fill="red" /><text fill="#ffffff"font-size="9"font-family="Verdana" x="5" y="32">EXPIRED</text></svg>'
     $(".forklifts").on('click', function() {
         var data = JSON.parse($(this).attr('data'));
         console.log(data);
-        let serverTime = new Date(data.position.serverTime);
-        let last_time =
-            `${serverTime.getDate()}-${serverTime.getMonth()+1}-${serverTime.getFullYear()} ${serverTime.getHours()}:${serverTime.getMinutes()}:${serverTime.getSeconds()}`;
 
-        let braking = typeof data.braking !== 'undefined' ? data.braking : 0;
-        let accelerations = typeof data.accelerations !== 'undefined' ? data.accelerations : 0;
-        let contact = typeof data.position.attributes.ignition !== 'undefined' ? data.position.attributes
-            .ignition : "Off";
 
         $("#tc_device_id").val(data.forklift.device.tc_device_id)
         $("#fork_id").html(data.forklift.reg_no)
@@ -801,11 +671,46 @@
         $("#fork_brand").html(data.forklift.make)
         $("#fork_model").html(data.forklift.model)
         $("#fork_type").html("Fuel")
-        $("#fork_last_time").html(last_time)
-        $("#fork_alarms").html(braking + accelerations);
-        $("#contact").html(contact);
-        $("#fork_speed").html((data.position.speed * 1.852).toFixed(2));
-        $("#fork_state").html(data.position.attributes.motion ? "Machine in Motion" : "Machine Stopped");
+        $("#fork_status").html(data.forklift.rented == 0 ? "Rented" : "Owned")
+
+        const now = new Date();
+        if (data.forklift.gas_certificate_expiry != null) {
+            var certDate = new Date(data.forklift.gas_certificate_expiry);
+            if (certDate < now) {
+                $("#fork_gas_certificate").html(expired_cert)
+
+            } else {
+                $("#fork_gas_certificate").html(current_cert)
+            }
+
+        } else {
+            $("#fork_gas_certificate").html('-')
+
+        }
+
+        if (data.forklift.ability_certificate_expiry != null) {
+            var certDate = new Date(data.forklift.ability_certificate_expiry);
+            if (certDate < now) {
+                $("#fork_ability_certificate").html(expired_cert)
+
+            } else {
+                $("#fork_ability_certificate").html(current_cert)
+            }
+
+        } else {
+            $("#fork_ability_certificate").html('-')
+
+        }
+
+        $("#fork_state").html(data.forklift.status == "Maintenance" ? "Maintenance" : "Available");
+
+
+
+        // $("#fork_last_time").html(last_time)
+        // $("#fork_alarms").html(braking + accelerations);
+        // $("#contact").html(contact);
+        // $("#fork_speed").html((data.position.speed * 1.852).toFixed(2));
+        // $("#fork_state").html(data.position.attributes.motion ? "Machine in Motion" : "Machine Stopped");
         $(".info-table-header:first").trigger("click");
     });
 </script>

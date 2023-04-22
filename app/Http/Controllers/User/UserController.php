@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
 use App\Services\TcUserService;
 use URL;
+use Carbon\Carbon;
 
 class UserController extends Controller
 {
@@ -155,6 +156,14 @@ class UserController extends Controller
             $user->training_certificate = $request->training_certificate;
             $user->date_of_joining = $request->date_of_joining;
             $user->type = "Forklift Operator";
+
+            $user->id_expiry = $request->id_expiry;
+            $user->license_expiry = $request->license_expiry;
+            $user->training_expiry = $request->training_expiry;
+          
+            $user->id_renew = Carbon::now();
+            $user->license_renew = Carbon::now();
+            $user->training_renew = Carbon::now();
             if ($request->file('profile_avatar')) {
                 $image = time() . '' . rand(10, 10000) . '.' . $request->file('profile_avatar')->getClientOriginalExtension();
                 $request->profile_avatar->move(public_path('assets/media/user-profile-images'), $image);
@@ -171,6 +180,12 @@ class UserController extends Controller
                 $request->id_card->move(public_path('assets/media/user-profile-images'), $image);
                 $user->id_card = $image;
             }
+            if ($request->file('training_image')) {
+                $image = time() . '' . rand(10, 10000) . '.' . $request->file('training_image')->getClientOriginalExtension();
+                $request->training_image->move(public_path('assets/media/user-profile-images'), $image);
+                $user->training_image  = $image;
+            }
+    
             $user->company_id = Auth::user()->company_id;
             if ($user->save()) {
                 return redirect()->back()->with('success', 'User created successfully.');
@@ -181,6 +196,7 @@ class UserController extends Controller
 
     public function updateOperator(Request $request)
     {
+        // dd($request->training_expiry);
         $user = User::where('email', $request->email)->where('id', '!=', $request->user_id)->first();
         if (isset($user->id)) {
             return redirect()->back()->with('error', 'Email already exists.');
@@ -197,6 +213,22 @@ class UserController extends Controller
         $user->date_of_joining = $request->date_of_joining;
         $user->type = "Forklift Operator";
         $user->company_id = Auth::user()->company_id;
+
+        
+        if ($user->id_expiry < $request->id_expiry) {
+            $user->id_renew = Carbon::now();
+        }
+        if ($user->license_expiry < $request->license_expiry) {
+            $user->license_renew = Carbon::now();
+        }
+        if ($user->training_expiry < $request->training_expiry) {
+            $user->training_renew = Carbon::now();
+        }
+        $user->id_expiry = $request->id_expiry;
+        $user->license_expiry = $request->license_expiry;
+        $user->training_expiry = $request->training_expiry;
+      
+
         if ($request->file('profile_avatar')) {
             $image = time() . '' . rand(10, 10000) . '.' . $request->file('profile_avatar')->getClientOriginalExtension();
             $request->profile_avatar->move(public_path('assets/media/user-profile-images'), $image);
@@ -206,11 +238,19 @@ class UserController extends Controller
             $image = time() . '' . rand(10, 10000) . '.' . $request->file('license_image')->getClientOriginalExtension();
             $request->license_image->move(public_path('assets/media/user-profile-images'), $image);
             $user->license_image = $image;
-        }  if ($request->file('id_card')) {
+        } 
+        if ($request->file('id_card')) {
             $image = time() . '' . rand(10, 10000) . '.' . $request->file('id_card')->getClientOriginalExtension();
             $request->id_card->move(public_path('assets/media/user-profile-images'), $image);
             $user->id_card = $image;
         }
+        if ($request->file('training_image')) {
+            $image = time() . '' . rand(10, 10000) . '.' . $request->file('training_image')->getClientOriginalExtension();
+            $request->training_image->move(public_path('assets/media/user-profile-images'), $image);
+            $user->training_image  = $image;
+        }
+
+        // dd($user);
 
         if ($user->save()) {
             $this->TcUserService->updateTcUser($user);

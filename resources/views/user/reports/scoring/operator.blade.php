@@ -667,12 +667,12 @@
                                             <td>0</td>
                                             <td>{{ $value->name }}</td>
                                             <td>{{ $value->operator_id }}</td>
-                                            <td>{{ $value->impacts }}</td>
-                                            <td>3</td>
-                                            <td>{{ $value->accelerations }}</td>
-                                            <td>{{ $value->braking }}</td>
-                                            <td>{{ $value->accelerations }}</td>
-                                            <td>{{ $value->accelerations }}</td>
+                                            <td>0</td>
+                                            <td>0</td>
+                                            <td>0</td>
+                                            <td>0</td>
+                                            <td>0</td>
+                                            <td>0</td>
 
                                         </tr>
                                     @endforeach

@@ -7,8 +7,8 @@ use App\Models\Forklift;
 use App\Models\Maintenance;
 use Illuminate\Http\Request;
 use App\Services\TcDeviceService;
+use Carbon\Carbon;
 use Yajra\DataTables\DataTables;
-
 
 class MaintenanceController extends Controller
 {
@@ -22,7 +22,7 @@ class MaintenanceController extends Controller
     public function index(Request $request)
     {
         if ($request->ajax()) {
-            $data = Maintenance::where('id', '>', 0)->with('forklift');
+            $data = Maintenance::where('id', '>', 0)->with('forklift')->orderBy('created_at', 'DESC');
             $device_ids = '';
             foreach ($data as $value) {
                 if ($value->device != null)
@@ -47,11 +47,11 @@ class MaintenanceController extends Controller
         $data->type = $request->type;
         $data->description = $request->description;
         $data->status = 0;
+        $data->days = 0;
         if ($request->type == "Time") {
             $current_timestamp = time();
-            $new_timestamp = strtotime('+' . ($request->days == null ? 0 : $request->days) .  ' days +' . ($request->hours == null ? 0 : $request->hours) . ' hours', $current_timestamp);
+            $new_timestamp = strtotime('+' . ($request->hours == null ? 0 : $request->hours) . ' hours', $current_timestamp);
             $data->maintenance_at = date('Y-m-d H:i:s',$new_timestamp);
-            $data->days = $request->days;
             $data->hours = $request->hours;
         }else{
             // $forklift = Forklift::where('id',$request->forklift_id)->with('device')->first();
@@ -73,6 +73,9 @@ class MaintenanceController extends Controller
         // dd($request->all());
         $data = Maintenance::find($request->maintenance_id);
         $data->status = $request->status;
+        if($data->status == 1){
+            $data->completed_at = Carbon::now();
+        }
         if ($data->save()) {
             return redirect()->back()->with('success', 'Status updated successfully.');
         }
@@ -89,13 +92,12 @@ class MaintenanceController extends Controller
         $data->description = $request->description;
         if ($request->type == "Time") {
             $current_timestamp = strtotime($data->created_at);
-            $new_timestamp = strtotime('+' . ($request->days == null ? 0 : $request->days) .  ' days +' . ($request->hours == null ? 0 : $request->hours) . ' hours', $current_timestamp);
+            $new_timestamp = strtotime('+' . ($request->hours == null ? 0 : $request->hours) . ' hours', $current_timestamp);
             $data->maintenance_at = date('Y-m-d H:i:s',$new_timestamp);
-            $data->days = $request->days;
+            // $data->days = $request->days;
             $data->hours = $request->hours;
             $data->odometer = null;
         }else{
-            $data->days = 0;
             $data->hours = 0;
             $data->odometer = $request->odometer;
         }

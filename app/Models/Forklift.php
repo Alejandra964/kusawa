@@ -87,6 +87,15 @@ class Forklift extends Model
     {
         return $this->hasMany(Maintenance::class)->where('preventive', 0);
     }
+    public function latest_preventive()
+    {
+        return $this->preventive()->latest();
+    }
+
+    public function latest_corrective()
+    {
+        return $this->corrective()->latest();
+    }
 
     public function pending_maintenance()
     {

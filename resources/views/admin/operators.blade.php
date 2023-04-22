@@ -239,6 +239,41 @@
                                 @endforeach
                             </select>
                         </div>
+
+                        <div class="col-lg-9 col-xl-6">
+                            <label class="col-xl-3 col-lg-3 col-form-label"> ID
+                            </label>
+                            <input class="form-control" type="file" style="height: auto;" name="id_card">
+
+                        </div>
+                        <div class="form-group">
+                            <label>ID Expiry:</label>
+                            <input type="date" name="id_expiry" class="form-control form-control-solid" />
+                        </div>
+
+                        <div class="col-lg-9 col-xl-6">
+                            <label class="col-xl-3 col-lg-3 col-form-label"> License
+                            </label>
+                            <input class="form-control" type="file" style="height: auto;" name="license_image">
+
+                        </div>
+                        <div class="form-group">
+                            <label>License Expiry:</label>
+                            <input type="date" name="license_expiry" class="form-control form-control-solid" />
+                        </div>
+
+                        <div class="col-lg-9 col-xl-6">
+                            <label class="col-xl-3 col-lg-3 col-form-label"> Training
+                            </label>
+                            <input class="form-control" type="file" style="height: auto;" name="id_card">
+
+                        </div>
+                        <br>
+                        <div class="form-group">
+                            <label>Training Expiry:</label>
+                            <input type="date" name="training_expiry" class="form-control form-control-solid" />
+                        </div>
+
                     </div>
                     <div class="card-footer">
                         <button type="submit" class="btn btn-primary mr-2">{{ __('messages.submit') }}</button>
@@ -262,7 +297,7 @@
                 </button>
             </div>
             <div class="modal-body">
-                <form class="form" id="editForm" action="{{ url('admin/update/user') }}" method="POST"
+                <form class="form" id="editForm" action="{{ url('admin/update/operator') }}" method="POST"
                     enctype="multipart/form-data">
                     @csrf
                     <div class="card-body">
@@ -317,6 +352,41 @@
 
                             </select>
                         </div>
+
+                        <div class="col-lg-9 col-xl-6">
+                            <label class="col-xl-3 col-lg-3 col-form-label"> ID
+                            </label>
+                            <input class="form-control" type="file" style="height: auto;" name="id_card">
+
+                        </div>
+                        <div class="form-group">
+                            <label>ID Expiry:</label>
+                            <input type="date" name="id_expiry" class="form-control form-control-solid" />
+                        </div>
+
+                        <div class="col-lg-9 col-xl-6">
+                            <label class="col-xl-3 col-lg-3 col-form-label"> License
+                            </label>
+                            <input class="form-control" type="file" style="height: auto;" name="license_image">
+
+                        </div>
+                        <div class="form-group">
+                            <label>License Expiry:</label>
+                            <input type="date" name="license_expiry" class="form-control form-control-solid" />
+                        </div>
+
+                        <div class="col-lg-9 col-xl-6">
+                            <label class="col-xl-3 col-lg-3 col-form-label"> Training
+                            </label>
+                            <input class="form-control" type="file" style="height: auto;" name="id_card">
+
+                        </div>
+                        <br>
+                        <div class="form-group">
+                            <label>Training Expiry:</label>
+                            <input type="date" name="training_expiry" class="form-control form-control-solid" />
+                        </div>
+
 
               
 
