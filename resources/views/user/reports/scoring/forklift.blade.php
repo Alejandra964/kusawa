@@ -78,8 +78,8 @@
                         </div>
                     </li>
                     <li class="nav-item dropdown">
-                        <a class="nav-link h-100 dropdown-toggle active" data-toggle="dropdown" href="#" role="button"
-                            aria-haspopup="true" aria-expanded="false">
+                        <a class="nav-link h-100 dropdown-toggle active" data-toggle="dropdown" href="#"
+                            role="button" aria-haspopup="true" aria-expanded="false">
                             {{ __('messages.scoring') }}
                         </a>
                         <div class="dropdown-menu">
@@ -255,7 +255,7 @@
                                     <span id="fork_oil"> 0</span>
                                 </span>
                             </div>
-                           
+
                         </div>
                     </div>
                 </div>
@@ -564,7 +564,7 @@
                                     </tr>
                                 </thead>
                                 <tbody class="text-center">
-                                    @foreach ($response  as $value)
+                                    @foreach ($response as $value)
                                         <tr class="forklifts" data="{{ json_encode($value) }}"
                                             style="cursor:pointer">
 
@@ -572,11 +572,43 @@
                                             <td>{{ $value->forklift->reg_no }}</td>
                                             <td>{{ $value->forklift->make }}</td>
                                             <td>{{ $value->forklift->model }}</td>
-                                            <td>0</td>
-                                            <td>0</td>
-                                            <td>0</td>
-                                            <td>0</td>
-                                            <td>0</td>
+                                            <td>
+                                                @php
+                                                    $html = 0;
+                                                    if ($value->forklift->latest_preventive != null && isset($value->forklift->latest_preventive[0]) && $value->forklift->latest_preventive[0]->completed_at != null && isset($value->forklift->latest_preventive[0]) && $value->forklift->latest_preventive[0]->maintenance_at < date('Y-m-d', strtotime('now'))) {
+                                                        $html = 1;
+                                                    }
+                                                    echo $html;
+                                                @endphp
+                                            </td>
+                                            <td>
+                                                @php
+                                                    $html = 0;
+                                                    if ($value->forklift->latest_corrective != null && isset($value->forklift->latest_corrective[0]) && $value->forklift->latest_corrective[0]->completed_at != null && isset($value->forklift->latest_corrective[0]) && $value->forklift->latest_corrective[0]->maintenance_at < date('Y-m-d', strtotime('now'))) {
+                                                        $html = 1;
+                                                    }
+                                                    echo $html;
+                                                @endphp
+                                            </td>
+                                            <td>{{ $value->forklift->corrective_count }}</td>
+                                            <td>
+                                                @php
+                                                    if ($value->forklift->gas_certificate_expiry != null && $value->forklift->gas_certificate_expiry < date('Y-m-d', strtotime('now'))) {
+                                                        echo 1;
+                                                    }else {
+                                                        echo 0;
+                                                    }
+                                                @endphp
+                                            </td>
+                                            <td>
+                                                @php
+                                                    if ($value->forklift->ability_certificate_expiry != null && $value->forklift->ability_certificate_expiry < date('Y-m-d', strtotime('now'))) {
+                                                        echo 1;
+                                                    }else {
+                                                        echo 0;
+                                                    }
+                                                @endphp
+                                            </td>
                                         </tr>
                                     @endforeach
                                 </tbody>
@@ -605,7 +637,6 @@
 <script type="text/javascript" language="javascript" src="https://cdn.datatables.net/buttons/1.4.1/js/buttons.print.min.js"></script> --}}
 
 <script>
-
     $(document).on('ready', function() {
 
         $("#reports_menu").addClass("menu-item-active");

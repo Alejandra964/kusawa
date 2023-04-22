@@ -89,6 +89,13 @@ class InspectionController extends Controller
         $questions = CustomInspectionQuestions::where('inspection_id', $id)->get();
         return view('user/custom_inspection_details', compact('questions','detail'));
     }
+    public function disableChecklist($forklift)
+    {
+        $inspection = ForkliftInspection::where('forklift_id',$forklift)->where('created_at','>=', date('Y-m-d',strtotime('now')))->first();
+        $inspection->disabled = 0;
+        return $inspection->save();
+    }
+
     public function messageToOperator($fcm_token){
         //dd(env('FIREBASE_SERVER_API_KEY')); 
         $SERVER_API_KEY = env('FIREBASE_SERVER_API_KEY');

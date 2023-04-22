@@ -146,18 +146,10 @@
                                 class=" form-control form-control-solid" />
                         </div>
                         <div class="form-group maintenance-duration" style="display:none;">
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <label>Days:</label>
-                                    <input type="number" name="days" placeholder="Enter days..."
-                                        class="form-control form-control-solid" />
-                                </div>
-                                <div class="col-md-6">
-                                    <label>Hours:</label>
-                                    <input type="number" name="hours" placeholder="Enter hours..."
-                                        class="form-control form-control-solid" />
-                                </div>
-                            </div>
+
+                            <label>Hours:</label>
+                            <input type="number" name="hours" placeholder="Enter hours..."
+                                class="form-control form-control-solid" />
                         </div>
                         <div class="form-group">
                             <label>Description</label>
@@ -229,18 +221,9 @@
                             class=" form-control form-control-solid" />
                     </div>
                     <div class="form-group maintenance-duration" style="display:none;">
-                        <div class="row">
-                            <div class="col-md-6">
-                                <label>Days:</label>
-                                <input type="number" name="days" placeholder="Enter days..." id="days"
-                                    class="form-control form-control-solid" />
-                            </div>
-                            <div class="col-md-6">
-                                <label>Hours:</label>
-                                <input type="number" name="hours" placeholder="Enter hours..." id="hours"
-                                    class="form-control form-control-solid" />
-                            </div>
-                        </div>
+                        <label>Hours:</label>
+                        <input type="number" name="hours" placeholder="Enter hours..." id="hours"
+                            class="form-control form-control-solid" />
                     </div>
                     <div class="form-group">
                         <label>Description</label>
@@ -298,7 +281,8 @@
     </div>
 </div>
 
-<div class="modal fade" id="maintenanceDeleteModal" tabindex="-1" role="dialog" aria-labelledby="maintenanceDeleteModalLabel" aria-hidden="true">
+<div class="modal fade" id="maintenanceDeleteModal" tabindex="-1" role="dialog"
+    aria-labelledby="maintenanceDeleteModalLabel" aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
@@ -312,7 +296,8 @@
             </div>
             <div class="modal-footer">
                 <a id="deleteUrl" class="btn btn-primary font-weight-bold">Yes</a>
-                <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-light-primary font-weight-bold"
+                    data-dismiss="modal">Close</button>
             </div>
         </div>
     </div>
@@ -426,9 +411,9 @@
     });
 
 
-    $(document).on('click','.delete-maintenance',function (){
+    $(document).on('click', '.delete-maintenance', function() {
         let maintenance = $(this).attr('maintenance_id');
-        $("#deleteUrl").attr('href',"{{ url('/delete/maintenance') }}" + "/" + maintenance);
+        $("#deleteUrl").attr('href', "{{ url('/delete/maintenance') }}" + "/" + maintenance);
         $("#maintenanceDeleteModal").modal('show');
     });
 
@@ -466,7 +451,15 @@
                 title: 'Time',
                 render: function(data, type, row) {
                     if (row.type == "Time") {
-                        return data
+                        const dateString = data;
+                        const dateObj = new Date(dateString);
+                        const currentTime = new Date();
+                        const timeDiffMs = dateObj - currentTime;
+                        const remainingHours = Math.round(timeDiffMs / (1000 * 60 * 60));
+                        if (remainingHours < 0) {
+                            return "Completed"
+                        }
+                        return remainingHours + " Hrs"
                     } else {
                         return "-"
                     }
@@ -518,7 +511,8 @@
                         html += '<a href="javascript:;" maintenance_id=' + data +
                             ' class="edit-maintenance btn btn-sm btn-clean btn-icon mr-2" title="Edit details">	                            <span class="svg-icon svg-icon-md">	                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">	                                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">	                                        <rect x="0" y="0" width="24" height="24"></rect>	                                        <path d="M8,17.9148182 L8,5.96685884 C8,5.56391781 8.16211443,5.17792052 8.44982609,4.89581508 L10.965708,2.42895648 C11.5426798,1.86322723 12.4640974,1.85620921 13.0496196,2.41308426 L15.5337377,4.77566479 C15.8314604,5.0588212 16,5.45170806 16,5.86258077 L16,17.9148182 C16,18.7432453 15.3284271,19.4148182 14.5,19.4148182 L9.5,19.4148182 C8.67157288,19.4148182 8,18.7432453 8,17.9148182 Z" fill="#000000" fill-rule="nonzero" transform="translate(12.000000, 10.707409) rotate(-135.000000) translate(-12.000000, -10.707409) "></path>	                                        <rect fill="#000000" opacity="0.3" x="5" y="20" width="15" height="2" rx="1"></rect>	                                    </g>	                                </svg>	                            </span></a>'
                         // console.log(row.blocked);
-                        html += '&nbsp;<a href="javascript:;" maintenance_id='+ data +' class="delete-maintenance btn btn-sm btn-clean btn-icon" title="Delete">	                            <span class="svg-icon svg-icon-md">	                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">	                                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">	                                        <rect x="0" y="0" width="24" height="24"></rect>	                                        <path d="M6,8 L6,20.5 C6,21.3284271 6.67157288,22 7.5,22 L16.5,22 C17.3284271,22 18,21.3284271 18,20.5 L18,8 L6,8 Z" fill="#000000" fill-rule="nonzero"></path>	                                        <path d="M14,4.5 L14,4 C14,3.44771525 13.5522847,3 13,3 L11,3 C10.4477153,3 10,3.44771525 10,4 L10,4.5 L5.5,4.5 C5.22385763,4.5 5,4.72385763 5,5 L5,5.5 C5,5.77614237 5.22385763,6 5.5,6 L18.5,6 C18.7761424,6 19,5.77614237 19,5.5 L19,5 C19,4.72385763 18.7761424,4.5 18.5,4.5 L14,4.5 Z" fill="#000000" opacity="0.3"></path>	                                    </g>	                                </svg>	                            </span>	                        </a>'
+                        html += '&nbsp;<a href="javascript:;" maintenance_id=' + data +
+                            ' class="delete-maintenance btn btn-sm btn-clean btn-icon" title="Delete">	                            <span class="svg-icon svg-icon-md">	                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">	                                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">	                                        <rect x="0" y="0" width="24" height="24"></rect>	                                        <path d="M6,8 L6,20.5 C6,21.3284271 6.67157288,22 7.5,22 L16.5,22 C17.3284271,22 18,21.3284271 18,20.5 L18,8 L6,8 Z" fill="#000000" fill-rule="nonzero"></path>	                                        <path d="M14,4.5 L14,4 C14,3.44771525 13.5522847,3 13,3 L11,3 C10.4477153,3 10,3.44771525 10,4 L10,4.5 L5.5,4.5 C5.22385763,4.5 5,4.72385763 5,5 L5,5.5 C5,5.77614237 5.22385763,6 5.5,6 L18.5,6 C18.7761424,6 19,5.77614237 19,5.5 L19,5 C19,4.72385763 18.7761424,4.5 18.5,4.5 L14,4.5 Z" fill="#000000" opacity="0.3"></path>	                                    </g>	                                </svg>	                            </span>	                        </a>'
                         html += '&nbsp;<a href="javascript:;" maintenance_id=' + data +
                             '  status=' + row.status +
                             ' class="edit-status btn btn-sm btn-clean btn-icon" title="Update Status">	                           <span class="svg-icon svg-icon-primary svg-icon-2x"><!--begin::Svg Icon | path:C:\wamp64\www\keenthemes\themes\metronic\theme\html\demo1\dist/../src/media/svg/icons\Shopping\Settings.svg--><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">        <rect opacity="0.200000003" x="0" y="0" width="24" height="24"/>        <path d="M4.5,7 L9.5,7 C10.3284271,7 11,7.67157288 11,8.5 C11,9.32842712 10.3284271,10 9.5,10 L4.5,10 C3.67157288,10 3,9.32842712 3,8.5 C3,7.67157288 3.67157288,7 4.5,7 Z M13.5,15 L18.5,15 C19.3284271,15 20,15.6715729 20,16.5 C20,17.3284271 19.3284271,18 18.5,18 L13.5,18 C12.6715729,18 12,17.3284271 12,16.5 C12,15.6715729 12.6715729,15 13.5,15 Z" fill="#000000" opacity="0.3"/>        <path d="M17,11 C15.3431458,11 14,9.65685425 14,8 C14,6.34314575 15.3431458,5 17,5 C18.6568542,5 20,6.34314575 20,8 C20,9.65685425 18.6568542,11 17,11 Z M6,19 C4.34314575,19 3,17.6568542 3,16 C3,14.3431458 4.34314575,13 6,13 C7.65685425,13 9,14.3431458 9,16 C9,17.6568542 7.65685425,19 6,19 Z" fill="#000000"/>    </g></svg><!--end::Svg Icon--></span>	                        </a'

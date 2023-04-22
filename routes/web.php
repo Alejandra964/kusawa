@@ -15,6 +15,8 @@ use App\Http\Controllers\User\ForkliftController as UserForkliftsController;
 use App\Http\Controllers\User\InspectionController as UserInspectionController;
 use App\Http\Controllers\User\MaintenanceController as UserMaintenanceController;
 use App\Http\Controllers\User\ReportsController as UserReportsController;
+use App\Http\Controllers\Admin\ReportsController as AdminReportsController;
+use App\Http\Controllers\Admin\MaintenanceController as AdminMaintenanceController;
 
 /*
 |--------------------------------------------------------------------------
@@ -43,6 +45,10 @@ Route::get('/admindash', function () {
 Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::get('dashboard', [AdminDashboardController::class, 'index']);
   Route::get('change/lang', [AdminDashboardController::class, 'lang_change'])->name('LangChange');
+  Route::get('devices/status', [AdminDashboardController::class, 'status']);
+  Route::get('devices/shifts', [AdminDashboardController::class, 'shifts']);
+  Route::get('devices/idle', [AdminDashboardController::class, 'idle_time']);
+  Route::get('devices/alarms', [AdminDashboardController::class, 'alarms']);
 
   Route::get('companies', [AdminCompaniesController::class, 'index']);
   Route::post('register/company', [AdminCompaniesController::class, 'register']);
@@ -91,9 +97,38 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::get('/get/forklift/{id}', [AdminForkliftsController::class, 'get']);
   Route::post('/update/forklift', [AdminForkliftsController::class, 'update']);
   Route::get('/forklift/delete/{id}', [AdminForkliftsController::class, 'delete']);
+  Route::get('/update/forklift/restriction/{forklift}/{status}', [AdminForkliftsController::class, 'updateRestriction']);
   Route::get('/get/company/operators/{id}', [AdminCompaniesController::class, 'companyOperators']);
   Route::put('/forklift-status/{id}', [AdminForkliftsController::class, 'changeStatus']);
   Route::get('/forklifts/positions', [AdminForkliftsController::class, 'positions']);
+  Route::get('/checklist/disable/{forklift}', [UserInspectionController::class, 'disableChecklist']);
+  Route::post('/update/forklift/status', [AdminForkliftsController::class, 'changeAvailability']);
+
+
+  //Reports
+  Route::get('operational/control', [AdminReportsController::class, 'control']);
+  Route::get('operational/maintainence', [AdminReportsController::class, 'maintenance']);
+  Route::get('operational/productivity', [AdminReportsController::class, 'productivity']);
+  Route::get('operational/security', [AdminReportsController::class, 'security']);
+  Route::post('/get/operator/checklists', [AdminReportsController::class, 'getChecklists']);
+  Route::get('documents/forklifts', [AdminReportsController::class, 'forklift']);
+  Route::get('documents/operator', [AdminReportsController::class, 'operator']);
+  Route::get('scoring/operator', [AdminReportsController::class, 'operator_scoring']);
+  Route::get('scoring/forklifts', [AdminReportsController::class, 'forklift_scoring']);
+
+  Route::get('get/device/path', [AdminReportsController::class, 'getDevicePath']);
+  Route::get('get/device/path/ignition', [AdminReportsController::class, 'getDevicePathIgnition']);
+
+  Route::post('get/alarms', [AdminReportsController::class, 'getAlarms']);
+  Route::post('get/maintenance/alarms', [AdminReportsController::class, 'maintenanceAlarms']);
+
+  //Maintenance
+  Route::get('/maintenance', [AdminMaintenanceController::class, 'index']);
+  Route::post('/create/maintenance', [AdminMaintenanceController::class, 'create']);
+  Route::get('/get/maintenance/{id}', [AdminMaintenanceController::class, 'get']);
+  Route::post('/update/maintenance', [AdminMaintenanceController::class, 'update']);
+  Route::post('/update/maintenance/status', [AdminMaintenanceController::class, 'updateStatus']);
+  Route::get('/delete/maintenance/{id}', [AdminMaintenanceController::class, 'delete']);
 });
 
 Route::group(['middleware' => ['userauth']], function () {
@@ -128,6 +163,7 @@ Route::group(['middleware' => ['userauth']], function () {
   Route::get('/get/forklift/{id}', [UserForkliftsController::class, 'get']);
   Route::post('/update/forklift/status', [UserForkliftsController::class, 'changeAvailability']);
   Route::post('/update/forklift', [UserForkliftsController::class, 'update']);
+  Route::get('/update/forklift/restriction/{forklift}/{status}', [UserForkliftsController::class, 'updateRestriction']);
   Route::get('/forklift/delete/{id}', [UserForkliftsController::class, 'delete']);
   Route::put('/forklift-status/{id}', [UserForkliftsController::class, 'changeStatus']);
   Route::get('/forklifts/positions', [UserForkliftsController::class, 'positions']);
@@ -137,21 +173,25 @@ Route::group(['middleware' => ['userauth']], function () {
   Route::get('custom/inspections', [UserInspectionController::class, 'customInspections']);
   Route::post('/create/custom/inspection/questions', [UserInspectionController::class, 'storeCustomQuestions']);
   Route::get('custom/inspection/details/{id}', [UserInspectionController::class, 'customInspectionDetails']);
-  
+  Route::get('/checklist/disable/{forklift}', [UserInspectionController::class, 'disableChecklist']);
+
   //Reports
-  
+
   Route::get('operational/control', [UserReportsController::class, 'control']);
   Route::get('operational/maintainence', [UserReportsController::class, 'maintenance']);
   Route::get('operational/productivity', [UserReportsController::class, 'productivity']);
   Route::get('operational/security', [UserReportsController::class, 'security']);
+  Route::post('/get/operator/checklists', [UserReportsController::class, 'getChecklists']);
   Route::get('documents/forklifts', [UserReportsController::class, 'forklift']);
   Route::get('documents/operator', [UserReportsController::class, 'operator']);
   Route::get('scoring/operator', [UserReportsController::class, 'operator_scoring']);
   Route::get('scoring/forklifts', [UserReportsController::class, 'forklift_scoring']);
-  
+
   Route::get('get/device/path', [UserReportsController::class, 'getDevicePath']);
   Route::get('get/device/path/ignition', [UserReportsController::class, 'getDevicePathIgnition']);
 
+  Route::post('get/alarms', [UserReportsController::class, 'getAlarms']);
+  Route::post('get/maintenance/alarms', [UserReportsController::class, 'maintenanceAlarms']);
 
   //Maintenance
   Route::get('/maintenance', [UserMaintenanceController::class, 'index']);
@@ -160,12 +200,4 @@ Route::group(['middleware' => ['userauth']], function () {
   Route::post('/update/maintenance', [UserMaintenanceController::class, 'update']);
   Route::post('/update/maintenance/status', [UserMaintenanceController::class, 'updateStatus']);
   Route::get('/delete/maintenance/{id}', [UserMaintenanceController::class, 'delete']);
- 
-  Route::post('get/alarms', [UserReportsController::class, 'getAlarms']);
-  Route::post('get/maintenance/alarms', [UserReportsController::class, 'maintenanceAlarms']);
-  
-
- 
-  
-
 });

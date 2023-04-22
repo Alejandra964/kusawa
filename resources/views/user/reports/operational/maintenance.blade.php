@@ -103,7 +103,7 @@
               <li class="nav-item"> --}}
             <div class="col-6 text-end">
                 <a class="nav-item m-auto" href="#" role="button">
-                    10 of 129
+                    Showing  {{count($response)}} of {{count($response)}}
                 </a>
             </div>
             <div class="col-3 text-end p-1">

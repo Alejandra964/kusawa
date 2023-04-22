@@ -14,6 +14,7 @@ use URL;
 use App\Services\GeofenceService;
 use App\Services\TcUserService;
 use App\Services\TcDeviceService;
+use Carbon\Carbon;
 
 class ForkliftController extends Controller
 {
@@ -52,15 +53,17 @@ class ForkliftController extends Controller
     {
         // dd($request->all());
         $newDevice = Device::find($request->device_id);
-        if (!empty($request->device_id) && !empty($request->operator_id)) {
-            $newOperator = User::find($request->operator_id);
-            if ($newOperator != null)
-                $this->TcUserService->assginDeviceToTcUser($newOperator->tc_user_id, $newDevice->tc_device_id);
-        }
-        if (!empty($request->device_id)  && !empty($request->warehouse_id)) {
-            $newWarehouse = Warehouse::find($request->warehouse_id);
-            if ($newWarehouse != null)
-                $this->GeofenceService->assignGeofence($newDevice->tc_device_id, $newWarehouse->geofence_id);
+        if ($newDevice != null) {
+            if (!empty($request->device_id) && !empty($request->operator_id)) {
+                $newOperator = User::find($request->operator_id);
+                if ($newOperator != null)
+                    $this->TcUserService->assginDeviceToTcUser($newOperator->tc_user_id, $newDevice->tc_device_id);
+            }
+            if (!empty($request->device_id)  && !empty($request->warehouse_id)) {
+                $newWarehouse = Warehouse::find($request->warehouse_id);
+                if ($newWarehouse != null)
+                    $this->GeofenceService->assignGeofence($newDevice->tc_device_id, $newWarehouse->geofence_id);
+            }
         }
 
         $forklift = new Forklift();
@@ -72,6 +75,30 @@ class ForkliftController extends Controller
         $forklift->reg_no = $request->reg_no;
         $forklift->company_id = $request->company_id;
         $forklift->operator_id = $request->operator_id;
+        $forklift->gas_certificate_expiry = $request->gas_expiry;
+        $forklift->ability_certificate_expiry = $request->ability_expiry;
+        $forklift->equipment_certificate_expiry = $request->equipment_expiry;
+        $forklift->rented = $request->asset_status;
+
+        $forklift->gas_certificate_renew = Carbon::now();
+        $forklift->ability_certificate_renew = Carbon::now();
+        $forklift->equipment_certificate_renew = Carbon::now();
+
+        if ($request->file('gas_certificate')) {
+            $image = time() . '' . rand(10, 10000) . '.' . $request->file('gas_certificate')->getClientOriginalExtension();
+            $request->gas_certificate->move(public_path('assets/media/forklift-document-images'), $image);
+            $forklift->gas_certificate = $image;
+        }
+        if ($request->file('ability_certificate')) {
+            $image = time() . '' . rand(10, 10000) . '.' . $request->file('ability_certificate')->getClientOriginalExtension();
+            $request->ability_certificate->move(public_path('assets/media/forklift-document-images'), $image);
+            $forklift->ability_certificate = $image;
+        }
+        if ($request->file('equipment_certificate')) {
+            $image = time() . '' . rand(10, 10000) . '.' . $request->file('equipment_certificate')->getClientOriginalExtension();
+            $request->equipment_certificate->move(public_path('assets/media/forklift-document-images'), $image);
+            $forklift->equipment_certificate = $image;
+        }
         if ($forklift->save()) {
             return redirect()->back()->with('success', 'Compnay registered successfully.');
         }
@@ -110,6 +137,26 @@ class ForkliftController extends Controller
         return response()->json($message);
     }
 
+    
+    public function changeAvailability(Request $request)
+    {
+        // dd($request->all());
+        $data = Forklift::find($request->forklift_id);
+        $data->status = $request->status;
+        if ($data->save()) {
+            return redirect()->back()->with('success', 'Status updated successfully.');
+        }
+        return redirect()->back()->with('error', 'Something went wrong.');
+    }
+
+
+
+    public function updateRestriction($forklift, $status)
+    {
+        $forklift = Forklift::find($forklift);
+        $forklift->restricted = $status;
+        return $forklift->save();
+    }
 
     public function update(Request $request)
     {
@@ -153,6 +200,38 @@ class ForkliftController extends Controller
         $forklift->reg_no = $request->reg_no;
         $forklift->company_id = $request->company_id;
         $forklift->operator_id = $request->operator_id;
+        $forklift->rented = $request->asset_status;
+
+
+        if ($forklift->gas_certificate_expiry < $request->gas_expiry) {
+            $forklift->gas_certificate_renew = Carbon::now();
+        }
+        if ($forklift->ability_certificate_expiry < $request->ability_expiry) {
+            $forklift->ability_certificate_renew = Carbon::now();
+        }
+        if ($forklift->equipment_certificate_expiry < $request->equipment_expiry) {
+            $forklift->equipment_certificate_renew = Carbon::now();
+        }
+        $forklift->gas_certificate_expiry = $request->gas_expiry;
+        $forklift->ability_certificate_expiry = $request->ability_expiry;
+        $forklift->equipment_certificate_expiry = $request->equipment_expiry;
+
+        if ($request->file('gas_certificate')) {
+            $image = time() . '' . rand(10, 10000) . '.' . $request->file('gas_certificate')->getClientOriginalExtension();
+            $request->gas_certificate->move(public_path('assets/media/forklift-document-images'), $image);
+            $forklift->gas_certificate = $image;
+        }
+        if ($request->file('ability_certificate')) {
+            $image = time() . '' . rand(10, 10000) . '.' . $request->file('ability_certificate')->getClientOriginalExtension();
+            $request->ability_certificate->move(public_path('assets/media/forklift-document-images'), $image);
+            $forklift->ability_certificate = $image;
+        }
+        if ($request->file('equipment_certificate')) {
+            $image = time() . '' . rand(10, 10000) . '.' . $request->file('equipment_certificate')->getClientOriginalExtension();
+            $request->equipment_certificate->move(public_path('assets/media/forklift-document-images'), $image);
+            $forklift->equipment_certificate = $image;
+        }
+
         if ($forklift->save()) {
             return redirect()->back()->with('success', 'Forklift updated successfully.');
         }

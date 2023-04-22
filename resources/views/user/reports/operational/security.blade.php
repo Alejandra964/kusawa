@@ -105,7 +105,7 @@
               <li class="nav-item"> --}}
             <div class="col-6 text-end">
                 <a class="nav-item m-auto" href="#" role="button">
-                    10 of 129
+                    Showing  {{count($response)}} of {{count($response)}}
                 </a>
             </div>
             <div class="col-3 text-end p-1">
@@ -244,7 +244,8 @@
                                 </svg>
                             </div>
                         </div>
-                        <input type="hidden" id="tc_device_id" value="0">
+                        <input type="hidden" id="forklift_id" value="0">
+                        <input type="hidden" id="operator_id" value="0">
                         <div id="kt_card_widget_13_chart" class="row table-responsive p-0 m-0 mb-3">
                             <table class="table table-bordered">
                                 <thead>
@@ -284,7 +285,7 @@
                             <div class="col-lg-4 three-tabs spanflx p-0 ">
                                 <p class="fw-600">Operator ID </p>
                                 <span class="text-muted">
-                                    <span id="fork_oil">
+                                    <span id="fork_operator">
                                         <svg width="50" height="50">
                                             <circle cx="25" cy="25" r="20" stroke="red"
                                                 stroke-width="4" fill="red" />
@@ -296,7 +297,7 @@
                             <div class="col-lg-4 three-tabs spanflx p-0 ">
                                 <p class="fw-600">Checklist configured</p>
                                 <span class="text-muted">
-                                    <span id="fork_transmission">
+                                    <span id="fork_checklist">
                                         <svg width="50" height="50">
                                             <circle cx="25" cy="25" r="20" stroke="red"
                                                 stroke-width="4" fill="red" />
@@ -311,52 +312,60 @@
                                 <p class="fw-600">Checklist Registration</p>
                                 <span class="text-muted">
 
-                                    <span id="fork_transmission"> 0</span>
+                                    <span id="operator_checklists"> 0</span>
                                 </span>
 
 
                             </div>
                             <div class="col-lg-4 three-tabs spanflx  p-0">
                                 <p class="fw-600">Checklist not
-                                    configured</p> <span class="text-muted">
-                                    <svg width="50" height="50">
-                                        <circle cx="25" cy="25" r="20" stroke="green"
-                                            stroke-width="4" fill="green" />
-                                        <text fill="#ffffff" font-size="15" font-family="Verdana" x="11"
-                                            y="32">YES</text>
-                                    </svg> </span>
+                                    configured</p>
+                                <span class="text-muted">
+                                    <span id="fork_checklist_not">
+                                        <svg width="50" height="50">
+                                            <circle cx="25" cy="25" r="20" stroke="green"
+                                                stroke-width="4" fill="green" />
+                                            <text fill="#ffffff" font-size="15" font-family="Verdana" x="11"
+                                                y="32">YES</text>
+                                        </svg>
+                                    </span>
+                                </span>
                             </div>
                             <div class="col-lg-4 three-tabs spanflx p-0">
                                 <p class="fw-600">Does not use
-                                    restriction</p> <span class="text-muted">
-                                    <svg width="50" height="50">
-                                        <circle cx="25" cy="25" r="20" stroke="red"
-                                            stroke-width="4" fill="red" />
-                                        <text fill="#ffffff" font-size="20" font-family="Verdana" x="10"
-                                            y="33">NO</text>
-                                    </svg> </span>
+                                    restriction</p>
+                                <span class="text-muted">
+                                    <span id="fork_restricted">
+                                        <svg width="50" height="50">
+                                            <circle cx="25" cy="25" r="20" stroke="red"
+                                                stroke-width="4" fill="red" />
+                                            <text fill="#ffffff" font-size="20" font-family="Verdana" x="10"
+                                                y="33">NO</text>
+                                        </svg>
+                                    </span>
+                                </span>
                             </div>
                         </div>
                         <div id="kt_card_widget_13_chart" class="row p-6">
                             <div class="col-md-6 text-center" style="border-right: 3px solid #b7b6b6;">
                                 <div class="col-lg-12 three-tabs spanflx p-0 ">
-                                    <a href="javascript:void(0);">Start Checklist</a>
+                                    <a href="{{url('/inspections')}}">Start Checklist</a>
 
                                 </div>
                                 <div class="col-lg-12 three-tabs spanflx p-0 ">
-                                    <a href="javascript:void(0);">Disable checklist</a>
+                                    <a href="javascript:void(0);"  class="badge badge-danger my-1"  id="disable_checklist" >Disable checklist</a>
 
                                 </div>
 
                             </div>
                             <div class="col-md-6">
                                 <div class="col-lg-12 three-tabs">
-                                    <a href="javascript:void(0);">Disable restriction</a>
+                                    <a href="javascript:void(0);" class="badge badge-danger my-1" id="disable_restriction">Disable restriction</a>
 
 
                                 </div>
                                 <div class="col-lg-12 three-tabs">
-                                    <a href="javascript:void(0);">Enable restriction</a>
+                                    <a href="javascript:void(0);" class="badge badge-success my-1" id="enable_restriction">Enable restriction</a>
 
 
                                 </div>
@@ -979,7 +988,9 @@
                                             {{-- <td>{{ isset($value->position->attributes->ignition) && $value->position->attributes->ignition ? 'On' : 'Off' }}
                                             </td> --}}
                                             {{-- <td>{{ isset($value->braking) ? $value->braking : 0 }}</td> --}}
-                                            <td id="{{ 'remaining-hours-' . $value->forklift->id}}">{{ $value->forklift->pending_maintenance == null ? "-" : now()->diffInHours( $value->forklift->pending_maintenance->maintenance_at); }}</td>
+                                            <td id="{{ 'remaining-hours-' . $value->forklift->id }}">
+                                                {{ $value->forklift->pending_maintenance == null ? '-' : now()->diffInHours($value->forklift->pending_maintenance->maintenance_at) }}
+                                            </td>
 
                                         </tr>
                                     @endforeach
@@ -996,93 +1007,18 @@
 </div>
 
 <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 
-
-{{-- <script src="https://cdn.datatables.net/1.13.1/js/jquery.dataTables.min.js"></script>
-<script src="https://cdn.datatables.net/buttons/1.0.3/js/dataTables.buttons.min.js"></script>
-
-<link rel="stylesheet" href="https://cdn.datatables.net/1.13.1/css/jquery.dataTables.min.css">
-<link rel="stylesheet" href="https://cdn.datatables.net/buttons/1.0.3/css/buttons.dataTables.min.css">
-<script type="text/javascript" language="javascript" src="https://cdn.datatables.net/buttons/1.4.1/js/dataTables.buttons.min.js"></script>
-<script type="text/javascript" language="javascript" src="https://cdn.datatables.net/buttons/1.4.1/js/buttons.flash.min.js"></script>
-<script type="text/javascript" language="javascript" src="https://cdn.datatables.net/buttons/1.4.1/js/buttons.html5.min.js"></script>
-<script type="text/javascript" language="javascript" src="https://cdn.datatables.net/buttons/1.4.1/js/buttons.print.min.js"></script> --}}
 
 <script>
-    // var table = $('#forklift_table').DataTable({
-    //         "serverSide": false,
-    //         "responsive": true,
-    //         "rowReorder": true,
-    //         "autoWidth": true,
-    //         ajax: {
-    //             url: "{{ url('/operational/control') }}" ,
-    //             type: "GET",
-    //             dataType: "json",
-    //             //  success:function(){alert('hello');}
-    //         },
-    //         dom: 'Blfrtip',
-    //         buttons: [
-    //             'copy', 'csv', 'excel', 'pdf', 'print'
-    //         ],
-    //         // columns: [
-    //         //     {
-    //         //         "title": "#",
-    //         //         render: function (data, type, row, meta) {
-    //         //             return meta.row + meta.settings._iDisplayStart + 1;
-    //         //         }
-    //         //     },
-    //         //     {
-    //         //         data: 'duration',
-    //         //         title: 'Geofence Name',
-    //         //         render: function(data, type, row) {
-    //         //             return row.geofence.name;
-    //         //         }
-
-    //         //     },
-    //         //     {
-    //         //         data: 'enter_time',
-    //         //         title: 'Enter time'
-    //         //     },
-    //         //     {
-    //         //         data: 'exit_time',
-    //         //         title: 'Exit time',
-    //         //     },
-    //         //     {
-    //         //         data: 'duration',
-    //         //         title: 'Duration'
-    //         //     },
-    //         //     {
-    //         //         data: 'moving_time',
-    //         //         title: 'Moving Time',
-    //         //         render: function(data, type, row) {
-    //         //             var html = '<div class="text-nowrap align-middle">'+
-    //         //                 '<span class="text-succcess">' + row.moving_time + '</span>';
-    //         //             return html;
-    //         //         }
-    //         //     },
-    //         //     {
-    //         //         data: 'stop_time',
-    //         //         title: 'Stop time',
-    //         //         render: function(data, type, row) {
-    //         //             var html = '<div class="text-nowrap align-middle">'+
-    //         //                 '<span class="text-danger">' + row.stop_time + '</span>';
-    //         //             return html;
-    //         //         }
-    //         //     },
-    //         //     {
-    //         //         data: 'idle_time',
-    //         //         title: 'Idle time',
-    //         //         render: function(data, type, row) {
-    //         //             var html = '<div class="text-nowrap align-middle">'+
-    //         //                 '<span class="text-warning">' + row.idle_time + '</span>';
-    //         //             return html;
-    //         //         }
-    //         //     },
-    //         // ]
-    //     });
-
-
+    var
+        htmlNo =
+        ' <svg width="50" height="50"><circle cx="25" cy="25" r="20" stroke="red"stroke-width="4" fill="red" /><text fill="#ffffff" font-size="20" font-family="Verdana" x="10"y="33">NO</text></svg>'
+    var htmlYes =
+        ' <svg width="50" height="50"><circle cx="25" cy="25" r="20" stroke="green"stroke-width="4" fill="green" /><text fill="#ffffff" font-size="15" font-family="Verdana" x="11"y="32">YES</text></svg> '
     $(document).on('ready', function() {
+
 
         $(".progress").each(function() {
             var $bar = $(this).find(".bar");
@@ -1187,19 +1123,19 @@
         // Send the AJAX request
         $.ajax({
             type: "POST",
-            url: "{{ url('/get/alarms') }}",
+            url: "{{ url('/get/operator/checklists') }}",
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
             data: {
-                deviceId: $("#tc_device_id").val(),
-                // type: type,
+                operatorId: $("#operator_id").val(),
+                forkId: $("#forklift_id").val(),
                 from: from,
                 to: to
             },
             success: function(response) {
                 // Do something with the response
-                $("#fork_alarms").html(response);
+                $("#operator_checklists").html(response);
             },
             error: function() {
                 // Handle errors
@@ -1209,6 +1145,56 @@
     }
 
 
+    $("#disable_checklist").on('click', function() {
+        $.ajax({
+            type: "GET",
+            url: "{{ url('/checklist/disable') }}" + "/" + $("#forklift_id").val(),
+            success: function(response) {
+                // Do something with the response
+                // $("#operator_checklists").html(response);
+                toastr.success('Disabled successfully!');
+
+            },
+            error: function() {
+                // Handle errors
+                toastr.error('Something went wrong!');
+
+            }
+        });
+    });
+
+    $("#enable_restriction").on('click', function() {
+        updateRestriction(1)
+    });
+    $("#disable_restriction").on('click', function() {
+        updateRestriction(0);
+    });
+
+    function updateRestriction(status) {
+        $.ajax({
+            type: "GET",
+            url: "{{ url('/update/forklift/restriction') }}" + "/" + $("#forklift_id").val() + "/" + status,
+            success: function(response) {
+                // Do something with the response
+                // $("#operator_checklists").html(response);
+                toastr.success('Restriction updated successfully!');
+                if (status == 1) {
+                    $("#fork_restricted").html(htmlYes)
+
+                } else {
+                    $("#fork_restricted").html(htmlNo)
+
+                }
+
+            },
+            error: function() {
+                // Handle errors
+                toastr.error('Something went wrong!');
+
+            }
+        });
+
+    }
     $(".forklifts").on('click', function() {
         var data = JSON.parse($(this).attr('data'));
         console.log(data);
@@ -1221,17 +1207,37 @@
         let contact = typeof data.position.attributes.ignition !== 'undefined' ? data.position.attributes
             .ignition : "Off";
 
-        $("#tc_device_id").val(data.forklift.device.tc_device_id)
+        $("#forklift_id").val(data.forklift.id)
+        $("#operator_id").val(data.forklift.operator != null ? data.forklift.operator.id : 0)
         $("#fork_id").html(data.forklift.reg_no)
         $("#fork_loc").html(data.position.address == null ? "-" : data.position.address)
         $("#fork_brand").html(data.forklift.make)
         $("#fork_model").html(data.forklift.model)
         $("#fork_type").html("Fuel")
-        $("#fork_last_time").html(last_time)
-        $("#fork_alarms").html(braking + accelerations);
-        $("#contact").html(contact);
-        $("#fork_speed").html((data.position.speed * 1.852).toFixed(2));
-        $("#fork_state").html(data.position.attributes.motion ? "Machine in Motion" : "Machine Stopped");
+
+        if (data.forklift.operator != null) {
+            $("#fork_operator").html(htmlYes)
+        } else {
+            $("#fork_operator").html(htmlNo)
+        }
+
+
+        if (data.forklift.daily_checklist == null) {
+
+            $("#fork_checklist").html(htmlNo)
+            $("#fork_checklist_not").html(htmlYes)
+        } else {
+            $("#fork_checklist").html(htmlYes)
+            $("#fork_checklist_not").html(htmlNo)
+
+        }
+        if (data.forklift.restricted == 1) {
+            $("#fork_restricted").html(htmlYes)
+        } else {
+            $("#fork_restricted").html(htmlNo)
+        }
+
+
         $(".info-table-header:first").trigger("click");
     });
 </script>

@@ -110,7 +110,7 @@
                             </select>
                         </div>
 
-                        <div class="form-group">
+                        <div class="form-group" style="display:none">
                             <label>{{ __('messages.assign_device') }}:</label>
                             <select class="form-control form-control-solid" id="device_id" name="device_id">
                                 <option value="">Not Assigned</option>

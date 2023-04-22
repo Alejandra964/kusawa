@@ -75,7 +75,7 @@
                 <div class="card-body " style="overflow: auto;">
                     <!--begin: Datatable-->
                     <div class="row">
-              
+
                         <div class="col-xl-3">
                             <!--begin::Stats Widget 13-->
                             <a href="#" class="card card-custom card-stretch gutter-b"
@@ -147,38 +147,39 @@
                     <div class="card-body">
                         <div class="form-group">
                             <label>{{ __('messages.full_name') }}:</label>
-                            <input type="text" name="name" class="form-control form-control-solid" required
-                                 />
+                            <input type="text" name="name" class="form-control form-control-solid" required />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.operator_id') }}:</label>
-                            <input type="text" name="operator_id" class="form-control form-control-solid" required
-                                 />
+                            <input type="text" name="operator_id" class="form-control form-control-solid"
+                                required />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.i_button') }}</label>
-                            <input type="text" name="ibutton_key" class="form-control form-control-solid" required
-                                 />
+                            <input type="text" name="ibutton_key" class="form-control form-control-solid"
+                                required />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.driving') }} {{ __('messages.license') }}#</label>
-                            <input type="text" name="license" class="form-control form-control-solid" required
-                                 />
+                            <input type="text" name="license" class="form-control form-control-solid" required />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.training') }}&nbsp{{ __('messages.certificate') }}</label>
-                            <input type="text" name="training_certificate" class="form-control form-control-solid" required
-                                 />
+                            <input type="text" name="training_certificate" class="form-control form-control-solid"
+                                required />
+                        </div>
+                        <div class="form-group">
+                            <label>Training Certificate Expiry:</label>
+                            <input type="date" name="training_expiry" class="form-control form-control-solid" />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.joining_date') }}</label>
-                            <input type="date" name="date_of_joining" class="form-control form-control-solid" required
-                                 />
+                            <input type="date" name="date_of_joining" class="form-control form-control-solid"
+                                required />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.email_address') }}:</label>
-                            <input type="email" name="email" class="form-control form-control-solid" required
-                                />
+                            <input type="email" name="email" class="form-control form-control-solid" required />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.password') }}:</label>
@@ -187,8 +188,7 @@
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.phone') }}:</label>
-                            <input type="text" name="phone" class="form-control form-control-solid" required
-                                 />
+                            <input type="text" name="phone" class="form-control form-control-solid" required />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.address') }}:</label>
@@ -227,72 +227,40 @@
                                 <span class="form-text text-muted">{{ __('messages.allowed_file') }}</span>
                             </div>
                         </div>
-                        <div class="form-group row">
-                            <label class="col-xl-3 col-lg-3 col-form-label">Id Card</label>
-                            <div class="col-lg-9 col-xl-6">
-                                <div class="image-input image-input-outline" id="kt_id_card"
-                                    style="background-image: url({{ asset(auth::user()->image) }})">
-                                    <div class="image-input-wrapper"
-                                        style="background-image: url({{ asset(auth::user()->image) }})">
-                                    </div>
-                                    <label
-                                        class="btn btn-xs btn-icon btn-circle btn-white btn-hover-text-primary btn-shadow"
-                                        data-action="change" data-toggle="tooltip" title=""
-                                        data-original-title="Change avatar">
-                                        <i class="fa fa-pen icon-sm text-muted"></i>
-                                        <input type="file" name="id_card" accept=".png, .jpg, .jpeg">
-                                        <input type="hidden" name="id_card_remove">
-                                    </label>
-                                    <span
-                                        class="btn btn-xs btn-icon btn-circle btn-white btn-hover-text-primary btn-shadow"
-                                        data-action="cancel" data-toggle="tooltip" title=""
-                                        data-original-title="Cancel avatar">
-                                        <i class="ki ki-bold-close icon-xs text-muted"></i>
-                                    </span>
-                                    <span
-                                        class="btn btn-xs btn-icon btn-circle btn-white btn-hover-text-primary btn-shadow"
-                                        data-action="remove" data-toggle="tooltip" title=""
-                                        data-original-title="Remove avatar">
-                                        <i class="ki ki-bold-close icon-xs text-muted"></i>
-                                    </span>
-                                </div>
-                                <span class="form-text text-muted">{{ __('messages.allowed_file') }}</span>
-                            </div>
+                        <div class="col-lg-9 col-xl-6">
+                            <label class="col-xl-3 col-lg-3 col-form-label"> ID
+                            </label>
+                            <input class="form-control" type="file" style="height: auto;" name="id_card">
+
                         </div>
-                        <div class="form-group row">
-                            <label class="col-xl-3 col-lg-3 col-form-label">License Image</label>
-                            <div class="col-lg-9 col-xl-6">
-                                <div class="image-input image-input-outline" id="kt_license_image"
-                                    style="background-image: url({{ asset(auth::user()->image) }})">
-                                    <div class="image-input-wrapper"
-                                        style="background-image: url({{ asset(auth::user()->image) }})">
-                                    </div>
-                                    <label
-                                        class="btn btn-xs btn-icon btn-circle btn-white btn-hover-text-primary btn-shadow"
-                                        data-action="change" data-toggle="tooltip" title=""
-                                        data-original-title="Change avatar">
-                                        <i class="fa fa-pen icon-sm text-muted"></i>
-                                        <input type="file" name="license_image" accept=".png, .jpg, .jpeg">
-                                        <input type="hidden" name="license_image_remove">
-                                    </label>
-                                    <span
-                                        class="btn btn-xs btn-icon btn-circle btn-white btn-hover-text-primary btn-shadow"
-                                        data-action="cancel" data-toggle="tooltip" title=""
-                                        data-original-title="Cancel avatar">
-                                        <i class="ki ki-bold-close icon-xs text-muted"></i>
-                                    </span>
-                                    <span
-                                        class="btn btn-xs btn-icon btn-circle btn-white btn-hover-text-primary btn-shadow"
-                                        data-action="remove" data-toggle="tooltip" title=""
-                                        data-original-title="Remove avatar">
-                                        <i class="ki ki-bold-close icon-xs text-muted"></i>
-                                    </span>
-                                </div>
-                                <span class="form-text text-muted">{{ __('messages.allowed_file') }}</span>
-                            </div>
+                        <div class="form-group">
+                            <label>ID Expiry:</label>
+                            <input type="date" name="id_expiry" class="form-control form-control-solid" />
                         </div>
 
-     
+                        <div class="col-lg-9 col-xl-6">
+                            <label class="col-xl-3 col-lg-3 col-form-label"> License
+                            </label>
+                            <input class="form-control" type="file" style="height: auto;" name="license_image">
+
+                        </div>
+                        <div class="form-group">
+                            <label>License Expiry:</label>
+                            <input type="date" name="license_expiry" class="form-control form-control-solid" />
+                        </div>
+
+                        <div class="col-lg-9 col-xl-6">
+                            <label class="col-xl-3 col-lg-3 col-form-label"> Training
+                            </label>
+                            <input class="form-control" type="file" style="height: auto;" name="id_card">
+
+                        </div>
+                        <br>
+                        <div class="form-group">
+                            <label>Training Expiry:</label>
+                            <input type="date" name="training_expiry" class="form-control form-control-solid" />
+                        </div>
+
                     </div>
                     <div class="card-footer">
                         <button type="submit" class="btn btn-primary mr-2">{{ __('messages.submit') }}</button>
@@ -344,6 +312,7 @@
                             <textarea name="address" id="address" class="form-control form-control-solid" required placeholder="Loading..."></textarea>
                         </div>
                         <div class="col-lg-9 col-xl-6">
+                            <label class="col-xl-3 col-lg-3 col-form-label"> Image</label>
                             <div class="image-input image-input-outline logo" id="kt_profile_avatar1"
                                 style="background-image: url({{ asset(auth::user()->image) }})">
                                 <div class="image-input-wrapper"
@@ -357,62 +326,68 @@
                                     <input type="file" name="profile_avatar" accept=".png, .jpg, .jpeg">
                                     <input type="hidden" name="profile_avatar_remove">
                                 </label>
-               
-                            </div>
-                            <span class="form-text text-muted">{{ __('messages.allowed_file') }}</span>
-                        </div>
-    
-                        <div class="col-lg-9 col-xl-6">
-                            <div class="image-input image-input-outline id-card" id="kt_id_card1"
-                                style="background-image: url({{ asset(auth::user()->image) }})">
-                                <div class="image-input-wrapper"
-                                    style="background-image: url({{ asset(auth::user()->image) }})">
-                                </div>
-                                <label
-                                    class="btn btn-xs btn-icon btn-circle btn-white btn-hover-text-primary btn-shadow"
-                                    data-action="change" data-toggle="tooltip" title=""
-                                    data-original-title="Change avatar">
-                                    <i class="fa fa-pen icon-sm text-muted"></i>
-                                    <input type="file" name="id_card" accept=".png, .jpg, .jpeg">
-                                    <input type="hidden" name="id_card_remove">
-                                </label>
-               
-                            </div>
-                            <span class="form-text text-muted">{{ __('messages.allowed_file') }}</span>
-                        </div>
-    
-                        <div class="col-lg-9 col-xl-6">
-                            <div class="image-input image-input-outline license-image" id="kt_license_image1"
-                                style="background-image: url({{ asset(auth::user()->image) }})">
-                                <div class="image-input-wrapper"
-                                    style="background-image: url({{ asset(auth::user()->image) }})">
-                                </div>
-                                <label
-                                    class="btn btn-xs btn-icon btn-circle btn-white btn-hover-text-primary btn-shadow"
-                                    data-action="change" data-toggle="tooltip" title=""
-                                    data-original-title="Change avatar">
-                                    <i class="fa fa-pen icon-sm text-muted"></i>
-                                    <input type="file" name="license_image" accept=".png, .jpg, .jpeg">
-                                    <input type="hidden" name="license_image_remove">
-                                </label>
-               
-                            </div>
-                            <span class="form-text text-muted">{{ __('messages.allowed_file') }}</span>
-                        </div>
-    
 
-              
+                            </div>
+                            <span class="form-text text-muted">{{ __('messages.allowed_file') }}</span>
+                        </div>
 
+                        <br><br>
+                        <div class="col-lg-9 col-xl-6">
+                            <label class="col-xl-3 col-lg-3 col-form-label"> Training
+                            </label>
+                            <input class="form-control" type="file" style="height: auto;" name="id_card">
+
+                        </div>
+                        <br>
+
+                        <div class="form-group">
+                            <label>ID Expiry:</label>
+                            <input type="date" name="id_expiry" id="id_expiry"
+                                class="form-control form-control-solid" />
+                        </div>
+                        <br><br>
+
+                        <div class="col-lg-9 col-xl-6">
+                            <label class="col-xl-3 col-lg-3 col-form-label"> License
+                            </label>
+                            <input class="form-control" type="file" style="height: auto;" name="license_image">
+
+                        </div>
+                        <br>
+                        <div class="form-group">
+                            <label>License Expiry:</label>
+                            <input type="date" name="license_expiry" id="license_expiry"
+                                class="form-control form-control-solid" />
+                        </div>
+                        <br><br>
+                        <div class="col-lg-9 col-xl-6">
+                            <label class="col-xl-3 col-lg-3 col-form-label"> Training
+                            </label>
+                            <input class="form-control" type="file" style="height: auto;" name="training_image">
+
+                        </div>
+                        <span class="form-text text-muted">{{ __('messages.allowed_file') }}</span>
                     </div>
-                    <div class="card-footer">
-                        <button type="submit" class="btn btn-primary mr-2">{{ __('messages.submit') }}</button>
-                        <button type="reset" class="btn btn-secondary"
-                            data-dismiss="modal">{{ __('messages.cancel') }}</button>
+                    <br>
+                    <div class="form-group">
+                        <label>Training Expiry:</label>
+                        <input type="date" name="training_expiry" id="training_expiry"
+                            class="form-control form-control-solid" />
                     </div>
-                </form>
+
+
+
+
             </div>
+            <div class="card-footer">
+                <button type="submit" class="btn btn-primary mr-2">{{ __('messages.submit') }}</button>
+                <button type="reset" class="btn btn-secondary"
+                    data-dismiss="modal">{{ __('messages.cancel') }}</button>
+            </div>
+            </form>
         </div>
     </div>
+</div>
 </div>
 
 <div class="modal fade" id="userDeleteModal" tabindex="-1" role="dialog" aria-labelledby="userDeleteModalLabel"
@@ -477,6 +452,7 @@
     var KTProfile = function() {
         // Elements
         var avatar;
+        var training;
         var license;
         var idCard;
         var offcanvas;
@@ -495,10 +471,12 @@
         var _initForm = function() {
             avatar = new KTImageInput('kt_profile_avatar');
             avatar = new KTImageInput('kt_profile_avatar1');
-            license = new KTImageInput('kt_license_image');
-            license = new KTImageInput('kt_license_image1');
-            idCard = new KTImageInput('kt_id_card');
-            idCard = new KTImageInput('kt_id_card1');
+            // license = new KTImageInput('kt_license_image');
+            // license = new KTImageInput('kt_license_image1');
+            // idCard = new KTImageInput('kt_id_card');
+            // idCard = new KTImageInput('kt_id_card1');
+            // training = new KTImageInput('kt_training_image');
+            // training = new KTImageInput('kt_training_image1');
 
         }
 
@@ -532,10 +510,20 @@
                 $("textarea#address").val(data.address)
                 $(".logo").css('background-image', 'url(' + '/assets/media/user-profile-images' +
                     '/' + data.image + ')');
-                $(".id-card").css('background-image', 'url(' + '/assets/media/user-profile-images' +
-                    '/' + data.id_card + ')');
-                $(".license-image").css('background-image', 'url(' + '/assets/media/user-profile-images' +
-                    '/' + data.license_image + ')');
+                // $(".id-card").css('background-image', 'url(' + '/assets/media/user-profile-images' +
+                // '/' + data.id_card + ')');
+                // $(".license-image").css('background-image', 'url(' + '/assets/media/user-profile-images' +
+                // '/' + data.license_image + ')');
+                // $(".training-image").css('background-image', 'url(' + '/assets/media/user-profile-images' +
+                // '/' + data.training_image + ')');
+                // if(data.training_expiry !=null)
+                $("#training_expiry").val(data.training_expiry.split(' ')[0])
+
+                if (data.id_expiry != null)
+                    $("#id_expiry").val(data.id_expiry.split(' ')[0])
+
+                if (data.license_expiry != null)
+                    $("#license_expiry").val(data.license_expiry.split(' ')[0])
             }
         });
 

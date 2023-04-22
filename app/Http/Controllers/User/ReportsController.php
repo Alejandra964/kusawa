@@ -5,10 +5,12 @@ namespace App\Http\Controllers\User;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Forklift;
+use App\Models\ForkliftInspection;
 use App\Models\Maintenance;
 use App\Models\User;
 use App\Services\TcDeviceService;
 use stdClass;
+use Illuminate\Support\Facades\Auth;
 
 class ReportsController extends Controller
 {
@@ -23,7 +25,7 @@ class ReportsController extends Controller
     public function control(Request $request)
     {
         // if ($request->ajax()) {
-        $forklift  = Forklift::where('id', '>', 0)->with('device', 'company', 'warehouse', 'operator')->get();
+        $forklift  = Forklift::where('company_id', Auth::user()->company_id)->with('device', 'company', 'warehouse', 'operator')->get();
         $device_ids = '';
         $data =  $this->TcDeviceService->positions();
         $response = [];
@@ -101,7 +103,7 @@ class ReportsController extends Controller
         $from = $from_date . 'T00:00:00Z';
         $to = $to_date . 'T23:59:59Z';
         $data =  $this->TcDeviceService->getDevicePathIgnition("deviceId=" . $request->device, $from, $to);
-        
+
         return $data;
     }
     public function getDevicePath(Request $request)
@@ -114,13 +116,13 @@ class ReportsController extends Controller
         $data =  $this->TcDeviceService->devicePositions("deviceId=" . $request->device, $from, $to);
         // $response = 0;
         // dd($data);
-        
+
         return $data;
     }
 
     public function maintenance(Request $request)
     {
-        $forklift  = Forklift::where('id', '>', 0)->with('device', 'pending_maintenance' ,'company', 'warehouse', 'operator')->withCount('total_inspections', 'observed_inspections','preventive')->get();
+        $forklift  = Forklift::where('company_id', Auth::user()->company_id)->with('device', 'pending_maintenance', 'company', 'warehouse', 'operator')->withCount('total_inspections', 'observed_inspections', 'preventive')->get();
         // dd($forklift);
         $device_ids = '';
         $data =  $this->TcDeviceService->positions();
@@ -174,26 +176,26 @@ class ReportsController extends Controller
         return view('user.reports.operational.maintenance', compact('response'));
     }
 
-    public function maintenanceAlarms(Request $request){
+    public function maintenanceAlarms(Request $request)
+    {
 
         $from_date = date('Y-m-d', strtotime($request->from));
         $to_date = date('Y-m-d', strtotime($request->to));
         $from = $from_date . 'T00:00:00Z';
         $to = $to_date . 'T23:59:59Z';
         $data =  $this->TcDeviceService->alarms("deviceId=" . $request->deviceId, $from, $to);
-        
-        $data[0]['maintenance'] = Maintenance::where('preventive',1)->where('status',1)->where('maintenance_at','>=',$from_date)->where('maintenance_at','<=',$to_date)->count();
-        // dd($data);
-       
-        return $data;
 
+        $data[0]['maintenance'] = Maintenance::where('preventive', 1)->where('status', 1)->where('maintenance_at', '>=', $from_date)->where('maintenance_at', '<=', $to_date)->count();
+        // dd($data);
+
+        return $data;
     }
 
 
     public function productivity(Request $request)
     {
         // if ($request->ajax()) {
-        $forklift  = Forklift::where('id', '>', 0)->with('device', 'company', 'warehouse', 'operator')->get();
+        $forklift  = Forklift::where('company_id', Auth::user()->company_id)->with('device', 'company', 'warehouse', 'operator')->get();
         $device_ids = '';
         $data =  $this->TcDeviceService->positions();
         $response = [];
@@ -248,7 +250,7 @@ class ReportsController extends Controller
     public function security(Request $request)
     {
         // if ($request->ajax()) {
-        $forklift  = Forklift::where('id', '>', 0)->with('device', 'company', 'warehouse', 'operator','daily_checklist','pending_maintenance')->get();
+        $forklift  = Forklift::where('company_id', Auth::user()->company_id)->with('device', 'company', 'warehouse', 'operator', 'daily_checklist', 'pending_maintenance')->get();
         $device_ids = '';
         $data =  $this->TcDeviceService->positions();
         $response = [];
@@ -298,10 +300,23 @@ class ReportsController extends Controller
         // }
         return view('user.reports.operational.security', compact('response'));
     }
+
+    public function getChecklists(Request $request)
+    {
+        // dd($request->all());
+        $data = 0;
+        if($request->operatorId == 0){
+            return $data;
+        }
+
+        $data = ForkliftInspection::where('forklift_id',$request->forkId)->where('operator_id',$request->operatorId)->count();
+        return $data;
+
+    }
     public function forklift(Request $request)
     {
         // if ($request->ajax()) {
-        $forklift  = Forklift::where('id', '>', 0)->with('device', 'company', 'warehouse', 'operator')->get();
+        $forklift  = Forklift::where('company_id', Auth::user()->company_id)->with('device', 'company', 'warehouse', 'operator')->get();
         $device_ids = '';
         $data =  $this->TcDeviceService->positions();
         $response = [];
@@ -356,28 +371,27 @@ class ReportsController extends Controller
         // if ($request->ajax()) {
         $operator  = User::where('type', "Forklift Operator")->with('company')->get();
         // dd($operator);
-       
+
         return view('user.reports.documents.operator', compact('operator'));
     }
     public function operator_scoring(Request $request)
     {
         // if ($request->ajax()) {
-        $operator  = User::where('type', "Forklift Operator")->with('company','forklift.device')->get();
+        $operator  = User::where('type', "Forklift Operator")->where('company_id', Auth::user()->company_id)->with('company', 'forklift.device')->get();
         $device_ids = '';
         $response = [];
-        foreach($operator as $value){
-            if(isset($value->forklift->device)){
+        foreach ($operator as $value) {
+            if (isset($value->forklift->device)) {
                 $device_ids .= "deviceId=" . $value->forklift->device->tc_device_id . "&";
             }
             array_push($response, $value);
-
         }
         $device_ids = substr($device_ids, 0, -1);
         $current_date = date('Y-m-d', strtotime('now'));
         $from = $current_date . 'T00:00:00Z';
         $to = $current_date . 'T23:59:59Z';
         $data =  $this->TcDeviceService->alarms($device_ids, $from, $to);
-        
+
         foreach ($response as $key => $value) {
             foreach ($data as $val) {
                 if ($value->forklift->device->tc_device_id == $val['deviceId']) {
@@ -389,14 +403,13 @@ class ReportsController extends Controller
             }
         }
         // dd($response);  
-       
+
         return view('user.reports.scoring.operator', compact('response'));
-        
     }
 
     public function forklift_scoring(Request $request)
     {
-        $forklift  = Forklift::where('id', '>', 0)->with('device', 'company', 'warehouse', 'operator')->get();
+        $forklift  = Forklift::where('company_id', Auth::user()->company_id)->with('device', 'company', 'warehouse', 'operator','latest_preventive', 'latest_corrective')->withCount('corrective')->get();
         $device_ids = '';
         $data =  $this->TcDeviceService->positions();
         $response = [];
@@ -425,8 +438,7 @@ class ReportsController extends Controller
                 }
             }
         }
-        // dd($response);
+        // dd($response)   ;
         return view('user.reports.scoring.forklift', compact('response'));
-        
     }
 }

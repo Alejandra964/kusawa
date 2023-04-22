@@ -109,7 +109,7 @@
               <li class="nav-item"> --}}
             <div class="col-6 text-end">
                 <a class="nav-item m-auto" href="#" role="button">
-                    10 of 129
+                  Showing  {{count($response)}} of {{count($response)}}
                 </a>
             </div>
             <div class="col-3 text-end p-1">
@@ -1212,7 +1212,7 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="mapModalLabel">Path since ignition on</h5>
+                <h5 class="modal-title" id="mapModalLabel">Path </h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <i aria-hidden="true" class="ki ki-close"></i>
                 </button>
@@ -1384,7 +1384,7 @@
                     const startMarker = L.marker(startLatLng).addTo(leaflet);
                     startMarker.bindPopup('Start').openPopup();
                     leaflet.fitBounds(polyline.getBounds());
-                    toastr.success('Polyline drawn successfully!');
+                    toastr.success('Polyline drawn successfully!'); 
 
                 }
             },
