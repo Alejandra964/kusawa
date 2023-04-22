@@ -270,7 +270,7 @@
                         </div>
                         <div id="kt_card_widget_13_chart" class="row p-6 mb-3">
                             <div class="col-lg-4 three-tabs spanflx p-0 ">
-                                <p class="fw-600">Seat Belt</p>
+                                <p class="fw-600">{{ __('messages.seat_belt') }}</p>
                                 <span class="text-muted">
 
                                     <span id="fork_temperature">
@@ -283,7 +283,7 @@
                                 </span>
                             </div>
                             <div class="col-lg-4 three-tabs spanflx p-0 ">
-                                <p class="fw-600">Operator ID </p>
+                                <p class="fw-600">{{ __('messages.operator_id') }} </p>
                                 <span class="text-muted">
                                     <span id="fork_operator">
                                         <svg width="50" height="50">
@@ -295,7 +295,7 @@
                                 </span>
                             </div>
                             <div class="col-lg-4 three-tabs spanflx p-0 ">
-                                <p class="fw-600">Checklist configured</p>
+                                <p class="fw-600">{{ __('messages.checklist_configured') }} </p>
                                 <span class="text-muted">
                                     <span id="fork_checklist">
                                         <svg width="50" height="50">
@@ -309,7 +309,7 @@
                         </div>
                         <div id="kt_card_widget_13_chart" class="row p-6">
                             <div class="col-lg-4 three-tabs spanflx p-0 ">
-                                <p class="fw-600">Checklist Registration</p>
+                                <p class="fw-600">{{ __('messages.checklist_registration') }}</p>
                                 <span class="text-muted">
 
                                     <span id="operator_checklists"> 0</span>
@@ -318,8 +318,7 @@
 
                             </div>
                             <div class="col-lg-4 three-tabs spanflx  p-0">
-                                <p class="fw-600">Checklist not
-                                    configured</p>
+                                <p class="fw-600">{{ __('messages.checlist_configure') }}</p>
                                 <span class="text-muted">
                                     <span id="fork_checklist_not">
                                         <svg width="50" height="50">
@@ -332,8 +331,7 @@
                                 </span>
                             </div>
                             <div class="col-lg-4 three-tabs spanflx p-0">
-                                <p class="fw-600">Does not use
-                                    restriction</p>
+                                <p class="fw-600">{{ __('messages.restriction') }}</p>
                                 <span class="text-muted">
                                     <span id="fork_restricted">
                                         <svg width="50" height="50">
@@ -349,23 +347,23 @@
                         <div id="kt_card_widget_13_chart" class="row p-6">
                             <div class="col-md-6 text-center" style="border-right: 3px solid #b7b6b6;">
                                 <div class="col-lg-12 three-tabs spanflx p-0 ">
-                                    <a href="{{url('/inspections')}}">Start Checklist</a>
+                                    <a href="{{url('/inspections')}}">{{ __('messages.start_checklist') }}</a>
 
                                 </div>
                                 <div class="col-lg-12 three-tabs spanflx p-0 ">
-                                    <a href="javascript:void(0);"  class="badge badge-danger my-1"  id="disable_checklist" >Disable checklist</a>
+                                    <a href="javascript:void(0);"  class="badge badge-danger my-1"  id="disable_checklist" >{{ __('messages.disable_checklist') }}</a>
 
                                 </div>
 
                             </div>
                             <div class="col-md-6">
                                 <div class="col-lg-12 three-tabs">
-                                    <a href="javascript:void(0);" class="badge badge-danger my-1" id="disable_restriction">Disable restriction</a>
+                                    <a href="javascript:void(0);" class="badge badge-danger my-1" id="disable_restriction">{{ __('messages.disable_restriction') }}</a>
 
 
                                 </div>
                                 <div class="col-lg-12 three-tabs">
-                                    <a href="javascript:void(0);" class="badge badge-success my-1" id="enable_restriction">Enable restriction</a>
+                                    <a href="javascript:void(0);" class="badge badge-success my-1" id="enable_restriction">{{ __('messages.enable_restriction') }}</a>
 
 
                                 </div>
@@ -680,7 +678,7 @@
                                                             fill="#FFFFFD" />
                                                     </g>
                                                 </svg>
-                                                <span>Security Elements</span>
+                                                <span>{{ __('messages.security_elements') }}</span>
                                             </div>
                                         </th>
                                         <th class="th-lg" scope="col">
@@ -711,7 +709,7 @@
                                                             fill="white" />
                                                     </g>
                                                 </svg>
-                                                <span>Operator ID</span>
+                                                <span>{{ __('messages.operator_id') }}</span>
                                             </div>
                                         </th>
                                         <th class="th-lg" scope="col">
@@ -731,7 +729,7 @@
                                                         d="M15.7516 14.9022L16.9776 12.207C17.0482 12.0527 17.0344 11.873 16.9424 11.7285C16.8504 11.5858 16.6922 11.5 16.5219 11.5H15.1921L16.393 7.49986H19.164L17.5896 10.252C17.5016 10.4063 17.5016 10.5975 17.5918 10.7518C17.6816 10.9042 17.846 10.9999 18.0239 10.9999H19.3791L15.7516 14.9022ZM20.5272 9.99991H18.8862L20.4605 7.24815C20.5485 7.09387 20.5485 6.90228 20.4587 6.74799C20.3689 6.59552 20.2045 6.49991 20.0267 6.49991H16.0214C15.8005 6.49991 15.6049 6.64441 15.5423 6.85737L14.0404 11.8575C13.9951 12.0078 14.0226 12.1718 14.1186 12.299C14.2124 12.4257 14.3609 12.5 14.5195 12.5H15.7455L13.563 17.2929C13.4613 17.5156 13.5359 17.7793 13.7412 17.9158C13.8252 17.9727 13.923 17.9999 14.0186 17.9999C14.1537 17.9999 14.2866 17.9452 14.3844 17.8398L20.893 10.8398C21.0299 10.6953 21.065 10.4823 20.9868 10.3009C20.9064 10.1173 20.7267 9.99991 20.5272 9.99991Z"
                                                         fill="white" />
                                                 </svg>
-                                                <span>Daily Checklist</span>
+                                                <span>{{ __('messages.daily_checklist') }}</span>
                                             </div>
                                         </th>
                                         <th class="th-lg" scope="col">
@@ -815,7 +813,7 @@
                                                         stroke="white" stroke-width="0.0929646"
                                                         stroke-linecap="round" stroke-linejoin="round" />
                                                 </svg>
-                                                <span>Items Without Problem</span>
+                                                <span>{{ __('messages.items_without_problem') }}</span>
                                             </div>
                                         </th>
                                         <th class="th-lg" scope="col">
@@ -876,7 +874,7 @@
                                                         d="M6.15507 26.2655L2.90423 28.2656L4.0862 28.2801L1.79359 29.8847L2.70249 29.9089L-2.53499e-05 32.3316L3.93557 29.5985L2.7987 29.5479L5.18298 27.9118L4.07564 27.9063L6.15507 26.2655Z"
                                                         fill="white" />
                                                 </svg>
-                                                <span>Items with problem</span>
+                                                <span>{{ __('messages.items_with_problem') }}</span>
                                             </div>
                                         </th>
                                         <th class="th-lg" scope="col">
@@ -938,7 +936,7 @@
                                                     <line x1="4" y1="20.5" x2="18"
                                                         y2="20.5" stroke="white" />
                                                 </svg>
-                                                <span>Hrs Remaining Maintenance</span>
+                                                <span>{{ __('messages.hrs_remaining_maintenance') }}</span>
                                             </div>
                                         </th>
 
