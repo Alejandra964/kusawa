@@ -107,33 +107,52 @@
             {{-- <ul class="navbar-nav ml-auto">
               <!-- Navbar Search -->
               <li class="nav-item"> --}}
-            <div class="col-6 text-end">
-                <a class="nav-item m-auto" href="#" role="button">
-                    10 of 129
-                </a>
-            </div>
-            <div class="col-3 text-end p-1">
-                <a href="" class="nav-item"><svg width="40" height="40" viewBox="0 0 40 40"
-                        fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <circle cx="20" cy="20" r="19.5" fill="white" stroke="#979797" />
-                        <path opacity="0.7" fill-rule="evenodd" clip-rule="evenodd"
-                            d="M21.59 26L23 24.5754L18.42 19.9378L23 15.3002L21.59 13.8756L15.59 19.9378L21.59 26Z"
-                            fill="#407BFF" stroke="#407BFF" />
-                    </svg>
-                </a>
-            </div>
-            <div class="col-3 text-first p-1">
-                <a class="nav-item m-auto" href="#">
-                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none"
-                        xmlns="http://www.w3.org/2000/svg">
-                        <circle cx="20" cy="20" r="19.5" fill="white" stroke="#979797" />
-                        <path opacity="0.7" fill-rule="evenodd" clip-rule="evenodd"
-                            d="M17.41 14L16 15.4246L20.58 20.0622L16 24.6998L17.41 26.1244L23.41 20.0622L17.41 14Z"
-                            fill="#407BFF" stroke="#407BFF" />
-                    </svg>
-
-                </a>
-            </div>
+                <div class="pagination-links text-center">
+                    <span>
+                        Showing {{ $forklift->firstItem() }} - {{ $forklift->lastItem() }} of {{ $forklift->total() }}
+                        records
+                    </span>
+                    <ul class="pagination justify-content-center mt-3">
+                        {{-- Previous Page Link --}}
+                        @if ($forklift->onFirstPage())
+                            <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.previous')">
+                                <span class="page-link" aria-hidden="true">&lsaquo;</span>
+                            </li>
+                        @else
+                            <li class="page-item">
+                                <a class="page-link" href="{{ $forklift->previousPageUrl() }}" rel="prev"
+                                    aria-label="@lang('pagination.previous')">&lsaquo;</a>
+                            </li>
+                        @endif
+    
+                        {{-- Pagination Elements --}}
+                        @foreach ($forklift->getUrlRange(1, $forklift->lastPage()) as $page => $url)
+                            @if ($page == $forklift->currentPage())
+                                <li class="page-item active" aria-current="page"><span
+                                        class="page-link">{{ $page }}</span></li>
+                            @else
+                                <li class="page-item"><a class="page-link"
+                                        href="{{ $url }}">{{ $page }}</a></li>
+                            @endif
+                        @endforeach
+    
+                        {{-- Next Page Link --}}
+                        @if ($forklift->hasMorePages())
+                            <li class="page-item">
+                                <a class="page-link" href="{{ $forklift->nextPageUrl() }}" rel="next"
+                                    aria-label="@lang('pagination.next')">&rsaquo;</a>
+                            </li>
+                        @else
+                            <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.next')">
+                                <span class="page-link" aria-hidden="true">&rsaquo;</span>
+                            </li>
+                        @endif
+                    </ul>
+                    <span>
+                        Page {{ $forklift->currentPage() }} of {{ $forklift->lastPage() }}
+                    </span>
+                </div>
+    
 
             {{-- </li>
           </ul> --}}
@@ -143,6 +162,7 @@
     </div>
     <!--end::Container-->
 </div>
+
 
 <div id="kt_app_content " class="app-content  flex-column-fluid pt-12">
     <!--begin::Content container-->
@@ -1229,15 +1249,6 @@
 <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 
-{{-- <script src="https://cdn.datatables.net/1.13.1/js/jquery.dataTables.min.js"></script>
-<script src="https://cdn.datatables.net/buttons/1.0.3/js/dataTables.buttons.min.js"></script>
-
-<link rel="stylesheet" href="https://cdn.datatables.net/1.13.1/css/jquery.dataTables.min.css">
-<link rel="stylesheet" href="https://cdn.datatables.net/buttons/1.0.3/css/buttons.dataTables.min.css">
-<script type="text/javascript" language="javascript" src="https://cdn.datatables.net/buttons/1.4.1/js/dataTables.buttons.min.js"></script>
-<script type="text/javascript" language="javascript" src="https://cdn.datatables.net/buttons/1.4.1/js/buttons.flash.min.js"></script>
-<script type="text/javascript" language="javascript" src="https://cdn.datatables.net/buttons/1.4.1/js/buttons.html5.min.js"></script>
-<script type="text/javascript" language="javascript" src="https://cdn.datatables.net/buttons/1.4.1/js/buttons.print.min.js"></script> --}}
 
 <script>
     var leaflet = L.map('map', {

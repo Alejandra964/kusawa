@@ -388,7 +388,6 @@
         </div>
     </div>
 </div>
-</div>
 
 <div class="modal fade" id="userDeleteModal" tabindex="-1" role="dialog" aria-labelledby="userDeleteModalLabel"
     aria-hidden="true">
@@ -510,14 +509,10 @@
                 $("textarea#address").val(data.address)
                 $(".logo").css('background-image', 'url(' + '/assets/media/user-profile-images' +
                     '/' + data.image + ')');
-                // $(".id-card").css('background-image', 'url(' + '/assets/media/user-profile-images' +
-                // '/' + data.id_card + ')');
-                // $(".license-image").css('background-image', 'url(' + '/assets/media/user-profile-images' +
-                // '/' + data.license_image + ')');
-                // $(".training-image").css('background-image', 'url(' + '/assets/media/user-profile-images' +
-                // '/' + data.training_image + ')');
-                // if(data.training_expiry !=null)
-                $("#training_expiry").val(data.training_expiry.split(' ')[0])
+
+
+                if (data.training_expiry != null)
+                    $("#training_expiry").val(data.training_expiry.split(' ')[0])
 
                 if (data.id_expiry != null)
                     $("#id_expiry").val(data.id_expiry.split(' ')[0])
@@ -596,6 +591,57 @@
             }, {
                 data: 'address',
                 title: '{{ __('messages.address') }}'
+            }, {
+                data: 'id_card',
+                title: 'ID&nbsp;Document',
+                render: function(data, type, row) {
+                    if (data != null) {
+                        let url = "{{ asset('assets/media/user-profile-images') }}" + "/" +
+                            data
+                        let html = "<a class='btn btn-primary' href='" + url +
+                            "' download target='_blank'>Downlaod</a>"
+                        if (row.id_expiry != null) {
+                            html += "<br><br>Expiry: " + new Date(row.id_expiry)
+                                .toISOString().split('T')[0];
+                        }
+                        return html
+                    }
+                    return "Not Found"
+                }
+            }, {
+                data: 'license_image',
+                title: 'License&nbsp;Document',
+                render: function(data, type, row) {
+                    if (data != null) {
+                        let url = "{{ asset('assets/media/user-profile-images') }}" + "/" +
+                            data
+                        let html = "<a class='btn btn-primary' href='" + url +
+                            "' download target='_blank'>Downlaod</a>"
+                        if (row.license_expiry != null) {
+                            html += "<br><br>Expiry: " + new Date(row.license_expiry)
+                                .toISOString().split('T')[0];
+                        }
+                        return html
+                    }
+                    return "Not Found"
+                }
+            }, {
+                data: 'training_image',
+                title: 'Training&nbsp;Certificate&nbsp;Document',
+                render: function(data, type, row) {
+                    if (data != null) {
+                        let url = "{{ asset('assets/media/user-profile-images') }}" + "/" +
+                            data
+                        let html = "<a class='btn btn-primary' href='" + url +
+                            "' download target='_blank'>Downlaod</a>"
+                        if (row.training_expiry != null) {
+                            html += "<br><br>Expiry: " + new Date(row.training_expiry)
+                                .toISOString().split('T')[0];
+                        }
+                        return html
+                    }
+                    return "Not Found"
+                }
 
             }, {
                 data: 'id',

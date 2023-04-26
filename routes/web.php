@@ -45,6 +45,9 @@ Route::get('/admindash', function () {
 Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::get('dashboard', [AdminDashboardController::class, 'index']);
   Route::get('change/lang', [AdminDashboardController::class, 'lang_change'])->name('LangChange');
+  Route::get('get/checklists/count', [AdminDashboardController::class, 'checklists']);
+  Route::get('get/maintenances/count', [AdminDashboardController::class, 'maintenance']);
+  Route::get('get/operators/count', [AdminDashboardController::class, 'operator']);
   Route::get('devices/status', [AdminDashboardController::class, 'status']);
   Route::get('devices/shifts', [AdminDashboardController::class, 'shifts']);
   Route::get('devices/idle', [AdminDashboardController::class, 'idle_time']);
@@ -134,6 +137,9 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
 Route::group(['middleware' => ['userauth']], function () {
   Route::get('/dashboard', [UserDashboardController::class, 'index']);
   Route::get('change/lang', [UserDashboardController::class, 'lang_change'])->name('User.LangChange');
+  Route::get('get/checklists/count', [UserDashboardController::class, 'checklists']);
+  Route::get('get/maintenances/count', [UserDashboardController::class, 'maintenance']);
+  Route::get('get/operators/count', [UserDashboardController::class, 'operator']);
   Route::get('devices/idle', [UserDashboardController::class, 'idle_time']);
   Route::get('devices/alarms', [UserDashboardController::class, 'alarms']);
   Route::get('devices/status', [UserDashboardController::class, 'status']);

@@ -45,7 +45,7 @@
                         <!--begin::Heading-->
                         <div class="mb-2">
                             <!--begin::Title-->
-                            <p class="fs-4 bold-20 m-5">{{ __('messages.fleet_status')}}</p>
+                            <p class="fs-4 bold-20 m-5">{{ __('messages.fleet_status') }}</p>
 
                             <!--end::Title-->
 
@@ -249,20 +249,22 @@
                                 <!--begin::Title-->
                                 <div class="d-flex flex-column w-100">
                                     <span class="text-dark mr-2 font-size-lg font-weight-bolder p-3">
-                                        {{ __('messages.observation') }}: 60
+                                        {{ __('messages.observation') }}: <span id="notObserved">0</span>
                                     </span>
 
-                                    <div class="progress progress-xs ">
-                                        <div class="progress-bar bg-success" role="progressbar" style="width: 65%;"
-                                            aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
+                                    <div class="progress progress-xs m-3 ">
+                                        <div class="progress-bar bg-success not-observed" role="progressbar"
+                                            style="width: 65%;" aria-valuenow="50" aria-valuemin="0"
+                                            aria-valuemax="100"></div>
                                     </div>
                                     <span class="text-dark mr-2 font-size-lg font-weight-bolder p-3">
-                                        {{ __('messages.with_observation') }}: 20
+                                        {{ __('messages.with_observation') }}: <span id="observed">0</span>
                                     </span>
 
-                                    <div class="progress progress-xs">
-                                        <div class="progress-bar bg-danger" role="progressbar" style="width: 65%;"
-                                            aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
+                                    <div class="progress progress-xs m-3">
+                                        <div class="progress-bar bg-danger observed" role="progressbar"
+                                            style="width: 65%;" aria-valuenow="50" aria-valuemin="0"
+                                            aria-valuemax="100"></div>
                                     </div>
                                 </div>
                                 {{-- <span class="fs-6 fw-bolder text-gray-800 d-block mb-2">Today’s Heroes</span> --}}
@@ -930,14 +932,15 @@
                                     <div class="row d-flex justify-content-center align-items-center">
                                         <div class="col-6">
                                             <div class="row p-0 text-center">
-                                                <div class="col-12 spa-num-blue"><span>40</span></div>
-                                                <div class="col-12 p-0"><span>{{ __('messages.up_to_date') }}</span></div>
+                                                <div class="col-12 spa-num-blue"><span id="up_to_date">0</span></div>
+                                                <div class="col-12 p-0"><span>{{ __('messages.up_to_date') }}</span>
+                                                </div>
                                             </div>
                                         </div>
 
                                         <div class="col-6 expire-20">
                                             <div class="row text-center">
-                                                <div class="col-12  spa-num"><span>20</span></div>
+                                                <div class="col-12  spa-num"><span id="expired">0</span></div>
                                                 <div class="col-12"><span>{{ __('messages.expire') }}</span></div>
                                             </div>
                                         </div>
@@ -963,14 +966,15 @@
                                     <div class="row d-flex justify-content-center align-items-center">
                                         <div class="col-6">
                                             <div class="row p-0 text-center">
-                                                <div class="col-12 spa-num-blue"><span>40</span></div>
-                                                <div class="col-12 p-0"><span>{{ __('messages.up_to_date') }}</span></div>
+                                                <div class="col-12 spa-num-blue"><span id="operator_up_to_date">0</span></div>
+                                                <div class="col-12 p-0"><span>{{ __('messages.up_to_date') }}</span>
+                                                </div>
                                             </div>
                                         </div>
 
                                         <div class="col-6 expire-20">
                                             <div class="row text-center">
-                                                <div class="col-12 spa-num"><span>20</span></div>
+                                                <div class="col-12 spa-num"><span id="operator_expired">0</span></div>
                                                 <div class="col-12"><span>{{ __('messages.expire') }}</span></div>
                                             </div>
                                         </div>
@@ -1255,6 +1259,60 @@
                     $("#braking").html(data.braking)
                     $("#impacts").html(data.impacts)
                     $("#transmission").html(data.transmission)
+                }
+            });
+        }
+
+        checklist();
+        setInterval(checklist, 5000);
+
+        function checklist() {
+            $.ajax({
+                url: "{{ url('/get/checklists/count') }}",
+                method: "GET",
+                dataType: "json",
+                success: function(data) {
+                    var notObserved  = data.notObserved
+                    var observed  = data.observed
+                    notObserved = (notObserved  * 100) / (notObserved + observed)
+                    // console.log(notObserved);
+                    observed = (observed  * 100) / (observed + data.notObserved)
+                    // console.log(observed);
+                    $('.not-observed').attr('style', "width: " + notObserved + "%");
+                    $('.observed').attr('style',  "width: " + observed + "%");
+
+                    $("#observed").html(data.observed)
+                    $("#notObserved").html(data.notObserved)
+                }
+            });
+        }
+
+        maintenance();
+        setInterval(maintenance, 5000);
+
+        function maintenance() {
+            $.ajax({
+                url: "{{ url('/get/maintenances/count') }}",
+                method: "GET",
+                dataType: "json",
+                success: function(data) {
+                    $("#up_to_date").html(data.upToDate)
+                    $("#expired").html(data.expired)
+                }
+            });
+        }
+
+        operator();
+        setInterval(operator, 5000);
+
+        function operator() {
+            $.ajax({
+                url: "{{ url('/get/operators/count') }}",
+                method: "GET",
+                dataType: "json",
+                success: function(data) {
+                    $("#operator_up_to_date").html(data.upToDate)
+                    $("#operator_expired").html(data.expired)
                 }
             });
         }
