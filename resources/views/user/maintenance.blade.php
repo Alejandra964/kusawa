@@ -491,9 +491,12 @@
                 data: 'status',
                 title: 'Status',
                 render: function(data, type, row) {
+                    
                     if (data == 1) {
                         return "<span class='badge badge-success'>Completed</span>"
-                    } else {
+                    } else if(Date.now() > new Date(row.maintenance_at).getTime()){
+                        return "<span class='badge badge-danger'>Expired</span>"
+                    }else {
                         return "<span class='badge badge-warning'>Pending</span>"
                     }
                 }

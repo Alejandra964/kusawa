@@ -227,11 +227,6 @@ class UsersController extends Controller
             $user->image = $image;
         }
 
-        if ($user->save()) {
-            $this->TcUserService->updateTcUser($user);
-            return redirect()->back()->with('success', 'User updated successfully.');
-        }
-
         if ($request->file('license_image')) {
             $image = time() . '' . rand(10, 10000) . '.' . $request->file('license_image')->getClientOriginalExtension();
             $request->license_image->move(public_path('assets/media/user-profile-images'), $image);
@@ -246,6 +241,10 @@ class UsersController extends Controller
             $image = time() . '' . rand(10, 10000) . '.' . $request->file('training_image')->getClientOriginalExtension();
             $request->training_image->move(public_path('assets/media/user-profile-images'), $image);
             $user->training_image  = $image;
+        }
+        if ($user->save()) {
+            $this->TcUserService->updateTcUser($user);
+            return redirect()->back()->with('success', 'User updated successfully.');
         }
 
         return redirect()->back()->with('error', 'Something went wrong.');

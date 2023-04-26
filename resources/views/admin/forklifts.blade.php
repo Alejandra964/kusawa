@@ -150,7 +150,7 @@
                         <div class="form-group">
                             <label>{{ __('messages.assign_company') }}:</label>
                             <select class="form-control form-control-solid" name="company_id" id="forklift_create">
-                                <option>{{__('messages.not_assigned')}}</option>
+                                <option>{{ __('messages.not_assigned') }}</option>
                                 @foreach ($companies as $key => $value)
                                     <option value="{{ $value->id }}">{{ $value->name }}</option>
                                 @endforeach
@@ -160,7 +160,7 @@
                         <div class="form-group">
                             <label>{{ __('messages.assign_warehouse') }}:</label>
                             <select class="form-control form-control-solid" name="warehouse_id" id="warhouse_create">
-                                <option value="">{{__('messages.select_company_first')}}</option>
+                                <option value="">{{ __('messages.select_company_first') }}</option>
                             </select>
                         </div>
 
@@ -168,7 +168,7 @@
                             <label>{{ __('messages.assign_device') }}:</label>
 
                             <select class="form-control form-control-solid" name="device_id">
-                                <option>{{__('messages.not_assigned')}}</option>
+                                <option>{{ __('messages.not_assigned') }}</option>
                                 @foreach ($devices as $key => $value)
                                     <option value="{{ $value->id }}">{{ $value->name }}</option>
                                 @endforeach
@@ -190,45 +190,48 @@
                         <div class="form-group">
                             <label>Select Status of Asset:</label>
 
-                            <select class="form-control form-control-solid" 
-                                name="asset_status">
-                                    <option value="0">Owned</option>
-                                    <option value="1">Rented</option>
+                            <select class="form-control form-control-solid" name="asset_status">
+                                <option value="0">Owned</option>
+                                <option value="1">Rented</option>
                             </select>
                         </div>
 
                         <div class="form-group row">
                             <label class="col-xl-3 col-lg-3 col-form-label">Gas Emission Certificate</label>
                             <div class="form-group row">
-                                <input class="form-control" type="file" style="height: auto;" name="gas_certificate" >
-    
+                                <input class="form-control" type="file" style="height: auto;"
+                                    name="gas_certificate">
+
                             </div>
                         </div>
                         <div class="form-group">
                             <label>Expiry:</label>
-                            <input type="date" name="gas_expiry" class="form-control form-control-solid"  />
+                            <input type="date" name="gas_expiry" class="form-control form-control-solid" />
                         </div>
                         <div class="form-group row">
                             <label class="col-xl-3 col-lg-3 col-form-label">Ability Certificate</label>
                             <div class="form-group row">
-                                <input class="form-control" type="file" style="height: auto;" name="ability_certificate" >
-    
+                                <input class="form-control" type="file" style="height: auto;"
+                                    name="ability_certificate">
+
                             </div>
                         </div>
                         <div class="form-group">
                             <label>Expiry:</label>
-                            <input type="date" name="ability_expiry" class="form-control form-control-solid"  />
+                            <input type="date" name="ability_expiry" class="form-control form-control-solid" />
                         </div>
                         <div class="form-group row">
                             <label class="col-xl-3 col-lg-3 col-form-label">Equipment Certificate</label>
                             <div class="form-group row">
-                                <input class="form-control" type="file" style="height: auto;" name="equipment_certificate" >
-    
+                                <input class="form-control" type="file" style="height: auto;"
+                                    name="equipment_certificate">
+
                             </div>
                         </div>
                         <div class="form-group">
                             <label>Expiry:</label>
-                            <input type="date" name="equipment_certificate" class="form-control form-control-solid"  />
+                            <input type="date" name="equipment_certificate"
+                                class="form-control form-control-solid" />
                         </div>
                     </div>
 
@@ -284,7 +287,7 @@
                         <div class="form-group">
                             <label>{{ __('messages.assign_company') }}:</label>
                             <select class="form-control form-control-solid" name="company_id" id="company_id">
-                                <option>{{__('messages.not_assigned')}}</option>
+                                <option>{{ __('messages.not_assigned') }}</option>
                                 @foreach ($companies as $key => $value)
                                     <option value="{{ $value->id }}">{{ $value->name }}</option>
                                 @endforeach
@@ -301,7 +304,7 @@
                             <label>{{ __('messages.assign_device') }}:</label>
 
                             <select class="form-control form-control-solid" id="device_id" name="device_id">
-                                <option value="">{{__('messages.not_assigned')}}</option>
+                                <option value="">{{ __('messages.not_assigned') }}</option>
                                 @foreach ($devices as $key => $value)
                                     <option value="{{ $value->id }}">{{ $value->name }}</option>
                                 @endforeach
@@ -311,7 +314,7 @@
                         <div class="form-group">
                             <label>{{ __('messages.operator') }}:</label>
                             <select class="form-control form-control-solid" id="operator_id" name="operator_id">
-                                <option value="">{{__('messages.not_assigned')}}</option>
+                                <option value="">{{ __('messages.not_assigned') }}</option>
                                 {{-- @foreach ($drivers as $key => $value)
                                     <option value="{{ $value->id }}">{{ $value->name }}</option>
                                 @endforeach --}}
@@ -321,39 +324,41 @@
                         <div class="form-group">
                             <label>Select Status of Asset:</label>
 
-                            <select class="form-control form-control-solid" 
-                                name="asset_status" id="asset_status">
-                                    <option value="0">Owned</option>
-                                    <option value="1">Rented</option>
+                            <select class="form-control form-control-solid" name="asset_status" id="asset_status">
+                                <option value="0">Owned</option>
+                                <option value="1">Rented</option>
                             </select>
                         </div>
 
                         <div class="form-group row">
                             <label class="col-xl-3 col-lg-3 col-form-label">Gas Emission Certificate</label>
-                            <input class="form-control" type="file" name="gas_certificate" >
+                            <input class="form-control" type="file" name="gas_certificate">
 
                         </div>
                         <div class="form-group">
                             <label>Expiry:</label>
-                            <input type="date" name="gas_expiry" id="gas_expiry" class="form-control form-control-solid"  />
+                            <input type="date" name="gas_expiry" id="gas_expiry"
+                                class="form-control form-control-solid" />
                         </div>
                         <div class="form-group row">
                             <label class="col-xl-3 col-lg-3 col-form-label">Ability Certificate</label>
-                            <input class="form-control" type="file" name="ability_certificate" >
+                            <input class="form-control" type="file" name="ability_certificate">
 
                         </div>
                         <div class="form-group">
                             <label>Expiry:</label>
-                            <input type="date" name="ability_expiry" id="ability_expiry" class="form-control form-control-solid"  />
+                            <input type="date" name="ability_expiry" id="ability_expiry"
+                                class="form-control form-control-solid" />
                         </div>
                         <div class="form-group row">
                             <label class="col-xl-3 col-lg-3 col-form-label">Equipment Certificate</label>
-                            <input class="form-control" type="file" name="equipment_certificate" >
+                            <input class="form-control" type="file" name="equipment_certificate">
 
                         </div>
                         <div class="form-group">
                             <label>Expiry:</label>
-                            <input type="date" name="equipment_expiry" id="equipment_expiry" class="form-control form-control-solid"  />
+                            <input type="date" name="equipment_expiry" id="equipment_expiry"
+                                class="form-control form-control-solid" />
                         </div>
                     </div>
 
@@ -448,10 +453,6 @@
 <script>
     "use strict";
 
-    
-    $(document).ready(function() {
-        KTProfile.init();
-    });
     var leaflet = L.map('map', {
         center: [45.521743896993634, -74.18518066406251],
         zoom: 9,
@@ -530,7 +531,7 @@
 
                     // set custom SVG icon marker
                     // Check if a marker already exists for this data
-                    if(data.company != "Not Assigned"){
+                    if (data.company != "Not Assigned") {
                         data.company = data.company.name
                     }
                     if (markers[i]) {
@@ -569,46 +570,6 @@
 
     }
 
-    // Class definition
-    // var KTProfile = function() {
-    //     // Elements
-    //     var gas,ability,euipment;
-    //     var offcanvas;
-    //     var logo;
-    //     // Private functions
-    //     var _initAside = function() {
-    //         // Mobile offcanvas for mobile mode
-    //         offcanvas = new KTOffcanvas('kt_profile_aside', {
-    //             overlay: true,
-    //             baseClass: 'offcanvas-mobile',
-    //             //closeBy: 'kt_user_profile_aside_close',
-    //             toggleBy: 'kt_subheader_mobile_toggle'
-    //         });
-    //     }
-
-    //     var _initForm = function() {
-    //         gas = new KTImageInput('kt_gas_certificate');
-    //         gas = new KTImageInput('kt_gas_certificate1');
-    //         ability = new KTImageInput('kt_ability_certificate');
-    //         ability = new KTImageInput('kt_ability_certificate1');
-    //         euipment = new KTImageInput('kt_equipment_certificate');
-    //         euipment = new KTImageInput('kt_equipment_certificate1');
-    //     }
-
-    //     return {
-    //         // public functions
-    //         init: function() {
-    //             _initAside();
-    //             _initForm();
-    //         }
-    //     };
-    // }();
-
-    // jQuery(document).ready(function() {
-    //     KTProfile.init();
-
-
-    // });
     $("#forklifts_menu").addClass("menu-item-active");
 
     $('#forklift_create').on('change', function() {
@@ -747,8 +708,8 @@
                 }
 
                 if (data['operator'] != undefined) {
-                  
-                    options +='<option value="' + data['operator'].id +
+
+                    options += '<option value="' + data['operator'].id +
                         '" selected="selected">' + data['operator'].name + '</option>';
                 }
 
@@ -759,19 +720,19 @@
 
                 $("#reg_date").val(data['forklift'].reg_date.split(' ')[0])
 
-                if(data.forklift.gas_certificate_expiry != null){
+                if (data.forklift.gas_certificate_expiry != null) {
                     let time = data.forklift.gas_certificate_expiry.split(' ')[0]
                     $("#gas_expiry").val(time)
                     console.log(time);
 
                 }
-                if(data.forklift.ability_certificate_expiry != null){
+                if (data.forklift.ability_certificate_expiry != null) {
                     let time = data.forklift.ability_certificate_expiry.split(' ')[0]
                     $("#ability_expiry").val(time)
                     console.log(time);
 
                 }
-                if(data.forklift.equipment_certificate_expiry != null){
+                if (data.forklift.equipment_certificate_expiry != null) {
                     let time = data.forklift.equipment_certificate_expiry.split(' ')[0]
                     $("#equipment_expiry").val(time)
                     console.log(time);
@@ -898,6 +859,64 @@
                 }
 
             }, {
+                data: 'gas_certificate',
+                title: 'Gas&nbsp;Emission&nbsp;Certificate',
+                render: function(data, type, row) {
+                    if (data != null) {
+                        let url = "{{ asset('assets/media/forklift-document-images') }}" + "/" +
+                            data
+                        let html = "<a class='btn btn-primary' href='" + url +
+                            "' download target='_blank'>Downlaod</a>"
+                        if (row.gas_certificate_expiry != null) {
+                            html += "<br><br>Expiry: " + new Date(row
+                                    .gas_certificate_expiry)
+                                .toISOString().split('T')[0];
+                        }
+                        return html
+                    }
+                    return "Not Found"
+                }
+
+            }, {
+
+                data: 'ability_certificate',
+                title: 'Ability&nbsp;Certificate',
+                render: function(data, type, row) {
+                    if (data != null) {
+                        let url = "{{ asset('assets/media/forklift-document-images') }}" + "/" +
+                            data
+                        let html = "<a class='btn btn-primary' href='" + url +
+                            "' download target='_blank'>Downlaod</a>"
+                        if (row.ability_certificate_expiry != null) {
+                            html += "<br><br>Expiry: " + new Date(row
+                                    .ability_certificate_expiry)
+                                .toISOString().split('T')[0];
+                        }
+                        return html
+                    }
+                    return "Not Found"
+                }
+
+            }, {
+
+                data: 'equipment_certificate',
+                title: 'Equipment&nbsp;Certificate',
+                render: function(data, type, row) {
+                    if (data != null) {
+                        let url = "{{ asset('assets/media/forklift-document-images') }}" + "/" +
+                            data;
+                        let html = "<a class='btn btn-primary' href='" + url +
+                            "' download target='_blank'>Downlaod</a>"
+                        if (row.equipment_certificate_expiry != null) {
+                            html += "<br><br>Expiry: " + new Date(row
+                                    .equipment_certificate_expiry)
+                                .toISOString().split('T')[0];
+                        }
+                        return html
+                    }
+                    return "Not Found"
+                }
+            }, {
                 data: "id",
                 title: '{{ __('messages.action') }}',
                 width: 150,
@@ -920,8 +939,8 @@
                             '" title="un-blocked" class="switch switch-sm" href="javascript:;" > <label> <input class="forklift-status" type="checkbox"   name="status" /> <span></span> </label> </a>'
                     }
                     html += '&nbsp;<a href="javascript:;" forklift_id=' + data +
-                            '  status=' + row.status +
-                            ' class="edit-status btn btn-sm btn-clean btn-icon" title="Update Status">	 <span class="svg-icon svg-icon-primary svg-icon-2x"><!--begin::Svg Icon | path:C:\wamp64\www\keenthemes\themes\metronic\theme\html\demo1\dist/../src/media/svg/icons\Shopping\Settings.svg--><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">        <rect opacity="0.200000003" x="0" y="0" width="24" height="24"/>        <path d="M4.5,7 L9.5,7 C10.3284271,7 11,7.67157288 11,8.5 C11,9.32842712 10.3284271,10 9.5,10 L4.5,10 C3.67157288,10 3,9.32842712 3,8.5 C3,7.67157288 3.67157288,7 4.5,7 Z M13.5,15 L18.5,15 C19.3284271,15 20,15.6715729 20,16.5 C20,17.3284271 19.3284271,18 18.5,18 L13.5,18 C12.6715729,18 12,17.3284271 12,16.5 C12,15.6715729 12.6715729,15 13.5,15 Z" fill="#000000" opacity="0.3"/>        <path d="M17,11 C15.3431458,11 14,9.65685425 14,8 C14,6.34314575 15.3431458,5 17,5 C18.6568542,5 20,6.34314575 20,8 C20,9.65685425 18.6568542,11 17,11 Z M6,19 C4.34314575,19 3,17.6568542 3,16 C3,14.3431458 4.34314575,13 6,13 C7.65685425,13 9,14.3431458 9,16 C9,17.6568542 7.65685425,19 6,19 Z" fill="#000000"/>    </g></svg><!--end::Svg Icon--></span>	                        </a'
+                        '  status=' + row.status +
+                        ' class="edit-status btn btn-sm btn-clean btn-icon" title="Update Status">	 <span class="svg-icon svg-icon-primary svg-icon-2x"><!--begin::Svg Icon | path:C:\wamp64\www\keenthemes\themes\metronic\theme\html\demo1\dist/../src/media/svg/icons\Shopping\Settings.svg--><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">        <rect opacity="0.200000003" x="0" y="0" width="24" height="24"/>        <path d="M4.5,7 L9.5,7 C10.3284271,7 11,7.67157288 11,8.5 C11,9.32842712 10.3284271,10 9.5,10 L4.5,10 C3.67157288,10 3,9.32842712 3,8.5 C3,7.67157288 3.67157288,7 4.5,7 Z M13.5,15 L18.5,15 C19.3284271,15 20,15.6715729 20,16.5 C20,17.3284271 19.3284271,18 18.5,18 L13.5,18 C12.6715729,18 12,17.3284271 12,16.5 C12,15.6715729 12.6715729,15 13.5,15 Z" fill="#000000" opacity="0.3"/>        <path d="M17,11 C15.3431458,11 14,9.65685425 14,8 C14,6.34314575 15.3431458,5 17,5 C18.6568542,5 20,6.34314575 20,8 C20,9.65685425 18.6568542,11 17,11 Z M6,19 C4.34314575,19 3,17.6568542 3,16 C3,14.3431458 4.34314575,13 6,13 C7.65685425,13 9,14.3431458 9,16 C9,17.6568542 7.65685425,19 6,19 Z" fill="#000000"/>    </g></svg><!--end::Svg Icon--></span>	                        </a'
 
                     html += '</div>'
                     return html;

@@ -78,7 +78,7 @@
                 <div class="card-body " style="overflow: auto;">
                     <!--begin: Datatable-->
                     <div class="row">
-              
+
                         <div class="col-xl-3">
                             <!--begin::Stats Widget 13-->
                             <a href="#" class="card card-custom card-stretch gutter-b"
@@ -150,53 +150,51 @@
                     <div class="card-body">
                         <div class="form-group">
                             <label>{{ __('messages.full_name') }}:</label>
-                            <input type="text" name="name" class="form-control form-control-solid" required
-                                 />
+                            <input type="text" name="name" class="form-control form-control-solid" required />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.operator_id') }}:</label>
-                            <input type="text" name="operator_id" class="form-control form-control-solid" required
-                                 />
+                            <input type="text" name="operator_id" class="form-control form-control-solid"
+                                required />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.i_button') }}:</label>
-                            <input type="text" name="ibutton_key" class="form-control form-control-solid" required
-                                 />
+                            <input type="text" name="ibutton_key" class="form-control form-control-solid"
+                                required />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.driving_license') }}:</label>
-                            <input type="text" name="license" class="form-control form-control-solid" required
-                                 />
+                            <input type="text" name="license" class="form-control form-control-solid" required />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.training_certificate') }}:</label>
-                            <input type="text" name="training_certificate" class="form-control form-control-solid" required
-                                 />
+                            <input type="text" name="training_certificate" class="form-control form-control-solid"
+                                required />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.joining_date') }}:</label>
-                            <input type="date" name="date_of_joining" class="form-control form-control-solid" required
-                                 />
+                            <input type="date" name="date_of_joining" class="form-control form-control-solid"
+                                required />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.email_address') }}:</label>
-                            <input type="email" name="email" class="form-control form-control-solid" required
-                                />
+                            <input type="email" name="email" class="form-control form-control-solid" required />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.password') }}:</label>
                             <input type="password" minlength="8" name="password"
-                                class="form-control form-control-solid" required placeholder="{{ __('messages.enter_password')}}" />
+                                class="form-control form-control-solid" required
+                                placeholder="{{ __('messages.enter_password') }}" />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.phone') }}:</label>
-                            <input type="text" name="phone" class="form-control form-control-solid" required
-                                 />
+                            <input type="text" name="phone" class="form-control form-control-solid" required />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.address') }}:</label>
                             {{-- <input type="text" name="address" class="form-control form-control-solid" required placeholder="Entere address" /> --}}
-                            <textarea name="address" class="form-control form-control-solid" required placeholder="{{ __('messages.enter_address')}}"></textarea>
+                            <textarea name="address" class="form-control form-control-solid" required
+                                placeholder="{{ __('messages.enter_address') }}"></textarea>
                         </div>
                         <div class="form-group row">
                             <label class="col-xl-3 col-lg-3 col-form-label">{{ __('messages.image') }}:</label>
@@ -338,7 +336,7 @@
                                     <input type="file" name="profile_avatar" accept=".png, .jpg, .jpeg">
                                     <input type="hidden" name="profile_avatar_remove">
                                 </label>
-               
+
                             </div>
                             <span class="form-text text-muted">{{ __('messages.allowed_file') }}</span>
                         </div>
@@ -356,12 +354,12 @@
                         <div class="col-lg-9 col-xl-6">
                             <label class="col-xl-3 col-lg-3 col-form-label"> ID
                             </label>
-                            <input class="form-control" type="file" style="height: auto;" name="id_card">
+                            <input class="form-control" type="file" style="height: auto;" name="id_card" >
 
                         </div>
                         <div class="form-group">
                             <label>ID Expiry:</label>
-                            <input type="date" name="id_expiry" class="form-control form-control-solid" />
+                            <input type="date" name="id_expiry" id="id_expiry" class="form-control form-control-solid" />
                         </div>
 
                         <div class="col-lg-9 col-xl-6">
@@ -372,7 +370,7 @@
                         </div>
                         <div class="form-group">
                             <label>License Expiry:</label>
-                            <input type="date" name="license_expiry" class="form-control form-control-solid" />
+                            <input type="date" name="license_expiry" id="license_expiry" class="form-control form-control-solid" />
                         </div>
 
                         <div class="col-lg-9 col-xl-6">
@@ -384,11 +382,11 @@
                         <br>
                         <div class="form-group">
                             <label>Training Expiry:</label>
-                            <input type="date" name="training_expiry" class="form-control form-control-solid" />
+                            <input type="date" name="training_expiry" id="training_expiry" class="form-control form-control-solid" />
                         </div>
 
 
-              
+
 
                     </div>
                     <div class="card-footer">
@@ -521,6 +519,16 @@
                 $("textarea#address").val(data.address)
                 $(".logo").css('background-image', 'url(' + '/assets/media/user-profile-images' +
                     '/' + data.image + ')');
+
+
+                if (data.training_expiry != null)
+                    $("#training_expiry").val(data.training_expiry.split(' ')[0])
+
+                if (data.id_expiry != null)
+                    $("#id_expiry").val(data.id_expiry.split(' ')[0])
+
+                if (data.license_expiry != null)
+                    $("#license_expiry").val(data.license_expiry.split(' ')[0])
             }
         });
 
@@ -593,6 +601,58 @@
             }, {
                 data: 'address',
                 title: '{{ __('messages.address') }}'
+
+            }, {
+                data: 'id_card',
+                title: 'ID&nbsp;Document',
+                render: function(data, type, row) {
+                    if (data != null) {
+                        let url = "{{ asset('assets/media/user-profile-images') }}" + "/" +
+                            data
+                        let html = "<a class='btn btn-primary' href='" + url +
+                            "' download target='_blank'>Downlaod</a>"
+                        if (row.id_expiry != null) {
+                            html += "<br><br>Expiry: " + new Date(row.id_expiry)
+                                .toISOString().split('T')[0];
+                        }
+                        return html
+                    }
+                    return "Not Found"
+                }
+            }, {
+                data: 'license_image',
+                title: 'License&nbsp;Document',
+                render: function(data, type, row) {
+                    if (data != null) {
+                        let url = "{{ asset('assets/media/user-profile-images') }}" + "/" +
+                            data
+                        let html = "<a class='btn btn-primary' href='" + url +
+                            "' download target='_blank'>Downlaod</a>"
+                        if (row.license_expiry != null) {
+                            html += "<br><br>Expiry: " + new Date(row.license_expiry)
+                                .toISOString().split('T')[0];
+                        }
+                        return html
+                    }
+                    return "Not Found"
+                }
+            }, {
+                data: 'training_image',
+                title: 'Training&nbsp;Certificate&nbsp;Document',
+                render: function(data, type, row) {
+                    if (data != null) {
+                        let url = "{{ asset('assets/media/user-profile-images') }}" + "/" +
+                            data
+                        let html = "<a class='btn btn-primary' href='" + url +
+                            "' download target='_blank'>Downlaod</a>"
+                        if (row.training_expiry != null) {
+                            html += "<br><br>Expiry: " + new Date(row.training_expiry)
+                                .toISOString().split('T')[0];
+                        }
+                        return html
+                    }
+                    return "Not Found"
+                }
 
             }, {
                 data: 'id',

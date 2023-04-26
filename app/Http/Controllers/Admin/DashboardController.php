@@ -7,6 +7,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Services\DashboardService;
 use App;
+use App\Models\ForkliftInspection;
+use App\Models\Maintenance;
+use App\Models\User;
 
 class DashboardController extends Controller
 {
@@ -59,6 +62,109 @@ class DashboardController extends Controller
         return $this->DashboardService->alarms();
        
     }
+
+    public function checklists(Request $request)
+    {
+        $observed = ForkliftInspection::where(function ($query) {
+            $query->where('radiator_level', 'Bad')
+                ->orWhere('engine_oil', 'Bad')
+                ->orWhere('hydraulic_oil', 'Bad')
+                ->orWhere('brake_fluid', 'Bad')
+                ->orWhere('battery_electrolyte', 'Bad')
+                ->orWhere('fuel', 'Bad')
+                ->orWhere('Leaks', 'Bad')
+                ->orWhere('mast_chains', 'Bad')
+                ->orWhere('hydraulic_drive', 'Bad')
+                ->orWhere('hydraulic_hoses', 'Bad')
+                ->orWhere('mirrors', 'Bad')
+                ->orWhere('pedals', 'Bad')
+                ->orWhere('tires', 'Bad')
+                ->orWhere('forks', 'Bad')
+                ->orWhere('retro_horn', 'Bad')
+                ->orWhere('flasher_beacon', 'Bad');
+        })
+        ->orWhere(function ($query) {
+            $query->where('custom', 1)
+                ->whereIn('id', function ($subquery) {
+                    $subquery->select('inspection_id')
+                        ->from('custom_inspection_questions')
+                        ->where('condition', 'Bad');
+                });
+        })->count();
+        $notObserved = ForkliftInspection::where(function ($query) {
+            $query->where('radiator_level', 'Good')
+                ->where('engine_oil', 'Good')
+                ->where('hydraulic_oil', 'Good')
+                ->where('brake_fluid', 'Good')
+                ->where('battery_electrolyte', 'Good')
+                ->where('fuel', 'Good')
+                ->where('Leaks', 'Good')
+                ->where('mast_chains', 'Good')
+                ->where('hydraulic_drive', 'Good')
+                ->where('hydraulic_hoses', 'Good')
+                ->where('mirrors', 'Good')
+                ->where('pedals', 'Good')
+                ->where('tires', 'Good')
+                ->where('forks', 'Good')
+                ->where('retro_horn', 'Good')
+                ->where('flasher_beacon', 'Good');
+        })
+        ->orWhere(function ($query) {
+            $query->where('custom', 1)
+                ->whereIn('id', function ($subquery) {
+                    $subquery->select('inspection_id')
+                        ->from('custom_inspection_questions')
+                        ->where('condition', 'Good');
+                });
+        })->count();
+        // dd($notObserved);
+        
+        $data = [];
+        $data['observed'] = $observed;
+        $data['notObserved'] = $notObserved;
+
+        return $data;
+
+        
+    }
+
+    public function maintenance(Request $request){
+        $expired = Maintenance::where('completed_at','!=',null)->where('maintenance_at','<', date('Y-m-d H:i:s',strtotime('now')))->count();
+        $upToDate = Maintenance::where('completed_at','!=',null)->count();
+           
+        $data = [];
+        $data['expired'] = $expired;
+        $data['upToDate'] = $upToDate;
+
+        return $data;
+
+    }
+    public function operator(Request $request){
+        $upToDate = User::where('type', 'Forklift Operator')
+        ->where(function ($query) {
+            $now = now();
+            $query->where('training_expiry', '<', $now)
+                  ->orWhere('id_expiry', '<', $now)
+                  ->orWhere('license_expiry', '<', $now);
+        })
+        ->count();
+        $expired = User::where('type', 'Forklift Operator')
+        ->where(function ($query) {
+            $now = now();
+            $query->where('training_expiry', '>', $now)
+                  ->orWhere('id_expiry', '>', $now)
+                  ->orWhere('license_expiry', '>', $now);
+        })
+        ->count();
+        $data = [];
+        $data['expired'] = $expired;
+        $data['upToDate'] = $upToDate;
+
+        return $data;
+
+    }
+
+
 
 
 }
