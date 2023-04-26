@@ -126,7 +126,7 @@ class UsersController extends Controller
 
     public function createOperator(Request $request)
     {
-        dd($request->all());
+        // dd($request->all());
         $user = User::where('email', $request->email)->first();
         if (isset($user->id)) {
             return redirect()->back()->with('error', 'Email already exists.');
