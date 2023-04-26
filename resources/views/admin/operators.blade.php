@@ -265,7 +265,7 @@
                         <div class="col-lg-9 col-xl-6">
                             <label class="col-xl-3 col-lg-3 col-form-label"> Training
                             </label>
-                            <input class="form-control" type="file" style="height: auto;" name="id_card">
+                            <input class="form-control" type="file" style="height: auto;" name="training_image">
 
                         </div>
                         <br>
@@ -378,7 +378,7 @@
                         <div class="col-lg-9 col-xl-6">
                             <label class="col-xl-3 col-lg-3 col-form-label"> Training
                             </label>
-                            <input class="form-control" type="file" style="height: auto;" name="id_card">
+                            <input class="form-control" type="file" style="height: auto;" name="training_image">
 
                         </div>
                         <br>
