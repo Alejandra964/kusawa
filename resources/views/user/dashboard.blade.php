@@ -1128,22 +1128,11 @@
                 ]); // update the chart data values
                 chart.updateOptions({ // update the chart options (labels and tooltip)
                     labels: [
-                        '<div class="d-inline-block"><span class="fs-5 bold-20 d-inline-block w-100">' +
-                        data.moving + '</span>working</div>',
-                        '<div class="d-inline-block"><span class="fs-5 bold-20 d-inline-block w-100">' +
-                        data.idle + '</span>Idling</div>',
-                        '<div class="d-inline-block"><span class="fs-5 bold-20 d-inline-block w-100">' +
-                        data.inActive + '</span>Shutdown</div>',
-                        '<div class="d-inline-block"><span class="fs-5 bold-20 d-inline-block w-100">' +
-                        data.stopped + '</span>In maintenance</div>'
+                        '<div class="d-inline-block"><span class="fs-5 bold-20 d-inline-block "></span>working</div>',
+                        '<div class="d-inline-block"><span class="fs-5 bold-20 d-inline-block "></span>Idling</div>',
+                        '<div class="d-inline-block"><span class="fs-5 bold-20 d-inline-block "></span>Shutdown</div>',
+                        '<div class="d-inline-block"><span class="fs-5 bold-20 d-inline-block "></span>In maintenance</div>'
                     ],
-                    tooltip: {
-                        y: {
-                            formatter: function(val) {
-                                return val + ".00" + " Rs"
-                            }
-                        }
-                    }
                 });
             }
         });
