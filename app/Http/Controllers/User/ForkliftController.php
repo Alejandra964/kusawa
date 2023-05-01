@@ -43,24 +43,19 @@ class ForkliftController extends Controller
         $devices = Device::whereDoesntHave('forklift')->get();
         $warehouses = Warehouse::where('company_id', Auth::user()->company_id)->get();
         $operators = User::where('type', 'Forklift Operator')->where('company_id', Auth::user()->company_id)
-            ->whereDoesntHave('forklift', function ($query) {
-                $query->whereNotNull('operator_id');
-            })
             ->get();
+        // dd($operators);
         return view('user/forklifts', compact('companies', 'devices', 'warehouses', 'operators'));
     }
 
     public function get($id)
     {
         $data['forklift'] = Forklift::find($id);
-        $data['operator'] = User::find($data['forklift']->operator_id);
+        $data['operator'] = User::whereIn('id',explode(',',$data['forklift']->operator_id))->get();
         $data['device'] = Device::find($data['forklift']->device_id);
         $data['warehouses'] = Warehouse::where('company_id', $data['forklift']->company_id)->get();
 
         $data['availableOperators'] = User::where('type', 'Forklift Operator')->where('company_id', $data['forklift']->company_id)
-            ->whereDoesntHave('forklift', function ($query) {
-                $query->whereNotNull('operator_id');
-            })
             ->get();
         return $data;
     }
@@ -93,27 +88,44 @@ class ForkliftController extends Controller
 
     public function update(Request $request)
     {
+
+        // dd($request->all());
         $forklift = Forklift::find($request->hidden_id);
 
-        $oldOperator = User::find($forklift->operator_id);
+        // $oldOperator = explode(",", $forklift->operator_id);
+        // $oldOperator = User::find($forklift->operator_id);
         $oldDevice = Device::find($forklift->device_id);
         $oldWarehouse = Warehouse::find($forklift->warehouse_id);
         $newDevice = Device::find($request->device_id);
-        if ($oldOperator && $oldDevice) {
-            $this->TcUserService->unAssignDeviceFromTcUser($oldOperator->tc_user_id, $oldDevice->tc_device_id);
-        }
-
         // dd($oldDevice , $oldWarehouse);
         if ($oldDevice && $oldWarehouse) {
             $this->GeofenceService->unAssignGeofence($oldDevice->tc_device_id, $oldWarehouse->geofence_id);
         }
 
+        $oldOperatorIds = explode(',', $forklift->operator_id);
 
+        $newOperatorIds = $request->input('operator_id');
+        $removedOperatorIds = array_diff($oldOperatorIds, $newOperatorIds);
+        $newlyAddedOperatorIds = array_diff($newOperatorIds, $oldOperatorIds);
 
-        if (!empty($request->device_id) && !empty($request->operator_id)) {
-            $newOperator = User::find($request->operator_id);
-            $this->TcUserService->assginDeviceToTcUser($newOperator->tc_user_id, $newDevice->tc_device_id);
+        // dd($commaSeparatedString);
+
+        if (!empty($request->device_id) && count($newlyAddedOperatorIds) != 0) {
+            foreach ($newlyAddedOperatorIds as $newlyAddedOperatorId) {
+                $newOperator = User::find($newlyAddedOperatorId);
+                $this->TcUserService->assginDeviceToTcUser($newOperator->tc_user_id, $newDevice->tc_device_id);
+            }
         }
+        if (!empty($request->device_id) && count($removedOperatorIds) != 0) {
+
+            foreach ($removedOperatorIds as $removedOperatorId) {
+                $oldOperator = User::find($removedOperatorId);
+                if ($oldOperator) {
+                    $this->TcUserService->unAssignDeviceFromTcUser($oldOperator->tc_user_id, $oldDevice->tc_device_id);
+                }
+            }
+        }
+
 
         if (!empty($request->device_id)  && !empty($request->warehouse_id)) {
             $newWarehouse = Warehouse::find($request->warehouse_id);
@@ -121,10 +133,10 @@ class ForkliftController extends Controller
         }
 
 
-      
+
         $forklift->warehouse_id = $request->warehouse_id;
-      
-        $forklift->operator_id = $request->operator_id;
+        $forklift->operator_id = implode(',', $newOperatorIds);
+
         if ($forklift->save()) {
             return redirect()->back()->with('success', 'Forklift updated successfully.');
         }

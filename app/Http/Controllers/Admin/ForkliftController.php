@@ -115,10 +115,8 @@ class ForkliftController extends Controller
         $data['warehouses'] = Warehouse::where('company_id', $data['forklift']->company_id)->get();
 
         $data['availableOperators'] = User::where('type', 'Forklift Operator')->where('company_id', $data['forklift']->company_id)
-            ->whereDoesntHave('forklift', function ($query) {
-                $query->whereNotNull('operator_id');
-            })
             ->get();
+            
         return $data;
     }
 
