@@ -78,6 +78,38 @@ class Forklift extends Model
             });
     }
 
+    public function not_observed_inspections()
+    {
+        return $this->hasMany(ForkliftInspection::class, 'forklift_id')
+            ->where(function ($query) {
+                $query->where('radiator_level', 'Good')
+                    ->orWhere('engine_oil', 'Good')
+                    ->orWhere('hydraulic_oil', 'Good')
+                    ->orWhere('brake_fluid', 'Good')
+                    ->orWhere('battery_electrolyte', 'Good')
+                    ->orWhere('fuel', 'Good')
+                    ->orWhere('Leaks', 'Good')
+                    ->orWhere('mast_chains', 'Good')
+                    ->orWhere('hydraulic_drive', 'Good')
+                    ->orWhere('hydraulic_hoses', 'Good')
+                    ->orWhere('mirrors', 'Good')
+                    ->orWhere('pedals', 'Good')
+                    ->orWhere('tires', 'Good')
+                    ->orWhere('forks', 'Good')
+                    ->orWhere('retro_horn', 'Good')
+                    ->orWhere('flasher_beacon', 'Good');
+            })
+            ->orWhere(function ($query) {
+                $query->where('custom', 1)
+                    ->whereIn('id', function ($subquery) {
+                        $subquery->select('inspection_id')
+                            ->from('custom_inspection_questions')
+                            ->where('condition', 'Good');
+                    });
+            });
+    }
+
+
     public function preventive()
     {
         return $this->hasMany(Maintenance::class)->where('preventive', 1);

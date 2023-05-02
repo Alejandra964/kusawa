@@ -1204,10 +1204,9 @@
                                             </td>
                                             <td>{{ $value->forklift->warehouse != null ? $value->forklift->warehouse->geofence_id : 'Not Assigned' }}
                                             </td>
-                                            <td>{{ $value->forklift->warehouse != null ? $value->forklift->warehouse->geofence_id : 'Not Assigned' }}
-                                            </td>
                                             <td>{{ isset($value->position->attributes->ignition) && $value->position->attributes->ignition ? 'On' : 'Off' }}
                                             </td>
+                                            <td>{{ isset($value->braking) ? $value->braking : 0 }}</td>
                                             <td>{{ isset($value->braking) ? $value->braking : 0 }}</td>
                                             <td>{{ isset($value->accelerations) ? $value->accelerations : 0 }}</td>
                                             <td>{{ isset($value->impacts) ? $value->impacts : 0 }}</td>

@@ -1,0 +1,435 @@
+@include('user/include.sidebar')
+@include('user/include.header')
+
+<head>
+    <style>
+        .spinner {
+            margin: 75px auto;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 5px solid #ccc;
+            border-top-color: #333;
+            animation: spinner 1s ease-in-out infinite;
+        }
+
+
+
+        .spinner::before {
+
+            display: none;
+
+        }
+
+
+
+        @keyframes spinner {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<div id="kt_app_content " class="app-content  flex-column-fluid pt-12">
+    <div id="kt_app_content_container" class="app-container  container-xxl ">
+        <div class="row gy-5 g-xl-10">
+            {{-- <div class="col-xl-7 mb-5 mb-xl-10">
+                <div class="row g-lg-5 g-xl-10"> --}}
+
+            <div class="col-md-12 col-xl-12 mb-5 mb-xl-10">
+
+                <div class="card h-md-100" dir="ltr" style="min-height: 400px;">
+                    <div class="card-body row">
+                        <div class="mb-2 col-md-4">
+                            <p class="fs-4 bold-20">Operator Documentation</p>
+
+                            <div class="py-10 text-center">
+                                <canvas id="operator-chart" height="280"></canvas>
+                            </div>
+                        </div>
+                        <div class="mb-2 col-md-4">
+                            <p class="fs-4 bold-20">Seat Belt</p>
+
+                            <div class="py-10 text-center">
+                                <div id="seat_belt_alarms">
+                                    <div class="spinner"></div>
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-2 col-md-4">
+                            <p class="fs-4 bold-20">Checklifts</p>
+
+                            <div class="py-10 text-center">
+                                <canvas id="checklist-chart" height="280"></canvas>
+                            </div>
+                        </div>
+                        <div class="mb-2 col-md-6">
+                            <p class="fs-4 bold-20">Geofence Exit Alarms</p>
+
+                            <div class="py-10 text-center">
+                                <div id="geofence_alarms">
+                                    <div class="spinner"></div>
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-2 col-md-6">
+                            <p class="fs-4 bold-20">Impacts</p>
+
+                            <div class="py-10 text-center">
+                                <canvas id="impact-chart" height="280"></canvas>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+            {{-- </div>
+            </div> --}}
+        </div>
+    </div>
+</div>
+<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.37.1/apexcharts.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@3.6.0/dist/chart.min.js"></script>
+{{-- <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> --}}
+
+<script type="text/javascript">
+    var months = [];
+
+    const date = new Date();
+    date.setDate(10);
+    for (let i = 0; i < 6; i++) {
+        const monthName = date.toLocaleString('default', {
+            month: 'long'
+        });
+        months.push(monthName);
+        date.setMonth(date.getMonth() - 1);
+    }
+    months = months.reverse()
+
+
+    $("#trends_menu").addClass("menu-item-active");
+    $("#trends_security_menu").addClass("menu-item-active");
+
+
+    checklists()
+
+    function checklists() {
+        $.ajax({
+            url: "{{ url('/trends/checklists/observations') }}",
+            method: "GET",
+            dataType: "json",
+            success: function(data) {
+
+
+
+                var not_observed_months = []
+                var observed_months = []
+                months.forEach(function(month, index) {
+                    not_observed_months[index] = 0
+                    observed_months[index] = 0
+                    if (data[month].length != 0) {
+                        // console.log(data[month]);
+
+                        data[month].forEach(function(forklift) {
+
+                            if (forklift.hasOwnProperty('notObserved')) {
+                                not_observed_months[index]++;
+                            }
+                            if (forklift.hasOwnProperty('observed')) {
+                                observed_months[index]++;
+                            }
+                            // console.log(index);
+                            // console.log(forklift);
+                        });
+
+
+                    }
+                });
+
+                console.log(observed_months);
+
+
+
+                var chartData = {
+                    labels: months,
+                    datasets: [{
+                        label: "Observed",
+                        backgroundColor: "red",
+                        data: observed_months
+                    }, {
+                        label: "No Comments",
+                        backgroundColor: "green",
+                        data: not_observed_months
+                    }]
+                };
+
+                var chartOptions = {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        yaxis: {
+                            tickAmount: Math.max(...observed_months) + Math.max(...not_observed_months),
+                            labels: {
+                                formatter: function(val) {
+                                    return Math.round(
+                                        val);
+                                }
+                            }
+                        },
+                    }
+                };
+
+                // Initialize the chart
+                var ctx = document.getElementById("checklist-chart").getContext("2d");
+                var myChart = new Chart(ctx, {
+                    type: 'bar',
+                    data: chartData,
+                    options: chartOptions
+                });
+
+            }
+        });
+
+    }
+
+
+    operator()
+
+    function operator() {
+
+        $.ajax({
+            url: "{{ url('/trends/security/operator') }}",
+            method: "GET",
+            dataType: "json",
+            success: function(data) {
+                var license = []
+                var id = []
+                var training = []
+                months.forEach(function(month, index) {
+                    training.push(data[month][0])
+                    license.push(data[month][1])
+                    id.push(data[month][2])
+
+                });
+                var chartData = {
+                    labels: months,
+                    datasets: [{
+                        label: "Driver License",
+                        backgroundColor: "blue",
+                        data: license
+                    }, {
+                        label: "Forklift Driving Training",
+                        backgroundColor: "orange",
+                        data: training
+                    }, {
+                        label: "ID Card",
+                        backgroundColor: "green",
+                        data: id
+                    }]
+                };
+
+                var chartOptions = {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        yAxes: [{
+                            ticks: {
+                                beginAtZero: true
+                            }
+                        }]
+                    }
+                };
+
+
+                // Initialize the chart
+                var ctx = document.getElementById("operator-chart").getContext("2d");
+                var myChart = new Chart(ctx, {
+                    type: 'bar',
+                    // height: 280px;
+                    data: chartData,
+                    options: chartOptions
+                });
+            }
+        });
+
+
+
+    }
+
+    seatBelt()
+
+    function seatBelt() {
+        $("#seat_belt_alarms").html('')
+        var months_try = ["January", "February", "March", "April", "May", "June"];
+        var not_observed_months = [30, 40, 35, 50, 45, 60];
+
+        var options1 = {
+            chart: {
+                height: 280,
+                type: "area",
+                toolbar: {
+                    show: false
+                },
+                zoom: {
+                    enabled: false
+                }
+            },
+            dataLabels: {
+                enabled: false
+            },
+            series: [{
+                name: "Forklifts",
+                data: not_observed_months
+            }],
+            fill: {
+                type: "gradient",
+                gradient: {
+                    shadeIntensity: 1,
+                    opacityFrom: 0.7,
+                    opacityTo: 0.9,
+                    stops: months
+                }
+            },
+            xaxis: {
+                title: 'Months',
+                categories: months_try
+            },
+
+            colors: ['#f50707']
+        };
+
+        var chart1 = new ApexCharts(document.querySelector("#seat_belt_alarms"), options1);
+        chart1.render();
+    }
+
+
+
+
+
+
+    geofenceAlarms()
+
+    function geofenceAlarms() {
+        $.ajax({
+            url: "{{ url('/trends/control/braking') }}",
+            method: "GET",
+            dataType: "json",
+            success: function(data) {
+                var braking = []
+                months.forEach(function(month, index) {
+
+                    // console.log(month);
+                    braking.push(data[month])
+
+                });
+                $("#geofence_alarms").html('')
+                console.log(months);
+                var options1 = {
+                    chart: {
+                        height: 280,
+                        type: "area",
+                        toolbar: {
+                            show: false
+                        },
+                        zoom: {
+                            enabled: false
+                        }
+                    },
+
+                    dataLabels: {
+                        enabled: false
+                    },
+                    series: [{
+                        name: "Alarms",
+                        data: braking
+                    }],
+
+                    fill: {
+                        type: "gradient",
+                        gradient: {
+                            shadeIntensity: 1,
+                            opacityFrom: 0.7,
+                            opacityTo: 0.9,
+                            stops: months
+                        }
+                    },
+                    xaxis: {
+                        title: 'Months',
+                        categories: months
+                    },
+                    // yaxis: {
+                    //     tickAmount: Math.max(...braking),
+                    //     labels: {
+                    //         formatter: function(val) {
+                    //             return Math.round(
+                    //                 val);
+                    //         }
+                    //     }
+                    // },
+                    colors: ['#fc6d00']
+                };
+                var chart1 = new ApexCharts(document.querySelector("#geofence_alarms"), options1);
+                chart1.render();
+
+            }
+        });
+
+    }
+
+
+    impact()
+
+    function impact() {
+        $.ajax({
+            url: "{{ url('/trends/control/impacts') }}",
+            method: "GET",
+            dataType: "json",
+            success: function(data) {
+                var impact = []
+                months.forEach(function(month, index) {
+
+                    // console.log(month);
+                    impact.push(data[month])
+
+                });
+                var chartData = {
+                    labels: months,
+                    datasets: [{
+                        label: "Impacts",
+                        backgroundColor: "red",
+                        data: impact
+                    }]
+                };
+
+                var chartOptions = {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        yAxes: [{
+                            ticks: {
+                                beginAtZero: true
+                            }
+                        }]
+                    }
+                };
+
+                // Initialize the chart
+                var ctx = document.getElementById("impact-chart").getContext("2d");
+                var myChart = new Chart(ctx, {
+                    type: 'bar',
+                    data: chartData,
+                    options: chartOptions
+                });
+            }
+        });
+
+    }
+</script>
+
+
+@include('user.include.footer')
