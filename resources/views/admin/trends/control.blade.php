@@ -108,15 +108,15 @@
 <script type="text/javascript">
     var months = [];
     const date = new Date();
-                date.setDate(10);
-                for (let i = 0; i < 6; i++) {
-                    const monthName = date.toLocaleString('default', {
-                        month: 'long'
-                    });
-                    months.push(monthName);
-                    date.setMonth(date.getMonth() - 1);
-                }
-                months = months.reverse()
+    date.setDate(10);
+    for (let i = 0; i < 6; i++) {
+        const monthName = date.toLocaleString('default', {
+            month: 'long'
+        });
+        months.push(monthName);
+        date.setMonth(date.getMonth() - 1);
+    }
+    months = months.reverse()
 
 
     $("#trends_menu").addClass("menu-item-active");
@@ -133,7 +133,7 @@
             success: function(data) {
 
 
-                
+
 
                 var not_observed_months = []
                 var observed_months = []
@@ -263,7 +263,7 @@
     }
 
 
-  
+
 
     ignition()
 
@@ -291,7 +291,7 @@
                     ignitionOn[index] = data[month][0]
                     ignitionOff[index] = data[month][1]
                 });
-                
+
                 // console.log(ignitionOn);
                 // console.log(ignitionOff);
 

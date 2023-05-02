@@ -36,44 +36,44 @@
             {{-- <div class="col-xl-7 mb-5 mb-xl-10">
                 <div class="row g-lg-5 g-xl-10"> --}}
 
-                    <div class="col-md-12 col-xl-12 mb-5 mb-xl-10">
+            <div class="col-md-12 col-xl-12 mb-5 mb-xl-10">
 
-                        <div class="card h-md-100" dir="ltr" style="min-height: 400px;">
-                            <div class="card-body row">
-                                <div class="mb-2 col-md-6">
-                                    <p class="fs-4 bold-20">Checklists No Comments</p>
-        
-                                    <div class="py-10 text-center">
-                                        <div id="not-observed">
-                                            <div class="spinner"></div>
-        
-                                        </div>
-                                    </div>
+                <div class="card h-md-100" dir="ltr" style="min-height: 400px;">
+                    <div class="card-body row">
+                        <div class="mb-2 col-md-6">
+                            <p class="fs-4 bold-20">Checklists No Comments</p>
+
+                            <div class="py-10 text-center">
+                                <div id="not-observed">
+                                    <div class="spinner"></div>
+
                                 </div>
-        
-                                <div class="mb-2 col-md-6">
-                                    <p class="fs-4 bold-20">Checklists With Observations</p>
-        
-                                    <div class="py-10 text-center">
-                                        <div id="observed">
-                                            <div class="spinner"></div>
-        
-                                        </div>
-                                    </div>
-                                </div>
-        
-                                <div class="mb-2 col-md-12">
-                                    <p class="fs-4 bold-20">Evolution</p>
-        
-                                    <div class="py-10 text-center">
-                                        <canvas id="myChart"></canvas>
-                                    </div>
-                                </div>
-        
                             </div>
                         </div>
-        
+
+                        <div class="mb-2 col-md-6">
+                            <p class="fs-4 bold-20">Checklists With Observations</p>
+
+                            <div class="py-10 text-center">
+                                <div id="observed">
+                                    <div class="spinner"></div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-2 col-md-12">
+                            <p class="fs-4 bold-20">Evolution</p>
+
+                            <div class="py-10 text-center">
+                                <canvas id="myChart"></canvas>
+                            </div>
+                        </div>
+
                     </div>
+                </div>
+
+            </div>
             {{-- </div>
             </div> --}}
         </div>
@@ -86,6 +86,17 @@
 
 <script type="text/javascript">
     var months = [];
+    const date = new Date();
+    date.setDate(10);
+    for (let i = 0; i < 6; i++) {
+        const monthName = date.toLocaleString('default', {
+            month: 'long'
+        });
+        months.push(monthName);
+        date.setMonth(date.getMonth() - 1);
+    }
+    months = months.reverse()
+
 
     $("#trends_menu").addClass("menu-item-active");
     $("#trends_checklists_menu").addClass("menu-item-active");
@@ -100,16 +111,6 @@
             success: function(data) {
 
 
-                const date = new Date();
-                date.setDate(10);
-                for (let i = 0; i < 6; i++) {
-                    const monthName = date.toLocaleString('default', {
-                        month: 'long'
-                    });
-                    months.push(monthName);
-                    date.setMonth(date.getMonth() - 1);
-                }
-                months = months.reverse()
 
 
                 var not_observed_months = []
@@ -241,137 +242,137 @@
         });
 
     }
-evolution()
+    evolution()
 
-function evolution() {
-    $.ajax({
-        url: "{{ url('admin/trends/checklists/observations/evolution') }}",
-        method: "GET",
-        dataType: "json",
-        success: function(data) {
-            // Get the canvas element
-            var ctx = document.getElementById('myChart').getContext('2d');
+    function evolution() {
+        $.ajax({
+            url: "{{ url('admin/trends/checklists/observations/evolution') }}",
+            method: "GET",
+            dataType: "json",
+            success: function(data) {
+                // Get the canvas element
+                var ctx = document.getElementById('myChart').getContext('2d');
 
-            // Define the data for the chart
-            var chart_data = {
-                labels: months,
-                datasets: [{
-                        label: 'Engine Oil',
-                        data: data.engine_oil,
-                        borderColor: '#FF0000',
-                        tension: 0.4
-                    },
-                    {
-                        label: 'Hydraulic Oil',
-                        data: data.hydraulic_oil,
-                        borderColor: '#FFA500 ',
-                        tension: 0.4
-                    },
-                    {
-                        label: 'Brake Fluid',
-                        data: data.brake_fluid,
-                        borderColor: '#FFFF00',
-                        tension: 0.4
-                    },
-                    {
-                        label: 'Battery Electrolyte',
-                        data: data.battery_electrolyte,
-                        borderColor: '#008000',
-                        tension: 0.4
-                    },
-                    {
-                        label: 'Fuel',
-                        data: data.fuel,
-                        borderColor: '#00FFFF',
-                        tension: 0.4
-                    },
-                    {
-                        label: 'Leaks',
-                        data: data.Leaks,
-                        borderColor: '#0000FF ',
-                        tension: 0.4
-                    },
-                    {
-                        label: 'Mast Chains',
-                        data: data.mast_chains,
-                        borderColor: '#800080',
-                        tension: 0.4
-                    },
-                    {
-                        label: 'Hydraulic Drive',
-                        data: data.hydraulic_drive,
-                        borderColor: '#FFC0CB ',
-                        tension: 0.4
-                    },
-                    {
-                        label: 'Hydraulic Hoses',
-                        data: data.hydraulic_hoses,
-                        borderColor: '#808080',
-                        tension: 0.4
-                    },
-                    {
-                        label: 'Mirrors',
-                        data: data.mirrors,
-                        borderColor: '#FFD700',
-                        tension: 0.4
-                    },
-                    {
-                        label: 'Pedals',
-                        data: data.pedals,
-                        borderColor: '#00FF00 ',
-                        tension: 0.4
-                    },
-                    {
-                        label: 'Tires',
-                        data: data.tires,
-                        borderColor: '#800000',
-                        tension: 0.4
-                    },
-                    {
-                        label: 'Forks',
-                        data: data.forks,
-                        borderColor: '#FF69B4',
-                        tension: 0.4
-                    },
-                    {
-                        label: 'Retro horn',
-                        data: data.retro_horn,
-                        borderColor: '#9400D3',
-                        tension: 0.4
-                    },
-                    {
-                        label: 'Flasher-Beacon',
-                        data: data.flasher_beacon,
-                        borderColor: '#00BFFF ',
-                        tension: 0.4
-                    },
-                ]
-            };
-
-            // Create the chart
-            var myChart = new Chart(ctx, {
-                type: 'line',
-                data: chart_data,
-                options: {
-                    responsive: true,
-                    plugins: {
-                        title: {
-                            display: true,
-                            text: ' Evolution of Checklist Observations'
+                // Define the data for the chart
+                var chart_data = {
+                    labels: months,
+                    datasets: [{
+                            label: 'Engine Oil',
+                            data: data.engine_oil,
+                            borderColor: '#FF0000',
+                            tension: 0.4
                         },
-                        legend: {
-                            display: true,
-                            position: 'bottom'
+                        {
+                            label: 'Hydraulic Oil',
+                            data: data.hydraulic_oil,
+                            borderColor: '#FFA500 ',
+                            tension: 0.4
+                        },
+                        {
+                            label: 'Brake Fluid',
+                            data: data.brake_fluid,
+                            borderColor: '#FFFF00',
+                            tension: 0.4
+                        },
+                        {
+                            label: 'Battery Electrolyte',
+                            data: data.battery_electrolyte,
+                            borderColor: '#008000',
+                            tension: 0.4
+                        },
+                        {
+                            label: 'Fuel',
+                            data: data.fuel,
+                            borderColor: '#00FFFF',
+                            tension: 0.4
+                        },
+                        {
+                            label: 'Leaks',
+                            data: data.Leaks,
+                            borderColor: '#0000FF ',
+                            tension: 0.4
+                        },
+                        {
+                            label: 'Mast Chains',
+                            data: data.mast_chains,
+                            borderColor: '#800080',
+                            tension: 0.4
+                        },
+                        {
+                            label: 'Hydraulic Drive',
+                            data: data.hydraulic_drive,
+                            borderColor: '#FFC0CB ',
+                            tension: 0.4
+                        },
+                        {
+                            label: 'Hydraulic Hoses',
+                            data: data.hydraulic_hoses,
+                            borderColor: '#808080',
+                            tension: 0.4
+                        },
+                        {
+                            label: 'Mirrors',
+                            data: data.mirrors,
+                            borderColor: '#FFD700',
+                            tension: 0.4
+                        },
+                        {
+                            label: 'Pedals',
+                            data: data.pedals,
+                            borderColor: '#00FF00 ',
+                            tension: 0.4
+                        },
+                        {
+                            label: 'Tires',
+                            data: data.tires,
+                            borderColor: '#800000',
+                            tension: 0.4
+                        },
+                        {
+                            label: 'Forks',
+                            data: data.forks,
+                            borderColor: '#FF69B4',
+                            tension: 0.4
+                        },
+                        {
+                            label: 'Retro horn',
+                            data: data.retro_horn,
+                            borderColor: '#9400D3',
+                            tension: 0.4
+                        },
+                        {
+                            label: 'Flasher-Beacon',
+                            data: data.flasher_beacon,
+                            borderColor: '#00BFFF ',
+                            tension: 0.4
+                        },
+                    ]
+                };
+
+                // Create the chart
+                var myChart = new Chart(ctx, {
+                    type: 'line',
+                    data: chart_data,
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            title: {
+                                display: true,
+                                text: ' Evolution of Checklist Observations'
+                            },
+                            legend: {
+                                display: true,
+                                position: 'bottom'
+                            }
                         }
                     }
-                }
-            });
+                });
 
 
-        }
-    });
+            }
+        });
 
-}
+    }
 </script>
 
 @include('admin.includes.footer')
