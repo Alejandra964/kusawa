@@ -28,6 +28,21 @@
                 transform: rotate(360deg);
             }
         }
+        .hours-font{
+        font-size: 2rem;
+        font-weight: 600;
+    }
+    .card-header{
+    text-align: center; 
+    font-weight: 600; 
+    background:none; 
+    padding:1rem 0; 
+    border-bottom:0px;
+    min-height: 62px;
+}
+.text-end{
+    text-align: end;
+}
     </style>
 </head>
 <div id="kt_app_content " class="app-content  flex-column-fluid pt-12">
@@ -148,7 +163,7 @@
                                 <div id="kt_card_widget_13_chart"
                                     class="d-flex justify-content-center align-items-center min-h-auto pb-2"
                                     style="height: 100px; min-height: 140px; ">
-                                    <svg width="103" height="70" viewBox="0 0 103 70" fill="none"
+                                    {{-- <svg width="103" height="70" viewBox="0 0 103 70" fill="none"
                                         xmlns="http://www.w3.org/2000/svg">
                                         <mask id="mask0_1_491" style="mask-type:luminance" maskUnits="userSpaceOnUse"
                                             x="73" y="18" width="30" height="37">
@@ -223,7 +238,8 @@
                                         <path fill-rule="evenodd" clip-rule="evenodd"
                                             d="M51.2736 34.8605C49.4979 34.8605 48.0536 33.4754 48.0536 31.7723C48.0536 30.07 49.4979 28.6849 51.2736 28.6849C53.0493 28.6849 54.4929 30.0708 54.4929 31.7723C54.4929 33.4754 53.0485 34.8605 51.2736 34.8605Z"
                                             fill="#4A5254" />
-                                    </svg>
+                                    </svg> --}}
+                                    <img src="{{ asset('assets/media/icons/Forklift icon.png') }}" style="width: 100px; max-width: 100%;" alt="Forklift icon">
                                     <p class="bold-20" id="idle_time"></p>
                                 </div>
                                 <!--end::Chart-->
@@ -1185,7 +1201,6 @@
                             enabled: false
                         }
                     },
-
                     dataLabels: {
                         enabled: false
                     },
@@ -1193,7 +1208,6 @@
                         name: "Series 1",
                         data: data
                     }],
-
                     fill: {
                         type: "gradient",
                         gradient: {
@@ -1204,7 +1218,9 @@
                         }
                     },
                     xaxis: {
-                        title: 'Shift Hours',
+                        title: {
+                            text: 'Shift Hours'
+                        },
                         categories: [
                             "00",
                             "03",
@@ -1217,23 +1233,20 @@
                             "24",
                         ]
                     },
-                    colors: ['#8db1cc']
-                };
-
-
-                var new_options = {
-                    scales: {
-                        yAxes: [{
-                            ticks: {
-                                stepSize: 1 // Limit y-axis to integer values only
+                    yaxis: {
+                        title: {
+                            text: 'Number of Forklifts'
+                        },
+                        labels: {
+                            formatter: function (value) {
+                                return Math.round(value);
                             }
-                        }]
+                        }
                     }
                 };
+
                 var chart1 = new ApexCharts(document.querySelector("#area-chart"), options1);
                 chart1.render();
-
-                chart1.updateOptions(new_options);
 
             }
         });
@@ -1255,7 +1268,18 @@
                 dataType: "json",
                 success: function(data) {
                     console.log(data);
-                    $("#idle_time").html(data.idle_time)
+                    const timeParts = data.idle_time.split(":");
+                    var hours = parseInt(timeParts[0]);
+                    var minutes = parseInt(timeParts[1]);
+                    if (minutes >= 30) {
+                    // Round up to the next hour
+                    hours += 1;
+                    }
+                    const idleTimeHtml = '<span class="hours-font">' + hours + '</span><span class="min-font"> hrs</span>';
+                    $("#idle_time").html(idleTimeHtml)
+                    console.log(hours);
+
+                    // $("#idle_time").html(data.idle_time)
                 }
             });
         }
