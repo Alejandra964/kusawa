@@ -8,7 +8,7 @@
 
     <!-- End Google Tag Manager -->
     <meta charset="utf-8" />
-    <title>Geoliftec | Dashboard</title>
+    <title>{{ __('messages.page_title') }}</title>
     <meta name="description" content="Login page example" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
     <link rel="canonical" href="https://keenthemes.com/metronic" />
@@ -29,7 +29,7 @@
     <link href="{{ asset('/assets/plugins/custom/prismjs/prismjs.bundle.css?v=7.2.9') }}"
         rel="stylesheet" type="text/css" />
     <link href="{{ asset('/assets/css/style.bundle.css?v=7.2.9') }}" rel="stylesheet" type="text/css" />
-	<link rel="shortcut icon" href="{{ asset('/assets/media/logos/geoliftec-logo.png') }}" />
+	<link rel="shortcut icon" href="{{ asset('/assets/media/logos/geoliftec-title-logo.png') }}" />
 </head>
 <!--end::Head-->
 
@@ -55,10 +55,14 @@
                                 <img src="{{ asset('/assets/media/logos/geoliftec-logo.png') }}"
                                     class="max-h-75px" alt="" />
                             </a>
-                            <h3 class="mb-8 mt-22 font-weight-bold">JOIN OUR GREAT COMMUNITY</h3>
+                            <h3 class="mb-8 mt-22 font-weight-bold">{{ __('messages.login_info_heading') }}</h3>
                             <p class="mb-15 text-muted font-weight-bold">
-                                The ultimate Bootstrap & Angular 6 admin theme framework for next generation web apps.
+                               {{ __('messages.login_info_line') }}
                             </p>
+                            <p class="mb-15 text-muted font-weight-bold">
+                               {{ __('messages.not_member') }}
+                            </p>
+                            <a class="btn btn-md btn-primary" href="https://geoliftec.com/contacto">{{ __('messages.contact_us') }}</a>
                
                         </div>
                         <!--end:Aside Content-->
@@ -78,23 +82,22 @@
                         <!--begin:Sign In Form-->
                         <div class="login-signin">
                             <div class="text-center mb-10 mb-lg-20">
-                                <h2 class="font-weight-bold">Sign In</h2>
-                                <p class="text-muted font-weight-bold">Enter your username and password</p>
+                                <h2 class="font-weight-bold">{{ __('messages.signin')}}</h2>
+                                <p class="text-muted font-weight-bold">{{ __('messages.enter_user_pass')}}</p>
                             </div>
                             <form class="form text-left" id="kt_login_signin_form">
                                 <div class="form-group py-2 m-0">
                                     <input class="form-control h-auto border-0 px-0 placeholder-dark-75"
-                                        type="text" placeholder="Username" name="username" autocomplete="off" />
+                                        type="text" placeholder="{{ __('messages.username')}}" name="username" autocomplete="off" />
                                 </div>
                                 <div class="form-group py-2 border-top m-0">
                                     <input class="form-control h-auto border-0 px-0 placeholder-dark-75"
-                                        type="Password" placeholder="Password" name="password" />
+                                        type="Password" placeholder="{{ __('messages.password')}}" name="password" />
                                 </div>
                        
                                 <div class="text-center mt-15">
                                     <button id="kt_login_signin_submit"
-                                        class="btn btn-primary btn-pill shadow-sm py-4 px-9 font-weight-bold">Sign
-                                        In</button>
+                                        class="btn btn-primary btn-pill shadow-sm py-4 px-9 font-weight-bold">{{ __('messages.signin')}}</button>
                                 </div>
                             </form>
                         </div>

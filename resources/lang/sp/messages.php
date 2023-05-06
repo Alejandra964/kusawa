@@ -1,10 +1,23 @@
 <?php
 
 return [
+    'page_title_user' => 'Usuario | Telematica',
+    'page_title' => 'Geoliftec | Telematica',
+    'login_info_heading' => 'ACCEDE A NUESTRA SOLUCIÓN TELEMÁTICA',
+    'login_info_line' => 'Mejora la eficiencia logística de tu flota de montacargas',
+    'not_member' => 'Aún no eres miembro?',
+    'contact_us' => 'Contáctanos',
+    'signin' => 'Iniciar Sesión',
+    'enter_user_pass' => 'Ingresa tu usuario y contraseña',
+    'username' => 'Usuario',
     'welcome' => 'Este es un mensaje de bienvenida!',
     'sign_out'=>'desconectar',
     'home'=>'Hogar',
     'dashboard'=>'Panel',
+    'working'=>'Trabajando',
+    'status_idling'=>'En Ralenti',
+    'shutdown'=>'Apagados',
+    'in_maintenance'=>'Mantenimiento',
     'options'=>'Opciones',
     'companies'=>'Empresas',
     'use'=>'Usar',

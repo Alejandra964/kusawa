@@ -39,20 +39,22 @@
             <div class="col-xl-5 mb-xl-10">
 
                 <!--begin::Engage widget 1-->
-                <div class="card mb-12 h-md-100" dir="ltr" style="min-height: 400px;">
+                <div class="card mb-12 h-md-100" dir="ltr" style="height: 435px;">
                     <!--begin::Body-->
                     <div class="card-body d-flex flex-column flex-center">
                         <!--begin::Heading-->
                         <div class="mb-2">
                             <!--begin::Title-->
-                            <p class="fs-4 bold-20 m-5">{{ __('messages.fleet_status') }}</p>
+                            <p class="m-5" style="font-weight: bold;font-size: 17px;">
+                                {{ __('messages.fleet_status') }}</p>
 
                             <!--end::Title-->
 
                             <!--begin::Illustration-->
-                            <div class="py-10 text-center">
+                            <div class="py-18 text-left">
                                 {{-- <div id="donutchart" style="width: auto; height: auto;"></div> --}}
                                 <div id="chart"></div>
+                                <div id="total-fleet-status"></div>
                             </div>
                             <!--end::Illustration-->
                         </div>
@@ -74,17 +76,17 @@
                     <div class="col-md-6 col-xl-7 mb-5 mb-xl-10">
 
                         <!--begin::Engage widget 1-->
-                        <div class="card h-md-100" dir="ltr" style="min-height: 400px;">
+                        <div class="card h-md-100" dir="ltr" style="height: 435px;">
                             <!--begin::Body-->
                             <div class="card-body d-flex flex-column">
                                 <!--begin::Heading-->
                                 <div class="mb-2">
                                     <!--begin::Title-->
-                                    <p class="fs-4 bold-20">{{ __('messages.use_of_fleet') }}</p>
+                                    <p style="font-weight: bold;font-size: 17px;">{{ __('messages.use_of_fleet') }}</p>
                                     <!--end::Title-->
 
                                     <!--begin::Illustration-->
-                                    <div class="py-10 text-center">
+                                    <div class="py-9 text-center">
                                         <div id="area-chart">
                                             <div class="spinner"></div>
 
@@ -121,7 +123,7 @@
                     <div class="col-md-6 col-xl-5 mb-md-5 mb-xl-10">
 
                         <!--begin::Card widget 13-->
-                        <div class="card card-sides overflow-hidden h-md-50 mb-5 mb-xl-10">
+                        <div class="card card-sides overflow-hidden h-md-50 mb-1">
                             <!--begin::Card body-->
                             <div class="card-body d-flex justify-content-between flex-column px-0 pb-0">
                                 <!--begin::Statistics-->
@@ -137,7 +139,7 @@
                                     <!--end::Statistics-->
 
                                     <!--begin::Description-->
-                                    <h2 class="">{{ __('messages.idle') }}</h2>
+                                    <p style="font-weight: bold;font-size: 17px;">{{ __('messages.idle') }}</p>
                                     <!--end::Description-->
                                 </div>
                                 <!--end::Statistics-->
@@ -239,7 +241,7 @@
                             <!--begin::Title-->
                             <div class="card-title p-3 m-0">
                                 <!--begin::Amount-->
-                                <p class="fs-4 bold-20">{{ __('messages.summary') }}</p>
+                                <p style="font-weight: bold;font-size: 17px;">{{ __('messages.summary') }}</p>
                             </div>
                             <!--end::Title-->
                             <!--end::Header-->
@@ -253,18 +255,18 @@
                                     </span>
 
                                     <div class="progress progress-xs m-3 ">
-                                        <div class="progress-bar bg-success not-observed" role="progressbar"
-                                            style="width: 65%;" aria-valuenow="50" aria-valuemin="0"
-                                            aria-valuemax="100"></div>
+                                        <div class="progress-bar not-observed" role="progressbar"
+                                            style="width: 65%;background:#9e9d9e" aria-valuenow="50"
+                                            aria-valuemin="0" aria-valuemax="100"></div>
                                     </div>
                                     <span class="text-dark mr-2 font-size-lg font-weight-bolder p-3">
                                         {{ __('messages.with_observation') }}: <span id="observed">0</span>
                                     </span>
 
                                     <div class="progress progress-xs m-3">
-                                        <div class="progress-bar bg-danger observed" role="progressbar"
-                                            style="width: 65%;" aria-valuenow="50" aria-valuemin="0"
-                                            aria-valuemax="100"></div>
+                                        <div class="progress-bar observed" role="progressbar"
+                                            style="width: 65%;background:#d70504" aria-valuenow="50"
+                                            aria-valuemin="0" aria-valuemax="100"></div>
                                     </div>
                                 </div>
                                 {{-- <span class="fs-6 fw-bolder text-gray-800 d-block mb-2">Today’s Heroes</span> --}}
@@ -328,12 +330,13 @@
                     <div class="col-md-6 mb-10">
                         <!--begin::Engage widget 1-->
                         <div class="card h-md-100" dir="ltr"
-                            style="background: #F9B2B2; border: 0.5px solid #F0F0F0; box-shadow: 0px 2px 10px rgba(80, 80, 80, 0.25); border-radius: 20px;min-height: 220px;">
+                            style="background: #d7d295; border: 0.5px solid #d7d295; box-shadow: 0px 2px 10px rgba(80, 80, 80, 0.25); border-radius: 20px;min-height: 220px;">
                             <!--begin::Body-->
                             <div class="card-body p-5 d-flex flex-column flex-center">
                                 <!--begin::Heading-->
                                 <div class="mb-2 card-ins">
-                                    <span class="fs-5 bold-40"> {{ __('messages.temp_alarm') }}</span>
+                                    <span style="font-weight: bold;font-size: 17px;">
+                                        {{ __('messages.temp_alarm') }}</span>
 
                                     <div class="row d-flex justify-content-around align-items-center">
                                         <svg class="col-4" width="30" height="67" viewBox="0 0 37 80"
@@ -427,12 +430,13 @@
                     <div class="col-md-6 mb-10">
                         <!--begin::Engage widget 1-->
                         <div class="card  h-md-100" dir="ltr"
-                            style="background: #CAA2FD; border: 0.5px solid #F0F0F0; min-height: 220px;box-shadow: 0px 2px 10px rgba(80, 80, 80, 0.25); border-radius: 20px;">
+                            style="background: #dddbdc; border: 0.5px solid #dddbdc; min-height: 220px;box-shadow: 0px 2px 10px rgba(80, 80, 80, 0.25); border-radius: 20px;">
                             <!--begin::Body-->
                             <div class="card-body p-5 d-flex flex-column flex-center">
                                 <!--begin::Heading-->
                                 <div class="mb-2 card-ins">
-                                    <span class="fs-5 bold-40">{{ __('messages.oil_reserved') }}</span>
+                                    <span
+                                        style="font-weight: bold;font-size: 17px;">{{ __('messages.oil_reserved') }}</span>
 
                                     <div class="row d-flex justify-content-around align-items-center">
                                         <svg class="col-5 p-0" width="109" height="55" viewBox="0 0 109 55"
@@ -496,12 +500,13 @@
                     <div class="col-md-6 mb-10">
                         <!--begin::Engage widget 1-->
                         <div class="card  h-md-100" dir="ltr"
-                            style="background: rgba(126, 255, 201, 0.76); border: 0.5px solid #F0F0F0; min-height: 220px;box-shadow: 0px 2px 10px rgba(80, 80, 80, 0.25); border-radius: 20px;">
+                            style="background: #98b6b0; border: 0.5px solid #98b6b0; min-height: 220px;box-shadow: 0px 2px 10px rgba(80, 80, 80, 0.25); border-radius: 20px;">
                             <!--begin::Body-->
                             <div class="card-body p-5 d-flex flex-column flex-center">
                                 <!--begin::Heading-->
                                 <div class="mb-2 card-ins">
-                                    <span class="fs-5 bold-40">{{ __('messages.transmission_alarm') }}</span>
+                                    <span
+                                        style="font-weight: bold;font-size: 17px;">{{ __('messages.transmission_alarm') }}</span>
 
                                     <div class="row d-flex justify-content-around align-items-center">
 
@@ -592,12 +597,13 @@
                     <div class="col-md-6 mb-10">
                         <!--begin::Engage widget 1-->
                         <div class="card  h-md-100" dir="ltr"
-                            style="background: rgba(255, 225, 117, 0.83); border: 0.5px solid #F0F0F0; min-height: 220px;box-shadow: 0px 2px 10px rgba(80, 80, 80, 0.25); border-radius: 20px;">
+                            style="background: #fbefb2; border: 0.5px solid #fbefb2; min-height: 220px;box-shadow: 0px 2px 10px rgba(80, 80, 80, 0.25); border-radius: 20px;">
                             <!--begin::Body-->
                             <div class="card-body p-5 d-flex flex-column flex-center">
                                 <!--begin::Heading-->
                                 <div class="mb-5">
-                                    <p class="fs-5 bold-40">{{ __('messages.hard_braking') }}</p>
+                                    <p style="font-weight: bold;font-size: 17px;">{{ __('messages.hard_braking') }}
+                                    </p>
 
                                     <div class="row d-flex justify-content-around align-items-center">
                                         <svg class="col-5 p-0" width="90" height="105" viewBox="0 0 90 99"
@@ -723,13 +729,14 @@
                 <div class="row">
                     <div class="col-md-6 mb-10">
                         <!--begin::Engage widget 1-->
-                        <div class="card  h-md-100" dir="ltr"
-                            style="background: #59F8A9; border: 0.5px solid #F0F0F0; min-height: 220px;box-shadow: 0px 2px 10px rgba(80, 80, 80, 0.25); border-radius: 20px;">
+                        <div class="card  h-md-100 text-light" dir="ltr"
+                            style="background: #2d6e66; border: 0.5px solid #2d6e66; min-height: 220px;box-shadow: 0px 2px 10px rgba(80, 80, 80, 0.25); border-radius: 20px;">
                             <!--begin::Body-->
                             <div class="card-body p-5 d-flex flex-column flex-center">
                                 <!--begin::Heading-->
                                 <div class="mb-2 card-ins">
-                                    <span class="fs-5 bold-40"> {{ __('messages.excessive_acceleration') }}</span>
+                                    <span style="font-weight: bold;font-size: 17px;">
+                                        {{ __('messages.excessive_acceleration') }}</span>
 
                                     <div class="row d-flex justify-content-around align-items-center">
                                         <svg class="col-5 p-0" width="74" height="87" viewBox="0 0 74 68"
@@ -811,12 +818,12 @@
                     <div class="col-md-6 mb-10">
                         <!--begin::Engage widget 1-->
                         <div class="card  h-md-100" dir="ltr"
-                            style="background: rgba(126, 255, 255, 0.76); border: 0.5px solid #F0F0F0; min-height: 220px;box-shadow: 0px 2px 10px rgba(80, 80, 80, 0.25); border-radius: 20px;">
+                            style="background: #bea19c; border: 0.5px solid #bea19c; min-height: 220px;box-shadow: 0px 2px 10px rgba(80, 80, 80, 0.25); border-radius: 20px;">
                             <!--begin::Body-->
                             <div class="card-body p-5 d-flex flex-column flex-center">
                                 <!--begin::Heading-->
                                 <div class="mb-2 card-ins">
-                                    <p class="fs-5 bold-40">{{ __('messages.impact') }}</p>
+                                    <p style="font-weight: bold;font-size: 17px;">{{ __('messages.impact') }}</p>
 
                                     <div class="row d-flex justify-content-around align-items-center">
 
@@ -928,7 +935,8 @@
                             <div class="card-body p-5 d-flex flex-column flex-center">
                                 <!--begin::Heading-->
                                 <div class="mb-2 card-ins">
-                                    <p class="fs-5 bold-40">{{ __('messages.maintenance_reminder') }}</p>
+                                    <p style="font-weight: bold;font-size: 15px;">
+                                        {{ __('messages.maintenance_reminder') }}</p>
                                     <div class="row d-flex justify-content-center align-items-center">
                                         <div class="col-6">
                                             <div class="row p-0 text-center">
@@ -961,12 +969,14 @@
                             <div class="card-body p-5 d-flex flex-column flex-center">
                                 <!--begin::Heading-->
                                 <div class="mb-2 card-ins">
-                                    <p class="fs-5 bold-40">{{ __('messages.operator_documentation') }}</p>
+                                    <p style="font-weight: bold;font-size: 15px;">
+                                        {{ __('messages.operator_documentation') }}</p>
 
                                     <div class="row d-flex justify-content-center align-items-center">
                                         <div class="col-6">
                                             <div class="row p-0 text-center">
-                                                <div class="col-12 spa-num-blue"><span id="operator_up_to_date">0</span></div>
+                                                <div class="col-12 spa-num-blue"><span
+                                                        id="operator_up_to_date">0</span></div>
                                                 <div class="col-12 p-0"><span>{{ __('messages.up_to_date') }}</span>
                                                 </div>
                                             </div>
@@ -1008,11 +1018,12 @@
                             <div class="card-body p-5 d-flex flex-column">
                                 <!--begin::Heading-->
                                 <div class="mb-2 card-ins">
-                                    <p class="fs-5 bold-20">{{ __('messages.effective_use') }}</p>
+                                    <p style="font-weight: bold;font-size: 17px;">{{ __('messages.effective_use') }}
+                                    </p>
 
                                     <div class="row d-flex text-center align-items-center">
                                         <div class="col-12">
-                                            <p style="font-family: 'Inter'; font-weight: 500; color: #13EADD;"
+                                            <p style="font-family: 'Inter'; font-weight: 500; color: #000000;"
                                                 class="m-auto display-2 bold-20">40%</p>
                                         </div>
                                     </div>
@@ -1044,11 +1055,12 @@
                             <div class="card-body p-5 d-flex flex-column ">
                                 <!--begin::Heading-->
                                 <div class="mb-2 card-ins">
-                                    <p class="fs-5 bold-40">{{ __('messages.effective_utilization') }}</p>
+                                    <p style="font-weight: bold;font-size: 17px;">
+                                        {{ __('messages.effective_utilization') }}</p>
 
                                     <div class="row d-flex text-center align-items-center">
                                         <div class="col-12">
-                                            <p style="font-family: 'Inter'; font-weight: 500; color: #13EADD;"
+                                            <p style="font-family: 'Inter'; font-weight: 500; color: #000000;"
                                                 class="m-auto display-2 bold-20">75%</p>
                                         </div>
                                     </div>
@@ -1084,26 +1096,23 @@
             series: [0, 0, 0, 0],
             chart: {
                 width: 380,
-                type: "donut"
+                type: "donut",
             },
-            colors: ["#A2A29D", "#F6D22B", "#0EBF67", "#8427FB"],
-            dataLabels: {
-                enabled: false
-            },
+            colors: ["#8c6d73", "#dddbdc", "#6b869b", "#d70504"],
             plotOptions: {
                 pie: {
                     donut: {
                         labels: {
-                            // your label options here
+
                         }
                     }
                 }
             },
             labels: [
-                '<div class="d-inline-block"><span class="fs-5 bold-20 d-inline-block w-100">0</span>working</div>',
-                '<div class="d-inline-block"><span class="fs-5 bold-20 d-inline-block w-100">0</span>Idling</div>',
-                '<div class="d-inline-block"><span class="fs-5 bold-20 d-inline-block w-100">0</span>Shutdown</div>',
-                '<div class="d-inline-block"><span class="fs-5 bold-20 d-inline-block w-100">0</span>In maintenance</div>'
+                '<div class="d-inline-block"><span class="fs-5 bold-20 d-inline-block w-100">0</span>{{__("messages.working")}}</div>',
+                '<div class="d-inline-block"><span class="fs-5 bold-20 d-inline-block w-100">0</span>{{__("messages.status_idling")}}</div>',
+                '<div class="d-inline-block"><span class="fs-5 bold-20 d-inline-block w-100">0</span>{{__("messages.shutdown")}}</div>',
+                '<div class="d-inline-block"><span class="fs-5 bold-20 d-inline-block w-100">0</span>{{__("messages.in_maintenance")}}</div>'
             ],
             tooltip: {
                 // your tooltip options here
@@ -1123,21 +1132,38 @@
             method: "GET",
             dataType: "json",
             success: function(data) {
+                var total_fleet = data.moving + data.idle + data.inActive + data.stopped
                 chart.updateSeries([data.moving, data.idle, data.inActive, data
                     .stopped
                 ]); // update the chart data values
                 chart.updateOptions({ // update the chart options (labels and tooltip)
                     labels: [
-                        '<div class="d-inline-block"><span class="fs-5 bold-20 d-inline-block "></span>working</div>',
-                        '<div class="d-inline-block"><span class="fs-5 bold-20 d-inline-block "></span>Idling</div>',
-                        '<div class="d-inline-block"><span class="fs-5 bold-20 d-inline-block "></span>Shutdown</div>',
-                        '<div class="d-inline-block"><span class="fs-5 bold-20 d-inline-block "></span>In maintenance</div>'
+                        '<div class="d-inline-block p-2" style="background-color: rgba(140, 109, 115, 0.5);"><span class="fs-5 bold-20 d-inline-block ">' +
+                        data.moving + ' </span>&nbsp;{{__("messages.working")}}</div>',
+                        '<div class="d-inline-block p-2" style="background-color: rgba(221, 219, 220, 0.5);"><span class="fs-5 bold-20 d-inline-block ">' +
+                        data.idle + ' </span>&nbsp;{{__("messages.status_idling")}}</div>',
+                        '<div class="d-inline-block p-2" style="background-color: rgba(107, 134, 155, 0.5);"><span class="fs-5 bold-20 d-inline-block ">' +
+                        data.inActive + ' </span>&nbsp;{{__("messages.shutdown")}}</div>',
+                        '<div class="d-inline-block p-2" style="  background-color: rgba(215, 5, 4, 0.5);"><span class="fs-5 bold-20 d-inline-block ">' +
+                        data.stopped + ' </span>&nbsp;{{__("messages.in_maintenance")}}</div>'
                     ],
+                    dataLabels: {
+                        enabled: true,
+                        formatter: function(val, opts) {
+                            return val.toFixed(0) + '%';
+                        },
+                        style: {
+                            fontSize: '14px',
+                            fontWeight: 'bold'
+                        }
+                    },
                 });
+                $("#total-fleet-status").html("<h2 class='px-5'>" + (total_fleet) +
+                    "</h2>{{ __('messages.forklifts') }}")
             }
         });
     }
-    shifts()    
+    shifts()
     // setInterval(shifts, 10000);
 
     function shifts() {
@@ -1191,6 +1217,7 @@
                             "24",
                         ]
                     },
+                    colors: ['#8db1cc']
                 };
 
 
@@ -1261,14 +1288,15 @@
                 method: "GET",
                 dataType: "json",
                 success: function(data) {
-                    var notObserved  = data.notObserved
-                    var observed  = data.observed
-                    notObserved = (notObserved  * 100) / (notObserved + observed)
+                    var notObserved = data.notObserved
+                    var observed = data.observed
+                    notObserved = (notObserved * 100) / (notObserved + observed)
                     // console.log(notObserved);
-                    observed = (observed  * 100) / (observed + data.notObserved)
+                    observed = (observed * 100) / (observed + data.notObserved)
                     // console.log(observed);
-                    $('.not-observed').attr('style', "width: " + notObserved + "%");
-                    $('.observed').attr('style',  "width: " + observed + "%");
+                    $('.not-observed').attr('style', "width: " + notObserved +
+                        "%;background:#9e9d9e");
+                    $('.observed').attr('style', "width: " + observed + "%;background:#d70504");
 
                     $("#observed").html(data.observed)
                     $("#notObserved").html(data.notObserved)
