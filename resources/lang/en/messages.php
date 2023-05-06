@@ -1,10 +1,23 @@
 <?php
 
 return [
+    'page_title_user' => 'User | Dashboard',
+    'page_title' => 'Geoliftec | Dashboard',
+    'login_info_heading' => 'ACCESS OUR TELEMATIC SOLUTION',
+    'login_info_line' => 'Improve the logistic efficiency of your forklift fleet',
+    'not_member' => 'Not a member yet?',
+    'contact_us' => 'Contact us',
+    'signin' => 'Sign in',
+    'enter_user_pass' => 'Enter your username and password',
+    'username' => 'Username',
     'welcome' => 'This is a welcome message !',
     'sign_out'=>'Sign Out',
     'home'=>'Home',
     'dashboard'=>'Dashboard',
+    'working'=>'Working',
+    'status_idling'=>'Idling',
+    'shutdown'=>'Shutdown',
+    'in_maintenance'=>'In Maintenance',
     'options'=>'Options',
     'companies'=>'Companies',
     'use'=>'Use',

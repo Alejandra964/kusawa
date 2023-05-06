@@ -10,14 +10,14 @@
                 <!--begin::Header Menu-->
                 <div id="kt_header_menu" class="header-menu header-menu-mobile header-menu-layout-default">
                     <!--begin::Header Nav-->
-                   <ul class="menu-nav">
+                   {{-- <ul class="menu-nav">
                         <li class="menu-item menu-item-submenu menu-item-rel "  aria-haspopup="true">
                             <a href="{{ url('/dashboard') }}" class="menu-link menu-toggle">
                                 <span class="menu-text">Home</span>
                                 <i class="menu-arrow"></i>
                             </a>
                           
-                        </li>
+                        </li> --}}
                         </ul>
                     <!--end::Header Nav-->
                 </div>
