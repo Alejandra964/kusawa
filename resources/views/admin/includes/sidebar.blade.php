@@ -462,7 +462,7 @@
                                         </svg>
                                         <!--end::Svg Icon-->
                                     </span>
-                                    <span class="menu-text ">Maintenance</span>
+                                    <span class="menu-text ">{{__("messages.maintainance")}}</span>
                                 </a>
                             </li>
 
@@ -520,17 +520,17 @@
                                     <li class="menu-item " id="trends_maintenance_menu" aria-haspopup="true"><a
                                             href="{{ url('admin/trends/maintenance') }}" class="menu-link "><i
                                                 class="menu-bullet menu-bullet-dot"><span></span></i><span
-                                                class="menu-text ">Maintenance</span></a>
+                                                class="menu-text ">{{__("messages.maintainance")}}</span></a>
                                     </li>
                                     <li class="menu-item " id="trends_security_menu" aria-haspopup="true"><a
                                             href="{{ url('admin/trends/security') }}" class="menu-link "><i
                                                 class="menu-bullet menu-bullet-dot"><span></span></i><span
-                                                class="menu-text ">Security</span></a>
+                                                class="menu-text ">{{__("messages.security")}}</span></a>
                                     </li>
                                     <li class="menu-item " id="trends_productivity_menu" aria-haspopup="true"><a
                                             href="{{ url('admin/trends/productivity') }}" class="menu-link "><i
                                                 class="menu-bullet menu-bullet-dot"><span></span></i><span
-                                                class="menu-text ">Productivity</span></a>
+                                                class="menu-text ">{{__("messages.maintainance")}}</span></a>
                                     </li>
                                 </ul>
                             </div>

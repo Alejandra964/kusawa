@@ -337,7 +337,7 @@
                                         </svg>
                                         <!--end::Svg Icon-->
                                     </span>
-                                    <span class="menu-text ">Maintenance</span>
+                                    <span class="menu-text ">{{__("messages.maintainance")}}</span>
                                 </a>
                             </li>
 

@@ -160,6 +160,7 @@ return [
     'fleet_status'=>'Fleet Status',
     'use_of_fleet'=>'Use of the fleet during the shift',
     'idle'=>'Idle Time',
+    
     'summary'=>'Checklist Summary',
     'observation'=>'No Observation',
     'with_observation'=>'With Observation',
@@ -174,6 +175,7 @@ return [
     'maintenance_reminder'=>'Maintenance Reminder',
     'up_to_date'=>'Up to date',
     'expire'=>'Expired',
+    'expire_doc'=>'Expired',
     'operator_documentation'=>'Operator Documentation',
     'effective_use'=>'Effective Use',
     'effective_utilization'=>'Effective Utilization',
