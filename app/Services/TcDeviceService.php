@@ -148,43 +148,37 @@ class TcDeviceService
         $data = [];
         foreach ($events as $key => $event) {
             if ($key == 0) {
-                $data[$i]['deviceId']  = $event->deviceId;
+                // $data[$i]['deviceId']  = $event->deviceId;
                 array_push($device_array, $event->deviceId);
-                $data[$i]['hardBreaking'] = 0;
-                $data[$i]['harshAcceleration'] = 0;
-                $data[$i]['transmission'] = 0;
-                $data[$i]['oil'] = 0;
-                $data[$i]['temperature'] = 0;
-                $data[$i]['impacts'] = 0;
+                // $data[$i]['hardBreaking'] = 0;
+                // $data[$i]['harshAcceleration'] = 0;
+                // $data[$i]['transmission'] = 0;
+                // $data[$i]['oil'] = 0;
+                // $data[$i]['temperature'] = 0;
+                // $data[$i]['impacts'] = 0;
             }
             
             if ($event->type == 'deviceOnline') {
-                $data[$i]['hardBreaking']++;
+                $data[] = $event;
             }
             if ($event->type == 'deviceMoving') {
-                $data[$i]['harshAcceleration']++;
+                $data[] = $event;
             }
             if ($event->type == 'deviceOffline') {
-                $data[$i]['impacts']++;
+                $data[] = $event;
             }
             if ($event->type == 'deviceUnknown') {
-                $data[$i]['transmission']++;
+                $data[] = $event;
             }
             if ($event->type == 'ignitionOn') {
-                $data[$i]['oil']++;
+                $data[] = $event;
             }
             if ($event->type == 'ignitionOff') {
-                $data[$i]['temperature']++;
+                $data[] = $event;
             }
             if ($key > 0 && !in_array($event->deviceId, $device_array)) {
                 $i++;
-                $data[$i]['deviceId']  = $event->deviceId;
-                $data[$i]['hardBreaking'] = 0;
-                $data[$i]['harshAcceleration'] = 0;
-                $data[$i]['transmission'] = 0;
-                $data[$i]['oil'] = 0;
-                $data[$i]['temperature'] = 0;
-                $data[$i]['impacts'] = 0;
+                // $event= $event->deviceId;
                 array_push($device_array, $event->deviceId);
             }
         }

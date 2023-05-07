@@ -269,5 +269,10 @@ return [
     'documentation_up_to_date'=>'Documentación al día',
     'no'=>'No',
 
+    
+    'in_active' => ' Activo',
+    'stopped' => ' Detenido',
+    'moving' => 'Moviente'
+
 ];
 ?>

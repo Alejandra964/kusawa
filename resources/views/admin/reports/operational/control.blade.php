@@ -64,7 +64,8 @@
                                 {{ __('messages.control') }}</a>
                             <a class="dropdown-item" href="{{ url('admin/operational/maintainence') }}">
                                 {{ __('messages.maintainance') }}</a>
-                            <a class="dropdown-item" href="{{ url('admin/operational/productivity') }}">Productivity</a>
+                            <a class="dropdown-item"
+                                href="{{ url('admin/operational/productivity') }}">Productivity</a>
                             {{-- <div class="dropdown-divider"></div> --}}
                             <a class="dropdown-item"
                                 href="{{ url('admin/operational/security') }}">{{ __('messages.security') }}</a>
@@ -106,52 +107,52 @@
             {{-- <ul class="navbar-nav ml-auto">
               <!-- Navbar Search -->
               <li class="nav-item"> --}}
-                <div class="pagination-links text-center">
-                    <span>
-                        Showing {{ $forklift->firstItem() }} - {{ $forklift->lastItem() }} of {{ $forklift->total() }}
-                        records
-                    </span>
-                    <ul class="pagination justify-content-center mt-3">
-                        {{-- Previous Page Link --}}
-                        @if ($forklift->onFirstPage())
-                            <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.previous')">
-                                <span class="page-link" aria-hidden="true">&lsaquo;</span>
-                            </li>
+            <div class="pagination-links text-center">
+                <span>
+                    Showing {{ $forklift->firstItem() }} - {{ $forklift->lastItem() }} of {{ $forklift->total() }}
+                    records
+                </span>
+                <ul class="pagination justify-content-center mt-3">
+                    {{-- Previous Page Link --}}
+                    @if ($forklift->onFirstPage())
+                        <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.previous')">
+                            <span class="page-link" aria-hidden="true">&lsaquo;</span>
+                        </li>
+                    @else
+                        <li class="page-item">
+                            <a class="page-link" href="{{ $forklift->previousPageUrl() }}" rel="prev"
+                                aria-label="@lang('pagination.previous')">&lsaquo;</a>
+                        </li>
+                    @endif
+
+                    {{-- Pagination Elements --}}
+                    @foreach ($forklift->getUrlRange(1, $forklift->lastPage()) as $page => $url)
+                        @if ($page == $forklift->currentPage())
+                            <li class="page-item active" aria-current="page"><span
+                                    class="page-link">{{ $page }}</span></li>
                         @else
-                            <li class="page-item">
-                                <a class="page-link" href="{{ $forklift->previousPageUrl() }}" rel="prev"
-                                    aria-label="@lang('pagination.previous')">&lsaquo;</a>
-                            </li>
+                            <li class="page-item"><a class="page-link"
+                                    href="{{ $url }}">{{ $page }}</a></li>
                         @endif
-    
-                        {{-- Pagination Elements --}}
-                        @foreach ($forklift->getUrlRange(1, $forklift->lastPage()) as $page => $url)
-                            @if ($page == $forklift->currentPage())
-                                <li class="page-item active" aria-current="page"><span
-                                        class="page-link">{{ $page }}</span></li>
-                            @else
-                                <li class="page-item"><a class="page-link"
-                                        href="{{ $url }}">{{ $page }}</a></li>
-                            @endif
-                        @endforeach
-    
-                        {{-- Next Page Link --}}
-                        @if ($forklift->hasMorePages())
-                            <li class="page-item">
-                                <a class="page-link" href="{{ $forklift->nextPageUrl() }}" rel="next"
-                                    aria-label="@lang('pagination.next')">&rsaquo;</a>
-                            </li>
-                        @else
-                            <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.next')">
-                                <span class="page-link" aria-hidden="true">&rsaquo;</span>
-                            </li>
-                        @endif
-                    </ul>
-                    <span>
-                        Page {{ $forklift->currentPage() }} of {{ $forklift->lastPage() }}
-                    </span>
-                </div>
-    
+                    @endforeach
+
+                    {{-- Next Page Link --}}
+                    @if ($forklift->hasMorePages())
+                        <li class="page-item">
+                            <a class="page-link" href="{{ $forklift->nextPageUrl() }}" rel="next"
+                                aria-label="@lang('pagination.next')">&rsaquo;</a>
+                        </li>
+                    @else
+                        <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.next')">
+                            <span class="page-link" aria-hidden="true">&rsaquo;</span>
+                        </li>
+                    @endif
+                </ul>
+                <span>
+                    Page {{ $forklift->currentPage() }} of {{ $forklift->lastPage() }}
+                </span>
+            </div>
+
 
             {{-- </li>
           </ul> --}}
@@ -180,7 +181,8 @@
                             class="row d-flex justify-content-center align-items-center min-h-auto p-6 mb-3"
                             style="">
                             <div class="col-md-9 p-0">
-                                <span><b>{{ __('messages.location') }}: </b> <span id="fork_loc">Islamabad,
+                                 <span><b>{{ __('messages.location') }}: </b> <span id="fork_loc"
+                                        style="cursor: pointer;">Islamabad,
                                         Pakistan</span> </span><br>
                                 <span><b>{{ __('messages.brand') }}: </b> <span id="fork_brand">Toyota</span>
                                 </span><br>
@@ -265,7 +267,8 @@
                                         d="M51.2736 34.8605C49.4979 34.8605 48.0536 33.4754 48.0536 31.7723C48.0536 30.07 49.4979 28.6849 51.2736 28.6849C53.0493 28.6849 54.4929 30.0708 54.4929 31.7723C54.4929 33.4754 53.0485 34.8605 51.2736 34.8605Z"
                                         fill="#4A5254"></path>
                                 </svg> --}}
-                                <img src="{{ asset('assets/media/icons/Forklift icon.png') }}" style="width: 100px; max-width: 100%;" alt="Forklift icon">
+                                <img src="{{ asset('assets/media/icons/Forklift icon.png') }}"
+                                    style="width: 100px; max-width: 100%;" alt="Forklift icon">
 
                             </div>
                         </div>
@@ -366,7 +369,7 @@
                                             fill="#989898" />
                                     </svg> 4</span>
                             </div>
-                            <div class="col-lg-4 three-tabs spanflx p-0">
+                            <div class="col-lg-4 three-tabs spanflx p-0"  id="alarms_div" style="cursor: pointer">
                                 <p class="fw-600">{{ __('messages.alarms') }}</p> <span class="text-muted">
                                     <svg width="20" height="21" viewBox="0 0 20 21" fill="none"
                                         xmlns="http://www.w3.org/2000/svg">
@@ -1192,7 +1195,17 @@
                                         <tr class="forklifts" data="{{ json_encode($value) }}"
                                             style="cursor:pointer">
 
-                                            <td>{{ $value->position->status }}</td>
+                                            <td>
+                                                @if ($value->position->status == 'in_active')
+                                                    {{ __('messages.in_active') }}
+                                                @elseif($value->position->status == 'stopped')
+                                                    {{ __('messages.stopped') }}
+                                                @elseif($value->position->status == 'idle')
+                                                    {{ __('messages.idle') }}
+                                                @elseif($value->position->status == 'moving')
+                                                    {{ __('messages.moving') }}
+                                                @endif
+                                            </td>
                                             <td>{{ $value->forklift->reg_no }}</td>
                                             <td>{{ $value->forklift->operator != null ? $value->forklift->operator->name : 'Not Assigned' }}
                                             </td>
@@ -1204,7 +1217,7 @@
                                                 <img src="{{ asset('assets/media/icons/path.png') }}"
                                                     height="30" width="40" alt="Black and White Path Icon">
                                             </td>
-                                            <td>{{ $value->forklift->warehouse != null ? $value->forklift->warehouse->geofence_id : 'Not Assigned' }}
+                                            <td>{{ $value->forklift->warehouse != null ? $value->forklift->warehouse->name : 'Not Assigned' }}
                                             </td>
                                             <td>{{ isset($value->position->attributes->ignition) && $value->position->attributes->ignition ? 'On' : 'Off' }}
                                             </td>
@@ -1245,6 +1258,30 @@
         </div>
     </div>
 </div>
+
+
+<div class="modal fade p-5" id="activitiesModal" tabindex="-1" role="dialog"
+    aria-labelledby="activitiesModalLabel" aria-hidden="true">
+    <div class="modal-dialog " role="document">
+        <div class="modal-content">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true" style="    float: right;margin: 5px;">&times;</span>
+              </button>
+            <table id="activities_table" class="table table-striped text-center">
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Alarm Type</th>
+                    </tr>
+                </thead>
+                <tbody id="activities_table_body">
+                    <tr ><td colspan='2'>No data</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
 <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>
 <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
@@ -1347,7 +1384,7 @@
 
     function getPathSinceIgnition(device) {
         $.ajax({
-            url: '{{ url("/admin/get/device/path/ignition") }}',
+            url: '{{ url('/admin/get/device/path/ignition') }}',
             method: 'GET',
             data: {
                 device
@@ -1376,7 +1413,7 @@
 
     function getPath(device, from, to) {
         $.ajax({
-            url: '{{ url("/admin/get/device/path")}}',
+            url: '{{ url('/admin/get/device/path') }}',
             method: 'GET',
             data: {
                 device,
@@ -1395,7 +1432,7 @@
                     const startMarker = L.marker(startLatLng).addTo(leaflet);
                     startMarker.bindPopup('Start').openPopup();
                     leaflet.fitBounds(polyline.getBounds());
-                    toastr.success('Polyline drawn successfully!'); 
+                    toastr.success('Polyline drawn successfully!');
 
                 }
             },
@@ -1477,6 +1514,7 @@
 
     function ajaxCall(from, to) {
         // Send the AJAX request
+        var alarms = []
         $.ajax({
             type: "POST",
             url: "{{ url('/admin/get/alarms') }}",
@@ -1490,20 +1528,58 @@
                 to: to
             },
             success: function(response) {
-                // Do something with the response
-                $("#fork_alarms").html(response);
+                 // Do something with the response
+                 alarms = response
+                $("#fork_alarms").html(response.length);
             },
             error: function() {
                 // Handle errors
             }
         });
 
+        $("#alarms_div").on('click', function() {
+
+            $("#activitiesModal").modal("show");
+
+            $("#activities_table_body").html("")
+
+            if (alarms.length == 0) {
+                $("#activities_table_body").html("<tr ><td colspan='2'>No data</td></tr>")
+
+            } else {
+                for (let i = 0; i < alarms.length; i++) {
+                    var formattedDate = (new Date(alarms[i].eventTime)).toISOString().replace(/T|Z/g, ' ')
+                        .trim();
+
+                    addTableRow([formattedDate, alarms[i].type])
+                }
+            }
+
+
+        });
+
     }
 
 
+    function addTableRow(data) {
+        var table = document.getElementById("activities_table");
+        var tbody = table.getElementsByTagName('tbody')[0];
+
+        var row = tbody.insertRow();
+
+        for (var i = 0; i < data.length; i++) {
+            var cell = row.insertCell(i);
+            cell.innerHTML = data[i];
+        }
+    }
+
+
+    var selected = null
     $(".forklifts").on('click', function() {
         var data = JSON.parse($(this).attr('data'));
-        console.log(data);
+        // console.log(data);
+        selected = data
+
         let serverTime = new Date(data.position.serverTime);
         let last_time =
             `${serverTime.getDate()}-${serverTime.getMonth()+1}-${serverTime.getFullYear()} ${serverTime.getHours()}:${serverTime.getMinutes()}:${serverTime.getSeconds()}`;
@@ -1525,6 +1601,28 @@
         $("#fork_speed").html((data.position.speed * 1.852).toFixed(2));
         $("#fork_state").html(data.position.attributes.motion ? "Machine in Motion" : "Machine Stopped");
         $(".info-table-header:first").trigger("click");
+    });
+
+    $("#fork_loc").on('click', function() {
+        $("#mapModal").modal("show");
+        refreshMap()
+
+        setTimeout(function() {
+            if (selected != null && selected.position != null) {
+
+                console.log(selected.position.latitude);
+                var startLatLng = [selected.position.latitude, selected.position.longitude];
+                var startMarker = L.marker(startLatLng).addTo(leaflet);
+                startMarker.bindPopup('Last Location').openPopup();
+                // leaflet.fitBounds(startMarker.getBounds());
+                leaflet.setView([selected.position.latitude, selected.position.longitude], 13);
+                toastr.success('Updated Location!');
+            } else {
+
+                toastr.error('Location not found!');
+            }
+        }, 2000);
+
     });
 </script>
 

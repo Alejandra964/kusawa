@@ -25,7 +25,7 @@ class ReportsController extends Controller
     public function control(Request $request)
     {
         // if ($request->ajax()) {
-        $forklift  = Forklift::where('company_id', Auth::user()->company_id)->with('device', 'company', 'warehouse', 'operator')->paginate(10);
+        $forklift  = Forklift::where('company_id', Auth::user()->company_id)->where('device_id','!=', null)->with('device', 'company', 'warehouse', 'operator')->paginate(10);
         $device_ids = '';
         $data =  $this->TcDeviceService->positions();
         $response = [];
@@ -39,15 +39,14 @@ class ReportsController extends Controller
                         $object->forklift = $value;
                         $object->position = $val;
                         if (strtotime($val->serverTime) <= strtotime('-1 hour')) {
-                            $object->position->status = " In-Active";
+                            $object->position->status = "in_active";
                         } elseif ($val->attributes->motion == 1) {
-                            $object->position->status = "Moving";
+                            $object->position->status = "moving";
                         } else if (isset($val->attributes->ignition) && $val->attributes->ignition == 1 && $val->attributes->motion == 0  && (strtotime($val->serverTime) >= strtotime('-1 hour'))) {
-                            $object->position->status = "Idle";
+                            $object->position->status = "idle";
                         } else if ((!isset($val->attributes->motion) || (isset($val->attributes->motion) && $val->attributes->motion == 0)) && (!isset($val->attributes->ignition) || (isset($val->attributes->ignition) && $val->attributes->ignition == 0)) && (strtotime($val->serverTime) >= strtotime('-1 hour'))) {
-                            $object->position->status = "Stopped";
+                            $object->position->status = "stopped";
                         }
-                        // }
                         array_push($device_array, $object->position->deviceId);
                         array_push($response, $object);
                     }
@@ -84,16 +83,7 @@ class ReportsController extends Controller
         $from = $from_date . 'T00:00:00Z';
         $to = $to_date . 'T23:59:59Z';
         $data =  $this->TcDeviceService->alarms("deviceId=" . $request->deviceId, $from, $to);
-        $response = 0;
-        // foreach ($response as $key => $value) {
-        foreach ($data as $val) {
-            // if ($value->position->deviceId == $val['deviceId']) {
-            $response  = $val['hardBreaking'] +  $val['impacts'] +  $val['harshAcceleration'];
-            // dd($response);
-            // }
-        }
-        // }
-        return $response;
+        return $data;
     }
     public function getDevicePathIgnition(Request $request)
     {
@@ -122,7 +112,7 @@ class ReportsController extends Controller
 
     public function maintenance(Request $request)
     {
-        $forklift  = Forklift::where('company_id', Auth::user()->company_id)->with('device', 'pending_maintenance', 'company', 'warehouse', 'operator')->withCount('total_inspections', 'observed_inspections', 'preventive')->paginate(10);
+        $forklift  = Forklift::where('company_id', Auth::user()->company_id)->where('device_id','!=', null)->with('device', 'pending_maintenance', 'company', 'warehouse', 'operator')->withCount('total_inspections', 'observed_inspections', 'preventive')->paginate(10);
         // dd($forklift);
         $device_ids = '';
         $data =  $this->TcDeviceService->positions();
@@ -195,7 +185,7 @@ class ReportsController extends Controller
     public function productivity(Request $request)
     {
         // if ($request->ajax()) {
-        $forklift  = Forklift::where('company_id', Auth::user()->company_id)->with('device', 'company', 'warehouse', 'operator')->paginate(10);
+        $forklift  = Forklift::where('company_id', Auth::user()->company_id)->where('device_id','!=', null)->with('device', 'company', 'warehouse', 'operator')->paginate(10);
         $device_ids = '';
         $data =  $this->TcDeviceService->positions();
         $response = [];
@@ -250,7 +240,7 @@ class ReportsController extends Controller
     public function security(Request $request)
     {
         // if ($request->ajax()) {
-        $forklift  = Forklift::where('company_id', Auth::user()->company_id)->with('device', 'company', 'warehouse', 'operator', 'daily_checklist', 'pending_maintenance')->paginate(10);
+        $forklift  = Forklift::where('company_id', Auth::user()->company_id)->where('device_id','!=', null)->with('device', 'company', 'warehouse', 'operator', 'daily_checklist', 'pending_maintenance')->paginate(10);
         $device_ids = '';
         $data =  $this->TcDeviceService->positions();
         $response = [];
@@ -316,7 +306,7 @@ class ReportsController extends Controller
     public function forklift(Request $request)
     {
         // if ($request->ajax()) {
-        $forklift  = Forklift::where('company_id', Auth::user()->company_id)->with('device', 'company', 'warehouse', 'operator')->paginate(10);
+        $forklift  = Forklift::where('company_id', Auth::user()->company_id)->where('device_id','!=', null)->with('device', 'company', 'warehouse', 'operator')->paginate(10);
         $device_ids = '';
         $data =  $this->TcDeviceService->positions();
         $response = [];
@@ -414,7 +404,7 @@ class ReportsController extends Controller
 
     public function forklift_scoring(Request $request)
     {
-        $forklift  = Forklift::where('company_id', Auth::user()->company_id)->with('device', 'company', 'warehouse', 'operator','latest_preventive', 'latest_corrective')->withCount('corrective')->paginate(10);
+        $forklift  = Forklift::where('company_id', Auth::user()->company_id)->where('device_id','!=', null)->with('device', 'company', 'warehouse', 'operator','latest_preventive', 'latest_corrective')->withCount('corrective')->paginate(10);
         $device_ids = '';
         $data =  $this->TcDeviceService->positions();
         $response = [];
