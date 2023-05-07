@@ -270,5 +270,10 @@ return [
     'documentation_up_to_date'=>'Documentation up to date',
     'no'=>'No',
 
+    'in_active' => ' In-Active',
+    'stopped' => ' Stopped',
+    'moving' => 'Moving'
+
+
 ];
 ?>
