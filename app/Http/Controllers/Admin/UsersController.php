@@ -274,7 +274,7 @@ class UsersController extends Controller
         $user->email = $request->email;
         $user->phone = $request->phone;
         $user->address = $request->address;
-        $user->type = "Forklift Operator";
+        $user->type = $request->type;
         $user->company_id = $request->company_id;
         if ($request->file('profile_avatar')) {
             $image = time() . '' . rand(10, 10000) . '.' . $request->file('profile_avatar')->getClientOriginalExtension();
