@@ -15,6 +15,18 @@ class TcDeviceService
 {
     use Curl;
 
+    public function adminLogin()
+    {
+        $adminEmail =  Config::get('constants.Constants.adminEmail');
+        $adminPassword = Config::get('constants.Constants.adminPassword');
+        $data = 'email=' . $adminEmail . '&password=' . $adminPassword;
+        $response = static::curl('/api/session', 'POST', '', $data, array(Config::get('constants.Constants.urlEncoded')));
+        $res = json_decode($response->response);
+        if(!isset($res->id))
+            return redirect()->back()->with('error','Internet Connection error.');
+        session(['tc_id' => $res->id]);
+    }
+
 
     public function getDeviceByID($device_id)
     {
@@ -68,8 +80,8 @@ class TcDeviceService
 
     public function positions()
     {
+        $this->adminLogin();
         $sessionId = session('cookie');
-        // $tc_device = new stdClass();
         $data =  self::curl('/api/positions', 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
         // dd($data);
         return json_decode($data->response);
@@ -122,7 +134,7 @@ class TcDeviceService
         return $latlongs;
     }
 
-    public function alarms($device_ids, $from, $to)
+    public function all_alarms($device_ids, $from, $to)
     {
         $sessionId = session('cookie');
         // $current_date = date('Y-m-d', strtotime('now'));
@@ -186,6 +198,62 @@ class TcDeviceService
         return $data;
     }
 
+    public function alarms($device_ids, $from, $to)
+    {
+        $sessionId = session('cookie');
+        $events=[];
+        $data = $device_ids . '&from=' . $from . '&to=' . $to;
+        $events = static::curl('/api/reports/events?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
+        $events = json_decode($events->response);
+        $device_array = [];
+        // dd($events);
+        // $data['harshAcceleration'] = 0;
+        $i = 0;
+        $data = [];
+        foreach ($events as $key => $event) {
+            if ($key == 0) {
+                $data[$i]['deviceId']  = $event->deviceId;
+                array_push($device_array, $event->deviceId);
+                $data[$i]['hardBreaking'] = 0;
+                $data[$i]['harshAcceleration'] = 0;
+                $data[$i]['transmission'] = 0;
+                $data[$i]['oil'] = 0;
+                $data[$i]['temperature'] = 0;
+                $data[$i]['impacts'] = 0;
+            }
+            
+            if ($event->type == 'deviceOnline') {
+                $data[$i]['hardBreaking']++;
+            }
+            if ($event->type == 'deviceMoving') {
+                $data[$i]['harshAcceleration']++;
+            }
+            if ($event->type == 'deviceOffline') {
+                $data[$i]['impacts']++;
+            }
+            if ($event->type == 'deviceUnknown') {
+                $data[$i]['transmission']++;
+            }
+            if ($event->type == 'ignitionOn') {
+                $data[$i]['oil']++;
+            }
+            if ($event->type == 'ignitionOff') {
+                $data[$i]['temperature']++;
+            }
+            if ($key > 0 && !in_array($event->deviceId, $device_array)) {
+                $i++;
+                $data[$i]['deviceId']  = $event->deviceId;
+                $data[$i]['hardBreaking'] = 0;
+                $data[$i]['harshAcceleration'] = 0;
+                $data[$i]['transmission'] = 0;
+                $data[$i]['oil'] = 0;
+                $data[$i]['temperature'] = 0;
+                $data[$i]['impacts'] = 0;
+                array_push($device_array, $event->deviceId);
+            }
+        }
+        return $data;
+    }
     public function maintenanceAlarms($device_ids)
     {
         $sessionId = session('cookie');
