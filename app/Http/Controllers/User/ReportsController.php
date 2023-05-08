@@ -82,7 +82,7 @@ class ReportsController extends Controller
         $to_date = date('Y-m-d', strtotime($request->to));
         $from = $from_date . 'T00:00:00Z';
         $to = $to_date . 'T23:59:59Z';
-        $data =  $this->TcDeviceService->alarms("deviceId=" . $request->deviceId, $from, $to);
+        $data =  $this->TcDeviceService->all_alarms("deviceId=" . $request->deviceId, $from, $to);
         return $data;
     }
     public function getDevicePathIgnition(Request $request)

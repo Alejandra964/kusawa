@@ -24,7 +24,7 @@ class ReportsController extends Controller
     public function control(Request $request)
     {
         // if ($request->ajax()) {
-        $forklift  = Forklift::where('id', '>', 0)->where('device_id','!=', null)->with('device', 'company', 'warehouse', 'operator')->paginate(10);
+        $forklift  = Forklift::where('device_id','!=', null)->with('device', 'company', 'warehouse', 'operator')->paginate(10);
         $device_ids = '';
         $data =  $this->TcDeviceService->positions();
         $response = [];
@@ -69,7 +69,7 @@ class ReportsController extends Controller
             }
         }
 
-        // dd($response);   
+        // dd($data);   
         // }
         return view('admin.reports.operational.control', compact('response', 'forklift'));
     }
@@ -81,7 +81,7 @@ class ReportsController extends Controller
         $to_date = date('Y-m-d', strtotime($request->to));
         $from = $from_date . 'T00:00:00Z';
         $to = $to_date . 'T23:59:59Z';
-        $data =  $this->TcDeviceService->alarms("deviceId=" . $request->deviceId, $from, $to);
+        $data =  $this->TcDeviceService->all_alarms("deviceId=" . $request->deviceId, $from, $to);
         return $data;
 
     }
