@@ -1,6 +1,13 @@
 @include('user.include.sidebar')
 @include('user.include.header')
 <!--begin::Content-->
+
+<style>
+    .multiselect-container.dropdown-menu {
+        height: 450px;
+        overflow-y: scroll;
+    }
+</style>
 <div class="content d-flex flex-column flex-column-fluid" id="kt_content">
     <!--begin::Subheader-->
     <div class="subheader py-2 py-lg-4 subheader-solid" id="kt_subheader">
@@ -87,8 +94,8 @@
 
 <!-- Modal-->
 
-<div class="modal fade" id="forkliftEditModal" tabindex="-1" role="dialog"
-    aria-labelledby="forkliftEditModalLabel" aria-hidden="true">
+<div class="modal fade" id="forkliftEditModal" tabindex="-1" role="dialog" aria-labelledby="forkliftEditModalLabel"
+    aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
@@ -121,9 +128,10 @@
                         </div>
 
                         <div class="form-group">
-                            <label>{{ __('messages.operator') }}:</label>
-                            <select class="form-control form-control-solid" id="operator_id" name="operator_id">
-                                <option value="">Not Assigned</option>
+                            <label
+                                style="display: block;display: inline-block;width: 150px; vertical-align: top;margin-top: 5px;">{{ __('messages.operator') }}:</label>
+                            <select class="form-control form-control-solid" id="operator_id" multiple
+                                name="operator_id[]" style=" ">
                                 @foreach ($operators as $key => $value)
                                     <option value="{{ $value->id }}">{{ $value->name }}</option>
                                 @endforeach
@@ -220,6 +228,13 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.1/MarkerCluster.css" />
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.1/leaflet.markercluster.js"></script>
 
+
+<link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.16/css/bootstrap-multiselect.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.16/js/bootstrap-multiselect.min.js">
+</script>
+
+
 <script>
     "use strict";
 
@@ -301,7 +316,7 @@
 
                     // set custom SVG icon marker
                     // Check if a marker already exists for this data
-                    if(data.company != "Not Assigned"){
+                    if (data.company != "Not Assigned") {
                         data.company = data.company.name
                     }
                     if (markers[i]) {
@@ -374,6 +389,23 @@
 
 
     $(document).on('click', '.edit-forklift', function() {
+        // var editForm = document.getElementById("editForm");
+        // $('#operator_id').multiselect('destroy');
+
+        // // Reinitialize the multiselect with new options
+        // $('#operator_id').multiselect({
+        //     buttonWidth: '100%', // Minimum width
+        //     // enableFiltering: true, // Enable search
+        //     filterPlaceholder: 'Search...', // Search placeholder
+        //     nonSelectedText: 'Select an operator', // Default text
+        //     allSelectedText: 'All operators selected', // Text when all options are selected
+        //     includeSelectAllOption: true, // Show Select All option
+        //     selectAllText: 'Select All', // Select All text
+        //     enableCaseInsensitiveFiltering: true, // Enable case insensitive search
+        //     templates: { // Add search icon to the search box
+        //         filter: '<li class="multiselect-item filter"><div class="input-group"><input class="form-control multiselect-search" type="text"></div></li>',
+        //     }
+        // });
         let user = $(this).attr('forklift_id');
         // $("input[type=checkbox]").removeAttr('checked')
 
@@ -418,25 +450,52 @@
                 options = '';
 
 
-                if (data['availableOperators'].length == 0 && data['operator'] == undefined) {
-                    options += '<option value=""> No Operator Available </option>';
-                } else {
-                    options += '<option value=""> ---Select Operator--- </option>';
-                }
-                for (var j = 0, len = data['availableOperators'].length; j < len; ++j) {
-                    options += '<option value="' + data['availableOperators'][j]['id'] + '">' +
-                        data['availableOperators'][j]['name'] +
-                        '</option>';
-                }
+                // if (data['availableOperators'].length == 0 && data['operator'] == undefined) {
+                //     options += '<option value=""> No Operator Available </option>';
+                // } else {
+                //     options += '<option value=""> ---Select Operator--- </option>';
+                // }
+                // for (var j = 0, len = data['availableOperators'].length; j < len; ++j) {
+                //     options += '<option value="' + data['availableOperators'][j]['id'] + '">' +
+                //         data['availableOperators'][j]['name'] +
+                //         '</option>';
+                // }
 
-                if (data['operator'] != undefined) {
-                  
-                    options +='<option value="' + data['operator'].id +
-                        '" selected="selected">' + data['operator'].name + '</option>';
-                }
 
-                $("#operator_id").html(options);
-                $("#operator_id").val(data['forklift'].operator_id)
+                var selectedIdsArray = data['forklift'].operator_id.split(",");;
+
+                console.log(selectedIdsArray);
+                var selectElement = document.getElementById('operator_id');
+                var selectOptions = selectElement.options;
+
+                for (let i = 0; i < selectOptions.length; i++) {
+                    var option_get = selectOptions[i];
+                    // console.log(option_get.value);
+                    if (selectedIdsArray.includes(option_get.value)) {
+                        var inputElement = $("input[type='checkbox'][value='" + option_get.value +
+                            "']").filter(":input");
+                        inputElement.prop("checked", true);
+                        inputElement.closest(".dropdown-item").addClass("active");
+                        option_get.selected = true;
+                    } else {
+                        var inputElement = $("input[type='checkbox'][value='" + option_get.value +
+                            "']").filter(":input");
+                        inputElement.prop("checked", false);
+                        inputElement.closest(".dropdown-item").removeClass("active");
+                        option_get.selected = false;
+                        // }
+                    }
+                }
+                // for (let i = 0; i < selectedIdsArray.length; i++) {
+                //     var inputValue = selectedIdsArray[i];
+                //     var inputElement = $("input[type='checkbox'][value='" + inputValue + "']")
+                //         .filter(
+                //             ":input");
+                //     inputElement.prop("checked", true);
+                //     inputElement.closest(".dropdown-item").addClass("active");
+                // }
+
+                // $("#operator_id").val(data['forklift'].operator_id)
                 $("#reg_no").val(data['forklift'].reg_no)
                 $("#reg_date").val(data['forklift'].reg_date)
             }
@@ -482,6 +541,20 @@
     });
 
     $(document).ready(function() {
+
+        $('#operator_id').multiselect({
+            buttonWidth: '100%', // Minimum width
+            // enableFiltering: true, // Enable search
+            filterPlaceholder: 'Search...', // Search placeholder
+            nonSelectedText: 'Select an operator', // Default text
+            allSelectedText: 'All operators selected', // Text when all options are selected
+            includeSelectAllOption: true, // Show Select All option
+            selectAllText: 'Select All', // Select All text
+            enableCaseInsensitiveFiltering: true, // Enable case insensitive search
+            templates: { // Add search icon to the search box
+                filter: '<li class="multiselect-item filter"><div class="input-group"><input class="form-control multiselect-search" type="text"></div></li>',
+            }
+        });
         var table = $('#forklift_datatable').DataTable({
             paging: true,
             // pageLength : parseInt(vv),
@@ -578,7 +651,7 @@
                     } else {
                         html += ' &nbsp;<a  forklift_id="' + data +
                             '" title="un-blocked" class="switch switch-sm" href="javascript:;" > <label> <input class="forklift-status" type="checkbox"   name="status" /> <span></span> </label> </a>'
-                            html += '&nbsp;<a href="javascript:;" forklift_id=' + data +
+                        html += '&nbsp;<a href="javascript:;" forklift_id=' + data +
                             '  status=' + row.status +
                             ' class="edit-status btn btn-sm btn-clean btn-icon" title="Update Status">	 <span class="svg-icon svg-icon-primary svg-icon-2x"><!--begin::Svg Icon | path:C:\wamp64\www\keenthemes\themes\metronic\theme\html\demo1\dist/../src/media/svg/icons\Shopping\Settings.svg--><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">        <rect opacity="0.200000003" x="0" y="0" width="24" height="24"/>        <path d="M4.5,7 L9.5,7 C10.3284271,7 11,7.67157288 11,8.5 C11,9.32842712 10.3284271,10 9.5,10 L4.5,10 C3.67157288,10 3,9.32842712 3,8.5 C3,7.67157288 3.67157288,7 4.5,7 Z M13.5,15 L18.5,15 C19.3284271,15 20,15.6715729 20,16.5 C20,17.3284271 19.3284271,18 18.5,18 L13.5,18 C12.6715729,18 12,17.3284271 12,16.5 C12,15.6715729 12.6715729,15 13.5,15 Z" fill="#000000" opacity="0.3"/>        <path d="M17,11 C15.3431458,11 14,9.65685425 14,8 C14,6.34314575 15.3431458,5 17,5 C18.6568542,5 20,6.34314575 20,8 C20,9.65685425 18.6568542,11 17,11 Z M6,19 C4.34314575,19 3,17.6568542 3,16 C3,14.3431458 4.34314575,13 6,13 C7.65685425,13 9,14.3431458 9,16 C9,17.6568542 7.65685425,19 6,19 Z" fill="#000000"/>    </g></svg><!--end::Svg Icon--></span>	                        </a'
 

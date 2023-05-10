@@ -19,7 +19,15 @@ class Forklift extends Model
 
     public function operator()
     {
-        return $this->belongsTo(User::class, 'operator_id');
+
+        
+        // print_r($operatorIds);
+        // dd(User::whereIn('id', $operatorIds)->get());
+        // $operatorIds = array_filter(explode(',', $this->operator_id));
+        // return User::whereIn('id', $operatorIds)->get();
+        $operatorIds = array_filter(explode(',', $this->operator_id));
+        return $operatorIds;
+        return $this->hasMany(User::class, 'id', 'operator_id')->whereIn('id', $operatorIds);
     }
 
     public function company()
@@ -199,8 +207,6 @@ class Forklift extends Model
                     });
             });
     }
-
-
     public function preventive()
     {
         return $this->hasMany(Maintenance::class)->where('preventive', 1);
