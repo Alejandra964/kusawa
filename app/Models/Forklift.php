@@ -34,7 +34,98 @@ class Forklift extends Model
 
     public function daily_checklist()
     {
-        return $this->hasOne(ForkliftInspection::class)->where('custom',null)->where('created_at','>=',date('Y-m-d',strtotime('now')));
+        return $this->hasOne(ForkliftInspection::class)->where('custom', null)->where('created_at', '>=', date('Y-m-d', strtotime('now')));
+    }
+
+    public function daily_observed()
+    {
+        return $this->hasMany(ForkliftInspection::class, 'forklift_id')
+            ->where(function ($query) {
+                $query->whereNull('custom')
+                    ->whereDate('created_at', '>=', now()->format('Y-m-d'))
+                    ->where(function ($innerQuery) {
+                        $innerQuery->where('radiator_level', 'Bad')
+                            ->orWhere('engine_oil', 'Bad')
+                            ->orWhere('hydraulic_oil', 'Bad')
+                            ->orWhere('brake_fluid', 'Bad')
+                            ->orWhere('battery_electrolyte', 'Bad')
+                            ->orWhere('fuel', 'Bad')
+                            ->orWhere('Leaks', 'Bad')
+                            ->orWhere('mast_chains', 'Bad')
+                            ->orWhere('hydraulic_drive', 'Bad')
+                            ->orWhere('hydraulic_hoses', 'Bad')
+                            ->orWhere('mirrors', 'Bad')
+                            ->orWhere('pedals', 'Bad')
+                            ->orWhere('tires', 'Bad')
+                            ->orWhere('forks', 'Bad')
+                            ->orWhere('retro_horn', 'Bad')
+                            ->orWhere('flasher_beacon', 'Bad');
+                    });
+            });
+    }
+
+    public function daily_no_comments()
+    {
+        return $this->hasMany(ForkliftInspection::class, 'forklift_id')
+            ->where(function ($query) {
+                $query->whereNull('custom')
+                    ->whereDate('created_at', '>=', now()->format('Y-m-d'))
+                    ->where(function ($innerQuery) {
+                        $innerQuery->where('radiator_level', 'Good')
+                            ->where('engine_oil', 'Good')
+                            ->where('hydraulic_oil', 'Good')
+                            ->where('brake_fluid', 'Good')
+                            ->where('battery_electrolyte', 'Good')
+                            ->where('fuel', 'Good')
+                            ->where('Leaks', 'Good')
+                            ->where('mast_chains', 'Good')
+                            ->where('hydraulic_drive', 'Good')
+                            ->where('hydraulic_hoses', 'Good')
+                            ->where('mirrors', 'Good')
+                            ->where('pedals', 'Good')
+                            ->where('tires', 'Good')
+                            ->where('forks', 'Good')
+                            ->where('retro_horn', 'Good')
+                            ->where('flasher_beacon', 'Good');
+                    });
+            });
+    }
+
+    public function last_no_comments()
+    {
+        return $this->hasMany(ForkliftInspection::class, 'forklift_id')
+        ->whereNull('custom')
+        ->where(function ($query) {
+            $query->where('created_at', function ($subquery) {
+                $subquery->from('forklift_inspections')
+                        ->selectRaw('MAX(created_at)')
+                        ->whereColumn('forklift_id', 'forklift_inspections.forklift_id');
+            })->where('radiator_level', 'Good')
+                ->where('engine_oil', 'Good')
+                ->where('hydraulic_oil', 'Good')
+                ->where('brake_fluid', 'Good')
+                ->where('battery_electrolyte', 'Good')
+                ->where('fuel', 'Good')
+                ->where('Leaks', 'Good')
+                ->where('mast_chains', 'Good')
+                ->where('hydraulic_drive', 'Good')
+                ->where('hydraulic_hoses', 'Good')
+                ->where('mirrors', 'Good')
+                ->where('pedals', 'Good')
+                ->where('tires', 'Good')
+                ->where('forks', 'Good')
+                ->where('retro_horn', 'Good')
+                ->where('flasher_beacon', 'Good');
+        });
+
+    }
+
+    public function closest_maintenance()
+    {
+        return $this->hasOne(Maintenance::class, 'forklift_id')
+            ->where('status', 0)
+            ->orderByRaw('ABS(TIMESTAMPDIFF(SECOND, maintenance_at, NOW()))')
+            ->orderBy('maintenance_at');
     }
 
     public function inspections()
@@ -83,21 +174,21 @@ class Forklift extends Model
         return $this->hasMany(ForkliftInspection::class, 'forklift_id')
             ->where(function ($query) {
                 $query->where('radiator_level', 'Good')
-                    ->orWhere('engine_oil', 'Good')
-                    ->orWhere('hydraulic_oil', 'Good')
-                    ->orWhere('brake_fluid', 'Good')
-                    ->orWhere('battery_electrolyte', 'Good')
-                    ->orWhere('fuel', 'Good')
-                    ->orWhere('Leaks', 'Good')
-                    ->orWhere('mast_chains', 'Good')
-                    ->orWhere('hydraulic_drive', 'Good')
-                    ->orWhere('hydraulic_hoses', 'Good')
-                    ->orWhere('mirrors', 'Good')
-                    ->orWhere('pedals', 'Good')
-                    ->orWhere('tires', 'Good')
-                    ->orWhere('forks', 'Good')
-                    ->orWhere('retro_horn', 'Good')
-                    ->orWhere('flasher_beacon', 'Good');
+                    ->where('engine_oil', 'Good')
+                    ->where('hydraulic_oil', 'Good')
+                    ->where('brake_fluid', 'Good')
+                    ->where('battery_electrolyte', 'Good')
+                    ->where('fuel', 'Good')
+                    ->where('Leaks', 'Good')
+                    ->where('mast_chains', 'Good')
+                    ->where('hydraulic_drive', 'Good')
+                    ->where('hydraulic_hoses', 'Good')
+                    ->where('mirrors', 'Good')
+                    ->where('pedals', 'Good')
+                    ->where('tires', 'Good')
+                    ->where('forks', 'Good')
+                    ->where('retro_horn', 'Good')
+                    ->where('flasher_beacon', 'Good');
             })
             ->orWhere(function ($query) {
                 $query->where('custom', 1)
@@ -132,11 +223,11 @@ class Forklift extends Model
     public function pending_maintenance()
     {
         return $this->hasOne(Maintenance::class, 'forklift_id')
-        ->where('preventive', 1)
-        ->where('status', 0)
-        ->where('type', 'Time')
-        ->where('maintenance_at', '>=', now())
-        ->latest('maintenance_at')
-        ->limit(1);
+            ->where('preventive', 1)
+            ->where('status', 0)
+            ->where('type', 'Time')
+            ->where('maintenance_at', '>=', now())
+            ->latest('maintenance_at')
+            ->limit(1);
     }
 }

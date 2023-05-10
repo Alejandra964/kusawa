@@ -1540,6 +1540,7 @@
                 
             }else{
                 for(let i =0; i < alarms.length; i++){
+                    console.log(alarms[i].eventTime);
                     var formattedDate = (new Date(alarms[i].eventTime)).toISOString().replace(/T|Z/g, ' ').trim();
 
                     addTableRow([formattedDate, alarms[i].type])

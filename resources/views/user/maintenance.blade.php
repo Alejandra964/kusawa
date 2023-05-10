@@ -456,8 +456,11 @@
                         const currentTime = new Date();
                         const timeDiffMs = dateObj - currentTime;
                         const remainingHours = Math.round(timeDiffMs / (1000 * 60 * 60));
-                        if (remainingHours < 0) {
+                        if (remainingHours < 0 && row.status == 1) {
                             return "Completed"
+                        }
+                        if (remainingHours < 0 && row.status == 0) {
+                            return "Expired"
                         }
                         return remainingHours + " Hrs"
                     } else {
@@ -494,8 +497,11 @@
                     
                     if (data == 1) {
                         return "<span class='badge badge-success'>Completed</span>"
-                    } else if(Date.now() > new Date(row.maintenance_at).getTime()){
-                        return "<span class='badge badge-danger'>Expired</span>"
+                    } else if(row.type == "Time"){
+                        if(Date.now() > new Date(row.maintenance_at).getTime()){
+                            return "<span class='badge badge-danger'>Expired</span>"
+                        }
+                        return "<span class='badge badge-warning'>Pending</span>"
                     }else {
                         return "<span class='badge badge-warning'>Pending</span>"
                     }
