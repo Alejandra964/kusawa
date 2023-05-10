@@ -151,8 +151,8 @@ class StatsController extends Controller
     }
     public function maintenanceCount()
     {
-        $forklifts['all'] = Forklift::where('id', '>', 0)->count();
-        $forklifts['maintenance'] = Forklift::where('status', 'Maintenance')->with('closest_maintenance')->get();
+        $forklifts['all'] = Forklift::where('company_id', Auth::user()->company_id)->count();
+        $forklifts['maintenance'] = Forklift::where('company_id', Auth::user()->company_id)->where('status', 'Maintenance')->with('closest_maintenance')->get();
         return $forklifts;
     }
 
@@ -235,7 +235,7 @@ class StatsController extends Controller
     }
     public function accumulatedHours()
     {
-        $brands = Forklift::pluck('make');
+        $brands = Forklift::where('company_id', Auth::user()->company_id)->pluck('make');
         return $brands;
     }
     public function productivity()
@@ -244,9 +244,7 @@ class StatsController extends Controller
     }
     public function utilization()
     {
-        $userCompanyId = Auth::user()->company_id;
-
-        $forklift = Forklift::with('last_no_comments')->get();
+        $forklift = Forklift::where('company_id', Auth::user()->company_id)->with('last_no_comments')->get();
         return $forklift;
     }
     public function security()
@@ -255,19 +253,22 @@ class StatsController extends Controller
     }
     public function operator()
     {
-        $users['training'] = User::where('type', 'Forklift Operator')
+        $users['training'] = User::where('company_id', Auth::user()->company_id)
+            ->where('type', 'Forklift Operator')
             ->where(function ($query) {
                 $query->whereNull('training_expiry')
                     ->orWhere('training_expiry', '<=', now());
             })
             ->count();
-        $users['id'] = User::where('type', 'Forklift Operator')
+        $users['id'] = User::where('company_id', Auth::user()->company_id)
+            ->where('type', 'Forklift Operator')
             ->where(function ($query) {
                 $query->whereNull('id_expiry')
                     ->orWhere('id_expiry', '<=', now());
             })
             ->count();
-        $users['license'] = User::where('type', 'Forklift Operator')
+        $users['license'] = User::where('company_id', Auth::user()->company_id)
+            ->where('type', 'Forklift Operator')
             ->where(function ($query) {
                 $query->whereNull('license_expiry')
                     ->orWhere('license_expiry', '<=', now());

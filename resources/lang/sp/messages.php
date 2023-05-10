@@ -191,7 +191,7 @@ return [
     'edit_warehouse'=>'Editar Área de Trabajo',
     'working'=>'Trabajando',
     //user->reports
-    'productivity'=>'Productivity', 
+    'productivity'=>'Productividad', 
     'odometer'=>'Cuentakilómetros',
     'hr_main'=>'Horas hasta el próximo mantenimiento',
     'scheduled_hrs'=>'Horas programadas',
