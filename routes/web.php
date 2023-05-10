@@ -17,6 +17,9 @@ use App\Http\Controllers\User\MaintenanceController as UserMaintenanceController
 use App\Http\Controllers\User\ReportsController as UserReportsController;
 use App\Http\Controllers\Admin\ReportsController as AdminReportsController;
 use App\Http\Controllers\Admin\MaintenanceController as AdminMaintenanceController;
+use App\Http\Controllers\User\TrendsController as UserTrendsController;
+use App\Http\Controllers\User\StatsController as UserStatsController;
+use App\Http\Controllers\Admin\TrendsController as AdminTrendsController;
 
 /*
 |--------------------------------------------------------------------------
@@ -132,6 +135,26 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::post('/update/maintenance', [AdminMaintenanceController::class, 'update']);
   Route::post('/update/maintenance/status', [AdminMaintenanceController::class, 'updateStatus']);
   Route::get('/delete/maintenance/{id}', [AdminMaintenanceController::class, 'delete']);
+
+  // Trends
+  Route::get('/trends/checklists', [AdminTrendsController::class, 'checklists']);
+  Route::get('/trends/checklists/observations', [AdminTrendsController::class, 'observations']);
+  Route::get('/trends/checklists/observations/evolution', [AdminTrendsController::class, 'evolution']);
+
+  Route::get('/trends/control', [AdminTrendsController::class, 'control']);
+  Route::get('/trends/control/accelerations', [AdminTrendsController::class, 'accelerations']);
+  Route::get('/trends/control/braking', [AdminTrendsController::class, 'braking']);
+  Route::get('/trends/control/impacts', [AdminTrendsController::class, 'impacts']);
+  Route::get('/trends/control/ignition', [AdminTrendsController::class, 'ignition']);
+
+  Route::get('/trends/maintenance', [AdminTrendsController::class, 'maintenance']);
+  Route::get('/trends/maintenance/total', [AdminTrendsController::class, 'totalMaintenance']);
+  Route::get('/trends/maintenance/next', [AdminTrendsController::class, 'nextMaintenance']);
+
+  Route::get('/trends/security', [AdminTrendsController::class, 'security']);
+  Route::get('/trends/security/operator', [AdminTrendsController::class, 'operator']);
+
+  Route::get('/trends/productivity', [AdminTrendsController::class, 'productivity']);
 });
 
 Route::group(['middleware' => ['userauth']], function () {
@@ -206,4 +229,54 @@ Route::group(['middleware' => ['userauth']], function () {
   Route::post('/update/maintenance', [UserMaintenanceController::class, 'update']);
   Route::post('/update/maintenance/status', [UserMaintenanceController::class, 'updateStatus']);
   Route::get('/delete/maintenance/{id}', [UserMaintenanceController::class, 'delete']);
+
+  // Trends
+  Route::get('/trends/checklists', [UserTrendsController::class, 'checklists']);
+  Route::get('/trends/checklists/observations', [UserTrendsController::class, 'observations']);
+  Route::get('/trends/checklists/observations/evolution', [UserTrendsController::class, 'evolution']);
+
+  Route::get('/trends/control', [UserTrendsController::class, 'control']);
+  Route::get('/trends/control/accelerations', [UserTrendsController::class, 'accelerations']);
+  Route::get('/trends/control/braking', [UserTrendsController::class, 'braking']);
+  Route::get('/trends/control/impacts', [UserTrendsController::class, 'impacts']);
+  Route::get('/trends/control/ignition', [UserTrendsController::class, 'ignition']);
+
+  Route::get('/trends/maintenance', [UserTrendsController::class, 'maintenance']);
+  Route::get('/trends/maintenance/total', [UserTrendsController::class, 'totalMaintenance']);
+  Route::get('/trends/maintenance/next', [UserTrendsController::class, 'nextMaintenance']);
+
+  Route::get('/trends/security', [UserTrendsController::class, 'security']);
+  Route::get('/trends/security/operator', [UserTrendsController::class, 'operator']);
+
+  Route::get('/trends/productivity', [UserTrendsController::class, 'productivity']);
+
+  //Stats
+  Route::get('/stats/checklists', [UserStatsController::class, 'checklists']);
+  Route::get('/stats/checklists/count', [UserStatsController::class, 'countChecklists']);
+  Route::get('/stats/checklists/distribution', [UserStatsController::class, 'distribution']);
+  Route::get('/stats/checklists/remark', [UserStatsController::class, 'remark']);
+
+  Route::get('/stats/control', [UserStatsController::class, 'control']);
+  Route::get('/stats/control/status', [UserStatsController::class, 'status']);
+  Route::get('/stats/control/ignition', [UserStatsController::class, 'ignition']);
+
+  Route::get('/stats/maintenance', [UserStatsController::class, 'maintenance']);
+  Route::get('/stats/maintenance/count', [UserStatsController::class, 'maintenanceCount']);
+  Route::get('/stats/maintenance/next/preventive', [UserStatsController::class, 'nextPreventiveHours']);
+  Route::get('/stats/maintenance/next/corrective', [UserStatsController::class, 'nextCorrectiveHours']);
+  Route::get('/stats/maintenance/odometer', [UserStatsController::class, 'odometerMaintenance']);
+  Route::get('/stats/maintenance/alarms', [UserStatsController::class, 'alarms']);
+  Route::get('/stats/maintenance/accumulated/hours', [UserStatsController::class, 'accumulatedHours']);
+
+  Route::get('/stats/security', [UserStatsController::class, 'security']);
+  Route::get('/stats/security/operator', [UserStatsController::class, 'operator']);
+  Route::get('/stats/security/geofence', [UserStatsController::class, 'geofence']);
+  Route::get('/stats/security/impacts', [UserStatsController::class, 'impacts']);
+
+  Route::get('/stats/productivity', [UserStatsController::class, 'productivity']);
+  Route::get('/stats/productivity/utilization', [UserStatsController::class, 'utilization']);
+
+
+
+
 });

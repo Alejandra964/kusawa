@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers\User;
+
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Models\Company;
@@ -121,8 +122,8 @@ class UserController extends Controller
     {
         if ($request->ajax()) {
             $users = User::where('type', 'Forklift Operator')
-            ->where('company_id', Auth::user()->company_id)
-            ->with('company')->get();
+                ->where('company_id', Auth::user()->company_id)
+                ->with('company')->get();
             return DataTables::of($users)->editColumn('image', function ($img) {
                 $path = URL::asset('assets/media/user-profile-images/' . $img->image);
                 return "<img src='" . $path . "' height='120' width='120'>";
@@ -130,8 +131,8 @@ class UserController extends Controller
         }
         $companies = Company::get();
         $totalOperators = User::where('type', 'Forklift Operator')
-        ->where('company_id', Auth::user()->company_id)
-        ->count();
+            ->where('company_id', Auth::user()->company_id)
+            ->count();
         return view('user/operators', compact('companies', 'totalOperators'));
     }
 
@@ -157,35 +158,39 @@ class UserController extends Controller
             $user->date_of_joining = $request->date_of_joining;
             $user->type = "Forklift Operator";
 
-            $user->id_expiry = $request->id_expiry;
-            $user->license_expiry = $request->license_expiry;
-            $user->training_expiry = $request->training_expiry;
-          
-            $user->id_renew = Carbon::now();
-            $user->license_renew = Carbon::now();
-            $user->training_renew = Carbon::now();
+
             if ($request->file('profile_avatar')) {
                 $image = time() . '' . rand(10, 10000) . '.' . $request->file('profile_avatar')->getClientOriginalExtension();
                 $request->profile_avatar->move(public_path('assets/media/user-profile-images'), $image);
                 $user->image = $image;
-            }else {
+            } else {
                 $user->image = 'default.jpg';
             }
             if ($request->file('license_image')) {
                 $image = time() . '' . rand(10, 10000) . '.' . $request->file('license_image')->getClientOriginalExtension();
                 $request->license_image->move(public_path('assets/media/user-profile-images'), $image);
+                $user->license_uploaded_at = Carbon::now();
+                $user->license_expiry = $request->license_expiry;
+                $user->license_renew = Carbon::now();
                 $user->license_image = $image;
-            }  if ($request->file('id_card')) {
+            }
+            if ($request->file('id_card')) {
                 $image = time() . '' . rand(10, 10000) . '.' . $request->file('id_card')->getClientOriginalExtension();
                 $request->id_card->move(public_path('assets/media/user-profile-images'), $image);
+                $user->id_uploaded_at = Carbon::now();
                 $user->id_card = $image;
+                $user->id_renew = Carbon::now();
+                $user->id_expiry = $request->id_expiry;
             }
             if ($request->file('training_image')) {
                 $image = time() . '' . rand(10, 10000) . '.' . $request->file('training_image')->getClientOriginalExtension();
                 $request->training_image->move(public_path('assets/media/user-profile-images'), $image);
+                $user->training_uploaded_at = Carbon::now();
+                $user->training_renew = Carbon::now();
                 $user->training_image  = $image;
+                $user->training_expiry = $request->training_expiry;
             }
-    
+
             $user->company_id = Auth::user()->company_id;
             if ($user->save()) {
                 return redirect()->back()->with('success', 'User created successfully.');
@@ -214,7 +219,9 @@ class UserController extends Controller
         $user->type = "Forklift Operator";
         $user->company_id = Auth::user()->company_id;
 
-        
+
+
+
         if ($user->id_expiry < $request->id_expiry) {
             $user->id_renew = Carbon::now();
         }
@@ -224,10 +231,7 @@ class UserController extends Controller
         if ($user->training_expiry < $request->training_expiry) {
             $user->training_renew = Carbon::now();
         }
-        $user->id_expiry = $request->id_expiry;
-        $user->license_expiry = $request->license_expiry;
-        $user->training_expiry = $request->training_expiry;
-      
+
 
         if ($request->file('profile_avatar')) {
             $image = time() . '' . rand(10, 10000) . '.' . $request->file('profile_avatar')->getClientOriginalExtension();
@@ -238,16 +242,31 @@ class UserController extends Controller
             $image = time() . '' . rand(10, 10000) . '.' . $request->file('license_image')->getClientOriginalExtension();
             $request->license_image->move(public_path('assets/media/user-profile-images'), $image);
             $user->license_image = $image;
-        } 
+            $user->license_expiry = $request->license_expiry;
+
+            if ($user->license_uploaded_at == null) {
+                $user->license_uploaded_at = Carbon::now();
+            }
+        }
         if ($request->file('id_card')) {
             $image = time() . '' . rand(10, 10000) . '.' . $request->file('id_card')->getClientOriginalExtension();
             $request->id_card->move(public_path('assets/media/user-profile-images'), $image);
             $user->id_card = $image;
+            $user->id_expiry = $request->id_expiry;
+
+            if ($user->id_uploaded_at == null) {
+                $user->id_uploaded_at = Carbon::now();
+            }
         }
         if ($request->file('training_image')) {
             $image = time() . '' . rand(10, 10000) . '.' . $request->file('training_image')->getClientOriginalExtension();
             $request->training_image->move(public_path('assets/media/user-profile-images'), $image);
             $user->training_image  = $image;
+            $user->training_expiry = $request->training_expiry;
+
+            if ($user->training_uploaded_at == null) {
+                $user->training_uploaded_at = Carbon::now();
+            }
         }
 
         // dd($user);

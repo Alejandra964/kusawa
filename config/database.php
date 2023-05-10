@@ -95,10 +95,10 @@ return [
 
         'server_db' => [
             'driver' => 'mysql',
-            'host' => '154.38.165.94',
+            'host' => '38.242.154.202',
             'port' => '3306',
             'database' => 'traccar',
-            'username' => 'taxi',
+            'username' => 'umar',
             'password' => 'lahoRe@123',
             'charset' => 'utf8mb4',
             'collation' => 'utf8mb4_unicode_ci',

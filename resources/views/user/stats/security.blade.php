@@ -1,0 +1,264 @@
+@include('user/include.sidebar')
+@include('user/include.header')
+
+<head>
+    <style>
+        .spinner {
+            margin: 75px auto;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 5px solid #ccc;
+            border-top-color: #333;
+            animation: spinner 1s ease-in-out infinite;
+        }
+
+
+
+        .spinner::before {
+
+            display: none;
+
+        }
+
+
+
+        @keyframes spinner {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<div id="kt_app_content " class="app-content  flex-column-fluid pt-12">
+    <div id="kt_app_content_container" class="app-container  container-xxl ">
+        <div class="row gy-5 g-xl-10">
+            {{-- <div class="col-xl-7 mb-5 mb-xl-10">
+                <div class="row g-lg-5 g-xl-10"> --}}
+
+            <div class="col-md-12 col-xl-12 mb-5 mb-xl-10">
+
+                <div class="card h-md-100" dir="ltr" style="min-height: 400px;">
+                    <div class="card-body row">
+                        <div class="mb-2 col-md-4">
+                            <h3>Operators</h3>
+                            <div class=" row">
+                                <div class="mb-2 col-md-12">
+                                    <p class="fs-4 bold-20"> Driver's License</p>
+                                    <h2 class="p-5 text-primary" id="license_count"> 0%</h2>
+
+                                </div>
+
+                                <div class="mb-2 col-md-12">
+                                    <p class="fs-4 bold-20">Forklift Handling Training</p>
+                                    <h2 class="p-5 " style="    color: orange;" id="training_count"> 0%</h2>
+                                </div>
+                                <div class="mb-2 col-md-12">
+                                    <p class="fs-4 bold-20">Identity Card</p>
+                                    <h2 class="p-5 text-success" id="id_count"> 0%</h2>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="mb-2 col-md-4">
+                            <h3>Seat Belts</h3>
+                            <div class="row" style="margin-top: 50px;">
+                                <div class="mb-2 col-md-6">
+                                    <p class="fs-4 bold-20">Yes</p>
+                                    <h2 class="p-5 " style="color: blue;"> 0</h2>
+                                </div>
+                                <div class="mb-2 col-md-6">
+                                    <p class="fs-4 bold-20">No</p>
+                                    <h2 class="p-5 " style="color: red;"> 0</h2>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="mb-2 col-md-4">
+                            <h3>Checklists</h3>
+                            <div class="row" style="margin-top: 50px;">
+                                <div class="mb-2 col-md-6">
+                                    <p class="fs-4 bold-20">No Observations</p>
+                                    <h2 class="p-5 " style="color: green;" id="no_comments_count"> 0</h2>
+                                </div>
+                                <div class="mb-2 col-md-6">
+                                    <p class="fs-4 bold-20">With Observations</p>
+                                    <h2 class="p-5 " style="color: red;" id="observed_count"> 0</h2>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="mb-2 col-md-6">
+                            <div class="row">
+                                <div class="mb-2 col-md-12">
+                                    <p class="fs-4 bold-20">Geofence Exit Alarms</p>
+                                    <h2 class="p-5 " style="color: orange;" id="geofence_count"> 0</h2>
+                                </div>
+                                <div class="mb-2 col-md-12">
+                                    <p class="fs-4 bold-20">Geofence Locations</p>
+                                    {{-- <h2 class="p-5 " style="color: red;"> 0</h2> --}}
+                                    <button class="btn  show-locations" style="background: orange" type="geofence">Show</button>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="mb-2 col-md-6">
+                            <div class="row">
+                                <div class="mb-2 col-md-12">
+                                    <p class="fs-4 bold-20">Impacts</p>
+                                    <h2 class="p-5 " style="color: red;" id="impacts_count"> 0</h2>
+                                </div>
+                                <div class="mb-2 col-md-12">
+                                    <p class="fs-4 bold-20">Location of Impacts</p>
+                                    {{-- <h2 class="p-5 " style="color: red;"> 0</h2> --}}
+                                    <button class="btn btn-danger show-locations" type="impacts">Show</button>
+
+                                </div>
+                            </div>
+
+                        </div>
+
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade p-5" id="activitiesModal" tabindex="-1" role="dialog" aria-labelledby="activitiesModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog " role="document">
+        <div class="modal-content">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true" style="    float: right;margin: 5px;">&times;</span>
+            </button>
+            <table id="activities_table" class="table table-striped text-center">
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Address</th>
+                    </tr>
+                </thead>
+                <tbody id="activities_table_body">
+                    <tr>
+                        <td colspan='2'>No data</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+<script type="text/javascript">
+$("#stats_menu").addClass("menu-item-active");
+    $("#stats_security_menu").addClass("menu-item-active");
+
+    operator()
+
+    function operator() {
+        $.ajax({
+            url: "{{ url('/stats/security/operator') }}",
+            method: "GET",
+            dataType: "json",
+            success: function(data) {
+                let id = (data.id / data.total) * 100
+                let license = (data.license / data.total) * 100
+                let training = (data.training / data.total) * 100
+                $("#id_count").html(id.toFixed(0) + "%")
+                $("#training_count").html(training.toFixed(0) + "%")
+                $("#license_count").html(license.toFixed(0) + "%")
+            }
+        });
+    }
+
+
+    countChecklists()
+
+    function countChecklists() {
+        $.ajax({
+            url: "{{ url('/stats/checklists/count') }}",
+            method: "GET",
+            dataType: "json",
+            success: function(data) {
+
+                $("#no_comments_count").html(data.no_comments)
+                $("#observed_count").html(data.observed)
+            }
+        });
+
+    }
+
+    var geoLocations = [], impactLocations = [];
+
+    geofence()
+
+    function geofence() {
+        $.ajax({
+            url: "{{ url('/stats/security/geofence') }}",
+            method: "GET",
+            dataType: "json",
+            success: function(data) {
+                geoLocations = data
+                $("#geofence_count").html(data.length)
+            }
+        });
+
+    }
+
+    impacts()
+
+    function impacts() {
+        $.ajax({
+            url: "{{ url('/stats/security/impacts') }}",
+            method: "GET",
+            dataType: "json",
+            success: function(data) {
+                impactLocations = data
+                $("#impacts_count").html(data.length)   
+            }
+        });
+
+    }
+
+    $(".show-locations").on('click', function() {
+        $("#activities_table_body").html('');
+        let type = $(this).attr('type');
+        if (type == "geofence") {
+            for (let i = 0; i < geoLocations.length; i++) {
+                addTableRow([geoLocations[i].eventtime.split(" ")[1], geoLocations[i].address])
+            }
+        }
+        if (type == "impacts") {
+            for (let i = 0; i < impactLocations.length; i++) {
+                addTableRow([impactLocations[i].eventtime.split(" ")[1], impactLocations[i].address])
+            }
+        }
+        $("#activitiesModal").modal("show");
+
+    });
+
+
+    function addTableRow(data) {
+        var table = document.getElementById("activities_table");
+        var tbody = table.getElementsByTagName('tbody')[0];
+
+        var row = tbody.insertRow();
+
+        for (var i = 0; i < data.length; i++) {
+            var cell = row.insertCell(i);
+            cell.innerHTML = data[i];
+        }
+    }
+</script>
+
+
+@include('user.include.footer')

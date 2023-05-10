@@ -35,7 +35,7 @@
     <link href="{{ asset('/assets/css/themes/layout/brand/light.css?v=7.0.5') }}" rel="stylesheet" type="text/css" />
     <link href="{{ asset('/assets/css/themes/layout/aside/light.css?v=7.0.5') }}" rel="stylesheet" type="text/css" />
     <!--end::Layout Themes-->
-    <link rel="shortcut icon" href="{{ asset('/assets/media/logos/geoliftec-logo.png') }}" />
+    <link rel="shortcut icon" href="{{ asset('/assets/media/logos/geoliftec-title-logo.png') }}" />
 
 
 
@@ -183,7 +183,7 @@
                                 <span><b>Type: </b> <span id="fork_type">Fuel</span> </span><br>
                             </div>
                             <div class="col-md-3 p-0 d-flex">
-                                <svg width="103" height="70" viewBox="0 0 103 70" fill="none"
+                                {{-- <svg width="103" height="70" viewBox="0 0 103 70" fill="none"
                                     xmlns="http://www.w3.org/2000/svg">
                                     <mask id="mask0_1_491" style="mask-type:luminance" maskUnits="userSpaceOnUse"
                                         x="73" y="18" width="30" height="37">
@@ -258,7 +258,9 @@
                                     <path fill-rule="evenodd" clip-rule="evenodd"
                                         d="M51.2736 34.8605C49.4979 34.8605 48.0536 33.4754 48.0536 31.7723C48.0536 30.07 49.4979 28.6849 51.2736 28.6849C53.0493 28.6849 54.4929 30.0708 54.4929 31.7723C54.4929 33.4754 53.0485 34.8605 51.2736 34.8605Z"
                                         fill="#4A5254"></path>
-                                </svg>
+                                </svg> --}}
+                                <img src="{{ asset('assets/media/icons/Forklift icon.png') }}" style="width: 100px; max-width: 100%;" alt="Forklift icon">
+
                             </div>
                         </div>
                         <input type="hidden" id="tc_device_id" value="0">

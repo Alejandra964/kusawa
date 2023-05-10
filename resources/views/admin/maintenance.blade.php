@@ -474,8 +474,11 @@
                         const currentTime = new Date();
                         const timeDiffMs = dateObj - currentTime;
                         const remainingHours = Math.round(timeDiffMs / (1000 * 60 * 60));
-                        if(remainingHours < 0){
+                        if (remainingHours < 0 && row.status == 1) {
                             return "Completed"
+                        }
+                        if (remainingHours < 0 && row.status == 0) {
+                            return "Expired"
                         }
                         return remainingHours + " Hrs"
                     } else {

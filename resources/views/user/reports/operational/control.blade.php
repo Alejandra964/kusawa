@@ -35,7 +35,7 @@
     <link href="{{ asset('/assets/css/themes/layout/brand/light.css?v=7.0.5') }}" rel="stylesheet" type="text/css" />
     <link href="{{ asset('/assets/css/themes/layout/aside/light.css?v=7.0.5') }}" rel="stylesheet" type="text/css" />
     <!--end::Layout Themes-->
-    <link rel="shortcut icon" href="{{ asset('/assets/media/logos/geoliftec-logo.png') }}" />
+    <link rel="shortcut icon" href="{{ asset('/assets/media/logos/geoliftec-title-logo.png') }}" />
 
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
 
@@ -177,7 +177,8 @@
                             class="row d-flex justify-content-center align-items-center min-h-auto p-6 mb-3"
                             style="">
                             <div class="col-md-9 p-0">
-                                <span><b>{{ __('messages.location') }}: </b> <span id="fork_loc">Islamabad,
+                                <span><b>{{ __('messages.location') }}: </b> <span id="fork_loc"
+                                        style="cursor: pointer;">Islamabad,
                                         Pakistan</span> </span><br>
                                 <span><b>{{ __('messages.brand') }}: </b> <span id="fork_brand">Toyota</span>
                                 </span><br>
@@ -359,9 +360,9 @@
                                         <path
                                             d="M2.81253 12.9369C2.85615 12.9369 2.89933 12.9321 2.94187 12.9221C2.98462 12.9121 3.02542 12.8974 3.06448 12.8778C3.10354 12.8583 3.14 12.8344 3.17342 12.8064C3.20706 12.7784 3.23701 12.7467 3.26305 12.7118L7.86548 6.57574L10.232 9.88824C10.2576 9.92405 10.2871 9.9566 10.3206 9.98568C10.354 10.0145 10.3902 10.0393 10.4295 10.0599C10.4686 10.0803 10.5096 10.0959 10.5525 10.1068C10.5953 10.1176 10.6389 10.1233 10.6832 10.1237C10.7275 10.1246 10.7711 10.1202 10.8145 10.1107C10.8577 10.1011 10.8991 10.0864 10.9388 10.0668C10.9785 10.0473 11.0154 10.0232 11.0493 9.99479C11.0834 9.96637 11.1133 9.93446 11.1396 9.89866L15.3368 4.30209L15.4744 5.67904C15.4779 5.71333 15.4844 5.74718 15.4942 5.78038C15.5039 5.81359 15.5165 5.84549 15.5319 5.8763C15.5476 5.90712 15.5658 5.93642 15.5868 5.96398C15.6077 5.99132 15.6311 6.01671 15.6567 6.03993C15.6823 6.06315 15.7099 6.08377 15.7392 6.10178C15.7687 6.12001 15.7995 6.1352 15.8316 6.14779C15.864 6.16016 15.8969 6.16949 15.931 6.176C15.9649 6.18229 15.9992 6.18555 16.0339 6.18555C16.0525 6.18555 16.0712 6.18446 16.0903 6.18273C16.1272 6.17904 16.1632 6.17188 16.1986 6.16103C16.234 6.15018 16.2678 6.13607 16.3004 6.11871C16.3329 6.10113 16.3635 6.08073 16.392 6.05729C16.4206 6.03386 16.4464 6.00781 16.4699 5.97917C16.4933 5.95052 16.5137 5.91992 16.5311 5.88737C16.5484 5.8546 16.5623 5.82075 16.5732 5.78538C16.5838 5.75 16.5907 5.71398 16.5944 5.67709C16.5979 5.64041 16.5979 5.60352 16.5942 5.56684L16.313 2.75369C16.3106 2.75434 16.2767 2.58551 16.2288 2.50977C16.1986 2.46137 16.1619 2.41884 16.1187 2.38151C16.0753 2.3444 16.0276 2.31467 15.9751 2.2921C15.9228 2.26975 15.8681 2.25564 15.8114 2.24978C15.7548 2.24393 15.6984 2.24675 15.6426 2.25825L12.8295 2.82075C12.7936 2.82834 12.7589 2.83941 12.7253 2.85395C12.6914 2.86827 12.6595 2.88585 12.6291 2.90647C12.599 2.9273 12.571 2.95074 12.5454 2.97678C12.5196 3.00304 12.4968 3.03125 12.4766 3.06185C12.4564 3.09267 12.4395 3.12478 12.4256 3.15886C12.4117 3.19271 12.4013 3.22765 12.3943 3.26367C12.3874 3.2997 12.3839 3.33594 12.3839 3.37261C12.3841 3.40929 12.3878 3.44553 12.395 3.48156C12.4022 3.51758 12.4128 3.55252 12.4267 3.58637C12.4408 3.62023 12.4579 3.65235 12.4783 3.68294C12.4985 3.71333 12.5217 3.74176 12.5476 3.76758C12.5734 3.79362 12.6014 3.81684 12.6318 3.83746C12.6621 3.85786 12.6943 3.87522 12.7281 3.88954C12.7617 3.90386 12.7967 3.91472 12.8325 3.92209C12.8685 3.92947 12.9048 3.93338 12.9414 3.93381C12.9781 3.93403 13.0143 3.93077 13.0504 3.92405L14.4195 3.65039L10.7005 8.60851L8.33401 5.29601C8.3084 5.25998 8.27889 5.22765 8.24547 5.19857C8.21205 5.16949 8.17581 5.14475 8.13674 5.12435C8.09747 5.10395 8.05645 5.08833 8.0137 5.07748C7.97073 5.06663 7.92711 5.06098 7.88306 5.06055H7.87655C7.83293 5.06055 7.78974 5.06554 7.74721 5.07552C7.70467 5.08551 7.66387 5.10048 7.62481 5.12001C7.58575 5.13954 7.54951 5.1632 7.51609 5.19119C7.48245 5.21919 7.4525 5.25065 7.42646 5.28581L2.36287 12.0371C2.33162 12.0788 2.30667 12.1241 2.288 12.1727C2.26934 12.2216 2.25762 12.2719 2.25306 12.3238C2.24829 12.3759 2.25089 12.4275 2.26044 12.4787C2.27021 12.53 2.2867 12.579 2.31014 12.6257C2.33336 12.6723 2.36266 12.7148 2.39781 12.7535C2.43297 12.7921 2.47268 12.8251 2.51717 12.8524C2.56144 12.88 2.60875 12.9008 2.65888 12.9151C2.70901 12.9295 2.76023 12.9366 2.81253 12.9369Z"
                                             fill="#989898" />
-                                    </svg> 4</span>
+                                    </svg> 0</span>
                             </div>
-                            <div class="col-lg-4 three-tabs spanflx p-0">
+                            <div class="col-lg-4 three-tabs spanflx p-0" id="alarms_div" style="cursor: pointer">
                                 <p class="fw-600">{{ __('messages.alarms') }}</p> <span class="text-muted">
                                     <svg width="20" height="21" viewBox="0 0 20 21" fill="none"
                                         xmlns="http://www.w3.org/2000/svg">
@@ -1187,7 +1188,17 @@
                                         <tr class="forklifts" data="{{ json_encode($value) }}"
                                             style="cursor:pointer">
 
-                                            <td>{{ $value->position->status }}</td>
+                                            <td>
+                                                @if ($value->position->status == 'in_active')
+                                                    {{ __('messages.in_active') }}
+                                                @elseif($value->position->status == 'stopped')
+                                                    {{ __('messages.stopped') }}
+                                                @elseif($value->position->status == 'idle')
+                                                    {{ __('messages.idle') }}
+                                                @elseif($value->position->status == 'moving')
+                                                    {{ __('messages.moving') }}
+                                                @endif
+                                            </td>
                                             <td>{{ $value->forklift->reg_no }}</td>
                                             <td>{{ $value->forklift->operator != null ? $value->forklift->operator->name : 'Not Assigned' }}
                                             </td>
@@ -1199,12 +1210,11 @@
                                                 <img src="{{ asset('assets/media/icons/path.png') }}"
                                                     height="30" width="40" alt="Black and White Path Icon">
                                             </td>
-                                            <td>{{ $value->forklift->warehouse != null ? $value->forklift->warehouse->geofence_id : 'Not Assigned' }}
-                                            </td>
-                                            <td>{{ $value->forklift->warehouse != null ? $value->forklift->warehouse->geofence_id : 'Not Assigned' }}
+                                            <td>{{ $value->forklift->warehouse != null ? $value->forklift->warehouse->name : 'Not Assigned' }}
                                             </td>
                                             <td>{{ isset($value->position->attributes->ignition) && $value->position->attributes->ignition ? 'On' : 'Off' }}
                                             </td>
+                                            <td>{{ isset($value->braking) ? $value->braking : 0 }}</td>
                                             <td>{{ isset($value->braking) ? $value->braking : 0 }}</td>
                                             <td>{{ isset($value->accelerations) ? $value->accelerations : 0 }}</td>
                                             <td>{{ isset($value->impacts) ? $value->impacts : 0 }}</td>
@@ -1241,6 +1251,29 @@
         </div>
     </div>
 </div>
+<div class="modal fade p-5" id="activitiesModal" tabindex="-1" role="dialog"
+    aria-labelledby="activitiesModalLabel" aria-hidden="true">
+    <div class="modal-dialog " role="document">
+        <div class="modal-content">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true" style="    float: right;margin: 5px;">&times;</span>
+              </button>
+            <table id="activities_table" class="table table-striped text-center">
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Alarm Type</th>
+                    </tr>
+                </thead>
+                <tbody id="activities_table_body">
+                    <tr ><td colspan='2'>No data</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
 <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>
 <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
@@ -1473,6 +1506,7 @@
 
     function ajaxCall(from, to) {
         // Send the AJAX request
+        var alarms = []
         $.ajax({
             type: "POST",
             url: "{{ url('/get/alarms') }}",
@@ -1487,19 +1521,55 @@
             },
             success: function(response) {
                 // Do something with the response
-                $("#fork_alarms").html(response);
+                alarms = response
+                $("#fork_alarms").html(response.length);
             },
             error: function() {
                 // Handle errors
             }
         });
 
+        $("#alarms_div").on('click', function() {
+    
+            $("#activitiesModal").modal("show");
+    
+            $("#activities_table_body").html("")
+    
+            if(alarms.length == 0 ){
+                $("#activities_table_body").html("<tr ><td colspan='2'>No data</td></tr>")
+                
+            }else{
+                for(let i =0; i < alarms.length; i++){
+                    console.log(alarms[i].eventTime);
+                    var formattedDate = (new Date(alarms[i].eventTime)).toISOString().replace(/T|Z/g, ' ').trim();
+
+                    addTableRow([formattedDate, alarms[i].type])
+                }
+            }
+    
+            
+        });
     }
 
 
+    function addTableRow(data) {
+        var table = document.getElementById("activities_table");
+        var tbody = table.getElementsByTagName('tbody')[0];
+
+        var row = tbody.insertRow();
+
+        for (var i = 0; i < data.length; i++) {
+            var cell = row.insertCell(i);
+            cell.innerHTML = data[i];
+        }
+    }
+
+
+    var selected = null
     $(".forklifts").on('click', function() {
         var data = JSON.parse($(this).attr('data'));
-        console.log(data);
+        // console.log(data);
+        selected = data
         let serverTime = new Date(data.position.serverTime);
         let last_time =
             `${serverTime.getDate()}-${serverTime.getMonth()+1}-${serverTime.getFullYear()} ${serverTime.getHours()}:${serverTime.getMinutes()}:${serverTime.getSeconds()}`;
@@ -1521,6 +1591,28 @@
         $("#fork_speed").html((data.position.speed * 1.852).toFixed(2));
         $("#fork_state").html(data.position.attributes.motion ? "Machine in Motion" : "Machine Stopped");
         $(".info-table-header:first").trigger("click");
+    });
+
+    $("#fork_loc").on('click', function() {
+        $("#mapModal").modal("show");
+        refreshMap()
+
+        setTimeout(function() {
+            if (selected != null && selected.position != null) {
+
+                console.log(selected.position.latitude);
+                var startLatLng = [selected.position.latitude, selected.position.longitude];
+                var startMarker = L.marker(startLatLng).addTo(leaflet);
+                startMarker.bindPopup('Last Location').openPopup();
+                // leaflet.fitBounds(startMarker.getBounds());
+                leaflet.setView([selected.position.latitude, selected.position.longitude], 13);
+                toastr.success('Updated Location!');
+            } else {
+
+                toastr.error('Location not found!');
+            }
+        }, 2000);
+
     });
 </script>
 

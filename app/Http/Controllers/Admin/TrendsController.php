@@ -1,0 +1,369 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Forklift;
+use App\Models\Maintenance;
+use App\Models\User;
+use Illuminate\Http\Request;
+use DateTime;
+use Illuminate\Support\Facades\DB;
+use Carbon\Carbon;
+
+class TrendsController extends Controller
+{
+    public function __construct()
+    {
+    }
+
+    public function checklists()
+    {
+        return view('admin.trends.checklists');
+    }
+
+    public function observations()
+    {
+
+        $forklifts = Forklift::with('not_observed_inspections', 'observed_inspections')->get();
+        $sixMonthsAgo = now()->subMonths(6);
+        $inspectionsByMonth = [];
+
+        // Loop through the forklifts and their inspections
+        foreach ($forklifts as $forklift) {
+            $inspections = $forklift->not_observed_inspections;
+            foreach ($inspections as $inspection) {
+                // Get the month and year of the inspection
+                $inspectionMonth = $inspection->created_at->format('F');
+                $inspectionYear = $inspection->created_at->format('Y');
+                $inspectionMonthYear = $inspectionMonth;
+
+                // Only process inspections that were done in the last six months
+                if ($inspection->created_at >= $sixMonthsAgo) {
+                    if (!isset($inspectionsByMonth[$inspectionMonthYear])) {
+                        $inspectionsByMonth[$inspectionMonthYear] = [];
+                    }
+                    $inspectionsByMonth[$inspectionMonthYear][$forklift->id]["notObserved"][] = $inspection;
+                    $inspectionsByMonth[$inspectionMonthYear] = array_values($inspectionsByMonth[$inspectionMonthYear]);
+                }
+            }
+
+
+
+            $inspections = $forklift->observed_inspections;
+            foreach ($inspections as $inspection) {
+                // Get the month and year of the inspection
+                $inspectionMonth = $inspection->created_at->format('F');
+                $inspectionYear = $inspection->created_at->format('Y');
+                $inspectionMonthYear = $inspectionMonth;
+
+                // Only process inspections that were done in the last six months
+                if ($inspection->created_at >= $sixMonthsAgo) {
+                    if (!isset($inspectionsByMonth[$inspectionMonthYear])) {
+                        $inspectionsByMonth[$inspectionMonthYear] = [];
+                    }
+                    $inspectionsByMonth[$inspectionMonthYear][$forklift->id]["observed"][] = $inspection;
+                    $inspectionsByMonth[$inspectionMonthYear] = array_values($inspectionsByMonth[$inspectionMonthYear]);
+                }
+            }
+        }
+
+
+        $months = [];
+        $today = new DateTime('now');
+        $today->modify('first day of this month');
+        for ($i = 5; $i >= 0; $i--) {
+            $month = clone $today;
+            $month->modify("-$i months");
+            $monthName = $month->format('F');
+            if (!array_key_exists($monthName, $months)) {
+                $months[$monthName] = $monthName;
+            }
+        }
+
+        foreach ($months as $month) {
+            if (!isset($inspectionsByMonth[$month])) {
+                $inspectionsByMonth[$month] = [];
+            }
+        }
+
+
+
+        // $months = [];
+        // $today = new DateTime('now');
+        // $today->modify('first day of this month');
+
+        // // List of month names in chronological order
+        // $monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+        // for ($i = 5; $i >= 0; $i--) {
+        //     $month = clone $today;
+        //     $month->modify("-$i months");
+        //     $monthName = $month->format('F');
+        //     if (!array_key_exists($monthName, $months)) {
+        //         $months[$monthName] = $monthName;
+        //     }
+        // }
+
+        // // Sort the $months array using the $monthNames list
+        // $sortedMonths = [];
+        // $key =0 ;
+        // foreach ($monthNames as $monthName) {
+        //     if (isset($months[$monthName])) {
+        //         $sortedMonths[$key] = $months[$monthName];
+        //         $key++;
+        //     }
+        // }
+
+
+
+
+        // for($i=6 ; $i > 0 ; $i--){
+        //     $index = date('F',strtot)
+        // }
+
+        $inspectionsByMonth['forklifts'] = count($forklifts);
+        return $inspectionsByMonth;
+    }
+
+
+
+    public function evolution()
+    {
+        $columns = ['engine_oil', 'hydraulic_oil', 'brake_fluid', 'battery_electrolyte', 'fuel', 'Leaks', 'mast_chains', 'hydraulic_drive', 'hydraulic_hoses', 'mirrors', 'pedals', 'tires', 'forks', 'retro_horn', 'flasher_beacon'];
+
+        $countArray = [];
+
+        foreach ($columns as $key => $column) {
+            $partCount = [];
+            for ($i = 0; $i < 6; $i++) {
+                $query = DB::table('forklift_inspections')
+                    ->where($column, 'Bad')
+                    ->whereMonth('created_at', '=', date('m', strtotime("-$i month")))
+                    ->whereYear('created_at', '=', date('Y', strtotime("-$i month")))
+                    ->count();
+                $partCount[] = $query;
+            }
+            $countArray[$column] = array_reverse($partCount);
+        }
+        // dd($countArray);
+
+        return $countArray;
+    }
+
+
+    public function control()
+    {
+        return view('admin.trends.control');
+    }
+
+    public function accelerations()
+    {
+
+        $monthNames = ['January', 'February', 'March', 'April', 'May', 'June',    'July', 'August', 'September', 'October', 'November', 'December'];
+
+        $countArray = [];
+
+        for ($i = 5; $i >= 0; $i--) {
+            $month = Carbon::now()->startOfMonth()->subMonths($i);
+            $from = $month->startOfMonth()->toDateTimeString();
+
+            $to = $month->endOfMonth()->toDateTimeString();
+            $query = DB::connection('server_db')->table('tc_events')
+                ->where('eventtime', '>', $from)
+                ->where('eventtime', '<', $to)
+                ->where('type', 'deviceOnline')
+                ->count();
+
+            $countArray[$monthNames[$month->month - 1]] = $query;
+        }
+        return $countArray;
+    }
+
+    public function braking()
+    {
+
+        $monthNames = ['January', 'February', 'March', 'April', 'May', 'June',    'July', 'August', 'September', 'October', 'November', 'December'];
+
+        $countArray = [];
+
+        for ($i = 5; $i >= 0; $i--) {
+            $month = Carbon::now()->startOfMonth()->subMonths($i);
+            $from = $month->startOfMonth()->toDateTimeString();
+
+            $to = $month->endOfMonth()->toDateTimeString();
+            $query = DB::connection('server_db')->table('tc_events')
+                ->where('eventtime', '>', $from)
+                ->where('eventtime', '<', $to)
+                ->where('type', 'deviceOffline')
+                ->count();
+
+            $countArray[$monthNames[$month->month - 1]] = $query;
+        }
+        return $countArray;
+    }
+
+    public function ignition()
+    {
+
+        $monthNames = ['January', 'February', 'March', 'April', 'May', 'June',    'July', 'August', 'September', 'October', 'November', 'December'];
+
+        $countArray = [];
+
+        for ($i = 5; $i >= 0; $i--) {
+            $month = Carbon::now()->startOfMonth()->subMonths($i);
+            $from = $month->startOfMonth()->toDateTimeString();
+
+            $to = $month->endOfMonth()->toDateTimeString();
+            $query = DB::connection('server_db')->table('tc_events')
+                ->where('eventtime', '>', $from)
+                ->where('eventtime', '<', $to)
+                ->where('type', 'ignitionOff')
+                ->count();
+
+            $countArray[$monthNames[$month->month - 1]][0] = $query;
+
+            $query = DB::connection('server_db')->table('tc_events')
+                ->where('eventtime', '>', $from)
+                ->where('eventtime', '<', $to)
+                ->where('type', 'ignitionOn')
+                ->count();
+
+            $countArray[$monthNames[$month->month - 1]][1] = $query;
+        }
+        return $countArray;
+    }
+
+
+    public function impacts()
+    {
+
+        $monthNames = ['January', 'February', 'March', 'April', 'May', 'June',    'July', 'August', 'September', 'October', 'November', 'December'];
+
+        $countArray = [];
+
+        for ($i = 5; $i >= 0; $i--) {
+            $month = Carbon::now()->startOfMonth()->subMonths($i);
+            $from = $month->startOfMonth()->toDateTimeString();
+
+            $to = $month->endOfMonth()->toDateTimeString();
+            $query = DB::connection('server_db')->table('tc_events')
+                ->where('eventtime', '>', $from)
+                ->where('eventtime', '<', $to)
+                ->where('type', 'deviceUnknown')
+                ->count();
+
+            $countArray[$monthNames[$month->month - 1]] = $query;
+        }
+        return $countArray;
+    }
+
+
+
+    public function maintenance()
+    {
+        return view('admin.trends.maintenance');
+    }
+
+
+    public function totalMaintenance()
+    {
+        $monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+        $countArray = [];
+
+        for ($i = 5; $i >= 0; $i--) {
+            $month = Carbon::now()->startOfMonth()->subMonths($i);
+            $from = $month->startOfMonth()->toDateTimeString();
+            $to = $month->endOfMonth()->toDateTimeString();
+
+            $preventive_0_count = Maintenance::where('created_at', '>', $from)
+                ->where('created_at', '<', $to)
+                ->where('preventive', 0)
+                ->count();
+
+            $preventive_1_count = Maintenance::where('created_at', '>', $from)
+                ->where('created_at', '<', $to)
+                ->where('preventive', 1)
+                ->count();
+
+            $countArray[$monthNames[$month->month - 1]] = [$preventive_0_count, $preventive_1_count];
+        }
+
+
+        return $countArray;
+    }
+
+    public function nextMaintenance()
+    {
+        $monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+        $countArray = [];
+
+        for ($i = 0; $i <= 5; $i++) {
+            $month = Carbon::now()->startOfMonth()->addMonths($i);
+            $from = $month->startOfMonth()->toDateTimeString();
+            $to = $month->endOfMonth()->toDateTimeString();
+
+            $maintenances = Maintenance::whereBetween('maintenance_at', [$from, $to])
+                ->get();
+
+            $preventive_0_count = $maintenances->where('preventive', 0)->count();
+            $preventive_1_count = $maintenances->where('preventive', 1)->count();
+
+            $countArray[$monthNames[$month->month - 1]] = [$preventive_0_count, $preventive_1_count];
+        }
+
+
+        return $countArray;
+    }
+    public function security()
+    {
+        return view('admin.trends.security');
+    }
+    public function operator()
+    {
+        $monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+        $countArray = [];
+
+        for ($i = 5; $i >= 0; $i--) {
+            $month = Carbon::now()->startOfMonth()->subMonths($i);
+            $from = $month->startOfMonth()->toDateTimeString();
+            $to = $month->endOfMonth()->toDateTimeString();
+
+            $training_operators = User::where('type', 'Forklift Operator')
+                ->whereBetween('created_at', [$from, $to])
+                ->where(function ($query) use ($to) {
+                    $query->whereNull('training_uploaded_at')
+                        ->orWhereRaw('DAY(training_uploaded_at) > DAY(created_at)');
+                })
+                ->count();
+
+            $license_operators = User::where('type', 'Forklift Operator')
+                ->whereBetween('created_at', [$from, $to])
+                ->where(function ($query) use ($to) {
+                    $query->whereNull('license_uploaded_at')
+                        ->orWhereRaw('DAY(license_uploaded_at) > DAY(created_at)');
+                })
+                ->count();
+
+            $id_operators = User::where('type', 'Forklift Operator')
+                ->whereBetween('created_at', [$from, $to])
+                ->where(function ($query) use ($to) {
+                    $query->whereNull('id_uploaded_at')
+                        ->orWhereRaw('DAY(id_uploaded_at) > DAY(created_at)');
+                })
+                ->count();
+
+            $countArray[$monthNames[$month->month - 1]] = [$training_operators, $license_operators, $id_operators];
+        }
+
+
+        return $countArray;
+    }
+    public function productivity()
+    {
+        return view('admin.trends.productivity');
+    }
+}
