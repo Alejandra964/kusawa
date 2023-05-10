@@ -516,12 +516,12 @@
                                         <li class="menu-item " id="trends_checklists_menu" aria-haspopup="true"><a
                                                 href="{{ url('admin/trends/checklists') }}" class="menu-link "><i
                                                     class="menu-bullet menu-bullet-dot"><span></span></i><span
-                                                    class="menu-text ">Checklists</span></a>
+                                                    class="menu-text ">{{ __('messages.checklist') }}</span></a>
                                         </li>
                                         <li class="menu-item " id="trends_control_menu" aria-haspopup="true"><a
                                                 href="{{ url('admin/trends/control') }}" class="menu-link "><i
                                                     class="menu-bullet menu-bullet-dot"><span></span></i><span
-                                                    class="menu-text ">Control</span></a>
+                                                    class="menu-text ">{{ __('messages.control') }}</span></a>
                                         </li>
                                         <li class="menu-item " id="trends_maintenance_menu" aria-haspopup="true"><a
                                                 href="{{ url('admin/trends/maintenance') }}" class="menu-link "><i
@@ -531,7 +531,7 @@
                                         <li class="menu-item " id="trends_productivity_menu" aria-haspopup="true"><a
                                                 href="{{ url('admin/trends/productivity') }}" class="menu-link "><i
                                                     class="menu-bullet menu-bullet-dot"><span></span></i><span
-                                                    class="menu-text ">{{ __('messages.maintainance') }}</span></a>
+                                                    class="menu-text ">{{ __('messages.productivity') }}</span></a>
                                         </li>
                                         <li class="menu-item " id="trends_security_menu" aria-haspopup="true"><a
                                                 href="{{ url('admin/trends/security') }}" class="menu-link "><i
@@ -570,27 +570,27 @@
                                         <li class="menu-item " id="stats_checklists_menu" aria-haspopup="true"><a
                                                 href="{{ url('admin/stats/checklists') }}" class="menu-link "><i
                                                     class="menu-bullet menu-bullet-dot"><span></span></i><span
-                                                    class="menu-text ">Checklists</span></a>
+                                                    class="menu-text ">{{ __('messages.checklist') }}</span></a>
                                         </li>
                                         <li class="menu-item " id="stats_control_menu" aria-haspopup="true"><a
                                                 href="{{ url('admin/stats/control') }}" class="menu-link "><i
                                                     class="menu-bullet menu-bullet-dot"><span></span></i><span
-                                                    class="menu-text ">Control</span></a>
+                                                    class="menu-text ">{{ __('messages.control') }}</span></a>
                                         </li>
                                         <li class="menu-item " id="stats_maintenance_menu" aria-haspopup="true"><a
                                                 href="{{ url('admin/stats/maintenance') }}" class="menu-link "><i
                                                     class="menu-bullet menu-bullet-dot"><span></span></i><span
                                                     class="menu-text ">{{ __('messages.maintainance') }}</span></a>
                                         </li>
+                                        <li class="menu-item " id="stats_productivity_menu" aria-haspopup="true"><a
+                                                href="{{ url('admin/stats/productivity') }}" class="menu-link "><i
+                                                    class="menu-bullet menu-bullet-dot"><span></span></i><span
+                                                    class="menu-text ">{{ __('messages.productivity') }}</span></a>
+                                        </li>
                                         <li class="menu-item " id="stats_security_menu" aria-haspopup="true"><a
                                                 href="{{ url('admin/stats/security') }}" class="menu-link "><i
                                                     class="menu-bullet menu-bullet-dot"><span></span></i><span
                                                     class="menu-text ">{{ __('messages.security') }}</span></a>
-                                        </li>
-                                        <li class="menu-item " id="stats_productivity_menu" aria-haspopup="true"><a
-                                                href="{{ url('admin/stats/productivity') }}" class="menu-link "><i
-                                                    class="menu-bullet menu-bullet-dot"><span></span></i><span
-                                                    class="menu-text ">{{ __('messages.maintainance') }}</span></a>
                                         </li>
                                     </ul>
                                 </div>

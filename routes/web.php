@@ -18,8 +18,9 @@ use App\Http\Controllers\User\ReportsController as UserReportsController;
 use App\Http\Controllers\Admin\ReportsController as AdminReportsController;
 use App\Http\Controllers\Admin\MaintenanceController as AdminMaintenanceController;
 use App\Http\Controllers\User\TrendsController as UserTrendsController;
-use App\Http\Controllers\User\StatsController as UserStatsController;
 use App\Http\Controllers\Admin\TrendsController as AdminTrendsController;
+use App\Http\Controllers\User\StatsController as UserStatsController;
+use App\Http\Controllers\Admin\StatsController as AdminStatsController;
 
 /*
 |--------------------------------------------------------------------------
@@ -155,6 +156,35 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::get('/trends/security/operator', [AdminTrendsController::class, 'operator']);
 
   Route::get('/trends/productivity', [AdminTrendsController::class, 'productivity']);
+
+  
+  //Stats
+  Route::get('/stats/checklists', [AdminStatsController::class, 'checklists']);
+  Route::get('/stats/checklists/count', [AdminStatsController::class, 'countChecklists']);
+  Route::get('/stats/checklists/distribution', [AdminStatsController::class, 'distribution']);
+  Route::get('/stats/checklists/remark', [AdminStatsController::class, 'remark']);
+
+  Route::get('/stats/control', [AdminStatsController::class, 'control']);
+  Route::get('/stats/control/status', [AdminStatsController::class, 'status']);
+  Route::get('/stats/control/ignition', [AdminStatsController::class, 'ignition']);
+
+  Route::get('/stats/maintenance', [AdminStatsController::class, 'maintenance']);
+  Route::get('/stats/maintenance/count', [AdminStatsController::class, 'maintenanceCount']);
+  Route::get('/stats/maintenance/next/preventive', [AdminStatsController::class, 'nextPreventiveHours']);
+  Route::get('/stats/maintenance/next/corrective', [AdminStatsController::class, 'nextCorrectiveHours']);
+  Route::get('/stats/maintenance/odometer', [AdminStatsController::class, 'odometerMaintenance']);
+  Route::get('/stats/maintenance/alarms', [AdminStatsController::class, 'alarms']);
+  Route::get('/stats/maintenance/accumulated/hours', [AdminStatsController::class, 'accumulatedHours']);
+
+  Route::get('/stats/security', [AdminStatsController::class, 'security']);
+  Route::get('/stats/security/operator', [AdminStatsController::class, 'operator']);
+  Route::get('/stats/security/geofence', [AdminStatsController::class, 'geofence']);
+  Route::get('/stats/security/impacts', [AdminStatsController::class, 'impacts']);
+
+  Route::get('/stats/productivity', [AdminStatsController::class, 'productivity']);
+  Route::get('/stats/productivity/utilization', [AdminStatsController::class, 'utilization']);
+
+
 });
 
 Route::group(['middleware' => ['userauth']], function () {
