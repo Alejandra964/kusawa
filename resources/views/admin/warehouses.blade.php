@@ -68,7 +68,7 @@
                                     </g>
                                 </svg>
                                 <!--end::Svg Icon-->
-                            </span>{{ __('messages.add_new') }}
+                            </span>{{ __('messages.add_new_warehouse') }}
                         </button>
 
                         <!--end::Button-->
@@ -230,7 +230,7 @@
 
 
     var leaflet = L.map('map', {
-        center: [45.521743896993634, -74.18518066406251],
+        center: [-16.887074,  -64.709964],
         zoom: 9,
         fullscreenControl: true,
     })
@@ -288,7 +288,7 @@
         refreshMap();
     });
     $(document).on('click', '#add-warehouse', function() {
-        $("#warehouseAddModalLabel").html('{{ __('messages.add_warehouse') }}')
+        $("#warehouseAddModalLabel").html('{{ __("messages.add_warehouse") }}')
         $("#addForm").attr('action', "{{ url('/admin/create/warehouse') }}")
     });
     $(document).on('click', '.edit-warehouse', function() {

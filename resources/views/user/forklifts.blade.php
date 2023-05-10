@@ -239,7 +239,7 @@
     "use strict";
 
     var leaflet = L.map('map', {
-        center: [45.521743896993634, -74.18518066406251],
+        center: [-16.887074,  -64.709964],
         zoom: 9,
         fullscreenControl: true,
     })
@@ -389,23 +389,7 @@
 
 
     $(document).on('click', '.edit-forklift', function() {
-        // var editForm = document.getElementById("editForm");
-        // $('#operator_id').multiselect('destroy');
-
-        // // Reinitialize the multiselect with new options
-        // $('#operator_id').multiselect({
-        //     buttonWidth: '100%', // Minimum width
-        //     // enableFiltering: true, // Enable search
-        //     filterPlaceholder: 'Search...', // Search placeholder
-        //     nonSelectedText: 'Select an operator', // Default text
-        //     allSelectedText: 'All operators selected', // Text when all options are selected
-        //     includeSelectAllOption: true, // Show Select All option
-        //     selectAllText: 'Select All', // Select All text
-        //     enableCaseInsensitiveFiltering: true, // Enable case insensitive search
-        //     templates: { // Add search icon to the search box
-        //         filter: '<li class="multiselect-item filter"><div class="input-group"><input class="form-control multiselect-search" type="text"></div></li>',
-        //     }
-        // });
+       
         let user = $(this).attr('forklift_id');
         // $("input[type=checkbox]").removeAttr('checked')
 
@@ -462,7 +446,7 @@
                 // }
 
 
-                var selectedIdsArray = data['forklift'].operator_id.split(",");;
+                var selectedIdsArray = data['forklift'].operator_id.split(",");
 
                 console.log(selectedIdsArray);
                 var selectElement = document.getElementById('operator_id');
@@ -622,11 +606,20 @@
                 }
 
             }, {
-                data: 'operator_id',
+                data: 'operator_names',
                 title: '{{ __('messages.operator') }}',
                 render: function(data, type, row) {
-                    if (row.operator != null)
-                        return row.operator.name;
+                    let html = ''
+                    if (row.operator_id != null){
+                        for(let i=0 ; i< data.length; i++){
+                            html +=  data[i] 
+
+                            if(i < data.length -1){
+                                html += ", "
+                            }
+                        }
+                        return html
+                    }
                     return 'Not Assigned'
                 }
 

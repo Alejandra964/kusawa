@@ -617,8 +617,7 @@
 
                                             <td>{{ $value->position->status }}</td>
                                             <td>{{ $value->forklift->reg_no }}</td>
-                                            <td>{{ $value->forklift->operator != null ? $value->forklift->operator->name : 'Not Assigned' }}
-                                            </td>
+                                            <td>{{ $value->forklift->operator_names != "" ? $value->forklift->operator_names : 'Not Assigned' }}</td>
                                             <td>{{ $value->position->address != null ? $value->position->address : '-' }}
                                             </td>
                                             <td>{{ date('d-m-Y H:i:s', strtotime($value->position->serverTime)) }}</td>

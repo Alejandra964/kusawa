@@ -1,5 +1,13 @@
 @include('admin.includes.sidebar')
 @include('admin.includes.header')
+
+
+<style>
+    .multiselect-container.dropdown-menu {
+        height: 450px;
+        overflow-y: scroll;
+    }
+</style>
 <!--begin::Content-->
 <div class="content d-flex flex-column flex-column-fluid" id="kt_content">
     <!--begin::Subheader-->
@@ -178,9 +186,9 @@
                         <div class="form-group">
                             <label>{{ __('messages.assign_driver') }}:</label>
 
-                            <select class="form-control form-control-solid" id="operator_id_create"
-                                name="operator_id">
-                                <option value="">-- Select Company First ---</option>
+                            <select class="form-control form-control-solid" id="operator_id_create" multiple
+                                name="operator_id[]">
+                                <option value="" disabled>-- Select Company First ---</option>
                                 {{-- @foreach ($drivers as $key => $value)
                                     <option value="{{ $value->id }}">{{ $value->name }}</option>
                                 @endforeach --}}
@@ -313,8 +321,8 @@
 
                         <div class="form-group">
                             <label>{{ __('messages.operator') }}:</label>
-                            <select class="form-control form-control-solid" id="operator_id" name="operator_id">
-                                <option value="">{{ __('messages.not_assigned') }}</option>
+                            <select class="form-control form-control-solid" id="operator_id" name="operator_id[]" multiple>
+                                <option value="" disabled>{{ __('messages.not_assigned') }}</option>
                                 {{-- @foreach ($drivers as $key => $value)
                                     <option value="{{ $value->id }}">{{ $value->name }}</option>
                                 @endforeach --}}
@@ -450,11 +458,17 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.1/MarkerCluster.css" />
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.1/leaflet.markercluster.js"></script>
 
+
+
+<link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.16/css/bootstrap-multiselect.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.16/js/bootstrap-multiselect.min.js">
+</script>
 <script>
     "use strict";
 
     var leaflet = L.map('map', {
-        center: [45.521743896993634, -74.18518066406251],
+        center: [-16.887074,  -64.709964],
         zoom: 9,
         fullscreenControl: true,
     })
@@ -602,9 +616,9 @@
             success: function(response) {
                 var options = '';
                 if (response.length == 0) {
-                    options += '<option> No Operator Available </option>';
+                    options += '<option disabled> No Operator Available </option>';
                 } else {
-                    options += '<option>---Select Operator---</option>';
+                    options += '<option disabled>---Select Operator---</option>';
                 }
                 for (var j = 0, len = response.length; j < len; ++j) {
                     options += '<option value="' + response[j]['id'] + '">' + response[j]['name'] +
@@ -612,6 +626,9 @@
                 }
 
                 $("#operator_id_create").html(options);
+
+                $('#operator_id_create').multiselect('rebuild');
+
             }
         });
 
@@ -646,6 +663,30 @@
                 $("#ware_house_id").html(options);
             }
         });
+
+
+        $.ajax({
+            url: "{{ url('admin/get/company/operators') }}" + "/" + value,
+            method: "GET",
+            success: function(response) {
+                var options = '';
+                if (response.length == 0) {
+                    options += '<option disabled> No Operator Available </option>';
+                } else {
+                    options += '<option disabled>---Select Operator---</option>';
+                }
+                for (var j = 0, len = response.length; j < len; ++j) {
+                    options += '<option value="' + response[j]['id'] + '">' + response[j]['name'] +
+                        '</option>';
+                }
+
+                $("#operator_id").html(options);
+
+                $('#operator_id').multiselect('rebuild');
+
+            }
+        });
+
 
     });
 
@@ -707,14 +748,43 @@
                         '</option>';
                 }
 
-                if (data['operator'] != undefined) {
+                // if (data['operator'] != undefined) {
 
-                    options += '<option value="' + data['operator'].id +
-                        '" selected="selected">' + data['operator'].name + '</option>';
-                }
+                //     options += '<option value="' + data['operator'].id +
+                //         '" selected="selected">' + data['operator'].name + '</option>';
+                // }
 
                 $("#operator_id").html(options);
-                $("#operator_id").val(data['forklift'].operator_id)
+                $('#operator_id').multiselect('rebuild');
+
+
+                
+                var selectedIdsArray = data['forklift'].operator_id.split(",");
+
+                console.log(selectedIdsArray);
+                var selectElement = document.getElementById('operator_id');
+                var selectOptions = selectElement.options;
+
+                for (let i = 0; i < selectOptions.length; i++) {
+                    var option_get = selectOptions[i];
+                    // console.log(option_get.value);
+                    if (selectedIdsArray.includes(option_get.value)) {
+                        var inputElement = $("input[type='checkbox'][value='" + option_get.value +
+                            "']").filter(":input");
+                        inputElement.prop("checked", true);
+                        inputElement.closest(".dropdown-item").addClass("active");
+                        option_get.selected = true;
+                    } else {
+                        var inputElement = $("input[type='checkbox'][value='" + option_get.value +
+                            "']").filter(":input");
+                        inputElement.prop("checked", false);
+                        inputElement.closest(".dropdown-item").removeClass("active");
+                        option_get.selected = false;
+                        // }
+                    }
+                }
+                
+                // $("#operator_id").val(data['forklift'].operator_id)
                 $("#reg_no").val(data['forklift'].reg_no)
                 $("#asset_status").val(data['forklift'].rented)
 
@@ -780,6 +850,34 @@
     });
 
     $(document).ready(function() {
+
+        $('#operator_id_create').multiselect({
+            buttonWidth: '100%', // Minimum width
+            // enableFiltering: true, // Enable search
+            filterPlaceholder: 'Search...', // Search placeholder
+            nonSelectedText: 'Select an operator', // Default text
+            allSelectedText: 'All operators selected', // Text when all options are selected
+            includeSelectAllOption: true, // Show Select All option
+            selectAllText: 'Select All', // Select All text
+            enableCaseInsensitiveFiltering: true, // Enable case insensitive search
+            templates: { // Add search icon to the search box
+                filter: '<li class="multiselect-item filter"><div class="input-group"><input class="form-control multiselect-search" type="text"></div></li>',
+            }
+        });
+
+        $('#operator_id').multiselect({
+            buttonWidth: '100%', // Minimum width
+            // enableFiltering: true, // Enable search
+            filterPlaceholder: 'Search...', // Search placeholder
+            nonSelectedText: 'Select an operator', // Default text
+            allSelectedText: 'All operators selected', // Text when all options are selected
+            includeSelectAllOption: true, // Show Select All option
+            selectAllText: 'Select All', // Select All text
+            enableCaseInsensitiveFiltering: true, // Enable case insensitive search
+            templates: { // Add search icon to the search box
+                filter: '<li class="multiselect-item filter"><div class="input-group"><input class="form-control multiselect-search" type="text"></div></li>',
+            }
+        });
         var table = $('#forklift_datatable').DataTable({
             paging: true,
             // pageLength : parseInt(vv),
@@ -844,13 +942,23 @@
                 }
 
             }, {
-                data: 'operator_id',
+                data: 'operator_names',
                 title: '{{ __('messages.operator') }}',
                 render: function(data, type, row) {
-                    if (row.operator != null)
-                        return row.operator.name;
+                    let html = ''
+                    if (row.operator_id != null) {
+                        for (let i = 0; i < data.length; i++) {
+                            html += data[i]
+
+                            if (i < data.length - 1) {
+                                html += ", "
+                            }
+                        }
+                        return html
+                    }
                     return 'Not Assigned'
                 }
+
             }, {
                 data: 'status',
                 title: 'Availability',
@@ -863,7 +971,8 @@
                 title: 'Gas&nbsp;Emission&nbsp;Certificate',
                 render: function(data, type, row) {
                     if (data != null) {
-                        let url = "{{ asset('assets/media/forklift-document-images') }}" + "/" +
+                        let url = "{{ asset('assets/media/forklift-document-images') }}" +
+                            "/" +
                             data
                         let html = "<a class='btn btn-primary' href='" + url +
                             "' download target='_blank'>Downlaod</a>"
@@ -883,7 +992,8 @@
                 title: 'Ability&nbsp;Certificate',
                 render: function(data, type, row) {
                     if (data != null) {
-                        let url = "{{ asset('assets/media/forklift-document-images') }}" + "/" +
+                        let url = "{{ asset('assets/media/forklift-document-images') }}" +
+                            "/" +
                             data
                         let html = "<a class='btn btn-primary' href='" + url +
                             "' download target='_blank'>Downlaod</a>"
@@ -903,7 +1013,8 @@
                 title: 'Equipment&nbsp;Certificate',
                 render: function(data, type, row) {
                     if (data != null) {
-                        let url = "{{ asset('assets/media/forklift-document-images') }}" + "/" +
+                        let url = "{{ asset('assets/media/forklift-document-images') }}" +
+                            "/" +
                             data;
                         let html = "<a class='btn btn-primary' href='" + url +
                             "' download target='_blank'>Downlaod</a>"

@@ -15,6 +15,7 @@ use App\Services\GeofenceService;
 use App\Services\TcUserService;
 use App\Services\TcDeviceService;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class ForkliftController extends Controller
 {
@@ -32,8 +33,17 @@ class ForkliftController extends Controller
     public function index(Request $request)
     {
         if ($request->ajax()) {
-            $forklifts = Forklift::where('company_id', Auth::user()->company_id)->with('company', 'device', 'operator', 'warehouse')->get();
-            // dd($forklifts);
+            $forklifts = Forklift::where('company_id', Auth::user()->company_id)->with('company', 'device',  'warehouse')->get();
+            foreach ($forklifts as $key => $value) {
+                if ($value->operator_id != null) {
+                    $operatorIds = explode(',', $value->operator_id);
+                    $operatorNames = DB::table('users')
+                        ->whereIn('id',  $operatorIds)
+                        ->pluck('name')
+                        ->toArray();
+                    $forklifts[$key]->operator_names = $operatorNames;
+                }
+            }
             return DataTables::of($forklifts)->editColumn('logo', function ($img) {
                 $path = URL::asset('assets/media/company-profile-images/' . $img->logo);
                 return "<img src='" . $path . "' height='120' width='120'>";
@@ -51,7 +61,7 @@ class ForkliftController extends Controller
     public function get($id)
     {
         $data['forklift'] = Forklift::find($id);
-        $data['operator'] = User::whereIn('id',explode(',',$data['forklift']->operator_id))->get();
+        $data['operator'] = User::whereIn('id', explode(',', $data['forklift']->operator_id))->get();
         $data['device'] = Device::find($data['forklift']->device_id);
         $data['warehouses'] = Warehouse::where('company_id', $data['forklift']->company_id)->get();
 

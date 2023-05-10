@@ -73,6 +73,7 @@ return [
     'submit'=>'Submit',
     'reset_map'=>'Reset Map',
     'add_warehouse'=>'Add Warehouse',
+    'add_new_warehouse'=>'Add Warehouse',
     'add_device'=>'Add device',
     'device_name'=>'Device Name',
     'edit_device'=>'Edit Device',
