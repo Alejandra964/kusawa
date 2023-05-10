@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\DB;
-
+use App\Models\User;
 
 class Forklift extends Model
 {
@@ -17,19 +17,13 @@ class Forklift extends Model
         return $this->belongsTo(Device::class);
     }
 
-    public function operator()
-    {
-
-        
-        // print_r($operatorIds);
-        // dd(User::whereIn('id', $operatorIds)->get());
-        // $operatorIds = array_filter(explode(',', $this->operator_id));
-        // return User::whereIn('id', $operatorIds)->get();
-        $operatorIds = array_filter(explode(',', $this->operator_id));
-        return $operatorIds;
-        return $this->hasMany(User::class, 'id', 'operator_id')->whereIn('id', $operatorIds);
-    }
-
+    // public function operator()
+    // {
+    //     $monitorId = $this->getOriginal('operator_id');
+    //     // dd($monitorId);
+    //     $monitorId = '1,2,3';
+    //     return User::whereIn('id', explode(',', $monitorId))->get();
+    // }
     public function company()
     {
         return $this->belongsTo(Company::class);
@@ -102,30 +96,29 @@ class Forklift extends Model
     public function last_no_comments()
     {
         return $this->hasMany(ForkliftInspection::class, 'forklift_id')
-        ->whereNull('custom')
-        ->where(function ($query) {
-            $query->where('created_at', function ($subquery) {
-                $subquery->from('forklift_inspections')
+            ->whereNull('custom')
+            ->where(function ($query) {
+                $query->where('created_at', function ($subquery) {
+                    $subquery->from('forklift_inspections')
                         ->selectRaw('MAX(created_at)')
                         ->whereColumn('forklift_id', 'forklift_inspections.forklift_id');
-            })->where('radiator_level', 'Good')
-                ->where('engine_oil', 'Good')
-                ->where('hydraulic_oil', 'Good')
-                ->where('brake_fluid', 'Good')
-                ->where('battery_electrolyte', 'Good')
-                ->where('fuel', 'Good')
-                ->where('Leaks', 'Good')
-                ->where('mast_chains', 'Good')
-                ->where('hydraulic_drive', 'Good')
-                ->where('hydraulic_hoses', 'Good')
-                ->where('mirrors', 'Good')
-                ->where('pedals', 'Good')
-                ->where('tires', 'Good')
-                ->where('forks', 'Good')
-                ->where('retro_horn', 'Good')
-                ->where('flasher_beacon', 'Good');
-        });
-
+                })->where('radiator_level', 'Good')
+                    ->where('engine_oil', 'Good')
+                    ->where('hydraulic_oil', 'Good')
+                    ->where('brake_fluid', 'Good')
+                    ->where('battery_electrolyte', 'Good')
+                    ->where('fuel', 'Good')
+                    ->where('Leaks', 'Good')
+                    ->where('mast_chains', 'Good')
+                    ->where('hydraulic_drive', 'Good')
+                    ->where('hydraulic_hoses', 'Good')
+                    ->where('mirrors', 'Good')
+                    ->where('pedals', 'Good')
+                    ->where('tires', 'Good')
+                    ->where('forks', 'Good')
+                    ->where('retro_horn', 'Good')
+                    ->where('flasher_beacon', 'Good');
+            });
     }
 
     public function closest_maintenance()
@@ -166,15 +159,15 @@ class Forklift extends Model
                     ->orWhere('forks', 'Bad')
                     ->orWhere('retro_horn', 'Bad')
                     ->orWhere('flasher_beacon', 'Bad');
-            })
-            ->orWhere(function ($query) {
-                $query->where('custom', 1)
-                    ->whereIn('id', function ($subquery) {
-                        $subquery->select('inspection_id')
-                            ->from('custom_inspection_questions')
-                            ->where('condition', 'Bad');
-                    });
             });
+            // ->orWhere(function ($query) {
+            //     $query->where('custom', 1)
+            //         ->whereIn('id', function ($subquery) {
+            //             $subquery->select('inspection_id')
+            //                 ->from('custom_inspection_questions')
+            //                 ->where('condition', 'Bad');
+            //         });
+            // });
     }
 
     public function not_observed_inspections()
@@ -197,15 +190,15 @@ class Forklift extends Model
                     ->where('forks', 'Good')
                     ->where('retro_horn', 'Good')
                     ->where('flasher_beacon', 'Good');
-            })
-            ->orWhere(function ($query) {
-                $query->where('custom', 1)
-                    ->whereIn('id', function ($subquery) {
-                        $subquery->select('inspection_id')
-                            ->from('custom_inspection_questions')
-                            ->where('condition', 'Good');
-                    });
             });
+            // ->orWhere(function ($query) {
+            //     $query->where('custom', 1)
+            //         ->whereIn('id', function ($subquery) {
+            //             $subquery->select('inspection_id')
+            //                 ->from('custom_inspection_questions')
+            //                 ->where('condition', 'Good');
+            //         });
+            // });
     }
     public function preventive()
     {

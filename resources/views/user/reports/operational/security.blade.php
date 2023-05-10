@@ -758,13 +758,13 @@
                                             <td>{{ $value->forklift->make }}</td>
                                             <td>{{ $value->forklift->model }}</td>
                                             <td>{{ $value->forklift->reg_no }}</td>
-                                            <td>{{ $value->forklift->operator != null ? ($value->forklift->operator->operator_id != null ? $value->forklift->operator->operator_id : '-') : '-' }}
+                                            <td>{{ $value->forklift->operator_id != null ? $value->forklift->operator_id : '-' }}
                                             </td>
                                             <td>{{ $value->position->address != null ? $value->position->address : '-' }}
                                             </td>
                                             <td>{{ date('d-m-Y H:i:s', strtotime($value->position->serverTime)) }}</td>
                                             <td> NO </td>
-                                            <td>{{ $value->forklift->operator != null ? ($value->forklift->operator->id_card != null || $value->forklift->operator->license_image != null ? 'YES' : 'NO') : '-' }}
+                                            <td>{{ $value->forklift->id_card != null || $value->forklift->license_image != null ? 'YES' : 'NO' }}
                                             </td>
                                             <td>{{ $value->forklift->daily_checklist != null ? 'Yes' : 'No' }}</td>
 

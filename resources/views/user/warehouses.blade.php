@@ -65,7 +65,7 @@
                                     </g>
                                 </svg>
                                 <!--end::Svg Icon-->
-                            </span>{{ __('messages.add_new') }}
+                            </span>{{ __('messages.add_new_warehouse') }}
                         </button>
 
                         <!--end::Button-->
@@ -212,7 +212,7 @@
 
 
     var leaflet = L.map('map', {
-        center: [45.521743896993634, -74.18518066406251],
+        center: [-16.887074,  -64.709964],
         zoom: 9,
         fullscreenControl: true,
     })
@@ -278,7 +278,7 @@
             url: "{{ url('get/warehouse') }}" + "/" + warehouse_id,
             method: "GET",
             beforeSend: function() {
-                $("#warehouseAddModalLabel").html("Edit Warehouse")
+                $("#warehouseAddModalLabel").html("{{__('messages.edit_warehouse')}}")
                 $("#addForm").attr('action', "{{ url('/update/warehouse') }}")
                 $("#addForm")[0].reset()
                 refreshMap();

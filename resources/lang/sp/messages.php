@@ -73,6 +73,7 @@ return [
     'submit'=>'Registrar',
     'reset_map'=>'Reiniciar Área',
     'add_warehouse'=>'Agregar Área de Trabajo',
+    'add_new_warehouse'=>'Agregar Área',
     'add_device'=>'Añadir dispositivo',
     'device_name'=>'Nombre del dispositivo',
     'edit_device'=>'Editar dispositivo',

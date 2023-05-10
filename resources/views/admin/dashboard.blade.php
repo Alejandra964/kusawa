@@ -1001,7 +1001,7 @@
     
         <div class="row gy-5 g-xl-10">
             <!--begin::Col-->
-            <div class="col-xl-4 mb-xl-10">
+            <div class="col-xl-6 mb-xl-10">
                 <div class="row">
                     <div class="col-md-6 mb-10 pr-0">
                         <!--begin::Engage widget 1-->
@@ -1080,7 +1080,7 @@
             <!--end::Col-->
     
             <!--begin::Col-->
-            <div class="col-xl-4 mb-xl-10">
+            <div class="col-xl-3 mb-xl-10">
     
                 <!--begin::Engage widget 1-->
                 <div class="row">
@@ -1097,7 +1097,7 @@
                                     <div class="row d-flex text-center align-items-center">
                                         <div class="col-12">
                                             <p style="font-family: 'Inter'; font-weight: 500; color: #000000;"
-                                                class="m-auto display-2 bold-20">40%</p>
+                                                class="m-auto display-3 bold-20">40%</p>
                                         </div>
                                     </div>
                                 </div>
@@ -1116,7 +1116,7 @@
             <!--end::Col-->
     
             <!--begin::Col-->
-            <div class="col-xl-4 mb-xl-10">
+            <div class="col-xl-3 mb-xl-10">
     
                 <!--begin::Engage widget 1-->
                 <div class="row">
@@ -1133,7 +1133,7 @@
                                     <div class="row d-flex text-center align-items-center">
                                         <div class="col-12">
                                             <p style="font-family: 'Inter'; font-weight: 500; color: #000000;"
-                                                class="m-auto display-2 bold-20">75%</p>
+                                                class="m-auto display-3 bold-20">75%</p>
                                         </div>
                                     </div>
                                 </div>
