@@ -321,4 +321,41 @@ class TcDeviceService
         return $data;
     }
 
+
+    public function deviceStatus($devices)
+    {
+        $sessionId = Session('cookie');
+        $position_response = static::curl('/api/positions', 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
+        $position_response = json_decode($position_response->response);
+        $count['moving'] = 0;
+        $count['idle'] = 0;
+        $count['inActive'] = 0;
+        $count['stopped'] = 0;
+        $count['no-data'] = 0;
+        $count['moving_off'] = 0;
+        foreach ($position_response as $key => $value) {
+            if(in_array($value->deviceId,$devices)){
+                if (strtotime($value->serverTime) <= strtotime('-1 hour')) {
+                    $count['inActive']++;
+                } else {
+                    if ($value->attributes->motion == 1 && isset($value->attributes->ignition) && $value->attributes->ignition == 1) {
+                        $count['moving']++;
+                    }
+                    if ($value->attributes->motion == 1 && isset($value->attributes->ignition) && $value->attributes->ignition == 0) {
+                        $count['moving_off']++;
+                    }
+                    if (isset($value->attributes->ignition) && $value->attributes->ignition == 1 && $value->attributes->motion == 0  && (strtotime($value->serverTime) >= strtotime('-1 hour'))) {
+                        $count['idle']++;
+                    }
+                    if ((!isset($value->attributes->motion) || (isset($value->attributes->motion) && $value->attributes->motion == 0)) && (!isset($value->attributes->ignition) || (isset($value->attributes->ignition) && $value->attributes->ignition == 0)) && (strtotime($value->serverTime) >= strtotime('-1 hour'))) {
+                        $count['stopped']++;
+                    }else{
+                        $count['no_data']++;
+
+                    }
+                }
+            }
+        }
+        return $count;
+    }
 }
