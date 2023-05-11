@@ -104,8 +104,8 @@
               <li class="nav-item"> --}}
                 <div class="pagination-links text-center">
                     <span>
-                        Showing {{ $operator->firstItem() }} - {{ $operator->lastItem() }} of {{ $operator->total() }}
-                        records
+                        {{ __('messages.showing_entries', ['from' => $operator->firstItem(), 'to' => $operator->lastItem(), 'total' => $operator->total()]) }}
+
                     </span>
                     <ul class="pagination justify-content-center mt-3">
                         {{-- Previous Page Link --}}
@@ -144,7 +144,7 @@
                         @endif
                     </ul>
                     <span>
-                        Page {{ $operator->currentPage() }} of {{ $operator->lastPage() }}
+                        {{ __('messages.page_no', ['current' =>  $operator->currentPage(), 'total' => $operator->lastPage()]) }}
                     </span>
                 </div>
 

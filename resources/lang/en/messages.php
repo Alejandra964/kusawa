@@ -273,7 +273,25 @@ return [
 
     'in_active' => ' In-Active',
     'stopped' => ' Stopped',
-    'moving' => 'Moving'
+    'moving' => 'Moving',
+    'select_an_operator' => 'Select an Operator',
+    'all_operators_selected' => 'All operators selected',
+    'select_all' => 'Select All',
+    'select_status_asset' => 'Select Status of Asset',
+    'rented' => 'Rented',
+    'gas_certificate' => 'Gas Emission Certificate',
+    'equipment_certificate' => 'Equipment Certificate',
+    'ability_certificate' => 'Ability Certificate',
+    'choose_file' => 'Choose File',
+    'no_file_chosen' => 'No File Chosen',
+    'expiry' => 'Expiry',
+    'showing_entries' => 'Showing :from to :to of :total entries',
+    'page_no' => 'Página :current de :total ',
+    'no_data' => 'No Data',
+
+
+
+
 
 
 ];

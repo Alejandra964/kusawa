@@ -633,6 +633,9 @@
                 [10, 25, 50, -1],
                 [10, 25, 50, "All"]
             ],
+            language: {
+                "sInfo": "@lang('messages.showing_entries', ['from' => '_START_', 'to' => '_END_', 'total' => '_TOTAL_'])"
+            },
             dom: 'Bfrtip',
             buttons: [{
                     extend: 'pdfHtml5',

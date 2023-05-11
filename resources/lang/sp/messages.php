@@ -19,7 +19,7 @@ return [
     'shutdown'=>'Apagados',
     'in_maintenance'=>'Mantenimiento',
     'options'=>'Opciones',
-    'companies'=>'Empresas',
+    'companies'=>'Empresa',
     'use'=>'Usar',
     'users'=>'Usuarios',
     'tracking_device'=>'Dispositivo Rastreador',
@@ -51,10 +51,10 @@ return [
     'unique_id'=>'Identificador único',
     'total_warehouse'=>'Total Áreas de Operación',
     'add_new'=>'Agregar Área',
-    'warehouse'=>'Depósito',
+    'warehouse'=>'Áreas de Operación',
     'forklift'=>'Máquina elevadora',
     'register_forklifts'=>'Register Forklifts',
-    'make'=>'Marca&gt:',
+    'make'=>'Marca',
     'model'=>'Modelo',
     'registration'=>'Registro ',
     'operator'=>'Operador',
@@ -62,7 +62,7 @@ return [
     'assign_warehouse'=>'Asignar Almacén',
     'assign_device'=>'Asignar dispositivo',
     'assign_driver'=>'Asignar conductor',
-    'register'=>'Registro',
+    'register'=>'Registrar',
     'cancel'=>'Cancelar',
     'add_forklift'=>'Agregar montacargas',
     'add'=>'Agregar',
@@ -101,7 +101,7 @@ return [
     'del_forklift'=>'Eliminar carretilla elevadora',
     'sure_del_forklift'=>'¿Estás segura de eliminar esta carretilla elevadora?',
     'manage_operators'=>'Administrar Operadores',
-    'total_operators'=>'Operadoras Totales',
+    'total_operators'=>'Total Operadores',
     'i_button'=>'Llave iButton',
     'license'=>'Licencia',
     'driving'=>'Conduciendo',
@@ -239,7 +239,7 @@ return [
     'certificate_of_ability'=>'Certificado de Habilidad',
     
     'status_of_assets'=>'Estado de l Activos',
-    'owned'=>'propiedad',
+    'owned'=>'Propio',
     'state_of_vehicle'=>'Estado del vehículo',
     'active'=>'Activo',
     'gas_emission_certificate'=>'Certificado de emisión de gases',
@@ -273,7 +273,30 @@ return [
     
     'in_active' => ' Activo',
     'stopped' => ' Detenido',
-    'moving' => 'Moviente'
+    'moving' => 'Moviente',
+    'select_an_operator' => 'Seleccionar un operador',
+    'all_operators_selected' => 'Todos los operadores seleccionados',
+    'select_all' => 'Selecciona todo',
+    'select_status_asset' => 'Seleccionar Condición del Activo',
+    'rented' => 'Alquilado',
+    'gas_certificate' => 'Certificado de Emisión de Gases',
+    'ability_certificate' => 'Certificado Capacidad',
+    'equipment_certificate' => 'Certificado de Equipo',
+    'choose_file' => 'Seleccionar Archivo',
+    'no_file_chosen' => 'Archivo no seleccionado',
+    'expiry' => 'Vencimiento',
+
+    'next' => 'Próximo',
+    'previous' => 'Previo',
+    'first' => 'Primero',
+    'last' => 'Último',
+    'showing_entries' => 'Mostrando :from a :to de :total registros',
+    'page_no' => 'Página :current de :total ',
+    'no_data' => 'Sin datos',
+
+
+
+
 
 ];
 ?>

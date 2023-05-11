@@ -188,7 +188,8 @@
 
                             <select class="form-control form-control-solid" id="operator_id_create" multiple
                                 name="operator_id[]">
-                                <option value="" disabled>-- Select Company First ---</option>
+                                <option value="" disabled>-- {{ __('messages.select_company_first') }} ---
+                                </option>
                                 {{-- @foreach ($drivers as $key => $value)
                                     <option value="{{ $value->id }}">{{ $value->name }}</option>
                                 @endforeach --}}
@@ -196,48 +197,64 @@
                         </div>
 
                         <div class="form-group">
-                            <label>Select Status of Asset:</label>
+                            <label>{{ __('messages.select_status_asset') }}:</label>
 
                             <select class="form-control form-control-solid" name="asset_status">
-                                <option value="0">Owned</option>
-                                <option value="1">Rented</option>
+                                <option value="0">{{ __('messages.owned') }}</option>
+                                <option value="1">{{ __('messages.rented') }}</option>
                             </select>
                         </div>
 
                         <div class="form-group row">
-                            <label class="col-xl-3 col-lg-3 col-form-label">Gas Emission Certificate</label>
+                                <label class="col-xl-3 col-lg-3 col-form-label">{{ __('messages.gas_certificate') }}</label>
                             <div class="form-group row">
-                                <input class="form-control" type="file" style="height: auto;"
-                                    name="gas_certificate">
+                                {{-- <input class="form-control" type="file" style="height: auto;"
+                                    name="gas_certificate"> --}}
+                                    <label class="custom-file-upload" style="border: 1px solid #ccc; padding: 6px 12px; cursor: pointer;">
+                                        <input class="form-control" type="file" name="gas_certificate" style="display: none;" onchange="updateFileName(this, 'gas-certificate-create');">
+                                        <span id="file-name-gas-certificate-create" style="display: inline-block;">{{ __("messages.no_file_chosen") }}</span>
+                                        <span style="display: none;">{{ __('messages.choose_file') }}</span>
+                                      </label>
 
                             </div>
                         </div>
                         <div class="form-group">
-                            <label>Expiry:</label>
+                            <label >{{ __('messages.expiry') }}</label>
                             <input type="date" name="gas_expiry" class="form-control form-control-solid" />
                         </div>
                         <div class="form-group row">
-                            <label class="col-xl-3 col-lg-3 col-form-label">Ability Certificate</label>
+                            <label class="col-xl-3 col-lg-3 col-form-label">{{ __('messages.ability_certificate') }}</label>
                             <div class="form-group row">
-                                <input class="form-control" type="file" style="height: auto;"
-                                    name="ability_certificate">
+                                {{-- <input class="form-control" type="file" style="height: auto;"
+                                    name="ability_certificate"> --}}
+                                    <label class="custom-file-upload" style="border: 1px solid #ccc; padding: 6px 12px; cursor: pointer;">
+                                        <input class="form-control" type="file" name="ability_certificate" style="display: none;" onchange="updateFileName(this, 'ability-certificate-create');">
+                                        <span id="file-name-ability-certificate-create" style="display: inline-block;">{{ __("messages.no_file_chosen") }}</span>
+                                        <span style="display: none;">{{ __('messages.choose_file') }}</span>
+                                      </label>
+        
 
                             </div>
                         </div>
                         <div class="form-group">
-                            <label>Expiry:</label>
+                            <label >{{ __('messages.expiry') }}</label>
                             <input type="date" name="ability_expiry" class="form-control form-control-solid" />
                         </div>
                         <div class="form-group row">
-                            <label class="col-xl-3 col-lg-3 col-form-label">Equipment Certificate</label>
+                            <label class="col-xl-3 col-lg-3 col-form-label">{{ __('messages.equipment_certificate') }}</label>
                             <div class="form-group row">
-                                <input class="form-control" type="file" style="height: auto;"
-                                    name="equipment_certificate">
+                                {{-- <input class="form-control" type="file" style="height: auto;"
+                                    name="equipment_certificate"> --}}
+                                    <label class="custom-file-upload" style="border: 1px solid #ccc; padding: 6px 12px; cursor: pointer;">
+                                        <input class="form-control" type="file" name="equipment_certificate" style="display: none;" onchange="updateFileName(this, 'equipment-create');">
+                                        <span id="file-name-equipment-create" style="display: inline-block;">{{ __("messages.no_file_chosen") }}</span>
+                                        <span style="display: none;">{{ __('messages.choose_file') }}</span>
+                                      </label>
 
                             </div>
                         </div>
                         <div class="form-group">
-                            <label>Expiry:</label>
+                            <label >{{ __('messages.expiry') }}</label>
                             <input type="date" name="equipment_certificate"
                                 class="form-control form-control-solid" />
                         </div>
@@ -321,7 +338,8 @@
 
                         <div class="form-group">
                             <label>{{ __('messages.operator') }}:</label>
-                            <select class="form-control form-control-solid" id="operator_id" name="operator_id[]" multiple>
+                            <select class="form-control form-control-solid" id="operator_id" name="operator_id[]"
+                                multiple>
                                 <option value="" disabled>{{ __('messages.not_assigned') }}</option>
                                 {{-- @foreach ($drivers as $key => $value)
                                     <option value="{{ $value->id }}">{{ $value->name }}</option>
@@ -330,41 +348,61 @@
                         </div>
 
                         <div class="form-group">
-                            <label>Select Status of Asset:</label>
+                            <label>{{ __('messages.select_status_asset') }}:</label>
 
                             <select class="form-control form-control-solid" name="asset_status" id="asset_status">
-                                <option value="0">Owned</option>
-                                <option value="1">Rented</option>
+                                <option value="0">{{ __('messages.owned') }}</option>
+                                <option value="1">{{ __('messages.rented') }}</option>
                             </select>
                         </div>
 
                         <div class="form-group row">
-                            <label class="col-xl-3 col-lg-3 col-form-label">Gas Emission Certificate</label>
-                            <input class="form-control" type="file" name="gas_certificate">
+                            <label
+                                class="col-xl-3 col-lg-3 col-form-label">{{ __('messages.gas_certificate') }}</label>
+                            {{-- <input class="form-control" type="file" name="gas_certificate"> --}}
+                            <label class="custom-file-upload" style="border: 1px solid #ccc; padding: 6px 12px; cursor: pointer;">
+                                <input class="form-control" type="file" name="gas_certificate" style="display: none;" onchange="updateFileName(this, 'gas-certificate');">
+                                <span id="file-name-gas-certificate" style="display: inline-block;">{{ __("messages.no_file_chosen") }}</span>
+                                <span style="display: none;">{{ __('messages.choose_file') }}</span>
+                              </label>
+
 
                         </div>
                         <div class="form-group">
-                            <label>Expiry:</label>
+                            <label>{{ __('messages.expiry') }}:</label>
                             <input type="date" name="gas_expiry" id="gas_expiry"
                                 class="form-control form-control-solid" />
                         </div>
                         <div class="form-group row">
-                            <label class="col-xl-3 col-lg-3 col-form-label">Ability Certificate</label>
-                            <input class="form-control" type="file" name="ability_certificate">
+                            <label
+                                class="col-xl-3 col-lg-3 col-form-label">{{ __('messages.ability_certificate') }}</label>
+                            {{-- <input class="form-control" type="file" name="ability_certificate"> --}}
+                            <label class="custom-file-upload" style="border: 1px solid #ccc; padding: 6px 12px; cursor: pointer;">
+                                <input class="form-control" type="file" name="ability_certificate" style="display: none;" onchange="updateFileName(this, 'ability-certificate');">
+                                <span id="file-name-ability-certificate" style="display: inline-block;">{{ __("messages.no_file_chosen") }}</span>
+                                <span style="display: none;">{{ __('messages.choose_file') }}</span>
+                              </label>
 
                         </div>
                         <div class="form-group">
-                            <label>Expiry:</label>
+                            <label>{{ __('messages.expiry') }}:</label>
                             <input type="date" name="ability_expiry" id="ability_expiry"
                                 class="form-control form-control-solid" />
                         </div>
                         <div class="form-group row">
-                            <label class="col-xl-3 col-lg-3 col-form-label">Equipment Certificate</label>
-                            <input class="form-control" type="file" name="equipment_certificate">
+                            <label
+                                class="col-xl-3 col-lg-3 col-form-label">{{ __('messages.equipment_certificate') }}</label>
+                            {{-- <input class="form-control" type="file" name="equipment_certificate"> --}}
+                            <label class="custom-file-upload" style="border: 1px solid #ccc; padding: 6px 12px; cursor: pointer;">
+                                <input class="form-control" type="file" name="equipment_certificate" style="display: none;" onchange="updateFileName(this, 'equipment');">
+                                <span id="file-name-equipment" style="display: inline-block;">{{ __("messages.no_file_chosen") }}</span>
+                                <span style="display: none;">{{ __('messages.choose_file') }}</span>
+                              </label>
+
 
                         </div>
                         <div class="form-group">
-                            <label>Expiry:</label>
+                            <label>{{ __('messages.expiry') }}:</label>
                             <input type="date" name="equipment_expiry" id="equipment_expiry"
                                 class="form-control form-control-solid" />
                         </div>
@@ -467,8 +505,20 @@
 <script>
     "use strict";
 
+
+    function updateFileName(input, identifier) {
+        const fileNameSpan = document.getElementById('file-name-' + identifier);
+
+        if (input.files.length > 0) {
+            fileNameSpan.textContent = input.files[0].name;
+        } else {
+            fileNameSpan.textContent = '{{ __("messages.no_file_chosen") }}';
+        }
+    }
+
+
     var leaflet = L.map('map', {
-        center: [-16.887074,  -64.709964],
+        center: [-16.887074, -64.709964],
         zoom: 9,
         fullscreenControl: true,
     })
@@ -758,7 +808,7 @@
                 $('#operator_id').multiselect('rebuild');
 
 
-                
+
                 var selectedIdsArray = data['forklift'].operator_id.split(",");
 
                 console.log(selectedIdsArray);
@@ -783,7 +833,7 @@
                         // }
                     }
                 }
-                
+
                 // $("#operator_id").val(data['forklift'].operator_id)
                 $("#reg_no").val(data['forklift'].reg_no)
                 $("#asset_status").val(data['forklift'].rented)
@@ -854,11 +904,11 @@
         $('#operator_id_create').multiselect({
             buttonWidth: '100%', // Minimum width
             // enableFiltering: true, // Enable search
-            filterPlaceholder: 'Search...', // Search placeholder
-            nonSelectedText: 'Select an operator', // Default text
-            allSelectedText: 'All operators selected', // Text when all options are selected
+            filterPlaceholder: '{{ __('messages.search') }}...', // Search placeholder
+            nonSelectedText: '{{ __('messages.select_an_operator') }}', // Default text
+            allSelectedText: '{{ __('messages.all_operators_selected') }}', // Text when all options are selected
             includeSelectAllOption: true, // Show Select All option
-            selectAllText: 'Select All', // Select All text
+            selectAllText: '{{ __('messages.select_all') }}', // Select All text
             enableCaseInsensitiveFiltering: true, // Enable case insensitive search
             templates: { // Add search icon to the search box
                 filter: '<li class="multiselect-item filter"><div class="input-group"><input class="form-control multiselect-search" type="text"></div></li>',
@@ -868,11 +918,11 @@
         $('#operator_id').multiselect({
             buttonWidth: '100%', // Minimum width
             // enableFiltering: true, // Enable search
-            filterPlaceholder: 'Search...', // Search placeholder
-            nonSelectedText: 'Select an operator', // Default text
-            allSelectedText: 'All operators selected', // Text when all options are selected
+            filterPlaceholder: '{{ __('messages.search') }}...', // Search placeholder
+            nonSelectedText: '{{ __('messages.select_an_operator') }}', // Default text
+            allSelectedText: '{{ __('messages.all_operators_selected') }}', // Text when all options are selected
             includeSelectAllOption: true, // Show Select All option
-            selectAllText: 'Select All', // Select All text
+            selectAllText: '{{ __('messages.select_all') }}...', // Select All text
             enableCaseInsensitiveFiltering: true, // Enable case insensitive search
             templates: { // Add search icon to the search box
                 filter: '<li class="multiselect-item filter"><div class="input-group"><input class="form-control multiselect-search" type="text"></div></li>',
@@ -1064,6 +1114,9 @@
                 [10, 25, 50, -1],
                 [10, 25, 50, "All"]
             ],
+            language: {
+                "sInfo": "@lang('messages.showing_entries', ['from' => '_START_', 'to' => '_END_', 'total' => '_TOTAL_'])"
+            },
             dom: 'Bfrtip',
             buttons: [{
                     extend: 'pdfHtml5',

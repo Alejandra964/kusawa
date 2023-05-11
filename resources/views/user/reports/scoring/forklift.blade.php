@@ -102,8 +102,8 @@
               <li class="nav-item"> --}}
                 <div class="pagination-links text-center">
                     <span>
-                        Showing {{ $forklift->firstItem() }} - {{ $forklift->lastItem() }} of {{ $forklift->total() }}
-                        records
+                        {{ __('messages.showing_entries', ['from' => $forklift->firstItem(), 'to' => $forklift->lastItem(), 'total' => $forklift->total()]) }}
+
                     </span>
                     <ul class="pagination justify-content-center mt-3">
                         {{-- Previous Page Link --}}
@@ -142,7 +142,7 @@
                         @endif
                     </ul>
                     <span>
-                        Page {{ $forklift->currentPage() }} of {{ $forklift->lastPage() }}
+                        {{ __('messages.page_no', ['current' =>  $forklift->currentPage(), 'total' => $forklift->lastPage()]) }}
                     </span>
                 </div>
 

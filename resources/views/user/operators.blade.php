@@ -102,7 +102,7 @@
                                     <div class="text-inverse-danger font-weight-bolder font-size-h5 mb-2 mt-5">
                                         {{ $totalOperators }}</div>
                                     <div class="font-weight-bold text-inverse-danger font-size-sm">
-                                        {{ __('messages.total_op') }}
+                                        {{ __('messages.total_operators') }}
                                     </div>
                                 </div>
                             </a>
@@ -692,6 +692,9 @@
                 [10, 25, 50, -1],
                 [10, 25, 50, "All"]
             ],
+            language: {
+                "sInfo": "@lang('messages.showing_entries', ['from' => '_START_', 'to' => '_END_', 'total' => '_TOTAL_'])"
+            },
             dom: 'Bfrtip',
             buttons: [{
                     extend: 'pdfHtml5',

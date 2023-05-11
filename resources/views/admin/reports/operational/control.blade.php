@@ -65,7 +65,7 @@
                             <a class="dropdown-item" href="{{ url('admin/operational/maintainence') }}">
                                 {{ __('messages.maintainance') }}</a>
                             <a class="dropdown-item"
-                                href="{{ url('admin/operational/productivity') }}">Productivity</a>
+                                href="{{ url('admin/operational/productivity') }}">{{ __('messages.productivity') }}</a>
                             {{-- <div class="dropdown-divider"></div> --}}
                             <a class="dropdown-item"
                                 href="{{ url('admin/operational/security') }}">{{ __('messages.security') }}</a>
@@ -109,8 +109,8 @@
               <li class="nav-item"> --}}
             <div class="pagination-links text-center">
                 <span>
-                    Showing {{ $forklift->firstItem() }} - {{ $forklift->lastItem() }} of {{ $forklift->total() }}
-                    records
+                    {{ __('messages.showing_entries', ['from' => $forklift->firstItem(), 'to' => $forklift->lastItem(), 'total' => $forklift->total()]) }}
+
                 </span>
                 <ul class="pagination justify-content-center mt-3">
                     {{-- Previous Page Link --}}
@@ -149,7 +149,7 @@
                     @endif
                 </ul>
                 <span>
-                    Page {{ $forklift->currentPage() }} of {{ $forklift->lastPage() }}
+                    {{ __('messages.page_no', ['current' =>  $forklift->currentPage(), 'total' => $forklift->lastPage()]) }}
                 </span>
             </div>
 
@@ -181,7 +181,7 @@
                             class="row d-flex justify-content-center align-items-center min-h-auto p-6 mb-3"
                             style="">
                             <div class="col-md-9 p-0">
-                                 <span><b>{{ __('messages.location') }}: </b> <span id="fork_loc"
+                                <span><b>{{ __('messages.location') }}: </b> <span id="fork_loc"
                                         style="cursor: pointer;">Islamabad,
                                         Pakistan</span> </span><br>
                                 <span><b>{{ __('messages.brand') }}: </b> <span id="fork_brand">Toyota</span>
@@ -369,7 +369,7 @@
                                             fill="#989898" />
                                     </svg> 4</span>
                             </div>
-                            <div class="col-lg-4 three-tabs spanflx p-0"  id="alarms_div" style="cursor: pointer">
+                            <div class="col-lg-4 three-tabs spanflx p-0" id="alarms_div" style="cursor: pointer">
                                 <p class="fw-600">{{ __('messages.alarms') }}</p> <span class="text-muted">
                                     <svg width="20" height="21" viewBox="0 0 20 21" fill="none"
                                         xmlns="http://www.w3.org/2000/svg">
@@ -1196,30 +1196,60 @@
                                             style="cursor:pointer">
 
                                             <td>
-                                                @if ($value->position->status == 'in_active')
-                                                    {{ __('messages.in_active') }}
-                                                @elseif($value->position->status == 'stopped')
-                                                    {{ __('messages.stopped') }}
-                                                @elseif($value->position->status == 'idle')
-                                                    {{ __('messages.idle') }}
-                                                @elseif($value->position->status == 'moving')
-                                                    {{ __('messages.moving') }}
+                                                @if ($value->position != null)
+                                                    @if ($value->position->status == 'in_active')
+                                                        {{ __('messages.in_active') }}
+                                                    @elseif($value->position->status == 'stopped')
+                                                        {{ __('messages.stopped') }}
+                                                    @elseif($value->position->status == 'idle')
+                                                        {{ __('messages.idle') }}
+                                                    @elseif($value->position->status == 'moving')
+                                                        {{ __('messages.moving') }}
+                                                    @endif
+                                                @else
+                                                    {{ __('messages.no_data') }}
                                                 @endif
                                             </td>
                                             <td>{{ $value->forklift->reg_no }}</td>
-                                            <td>{{ $value->forklift->operator_names != "" ? $value->forklift->operator_names : 'Not Assigned' }}
+                                            <td>{{ $value->forklift->operator_names != '' ? $value->forklift->operator_names : 'Not Assigned' }}
                                             </td>
-                                            <td>{{ $value->position->address != null ? $value->position->address : '-' }}
+                                            <td>
+                                                @if ($value->position != null)
+                                                    {{ $value->position->address != null ? $value->position->address : '-' }}
+                                                @else
+                                                    -
+                                                @endif
                                             </td>
-                                            <td>{{ date('d-m-Y H:i:s', strtotime($value->position->serverTime)) }}</td>
-                                            <td deviceId="{{ $value->position->deviceId }}" class="show-path"
-                                                onclick="buttonFunction(event,{{ $value->position->deviceId }})">
-                                                <img src="{{ asset('assets/media/icons/path.png') }}"
-                                                    height="30" width="40" alt="Black and White Path Icon">
+                                            <td>
+                                                @if ($value->position != null)
+                                                    {{ date('d-m-Y H:i:s', strtotime($value->position->serverTime)) }}
+                                                @else
+                                                    -
+                                                @endif
                                             </td>
-                                            <td>{{ $value->forklift->warehouse != null ? $value->forklift->warehouse->name : 'Not Assigned' }}
+                                            @if ($value->position != null)
+                                                <td deviceId="{{ $value->position->deviceId }}" class="show-path"
+                                                    onclick="buttonFunction(event,{{ $value->position->deviceId }})">
+                                                    <img src="{{ asset('assets/media/icons/path.png') }}"
+                                                        height="30" width="40"
+                                                        alt="Black and White Path Icon">
+                                                </td>
+                                            @else
+                                                <td>-</td>
+                                            @endif
+                                            <td>
+                                                @if ($value->position != null)
+                                                    {{ $value->forklift->warehouse != null ? $value->forklift->warehouse->name : 'Not Assigned' }}
+                                                @else
+                                                    -
+                                                @endif
                                             </td>
-                                            <td>{{ isset($value->position->attributes->ignition) && $value->position->attributes->ignition ? 'On' : 'Off' }}
+                                            <td>
+                                                @if ($value->position != null)
+                                                    {{ isset($value->position->attributes->ignition) && $value->position->attributes->ignition ? 'On' : 'Off' }}
+                                                @else
+                                                    Off
+                                                @endif
                                             </td>
                                             <td>{{ isset($value->braking) ? $value->braking : 0 }}</td>
                                             <td>{{ isset($value->braking) ? $value->braking : 0 }}</td>
@@ -1266,7 +1296,7 @@
         <div class="modal-content">
             <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                 <span aria-hidden="true" style="    float: right;margin: 5px;">&times;</span>
-              </button>
+            </button>
             <table id="activities_table" class="table table-striped text-center">
                 <thead>
                     <tr>
@@ -1275,7 +1305,9 @@
                     </tr>
                 </thead>
                 <tbody id="activities_table_body">
-                    <tr ><td colspan='2'>No data</td></tr>
+                    <tr>
+                        <td colspan='2'>No data</td>
+                    </tr>
                 </tbody>
             </table>
         </div>
@@ -1528,8 +1560,8 @@
                 to: to
             },
             success: function(response) {
-                 // Do something with the response
-                 alarms = response
+                // Do something with the response
+                alarms = response
                 $("#fork_alarms").html(response.length);
             },
             error: function() {
