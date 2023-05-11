@@ -239,7 +239,7 @@
     "use strict";
 
     var leaflet = L.map('map', {
-        center: [-16.887074,  -64.709964],
+        center: [-16.887074, -64.709964],
         zoom: 9,
         fullscreenControl: true,
     })
@@ -389,7 +389,7 @@
 
 
     $(document).on('click', '.edit-forklift', function() {
-       
+
         let user = $(this).attr('forklift_id');
         // $("input[type=checkbox]").removeAttr('checked')
 
@@ -529,11 +529,11 @@
         $('#operator_id').multiselect({
             buttonWidth: '100%', // Minimum width
             // enableFiltering: true, // Enable search
-            filterPlaceholder: 'Search...', // Search placeholder
-            nonSelectedText: 'Select an operator', // Default text
-            allSelectedText: 'All operators selected', // Text when all options are selected
+            filterPlaceholder: '{{ __('messages.search') }}...', // Search placeholder
+            nonSelectedText: '{{ __('messages.select_an_operator') }}', // Default text
+            allSelectedText: '{{ __('messages.all_operators_selected') }}', // Text when all options are selected
             includeSelectAllOption: true, // Show Select All option
-            selectAllText: 'Select All', // Select All text
+            selectAllText: '{{ __('messages.select_all') }}...', // Select All text
             enableCaseInsensitiveFiltering: true, // Enable case insensitive search
             templates: { // Add search icon to the search box
                 filter: '<li class="multiselect-item filter"><div class="input-group"><input class="form-control multiselect-search" type="text"></div></li>',
@@ -610,11 +610,11 @@
                 title: '{{ __('messages.operator') }}',
                 render: function(data, type, row) {
                     let html = ''
-                    if (row.operator_id != null){
-                        for(let i=0 ; i< data.length; i++){
-                            html +=  data[i] 
+                    if (row.operator_id != null) {
+                        for (let i = 0; i < data.length; i++) {
+                            html += data[i]
 
-                            if(i < data.length -1){
+                            if (i < data.length - 1) {
                                 html += ", "
                             }
                         }
@@ -661,6 +661,9 @@
                 [10, 25, 50, -1],
                 [10, 25, 50, "All"]
             ],
+            language: {
+                "sInfo": "@lang('messages.showing_entries', ['from' => '_START_', 'to' => '_END_', 'total' => '_TOTAL_'])"
+            },
             dom: 'Bfrtip',
             buttons: [{
                     extend: 'pdfHtml5',

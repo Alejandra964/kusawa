@@ -142,7 +142,7 @@
                 <form class="form" id="addForm" action="{{ url('create/warehouse') }}" method="POST">
                     @csrf
                     <div class="card-body">
-        
+
                         <div class="form-group">
                             <label>{{ __('messages.warehouse_name') }}:</label>
                             <input type="text" name="name" id="warehouseName"
@@ -212,7 +212,7 @@
 
 
     var leaflet = L.map('map', {
-        center: [-16.887074,  -64.709964],
+        center: [-16.887074, -64.709964],
         zoom: 9,
         fullscreenControl: true,
     })
@@ -263,7 +263,12 @@
     var selectedLatLong = '';
     var rad, markers = [];
     var polygon, polyline;
-    var mp , first_point;
+    var mp, first_point;
+
+    $("#warehouseAddModal").on('shown.bs.modal', function(e) {
+        $("#addForm")[0].reset()
+        refreshMap();
+    });
 
     $(document).on('click', '#add-warehouse', function() {
         $("#addForm")[0].reset()
@@ -278,7 +283,7 @@
             url: "{{ url('get/warehouse') }}" + "/" + warehouse_id,
             method: "GET",
             beforeSend: function() {
-                $("#warehouseAddModalLabel").html("{{__('messages.edit_warehouse')}}")
+                $("#warehouseAddModalLabel").html("{{ __('messages.edit_warehouse') }}")
                 $("#addForm").attr('action', "{{ url('/update/warehouse') }}")
                 $("#addForm")[0].reset()
                 refreshMap();
@@ -294,8 +299,9 @@
                     leaflet.fire('click', {
                         latlng: latlng
                     });
-
                 }
+                leaflet.panTo(L.latLng(data.latLongs[1][0], data.latLongs[1][1]))
+
             }
         });
 
@@ -308,7 +314,7 @@
         });
 
         if (selectedLatLong == '') {
-            first_point = e.latlng.lat + ' ' + e.latlng.lng 
+            first_point = e.latlng.lat + ' ' + e.latlng.lng
             selectedLatLong += "POLYGON(("
         }
 
@@ -413,6 +419,9 @@
                 [10, 25, 50, -1],
                 [10, 25, 50, "All"]
             ],
+            language: {
+                "sInfo": "@lang('messages.showing_entries', ['from' => '_START_', 'to' => '_END_', 'total' => '_TOTAL_'])"
+            },
             dom: 'Bfrtip',
             buttons: [{
                     extend: 'pdfHtml5',
@@ -463,7 +472,7 @@
 
     function refreshMap() {
         latlngs = [];
-        selectedLatLong =''
+        selectedLatLong = ''
         leaflet.eachLayer(function(layer) {
             leaflet.removeLayer(layer);
         });

@@ -60,7 +60,7 @@
                             <a class="dropdown-item" href="{{ url('operational/maintainence') }}">
                                 {{ __('messages.maintainance') }}</a>
                             <a class="dropdown-item active"
-                                href="{{ url('operational/productivity') }}">Productivity</a>
+                                href="{{ url('operational/productivity') }}">{{ __('messages.productivity') }}</a>
                             {{-- <div class="dropdown-divider"></div> --}}
                             <a class="dropdown-item"
                                 href="{{ url('operational/security') }}">{{ __('messages.security') }}</a>
@@ -104,8 +104,8 @@
               <li class="nav-item"> --}}
             <div class="pagination-links text-center">
                 <span>
-                    Showing {{ $forklift->firstItem() }} - {{ $forklift->lastItem() }} of {{ $forklift->total() }}
-                    records
+                    {{ __('messages.showing_entries', ['from' => $forklift->firstItem(), 'to' => $forklift->lastItem(), 'total' => $forklift->total()]) }}
+
                 </span>
                 <ul class="pagination justify-content-center mt-3">
                     {{-- Previous Page Link --}}
@@ -144,7 +144,7 @@
                     @endif
                 </ul>
                 <span>
-                    Page {{ $forklift->currentPage() }} of {{ $forklift->lastPage() }}
+                    {{ __('messages.page_no', ['current' =>  $forklift->currentPage(), 'total' => $forklift->lastPage()]) }}
                 </span>
             </div>
 
@@ -615,12 +615,37 @@
                                         <tr class="forklifts" data="{{ json_encode($value) }}"
                                             style="cursor:pointer">
 
-                                            <td>{{ $value->position->status }}</td>
+                                            <td>
+                                                @if ($value->position != null)
+                                                    @if ($value->position->status == 'in_active')
+                                                        {{ __('messages.in_active') }}
+                                                    @elseif($value->position->status == 'stopped')
+                                                        {{ __('messages.stopped') }}
+                                                    @elseif($value->position->status == 'idle')
+                                                        {{ __('messages.idle') }}
+                                                    @elseif($value->position->status == 'moving')
+                                                        {{ __('messages.moving') }}
+                                                    @endif
+                                                @else
+                                                    {{ __('messages.no_data') }}
+                                                @endif
+                                            </td>
                                             <td>{{ $value->forklift->reg_no }}</td>
                                             <td>{{ $value->forklift->operator_names != "" ? $value->forklift->operator_names : 'Not Assigned' }}</td>
-                                            <td>{{ $value->position->address != null ? $value->position->address : '-' }}
+                                            <td>
+                                                @if ($value->position != null)
+                                                    {{ $value->position->address != null ? $value->position->address : '-' }}
+                                                @else
+                                                    -
+                                                @endif
                                             </td>
-                                            <td>{{ date('d-m-Y H:i:s', strtotime($value->position->serverTime)) }}</td>
+                                            <td>
+                                                @if ($value->position != null)
+                                                    {{ date('d-m-Y H:i:s', strtotime($value->position->serverTime)) }}
+                                                @else
+                                                    -
+                                                @endif
+                                            </td>
                                             <td>0</td>
                                             <td>0</td>
                                             <td>0</td>
