@@ -77,11 +77,16 @@ class ReportsController extends Controller
 
         foreach ($response as $key => $value) {
             foreach ($data as $val) {
-                if ($value->position->deviceId == $val['deviceId']) {
-                    $response[$key]->braking  = $val['hardBreaking'];
-                    $response[$key]->impacts  = $val['impacts'];
-                    $response[$key]->accelerations  = $val['harshAcceleration'];
-                    // dd($response);
+                if ($value->position != null) {
+                    if ($value->position->deviceId == $val['deviceId']) {
+                        $response[$key]->braking  = $val['hardBreaking'];
+                        $response[$key]->impacts  = $val['impacts'];
+                        $response[$key]->accelerations  = $val['harshAcceleration'];
+                    }
+                } else {
+                    $response[$key]->braking  = 0;
+                    $response[$key]->impacts  = 0;
+                    $response[$key]->accelerations  = 0;
                 }
             }
         }
@@ -184,11 +189,17 @@ class ReportsController extends Controller
             $response[$key]->oil  = 0;
             $response[$key]->transmission  = 0;
             foreach ($data as $val) {
-                if ($value->position->deviceId == $val['deviceId']) {
-                    $response[$key]->temperature  = $val['temperature'];
-                    $response[$key]->oil  = $val['oil'];
-                    $response[$key]->transmission  = $val['transmission'];
-                    // dd($response);
+                if ($value->position != null) {
+                    if ($value->position->deviceId == $val['deviceId']) {
+                        $response[$key]->temperature  = $val['temperature'];
+                        $response[$key]->oil  = $val['oil'];
+                        $response[$key]->transmission  = $val['transmission'];
+                        // dd($response);
+                    }
+                } else {
+                    $response[$key]->temperature  = 0;
+                    $response[$key]->oil  = 0;
+                    $response[$key]->transmission  = 0;
                 }
             }
         }
@@ -267,11 +278,16 @@ class ReportsController extends Controller
 
         foreach ($response as $key => $value) {
             foreach ($data as $val) {
-                if ($value->position->deviceId == $val['deviceId']) {
-                    $response[$key]->braking  = $val['hardBreaking'];
-                    $response[$key]->impacts  = $val['impacts'];
-                    $response[$key]->accelerations  = $val['harshAcceleration'];
-                    // dd($response);
+                if ($value->position != null) {
+                    if ($value->position->deviceId == $val['deviceId']) {
+                        $response[$key]->braking  = $val['hardBreaking'];
+                        $response[$key]->impacts  = $val['impacts'];
+                        $response[$key]->accelerations  = $val['harshAcceleration'];
+                    }
+                } else {
+                    $response[$key]->braking  = 0;
+                    $response[$key]->impacts  = 0;
+                    $response[$key]->accelerations  = 0;
                 }
             }
         }
@@ -320,7 +336,7 @@ class ReportsController extends Controller
                     }
                 }
             }
-             if ($found_position == 0) {
+            if ($found_position == 0) {
                 $object = new stdClass();
                 $object->forklift = $value;
                 $object->position = null;
@@ -338,11 +354,17 @@ class ReportsController extends Controller
 
         foreach ($response as $key => $value) {
             foreach ($data as $val) {
-                if ($value->position->deviceId == $val['deviceId']) {
-                    $response[$key]->braking  = $val['hardBreaking'];
-                    $response[$key]->impacts  = $val['impacts'];
-                    $response[$key]->accelerations  = $val['harshAcceleration'];
-                    // dd($response);
+                if ($value->position != null) {
+                    if ($value->position->deviceId == $val['deviceId']) {
+                        $response[$key]->braking  = $val['hardBreaking'];
+                        $response[$key]->impacts  = $val['impacts'];
+                        $response[$key]->accelerations  = $val['harshAcceleration'];
+                        // dd($response);
+                    }
+                } else {
+                    $response[$key]->braking  = 0;
+                    $response[$key]->impacts  = 0;
+                    $response[$key]->accelerations  = 0;
                 }
             }
         }
@@ -400,7 +422,7 @@ class ReportsController extends Controller
                     }
                 }
             }
-             if ($found_position == 0) {
+            if ($found_position == 0) {
                 $object = new stdClass();
                 $object->forklift = $value;
                 $object->position = null;
@@ -418,11 +440,16 @@ class ReportsController extends Controller
 
         foreach ($response as $key => $value) {
             foreach ($data as $val) {
-                if ($value->position->deviceId == $val['deviceId']) {
-                    $response[$key]->braking  = $val['hardBreaking'];
-                    $response[$key]->impacts  = $val['impacts'];
-                    $response[$key]->accelerations  = $val['harshAcceleration'];
-                    // dd($response);
+                if ($value->position != null) {
+                    if ($value->position->deviceId == $val['deviceId']) {
+                        $response[$key]->braking  = $val['hardBreaking'];
+                        $response[$key]->impacts  = $val['impacts'];
+                        $response[$key]->accelerations  = $val['harshAcceleration'];
+                    }
+                } else {
+                    $response[$key]->braking  = 0;
+                    $response[$key]->impacts  = 0;
+                    $response[$key]->accelerations  = 0;
                 }
             }
         }
@@ -507,7 +534,7 @@ class ReportsController extends Controller
                     }
                 }
             }
-             if ($found_position == 0) {
+            if ($found_position == 0) {
                 $object = new stdClass();
                 $object->forklift = $value;
                 $object->position = null;
