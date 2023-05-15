@@ -760,7 +760,7 @@
                                             <td>{{ $value->forklift->make }}</td>
                                             <td>{{ $value->forklift->model }}</td>
                                             <td>{{ $value->forklift->reg_no }}</td>
-                                            <td>{{ $value->forklift->operator_id != null ? $value->forklift->operator_id : '-' }}
+                                            <td>{{ $value->forklift->operator_names != '' ? $value->forklift->operator_names : 'Not Assigned' }}
                                             </td>
                                             <td>
                                                 @if ($value->position != null)
@@ -1013,6 +1013,8 @@
 
     }
     $(".forklifts").on('click', function() {
+     $(".forklifts").css("background-color", "");
+        $(this).css("background-color", "#cfe4fd");
         var data = JSON.parse($(this).attr('data'));
         console.log(data);
         let serverTime = new Date(data.position.serverTime);

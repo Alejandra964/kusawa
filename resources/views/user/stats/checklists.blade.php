@@ -114,8 +114,8 @@
 
 
 <script type="text/javascript">
-
-$("#stats_menu").addClass("menu-item-active");
+    $("#stats_main_menu").addClass("menu-item-open");
+    $("#stats_sub_menu").attr('style', "");
     $("#stats_checklists_menu").addClass("menu-item-active");
 
     countChecklists()
@@ -147,8 +147,8 @@ $("#stats_menu").addClass("menu-item-active");
                 $("#cases_count").html(data.cases)
                 let percent = ((data.cases / data.total_cases) * 100).toFixed(0)
                 console.log(percent);
-                if(percent != "NaN")
-                $("#in_percentage").html(percent + "%")
+                if (percent != "NaN")
+                    $("#in_percentage").html(percent + "%")
             }
         });
 
@@ -202,7 +202,7 @@ $("#stats_menu").addClass("menu-item-active");
                             tooltip: {
                                 callbacks: {
                                     label: function(context) {
-                                        return context.label + ": " + context.parsed.x ;
+                                        return context.label + ": " + context.parsed.x;
                                     }
                                 }
                             }

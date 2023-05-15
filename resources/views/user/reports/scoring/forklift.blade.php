@@ -550,6 +550,8 @@
 
 
     $(".forklifts").on('click', function() {
+        $(".forklifts").css("background-color", "");
+        $(this).css("background-color", "#cfe4fd");
         var data = JSON.parse($(this).attr('data'));
         $("#fork_id").html(data.forklift.reg_no)
         $("#fork_loc").html(data.position.address == null ? "-" : data.position.address)

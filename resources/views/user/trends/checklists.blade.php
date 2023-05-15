@@ -97,7 +97,10 @@
     months = months.reverse()
 
 
-    $("#trends_menu").addClass("menu-item-active");
+
+    
+    $("#trends_main_menu").addClass("menu-item-open");
+    $("#trends_sub_menu").attr('style',"");
     $("#trends_checklists_menu").addClass("menu-item-active");
 
     noObservations()

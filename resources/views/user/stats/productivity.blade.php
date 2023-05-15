@@ -103,7 +103,10 @@
 <script type="text/javascript">
     var months = [];
 
-    $("#stats_menu").addClass("menu-item-active");
+
+    
+    $("#stats_main_menu").addClass("menu-item-open");
+    $("#stats_sub_menu").attr('style',"");
     $("#stats_productivity_menu").addClass("menu-item-active");
 
 

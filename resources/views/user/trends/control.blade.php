@@ -106,7 +106,8 @@
 {{-- <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> --}}
 
 <script type="text/javascript">
-    $("#trends_menu").addClass("menu-item-active");
+    $("#trends_main_menu").addClass("menu-item-open");
+    $("#trends_sub_menu").attr('style', "");
     $("#trends_control_menu").addClass("menu-item-active");
 
 
@@ -290,7 +291,7 @@
                     ignitionOn[index] = data[month][0]
                     ignitionOff[index] = data[month][1]
                 });
-                
+
                 // console.log(ignitionOn);
                 // console.log(ignitionOff);
 

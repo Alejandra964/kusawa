@@ -308,6 +308,7 @@
                 });
                 var i = 0;
                 var markerCoords = [];
+                var bounds = L.latLngBounds();
                 data.forEach(data => {
                     var coordinates = [data.latitude, data.longitude];
                     markerCoords.push(coordinates);
@@ -341,8 +342,12 @@
                         <b>Last Update:</b> ${data.time} </div>`);
                         markers[i] = marker;
                     }
+                    bounds.extend(coordinates);
                     i++
                 });
+
+                leaflet.fitBounds(bounds);
+
             }
         });
 
@@ -589,7 +594,7 @@
                 }
             }, {
                 data: 'status',
-                title: 'Availability'
+                title: '{{ __('messages.availability') }}',
             }, {
                 data: 'reg_no',
                 title: '{{ __('messages.registration') }}'

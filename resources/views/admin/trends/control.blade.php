@@ -106,6 +106,11 @@
 {{-- <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> --}}
 
 <script type="text/javascript">
+
+    $("#trends_main_menu").addClass("menu-item-open");
+    $("#trends_sub_menu").attr('style',"");
+    $("#trends_control_menu").addClass("menu-item-active");
+ 
     var months = [];
     const date = new Date();
     date.setDate(10);
@@ -119,8 +124,6 @@
     months = months.reverse()
 
 
-    $("#trends_menu").addClass("menu-item-active");
-    $("#trends_control_menu").addClass("menu-item-active");
 
 
     noObservations()

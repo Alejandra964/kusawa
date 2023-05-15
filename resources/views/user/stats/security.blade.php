@@ -101,7 +101,8 @@
                                 <div class="mb-2 col-md-12">
                                     <p class="fs-4 bold-20">Geofence Locations</p>
                                     {{-- <h2 class="p-5 " style="color: red;"> 0</h2> --}}
-                                    <button class="btn  show-locations" style="background: orange" type="geofence">Show</button>
+                                    <button class="btn  show-locations" style="background: orange"
+                                        type="geofence">Show</button>
                                 </div>
                             </div>
 
@@ -159,7 +160,8 @@
 
 
 <script type="text/javascript">
-$("#stats_menu").addClass("menu-item-active");
+    $("#stats_main_menu").addClass("menu-item-open");
+    $("#stats_sub_menu").attr('style', "");
     $("#stats_security_menu").addClass("menu-item-active");
 
     operator()
@@ -197,7 +199,8 @@ $("#stats_menu").addClass("menu-item-active");
 
     }
 
-    var geoLocations = [], impactLocations = [];
+    var geoLocations = [],
+        impactLocations = [];
 
     geofence()
 
@@ -223,7 +226,7 @@ $("#stats_menu").addClass("menu-item-active");
             dataType: "json",
             success: function(data) {
                 impactLocations = data
-                $("#impacts_count").html(data.length)   
+                $("#impacts_count").html(data.length)
             }
         });
 

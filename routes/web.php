@@ -123,7 +123,7 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::get('scoring/operator', [AdminReportsController::class, 'operator_scoring']);
   Route::get('scoring/forklifts', [AdminReportsController::class, 'forklift_scoring']);
 
-  Route::get('get/device/path', [AdminReportsController::class, 'getDevicePath']);
+  Route::get('get/path', [AdminReportsController::class, 'getDevicePath']);
   Route::get('get/device/path/ignition', [AdminReportsController::class, 'getDevicePathIgnition']);
 
   Route::post('get/alarms', [AdminReportsController::class, 'getAlarms']);

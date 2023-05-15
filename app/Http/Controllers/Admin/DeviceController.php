@@ -42,6 +42,7 @@ class DeviceController extends Controller
             $device->name = $request->name;
             $device->unique_identifier = $request->unique_identifier;
             $device->device_contact = $request->phone;
+            $device->carrier = $request->carrier;
             $device->tc_device_id =  $tc_response->id;
             if ($device->save()) {
                 return redirect()->back()->with('success', 'Device registered successfully.');
@@ -66,6 +67,7 @@ class DeviceController extends Controller
         if ($tc_response->responseCode == 200) {
             $user = Device::find($request->device_id);
             $user->name = $request->name;
+            $user->carrier = $request->carrier;
             $user->device_contact = $request->phone;
             $user->unique_identifier = $request->unique_identifier;
             if ($user->save()) {

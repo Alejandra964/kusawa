@@ -150,51 +150,51 @@
                     <div class="card-body">
                         <div class="form-group">
                             <label>{{ __('messages.full_name') }}:</label>
-                            <input type="text" name="name" class="form-control form-control-solid" required />
+                            <input type="text" name="name" class="form-control form-control-solid" value="{{old('name')}}"  required />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.operator_id') }}:</label>
-                            <input type="text" name="operator_id" class="form-control form-control-solid"
+                            <input type="text" name="operator_id" class="form-control form-control-solid" value="{{old('operator_id')}}" 
                                 required />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.i_button') }}:</label>
-                            <input type="text" name="ibutton_key" class="form-control form-control-solid"
+                            <input type="text" name="ibutton_key" class="form-control form-control-solid" value="{{old('ibutton_key')}}" 
                                 required />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.driving_license') }}:</label>
-                            <input type="text" name="license" class="form-control form-control-solid" required />
+                            <input type="text" name="license" class="form-control form-control-solid" required value="{{old('license')}}"  />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.training_certificate') }}:</label>
-                            <input type="text" name="training_certificate" class="form-control form-control-solid"
+                            <input type="text" name="training_certificate" class="form-control form-control-solid" value="{{old('training_certificate')}}" 
                                 required />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.joining_date') }}:</label>
-                            <input type="date" name="date_of_joining" class="form-control form-control-solid"
+                            <input type="date" name="date_of_joining" class="form-control form-control-solid" value="{{old('date_of_joining')}}"
                                 required />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.email_address') }}:</label>
-                            <input type="email" name="email" class="form-control form-control-solid" required />
+                            <input type="email" name="email" class="form-control form-control-solid" required value="{{old('email')}}" />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.password') }}:</label>
                             <input type="password" minlength="8" name="password"
-                                class="form-control form-control-solid" required
+                                class="form-control form-control-solid" required value="{{old('password')}}"
                                 placeholder="{{ __('messages.enter_password') }}" />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.phone') }}:</label>
-                            <input type="text" name="phone" class="form-control form-control-solid" required />
+                            <input type="text" name="phone" class="form-control form-control-solid" required value="{{old('phone')}}" />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.address') }}:</label>
                             {{-- <input type="text" name="address" class="form-control form-control-solid" required placeholder="Entere address" /> --}}
                             <textarea name="address" class="form-control form-control-solid" required
-                                placeholder="{{ __('messages.enter_address') }}"></textarea>
+                                placeholder="{{ __('messages.enter_address') }}">{{old('address')}}</textarea>
                         </div>
                         <div class="form-group row">
                             <label class="col-xl-3 col-lg-3 col-form-label">{{ __('messages.image') }}:</label>
@@ -233,7 +233,7 @@
                             <label>{{ __('messages.assign_company') }}:</label>
                             <select class="form-control form-control-solid" name="company_id">
                                 @foreach ($companies as $key => $value)
-                                    <option value="{{ $value->id }}">{{ $value->name }}</option>
+                                    <option value="{{ $value->id }}" @if(old('company_id') == $value->id) selected @endif >{{ $value->name }}</option>
                                 @endforeach
                             </select>
                         </div>
@@ -246,7 +246,7 @@
                         </div>
                         <div class="form-group">
                             <label>ID Expiry:</label>
-                            <input type="date" name="id_expiry" class="form-control form-control-solid" />
+                            <input type="date" name="id_expiry" class="form-control form-control-solid" value="{{old('id_expiry')}}" />
                         </div>
 
                         <div class="col-lg-9 col-xl-6">
@@ -257,7 +257,7 @@
                         </div>
                         <div class="form-group">
                             <label>License Expiry:</label>
-                            <input type="date" name="license_expiry" class="form-control form-control-solid" />
+                            <input type="date" name="license_expiry" class="form-control form-control-solid" value="{{old('license_expiry')}}"  />
                         </div>
 
                         <div class="col-lg-9 col-xl-6">
@@ -269,7 +269,7 @@
                         <br>
                         <div class="form-group">
                             <label>Training Expiry:</label>
-                            <input type="date" name="training_expiry" class="form-control form-control-solid" />
+                            <input type="date" name="training_expiry" class="form-control form-control-solid" value="{{old('training_expiry')}}"  />
                         </div>
 
                     </div>
@@ -499,6 +499,8 @@
         KTProfile.init();
     });
     $("#operators_menu").addClass("menu-item-active");
+    $("#users_main_menu").addClass("menu-item-open");
+    $("#users_sub_menu").attr('style',"");
 
     $(document).on('click', '.edit-user', function() {
         let user = $(this).attr('user_id');

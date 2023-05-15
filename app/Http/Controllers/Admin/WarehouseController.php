@@ -36,6 +36,8 @@ class WarehouseController extends Controller
         $geofence = $this->GeofenceService->createGeofence($request);
         $warehouse = new Warehouse();
         $warehouse->name = $request->name;
+        $warehouse->city = $request->city;
+        $warehouse->address = $request->address;
         $warehouse->geofence = $geofence->area;
         $warehouse->company_id = $request->company_id;
         $warehouse->geofence_id = $geofence->id;
@@ -53,6 +55,8 @@ class WarehouseController extends Controller
         $warehouse = Warehouse::find($request->warehouse_id);
         $warehouse->name = $request->name;
         $warehouse->geofence = $geofence->area;
+        $warehouse->city = $request->city;
+        $warehouse->address = $request->address;
         $warehouse->company_id = $request->company_id;
         $warehouse->geofence_id = $geofence->id;
         if ($warehouse->save()) {
@@ -151,6 +155,8 @@ class WarehouseController extends Controller
         $response['company_id'] = $warehouse['company_id'];
         $response['id'] = $warehouse['id'];
         $response['geofence_id'] = $warehouse['geofence_id'];
+        $response['address'] = $warehouse['address'];
+        $response['city'] = $warehouse['city'];
         unset($response['latLongs'][ count($response['latLongs']) -1 ]);
         return $response;
     }

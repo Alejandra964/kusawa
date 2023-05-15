@@ -179,7 +179,11 @@
 
 
 <script type="text/javascript">
-    $("#stats_menu").addClass("menu-item-active");
+
+
+
+    $("#stats_main_menu").addClass("menu-item-open");
+    $("#stats_sub_menu").attr('style',"");
     $("#stats_control_menu").addClass("menu-item-active");
 
     status()

@@ -83,8 +83,14 @@ class TcDeviceService
         $this->adminLogin();
         $sessionId = session('cookie');
         $data =  self::curl('/api/positions', 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
-        // dd($data);
-        return json_decode($data->response);
+        $data = json_decode($data->response);
+        foreach($data as $key => $value){
+            // print_r($data[$key]->serverTime);
+            $data[$key]->serverTime = date('Y-m-d H:i:s',strtotime($value->serverTime . '-4 hours'));
+            // print_r($data[$key]->serverTime);
+            // die();
+        }
+        return $data;
     }
 
     public function devicePosition($device)

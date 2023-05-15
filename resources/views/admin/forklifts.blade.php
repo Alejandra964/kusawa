@@ -156,6 +156,27 @@
                         </div>
 
                         <div class="form-group">
+                            <label>Serie:</label>
+                            <input type="Text" name="serie" 
+                                class="form-control form-control-solid" required />
+                        </div>
+                        <div class="form-group">
+                            <label>B-SISA:</label>
+                            <input type="Text" name="b_sisa" 
+                                class="form-control form-control-solid" required />
+                        </div>
+                        <div class="form-group">
+                            <label>DUI (Declaración Única de Importación):</label>
+                            <input type="Text" name="dui"
+                                class="form-control form-control-solid" required />
+                        </div>
+                        <div class="form-group">
+                            <label>FRM (Formulario de Registro de Maquinaria):</label>
+                            <input type="Text" name="frm" 
+                                class="form-control form-control-solid" required />
+                        </div>
+
+                        <div class="form-group">
                             <label>{{ __('messages.assign_company') }}:</label>
                             <select class="form-control form-control-solid" name="company_id" id="forklift_create">
                                 <option>{{ __('messages.not_assigned') }}</option>
@@ -206,55 +227,69 @@
                         </div>
 
                         <div class="form-group row">
-                                <label class="col-xl-3 col-lg-3 col-form-label">{{ __('messages.gas_certificate') }}</label>
+                            <label
+                                class="col-xl-3 col-lg-3 col-form-label">{{ __('messages.gas_certificate') }}</label>
                             <div class="form-group row">
                                 {{-- <input class="form-control" type="file" style="height: auto;"
                                     name="gas_certificate"> --}}
-                                    <label class="custom-file-upload" style="border: 1px solid #ccc; padding: 6px 12px; cursor: pointer;">
-                                        <input class="form-control" type="file" name="gas_certificate" style="display: none;" onchange="updateFileName(this, 'gas-certificate-create');">
-                                        <span id="file-name-gas-certificate-create" style="display: inline-block;">{{ __("messages.no_file_chosen") }}</span>
-                                        <span style="display: none;">{{ __('messages.choose_file') }}</span>
-                                      </label>
+                                <label class="custom-file-upload"
+                                    style="border: 1px solid #ccc; padding: 6px 12px; cursor: pointer;">
+                                    <input class="form-control" type="file" name="gas_certificate"
+                                        style="display: none;"
+                                        onchange="updateFileName(this, 'gas-certificate-create');">
+                                    <span id="file-name-gas-certificate-create"
+                                        style="display: inline-block;">{{ __('messages.no_file_chosen') }}</span>
+                                    <span style="display: none;">{{ __('messages.choose_file') }}</span>
+                                </label>
 
                             </div>
                         </div>
                         <div class="form-group">
-                            <label >{{ __('messages.expiry') }}</label>
+                            <label>{{ __('messages.expiry') }}</label>
                             <input type="date" name="gas_expiry" class="form-control form-control-solid" />
                         </div>
                         <div class="form-group row">
-                            <label class="col-xl-3 col-lg-3 col-form-label">{{ __('messages.ability_certificate') }}</label>
+                            <label
+                                class="col-xl-3 col-lg-3 col-form-label">{{ __('messages.ability_certificate') }}</label>
                             <div class="form-group row">
                                 {{-- <input class="form-control" type="file" style="height: auto;"
                                     name="ability_certificate"> --}}
-                                    <label class="custom-file-upload" style="border: 1px solid #ccc; padding: 6px 12px; cursor: pointer;">
-                                        <input class="form-control" type="file" name="ability_certificate" style="display: none;" onchange="updateFileName(this, 'ability-certificate-create');">
-                                        <span id="file-name-ability-certificate-create" style="display: inline-block;">{{ __("messages.no_file_chosen") }}</span>
-                                        <span style="display: none;">{{ __('messages.choose_file') }}</span>
-                                      </label>
-        
+                                <label class="custom-file-upload"
+                                    style="border: 1px solid #ccc; padding: 6px 12px; cursor: pointer;">
+                                    <input class="form-control" type="file" name="ability_certificate"
+                                        style="display: none;"
+                                        onchange="updateFileName(this, 'ability-certificate-create');">
+                                    <span id="file-name-ability-certificate-create"
+                                        style="display: inline-block;">{{ __('messages.no_file_chosen') }}</span>
+                                    <span style="display: none;">{{ __('messages.choose_file') }}</span>
+                                </label>
+
 
                             </div>
                         </div>
                         <div class="form-group">
-                            <label >{{ __('messages.expiry') }}</label>
+                            <label>{{ __('messages.expiry') }}</label>
                             <input type="date" name="ability_expiry" class="form-control form-control-solid" />
                         </div>
                         <div class="form-group row">
-                            <label class="col-xl-3 col-lg-3 col-form-label">{{ __('messages.equipment_certificate') }}</label>
+                            <label
+                                class="col-xl-3 col-lg-3 col-form-label">{{ __('messages.equipment_certificate') }}</label>
                             <div class="form-group row">
                                 {{-- <input class="form-control" type="file" style="height: auto;"
                                     name="equipment_certificate"> --}}
-                                    <label class="custom-file-upload" style="border: 1px solid #ccc; padding: 6px 12px; cursor: pointer;">
-                                        <input class="form-control" type="file" name="equipment_certificate" style="display: none;" onchange="updateFileName(this, 'equipment-create');">
-                                        <span id="file-name-equipment-create" style="display: inline-block;">{{ __("messages.no_file_chosen") }}</span>
-                                        <span style="display: none;">{{ __('messages.choose_file') }}</span>
-                                      </label>
+                                <label class="custom-file-upload"
+                                    style="border: 1px solid #ccc; padding: 6px 12px; cursor: pointer;">
+                                    <input class="form-control" type="file" name="equipment_certificate"
+                                        style="display: none;" onchange="updateFileName(this, 'equipment-create');">
+                                    <span id="file-name-equipment-create"
+                                        style="display: inline-block;">{{ __('messages.no_file_chosen') }}</span>
+                                    <span style="display: none;">{{ __('messages.choose_file') }}</span>
+                                </label>
 
                             </div>
                         </div>
                         <div class="form-group">
-                            <label >{{ __('messages.expiry') }}</label>
+                            <label>{{ __('messages.expiry') }}</label>
                             <input type="date" name="equipment_certificate"
                                 class="form-control form-control-solid" />
                         </div>
@@ -306,6 +341,26 @@
                         <div class="form-group">
                             <label>{{ __('messages.registration') }}#</label>
                             <input type="Text" name="reg_no" id="reg_no"
+                                class="form-control form-control-solid" required />
+                        </div>
+                        <div class="form-group">
+                            <label>Serie:</label>
+                            <input type="Text" name="serie" id="serie"
+                                class="form-control form-control-solid" required />
+                        </div>
+                        <div class="form-group">
+                            <label>B-SISA:</label>
+                            <input type="Text" name="b_sisa" id="b_sisa"
+                                class="form-control form-control-solid" required />
+                        </div>
+                        <div class="form-group">
+                            <label>DUI (Declaración Única de Importación):</label>
+                            <input type="Text" name="dui" id="dui"
+                                class="form-control form-control-solid" required />
+                        </div>
+                        <div class="form-group">
+                            <label>FRM (Formulario de Registro de Maquinaria):</label>
+                            <input type="Text" name="frm" id="frm"
                                 class="form-control form-control-solid" required />
                         </div>
 
@@ -360,11 +415,14 @@
                             <label
                                 class="col-xl-3 col-lg-3 col-form-label">{{ __('messages.gas_certificate') }}</label>
                             {{-- <input class="form-control" type="file" name="gas_certificate"> --}}
-                            <label class="custom-file-upload" style="border: 1px solid #ccc; padding: 6px 12px; cursor: pointer;">
-                                <input class="form-control" type="file" name="gas_certificate" style="display: none;" onchange="updateFileName(this, 'gas-certificate');">
-                                <span id="file-name-gas-certificate" style="display: inline-block;">{{ __("messages.no_file_chosen") }}</span>
+                            <label class="custom-file-upload"
+                                style="border: 1px solid #ccc; padding: 6px 12px; cursor: pointer;">
+                                <input class="form-control" type="file" name="gas_certificate"
+                                    style="display: none;" onchange="updateFileName(this, 'gas-certificate');">
+                                <span id="file-name-gas-certificate"
+                                    style="display: inline-block;">{{ __('messages.no_file_chosen') }}</span>
                                 <span style="display: none;">{{ __('messages.choose_file') }}</span>
-                              </label>
+                            </label>
 
 
                         </div>
@@ -377,11 +435,14 @@
                             <label
                                 class="col-xl-3 col-lg-3 col-form-label">{{ __('messages.ability_certificate') }}</label>
                             {{-- <input class="form-control" type="file" name="ability_certificate"> --}}
-                            <label class="custom-file-upload" style="border: 1px solid #ccc; padding: 6px 12px; cursor: pointer;">
-                                <input class="form-control" type="file" name="ability_certificate" style="display: none;" onchange="updateFileName(this, 'ability-certificate');">
-                                <span id="file-name-ability-certificate" style="display: inline-block;">{{ __("messages.no_file_chosen") }}</span>
+                            <label class="custom-file-upload"
+                                style="border: 1px solid #ccc; padding: 6px 12px; cursor: pointer;">
+                                <input class="form-control" type="file" name="ability_certificate"
+                                    style="display: none;" onchange="updateFileName(this, 'ability-certificate');">
+                                <span id="file-name-ability-certificate"
+                                    style="display: inline-block;">{{ __('messages.no_file_chosen') }}</span>
                                 <span style="display: none;">{{ __('messages.choose_file') }}</span>
-                              </label>
+                            </label>
 
                         </div>
                         <div class="form-group">
@@ -393,11 +454,14 @@
                             <label
                                 class="col-xl-3 col-lg-3 col-form-label">{{ __('messages.equipment_certificate') }}</label>
                             {{-- <input class="form-control" type="file" name="equipment_certificate"> --}}
-                            <label class="custom-file-upload" style="border: 1px solid #ccc; padding: 6px 12px; cursor: pointer;">
-                                <input class="form-control" type="file" name="equipment_certificate" style="display: none;" onchange="updateFileName(this, 'equipment');">
-                                <span id="file-name-equipment" style="display: inline-block;">{{ __("messages.no_file_chosen") }}</span>
+                            <label class="custom-file-upload"
+                                style="border: 1px solid #ccc; padding: 6px 12px; cursor: pointer;">
+                                <input class="form-control" type="file" name="equipment_certificate"
+                                    style="display: none;" onchange="updateFileName(this, 'equipment');">
+                                <span id="file-name-equipment"
+                                    style="display: inline-block;">{{ __('messages.no_file_chosen') }}</span>
                                 <span style="display: none;">{{ __('messages.choose_file') }}</span>
-                              </label>
+                            </label>
 
 
                         </div>
@@ -512,7 +576,7 @@
         if (input.files.length > 0) {
             fileNameSpan.textContent = input.files[0].name;
         } else {
-            fileNameSpan.textContent = '{{ __("messages.no_file_chosen") }}';
+            fileNameSpan.textContent = '{{ __('messages.no_file_chosen') }}';
         }
     }
 
@@ -587,6 +651,7 @@
                 });
                 var i = 0;
                 var markerCoords = [];
+                var bounds = L.latLngBounds();
                 data.forEach(data => {
                     var coordinates = [data.latitude, data.longitude];
                     markerCoords.push(coordinates);
@@ -626,8 +691,11 @@
                     // if (markerCoords.length > 0) {
                     //     leaflet.fitBounds(markerCoords);
                     // }
+                    bounds.extend(coordinates);
                     i++
                 });
+                leaflet.fitBounds(bounds);
+
             }
         });
 
@@ -773,6 +841,10 @@
                 $("#make").val(data['forklift'].make)
                 $("#model").val(data['forklift'].model)
                 $("#city").val(data['forklift'].city)
+                $("#serie").val(data['forklift'].serie)
+                $("#b_sisa").val(data['forklift'].b_sisa)
+                $("#dui").val(data['forklift'].dui)
+                $("#frm").val(data['forklift'].frm)
 
                 if (data['device'] != null) {
                     $('#device_id').append('<option value="' + data['device'].id +
@@ -946,26 +1018,16 @@
                     return meta.row + meta.settings._iDisplayStart + 1;
                 }
             }, {
-                data: 'make',
-                title: '{{ __('messages.make') }}'
-
-            }, {
-                data: 'model',
-                title: '{{ __('messages.model') }}'
-            }, {
-                data: 'reg_date',
-                title: '{{ __('messages.registration') }}'
-
-            }, {
-                data: 'device_id',
-                title: '{{ __('messages.devices') }}',
+                data: 'company_id',
+                title: '{{ __('messages.companies') }}',
                 render: function(data, type, row) {
-                    if (row.device == null) {
+                    if (row.company == null) {
                         return "<span class=''>Not Assigned</span>"
                     } else {
-                        return row.device.name
+                        return row.company.name
                     }
                 }
+
             }, {
                 data: 'warehouse_id',
                 title: '{{ __('messages.warehouse') }}',
@@ -977,19 +1039,32 @@
                     }
                 }
             }, {
-                data: 'reg_no',
+                data: 'make',
+                title: '{{ __('messages.make') }}'
+
+            }, {
+                data: 'model',
+                title: '{{ __('messages.model') }}'
+            }, {
+                data: 'serie',
+                title: 'SERIE'
+            }, {
+                data: 'device_id',
+                title: '{{ __('messages.devices') }}',
+                render: function(data, type, row) {
+                    if (row.device == null) {
+                        return "<span class=''>Not Assigned</span>"
+                    } else {
+                        return row.device.name
+                    }
+                }
+            }, {
+                data: 'reg_date',
                 title: '{{ __('messages.registration') }}'
 
             }, {
-                data: 'company_id',
-                title: '{{ __('messages.companies') }}',
-                render: function(data, type, row) {
-                    if (row.company == null) {
-                        return "<span class=''>Not Assigned</span>"
-                    } else {
-                        return row.company.name
-                    }
-                }
+                data: 'reg_no',
+                title: '{{ __('messages.registration') }}'
 
             }, {
                 data: 'operator_names',
@@ -1010,24 +1085,44 @@
                 }
 
             }, {
+                data: 'b_sisa',
+                title: 'BSISA',
+            }, {
+                data: 'dui',
+                title: 'DUI',
+            }, {
+                data: 'frm',
+                title: 'FRM',
+            }, {
+                data: 'rented',
+                title: '{{ __('messages.select_status_asset') }}',
+                render: function(data, type, row) {
+                    if (data == 1) {
+                        return "{{ __('messages.rented') }}"
+                    } else {
+                        return "{{ __('messages.owned') }}"
+                    }
+                }
+
+            }, {
                 data: 'status',
-                title: 'Availability',
+                title: '{{ __('messages.availability') }}',
                 render: function(data, type, row) {
                     return data
                 }
 
             }, {
                 data: 'gas_certificate',
-                title: 'Gas&nbsp;Emission&nbsp;Certificate',
+                title: '{{ __('messages.gas_certificate') }}',
                 render: function(data, type, row) {
                     if (data != null) {
                         let url = "{{ asset('assets/media/forklift-document-images') }}" +
                             "/" +
                             data
                         let html = "<a class='btn btn-primary' href='" + url +
-                            "' download target='_blank'>Downlaod</a>"
+                            "' download target='_blank'>{{ __('messages.download') }}</a>"
                         if (row.gas_certificate_expiry != null) {
-                            html += "<br><br>Expiry: " + new Date(row
+                            html += "<br><br>{{ __('messages.expiry') }}: " + new Date(row
                                     .gas_certificate_expiry)
                                 .toISOString().split('T')[0];
                         }
@@ -1039,16 +1134,16 @@
             }, {
 
                 data: 'ability_certificate',
-                title: 'Ability&nbsp;Certificate',
+                title: '{{ __('messages.ability_certificate') }}',
                 render: function(data, type, row) {
                     if (data != null) {
                         let url = "{{ asset('assets/media/forklift-document-images') }}" +
                             "/" +
                             data
                         let html = "<a class='btn btn-primary' href='" + url +
-                            "' download target='_blank'>Downlaod</a>"
+                            "' download target='_blank'>{{ __('messages.download') }}</a>"
                         if (row.ability_certificate_expiry != null) {
-                            html += "<br><br>Expiry: " + new Date(row
+                            html += "<br><br>{{ __('messages.expiry') }}: " + new Date(row
                                     .ability_certificate_expiry)
                                 .toISOString().split('T')[0];
                         }
@@ -1060,16 +1155,16 @@
             }, {
 
                 data: 'equipment_certificate',
-                title: 'Equipment&nbsp;Certificate',
+                title: '{{ __('messages.equipment_certificate') }}',
                 render: function(data, type, row) {
                     if (data != null) {
                         let url = "{{ asset('assets/media/forklift-document-images') }}" +
                             "/" +
                             data;
                         let html = "<a class='btn btn-primary' href='" + url +
-                            "' download target='_blank'>Downlaod</a>"
+                            "' download target='_blank'>{{ __('messages.download') }}</a>"
                         if (row.equipment_certificate_expiry != null) {
-                            html += "<br><br>Expiry: " + new Date(row
+                            html += "<br><br>{{ __('messages.expiry') }}: " + new Date(row
                                     .equipment_certificate_expiry)
                                 .toISOString().split('T')[0];
                         }
