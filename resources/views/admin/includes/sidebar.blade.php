@@ -31,6 +31,7 @@
     <!--end::Layout Themes-->
     <link rel="shortcut icon" href="{{ asset('/assets/media/logos/geoliftec-title-logo.png') }}" />
 
+ 
     <style>
         .aside {
             background-color: white;
@@ -38,7 +39,7 @@
 
         .aside-menu .menu-nav>.menu-item:not(.menu-item-parent):not(.menu-item-open):not(.menu-item-here):not(.menu-item-active):hover>.menu-heading,
         .aside-menu .menu-nav>.menu-item:not(.menu-item-parent):not(.menu-item-open):not(.menu-item-here):not(.menu-item-active):hover>.menu-link {
-            background-color: #1376d9;
+            background-color: #cfe4fd !important;
         }
 
         span svg path {
@@ -46,42 +47,42 @@
         }
 
         .aside-menu .menu-nav>.menu-item .menu-submenu .menu-item:not(.menu-item-parent):not(.menu-item-open):not(.menu-item-here):not(.menu-item-active):hover {
-            background-color: #1376d9;
+            background-color: #cfe4fd !important;
         }
 
         .aside-menu .menu-nav>.menu-item .menu-submenu .menu-item:not(.menu-item-parent):not(.menu-item-open):not(.menu-item-here):not(.menu-item-active):hover>.menu-heading,
         .aside-menu .menu-nav>.menu-item .menu-submenu .menu-item:not(.menu-item-parent):not(.menu-item-open):not(.menu-item-here):not(.menu-item-active):hover>.menu-link {
-            background-color: #1376d9;
+            background-color: #cfe4fd !important;
         }
 
         .aside-menu .menu-nav>.menu-item.menu-item-here>.menu-heading,
         .aside-menu .menu-nav>.menu-item.menu-item-here>.menu-link {
-            background-color: #1376d9;
+            background-color: #cfe4fd !important;
         }
 
         .aside-menu .menu-nav>.menu-item.menu-item-active>.menu-heading .menu-text,
         .aside-menu .menu-nav>.menu-item.menu-item-active>.menu-link .menu-text {
-            color: white;
+            color: white !important;
         }
 
         .aside-menu .menu-nav>.menu-item.menu-item-active>.menu-heading .menu-text,
         .aside-menu .menu-nav>.menu-item.menu-item-active>.menu-link .menu-icon {
-            color: white;
+            color: white !important;
         }
 
         .aside-menu .menu-nav>.menu-item.menu-item-active>.menu-heading,
         .aside-menu .menu-nav>.menu-item.menu-item-active>.menu-link {
-            background-color: #1376d9;
+            background-color: #1376d9 !important;
             color: white !important;
         }
 
         .aside-menu .menu-nav>.menu-item.menu-item-open>.menu-link {
-            background-color: #1376d9;
+            background-color: #cfe4fd !important;
         }
 
         .aside-menu .menu-nav>.menu-item .menu-submenu .menu-item.menu-item-active>.menu-heading,
         .aside-menu .menu-nav>.menu-item .menu-submenu .menu-item.menu-item-active>.menu-link {
-            background-color: #1376d9;
+            background-color: #1376d9 !important;
 
         }
 
@@ -100,6 +101,19 @@
 
         .rating-checked {
             color: orange;
+        }
+
+        #kt_aside_menu {
+            background-image: linear-gradient(rgb(255, 255, 255), rgb(255, 255, 255));
+        }
+
+
+        #kt_brand {
+            background-image: linear-gradient(rgb(255, 255, 255), rgb(255, 255, 255));
+        }
+
+        .info-table-header.active {
+            background-color: #ccc;
         }
     </style>
     <style>
@@ -285,7 +299,7 @@
                                 </a>
                             </li>
 
-                            <li class="menu-item menu-item-submenu" aria-haspopup="true" data-menu-toggle="hover"><a
+                            <li class="menu-item menu-item-submenu" id="users_main_menu" aria-haspopup="true" data-menu-toggle="hover"><a
                                     href="javascript:;" class="menu-link menu-toggle">
                                     <span class="svg-icon menu-icon">
                                         <!--begin::Svg Icon | path:/metronic/theme/html/demo1/dist/assets/media/svg/icons/Design/Bucket.svg-->
@@ -306,15 +320,15 @@
                                         </svg>
                                     </span><span class="menu-text">{{ __('messages.users') }}</span><i
                                         class="menu-arrow"></i></a>
-                                <div class="menu-submenu " style="display: none; overflow: hidden;"
+                                <div class="menu-submenu " id="users_sub_menu"  style="display: none; overflow: hidden;"
                                     kt-hidden-height="80"><i class="menu-arrow"></i>
                                     <ul class="menu-subnav">
-                                        <li class="menu-item " aria-haspopup="true"><a
+                                        <li class="menu-item " id="users_menu" aria-haspopup="true"><a
                                                 href="{{ url('admin/users') }}" class="menu-link "><i
                                                     class="menu-bullet menu-bullet-dot"><span></span></i><span
                                                     class="menu-text ">{{ __('messages.user_managment') }}</span></a>
                                         </li>
-                                        <li class="menu-item " aria-haspopup="true"><a
+                                        <li class="menu-item " id="operators_menu" aria-haspopup="true"><a
                                                 href="{{ url('admin/operators') }}" class="menu-link "><i
                                                     class="menu-bullet menu-bullet-dot"><span></span></i><span
                                                     class="menu-text ">{{ __('messages.operator') }}</span></a></li>
@@ -489,7 +503,7 @@
                                 </a>
                             </li>
 
-                            <li class="menu-item menu-item-submenu" id="trends_menu" aria-haspopup="true"
+                            <li class="menu-item menu-item-submenu" id="trends_main_menu" aria-haspopup="true"
                                 data-menu-toggle="hover"><a href="javascript:;" class="menu-link menu-toggle">
                                     <span class="svg-icon svg-icon-primary svg-icon-2x">
                                         <!--begin::Svg Icon | path:/var/www/preview.keenthemes.com/metronic/releases/2021-05-14-112058/theme/html/demo8/dist/../src/media/svg/icons/Shopping/Chart-line2.svg--><svg
@@ -510,7 +524,7 @@
                                         <!--end::Svg Icon-->
                                     </span>
                                     <span class="menu-text">&nbsp;&nbsp;Trends</span><i class="menu-arrow"></i></a>
-                                <div class="menu-submenu " style="display: none; overflow: hidden;"
+                                <div class="menu-submenu " id="trends_sub_menu" style="display: none; overflow: hidden;"
                                     kt-hidden-height="80"><i class="menu-arrow"></i>
                                     <ul class="menu-subnav">
                                         <li class="menu-item " id="trends_checklists_menu" aria-haspopup="true"><a
@@ -543,7 +557,7 @@
                             </li>
 
 
-                            <li class="menu-item menu-item-submenu" id="stats_menu" aria-haspopup="true"
+                            <li class="menu-item menu-item-submenu" id="stats_main_menu" aria-haspopup="true"
                                 data-menu-toggle="hover"><a href="javascript:;" class="menu-link menu-toggle">
                                     <span class="svg-icon svg-icon-primary svg-icon-2x">
                                         <!--begin::Svg Icon | path:/var/www/preview.keenthemes.com/metronic/releases/2021-05-14-112058/theme/html/demo8/dist/../src/media/svg/icons/Code/Option.svg--><svg
@@ -562,7 +576,7 @@
                                         <!--end::Svg Icon-->
                                     </span>
                                     <span class="menu-text">&nbsp;&nbsp;Stats</span><i class="menu-arrow"></i></a>
-                                <div class="menu-submenu " style="display: none; overflow: hidden;"
+                                <div class="menu-submenu " id="stats_sub_menu" style="display: none; overflow: hidden;"
                                     kt-hidden-height="80"><i class="menu-arrow"></i>
                                     <ul class="menu-subnav">
                                         <li class="menu-item " id="stats_checklists_menu" aria-haspopup="true"><a

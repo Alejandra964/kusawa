@@ -107,23 +107,32 @@
                     <div class="card-body">
                         <div class="form-group">
                             <label>{{ __('messages.device_name') }}:</label>
-                            <input type="text" value="{{ $errors->first('name') }}" name="name" class="form-control form-control-solid" required
-                                placeholder="Enter device name" />
+                            <input type="text" value="{{ $errors->first('name') }}" name="name"
+                                class="form-control form-control-solid" required placeholder="Enter device name" />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.unique_id') }}:</label>
-                            <input type="text" name="unique_identifier" class="form-control form-control-solid" required
-                                placeholder="Enter unique identifier" />
+                            <input type="text" name="unique_identifier" class="form-control form-control-solid"
+                                required placeholder="Enter unique identifier" />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.phone') }}:</label>
-                            <input type="text" name="phone"  value="{{ $errors->first('phone') }}" class="form-control form-control-solid" required
-                                placeholder="Enter phone" />
+                            <input type="text" name="phone" value="{{ $errors->first('phone') }}"
+                                class="form-control form-control-solid" required placeholder="Enter phone" />
+                        </div>
+                        <div class="form-group">
+                            <label>{{ __('messages.carrier') }}:</label>
+                            <select class="form-control form-control-solid"  name="carrier">
+                                <option value="TIGO">TIGO</option>
+                                <option value="ENTEL">ENTEL</option>
+                                <option value="VIVA">VIVA</option>
+                            </select>
                         </div>
                     </div>
                     <div class="card-footer">
                         <button type="submit" class="btn btn-primary mr-2">{{ __('messages.submit') }}</button>
-                        <button type="reset" class="btn btn-secondary" data-dismiss="modal">{{ __('messages.cancel') }}</button>
+                        <button type="reset" class="btn btn-secondary"
+                            data-dismiss="modal">{{ __('messages.cancel') }}</button>
                     </div>
                 </form>
             </div>
@@ -158,7 +167,8 @@
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.unique_id') }}:</label>
-                            <input type="text" name="unique_identifier"  id="unique_identifier" class="form-control form-control-solid" required
+                            <input type="text" name="unique_identifier" id="unique_identifier"
+                                class="form-control form-control-solid" required
                                 placeholder="Enter unique identifier" />
                         </div>
                         <div class="form-group">
@@ -167,10 +177,19 @@
                                 class="form-control form-control-solid" value="Loading..." required
                                 placeholder="Loading..." />
                         </div>
+                        <div class="form-group">
+                            <label>{{ __('messages.carrier') }}:</label>
+                            <select class="form-control form-control-solid" id="carrier"  name="carrier">
+                                <option value="TIGO">TIGO</option>
+                                <option value="ENTEL">ENTEL</option>
+                                <option value="VIVA">VIVA</option>
+                            </select>
+                        </div>
                     </div>
                     <div class="card-footer">
                         <button type="submit" class="btn btn-primary mr-2">{{ __('messages.update') }}</button>
-                        <button type="reset" class="btn btn-secondary" data-dismiss="modal">{{ __('messages.cancel') }}</button>
+                        <button type="reset" class="btn btn-secondary"
+                            data-dismiss="modal">{{ __('messages.cancel') }}</button>
                     </div>
                 </form>
             </div>
@@ -263,6 +282,7 @@
                 $("#device_id").val(data.id)
                 $("#name").val(data.name)
                 $("#phone").val(data.device_contact)
+                $("#carrier").val(data.carrier)
                 $("#unique_identifier").val(data.unique_identifier)
             }
         });
@@ -302,6 +322,9 @@
             }, {
                 data: 'device_contact',
                 title: '{{ __('messages.contact') }}'
+            }, {
+                data: 'carrier',
+                title: '{{ __('messages.carrier') }}'
             }, {
                 data: "id",
                 title: '{{ __('messages.action') }}',

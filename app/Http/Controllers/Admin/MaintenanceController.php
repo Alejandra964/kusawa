@@ -41,7 +41,7 @@ class MaintenanceController extends Controller
 
     public function create(Request $request)
     {
-        // dd($request->type == "Time");
+        // dd($request->all());
         $data = new Maintenance();
         $data->forklift_id = $request->forklift_id;
         $data->preventive = $request->preventive;

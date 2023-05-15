@@ -97,6 +97,9 @@
 <script>
    
 
+   $("#inspection_menu").addClass("menu-item-active");
+    $("#inspections_main_menu").addClass("menu-item-open");
+    $("#inspections_sub_menu").attr('style', "");
 
 
  

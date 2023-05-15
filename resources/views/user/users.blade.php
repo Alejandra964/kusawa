@@ -280,7 +280,13 @@
                             <label>{{ __('messages.designation') }}</label>
                             <select class="form-control form-control-solid" name="type" required>
                                 @foreach ($types as $key => $value)
-                                    <option value="{{ $value }}">{{ $value }}</option>
+                                    <option value="{{ $value }}">
+                                        @if ($value == 'Admin')
+                                            {{ __('messages.admin') }}
+                                        @elseif($value == 'Manager')
+                                            {{ __('messages.manager') }}
+                                        @endif
+                                    </option>
                                 @endforeach
                             </select>
                         </div>
@@ -360,7 +366,13 @@
                             <label>{{ __('messages.designation') }}</label>
                             <select class="form-control form-control-solid" id="userType" name="type" required>
                                 @foreach ($types as $key => $value)
-                                    <option value="{{ $value }}">{{ $value }}</option>
+                                    <option value="{{ $value }}">
+                                        @if ($value == 'Admin')
+                                            {{ __('messages.admin') }}
+                                        @elseif($value == 'Manager')
+                                            {{ __('messages.manager') }}
+                                        @endif
+                                    </option>
                                 @endforeach
                             </select>
                         </div>
@@ -473,6 +485,8 @@
         KTProfile.init();
     });
     $("#users_menu").addClass("menu-item-active");
+    $("#users_main_menu").addClass("menu-item-open");
+    $("#users_sub_menu").attr('style', "");
 
     $(document).on('click', '.edit-user', function() {
         let user = $(this).attr('user_id');
@@ -531,7 +545,13 @@
                 title: '{{ __('messages.name') }}'
             }, {
                 data: 'type',
-                title: '{{ __('messages.type') }}'
+                title: '{{ __('messages.type') }}',
+                render:function(data,type,row){
+                    if(data == "Admin")
+                    return "{{__('messages.admin')}}"
+                    if(data == "Manager")
+                    return "{{__('messages.manager')}}"
+                }
 
             }, {
                 data: 'email',

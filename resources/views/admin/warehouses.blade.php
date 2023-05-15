@@ -148,7 +148,7 @@
                         <label>{{ __('messages.companies') }}:</label>
                         <select class="form-control form-control-solid" id="selectCompany" name="company_id"
                             required>
-                            <option hidden value="">{{__('messages.select_company_first')}}</option>
+                            <option hidden value="">{{ __('messages.select_company_first') }}</option>
                             @foreach ($companies as $key => $value)
                                 <option value="{{ $value->id }}">{{ $value->name }}</option>
                             @endforeach
@@ -156,7 +156,20 @@
                         <div class="form-group">
                             <label>{{ __('messages.warehouse_name') }}:</label>
                             <input type="text" name="name" id="warehouseName"
-                                class="form-control form-control-solid" required placeholder="{{__('messages.enter')}} {{__('messages.full_name')}}" />
+                                class="form-control form-control-solid" required
+                                placeholder="{{ __('messages.enter') }} {{ __('messages.full_name') }}" />
+                        </div>
+                        <div class="form-group">
+                            <label>{{ __('messages.city') }}:</label>
+                            <input type="text" name="city" id="city"
+                                class="form-control form-control-solid" required
+                                placeholder="{{ __('messages.city') }}" />
+                        </div>
+                        <div class="form-group">
+                            <label>{{ __('messages.address') }}:</label>
+                            <input type="text" name="address" id="address"
+                                class="form-control form-control-solid" required
+                                placeholder="{{ __('messages.address') }}" />
                         </div>
 
                         <div class="form-group">
@@ -165,7 +178,7 @@
                                 style="float:right">{{ __('messages.reset_map') }}</span>
                         </div>
 
-                        <div id="map" style="height: 470px;"></div>
+                        <div id="map" style="height: 470px;cursor: crosshair;"></div>
 
 
                     </div>
@@ -192,7 +205,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="warehouseDeleteModalLabel">Delete Warehouse</h5>
+                <h5 class="modal-title" id="warehouseDeleteModalLabel">{{ __('messages.delete_warehouse') }}</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <i aria-hidden="true" class="ki ki-close"></i>
                 </button>
@@ -201,9 +214,9 @@
                 <p>{{ __('messages.del_warehouse') }} </p>
             </div>
             <div class="modal-footer">
-                <a id="deleteUrl" class="btn btn-primary font-weight-bold">Yes</a>
+                <a id="deleteUrl" class="btn btn-primary font-weight-bold">{{ __('messages.yes') }}</a>
                 <button type="button" class="btn btn-light-primary font-weight-bold"
-                    data-dismiss="modal">{{ __('messages.Close') }}</button>
+                    data-dismiss="modal">{{ __('messages.no') }}</button>
             </div>
         </div>
     </div>
@@ -230,7 +243,7 @@
 
 
     var leaflet = L.map('map', {
-        center: [-16.887074,  -64.709964],
+        center: [-16.887074, -64.709964],
         zoom: 9,
         fullscreenControl: true,
     })
@@ -281,43 +294,50 @@
     var selectedLatLong = '';
     var rad, markers = [];
     var polygon, polyline;
-    var mp , first_point;
+    var mp, first_point;
 
     $("#warehouseAddModal").on('shown.bs.modal', function(e) {
         $("#addForm")[0].reset()
         refreshMap();
     });
     $(document).on('click', '#add-warehouse', function() {
-        $("#warehouseAddModalLabel").html('{{ __("messages.add_warehouse") }}')
+        $("#warehouseAddModalLabel").html('{{ __('messages.add_warehouse') }}')
         $("#addForm").attr('action', "{{ url('/admin/create/warehouse') }}")
     });
     $(document).on('click', '.edit-warehouse', function() {
+        $("#warehouseAddModal").modal('show');
         let warehouse_id = $(this).attr('warehouse_id');
         $.ajax({
             url: "{{ url('admin/get/warehouse') }}" + "/" + warehouse_id,
             method: "GET",
             beforeSend: function() {
-                $("#warehouseAddModalLabel").html("{{__('messages.edit_warehouse')}}")
+                $("#warehouseAddModalLabel").html("{{ __('messages.edit_warehouse') }}")
                 $("#addForm").attr('action', "{{ url('/admin/update/warehouse') }}")
-                $("#warehouseAddModal").modal('show');
             },
             success: function(data) {
-                $("#warehouseName").val(data.name)
-                $("#selectCompany").val(data.company_id)
-                $("#warehouse_id").val(data.id)
-                $("#geofence_id").val(data.geofence_id)
-                // $("#geofence_area").val(data.geofence)
-                // selectedLatLong += "POLYGON(("
+                setTimeout(function() {
 
-                for (let i = 0; i < data.latLongs.length; i++) {
-                    // selectedLatLong += data.latLongs[i][0] + ' ' + data.latLongs[i][1] + ', ';
+                    $("#warehouseName").val(data.name)
+                    $("#selectCompany").val(data.company_id)
+                    $("#warehouse_id").val(data.id)
+                    $("#geofence_id").val(data.geofence_id)
+                    $("#city").val(data.city)
+                    $("#address").val(data.address)
+                    $("#geofence_id").val(data.geofence_id)
+                    // $("#geofence_area").val(data.geofence)
+                    // selectedLatLong += "POLYGON(("
 
-                    let latlng = L.latLng(data.latLongs[i][0], data.latLongs[i][1]);
-                    leaflet.fire('click', {
-                        latlng: latlng
-                    });
-                }
-                leaflet.panTo(L.latLng(data.latLongs[1][0], data.latLongs[1][1]))
+                    for (let i = 0; i < data.latLongs.length; i++) {
+                        // selectedLatLong += data.latLongs[i][0] + ' ' + data.latLongs[i][1] + ', ';
+
+                        let latlng = L.latLng(data.latLongs[i][0], data.latLongs[i][1]);
+                        leaflet.fire('click', {
+                            latlng: latlng
+                        });
+                    }
+                    leaflet.panTo(L.latLng(data.latLongs[1][0], data.latLongs[1][1]))
+                        .setZoom(15)
+                }, 1000);
 
             }
         });
@@ -332,7 +352,7 @@
         });
 
         if (selectedLatLong == '') {
-            first_point = e.latlng.lat + ' ' + e.latlng.lng 
+            first_point = e.latlng.lat + ' ' + e.latlng.lng
             selectedLatLong += "POLYGON(("
         }
 
@@ -403,6 +423,9 @@
                 data: 'name',
                 title: '{{ __('messages.name') }}'
             }, {
+                data: 'city',
+                title: '{{ __('messages.city') }}',
+            }, {
                 data: 'Comapny',
                 title: '{{ __('messages.companies') }}',
                 render: function(data, type, row) {
@@ -412,6 +435,10 @@
                         return row.company.name
                     }
                 }
+
+            }, {
+                data: 'address',
+                title: '{{ __('messages.address') }}',
 
             }, {
                 data: "id",
@@ -449,13 +476,16 @@
                     orientation: 'landscape',
                     pageSize: 'LEGAL',
                     exportOptions: {
-                        columns: ':visible:not(:last-child)'
+                        modifier: {
+                            page: 'current'
+                        },
+                        columns: ':not(:last-child):not(:first-child)'
                     },
                     customize: function(doc) {
                         doc.content[1].table.widths = Array(doc.content[1].table.body[0]
                             .length + 1).join('*').split('');
-                        doc.defaultStyle.alignment = 'center';
-                        doc.styles.tableHeader.alignment = 'center';
+                        doc.defaultStyle.alignment = 'left';
+                        doc.styles.tableHeader.alignment = 'left';
 
                     },
 
@@ -465,14 +495,20 @@
                     title: $('h3').text(),
                     // pageSize: 'LEGAL',
                     exportOptions: {
-                        columns: ':visible:not(:last-child)',
+                        modifier: {
+                            page: 'current'
+                        },
+                        columns: ':not(:last-child):not(:first-child)'
                     },
                 }, {
                     extend: 'excel',
                     text: '{{ __('messages.Excel') }}',
                     title: $('h3').text(),
                     exportOptions: {
-                        columns: ':visible:not(:last-child)'
+                        modifier: {
+                            page: 'current'
+                        },
+                        columns: ':not(:last-child):not(:first-child)'
                     }
                 },
                 {
@@ -480,7 +516,10 @@
                     text: '{{ __('messages.Copy') }}',
                     title: $('h3').text(),
                     exportOptions: {
-                        columns: ':visible:not(:last-child)'
+                        modifier: {
+                            page: 'current'
+                        },
+                        columns: ':not(:last-child):not(:first-child)'
                     }
                 }
 
@@ -491,7 +530,7 @@
 
     function refreshMap() {
         latlngs = [];
-        selectedLatLong =''
+        selectedLatLong = ''
         leaflet.eachLayer(function(layer) {
             leaflet.removeLayer(layer);
         });

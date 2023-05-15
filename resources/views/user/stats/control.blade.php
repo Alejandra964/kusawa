@@ -96,14 +96,12 @@
 
                                 <div class="mb-2 col-md-12">
                                     {{-- <p style="font-weight:bold"> On</p> --}}
-                                    <canvas id="ignitionOnChart" height="180"
-                                        width="210"></canvas>
+                                    <canvas id="ignitionOnChart" height="180" width="210"></canvas>
 
                                 </div>
                                 <div class="mb-2 col-md-12">
                                     {{-- <p style="font-weight:bold"> Off</p> --}}
-                                    <canvas id="ignitionOffChart" height="180"
-                                        width="210"></canvas>
+                                    <canvas id="ignitionOffChart" height="180" width="210"></canvas>
 
                                 </div>
                             </div>
@@ -122,7 +120,7 @@
                                     <h4>Idle operators</h4>
                                     <h2 class="p-5 " style="    color: orange;" id="idle_operators"> 0</h2>
                                 </div>
-                               
+
 
                             </div>
 
@@ -179,7 +177,8 @@
 
 
 <script type="text/javascript">
-    $("#stats_menu").addClass("menu-item-active");
+    $("#stats_main_menu").addClass("menu-item-open");
+    $("#stats_sub_menu").attr('style', "");
     $("#stats_control_menu").addClass("menu-item-active");
 
     status()
@@ -372,8 +371,6 @@
         });
 
     }
-
-
 </script>
 
 @include('user.include.footer')

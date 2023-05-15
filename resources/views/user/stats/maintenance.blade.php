@@ -95,7 +95,7 @@
                                 </div>
                                 <div class="col-md-12">
                                     <p class="fs-4 bold-20">transmission </p>
-                                    <h2 class="p-2 " style="    color: violet;"  id="transmission_count"> 0</h2>
+                                    <h2 class="p-2 " style="    color: violet;" id="transmission_count"> 0</h2>
 
                                 </div>
 
@@ -123,7 +123,8 @@
 
 
 <script type="text/javascript">
-    $("#stats_menu").addClass("menu-item-active");
+    $("#stats_main_menu").addClass("menu-item-open");
+    $("#stats_sub_menu").attr('style', "");
     $("#stats_maintenance_menu").addClass("menu-item-active");
 
     maintenance()
@@ -415,8 +416,8 @@
                 var values = [];
 
 
-                for (let i = 0; i< data.length; i++) {
-                   
+                for (let i = 0; i < data.length; i++) {
+
                     labels.push(data[i]);
                     values.push(Math.floor(Math.random() * 90) + 10);
                 }

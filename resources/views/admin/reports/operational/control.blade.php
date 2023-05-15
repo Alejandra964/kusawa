@@ -149,7 +149,7 @@
                     @endif
                 </ul>
                 <span>
-                    {{ __('messages.page_no', ['current' =>  $forklift->currentPage(), 'total' => $forklift->lastPage()]) }}
+                    {{ __('messages.page_no', ['current' => $forklift->currentPage(), 'total' => $forklift->lastPage()]) }}
                 </span>
             </div>
 
@@ -1445,7 +1445,7 @@
 
     function getPath(device, from, to) {
         $.ajax({
-            url: '{{ url('/admin/get/device/path') }}',
+            url: "{{ url('/admin/get/path') }}",
             method: 'GET',
             data: {
                 device,
@@ -1608,6 +1608,10 @@
 
     var selected = null
     $(".forklifts").on('click', function() {
+
+        $(".forklifts").css("background-color", "");
+        $(this).css("background-color", "#cfe4fd");
+
         var data = JSON.parse($(this).attr('data'));
         // console.log(data);
         selected = data

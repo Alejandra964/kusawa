@@ -496,48 +496,60 @@
             },
             dom: 'Bfrtip',
             buttons: [{
-                    extend: 'pdfHtml5',
-                    text: '{{ __('messages.export') }}',
-                    title: $('h3').text(),
-                    orientation: 'landscape',
-                    pageSize: 'LEGAL',
-                    exportOptions: {
-                        columns: ':visible:not(:last-child)'
+                extend: 'pdfHtml5',
+                text: '{{ __('messages.export') }}',
+                title: $('h3').text(),
+                orientation: 'landscape',
+                pageSize: 'LEGAL',
+                exportOptions: {
+                    modifier: {
+                        page: 'current'
                     },
-                    customize: function(doc) {
-                        doc.content[1].table.widths = Array(doc.content[1].table.body[0]
-                            .length + 1).join('*').split('');
-                        doc.defaultStyle.alignment = 'center';
-                        doc.styles.tableHeader.alignment = 'center';
-
-                    },
-
-                }, {
-                    extend: 'print',
-                    text: '{{ __('messages.print_pdf') }}',
-                    title: $('h3').text(),
-                    // pageSize: 'LEGAL',
-                    exportOptions: {
-                        columns: ':visible:not(:last-child)',
-                    },
-                }, {
-                    extend: 'excel',
-                    text: '{{ __('messages.Excel') }}',
-                    title: $('h3').text(),
-                    exportOptions: {
-                        columns: ':visible:not(:last-child)'
-                    }
+                    columns: ':visible:not(:nth-child(2)):not(:last-child):not(:first-child)'
                 },
-                {
-                    extend: 'copy',
-                    text: '{{ __('messages.Copy') }}',
-                    title: $('h3').text(),
-                    exportOptions: {
-                        columns: ':visible:not(:last-child)'
-                    }
+                customize: function(doc) {
+                    doc.content[1].table.widths = Array(doc.content[1].table.body[0]
+                        .length + 1).join('*').split('');
+                    doc.defaultStyle.alignment = 'center';
+                    doc.styles.tableHeader.alignment = 'center';
                 }
 
-            ],
+
+
+            }, {
+                extend: 'print',
+                text: '{{ __('messages.print_pdf') }}',
+                title: $('h3').text(),
+                exportOptions: {
+                    modifier: {
+                        page: 'current'
+                    },
+                    columns: ':visible:not(:nth-child(2)):not(:last-child):not(:first-child)'
+                }
+            }, {
+                extend: 'excel',
+                text: '{{ __('messages.Excel') }}',
+                title: $('h3').text(),
+                exportOptions: {
+                    modifier: {
+                        page: 'current'
+                    },
+                    columns: ':visible:not(:nth-child(2)):not(:last-child):not(:first-child)'
+                }
+            }, {
+                extend: 'copy',
+                text: '{{ __('messages.Copy') }}',
+                title: $('h3').text(),
+                exportOptions: {
+                    modifier: {
+                        page: 'current'
+                    },
+                    columns: ':visible:not(:nth-child(2)):not(:last-child):not(:first-child)'
+                }
+            }]
+
+
+
 
         });
         $(document).on('change', '.switch', function() {

@@ -64,16 +64,20 @@ class ForkliftController extends Controller
         // dd($request->all());
         $newDevice = Device::find($request->device_id);
         if ($newDevice != null) {
-            if (!empty($request->device_id) && !empty($request->operator_id)) {
-                $newOperator = User::find($request->operator_id);
-                if ($newOperator != null)
-                    $this->TcUserService->assginDeviceToTcUser($newOperator->tc_user_id, $newDevice->tc_device_id);
+            if($request->operator_id != null){
+                $operatorIds = $request->operator_id;
+                foreach($operatorIds as $value){
+                    $newOperator = User::find($value);
+                    if ($newOperator != null)
+                        $this->TcUserService->assginDeviceToTcUser($newOperator->tc_user_id, $newDevice->tc_device_id);
+                }
+
             }
-            if (!empty($request->device_id)  && !empty($request->warehouse_id)) {
-                $newWarehouse = Warehouse::find($request->warehouse_id);
-                if ($newWarehouse != null)
-                    $this->GeofenceService->assignGeofence($newDevice->tc_device_id, $newWarehouse->geofence_id);
-            }
+        }
+        if (!empty($request->device_id)  && !empty($request->warehouse_id)) {
+            $newWarehouse = Warehouse::find($request->warehouse_id);
+            if ($newWarehouse != null)
+                $this->GeofenceService->assignGeofence($newDevice->tc_device_id, $newWarehouse->geofence_id);
         }
 
         $forklift = new Forklift();
@@ -88,6 +92,10 @@ class ForkliftController extends Controller
         $forklift->ability_certificate_expiry = $request->ability_expiry;
         $forklift->equipment_certificate_expiry = $request->equipment_expiry;
         $forklift->rented = $request->asset_status;
+        $forklift->serie = $request->serie;
+        $forklift->b_sisa = $request->b_sisa;
+        $forklift->dui = $request->dui;
+        $forklift->frm = $request->frm;
         $forklift->operator_id = implode(',', $request->operator_id);
 
         $forklift->gas_certificate_renew = Carbon::now();
@@ -110,7 +118,7 @@ class ForkliftController extends Controller
             $forklift->equipment_certificate = $image;
         }
         if ($forklift->save()) {
-            return redirect()->back()->with('success', 'Compnay registered successfully.');
+            return redirect()->back()->with('success', 'Forklift added successfully.');
         }
         return redirect()->back()->with('error', 'Something went wrong.');
     }
@@ -126,7 +134,7 @@ class ForkliftController extends Controller
 
         $data['availableOperators'] = User::where('type', 'Forklift Operator')->where('company_id', $data['forklift']->company_id)
             ->get();
-            
+
         return $data;
     }
 
@@ -145,7 +153,7 @@ class ForkliftController extends Controller
         return response()->json($message);
     }
 
-    
+
     public function changeAvailability(Request $request)
     {
         // dd($request->all());
@@ -168,13 +176,13 @@ class ForkliftController extends Controller
 
     public function update(Request $request)
     {
-            $forklift = Forklift::find($request->hidden_id);
+        $forklift = Forklift::find($request->hidden_id);
 
         // $oldOperator = User::find($forklift->operator_id);
         $oldDevice = Device::find($forklift->device_id);
         $oldWarehouse = Warehouse::find($forklift->warehouse_id);
         $newDevice = Device::find($request->device_id);
-      
+
         // dd($oldDevice , $oldWarehouse);
         if ($oldDevice && $oldWarehouse) {
             $this->GeofenceService->unAssignGeofence($oldDevice->tc_device_id, $oldWarehouse->geofence_id);
@@ -187,23 +195,25 @@ class ForkliftController extends Controller
         }
         $oldOperatorIds = explode(',', $forklift->operator_id);
         $newOperatorIds = $request->input('operator_id');
-        $removedOperatorIds = array_diff($oldOperatorIds, $newOperatorIds);
-        $newlyAddedOperatorIds = array_diff($newOperatorIds, $oldOperatorIds);
+        if ($newOperatorIds != null) {
+            $removedOperatorIds = array_diff($oldOperatorIds, $newOperatorIds);
+            $newlyAddedOperatorIds = array_diff($newOperatorIds, $oldOperatorIds);
 
-        // dd($commaSeparatedString);
+            // dd($commaSeparatedString);
 
-        if (!empty($request->device_id) && count($newlyAddedOperatorIds) != 0) {
-            foreach ($newlyAddedOperatorIds as $newlyAddedOperatorId) {
-                $newOperator = User::find($newlyAddedOperatorId);
-                $this->TcUserService->assginDeviceToTcUser($newOperator->tc_user_id, $newDevice->tc_device_id);
+            if (!empty($request->device_id) && count($newlyAddedOperatorIds) != 0) {
+                foreach ($newlyAddedOperatorIds as $newlyAddedOperatorId) {
+                    $newOperator = User::find($newlyAddedOperatorId);
+                    $this->TcUserService->assginDeviceToTcUser($newOperator->tc_user_id, $newDevice->tc_device_id);
+                }
             }
-        }
-        if (!empty($request->device_id) && count($removedOperatorIds) != 0) {
+            if (!empty($request->device_id) && count($removedOperatorIds) != 0) {
 
-            foreach ($removedOperatorIds as $removedOperatorId) {
-                $oldOperator = User::find($removedOperatorId);
-                if ($oldOperator) {
-                    $this->TcUserService->unAssignDeviceFromTcUser($oldOperator->tc_user_id, $oldDevice->tc_device_id);
+                foreach ($removedOperatorIds as $removedOperatorId) {
+                    $oldOperator = User::find($removedOperatorId);
+                    if ($oldOperator) {
+                        $this->TcUserService->unAssignDeviceFromTcUser($oldOperator->tc_user_id, $oldDevice->tc_device_id);
+                    }
                 }
             }
         }
@@ -217,6 +227,10 @@ class ForkliftController extends Controller
         $forklift->reg_no = $request->reg_no;
         $forklift->company_id = $request->company_id;
         $forklift->rented = $request->asset_status;
+        $forklift->serie = $request->serie;
+        $forklift->b_sisa = $request->b_sisa;
+        $forklift->dui = $request->dui;
+        $forklift->frm = $request->frm;
 
 
         if ($forklift->gas_certificate_expiry < $request->gas_expiry) {

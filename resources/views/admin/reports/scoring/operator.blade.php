@@ -464,6 +464,8 @@
 
 
     $(".operators").on('click', function() {
+        $(".operators").css("background-color", "");
+        $(this).css("background-color", "#cfe4fd");
         var data = JSON.parse($(this).attr('data'));
         $("#operator_name").html(data.name)
         $("#operator_phone").html(data.phone)

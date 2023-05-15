@@ -469,6 +469,8 @@
         ' <svg width="50" height="50"><circle cx="26" cy="26" r="22" stroke="red"stroke-width="4" fill="red" /><text fill="#ffffff"font-size="9"font-family="Verdana" x="5" y="32">EXPIRED</text></svg>'
 
     $(".operators").on('click', function() {
+        $(".operators").css("background-color", "");
+        $(this).css("background-color", "#cfe4fd");
         var data = JSON.parse($(this).attr('data'));
         console.log(data);
 

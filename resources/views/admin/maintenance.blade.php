@@ -8,7 +8,7 @@
             <!--begin::Info-->
             <div class="d-flex align-items-center flex-wrap mr-2">
                 <!--begin::Page Title-->
-                <h5 class="text-dark font-weight-bold mt-2 mb-2 mr-5">Maintenance</h5>
+                <h5 class="text-dark font-weight-bold mt-2 mb-2 mr-5">{{ __('messages.maintainance') }}</h5>
                 <!--end::Page Title-->
                 <!--begin::Actions-->
                 <div class="subheader-separator subheader-separator-ver mt-2 mb-2 mr-4 bg-gray-200"></div>
@@ -45,7 +45,7 @@
                 @endif
                 <div class="card-header flex-wrap border-0 pt-6 pb-0">
                     <div class="card-title">
-                        <h3 class="card-label">Maintenance
+                        <h3 class="card-label">{{ __('messages.maintainance') }}
                             {{-- <span class="d-block text-muted pt-2 font-size-sm">maintenances made easy</span> --}}
                         </h3>
                     </div>
@@ -67,7 +67,7 @@
                                     </g>
                                 </svg>
                                 <!--end::Svg Icon-->
-                            </span>Add
+                            </span>{{ __('messages.add_maintenance') }}
                         </button>
 
                         <!--end::Button-->
@@ -99,22 +99,22 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="maintenanceAddModalLabel">Add Maintenance</h5>
+                <h5 class="modal-title" id="maintenanceAddModalLabel">{{ __('messages.add_maintenance') }}</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <i aria-hidden="true" class="ki ki-close"></i>
                 </button>
             </div>
             <div class="modal-body">
-                <form class="form" action="{{ url('/create/maintenance') }}" method="POST"
+                <form class="form" action="{{ url('admin/create/maintenance') }}" method="POST"
                     enctype="multipart/form-data">
                     @csrf
                     <div class="card-body">
 
 
                         <div class="form-group">
-                            <label>Select Forklift:</label>
+                            <label>{{ __('messages.select_forklift') }}:</label>
                             <select class="form-control form-control-solid" name="forklift_id" required>
-                                <option value="" selected hidden>-- Select Forklift --</option>
+                                <option value="" selected hidden>-- {{ __('messages.select_forklift') }} --</option>
                                 @foreach ($forklifts as $key => $value)
                                     <option value="{{ $value->id }}">{{ $value->make . ' ' . $value->model }}
                                     </option>
@@ -122,45 +122,36 @@
                             </select>
                         </div>
                         <div class="form-group">
-                            <label>Select Severity:</label>
+                            <label>{{__('messages.select_type')}}:</label>
                             <select class="form-control form-control-solid" name="preventive" required>
-                                <option value="0" selected>Corrective</option>
+                                <option value="0" selected>General</option>
                                 <option value="1">Preventive</option>
 
                             </select>
                         </div>
 
-                        <div class="form-group">
+                        <div class="form-group" style="display: none">
                             <label>Select Type:</label>
                             <select class="form-control form-control-solid type-maintenance" name="type" required>
-                                <option value="Distance" selected>Distance</option>
-                                <option value="Time">Time</option>
+                                <option value="Distance" >Distance</option>
+                                <option value="Time" selected>Time</option>
 
                             </select>
                         </div>
 
 
-                        <div class="form-group odometer">
+                        <div class="form-group odometer"  style="display:none;">
                             <label>Distance (km):</label>
                             <input type="number" name="odometer" placeholder="Enter distance..."
                                 class=" form-control form-control-solid" />
                         </div>
-                        <div class="form-group maintenance-duration" style="display:none;">
-                            {{-- <div class="row">
-                                <div class="col-md-6">
-                                    <label>Days:</label>
-                                    <input type="number" name="days" placeholder="Enter days..."
-                                        class="form-control form-control-solid" />
-                                </div> --}}
-                            {{-- <div class="col-md-6"> --}}
-                            <label>Hours:</label>
-                            <input type="number" name="hours" placeholder="Enter hours..."
+                        <div class="form-group maintenance-duration">
+                            <label>{{ __('messages.hours') }}:</label>
+                            <input type="number" name="hours" placeholder="{{ __('messages.insert_hours') }}..."
                                 class="form-control form-control-solid" />
-                            {{-- </div> --}}
-                            {{-- </div> --}}
                         </div>
                         <div class="form-group">
-                            <label>Description</label>
+                            <label>{{ __('messages.description') }}</label>
                             <textarea name="description" rows="4" class="form-control form-control-solid" cols="40"></textarea>
 
                         </div>
@@ -183,7 +174,7 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="maintenanceEditModalLabel">Edit Maintenance</h5>
+                <h5 class="modal-title" id="maintenanceEditModalLabel">{{__('messages.edit_maintenance')}}</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <i aria-hidden="true" class="ki ki-close"></i>
                 </button>
@@ -194,9 +185,9 @@
                     @csrf
 
                     <div class="form-group">
-                        <label>Select Forklift:</label>
+                        <label>{{ __('messages.select_forklift') }}:</label>
                         <select class="form-control form-control-solid" name="forklift_id" id="forklifts" required>
-                            <option value="" selected hidden>-- Select Forklift --</option>
+                            <option value="" selected hidden>-- {{ __('messages.select_forklift') }} --</option>
                             @foreach ($forklifts as $key => $value)
                                 <option value="{{ $value->id }}">{{ $value->make . ' ' . $value->model }}
                                 </option>
@@ -204,46 +195,37 @@
                         </select>
                     </div>
                     <div class="form-group">
-                        <label>Select Severity:</label>
+                        <label>{{__('messages.select_type')}}:</label>
                         <select class="form-control form-control-solid" name="preventive" id="preventive" required>
-                            <option value="0" selected>Corrective</option>
+                            <option value="0" selected>General</option>
                             <option value="1">Preventive</option>
 
                         </select>
                     </div>
 
-                    <div class="form-group">
-                        <label>Select Type:</label>
+                    <div class="form-group" style="display:none">
+                        <label>{{__('messages.select_type')}}:</label>
                         <select class="form-control form-control-solid type-maintenance" name="type"
                             id="type" required>
-                            <option value="Distance" selected>Distance</option>
-                            <option value="Time">Time</option>
+                            <option value="Distance" >Distance</option>
+                            <option value="Time" selected>Time</option>
 
                         </select>
                     </div>
 
 
-                    <div class="form-group odometer">
+                    <div class="form-group odometer" style="display:none;">
                         <label>Distance (km):</label>
                         <input type="number" name="odometer" placeholder="Enter distance..." id="odometer"
                             class=" form-control form-control-solid" />
                     </div>
-                    <div class="form-group maintenance-duration" style="display:none;">
-                        {{-- <div class="row">
-                            <div class="col-md-6">
-                                <label>Days:</label>
-                                <input type="number" name="days" placeholder="Enter days..." id="days"
-                                    class="form-control form-control-solid" />
-                            </div> --}}
-                        {{-- <div class="col-md-6"> --}}
-                        <label>Hours:</label>
-                        <input type="number" name="hours" placeholder="Enter hours..." id="hours"
+                    <div class="form-group maintenance-duration" >
+                        <label>{{ __('messages.hours') }}:</label>
+                        <input type="number" name="hours" placeholder="{{ __('messages.insert_hours') }}..." id="hours"
                             class="form-control form-control-solid" />
-                        {{-- </div> --}}
-                        {{-- </div> --}}
                     </div>
                     <div class="form-group">
-                        <label>Description</label>
+                        <label>{{ __('messages.description') }}</label>
                         <textarea name="description" id="description" rows="4" class="form-control form-control-solid"
                             cols="40"></textarea>
 
@@ -369,7 +351,7 @@
 
 
     });
-    $("#maintenances_menu").addClass("menu-item-active");
+    $("#maintenance_menu").addClass("menu-item-active");
 
 
     $(".type-maintenance").change(function() {
@@ -461,9 +443,6 @@
                     return data.make + " " + data.model
                 }
             }, {
-                data: 'type',
-                title: 'Type'
-            }, {
                 data: 'maintenance_at',
                 title: 'Time',
                 render: function(data, type, row) {
@@ -492,22 +471,12 @@
                     if (data == 1) {
                         return "<span class=''>Preventive</span>"
                     } else {
-                        return "<span class=''>Corrective</span>"
+                        return "<span class=''>General</span>"
                     }
                 }
             }, {
                 data: 'description',
                 title: 'Description'
-
-
-            }, {
-                data: 'odometer',
-                title: 'Distance&nbsp;(km)',
-                render: function(data, type, row) {
-                    if (row.type == "Distance")
-                        return data;
-                    return '-'
-                }
             }, {
                 data: 'status',
                 title: 'Status',

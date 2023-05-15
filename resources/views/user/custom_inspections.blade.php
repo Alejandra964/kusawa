@@ -125,7 +125,8 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="warehouseAddModalLabel">{{ __('messages.add') }} {{ __('messages.inspections') }} {{ __('messages.question') }}</h5>
+                <h5 class="modal-title" id="warehouseAddModalLabel">{{ __('messages.add') }}
+                    {{ __('messages.inspections') }} {{ __('messages.question') }}</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <i aria-hidden="true" class="ki ki-close"></i>
                 </button>
@@ -138,7 +139,8 @@
 
                         <div class="form-group">
                             <label>{{ __('messages.operator') }}:</label>
-                            <select class="form-control form-control" id="operator_select_option_id"  required multiple name="operators[]">
+                            <select class="form-control form-control" id="operator_select_option_id" required multiple
+                                name="operators[]">
                                 @foreach ($operators as $key => $value)
                                     <option value="{{ $value->id }}">{{ $value->name }}</option>
                                 @endforeach
@@ -147,20 +149,23 @@
 
                         <div id="req_input" class="datainputs">
                             <label>
-                                <h4>  {{ __('messages.write') }} {{ __('messages.question') }} </h4>
+                                <h4> {{ __('messages.write') }} {{ __('messages.question') }} </h4>
                             </label>
-                            <input class="form-control form-control" name="question[]" required placeholder="{{ __('messages.enter') }} {{ __('messages.question') }}" type="text">
+                            <input class="form-control form-control" name="question[]" required
+                                placeholder="{{ __('messages.enter') }} {{ __('messages.question') }}" type="text">
                         </div>
 
-                        <a href="#" id="addmore" class="add_input border border-primary">{{ __('messages.add') }} {{ __('messages.question') }}</a>
+                        <a href="#" id="addmore"
+                            class="add_input border border-primary">{{ __('messages.add') }}
+                            {{ __('messages.question') }}</a>
 
                     </div>
                     <div class="card-footer">
-                        <input type="submit" class="btn btn-primary mr-2" value="{{ __('messages.submit') }}"/>
+                        <input type="submit" class="btn btn-primary mr-2" value="{{ __('messages.submit') }}" />
                     </div>
                 </form>
             </div>
- 
+
         </div>
     </div>
 </div>
@@ -180,14 +185,18 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.js"></script>
 <script>
-   
+    $("#custom_inspection_menu").addClass("menu-item-active");
+    $("#inspections_main_menu").addClass("menu-item-open");
+    $("#inspections_sub_menu").attr('style', "");
+
     $(document).ready(function() {
         var questionNo = 1;
         $("#addmore").click(function() {
             questionNo++;
             $("#req_input").append(
                 '<div class="required_inp"><label><h4>{{ __('messages.add_question') }} {{ __('messages.question') }}</h4></label><input class="form-control form-control" required placeholder=" {{ __('messages.enter') }} {{ __('messages.question') }}" name="question[]" type="text">' +
-                '<input type="button" class="inputRemove btn btn-primary" style="height:40px; width: fit-content;" value="{{ __('messages.remove') }}"/></div>');
+                '<input type="button" class="inputRemove btn btn-primary" style="height:40px; width: fit-content;" value="{{ __('messages.remove') }}"/></div>'
+                );
         });
         $('body').on('click', '.inputRemove', function() {
             $(this).parent('div.required_inp').remove()

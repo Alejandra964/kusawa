@@ -875,6 +875,8 @@
 
 
     $(".forklifts").on('click', function() {
+        $(".forklifts").css("background-color", "");
+        $(this).css("background-color", "#cfe4fd");
         var data = JSON.parse($(this).attr('data'));
         console.log(data);
         let serverTime = new Date(data.position.serverTime);

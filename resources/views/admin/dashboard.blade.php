@@ -1165,6 +1165,10 @@
 
 <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
 <script type="text/javascript">
+
+
+$("#dashboard_menu").addClass("menu-item-active");
+
     var chart;
 
     $(document).ready(function() {

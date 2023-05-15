@@ -140,7 +140,7 @@ class UserController extends Controller
     {
         $user = User::where('email', $request->email)->first();
         if (isset($user->id)) {
-            return redirect()->back()->with('error', 'Email already exists.');
+            return redirect()->back()->withInput()->with('error', 'Email already exists.');
         }
         $tc_user_id = $this->TcUserService->createTcUser($request);
         if ($tc_user_id) {
