@@ -88,34 +88,36 @@ class ForkliftController extends Controller
         $forklift->warehouse_id = $request->warehouse_id;
         $forklift->reg_no = $request->reg_no;
         $forklift->company_id = $request->company_id;
-        $forklift->gas_certificate_expiry = $request->gas_expiry;
-        $forklift->ability_certificate_expiry = $request->ability_expiry;
-        $forklift->equipment_certificate_expiry = $request->equipment_expiry;
         $forklift->rented = $request->asset_status;
         $forklift->serie = $request->serie;
         $forklift->b_sisa = $request->b_sisa;
         $forklift->dui = $request->dui;
         $forklift->frm = $request->frm;
-        $forklift->operator_id = implode(',', $request->operator_id);
+        if (isset($request->operator_id)  && !empty($request->operator_id)) {
+            $forklift->operator_id = implode(',', $request->operator_id);
+        }
 
-        $forklift->gas_certificate_renew = Carbon::now();
-        $forklift->ability_certificate_renew = Carbon::now();
-        $forklift->equipment_certificate_renew = Carbon::now();
-
+        
         if ($request->file('gas_certificate')) {
             $image = time() . '' . rand(10, 10000) . '.' . $request->file('gas_certificate')->getClientOriginalExtension();
             $request->gas_certificate->move(public_path('assets/media/forklift-document-images'), $image);
             $forklift->gas_certificate = $image;
+            $forklift->gas_certificate_renew = Carbon::now();
+            $forklift->gas_certificate_expiry = $request->gas_expiry;
         }
         if ($request->file('ability_certificate')) {
             $image = time() . '' . rand(10, 10000) . '.' . $request->file('ability_certificate')->getClientOriginalExtension();
             $request->ability_certificate->move(public_path('assets/media/forklift-document-images'), $image);
             $forklift->ability_certificate = $image;
+            $forklift->ability_certificate_renew = Carbon::now();
+            $forklift->ability_certificate_expiry = $request->ability_expiry;
         }
         if ($request->file('equipment_certificate')) {
             $image = time() . '' . rand(10, 10000) . '.' . $request->file('equipment_certificate')->getClientOriginalExtension();
             $request->equipment_certificate->move(public_path('assets/media/forklift-document-images'), $image);
             $forklift->equipment_certificate = $image;
+            $forklift->equipment_certificate_renew = Carbon::now();
+            $forklift->equipment_certificate_expiry = $request->equipment_expiry;
         }
         if ($forklift->save()) {
             return redirect()->back()->with('success', 'Forklift added successfully.');
