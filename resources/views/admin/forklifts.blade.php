@@ -157,23 +157,19 @@
 
                         <div class="form-group">
                             <label>Serie:</label>
-                            <input type="Text" name="serie" 
-                                class="form-control form-control-solid" required />
+                            <input type="Text" name="serie" class="form-control form-control-solid" required />
                         </div>
                         <div class="form-group">
                             <label>B-SISA:</label>
-                            <input type="Text" name="b_sisa" 
-                                class="form-control form-control-solid" required />
+                            <input type="Text" name="b_sisa" class="form-control form-control-solid" required />
                         </div>
                         <div class="form-group">
                             <label>DUI (Declaración Única de Importación):</label>
-                            <input type="Text" name="dui"
-                                class="form-control form-control-solid" required />
+                            <input type="Text" name="dui" class="form-control form-control-solid" required />
                         </div>
                         <div class="form-group">
                             <label>FRM (Formulario de Registro de Maquinaria):</label>
-                            <input type="Text" name="frm" 
-                                class="form-control form-control-solid" required />
+                            <input type="Text" name="frm" class="form-control form-control-solid" required />
                         </div>
 
                         <div class="form-group">
@@ -246,7 +242,8 @@
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.expiry') }}</label>
-                            <input type="date" name="gas_expiry" class="form-control form-control-solid" />
+                            <input type="date" name="gas_expiry" readonly id="gas_expiry_create"
+                                class="form-control form-control-solid" />
                         </div>
                         <div class="form-group row">
                             <label
@@ -268,8 +265,9 @@
                             </div>
                         </div>
                         <div class="form-group">
-                            <label>{{ __('messages.expiry') }}</label>
-                            <input type="date" name="ability_expiry" class="form-control form-control-solid" />
+                            <label>{{ __('messages.expiry') }}</label> 
+                            <input type="date" name="ability_expiry" readonly id="ability_expiry_create"
+                                class="form-control form-control-solid" />
                         </div>
                         <div class="form-group row">
                             <label
@@ -290,7 +288,7 @@
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.expiry') }}</label>
-                            <input type="date" name="equipment_certificate"
+                            <input type="date" name="equipment_expiry" readonly id="equipment_expiry_create"
                                 class="form-control form-control-solid" />
                         </div>
                     </div>
@@ -428,7 +426,7 @@
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.expiry') }}:</label>
-                            <input type="date" name="gas_expiry" id="gas_expiry"
+                            <input type="date" name="gas_expiry" id="gas_expiry" readonly
                                 class="form-control form-control-solid" />
                         </div>
                         <div class="form-group row">
@@ -447,7 +445,7 @@
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.expiry') }}:</label>
-                            <input type="date" name="ability_expiry" id="ability_expiry"
+                            <input type="date" name="ability_expiry" id="ability_expiry" readonly
                                 class="form-control form-control-solid" />
                         </div>
                         <div class="form-group row">
@@ -467,7 +465,7 @@
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.expiry') }}:</label>
-                            <input type="date" name="equipment_expiry" id="equipment_expiry"
+                            <input type="date" name="equipment_expiry" id="equipment_expiry" readonly
                                 class="form-control form-control-solid" />
                         </div>
                     </div>
@@ -566,9 +564,51 @@
     href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.16/css/bootstrap-multiselect.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.16/js/bootstrap-multiselect.min.js">
 </script>
+
+<!-- Include flatpickr library CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+<!-- Include flatpickr library JS -->
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
 <script>
     "use strict";
 
+    flatpickr('#gas_expiry', {
+        disableMobile: true, // Disable mobile input to prevent the native date picker from showing
+        allowInput: false, // Disable manual input
+        // Add any additional configuration options for flatpickr as needed
+    });
+
+    flatpickr('#ability_expiry', {
+        disableMobile: true, // Disable mobile input to prevent the native date picker from showing
+        allowInput: false, // Disable manual input
+        // Add any additional configuration options for flatpickr as needed
+    });
+
+    flatpickr('#equipment_expiry', {
+        disableMobile: true, // Disable mobile input to prevent the native date picker from showing
+        allowInput: false, // Disable manual input
+        // Add any additional configuration options for flatpickr as needed
+    });
+
+    flatpickr('#gas_expiry_create', {
+        disableMobile: true, // Disable mobile input to prevent the native date picker from showing
+        allowInput: false, // Disable manual input
+        // Add any additional configuration options for flatpickr as needed
+    });
+
+    flatpickr('#ability_expiry_create', {
+        disableMobile: true, // Disable mobile input to prevent the native date picker from showing
+        allowInput: false, // Disable manual input
+        // Add any additional configuration options for flatpickr as needed
+    });
+
+    flatpickr('#equipment_expiry_create', {
+        disableMobile: true, // Disable mobile input to prevent the native date picker from showing
+        allowInput: false, // Disable manual input
+        // Add any additional configuration options for flatpickr as needed
+    });
 
     function updateFileName(input, identifier) {
         const fileNameSpan = document.getElementById('file-name-' + identifier);
