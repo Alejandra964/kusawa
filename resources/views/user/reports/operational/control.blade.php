@@ -59,15 +59,18 @@
                             role="button" aria-haspopup="true" aria-expanded="false">
                             {{ __('messages.operational') }}
                         </a>
+                    <span class="text-muted position-absolute" style="top:90%; left:15%"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>{{ __('messages.control') }}</span>
+
                         <div class="dropdown-menu">
-                            <a class="dropdown-item active" href="{{ url('operational/control') }}">
+                            <a class="dropdown-item active" href="{{ url('/operational/control') }}">
                                 {{ __('messages.control') }}</a>
-                            <a class="dropdown-item" href="{{ url('operational/maintainence') }}">
+                            <a class="dropdown-item" href="{{ url('/operational/maintainence') }}">
                                 {{ __('messages.maintainance') }}</a>
-                            <a class="dropdown-item" href="{{ url('operational/productivity') }}"> {{ __('messages.productivity') }}</a>
+                            <a class="dropdown-item"
+                                href="{{ url('/operational/productivity') }}">{{ __('messages.productivity') }}</a>
                             {{-- <div class="dropdown-divider"></div> --}}
                             <a class="dropdown-item"
-                                href="{{ url('operational/security') }}">{{ __('messages.security') }}</a>
+                                href="{{ url('/operational/security') }}">{{ __('messages.security') }}</a>
                         </div>
                     </li>
                     <li class="nav-item dropdown">
@@ -77,9 +80,9 @@
                         </a>
                         <div class="dropdown-menu">
                             <a class="dropdown-item"
-                                href="{{ url('documents/forklifts') }}">{{ __('messages.forklifts') }}</a>
+                                href="{{ url('/documents/forklifts') }}">{{ __('messages.forklifts') }}</a>
                             <a class="dropdown-item"
-                                href="{{ url('documents/operator') }}">{{ __('messages.operator') }}</a>
+                                href="{{ url('/documents/operator') }}">{{ __('messages.operator') }}</a>
                         </div>
                     </li>
                     <li class="nav-item dropdown">
@@ -89,9 +92,9 @@
                         </a>
                         <div class="dropdown-menu">
                             <a class="dropdown-item"
-                                href="{{ url('scoring/forklifts') }}">{{ __('messages.forklifts') }}</a>
+                                href="{{ url('/scoring/forklifts') }}">{{ __('messages.forklifts') }}</a>
                             <a class="dropdown-item"
-                                href="{{ url('scoring/operator') }}">{{ __('messages.operator') }}</a>
+                                href="{{ url('/scoring/operator') }}">{{ __('messages.operator') }}</a>
                         </div>
                     </li>
                 </ul>
@@ -148,11 +151,13 @@
                     @endif
                 </ul>
                 <span>
-                    {{ __('messages.page_no', ['current' =>  $forklift->currentPage(), 'total' => $forklift->lastPage()]) }}
+                    {{ __('messages.page_no', ['current' => $forklift->currentPage(), 'total' => $forklift->lastPage()]) }}
                 </span>
             </div>
 
 
+            {{-- </li>
+          </ul> --}}
 
         </div>
         <!--end::Topbar-->

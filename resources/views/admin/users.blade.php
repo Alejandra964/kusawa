@@ -1,6 +1,8 @@
 @include('admin.includes.sidebar')
 @include('admin.includes.header')
+
 <!--begin::Content-->
+
 <div class="content d-flex flex-column flex-column-fluid" id="kt_content">
     <!--begin::Subheader-->
     <div class="subheader py-2 py-lg-4 subheader-solid" id="kt_subheader">
@@ -20,6 +22,57 @@
         </div>
     </div>
     <!--end::Subheader-->
+    <div class="sec-header mb-5">
+        <!--begin::Container-->
+        <div class="container-fluid row d-flex align-items-stretch justify-content-between p-5">
+            <!--begin::Header Menu Wrapper-->
+            <div class="col-md-9" id="kt_header_menu_wrapper">
+                <!--begin::Header Menu-->
+                <div id="kt_header_menu" class="d-flex h-100 align-items-center">
+                    <!--begin::Header Nav-->
+                    <ul class="nav align-items-center">
+    
+                        <li class="nav-item dropdown">
+                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#" role="button"
+                                aria-haspopup="true" aria-expanded="false">
+                                {{ __('messages.users') }}
+                            </a>
+                            <span class="mx-2 text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>{{ __('messages.user_managment') }}</span>
+
+                            <div class="dropdown-menu">
+                                <a class="dropdown-item " href="{{ url('admin/users') }}">
+                                    {{ __('messages.user_managment') }}</a>
+                                <a class="dropdown-item" href="{{ url('admin/operators') }}">
+                                    {{ __('messages.operator') }}</a>
+                                {{-- <a class="dropdown-item" href="{{ url('admin/operational/productivity') }}">{{__('messages.productivity')}}</a>
+                                <a class="dropdown-item "
+                                    href="{{ url('admin/operational/security') }}">{{ __('messages.security') }}</a> --}}
+                            </div>
+                        </li>
+                        <li class="nav-item ">
+                            <a class="nav-link" href="{{ url('admin/warehouses') }}" role="button" aria-haspopup="true">
+                                {{ __('messages.warehouse') }}
+                            </a>
+                            
+                        </li>
+                        <li class="nav-item ">
+                            <a class="nav-link" href="{{ url('admin/forklifts') }}" role="button"
+                                aria-haspopup="true">
+                                {{ __('messages.forklifts') }}
+                            </a>
+                        </li>
+                    </ul>
+                    <!--end::Header Nav-->
+                </div>
+                <!--end::Header Menu-->
+            </div>
+            <!--end::Header Menu Wrapper-->
+            <!--begin::Topbar-->
+            
+            <!--end::Topbar-->
+        </div>
+        <!--end::Container-->
+    </div>
     <!--begin::Entry-->
     <div class="d-flex flex-column-fluid">
         <!--begin::Container-->
@@ -522,7 +575,7 @@
         KTProfile.init();
     });
     $("#users_menu").addClass("menu-item-active");
-    $("#users_main_menu").addClass("menu-item-open");
+    $("#users_main_menu").addClass("menu-item-active");
     $("#users_sub_menu").attr('style', "");
 
     $(document).on('click', '.edit-user', function() {

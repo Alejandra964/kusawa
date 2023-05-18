@@ -55,13 +55,14 @@
                             role="button" aria-haspopup="true" aria-expanded="false">
                             {{ __('messages.operational') }}
                         </a>
+                        <span class="text-muted position-absolute" style="top:90%; left:15%"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>{{ __('messages.security') }}</span>
+
                         <div class="dropdown-menu">
                             <a class="dropdown-item " href="{{ url('operational/control') }}">
                                 {{ __('messages.control') }}</a>
                             <a class="dropdown-item" href="{{ url('operational/maintainence') }}">
                                 {{ __('messages.maintainance') }}</a>
-                            <a class="dropdown-item"
-                                href="{{ url('operational/productivity') }}">{{ __('messages.productivity') }}</a>
+                            <a class="dropdown-item" href="{{ url('operational/productivity') }}">{{ __('messages.productivity') }}</a>
                             {{-- <div class="dropdown-divider"></div> --}}
                             <a class="dropdown-item active"
                                 href="{{ url('operational/security') }}">{{ __('messages.security') }}</a>
@@ -103,52 +104,52 @@
             {{-- <ul class="navbar-nav ml-auto">
               <!-- Navbar Search -->
               <li class="nav-item"> --}}
-            <div class="pagination-links text-center">
-                <span>
+                <div class="pagination-links text-center">
+                    <span>
+                        {{ __('messages.showing_entries', ['from' => $forklift->firstItem(), 'to' => $forklift->lastItem(), 'total' => $forklift->total()]) }}
 
-                    {{ __('messages.showing_entries', ['from' => $forklift->firstItem(), 'to' => $forklift->lastItem(), 'total' => $forklift->total()]) }}
-
-                </span>
-                <ul class="pagination justify-content-center mt-3">
-                    {{-- Previous Page Link --}}
-                    @if ($forklift->onFirstPage())
-                        <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.previous')">
-                            <span class="page-link" aria-hidden="true">&lsaquo;</span>
-                        </li>
-                    @else
-                        <li class="page-item">
-                            <a class="page-link" href="{{ $forklift->previousPageUrl() }}" rel="prev"
-                                aria-label="@lang('pagination.previous')">&lsaquo;</a>
-                        </li>
-                    @endif
-
-                    {{-- Pagination Elements --}}
-                    @foreach ($forklift->getUrlRange(1, $forklift->lastPage()) as $page => $url)
-                        @if ($page == $forklift->currentPage())
-                            <li class="page-item active" aria-current="page"><span
-                                    class="page-link">{{ $page }}</span></li>
+                    </span>
+                    <ul class="pagination justify-content-center mt-3">
+                        {{-- Previous Page Link --}}
+                        @if ($forklift->onFirstPage())
+                            <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.previous')">
+                                <span class="page-link" aria-hidden="true">&lsaquo;</span>
+                            </li>
                         @else
-                            <li class="page-item"><a class="page-link"
-                                    href="{{ $url }}">{{ $page }}</a></li>
+                            <li class="page-item">
+                                <a class="page-link" href="{{ $forklift->previousPageUrl() }}" rel="prev"
+                                    aria-label="@lang('pagination.previous')">&lsaquo;</a>
+                            </li>
                         @endif
-                    @endforeach
+    
+                        {{-- Pagination Elements --}}
+                        @foreach ($forklift->getUrlRange(1, $forklift->lastPage()) as $page => $url)
+                            @if ($page == $forklift->currentPage())
+                                <li class="page-item active" aria-current="page"><span
+                                        class="page-link">{{ $page }}</span></li>
+                            @else
+                                <li class="page-item"><a class="page-link"
+                                        href="{{ $url }}">{{ $page }}</a></li>
+                            @endif
+                        @endforeach
+    
+                        {{-- Next Page Link --}}
+                        @if ($forklift->hasMorePages())
+                            <li class="page-item">
+                                <a class="page-link" href="{{ $forklift->nextPageUrl() }}" rel="next"
+                                    aria-label="@lang('pagination.next')">&rsaquo;</a>
+                            </li>
+                        @else
+                            <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.next')">
+                                <span class="page-link" aria-hidden="true">&rsaquo;</span>
+                            </li>
+                        @endif
+                    </ul>
+                    <span>
+                        {{ __('messages.page_no', ['current' =>  $forklift->currentPage(), 'total' => $forklift->lastPage()]) }}
+                    </span>
+                </div>
 
-                    {{-- Next Page Link --}}
-                    @if ($forklift->hasMorePages())
-                        <li class="page-item">
-                            <a class="page-link" href="{{ $forklift->nextPageUrl() }}" rel="next"
-                                aria-label="@lang('pagination.next')">&rsaquo;</a>
-                        </li>
-                    @else
-                        <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.next')">
-                            <span class="page-link" aria-hidden="true">&rsaquo;</span>
-                        </li>
-                    @endif
-                </ul>
-                <span>
-                    {{ __('messages.page_no', ['current' =>  $forklift->currentPage(), 'total' => $forklift->lastPage()]) }}
-                </span>
-            </div>
 
             {{-- </li>
           </ul> --}}
@@ -158,6 +159,7 @@
     </div>
     <!--end::Container-->
 </div>
+
 
 <div id="kt_app_content " class="app-content  flex-column-fluid pt-12">
     <!--begin::Content container-->

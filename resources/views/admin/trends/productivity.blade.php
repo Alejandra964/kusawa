@@ -30,6 +30,58 @@
         }
     </style>
 </head>
+<div class="sec-header mb-5">
+    <!--begin::Container-->
+    <div class="container-fluid row d-flex align-items-stretch justify-content-between p-5">
+        <!--begin::Header Menu Wrapper-->
+        <div class="col-md-9" id="kt_header_menu_wrapper">
+            <!--begin::Header Menu-->
+            <div id="kt_header_menu" class="d-flex h-100 align-items-center">
+                <!--begin::Header Nav-->
+                <ul class="nav align-items-center">
+                    {{-- text-white mx-2 bg-primary rounded-0 --}}
+                    <li class="nav-item ">
+                        <a class="nav-link" href="{{ url('admin/trends/checklists') }}" role="button" aria-haspopup="true">
+                            {{ __('messages.checklist') }}
+                        </a>
+                        
+                    </li>
+                    <li class="nav-item ">
+                        <a class="nav-link" href="{{ url('admin/trends/control') }}" role="button"
+                            aria-haspopup="true">
+                            {{ __('messages.control') }}
+                        </a>
+                    </li>
+                    <li class="nav-item ">
+                        <a class="nav-link" href="{{ url('admin/trends/maintenance') }}" role="button"
+                            aria-haspopup="true">
+                            {{ __('messages.maintainance') }}
+                        </a>
+                    </li>
+                    <li class="nav-item ">
+                        <a class="nav-link text-white mx-2 bg-primary rounded-0" href="{{ url('admin/trends/productivity') }}" role="button"
+                            aria-haspopup="true">
+                            {{ __('messages.productivity') }}
+                        </a>
+                    </li>
+                    <li class="nav-item ">
+                        <a class="nav-link" href="{{ url('admin/trends/security') }}" role="button"
+                            aria-haspopup="true">
+                            {{ __('messages.security') }}
+                        </a>
+                    </li>
+                </ul>
+                <!--end::Header Nav-->
+            </div>
+            <!--end::Header Menu-->
+        </div>
+        <!--end::Header Menu Wrapper-->
+        <!--begin::Topbar-->
+        
+        <!--end::Topbar-->
+    </div>
+    <!--end::Container-->
+</div>
 <div id="kt_app_content " class="app-content  flex-column-fluid pt-12">
     <div id="kt_app_content_container" class="app-container  container-xxl ">
         <div class="row gy-5 g-xl-10">
@@ -124,7 +176,7 @@
 
 
     
-    $("#trends_main_menu").addClass("menu-item-open");
+    $("#trends_main_menu").addClass("menu-item-active");
     $("#trends_sub_menu").attr('style',"");
     $("#trends_productivity_menu").addClass("menu-item-active");
 

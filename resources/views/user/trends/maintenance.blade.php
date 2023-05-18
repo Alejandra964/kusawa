@@ -126,7 +126,7 @@
 
 
 
-    $("#trends_main_menu").addClass("menu-item-open");
+    $("#trends_main_menu").addClass("menu-item-active");
     $("#trends_sub_menu").attr('style',"");
     $("#trends_maintenance_menu").addClass("menu-item-active");
 

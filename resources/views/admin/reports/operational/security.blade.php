@@ -55,6 +55,8 @@
                             role="button" aria-haspopup="true" aria-expanded="false">
                             {{ __('messages.operational') }}
                         </a>
+                        <span class="text-muted position-absolute" style="top:90%; left:15%"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>{{ __('messages.security') }}</span>
+
                         <div class="dropdown-menu">
                             <a class="dropdown-item " href="{{ url('admin/operational/control') }}">
                                 {{ __('messages.control') }}</a>
