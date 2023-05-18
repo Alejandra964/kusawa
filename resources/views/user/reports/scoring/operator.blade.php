@@ -67,8 +67,8 @@
                         </div>
                     </li>
                     <li class="nav-item dropdown">
-                        <a class="nav-link h-100 dropdown-toggle " data-toggle="dropdown" href="#" role="button"
-                            aria-haspopup="true" aria-expanded="false">
+                        <a class="nav-link h-100 dropdown-toggle " data-toggle="dropdown" href="#"
+                            role="button" aria-haspopup="true" aria-expanded="false">
                             {{ __('messages.documents') }}
                         </a>
                         <div class="dropdown-menu">
@@ -83,10 +83,12 @@
                             aria-haspopup="true" aria-expanded="false">
                             {{ __('messages.scoring') }}
                         </a>
+                        <span class=" position-absolute text-muted" style="top:90%; left:15%"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>{{ __('messages.operator') }}</span>
+
                         <div class="dropdown-menu ">
                             <a class="dropdown-item"
                                 href="{{ url('scoring/forklifts') }}">{{ __('messages.forklifts') }}</a>
-                            <a class="dropdown-item active"
+                            <a class="dropdown-item active" 
                                 href="{{ url('scoring/operator') }}">{{ __('messages.operator') }}</a>
                         </div>
                     </li>
@@ -102,53 +104,51 @@
             {{-- <ul class="navbar-nav ml-auto">
               <!-- Navbar Search -->
               <li class="nav-item"> --}}
-            <div class="pagination-links text-center">
-                <span>
-                    {{ __('messages.showing_entries', ['from' => $operator->firstItem(), 'to' => $operator->lastItem(), 'total' => $operator->total()]) }}
+                <div class="pagination-links text-center">
+                    <span>
+                        {{ __('messages.showing_entries', ['from' => $operator->firstItem(), 'to' => $operator->lastItem(), 'total' => $operator->total()]) }}
 
-                </span>
-                <ul class="pagination justify-content-center mt-3">
-                    {{-- Previous Page Link --}}
-                    @if ($operator->onFirstPage())
-                        <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.previous')">
-                            <span class="page-link" aria-hidden="true">&lsaquo;</span>
-                        </li>
-                    @else
-                        <li class="page-item">
-                            <a class="page-link" href="{{ $operator->previousPageUrl() }}" rel="prev"
-                                aria-label="@lang('pagination.previous')">&lsaquo;</a>
-                        </li>
-                    @endif
-
-                    {{-- Pagination Elements --}}
-                    @foreach ($operator->getUrlRange(1, $operator->lastPage()) as $page => $url)
-                        @if ($page == $operator->currentPage())
-                            <li class="page-item active" aria-current="page"><span
-                                    class="page-link">{{ $page }}</span></li>
+                    </span>
+                    <ul class="pagination justify-content-center mt-3">
+                        {{-- Previous Page Link --}}
+                        @if ($operator->onFirstPage())
+                            <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.previous')">
+                                <span class="page-link" aria-hidden="true">&lsaquo;</span>
+                            </li>
                         @else
-                            <li class="page-item"><a class="page-link"
-                                    href="{{ $url }}">{{ $page }}</a></li>
+                            <li class="page-item">
+                                <a class="page-link" href="{{ $operator->previousPageUrl() }}" rel="prev"
+                                    aria-label="@lang('pagination.previous')">&lsaquo;</a>
+                            </li>
                         @endif
-                    @endforeach
-
-                    {{-- Next Page Link --}}
-                    @if ($operator->hasMorePages())
-                        <li class="page-item">
-                            <a class="page-link" href="{{ $operator->nextPageUrl() }}" rel="next"
-                                aria-label="@lang('pagination.next')">&rsaquo;</a>
-                        </li>
-                    @else
-                        <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.next')">
-                            <span class="page-link" aria-hidden="true">&rsaquo;</span>
-                        </li>
-                    @endif
-                </ul>
-                <span>
-                    {{ __('messages.page_no', ['current' =>  $operator->currentPage(), 'total' => $operator->lastPage()]) }}
-
-                </span>
-            </div>
-
+    
+                        {{-- Pagination Elements --}}
+                        @foreach ($operator->getUrlRange(1, $operator->lastPage()) as $page => $url)
+                            @if ($page == $operator->currentPage())
+                                <li class="page-item active" aria-current="page"><span
+                                        class="page-link">{{ $page }}</span></li>
+                            @else
+                                <li class="page-item"><a class="page-link"
+                                        href="{{ $url }}">{{ $page }}</a></li>
+                            @endif
+                        @endforeach
+    
+                        {{-- Next Page Link --}}
+                        @if ($operator->hasMorePages())
+                            <li class="page-item">
+                                <a class="page-link" href="{{ $operator->nextPageUrl() }}" rel="next"
+                                    aria-label="@lang('pagination.next')">&rsaquo;</a>
+                            </li>
+                        @else
+                            <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.next')">
+                                <span class="page-link" aria-hidden="true">&rsaquo;</span>
+                            </li>
+                        @endif
+                    </ul>
+                    <span>
+                        {{ __('messages.page_no', ['current' =>  $operator->currentPage(), 'total' => $operator->lastPage()]) }}
+                    </span>
+                </div>  
 
             {{-- </li>
           </ul> --}}

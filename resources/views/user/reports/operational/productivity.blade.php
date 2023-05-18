@@ -54,6 +54,8 @@
                             role="button" aria-haspopup="true" aria-expanded="false">
                             {{ __('messages.operational') }}
                         </a>
+                        <span class="text-muted position-absolute" style="top:90%; left:15%"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>{{ __('messages.productivity') }}</span>
+
                         <div class="dropdown-menu">
                             <a class="dropdown-item " href="{{ url('operational/control') }}">
                                 {{ __('messages.control') }}</a>
@@ -62,6 +64,7 @@
                             <a class="dropdown-item active"
                                 href="{{ url('operational/productivity') }}">{{ __('messages.productivity') }}</a>
                             {{-- <div class="dropdown-divider"></div> --}}
+
                             <a class="dropdown-item"
                                 href="{{ url('operational/security') }}">{{ __('messages.security') }}</a>
                         </div>
@@ -147,7 +150,6 @@
                     {{ __('messages.page_no', ['current' =>  $forklift->currentPage(), 'total' => $forklift->lastPage()]) }}
                 </span>
             </div>
-
 
             {{-- </li>
           </ul> --}}
@@ -336,7 +338,7 @@
                                     <span id="odometer"> 0</span></span>
                             </div>
                             <div class="col-lg-4 three-tabs spanflx p-0 ">
-                                <p class="fw-600">March</p>
+                                <p class="fw-600">{{ __('messages.march') }}</p>
                                 <span class="text-muted justify-content-start">
                                     <span id="odometer"> 0</span></span>
                             </div>

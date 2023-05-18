@@ -58,7 +58,7 @@
                                 {{ __('messages.control') }}</a>
                             <a class="dropdown-item " href="{{ url('operational/maintainence') }}">
                                 {{ __('messages.maintainance') }}</a>
-                            <a class="dropdown-item" href="{{ url('operational/productivity') }}">{{ __('messages.producitvity') }}</a>
+                            <a class="dropdown-item" href="{{ url('operational/productivity') }}">{{ __('messages.productivity') }}</a>
                             {{-- <div class="dropdown-divider"></div> --}}
                             <a class="dropdown-item"
                                 href="{{ url('operational/security') }}">{{ __('messages.security') }}</a>
@@ -77,10 +77,12 @@
                         </div>
                     </li>
                     <li class="nav-item dropdown">
-                        <a class="nav-link h-100 dropdown-toggle active" data-toggle="dropdown" href="#"
-                            role="button" aria-haspopup="true" aria-expanded="false">
+                        <a class="nav-link h-100 dropdown-toggle active" data-toggle="dropdown" href="#" role="button"
+                            aria-haspopup="true" aria-expanded="false">
                             {{ __('messages.scoring') }}
                         </a>
+                        <span class=" position-absolute text-muted" style="top:90%; left:15%"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>{{ __('messages.forklifts') }}</span>
+
                         <div class="dropdown-menu">
                             <a class="dropdown-item active"
                                 href="{{ url('scoring/forklifts') }}">{{ __('messages.forklifts') }}</a>
@@ -145,6 +147,7 @@
                         {{ __('messages.page_no', ['current' =>  $forklift->currentPage(), 'total' => $forklift->lastPage()]) }}
                     </span>
                 </div>
+
 
             {{-- </li>
           </ul> --}}

@@ -53,11 +53,14 @@
                             aria-haspopup="true" aria-expanded="false">
                             {{ __('messages.operational') }}
                         </a>
+                        <span class="text-muted position-absolute" style="top:90%; left:15%"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>{{ __('messages.maintainance') }}</span>
+
                         <div class="dropdown-menu">
                             <a class="dropdown-item " href="{{ url('admin/operational/control') }}">
                                 {{ __('messages.control') }}</a>
                             <a class="dropdown-item active" href="{{ url('admin/operational/maintainence') }}">
                                 {{ __('messages.maintainance') }}</a>
+
                             <a class="dropdown-item" href="{{ url('admin/operational/productivity') }}">{{ __('messages.productivity') }}</a>
                             {{-- <div class="dropdown-divider"></div> --}}
                             <a class="dropdown-item"
@@ -342,7 +345,7 @@
                         <div id="kt_card_widget_13_chart" class="row p-6">
                             <div class="col-md-6 text-center" style="border-right: 3px solid #b7b6b6;">
                                 <div class="col-lg-12 three-tabs spanflx p-0 ">
-                                    <p class="fw-600">{{__('messages.preventive_maintenance')}}</p>
+                                    <p class="fw-600">{{__('messages.register_maintenance')}}</p>
                                     <span class="text-muted justify-content-center">
                                         <span id="preventive_maintenance"> 0</span></span>
                                 </div>
