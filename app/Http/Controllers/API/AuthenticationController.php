@@ -117,6 +117,7 @@ class AuthenticationController extends Controller
             $data = new stdClass();
             $data->make = $forklift->make;
             $data->model = $forklift->model;
+            $data->electric = $forklift->electric;
             $data->reg_date = $forklift->reg_date;
             $data->reg_no = $forklift->reg_no;
             $data->warehouse = $forklift->warehouse->name;
