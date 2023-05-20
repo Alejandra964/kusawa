@@ -311,6 +311,8 @@ return [
     'select_type' => 'Seleccione tipo',
     'edit_maintenance' => 'Editar mantenimiento',
 
+    'electric' => 'Eléctrico',
+    'internal_combustion' => 'Combustión interna',
 
 
 
