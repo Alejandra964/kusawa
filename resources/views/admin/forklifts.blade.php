@@ -193,7 +193,14 @@
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.model') }}:</label>
-                            <input type="model" name="model" class="form-control form-control-solid" required />
+                            <input type="text" name="model" class="form-control form-control-solid" required />
+                        </div>
+                        <div class="form-group">
+                            <label>{{ __('messages.type') }}:</label>
+                            <select name="electric" class="form-control form-control-solid" >
+                                <option value="0">{{ __('messages.internal_combustion') }}</option>
+                                <option value="1" selected>{{ __('messages.electric') }}</option>
+                            </select>
                         </div>
 
                         <div class="form-group">
@@ -379,6 +386,14 @@
                             <label>{{ __('messages.model') }}</label>
                             <input type="model" name="model" id="model"
                                 class="form-control form-control-solid" required />
+                        </div>
+
+                        <div class="form-group">
+                            <label>{{ __('messages.type') }}:</label>
+                            <select name="electric" id="forklift_type" class="form-control form-control-solid">
+                                <option value="0">{{ __('messages.internal_combustion') }}</option>
+                                <option value="1" selected>{{ __('messages.electric') }}</option>
+                            </select>
                         </div>
 
                         <div class="form-group">
@@ -931,6 +946,7 @@
 
                 $("#make").val(data['forklift'].make)
                 $("#model").val(data['forklift'].model)
+                $("#forklift_type").val(data['forklift'].electric)
                 $("#city").val(data['forklift'].city)
                 $("#serie").val(data['forklift'].serie)
                 $("#b_sisa").val(data['forklift'].b_sisa)
@@ -1136,6 +1152,16 @@
             }, {
                 data: 'model',
                 title: '{{ __('messages.model') }}'
+            }, {
+                data: 'electric',
+                title: '{{ __('messages.type') }}',
+                render:function(data,type,row){
+                    if(data == 1){
+                        return "{{ __('messages.electric') }}"
+                    }else{
+                        return "{{ __('messages.internal_combustion') }}"
+                    }
+                }
             }, {
                 data: 'serie',
                 title: 'SERIE'

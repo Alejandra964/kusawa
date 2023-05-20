@@ -83,6 +83,7 @@ class ForkliftController extends Controller
         $forklift = new Forklift();
         $forklift->make = $request->make;
         $forklift->model = $request->model;
+        $forklift->electric = $request->electric;
         $forklift->reg_date = $request->reg_date;
         $forklift->device_id = $request->device_id;
         $forklift->warehouse_id = $request->warehouse_id;
@@ -218,11 +219,12 @@ class ForkliftController extends Controller
                     }
                 }
             }
+            $forklift->operator_id = implode(',', $newOperatorIds);
         }
 
-        $forklift->operator_id = implode(',', $newOperatorIds);
         $forklift->make = $request->make;
         $forklift->model = $request->model;
+        $forklift->electric = $request->electric;
         $forklift->reg_date = $request->reg_date;
         $forklift->device_id = $request->device_id;
         $forklift->warehouse_id = $request->warehouse_id;
