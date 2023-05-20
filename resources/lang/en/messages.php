@@ -302,6 +302,8 @@ return [
     'description' => 'Description',
     'select_type' => 'Select Type',
     'edit_maintenance' => 'Edit Maintenance',
+    'electric' => 'Electric',
+    'internal_combustion' => 'Internal Combustion',
 
 
 
