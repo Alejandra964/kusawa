@@ -23,10 +23,10 @@ class ValidationRules
     public function inspectionValidationRules(): array
     {
         return [
-            'radiator_level' => 'required|string|max:255',
-            'radiator_level_remark' => 'nullable|string|max:255',
-            'engine_oil' => 'required|string|max:255',
-            'engine_oil_remark' => 'nullable|string|max:255',
+            // 'radiator_level' => 'required|string|max:255',
+            // 'radiator_level_remark' => 'nullable|string|max:255',
+            // 'engine_oil' => 'required|string|max:255',
+            // 'engine_oil_remark' => 'nullable|string|max:255',
             'hydraulic_oil' => 'required|string|max:255',
             'hydraulic_oil_remark' => 'nullable|string|max:255',
             'brake_fluid' => 'required|string|max:255',
