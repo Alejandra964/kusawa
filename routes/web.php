@@ -45,6 +45,7 @@ Route::get('/admindash', function () {
 //   return view('user.usertables');
 // });
 
+Route::get('change/language', [AdminDashboardController::class, 'lang_change']);
 
 Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::get('dashboard', [AdminDashboardController::class, 'index']);

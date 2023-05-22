@@ -145,30 +145,33 @@
 
                         </div>
                         <div class="mb-2 col-md-6">
+                            <h3>Geofence Exit Alarms</h3>
                             <div class="row">
-                                <div class="mb-2 col-md-12">
-                                    <p class="fs-4 bold-20">Geofence Exit Alarms</p>
+                                <div class="mb-2 col-md-6">
+                                    {{-- <p class="fs-4 bold-20"></p> --}}
                                     <h2 class="p-5 " style="color: orange;" id="geofence_count"> 0</h2>
                                 </div>
-                                <div class="mb-2 col-md-12">
-                                    <p class="fs-4 bold-20">Geofence Locations</p>
+                                <div class="mb-2 col-md-6">
+                                    {{-- <p class="fs-4 bold-20"> </p> --}}
                                     {{-- <h2 class="p-5 " style="color: red;"> 0</h2> --}}
                                     <button class="btn  show-locations" style="background: orange"
-                                        type="geofence">Show</button>
+                                        type="geofence">Locations</button>
                                 </div>
                             </div>
 
                         </div>
                         <div class="mb-2 col-md-6">
+                            <h3>Impacts</h3>
                             <div class="row">
-                                <div class="mb-2 col-md-12">
-                                    <p class="fs-4 bold-20">Impacts</p>
-                                    <h2 class="p-5 " style="color: red;" id="impacts_count"> 0</h2>
+                                <div class="mb-2 col-md-6">
+                                    {{-- <p class="fs-4 bold-20">Location of Impacts</p> --}}
+                                    <h2 class="p-5 " style="color: red;"> 0</h2>
+
                                 </div>
-                                <div class="mb-2 col-md-12">
-                                    <p class="fs-4 bold-20">Location of Impacts</p>
+                                <div class="mb-2 col-md-6">
+                                    {{-- <p class="fs-4 bold-20"> </p> --}}
                                     {{-- <h2 class="p-5 " style="color: red;"> 0</h2> --}}
-                                    <button class="btn btn-danger show-locations" type="impacts">Show</button>
+                                    <button class="btn btn-danger show-locations" type="impacts">Locations</button>
 
                                 </div>
                             </div>

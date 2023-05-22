@@ -77,7 +77,8 @@
                 <!--end:Divider-->
 
                 <!--begin:Content-->
-                <div class="d-flex w-100 flex-center p-15 position-relative overflow-hidden">
+                <div class="d-flex w-100  flex-center p-15 position-relative overflow-hidden">
+                   
                     <div class="login-wrapper">
                         <!--begin:Sign In Form-->
                         <div class="login-signin">
@@ -161,6 +162,12 @@
                             </form>
                         </div>
                         <!--end:Forgot Password Form-->
+                    </div>
+                     <div style="    right: 50px;top: 50px;position: absolute;">
+                        <select class="form-control Langchange" id="Langchange" style="width: 119px; margin-top: 16px; margin-right: 18px;" onchange="test(this);">
+                            <option value="en" {{ session()->get('locale') == 'en' ? 'selected' : '' }}>English</option>
+                            <option value="sp" {{ session()->get('locale') == 'sp' ? 'selected' : '' }}>Spanish</option>                    
+                        </select>
                     </div>
                 </div>
                 <!--end:Content-->
@@ -247,3 +254,13 @@
 <!--end::Body-->
 
 </html>
+
+
+<script type="text/javascript">
+    var url = "{{ url('change/language') }}";
+
+    window.test = function(e) {
+        console.log(url + "?lang=" + e.value);
+        window.location.href = url + "?lang=" + e.value;
+    }
+</script>

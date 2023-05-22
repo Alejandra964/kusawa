@@ -185,7 +185,7 @@ class ReportsController extends Controller
         // $current_date = date('Y-m-d', strtotime('now'));
         // $from = $current_date . 'T00:00:00Z';
         // $to = $current_date . 'T23:59:59Z';
-        $data =  $this->TcDeviceService->maintenanceAlarms($device_ids);
+        $data =  $this->TcDeviceService->maintenanceAlarmsCount($device_ids);
 
         // dd($data);
         foreach ($response as $key => $value) {
@@ -217,10 +217,10 @@ class ReportsController extends Controller
         $to_date = date('Y-m-d', strtotime($request->to));
         $from = $from_date . 'T00:00:00Z';
         $to = $to_date . 'T23:59:59Z';
-        $data =  $this->TcDeviceService->alarms("deviceId=" . $request->deviceId, $from, $to);
+        $data =  $this->TcDeviceService->maintenanceAlarms("deviceId=" . $request->deviceId, $from, $to);
 
-        $data[0]['maintenance'] = Maintenance::where('preventive', 1)->where('status', 1)->where('maintenance_at', '>=', $from_date)->where('maintenance_at', '<=', $to_date)->count();
         // dd($data);
+        $data['maintenance'] = Maintenance::where('preventive', 1)->where('status', 1)->where('maintenance_at', '>=', $from_date)->where('maintenance_at', '<=', $to_date)->count();
 
         return $data;
     }
@@ -364,29 +364,110 @@ class ReportsController extends Controller
                         $response[$key]->accelerations  = $val['harshAcceleration'];
                         // dd($response);
                     }
-                }else{
+                } else {
                     $response[$key]->braking  = 0;
                     $response[$key]->impacts  = 0;
                     $response[$key]->accelerations  = 0;
-
                 }
             }
         }
 
         // dd($response);   
-        // }
         return view('user.reports.operational.security', compact('response', 'forklift'));
     }
 
     public function getChecklists(Request $request)
     {
         // dd($request->all());
-        $data = 0;
-        if ($request->operatorId == 0) {
-            return $data;
-        }
+        // $data = 0;
+        // if ($request->operatorId == 0) {
+        //     return $data;
+        // }
 
-        $data = ForkliftInspection::where('forklift_id', $request->forkId)->where('operator_id', $request->operatorId)->count();
+        $from = date('y-m-d H:i:s', strtotime($request->from));
+        $to = date('y-m-d H:i:s', strtotime($request->to));
+
+        // dd($to);
+        // die();
+        $data['good'] = ForkliftInspection::where('forklift_id', $request->forkId)
+            ->where('created_at', '>', $from)
+            ->where('created_at', '<', $to)
+            ->select(
+                'radiator_level',
+                'engine_oil',
+                'hydraulic_oil',
+                'brake_fluid',
+                'battery_electrolyte',
+                'fuel',
+                'Leaks',
+                'mast_chains',
+                'hydraulic_drive',
+                'hydraulic_hoses',
+                'mirrors',
+                'pedals',
+                'tires',
+                'forks',
+                'retro_horn',
+                'flasher_beacon'
+            )
+            ->get()
+            ->reduce(function ($carry, $item) {
+                $goodPartsCount = 0;
+                $parts = [
+                    'radiator_level', 'engine_oil', 'hydraulic_oil', 'brake_fluid',
+                    'battery_electrolyte', 'fuel', 'Leaks', 'mast_chains',
+                    'hydraulic_drive', 'hydraulic_hoses', 'mirrors', 'pedals',
+                    'tires', 'forks', 'retro_horn', 'flasher_beacon'
+                ];
+
+                foreach ($parts as $part) {
+                    if ($item->{$part} === 'Good') {
+                        $goodPartsCount++;
+                    }
+                }
+
+                return $carry + $goodPartsCount;
+            }, 0);
+        $data['bad'] = ForkliftInspection::where('forklift_id', $request->forkId)
+            ->where('created_at', '>', $from)
+            ->where('created_at', '<', $to)
+            ->select(
+                'radiator_level',
+                'engine_oil',
+                'hydraulic_oil',
+                'brake_fluid',
+                'battery_electrolyte',
+                'fuel',
+                'Leaks',
+                'mast_chains',
+                'hydraulic_drive',
+                'hydraulic_hoses',
+                'mirrors',
+                'pedals',
+                'tires',
+                'forks',
+                'retro_horn',
+                'flasher_beacon'
+            )
+            ->get()
+            ->reduce(function ($carry, $item) {
+                $badPartsCount = 0;
+                $parts = [
+                    'radiator_level', 'engine_oil', 'hydraulic_oil', 'brake_fluid',
+                    'battery_electrolyte', 'fuel', 'Leaks', 'mast_chains',
+                    'hydraulic_drive', 'hydraulic_hoses', 'mirrors', 'pedals',
+                    'tires', 'forks', 'retro_horn', 'flasher_beacon'
+                ];
+
+                foreach ($parts as $part) {
+                    if ($item->{$part} === 'Bad') {
+                        $badPartsCount++;
+                    }
+                }
+
+                return $carry + $badPartsCount;
+            }, 0);
+        // dd($data);
         return $data;
     }
     public function forklift(Request $request)
@@ -445,12 +526,12 @@ class ReportsController extends Controller
         foreach ($response as $key => $value) {
             foreach ($data as $val) {
                 if ($value->position != null) {
-                if ($value->position->deviceId == $val['deviceId']) {
-                    $response[$key]->braking  = $val['hardBreaking'];
-                    $response[$key]->impacts  = $val['impacts'];
-                    $response[$key]->accelerations  = $val['harshAcceleration'];
-                }
-                }else{
+                    if ($value->position->deviceId == $val['deviceId']) {
+                        $response[$key]->braking  = $val['hardBreaking'];
+                        $response[$key]->impacts  = $val['impacts'];
+                        $response[$key]->accelerations  = $val['harshAcceleration'];
+                    }
+                } else {
                     $response[$key]->braking  = 0;
                     $response[$key]->impacts  = 0;
                     $response[$key]->accelerations  = 0;

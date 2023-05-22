@@ -38,7 +38,7 @@
                             <span class="mx-2 text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>{{ __('messages.user_managment') }}</span>
 
                             <div class="dropdown-menu">
-                                <a class="dropdown-item " href="{{ url('users') }}">
+                                <a class="dropdown-item active" href="{{ url('users') }}">
                                     {{ __('messages.user_managment') }}</a>
                                 <a class="dropdown-item" href="{{ url('operators') }}">
                                     {{ __('messages.operator') }}</a>
@@ -535,9 +535,7 @@
     $(document).ready(function() {
         KTProfile.init();
     });
-    $("#users_menu").addClass("menu-item-active");
     $("#users_main_menu").addClass("menu-item-active");
-    $("#users_sub_menu").attr('style', "");
 
     $(document).on('click', '.edit-user', function() {
         let user = $(this).attr('user_id');

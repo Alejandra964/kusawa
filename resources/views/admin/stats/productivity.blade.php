@@ -28,6 +28,41 @@
                 transform: rotate(360deg);
             }
         }
+
+        .progress {
+            position: relative;
+            margin: 4px;
+            height: 220px;
+            width: 320px;
+            background: :none;
+            float: left;
+            text-align: center;
+        }
+
+
+        .barOverflow {
+            /* Wraps the rotating .bar */
+            position: relative;
+            width: 280px;
+            height: 140px;
+            margin-bottom: -14px;
+            overflow: hidden;
+
+        }
+
+        .bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            box-sizing: border-box;
+            border: 10px solid #ccc;
+            border-bottom-color: #0bf;
+            border-right-color: #0bf;
+            transform: rotate(45deg);
+        }
     </style>
 </head>
 <div class="sec-header mb-5">
@@ -41,14 +76,14 @@
                 <ul class="nav align-items-center">
                     {{-- text-white mx-2 bg-primary rounded-0 --}}
                     <li class="nav-item ">
-                        <a class="nav-link" href="{{ url('admin/stats/checklists') }}" role="button" aria-haspopup="true">
+                        <a class="nav-link" href="{{ url('admin/stats/checklists') }}" role="button"
+                            aria-haspopup="true">
                             {{ __('messages.checklist') }}
                         </a>
-                        
+
                     </li>
                     <li class="nav-item ">
-                        <a class="nav-link" href="{{ url('admin/stats/control') }}" role="button"
-                            aria-haspopup="true">
+                        <a class="nav-link" href="{{ url('admin/stats/control') }}" role="button" aria-haspopup="true">
                             {{ __('messages.control') }}
                         </a>
                     </li>
@@ -59,8 +94,8 @@
                         </a>
                     </li>
                     <li class="nav-item ">
-                        <a class="nav-link text-white mx-2 bg-primary rounded-0" href="{{ url('admin/stats/productivity') }}" role="button"
-                            aria-haspopup="true">
+                        <a class="nav-link text-white mx-2 bg-primary rounded-0"
+                            href="{{ url('admin/stats/productivity') }}" role="button" aria-haspopup="true">
                             {{ __('messages.productivity') }}
                         </a>
                     </li>
@@ -77,7 +112,7 @@
         </div>
         <!--end::Header Menu Wrapper-->
         <!--begin::Topbar-->
-        
+
         <!--end::Topbar-->
     </div>
     <!--end::Container-->
@@ -98,41 +133,116 @@
                             <p class="fs-4 bold-20">Fleet Utilization</p>
 
                             <div class="py-5 text-center">
-                                <canvas id="fleet_utilization" width="200" height="200"></canvas>
+                                {{-- <canvas id="fleet_utilization" width="200" height="200"></canvas> --}}
+                                <div class=" py-5" id="progress_one"
+                                    style="position: relative; margin: 4px; height: 160px; background: none; width: 320px; background: none; float: left; text-align: center;">
+                                    <div class="barOverflow"
+                                        style="position: relative; width: 280px; height: 140px; margin-bottom: -14px; overflow: hidden;">
+                                        <div class="bar"
+                                            style="position: absolute; top: 0; left: 0; width: 280px; height: 280px; border-radius: 50%; box-sizing: border-box; border: 10px solid #ccc; border-bottom-color: #0bf; border-right-color: #0bf; transform: rotate(45deg);">
+                                        </div>
+                                    </div>
+                                    <span
+                                        style="font-size: 25px; position: absolute; top: 80%; left: 45%; transform: translate(-50%, -50%);"><span
+                                            id="heading_one">0</span><span>%</span></span>
+                                </div>
+
+
                             </div>
                         </div>
                         <div class="mb-2 col-md-4">
                             <p class="fs-4 bold-20">Fleet Inactivity</p>
                             <div class="py-5 text-center">
-                                <canvas id="fleet_inactivity" width="200" height="200"></canvas>
+                                {{-- <canvas id="fleet_inactivity" width="200" height="200"></canvas> --}}
+                                <div class=" py-5" id="progress_two"
+                                    style="position: relative; margin: 4px; height: 160px; background: none; width: 320px; background: none; float: left; text-align: center;">
+                                    <div class="barOverflow"
+                                        style="position: relative; width: 280px; height: 140px; margin-bottom: -14px; overflow: hidden;">
+                                        <div class="bar"
+                                            style="position: absolute; top: 0; left: 0; width: 280px; height: 280px; border-radius: 50%; box-sizing: border-box; border: 10px solid #ccc; border-bottom-color: #0bf; border-right-color: #0bf; transform: rotate(45deg);">
+                                        </div>
+                                    </div>
+                                    <span
+                                        style="font-size: 25px; position: absolute; top: 80%; left: 45%; transform: translate(-50%, -50%);"><span
+                                            id="heading_two">0</span><span>%</span></span>
+                                </div>
                             </div>
                         </div>
                         <div class="mb-2 col-md-4">
                             <p class="fs-4 bold-20">Gross Fleet Utilization</p>
 
                             <div class="py-5 text-center">
-                                <canvas id="gross_utilization" width="200" height="200"></canvas>
+                                {{-- <canvas id="gross_utilization" width="200" height="200"></canvas> --}}
+                                <div class=" py-5" id="progress_three"
+                                    style="position: relative; margin: 4px; height: 160px; background: none; width: 320px; background: none; float: left; text-align: center;">
+                                    <div class="barOverflow"
+                                        style="position: relative; width: 280px; height: 140px; margin-bottom: -14px; overflow: hidden;">
+                                        <div class="bar"
+                                            style="position: absolute; top: 0; left: 0; width: 280px; height: 280px; border-radius: 50%; box-sizing: border-box; border: 10px solid #ccc; border-bottom-color: #0bf; border-right-color: #0bf; transform: rotate(45deg);">
+                                        </div>
+                                    </div>
+                                    <span
+                                        style="font-size: 25px; position: absolute; top: 80%; left: 45%; transform: translate(-50%, -50%);"><span
+                                            id="heading_three">0</span><span>%</span></span>
+                                </div>
                             </div>
                         </div>
                         <div class="mb-2 col-md-4">
                             <p class="fs-4 bold-20">Ignition Productivity</p>
 
                             <div class="py-5 text-center">
-                                <canvas id="ignition_productivity" width="200" height="200"></canvas>
+                                {{-- <canvas id="ignition_productivity" width="200" height="200"></canvas> --}}
+                                <div class=" py-5" id="progress_four"
+                                    style="position: relative; margin: 4px; height: 160px; background: none; width: 320px; background: none; float: left; text-align: center;">
+                                    <div class="barOverflow"
+                                        style="position: relative; width: 280px; height: 140px; margin-bottom: -14px; overflow: hidden;">
+                                        <div class="bar"
+                                            style="position: absolute; top: 0; left: 0; width: 280px; height: 280px; border-radius: 50%; box-sizing: border-box; border: 10px solid #ccc; border-bottom-color: #0bf; border-right-color: #0bf; transform: rotate(45deg);">
+                                        </div>
+                                    </div>
+                                    <span
+                                        style="font-size: 25px; position: absolute; top: 80%; left: 45%; transform: translate(-50%, -50%);"><span
+                                            id="heading_four">0</span><span>%</span></span>
+                                </div>
                             </div>
                         </div>
                         <div class="mb-2 col-md-4">
                             <p class="fs-4 bold-20">Driving Productivity</p>
 
                             <div class="py-5 text-center">
-                                <canvas id="driving_productivity" width="200" height="200"></canvas>
+                                {{-- <canvas id="driving_productivity" width="200" height="200"></canvas> --}}
+                                <div class=" py-5" id="progress_five"
+                                    style="position: relative; margin: 4px; height: 160px; background: none; width: 320px; background: none; float: left; text-align: center;">
+                                    <div class="barOverflow"
+                                        style="position: relative; width: 280px; height: 140px; margin-bottom: -14px; overflow: hidden;">
+                                        <div class="bar"
+                                            style="position: absolute; top: 0; left: 0; width: 280px; height: 280px; border-radius: 50%; box-sizing: border-box; border: 10px solid #ccc; border-bottom-color: #0bf; border-right-color: #0bf; transform: rotate(45deg);">
+                                        </div>
+                                    </div>
+                                    <span
+                                        style="font-size: 25px; position: absolute; top: 80%; left: 45%; transform: translate(-50%, -50%);"><span
+                                            id="heading_five">0</span><span>%</span></span>
+
+                                </div>
                             </div>
                         </div>
                         <div class="mb-2 col-md-4">
                             <p class="fs-4 bold-20">Idling</p>
 
                             <div class="py-5 text-center">
-                                <canvas id="idling" width="200" height="200"></canvas>
+                                {{-- <canvas id="idling" width="200" height="200"></canvas> --}}
+                                <div class=" py-5" id="progress_six"
+                                    style="position: relative; margin: 4px; height: 160px; background: none; width: 320px; background: none; float: left; text-align: center;">
+                                    <div class="barOverflow"
+                                        style="position: relative; width: 280px; height: 140px; margin-bottom: -14px; overflow: hidden;">
+                                        <div class="bar"
+                                            style="position: absolute; top: 0; left: 0; width: 280px; height: 280px; border-radius: 50%; box-sizing: border-box; border: 10px solid #ccc; border-bottom-color: #0bf; border-right-color: #0bf; transform: rotate(45deg);">
+                                        </div>
+                                    </div>
+                                    <span
+                                        style="font-size: 25px; position: absolute; top: 80%; left: 45%; transform: translate(-50%, -50%);"><span
+                                            id="heading_six">0</span><span>%</span></span>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -148,17 +258,13 @@
 </div>
 <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.37.1/apexcharts.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@3.6.0/dist/chart.min.js"></script>
-{{-- <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> --}}
-
 <script type="text/javascript">
     var months = [];
 
 
-    
+
     $("#stats_main_menu").addClass("menu-item-active");
-    $("#stats_sub_menu").attr('style',"");
+    $("#stats_sub_menu").attr('style', "");
     $("#stats_productivity_menu").addClass("menu-item-active");
 
 
@@ -186,12 +292,68 @@
                 var value = fit.toFixed(0);
                 var minValue = 0;
                 var maxValue = data.length;
-                drawSpeedMeter("fleet_utilization", value, minValue, maxValue, '#6F4E37');
-                drawSpeedMeter("fleet_inactivity", value, minValue, maxValue, 'yellow');
-                drawSpeedMeter("gross_utilization", value, minValue, maxValue, '#49b2fc');
-                drawSpeedMeter("ignition_productivity", value, minValue, maxValue, 'blue');
-                drawSpeedMeter("driving_productivity", value, minValue, maxValue, 'green');
-                drawSpeedMeter("idling", value, minValue, maxValue, 'red');
+                // drawSpeedMeter("fleet_utilization", value, minValue, maxValue, '#6F4E37');
+                // drawSpeedMeter("fleet_inactivity", value, minValue, maxValue, 'yellow');
+                // drawSpeedMeter("gross_utilization", value, minValue, maxValue, '#49b2fc');
+                // drawSpeedMeter("ignition_productivity", value, minValue, maxValue, 'blue');
+                // drawSpeedMeter("driving_productivity", value, minValue, maxValue, 'green');
+                // drawSpeedMeter("idling", value, minValue, maxValue, 'red');
+                // $(".progress").each(function() {
+                var progressData = [{
+                        containerId: "progress_one",
+                        headingId: "heading_one"
+                    },
+                    {
+                        containerId: "progress_two",
+                        headingId: "heading_two"
+                    },
+                    {
+                        containerId: "progress_three",
+                        headingId: "heading_three"
+                    },
+                    {
+                        containerId: "progress_four",
+                        headingId: "heading_four"
+                    },
+                    {
+                        containerId: "progress_five",
+                        headingId: "heading_five"
+                    },
+                    {
+                        containerId: "progress_six",
+                        headingId: "heading_six"
+                    }
+                ];
+
+                $.each(progressData, function(index, data) {
+                    var $container = $("#" + data.containerId);
+                    var $bar = $container.find(".bar");
+                    var $val = $container.find("#" + data.headingId);
+                    // var perc = parseInt($val.text(), 10);
+                    var perc = percentage
+
+                    console.log();
+                    $({
+                        p: 0
+                    }).animate({
+                        p: perc
+                    }, {
+                        duration: 3000,
+                        easing: "swing",
+                        step: function(p) {
+                            $bar.css({
+                                transform: "rotate(" + (45 + p * 1.8) + "deg)",
+                                // 100% = 180°, so: ° = % * 1.8
+                                // 45 is to add the needed rotation to have the green borders at the bottom
+                            });
+                            $val.text(Math.round(p));
+                        }
+                    });
+                });
+                
+
+
+                // });
             }
 
         });
@@ -199,44 +361,6 @@
 
     }
 
-
-    function drawSpeedMeter(canvasId, value, minValue, maxValue, color) {
-        var canvas = document.getElementById(canvasId);
-        var ctx = canvas.getContext("2d");
-        var centerX = canvas.width / 2;
-        var centerY = canvas.height / 2;
-        var radius = Math.min(canvas.width, canvas.height) / 2 - 10;
-        var startAngle = (Math.PI * 3) / 4;
-        var endAngle = (Math.PI * 5) / 4;
-
-        // Clear the canvas
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        // Draw the background circle
-        ctx.beginPath();
-        ctx.arc(centerX, centerY, radius, startAngle, endAngle);
-        ctx.lineWidth = 20;
-        ctx.strokeStyle = "lightgray";
-        ctx.stroke();
-
-        // Draw the progress arc
-        var valueAngle = startAngle + ((value - minValue) / (maxValue - minValue)) * (endAngle - startAngle);
-        ctx.beginPath();
-        ctx.arc(centerX, centerY, radius, startAngle, valueAngle);
-        ctx.lineWidth = 20;
-        ctx.strokeStyle = color;
-        ctx.stroke();
-
-        // Draw the text
-        ctx.font = "bold 24px Arial";
-        ctx.fillStyle = "black";
-        ctx.textAlign = "center";
-        ctx.fillText(value + "%", centerX, centerY + 10);
-
-        ctx.font = "16px Arial";
-        // ctx.fillText(minValue, centerX - radius, centerY + 30);
-        // ctx.fillText(maxValue, centerX + radius, centerY + 30);
-    }
 </script>
 
 

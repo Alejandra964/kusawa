@@ -52,10 +52,14 @@ class ForkliftController extends Controller
         $companies = Company::get();
         $devices = Device::whereDoesntHave('forklift')->get();
         $drivers = User::where('type', 'Forklift Operator')
-            ->whereDoesntHave('forklift', function ($query) {
-                $query->whereNotNull('operator_id');
-            })
-            ->get();
+        ->whereDoesntHave('forklift', function ($query) {
+            $query->where(function ($subquery) {
+                $subquery->whereRaw("FIND_IN_SET(users.operator_id, operator_id) = 0")
+                        ->orWhereNull('operator_id');
+            });
+        })
+        ->get();
+    
         return view('admin/forklifts', compact('companies', 'drivers', 'devices'));
     }
 
