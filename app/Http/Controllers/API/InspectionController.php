@@ -45,7 +45,8 @@ class InspectionController extends Controller
         }
         $forkliftInspection = new ForkliftInspection;
         $forkliftInspection->operator_id = $request->user()->id;
-        $forkliftInspection->forklift_id = Forklift::whereRaw("FIND_IN_SET(?, operator_id)", [$request->user()->id])->first();
+        $forklift = Forklift::whereRaw("FIND_IN_SET(?, operator_id)", [$request->user()->id])->first();
+        $forkliftInspection->forklift_id = $forklift->id;
         if(isset($request->radiator_level) && isset($request->engine_oil)){
             $forkliftInspection->radiator_level = $request->radiator_level;
             $forkliftInspection->radiator_level_remark = $request->radiator_level_remark;
