@@ -96,6 +96,7 @@ return [
     'change_password'=>'Cambiar la contraseña',
     
     'change'=>'Cambiar',
+    'company'=>'Compañía',
     'add_company'=>'Agregar empresa',
     'company_name'=>'Nombre De Empresa',
     'edit_company'=>'Editar empresa',
@@ -161,6 +162,7 @@ return [
     'excessive_idling'=>'Ralentí excesivo',
     'sudden'=>'Ruptura repentina',
     'excelaration'=>'Aceleración excesiva',
+    'impact'=>'Impactos',
     'impacts'=>'Impactos',
     'maintenance_reminder'=>'Recordatorio de mantenimiento',
     'up_to_date'=>'Vigente',
@@ -313,6 +315,12 @@ return [
 
     'electric' => 'Eléctrico',
     'internal_combustion' => 'Combustión interna',
+
+    'good_items' => 'Items sin problemas',
+    'bad_items' => 'Items con problemas',
+
+    
+    'number_of_events' => 'Numero de eventos',
 
 
 

@@ -44,29 +44,26 @@
                         <a class="nav-link" href="{{ url('stats/checklists') }}" role="button" aria-haspopup="true">
                             {{ __('messages.checklist') }}
                         </a>
-                        
+
                     </li>
                     <li class="nav-item ">
-                        <a class="nav-link" href="{{ url('stats/control') }}" role="button"
-                            aria-haspopup="true">
+                        <a class="nav-link" href="{{ url('stats/control') }}" role="button" aria-haspopup="true">
                             {{ __('messages.control') }}
                         </a>
                     </li>
                     <li class="nav-item ">
-                        <a class="nav-link" href="{{ url('stats/maintenance') }}" role="button"
-                            aria-haspopup="true">
+                        <a class="nav-link" href="{{ url('stats/maintenance') }}" role="button" aria-haspopup="true">
                             {{ __('messages.maintainance') }}
                         </a>
                     </li>
                     <li class="nav-item ">
-                        <a class="nav-link" href="{{ url('stats/productivity') }}" role="button"
-                            aria-haspopup="true">
+                        <a class="nav-link" href="{{ url('stats/productivity') }}" role="button" aria-haspopup="true">
                             {{ __('messages.productivity') }}
                         </a>
                     </li>
                     <li class="nav-item ">
-                        <a class="nav-link text-white mx-2 bg-primary rounded-0" href="{{ url('stats/security') }}" role="button"
-                            aria-haspopup="true">
+                        <a class="nav-link text-white mx-2 bg-primary rounded-0" href="{{ url('stats/security') }}"
+                            role="button" aria-haspopup="true">
                             {{ __('messages.security') }}
                         </a>
                     </li>
@@ -77,7 +74,7 @@
         </div>
         <!--end::Header Menu Wrapper-->
         <!--begin::Topbar-->
-        
+
         <!--end::Topbar-->
     </div>
     <!--end::Container-->
@@ -145,30 +142,33 @@
 
                         </div>
                         <div class="mb-2 col-md-6">
+                            <h3>Geofence Exit Alarms</h3>
                             <div class="row">
-                                <div class="mb-2 col-md-12">
-                                    <p class="fs-4 bold-20">Geofence Exit Alarms</p>
+                                <div class="mb-2 col-md-6">
+                                    {{-- <p class="fs-4 bold-20"></p> --}}
                                     <h2 class="p-5 " style="color: orange;" id="geofence_count"> 0</h2>
                                 </div>
-                                <div class="mb-2 col-md-12">
-                                    <p class="fs-4 bold-20">Geofence Locations</p>
+                                <div class="mb-2 col-md-6">
+                                    {{-- <p class="fs-4 bold-20"> </p> --}}
                                     {{-- <h2 class="p-5 " style="color: red;"> 0</h2> --}}
                                     <button class="btn  show-locations" style="background: orange"
-                                        type="geofence">Show</button>
+                                        type="geofence">Locations</button>
                                 </div>
                             </div>
 
                         </div>
                         <div class="mb-2 col-md-6">
+                            <h3>Impacts</h3>
                             <div class="row">
-                                <div class="mb-2 col-md-12">
-                                    <p class="fs-4 bold-20">Impacts</p>
-                                    <h2 class="p-5 " style="color: red;" id="impacts_count"> 0</h2>
+                                <div class="mb-2 col-md-6">
+                                    {{-- <p class="fs-4 bold-20">Location of Impacts</p> --}}
+                                    <h2 class="p-5 " style="color: red;"> 0</h2>
+
                                 </div>
-                                <div class="mb-2 col-md-12">
-                                    <p class="fs-4 bold-20">Location of Impacts</p>
+                                <div class="mb-2 col-md-6">
+                                    {{-- <p class="fs-4 bold-20"> </p> --}}
                                     {{-- <h2 class="p-5 " style="color: red;"> 0</h2> --}}
-                                    <button class="btn btn-danger show-locations" type="impacts">Show</button>
+                                    <button class="btn btn-danger show-locations" type="impacts">Locations</button>
 
                                 </div>
                             </div>
@@ -184,8 +184,8 @@
     </div>
 </div>
 
-<div class="modal fade p-5" id="activitiesModal" tabindex="-1" role="dialog" aria-labelledby="activitiesModalLabel"
-    aria-hidden="true">
+<div class="modal fade p-5" id="activitiesModal" tabindex="-1" role="dialog"
+    aria-labelledby="activitiesModalLabel" aria-hidden="true">
     <div class="modal-dialog " role="document">
         <div class="modal-content">
             <button type="button" class="close" data-dismiss="modal" aria-label="Close">

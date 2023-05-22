@@ -39,7 +39,7 @@
                 <div class="col-md-4">
                     <select class="form-control Langchange" id="Langchange" style="width: 119px; margin-top: 16px; margin-right: 18px;" onchange="test(this);">
                         <option value="en" {{ session()->get('locale') == 'en' ? 'selected' : '' }}>English</option>
-                        <option value="sp" {{ session()->get('locale') == 'sp' ? 'selected' : '' }}>Spanish</option>                    
+                        <option value="sp" {{ session()->get('locale') == 'sp' ? 'selected' : '' }}>Spanish</option>          
                     </select>
                 </div>
                     <a href="{{ url('/logout') }}"  class="btn btn-light-primary m-auto font-weight-bold" >{{ __('messages.sign_out') }}</a>

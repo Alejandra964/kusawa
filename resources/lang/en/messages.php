@@ -96,6 +96,7 @@ return [
     'change_password'=>'Change Password',
     'edit_user'=>'Edit User',
     'change'=>'Change',
+    'company'=>'Company',
     'add_company'=>'Add Company',
     'company_name'=>'Company Name',
     'edit_company'=>'Edit Company',
@@ -304,6 +305,12 @@ return [
     'edit_maintenance' => 'Edit Maintenance',
     'electric' => 'Electric',
     'internal_combustion' => 'Internal Combustion',
+   
+
+    'good_items' => 'Items with problems',
+    'bad_items' => 'Items withh problems',
+
+    'number_of_events' => 'Number of events',
 
 
 

@@ -260,7 +260,7 @@ class TcDeviceService
         }
         return $data;
     }
-    public function maintenanceAlarms($device_ids)
+    public function maintenanceAlarmsCount($device_ids)
     {
         $sessionId = session('cookie');
         $current_date = date('Y-m-d', strtotime('now'));
@@ -309,9 +309,6 @@ class TcDeviceService
             if ($event->type == 'deviceUnknown') {
                 $data[$i]['impacts']++;
             }
-            if ($event->type == 'deviceUnknown' || $event->type == 'deviceMoving') {
-                $data[$i]['impacts']++;
-            }
             if ($key > 0 && !in_array($event->deviceId, $device_array)) {
                 $i++;
                 $data[$i]['deviceId']  = $event->deviceId;
@@ -322,6 +319,52 @@ class TcDeviceService
                 $data[$i]['acceleration'] = 0;
                 $data[$i]['impacts'] = 0;
                 array_push($device_array, $event->deviceId);
+            }
+        }
+        return $data;
+    }
+    public function maintenanceAlarms($device_ids, $from, $to)
+    {
+        $sessionId = session('cookie');
+        $from_date = date('Y-m-d', strtotime($from));
+        $from = $from_date . 'T00:00:00Z';
+        $to_date = date('Y-m-d', strtotime($to));
+        $to = $to_date . 'T23:59:59Z';
+        // $device = static::curl('/api/devices?all=true', 'GET', $sessionId, '', array());
+        // $device = json_decode($device->response);
+        // $device_ids = '';
+        // foreach ($device as $key => $value) {
+        //     $device_ids .= 'deviceId=' . $value->id;
+        //     if ($key < (count($device) - 1)) {
+        //         $device_ids .= "&";
+        //     }
+        // }
+        $data = $device_ids . '&from=' . $from . '&to=' . $to;
+        $events = static::curl('/api/reports/events?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
+        $events = json_decode($events->response);
+        // dd($events);
+        $data = [];
+        $data['temperature'] = [];
+        $data['oil'] = [];
+        $data['transmission'] = [];
+        $data['braking'] = [];
+        $data['acceleration'] = [];
+        $data['impacts'] = [];
+        foreach ($events as $key => $event) {
+            if ($event->type == 'ignitionOn') {
+                $data['temperature'][] = $event;
+            }
+            if ($event->type == 'deviceMoving') {
+                $data['transmission'][] = $event;
+            }
+            if ($event->type == 'deviceStopped') {
+                $data['braking'][] = $event;
+            }
+            if ($event->type == 'ignitionOff') {
+                $data['acceleration'][] = $event;
+            }
+            if ($event->type == 'deviceUnknown') {
+                $data['impacts'][] = $event;
             }
         }
         return $data;

@@ -115,7 +115,8 @@
         .info-table-header.active {
             background-color: #ccc;
         }
-        .sec-header{
+
+        .sec-header {
             background-color: #ffffff;
             box-shadow: 0px 0px 40px 0px rgba(82, 63, 105, 0.1);
             display: flex;
@@ -254,44 +255,53 @@
                                 <h4 class="menu-text ">{{ __('messages.options') }}</h4>
                                 <i class="menu-icon ki ki-bold-more-hor icon-md"></i>
                             </li>
-                            <li class="menu-item menu-item-submenu" id="users_main_menu" ><a href="{{ url('users') }}" class="menu-link" >
-                                <span class="svg-icon menu-icon">
-                                    <!--begin::Svg Icon | path:/metronic/theme/html/demo1/dist/assets/media/svg/icons/Design/Bucket.svg-->
-                                    <svg xmlns="http://www.w3.org/2000/svg"
-                                        xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px"
-                                        viewBox="0 0 24 24" version="1.1">
-                                        <g stroke="none" stroke-width="1" fill="#FFFFFF" fill-rule="evenodd">
-                                            <rect x="0" y="0" width="24" height="24">
-                                            </rect>
-
-                                            <path
-                                                d="M18,14 C16.3431458,14 15,12.6568542 15,11 C15,9.34314575 16.3431458,8 18,8 C19.6568542,8 21,9.34314575 21,11 C21,12.6568542 19.6568542,14 18,14 Z M9,11 C6.790861,11 5,9.209139 5,7 C5,4.790861 6.790861,3 9,3 C11.209139,3 13,4.790861 13,7 C13,9.209139 11.209139,11 9,11 Z"
-                                                fill="#000000" fill-rule="nonzero" opacity="0.3" />
-                                            <path
-                                                d="M17.6011961,15.0006174 C21.0077043,15.0378534 23.7891749,16.7601418 23.9984937,20.4 C24.0069246,20.5466056 23.9984937,21 23.4559499,21 L19.6,21 C19.6,18.7490654 18.8562935,16.6718327 17.6011961,15.0006174 Z M0.00065168429,20.1992055 C0.388258525,15.4265159 4.26191235,13 8.98334134,13 C13.7712164,13 17.7048837,15.2931929 17.9979143,20.2 C18.0095879,20.3954741 17.9979143,21 17.2466999,21 C13.541124,21 8.03472472,21 0.727502227,21 C0.476712155,21 -0.0204617505,20.45918 0.00065168429,20.1992055 Z"
-                                                fill="#000000" fill-rule="nonzero" />
-                                        </g>
-                                    </svg>
-                                </span>
-                                <span class="menu-text">&nbsp;&nbsp;{{ __('messages.register') }}</span></a>
-                               
-                            </li>
-                            <li class="menu-item menu-item-submenu" id="reports_menu" aria-haspopup="true"
-                                ><a href="{{ url('operational/control') }}" class="menu-link">
-                                    <span class="svg-icon menu-icon ">
-                                        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
+                            <li class="menu-item menu-item-submenu" id="users_main_menu"><a
+                                    href="{{ url('users') }}" class="menu-link">
+                                    <span class="svg-icon menu-icon">
+                                        <!--begin::Svg Icon | path:/metronic/theme/html/demo1/dist/assets/media/svg/icons/Design/Bucket.svg-->
+                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                            xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px"
+                                            viewBox="0 0 24 24" version="1.1">
                                             <g stroke="none" stroke-width="1" fill="#FFFFFF" fill-rule="evenodd">
-                                                <rect x="0" y="0" width="24" height="24"></rect>
-                                                <path d="M5,5 L19,5 C19.5522847,5 20,5.44771525 20,6 C20,6.55228475 19.5522847,7 19,7 L5,7 C4.44771525,7 4,6.55228475 4,6 C4,5.44771525 4.44771525,5 5,5 Z M5,13 L19,13 C19.5522847,13 20,13.4477153 20,14 C20,14.5522847 19.5522847,15 19,15 L5,15 C4.44771525,15 4,14.5522847 4,14 C4,13.4477153 4.44771525,13 5,13 Z" fill="#000000" opacity="0.3"></path>
-                                                <path d="M11,9 L19,9 C19.5522847,9 20,9.44771525 20,10 C20,10.5522847 19.5522847,11 19,11 L11,11 C10.4477153,11 10,10.5522847 10,10 C10,9.44771525 10.4477153,9 11,9 Z M11,17 L19,17 C19.5522847,17 20,17.4477153 20,18 C20,18.5522847 19.5522847,19 19,19 L11,19 C10.4477153,19 10,18.5522847 10,18 C10,17.4477153 10.4477153,17 11,17 Z" fill="#000000"></path>
+                                                <rect x="0" y="0" width="24" height="24">
+                                                </rect>
+
+                                                <path
+                                                    d="M18,14 C16.3431458,14 15,12.6568542 15,11 C15,9.34314575 16.3431458,8 18,8 C19.6568542,8 21,9.34314575 21,11 C21,12.6568542 19.6568542,14 18,14 Z M9,11 C6.790861,11 5,9.209139 5,7 C5,4.790861 6.790861,3 9,3 C11.209139,3 13,4.790861 13,7 C13,9.209139 11.209139,11 9,11 Z"
+                                                    fill="#000000" fill-rule="nonzero" opacity="0.3" />
+                                                <path
+                                                    d="M17.6011961,15.0006174 C21.0077043,15.0378534 23.7891749,16.7601418 23.9984937,20.4 C24.0069246,20.5466056 23.9984937,21 23.4559499,21 L19.6,21 C19.6,18.7490654 18.8562935,16.6718327 17.6011961,15.0006174 Z M0.00065168429,20.1992055 C0.388258525,15.4265159 4.26191235,13 8.98334134,13 C13.7712164,13 17.7048837,15.2931929 17.9979143,20.2 C18.0095879,20.3954741 17.9979143,21 17.2466999,21 C13.541124,21 8.03472472,21 0.727502227,21 C0.476712155,21 -0.0204617505,20.45918 0.00065168429,20.1992055 Z"
+                                                    fill="#000000" fill-rule="nonzero" />
+                                            </g>
+                                        </svg>
+                                    </span>
+                                    <span class="menu-text">&nbsp;&nbsp;{{ __('messages.register') }}</span></a>
+
+                            </li>
+                            <li class="menu-item menu-item-submenu" id="reports_menu" aria-haspopup="true"><a
+                                    href="{{ url('operational/control') }}" class="menu-link">
+                                    <span class="svg-icon menu-icon ">
+                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                            xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px"
+                                            viewBox="0 0 24 24" version="1.1">
+                                            <g stroke="none" stroke-width="1" fill="#FFFFFF" fill-rule="evenodd">
+                                                <rect x="0" y="0" width="24" height="24">
+                                                </rect>
+                                                <path
+                                                    d="M5,5 L19,5 C19.5522847,5 20,5.44771525 20,6 C20,6.55228475 19.5522847,7 19,7 L5,7 C4.44771525,7 4,6.55228475 4,6 C4,5.44771525 4.44771525,5 5,5 Z M5,13 L19,13 C19.5522847,13 20,13.4477153 20,14 C20,14.5522847 19.5522847,15 19,15 L5,15 C4.44771525,15 4,14.5522847 4,14 C4,13.4477153 4.44771525,13 5,13 Z"
+                                                    fill="#000000" opacity="0.3"></path>
+                                                <path
+                                                    d="M11,9 L19,9 C19.5522847,9 20,9.44771525 20,10 C20,10.5522847 19.5522847,11 19,11 L11,11 C10.4477153,11 10,10.5522847 10,10 C10,9.44771525 10.4477153,9 11,9 Z M11,17 L19,17 C19.5522847,17 20,17.4477153 20,18 C20,18.5522847 19.5522847,19 19,19 L11,19 C10.4477153,19 10,18.5522847 10,18 C10,17.4477153 10.4477153,17 11,17 Z"
+                                                    fill="#000000"></path>
                                             </g>
                                         </svg>
                                         <!--end::Svg Icon-->
                                     </span>
-                                        <span class="menu-text">&nbsp;&nbsp;{{ __('messages.dashboard') }}</span></a>
-                                        
+                                    <span class="menu-text">&nbsp;&nbsp;{{ __('messages.dashboard') }}</span></a>
+
                             </li>
-                            <li class="menu-item menu-item-submenu" id="stats_main_menu"><a href="{{ url('stats/checklists') }}" class="menu-link">
+                            <li class="menu-item menu-item-submenu" id="stats_main_menu"><a
+                                    href="{{ url('stats/checklists') }}" class="menu-link">
                                     <span class="svg-icon svg-icon-primary svg-icon-2x">
                                         <!--begin::Svg Icon | path:/var/www/preview.keenthemes.com/metronic/releases/2021-05-14-112058/theme/html/demo8/dist/../src/media/svg/icons/Code/Option.svg--><svg
                                             xmlns="http://www.w3.org/2000/svg"
@@ -309,9 +319,10 @@
                                         <!--end::Svg Icon-->
                                     </span>
                                     <span class="menu-text">&nbsp;&nbsp;{{ __('messages.reports') }}</a>
-                                
+
                             </li>
-                            <li class="menu-item menu-item-submenu" id="trends_main_menu" ><a href="{{ url('trends/checklists') }}" class="menu-link">
+                            <li class="menu-item menu-item-submenu" id="trends_main_menu"><a
+                                    href="{{ url('trends/checklists') }}" class="menu-link">
                                     <span class="svg-icon svg-icon-primary svg-icon-2x">
                                         <!--begin::Svg Icon | path:/var/www/preview.keenthemes.com/metronic/releases/2021-05-14-112058/theme/html/demo8/dist/../src/media/svg/icons/Shopping/Chart-line2.svg--><svg
                                             xmlns="http://www.w3.org/2000/svg"
@@ -331,590 +342,8 @@
                                         <!--end::Svg Icon-->
                                     </span>
                                     <span class="menu-text">&nbsp;&nbsp;Trends</span></a>
-                                    
-                            </li>
-                            {{-- <li class="menu-item menu-item-submenu" id="register_main_menu" aria-haspopup="true"
-                            data-menu-toggle="hover"><a href="javascript:;" class="menu-link menu-toggle">
-                                <span class="svg-icon svg-icon-primary svg-icon-2x">
-                                    <!--begin::Svg Icon | path:/var/www/preview.keenthemes.com/metronic/releases/2021-05-14-112058/theme/html/demo8/dist/../src/media/svg/icons/Shopping/Chart-line2.svg--><svg
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px"
-                                        viewBox="0 0 24 24" version="1.1">
-                                        <g stroke="none" stroke-width="1" fill="#FFFFFF" fill-rule="evenodd">
-                                            <rect x="0" y="0" width="24" height="24" />
-                                            <path
-                                                d="M5,19 L20,19 C20.5522847,19 21,19.4477153 21,20 C21,20.5522847 20.5522847,21 20,21 L4,21 C3.44771525,21 3,20.5522847 3,20 L3,4 C3,3.44771525 3.44771525,3 4,3 C4.55228475,3 5,3.44771525 5,4 L5,19 Z"
-                                                fill="#000000" fill-rule="nonzero" />
-                                            <path
-                                                d="M8.7295372,14.6839411 C8.35180695,15.0868534 7.71897114,15.1072675 7.31605887,14.7295372 C6.9131466,14.3518069 6.89273254,13.7189711 7.2704628,13.3160589 L11.0204628,9.31605887 C11.3857725,8.92639521 11.9928179,8.89260288 12.3991193,9.23931335 L15.358855,11.7649545 L19.2151172,6.88035571 C19.5573373,6.44687693 20.1861655,6.37289714 20.6196443,6.71511723 C21.0531231,7.05733733 21.1271029,7.68616551 20.7848828,8.11964429 L16.2848828,13.8196443 C15.9333973,14.2648593 15.2823707,14.3288915 14.8508807,13.9606866 L11.8268294,11.3801628 L8.7295372,14.6839411 Z"
-                                                fill="#000000" fill-rule="nonzero" opacity="0.3"
-                                                transform="translate(14.000019, 10.749981) scale(1, -1) translate(-14.000019, -10.749981) " />
-                                        </g>
-                                    </svg>
-                                    <!--end::Svg Icon-->
-                                </span>
-                                <span class="menu-text">&nbsp;&nbsp;{{ __('messages.register') }}</span><i class="menu-arrow"></i></a>
-                                <div class="menu-submenu " id="register_sub_menu" style="display: none; overflow: hidden;"
-                                    kt-hidden-height="80"><i class="menu-arrow"></i>
-                                    <ul class="menu-subnav">
-                                        <li class="menu-item menu-item-submenu" id="users_main_menu" aria-haspopup="true" data-menu-toggle="hover"><a
-                                            href="javascript:;" class="menu-link menu-toggle">
-                                            <span class="svg-icon menu-icon">
-                                                <!--begin::Svg Icon | path:/metronic/theme/html/demo1/dist/assets/media/svg/icons/Design/Bucket.svg-->
-                                                <svg xmlns="http://www.w3.org/2000/svg"
-                                                    xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px"
-                                                    viewBox="0 0 24 24" version="1.1">
-                                                    <g stroke="none" stroke-width="1" fill="#FFFFFF" fill-rule="evenodd">
-                                                        <rect x="0" y="0" width="24" height="24">
-                                                        </rect>
-        
-                                                        <path
-                                                            d="M18,14 C16.3431458,14 15,12.6568542 15,11 C15,9.34314575 16.3431458,8 18,8 C19.6568542,8 21,9.34314575 21,11 C21,12.6568542 19.6568542,14 18,14 Z M9,11 C6.790861,11 5,9.209139 5,7 C5,4.790861 6.790861,3 9,3 C11.209139,3 13,4.790861 13,7 C13,9.209139 11.209139,11 9,11 Z"
-                                                            fill="#000000" fill-rule="nonzero" opacity="0.3" />
-                                                        <path
-                                                            d="M17.6011961,15.0006174 C21.0077043,15.0378534 23.7891749,16.7601418 23.9984937,20.4 C24.0069246,20.5466056 23.9984937,21 23.4559499,21 L19.6,21 C19.6,18.7490654 18.8562935,16.6718327 17.6011961,15.0006174 Z M0.00065168429,20.1992055 C0.388258525,15.4265159 4.26191235,13 8.98334134,13 C13.7712164,13 17.7048837,15.2931929 17.9979143,20.2 C18.0095879,20.3954741 17.9979143,21 17.2466999,21 C13.541124,21 8.03472472,21 0.727502227,21 C0.476712155,21 -0.0204617505,20.45918 0.00065168429,20.1992055 Z"
-                                                            fill="#000000" fill-rule="nonzero" />
-                                                    </g>
-                                                </svg>
-                                            </span><span class="menu-text">{{ __('messages.users') }}</span><i
-                                                class="menu-arrow"></i></a>
-                                            <div class="menu-submenu " id="users_sub_menu"  style="display: none; overflow: hidden;"
-                                                kt-hidden-height="80"><i class="menu-arrow"></i>
-                                                <ul class="menu-subnav">
-                                                    <li class="menu-item " id="users_menu" aria-haspopup="true"><a
-                                                            href="{{ url('users') }}" class="menu-link "><i
-                                                                class="menu-bullet menu-bullet-dot"><span></span></i><span
-                                                                class="menu-text ">{{ __('messages.user_managment') }}</span></a>
-                                                    </li>
-                                                    <li class="menu-item " id="operators_menu" aria-haspopup="true"><a
-                                                            href="{{ url('operators') }}" class="menu-link "><i
-                                                                class="menu-bullet menu-bullet-dot"><span></span></i><span
-                                                                class="menu-text ">{{ __('messages.operator') }}</span></a></li>
-                                                </ul>
-                                            </div>
-                                        </li>
-                                        <li class="menu-item " id="operators_menu" aria-haspopup="true"><a
-                                            href="{{ url('operators') }}" class="menu-link "><i
-                                                class="menu-bullet menu-bullet-dot"><span></span></i><span
-                                                class="menu-text ">{{ __('messages.operator') }}</span></a>
-                                        </li>
-                                        <li class="menu-item" id="forklifts_menu" aria-haspopup="true">
-                                            <a href="{{ url('forklifts') }}" class="menu-link"><i
-                                                class="menu-bullet menu-bullet-dot"><span></span></i>
-                                                <span class="menu-text ">{{ __('messages.forklifts') }}</span>
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </li>
-                            <li class="menu-item menu-item-submenu" id="dashboard_main_menu" aria-haspopup="true"
-                            ><a href="{{ url('operational/control') }}" class="menu-link">
-                                <span class="svg-icon svg-icon-primary svg-icon-2x">
-                                    <!--begin::Svg Icon | path:/var/www/preview.keenthemes.com/metronic/releases/2021-05-14-112058/theme/html/demo8/dist/../src/media/svg/icons/Shopping/Chart-line2.svg--><svg
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px"
-                                        viewBox="0 0 24 24" version="1.1">
-                                        <g stroke="none" stroke-width="1" fill="#FFFFFF" fill-rule="evenodd">
-                                            <rect x="0" y="0" width="24" height="24" />
-                                            <path
-                                                d="M5,19 L20,19 C20.5522847,19 21,19.4477153 21,20 C21,20.5522847 20.5522847,21 20,21 L4,21 C3.44771525,21 3,20.5522847 3,20 L3,4 C3,3.44771525 3.44771525,3 4,3 C4.55228475,3 5,3.44771525 5,4 L5,19 Z"
-                                                fill="#000000" fill-rule="nonzero" />
-                                            <path
-                                                d="M8.7295372,14.6839411 C8.35180695,15.0868534 7.71897114,15.1072675 7.31605887,14.7295372 C6.9131466,14.3518069 6.89273254,13.7189711 7.2704628,13.3160589 L11.0204628,9.31605887 C11.3857725,8.92639521 11.9928179,8.89260288 12.3991193,9.23931335 L15.358855,11.7649545 L19.2151172,6.88035571 C19.5573373,6.44687693 20.1861655,6.37289714 20.6196443,6.71511723 C21.0531231,7.05733733 21.1271029,7.68616551 20.7848828,8.11964429 L16.2848828,13.8196443 C15.9333973,14.2648593 15.2823707,14.3288915 14.8508807,13.9606866 L11.8268294,11.3801628 L8.7295372,14.6839411 Z"
-                                                fill="#000000" fill-rule="nonzero" opacity="0.3"
-                                                transform="translate(14.000019, 10.749981) scale(1, -1) translate(-14.000019, -10.749981) " />
-                                        </g>
-                                    </svg>
-                                    <!--end::Svg Icon-->
-                                </span>
-                                <span class="menu-text">&nbsp;&nbsp;{{ __('messages.dashboard') }}</span><i class="menu-arrow"></i></a>
-                                <div class="menu-submenu " id="dashboard_sub_menu" style="display: none; overflow: hidden;"
-                                    kt-hidden-height="80"><i class="menu-arrow"></i>
-                                    <ul class="menu-subnav">
-                                        <li class="menu-item menu-item-submenu" id="operational_main_menu" aria-haspopup="true" data-menu-toggle="hover"><a
-                                            href="javascript:;" class="menu-link menu-toggle">
-                                            <span class="svg-icon menu-icon">
-                                                <!--begin::Svg Icon | path:/metronic/theme/html/demo1/dist/assets/media/svg/icons/Design/Bucket.svg-->
-                                                <svg xmlns="http://www.w3.org/2000/svg"
-                                                    xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px"
-                                                    viewBox="0 0 24 24" version="1.1">
-                                                    <g stroke="none" stroke-width="1" fill="#FFFFFF" fill-rule="evenodd">
-                                                        <rect x="0" y="0" width="24" height="24">
-                                                        </rect>
-        
-                                                        <path
-                                                            d="M18,14 C16.3431458,14 15,12.6568542 15,11 C15,9.34314575 16.3431458,8 18,8 C19.6568542,8 21,9.34314575 21,11 C21,12.6568542 19.6568542,14 18,14 Z M9,11 C6.790861,11 5,9.209139 5,7 C5,4.790861 6.790861,3 9,3 C11.209139,3 13,4.790861 13,7 C13,9.209139 11.209139,11 9,11 Z"
-                                                            fill="#000000" fill-rule="nonzero" opacity="0.3" />
-                                                        <path
-                                                            d="M17.6011961,15.0006174 C21.0077043,15.0378534 23.7891749,16.7601418 23.9984937,20.4 C24.0069246,20.5466056 23.9984937,21 23.4559499,21 L19.6,21 C19.6,18.7490654 18.8562935,16.6718327 17.6011961,15.0006174 Z M0.00065168429,20.1992055 C0.388258525,15.4265159 4.26191235,13 8.98334134,13 C13.7712164,13 17.7048837,15.2931929 17.9979143,20.2 C18.0095879,20.3954741 17.9979143,21 17.2466999,21 C13.541124,21 8.03472472,21 0.727502227,21 C0.476712155,21 -0.0204617505,20.45918 0.00065168429,20.1992055 Z"
-                                                            fill="#000000" fill-rule="nonzero" />
-                                                    </g>
-                                                </svg>
-                                            </span><span class="menu-text">{{ __('messages.operational') }}</span><i
-                                                class="menu-arrow"></i></a>
-                                            <div class="menu-submenu " id="operational_sub_menu"  style="display: none; overflow: hidden;"
-                                                kt-hidden-height="80"><i class="menu-arrow"></i>
-                                                <ul class="menu-subnav">
-                                                    <li class="menu-item " id="control_menu" aria-haspopup="true"><a
-                                                            href="{{ url('operational/control') }}" class="menu-link "><i
-                                                                class="menu-bullet menu-bullet-dot"><span></span></i><span
-                                                                class="menu-text ">{{ __('messages.control') }}</span></a>
-                                                    </li>
-                                                    <li class="menu-item " id="operators_menu" aria-haspopup="true"><a
-                                                            href="{{ url('operational/maintainence') }}" class="menu-link "><i
-                                                                class="menu-bullet menu-bullet-dot"><span></span></i><span
-                                                                class="menu-text ">{{ __('messages.maintainance') }}</span></a></li>
-                                                                <li class="menu-item " id="operators_menu" aria-haspopup="true"><a
-                                                                    href="{{ url('operational/productivity') }}" class="menu-link "><i
-                                                                        class="menu-bullet menu-bullet-dot"><span></span></i><span
-                                                                        class="menu-text ">{{ __('messages.productivity') }}</span></a></li>
-                                                                        <li class="menu-item " id="operators_menu" aria-haspopup="true"><a
-                                                                            href="{{ url('operational/security') }}" class="menu-link "><i
-                                                                                class="menu-bullet menu-bullet-dot"><span></span></i><span
-                                                                                class="menu-text ">{{ __('messages.security') }}</span></a></li>
-                                                </ul>
-                                            </div>
-                                        </li>
-                                        <li class="menu-item menu-item-submenu" id="documents_main_menu" aria-haspopup="true" data-menu-toggle="hover"><a
-                                            href="javascript:;" class="menu-link menu-toggle">
-                                            <span class="svg-icon menu-icon">
-                                                <!--begin::Svg Icon | path:/metronic/theme/html/demo1/dist/assets/media/svg/icons/Design/Bucket.svg-->
-                                                <svg xmlns="http://www.w3.org/2000/svg"
-                                                    xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px"
-                                                    viewBox="0 0 24 24" version="1.1">
-                                                    <g stroke="none" stroke-width="1" fill="#FFFFFF" fill-rule="evenodd">
-                                                        <rect x="0" y="0" width="24" height="24">
-                                                        </rect>
-        
-                                                        <path
-                                                            d="M18,14 C16.3431458,14 15,12.6568542 15,11 C15,9.34314575 16.3431458,8 18,8 C19.6568542,8 21,9.34314575 21,11 C21,12.6568542 19.6568542,14 18,14 Z M9,11 C6.790861,11 5,9.209139 5,7 C5,4.790861 6.790861,3 9,3 C11.209139,3 13,4.790861 13,7 C13,9.209139 11.209139,11 9,11 Z"
-                                                            fill="#000000" fill-rule="nonzero" opacity="0.3" />
-                                                        <path
-                                                            d="M17.6011961,15.0006174 C21.0077043,15.0378534 23.7891749,16.7601418 23.9984937,20.4 C24.0069246,20.5466056 23.9984937,21 23.4559499,21 L19.6,21 C19.6,18.7490654 18.8562935,16.6718327 17.6011961,15.0006174 Z M0.00065168429,20.1992055 C0.388258525,15.4265159 4.26191235,13 8.98334134,13 C13.7712164,13 17.7048837,15.2931929 17.9979143,20.2 C18.0095879,20.3954741 17.9979143,21 17.2466999,21 C13.541124,21 8.03472472,21 0.727502227,21 C0.476712155,21 -0.0204617505,20.45918 0.00065168429,20.1992055 Z"
-                                                            fill="#000000" fill-rule="nonzero" />
-                                                    </g>
-                                                </svg>
-                                            </span><span class="menu-text">{{ __('messages.documents') }}</span><i
-                                                class="menu-arrow"></i></a>
-                                            <div class="menu-submenu " id="documents_sub_menu"  style="display: none; overflow: hidden;"
-                                                kt-hidden-height="80"><i class="menu-arrow"></i>
-                                                <ul class="menu-subnav">
-                                                    <li class="menu-item " id="forklifts_menu" aria-haspopup="true"><a
-                                                            href="{{ url('documents/forklifts') }}" class="menu-link "><i
-                                                                class="menu-bullet menu-bullet-dot"><span></span></i><span
-                                                                class="menu-text ">{{ __('messages.forklifts') }}</span></a>
-                                                    </li>
-                                                    <li class="menu-item " id="operators_menu" aria-haspopup="true"><a
-                                                            href="{{ url('documents/operator') }}" class="menu-link "><i
-                                                                class="menu-bullet menu-bullet-dot"><span></span></i><span
-                                                                class="menu-text ">{{ __('messages.operator') }}</span></a></li>
-                                                </ul>
-                                            </div>
-                                        </li>
-                                        <li class="menu-item menu-item-submenu" id="scoring_main_menu" aria-haspopup="true" data-menu-toggle="hover"><a
-                                            href="javascript:;" class="menu-link menu-toggle">
-                                            <span class="svg-icon menu-icon">
-                                                <!--begin::Svg Icon | path:/metronic/theme/html/demo1/dist/assets/media/svg/icons/Design/Bucket.svg-->
-                                                <svg xmlns="http://www.w3.org/2000/svg"
-                                                    xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px"
-                                                    viewBox="0 0 24 24" version="1.1">
-                                                    <g stroke="none" stroke-width="1" fill="#FFFFFF" fill-rule="evenodd">
-                                                        <rect x="0" y="0" width="24" height="24">
-                                                        </rect>
-        
-                                                        <path
-                                                            d="M18,14 C16.3431458,14 15,12.6568542 15,11 C15,9.34314575 16.3431458,8 18,8 C19.6568542,8 21,9.34314575 21,11 C21,12.6568542 19.6568542,14 18,14 Z M9,11 C6.790861,11 5,9.209139 5,7 C5,4.790861 6.790861,3 9,3 C11.209139,3 13,4.790861 13,7 C13,9.209139 11.209139,11 9,11 Z"
-                                                            fill="#000000" fill-rule="nonzero" opacity="0.3" />
-                                                        <path
-                                                            d="M17.6011961,15.0006174 C21.0077043,15.0378534 23.7891749,16.7601418 23.9984937,20.4 C24.0069246,20.5466056 23.9984937,21 23.4559499,21 L19.6,21 C19.6,18.7490654 18.8562935,16.6718327 17.6011961,15.0006174 Z M0.00065168429,20.1992055 C0.388258525,15.4265159 4.26191235,13 8.98334134,13 C13.7712164,13 17.7048837,15.2931929 17.9979143,20.2 C18.0095879,20.3954741 17.9979143,21 17.2466999,21 C13.541124,21 8.03472472,21 0.727502227,21 C0.476712155,21 -0.0204617505,20.45918 0.00065168429,20.1992055 Z"
-                                                            fill="#000000" fill-rule="nonzero" />
-                                                    </g>
-                                                </svg>
-                                            </span><span class="menu-text">{{ __('messages.scoring') }}</span><i
-                                                class="menu-arrow"></i></a>
-                                            <div class="menu-submenu " id="scoring_sub_menu"  style="display: none; overflow: hidden;"
-                                                kt-hidden-height="80"><i class="menu-arrow"></i>
-                                                <ul class="menu-subnav">
-                                                    <li class="menu-item " id="forklifts_menu" aria-haspopup="true"><a
-                                                            href="{{ url('scoring/forklifts') }}" class="menu-link "><i
-                                                                class="menu-bullet menu-bullet-dot"><span></span></i><span
-                                                                class="menu-text ">{{ __('messages.forklifts') }}</span></a>
-                                                    </li>
-                                                    <li class="menu-item " id="operators_menu" aria-haspopup="true"><a
-                                                            href="{{ url('scoring/operator') }}" class="menu-link "><i
-                                                                class="menu-bullet menu-bullet-dot"><span></span></i><span
-                                                                class="menu-text ">{{ __('messages.operator') }}</span></a></li>
-                                                </ul>
-                                            </div>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </li>
-                            <li class="menu-item menu-item-submenu" id="stats_main_menu" aria-haspopup="true"
-                                data-menu-toggle="hover"><a href="javascript:;" class="menu-link menu-toggle">
-                                    <span class="svg-icon svg-icon-primary svg-icon-2x">
-                                        <!--begin::Svg Icon | path:/var/www/preview.keenthemes.com/metronic/releases/2021-05-14-112058/theme/html/demo8/dist/../src/media/svg/icons/Code/Option.svg--><svg
-                                            xmlns="http://www.w3.org/2000/svg"
-                                            xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px"
-                                            viewBox="0 0 24 24" version="1.1">
-                                            <g stroke="none" stroke-width="1" fill="#ffffff" fill-rule="evenodd">
-                                                <rect x="0" y="0" width="24" height="24" />
-                                                <rect fill="#000000" opacity="0.3" x="12" y="7"
-                                                    width="10" height="2" rx="1" />
-                                                <path
-                                                    d="M2,9 C1.44771525,9 1,8.55228475 1,8 C1,7.44771525 1.44771525,7 2,7 L7.35012691,7 C8.14050434,7 8.85674733,7.46546704 9.17775001,8.18772307 L12.6498731,16 L22,16 C22.5522847,16 23,16.4477153 23,17 C23,17.5522847 22.5522847,18 22,18 L12.6498731,18 C11.8594957,18 11.1432527,17.534533 10.82225,16.8122769 L7.35012691,9 L2,9 Z"
-                                                    fill="#000000" fill-rule="nonzero" />
-                                            </g>
-                                        </svg>
-                                        <!--end::Svg Icon-->
-                                    </span>
-                                    <span class="menu-text">&nbsp;&nbsp;{{ __('messages.reports') }}</span><i class="menu-arrow"></i></a>
-                                <div class="menu-submenu " id="stats_sub_menu" style="display: none; overflow: hidden;"
-                                    kt-hidden-height="80"><i class="menu-arrow"></i>
-                                    <ul class="menu-subnav">
-                                        <li class="menu-item " id="stats_checklists_menu" aria-haspopup="true"><a
-                                                href="{{ url('stats/checklists') }}" class="menu-link "><i
-                                                    class="menu-bullet menu-bullet-dot"><span></span></i><span
-                                                    class="menu-text ">{{ __('messages.checklist') }}</span></a>
-                                        </li>
-                                        <li class="menu-item " id="stats_control_menu" aria-haspopup="true"><a
-                                                href="{{ url('stats/control') }}" class="menu-link "><i
-                                                    class="menu-bullet menu-bullet-dot"><span></span></i><span
-                                                    class="menu-text ">{{ __('messages.control') }}</span></a>
-                                        </li>
-                                        <li class="menu-item " id="stats_maintenance_menu" aria-haspopup="true"><a
-                                                href="{{ url('stats/maintenance') }}" class="menu-link "><i
-                                                    class="menu-bullet menu-bullet-dot"><span></span></i><span
-                                                    class="menu-text ">{{ __('messages.maintainance') }}</span></a>
-                                        </li>
-                                        <li class="menu-item " id="stats_productivity_menu" aria-haspopup="true"><a
-                                                href="{{ url('stats/productivity') }}" class="menu-link "><i
-                                                    class="menu-bullet menu-bullet-dot"><span></span></i><span
-                                                    class="menu-text ">{{ __('messages.productivity') }}</span></a>
-                                        </li>
-                                        <li class="menu-item " id="stats_security_menu" aria-haspopup="true"><a
-                                                href="{{ url('stats/security') }}" class="menu-link "><i
-                                                    class="menu-bullet menu-bullet-dot"><span></span></i><span
-                                                    class="menu-text ">{{ __('messages.security') }}</span></a>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </li>
-                            <li class="menu-item menu-item-submenu" id="trends_main_menu" aria-haspopup="true"
-                                data-menu-toggle="hover"><a href="javascript:;" class="menu-link menu-toggle">
-                                    <span class="svg-icon svg-icon-primary svg-icon-2x">
-                                        <!--begin::Svg Icon | path:/var/www/preview.keenthemes.com/metronic/releases/2021-05-14-112058/theme/html/demo8/dist/../src/media/svg/icons/Shopping/Chart-line2.svg--><svg
-                                            xmlns="http://www.w3.org/2000/svg"
-                                            xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px"
-                                            viewBox="0 0 24 24" version="1.1">
-                                            <g stroke="none" stroke-width="1" fill="#FFFFFF" fill-rule="evenodd">
-                                                <rect x="0" y="0" width="24" height="24" />
-                                                <path
-                                                    d="M5,19 L20,19 C20.5522847,19 21,19.4477153 21,20 C21,20.5522847 20.5522847,21 20,21 L4,21 C3.44771525,21 3,20.5522847 3,20 L3,4 C3,3.44771525 3.44771525,3 4,3 C4.55228475,3 5,3.44771525 5,4 L5,19 Z"
-                                                    fill="#000000" fill-rule="nonzero" />
-                                                <path
-                                                    d="M8.7295372,14.6839411 C8.35180695,15.0868534 7.71897114,15.1072675 7.31605887,14.7295372 C6.9131466,14.3518069 6.89273254,13.7189711 7.2704628,13.3160589 L11.0204628,9.31605887 C11.3857725,8.92639521 11.9928179,8.89260288 12.3991193,9.23931335 L15.358855,11.7649545 L19.2151172,6.88035571 C19.5573373,6.44687693 20.1861655,6.37289714 20.6196443,6.71511723 C21.0531231,7.05733733 21.1271029,7.68616551 20.7848828,8.11964429 L16.2848828,13.8196443 C15.9333973,14.2648593 15.2823707,14.3288915 14.8508807,13.9606866 L11.8268294,11.3801628 L8.7295372,14.6839411 Z"
-                                                    fill="#000000" fill-rule="nonzero" opacity="0.3"
-                                                    transform="translate(14.000019, 10.749981) scale(1, -1) translate(-14.000019, -10.749981) " />
-                                            </g>
-                                        </svg>
-                                        <!--end::Svg Icon-->
-                                    </span>
-                                    <span class="menu-text">&nbsp;&nbsp;Trends</span><i class="menu-arrow"></i></a>
-                                    <div class="menu-submenu " id="trends_sub_menu" style="display: none; overflow: hidden;"
-                                        kt-hidden-height="80"><i class="menu-arrow"></i>
-                                        <ul class="menu-subnav">
-                                            <li class="menu-item " id="trends_checklists_menu" aria-haspopup="true"><a
-                                                    href="{{ url('trends/checklists') }}" class="menu-link "><i
-                                                        class="menu-bullet menu-bullet-dot"><span></span></i><span
-                                                        class="menu-text ">{{ __('messages.checklist') }}</span></a>
-                                            </li>
-                                            <li class="menu-item " id="trends_control_menu" aria-haspopup="true"><a
-                                                    href="{{ url('trends/control') }}" class="menu-link "><i
-                                                        class="menu-bullet menu-bullet-dot"><span></span></i><span
-                                                        class="menu-text ">{{ __('messages.control') }}</span></a>
-                                            </li>
-                                            <li class="menu-item " id="trends_maintenance_menu" aria-haspopup="true"><a
-                                                    href="{{ url('trends/maintenance') }}" class="menu-link "><i
-                                                        class="menu-bullet menu-bullet-dot"><span></span></i><span
-                                                        class="menu-text ">{{ __('messages.maintainance') }}</span></a>
-                                            </li>
-                                            <li class="menu-item " id="trends_productivity_menu" aria-haspopup="true"><a
-                                                    href="{{ url('trends/productivity') }}" class="menu-link "><i
-                                                        class="menu-bullet menu-bullet-dot"><span></span></i><span
-                                                        class="menu-text ">{{ __('messages.productivity') }}</span></a>
-                                            </li>
-                                            <li class="menu-item " id="trends_security_menu" aria-haspopup="true"><a
-                                                    href="{{ url('trends/security') }}" class="menu-link "><i
-                                                        class="menu-bullet menu-bullet-dot"><span></span></i><span
-                                                        class="menu-text ">{{ __('messages.security') }}</span></a>
-                                            </li>
-                                        </ul>
-                                    </div>
-                            </li>
-                            <li class="menu-item menu-item-submenu" id="users_main_menu" aria-haspopup="true" data-menu-toggle="hover"><a
-                                    href="javascript:;" class="menu-link menu-toggle">
-                                    <span class="svg-icon menu-icon">
-                                        <!--begin::Svg Icon | path:/metronic/theme/html/demo1/dist/assets/media/svg/icons/Design/Bucket.svg-->
-                                        <svg xmlns="http://www.w3.org/2000/svg"
-                                            xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px"
-                                            viewBox="0 0 24 24" version="1.1">
-                                            <g stroke="none" stroke-width="1" fill="#FFFFFF" fill-rule="evenodd">
-                                                <rect x="0" y="0" width="24" height="24">
-                                                </rect>
 
-                                                <path
-                                                    d="M18,14 C16.3431458,14 15,12.6568542 15,11 C15,9.34314575 16.3431458,8 18,8 C19.6568542,8 21,9.34314575 21,11 C21,12.6568542 19.6568542,14 18,14 Z M9,11 C6.790861,11 5,9.209139 5,7 C5,4.790861 6.790861,3 9,3 C11.209139,3 13,4.790861 13,7 C13,9.209139 11.209139,11 9,11 Z"
-                                                    fill="#000000" fill-rule="nonzero" opacity="0.3" />
-                                                <path
-                                                    d="M17.6011961,15.0006174 C21.0077043,15.0378534 23.7891749,16.7601418 23.9984937,20.4 C24.0069246,20.5466056 23.9984937,21 23.4559499,21 L19.6,21 C19.6,18.7490654 18.8562935,16.6718327 17.6011961,15.0006174 Z M0.00065168429,20.1992055 C0.388258525,15.4265159 4.26191235,13 8.98334134,13 C13.7712164,13 17.7048837,15.2931929 17.9979143,20.2 C18.0095879,20.3954741 17.9979143,21 17.2466999,21 C13.541124,21 8.03472472,21 0.727502227,21 C0.476712155,21 -0.0204617505,20.45918 0.00065168429,20.1992055 Z"
-                                                    fill="#000000" fill-rule="nonzero" />
-                                            </g>
-                                        </svg>
-                                    </span><span class="menu-text">{{ __('messages.users') }}</span><i
-                                        class="menu-arrow"></i></a>
-                                <div class="menu-submenu " id="users_sub_menu" style="display: none; overflow: hidden;"
-                                    kt-hidden-height="80"><i class="menu-arrow"></i>
-                                    <ul class="menu-subnav">
-                                        <li class="menu-item " id="users_menu" aria-haspopup="true"><a href="{{ url('/users') }}"
-                                                class="menu-link "><i
-                                                    class="menu-bullet menu-bullet-dot"><span></span></i><span
-                                                    class="menu-text ">{{ __('messages.user_managment') }}</span></a></li>
-                                        <li class="menu-item " id="operators_menu" aria-haspopup="true"><a
-                                                href="{{ url('/operators') }}" class="menu-link "><i
-                                                    class="menu-bullet menu-bullet-dot"><span></span></i><span
-                                                    class="menu-text ">{{ __('messages.operator') }}</span></a></li>
-                                    </ul>
-                                </div>
                             </li>
-
-
-                            <li class="menu-item menu-item-submenu" id="warehouses_menu" aria-haspopup="true"
-                                data-menu-toggle="hover">
-                                <a href="{{ url('/warehouses') }}" class="menu-link menu-toggle">
-                                    <span class="svg-icon menu-icon ">
-                                        <svg xmlns="http://www.w3.org/2000/svg"
-                                            xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px"
-                                            viewBox="0 0 24 24" version="1.1">
-                                            <g stroke="none" stroke-width="1" fill="#FFFFFF" fill-rule="evenodd">
-                                                <rect x="0" y="0" width="24" height="24" />
-                                                <path
-                                                    d="M3.95709826,8.41510662 L11.47855,3.81866389 C11.7986624,3.62303967 12.2013376,3.62303967 12.52145,3.81866389 L20.0429,8.41510557 C20.6374094,8.77841684 21,9.42493654 21,10.1216692 L21,19.0000642 C21,20.1046337 20.1045695,21.0000642 19,21.0000642 L4.99998155,21.0000673 C3.89541205,21.0000673 2.99998155,20.1046368 2.99998155,19.0000673 L2.99999828,10.1216672 C2.99999935,9.42493561 3.36258984,8.77841732 3.95709826,8.41510662 Z M10,13 C9.44771525,13 9,13.4477153 9,14 L9,17 C9,17.5522847 9.44771525,18 10,18 L14,18 C14.5522847,18 15,17.5522847 15,17 L15,14 C15,13.4477153 14.5522847,13 14,13 L10,13 Z"
-                                                    fill="#000000" />
-                                            </g>
-                                        </svg>
-                                        <!--end::Svg Icon-->
-                                    </span>
-                                    <span class="menu-text ">{{ __('messages.warehouse') }}</span>
-                                </a>
-                            </li>
-                            <li class="menu-item menu-item-submenu" id="forklifts_menu" aria-haspopup="true"
-                                data-menu-toggle="hover">
-                                <a href="{{ url('/forklifts') }}" class="menu-link menu-toggle">
-                                    <span class="svg-icon menu-icon ">
-                                        <svg xmlns="http://www.w3.org/2000/svg"
-                                            xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px"
-                                            viewBox="0 0 24 24" version="1.1">
-                                            <g stroke="none" stroke-width="1" fill="#FFFFFF" fill-rule="evenodd">
-                                                <rect x="0" y="0" width="24" height="24" />
-                                                <path
-                                                    d="M14,13.381038 L14,3.47213595 L7.99460483,15.4829263 L14,13.381038 Z M4.88230018,17.2353996 L13.2844582,0.431083506 C13.4820496,0.0359007077 13.9625881,-0.12427877 14.3577709,0.0733126292 C14.5125928,0.15072359 14.6381308,0.276261584 14.7155418,0.431083506 L23.1176998,17.2353996 C23.3152912,17.6305824 23.1551117,18.1111209 22.7599289,18.3087123 C22.5664522,18.4054506 22.3420471,18.4197165 22.1378777,18.3482572 L14,15.5 L5.86212227,18.3482572 C5.44509941,18.4942152 4.98871325,18.2744737 4.84275525,17.8574509 C4.77129597,17.6532815 4.78556182,17.4288764 4.88230018,17.2353996 Z"
-                                                    fill="#000000" fill-rule="nonzero"
-                                                    transform="translate(14.000087, 9.191034) rotate(-315.000000) translate(-14.000087, -9.191034) " />
-                                            </g>
-                                        </svg>
-                                        <!--end::Svg Icon-->
-                                    </span>
-                                    <span class="menu-text ">{{ __('messages.forklifts') }}</span>
-                                </a>
-                            </li>
-
-                            <li class="menu-item menu-item-submenu" id="maintenance_menu" aria-haspopup="true"
-                                data-menu-toggle="hover">
-                                <a href="{{ url('/maintenance') }}" class="menu-link menu-toggle">
-                                    <span class="svg-icon menu-icon ">
-                                        <svg xmlns="http://www.w3.org/2000/svg"
-                                            xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px"
-                                            viewBox="0 0 24 24" version="1.1">
-                                            <g stroke="none" stroke-width="1" fill="#FFFFFF" fill-rule="evenodd">
-                                                <rect x="0" y="0" width="24" height="24" />
-                                                <path
-                                                    d="M3.95709826,8.41510662 L11.47855,3.81866389 C11.7986624,3.62303967 12.2013376,3.62303967 12.52145,3.81866389 L20.0429,8.41510557 C20.6374094,8.77841684 21,9.42493654 21,10.1216692 L21,19.0000642 C21,20.1046337 20.1045695,21.0000642 19,21.0000642 L4.99998155,21.0000673 C3.89541205,21.0000673 2.99998155,20.1046368 2.99998155,19.0000673 L2.99999828,10.1216672 C2.99999935,9.42493561 3.36258984,8.77841732 3.95709826,8.41510662 Z M10,13 C9.44771525,13 9,13.4477153 9,14 L9,17 C9,17.5522847 9.44771525,18 10,18 L14,18 C14.5522847,18 15,17.5522847 15,17 L15,14 C15,13.4477153 14.5522847,13 14,13 L10,13 Z"
-                                                    fill="#000000" />
-                                            </g>
-                                        </svg>
-                                        <!--end::Svg Icon-->
-                                    </span>
-                                    <span class="menu-text ">{{ __('messages.maintainance') }}</span>
-                                </a>
-                            </li>
-
-                            <li class="menu-item menu-item-submenu" id="inspections_main_menu" aria-haspopup="true" data-menu-toggle="hover"><a
-                                    href="javascript:;" class="menu-link menu-toggle">
-                                    <span class="svg-icon menu-icon">
-                                        <!--begin::Svg Icon | path:/metronic/theme/html/demo1/dist/assets/media/svg/icons/Design/Bucket.svg-->
-                                        <svg xmlns="http://www.w3.org/2000/svg"
-                                            xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px"
-                                            viewBox="0 0 24 24" version="1.1">
-                                            <g stroke="none" stroke-width="1" fill="#FFFFFF" fill-rule="evenodd">
-                                                <rect x="0" y="0" width="24" height="24">
-                                                </rect>
-                                                <path
-                                                    d="M18,14 C16.3431458,14 15,12.6568542 15,11 C15,9.34314575 16.3431458,8 18,8 C19.6568542,8 21,9.34314575 21,11 C21,12.6568542 19.6568542,14 18,14 Z M9,11 C6.790861,11 5,9.209139 5,7 C5,4.790861 6.790861,3 9,3 C11.209139,3 13,4.790861 13,7 C13,9.209139 11.209139,11 9,11 Z"
-                                                    fill="#000000" fill-rule="nonzero" opacity="0.3" />
-                                                <path
-                                                    d="M17.6011961,15.0006174 C21.0077043,15.0378534 23.7891749,16.7601418 23.9984937,20.4 C24.0069246,20.5466056 23.9984937,21 23.4559499,21 L19.6,21 C19.6,18.7490654 18.8562935,16.6718327 17.6011961,15.0006174 Z M0.00065168429,20.1992055 C0.388258525,15.4265159 4.26191235,13 8.98334134,13 C13.7712164,13 17.7048837,15.2931929 17.9979143,20.2 C18.0095879,20.3954741 17.9979143,21 17.2466999,21 C13.541124,21 8.03472472,21 0.727502227,21 C0.476712155,21 -0.0204617505,20.45918 0.00065168429,20.1992055 Z"
-                                                    fill="#000000" fill-rule="nonzero" />
-                                            </g>
-                                        </svg>
-                                    </span><span class="menu-text">{{ __('messages.inspections') }}</span><i
-                                        class="menu-arrow"></i></a>
-                                <div class="menu-submenu " id="inspections_sub_menu" style="display: none; overflow: hidden;"
-                                    kt-hidden-height="80"><i class="menu-arrow"></i>
-                                    <ul class="menu-subnav">
-                                        <li class="menu-item " id="inspection_menu" aria-haspopup="true"><a
-                                                href="{{ url('/inspections') }}" class="menu-link "><i
-                                                    class="menu-bullet menu-bullet-dot"><span></span></i><span
-                                                    class="menu-text ">{{ __('messages.routine_inspections') }}</span></a>
-                                        </li>
-                                        <li class="menu-item " id="custom_inspection_menu" aria-haspopup="true"><a
-                                                href="{{ url('/custom/inspections') }}" class="menu-link "><i
-                                                    class="menu-bullet menu-bullet-dot"><span></span></i><span
-                                                    class="menu-text ">{{ __('messages.custom_inspectins') }}</span></a>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </li>
-                            <li class="menu-item menu-item-submenu" id="reports_menu" aria-haspopup="true"
-                                data-menu-toggle="hover">
-                                <a href="{{ url('/operational/control') }}" class="menu-link menu-toggle">
-                                    <span class="svg-icon menu-icon ">
-                                        <svg xmlns="http://www.w3.org/2000/svg"
-                                            xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px"
-                                            viewBox="0 0 24 24" version="1.1">
-                                            <g stroke="none" stroke-width="1" fill="#FFFFFF" fill-rule="evenodd">
-                                                <rect x="0" y="0" width="24" height="24" />
-                                                <path
-                                                    d="M5,5 L19,5 C19.5522847,5 20,5.44771525 20,6 C20,6.55228475 19.5522847,7 19,7 L5,7 C4.44771525,7 4,6.55228475 4,6 C4,5.44771525 4.44771525,5 5,5 Z M5,13 L19,13 C19.5522847,13 20,13.4477153 20,14 C20,14.5522847 19.5522847,15 19,15 L5,15 C4.44771525,15 4,14.5522847 4,14 C4,13.4477153 4.44771525,13 5,13 Z"
-                                                    fill="#000000" opacity="0.3" />
-                                                <path
-                                                    d="M11,9 L19,9 C19.5522847,9 20,9.44771525 20,10 C20,10.5522847 19.5522847,11 19,11 L11,11 C10.4477153,11 10,10.5522847 10,10 C10,9.44771525 10.4477153,9 11,9 Z M11,17 L19,17 C19.5522847,17 20,17.4477153 20,18 C20,18.5522847 19.5522847,19 19,19 L11,19 C10.4477153,19 10,18.5522847 10,18 C10,17.4477153 10.4477153,17 11,17 Z"
-                                                    fill="#000000" />
-                                            </g>
-                                        </svg>
-                                        <!--end::Svg Icon-->
-                                    </span>
-                                    <span class="menu-text">{{ __('messages.reports') }}</span>
-                                </a>
-                            </li>
-                            <li class="menu-item menu-item-submenu" id="trends_main_menu" aria-haspopup="true"
-                                data-menu-toggle="hover">
-                                <a href="javascript:;" class="menu-link menu-toggle">
-                                    <span class="svg-icon svg-icon-primary svg-icon-2x">
-                                        <!--begin::Svg Icon | path:/var/www/preview.keenthemes.com/metronic/releases/2021-05-14-112058/theme/html/demo8/dist/../src/media/svg/icons/Shopping/Chart-line2.svg--><svg
-                                            xmlns="http://www.w3.org/2000/svg"
-                                            xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px"
-                                            viewBox="0 0 24 24" version="1.1">
-                                            <g stroke="none" stroke-width="1" fill="#FFFFFF" fill-rule="evenodd">
-                                                <rect x="0" y="0" width="24" height="24" />
-                                                <path
-                                                    d="M5,19 L20,19 C20.5522847,19 21,19.4477153 21,20 C21,20.5522847 20.5522847,21 20,21 L4,21 C3.44771525,21 3,20.5522847 3,20 L3,4 C3,3.44771525 3.44771525,3 4,3 C4.55228475,3 5,3.44771525 5,4 L5,19 Z"
-                                                    fill="#000000" fill-rule="nonzero" />
-                                                <path
-                                                    d="M8.7295372,14.6839411 C8.35180695,15.0868534 7.71897114,15.1072675 7.31605887,14.7295372 C6.9131466,14.3518069 6.89273254,13.7189711 7.2704628,13.3160589 L11.0204628,9.31605887 C11.3857725,8.92639521 11.9928179,8.89260288 12.3991193,9.23931335 L15.358855,11.7649545 L19.2151172,6.88035571 C19.5573373,6.44687693 20.1861655,6.37289714 20.6196443,6.71511723 C21.0531231,7.05733733 21.1271029,7.68616551 20.7848828,8.11964429 L16.2848828,13.8196443 C15.9333973,14.2648593 15.2823707,14.3288915 14.8508807,13.9606866 L11.8268294,11.3801628 L8.7295372,14.6839411 Z"
-                                                    fill="#000000" fill-rule="nonzero" opacity="0.3"
-                                                    transform="translate(14.000019, 10.749981) scale(1, -1) translate(-14.000019, -10.749981) " />
-                                            </g>
-                                        </svg>
-                                        <!--end::Svg Icon-->
-                                    </span>
-                                    <span class="menu-text">&nbsp;&nbsp;Trends</span><i class="menu-arrow"></i>
-                                </a>
-                                <div class="menu-submenu " id="trends_sub_menu" style="display: none; overflow: hidden;"
-                                    kt-hidden-height="80"><i class="menu-arrow"></i>
-                                    <ul class="menu-subnav">
-                                        <li class="menu-item " id="trends_checklists_menu" aria-haspopup="true"><a
-                                                href="{{ url('/trends/checklists') }}" class="menu-link "><i
-                                                    class="menu-bullet menu-bullet-dot"><span></span></i><span
-                                                    class="menu-text ">{{ __('messages.checklist') }}</span></a>
-                                        </li>
-                                        <li class="menu-item " id="trends_control_menu" aria-haspopup="true"><a
-                                                href="{{ url('/trends/control') }}" class="menu-link "><i
-                                                    class="menu-bullet menu-bullet-dot"><span></span></i><span
-                                                    class="menu-text ">{{ __('messages.control') }}</span></a>
-                                        </li>
-                                        <li class="menu-item " id="trends_maintenance_menu" aria-haspopup="true"><a
-                                                href="{{ url('/trends/maintenance') }}" class="menu-link "><i
-                                                    class="menu-bullet menu-bullet-dot"><span></span></i><span
-                                                    class="menu-text ">{{ __('messages.maintainance') }}</span></a>
-                                        </li>
-                                        <li class="menu-item " id="trends_productivity_menu" aria-haspopup="true"><a
-                                                href="{{ url('/trends/productivity') }}" class="menu-link "><i
-                                                    class="menu-bullet menu-bullet-dot"><span></span></i><span
-                                                    class="menu-text ">{{ __('messages.productivity') }}</span></a>
-                                        </li>
-                                        <li class="menu-item " id="trends_security_menu" aria-haspopup="true"><a
-                                                href="{{ url('/trends/security') }}" class="menu-link "><i
-                                                    class="menu-bullet menu-bullet-dot"><span></span></i><span
-                                                    class="menu-text ">{{ __('messages.security') }}</span></a>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </li>
-                            <li class="menu-item menu-item-submenu" id="stats_main_menu" aria-haspopup="true"
-                                data-menu-toggle="hover">
-                                <a href="javascript:;" class="menu-link menu-toggle">
-                                    <span class="svg-icon svg-icon-primary svg-icon-2x">
-                                        <!--begin::Svg Icon | path:/var/www/preview.keenthemes.com/metronic/releases/2021-05-14-112058/theme/html/demo8/dist/../src/media/svg/icons/Code/Option.svg--><svg
-                                            xmlns="http://www.w3.org/2000/svg"
-                                            xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px"
-                                            viewBox="0 0 24 24" version="1.1">
-                                            <g stroke="none" stroke-width="1" fill="#ffffff" fill-rule="evenodd">
-                                                <rect x="0" y="0" width="24" height="24" />
-                                                <rect fill="#000000" opacity="0.3" x="12" y="7"
-                                                    width="10" height="2" rx="1" />
-                                                <path
-                                                    d="M2,9 C1.44771525,9 1,8.55228475 1,8 C1,7.44771525 1.44771525,7 2,7 L7.35012691,7 C8.14050434,7 8.85674733,7.46546704 9.17775001,8.18772307 L12.6498731,16 L22,16 C22.5522847,16 23,16.4477153 23,17 C23,17.5522847 22.5522847,18 22,18 L12.6498731,18 C11.8594957,18 11.1432527,17.534533 10.82225,16.8122769 L7.35012691,9 L2,9 Z"
-                                                    fill="#000000" fill-rule="nonzero" />
-                                            </g>
-                                        </svg>
-                                        <!--end::Svg Icon-->
-                                    </span>
-                                    <span class="menu-text">&nbsp;&nbsp;Stats</span><i class="menu-arrow"></i>
-                                </a>
-                                <div class="menu-submenu " id="stats_sub_menu" style="display: none; overflow: hidden;"
-                                    kt-hidden-height="80"><i class="menu-arrow"></i>
-                                    <ul class="menu-subnav">
-                                        <li class="menu-item " id="stats_checklists_menu" aria-haspopup="true"><a
-                                                href="{{ url('/stats/checklists') }}" class="menu-link "><i
-                                                    class="menu-bullet menu-bullet-dot"><span></span></i><span
-                                                    class="menu-text ">{{ __('messages.checklist') }}</span></a>
-                                        </li>
-                                        <li class="menu-item " id="stats_control_menu" aria-haspopup="true"><a
-                                                href="{{ url('/stats/control') }}" class="menu-link "><i
-                                                    class="menu-bullet menu-bullet-dot"><span></span></i><span
-                                                    class="menu-text ">{{ __('messages.control') }}</span></a>
-                                        </li>
-                                        <li class="menu-item " id="stats_maintenance_menu" aria-haspopup="true"><a
-                                                href="{{ url('/stats/maintenance') }}" class="menu-link "><i
-                                                    class="menu-bullet menu-bullet-dot"><span></span></i><span
-                                                    class="menu-text ">{{ __('messages.maintainance') }}</span></a>
-                                        </li>
-                                        <li class="menu-item " id="stats_productivity_menu" aria-haspopup="true"><a
-                                                href="{{ url('/stats/productivity') }}" class="menu-link "><i
-                                                    class="menu-bullet menu-bullet-dot"><span></span></i><span
-                                                    class="menu-text ">{{ __('messages.productivity') }}</span></a>
-                                        </li>
-                                        <li class="menu-item " id="stats_security_menu" aria-haspopup="true"><a
-                                                href="{{ url('/stats/security') }}" class="menu-link "><i
-                                                    class="menu-bullet menu-bullet-dot"><span></span></i><span
-                                                    class="menu-text ">{{ __('messages.security') }}</span></a>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </li> --}}
-
-
                         </ul>
                         <!--end::Menu Nav-->
                     </div>

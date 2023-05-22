@@ -155,8 +155,11 @@ class CompaniesController extends Controller
     public function companyOperators($company_id)
     {
         $operators = User::where('type', 'Forklift Operator')->where('company_id', $company_id)
-        ->whereDoesntHave('forklift', function ($query)  use ($company_id) {
-            $query->whereNotNull('operator_id');
+        ->whereDoesntHave('forklift', function ($query) {
+            $query->where(function ($subquery) {
+                $subquery->whereRaw("FIND_IN_SET(users.operator_id, operator_id) = 0")
+                        ->orWhereNull('operator_id');
+            });
         })
         ->get();
         return $operators;

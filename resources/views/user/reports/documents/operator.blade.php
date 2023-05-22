@@ -480,7 +480,11 @@
         $("#operator_address").html(data.address)
         $("#operator_id").html(data.operator_id)
         $("#operator_key").html(data.ibutton_key)
-        $("#operator_company").html(data.company.name)
+        if(data.company!= null){
+            $("#operator_company").html(data.company.name)
+        }else{
+            $("#operator_company").html("-")
+        }
         $("#operator_company_join").html(data.date_of_joining)
         const now = new Date();
         if (data.training_expiry != null) {

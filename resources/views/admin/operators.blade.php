@@ -40,7 +40,7 @@
                             <div class="dropdown-menu">
                                 <a class="dropdown-item " href="{{ url('admin/users') }}">
                                     {{ __('messages.user_managment') }}</a>
-                                <a class="dropdown-item" href="{{ url('admin/operators') }}">
+                                <a class="dropdown-item active" href="{{ url('admin/operators') }}">
                                     {{ __('messages.operator') }}</a>
                                 {{-- <a class="dropdown-item" href="{{ url('admin/operational/productivity') }}">{{__('messages.productivity')}}</a>
                                 <a class="dropdown-item "
@@ -359,6 +359,30 @@
                                 placeholder="Loading..." />
                         </div>
                         <div class="form-group">
+                            <label>{{ __('messages.operator_id') }}:</label>
+                            <input type="text" name="operator_id" id="operator_id" class="form-control form-control-solid" value="{{old('operator_id')}}" 
+                                required />
+                        </div>
+                        <div class="form-group">
+                            <label>{{ __('messages.i_button') }}:</label>
+                            <input type="text" name="ibutton_key" id="ibutton_key" class="form-control form-control-solid" value="{{old('ibutton_key')}}" 
+                                required />
+                        </div>
+                        <div class="form-group">
+                            <label>{{ __('messages.driving_license') }}:</label>
+                            <input type="text" name="license" id="license" class="form-control form-control-solid" required value="{{old('license')}}"  />
+                        </div>
+                        <div class="form-group">
+                            <label>{{ __('messages.training_certificate') }}:</label>
+                            <input type="text" name="training_certificate" id="training_certificate" class="form-control form-control-solid" value="{{old('training_certificate')}}" 
+                                required />
+                        </div>
+                        <div class="form-group">
+                            <label>{{ __('messages.joining_date') }}:</label>
+                            <input type="date" name="date_of_joining" id="date_of_joining" class="form-control form-control-solid" value="{{old('date_of_joining')}}"
+                                required />
+                        </div>
+                        <div class="form-group">
                             <label>{{ __('messages.email_address') }}:</label>
                             <input type="email" name="email" id="email"
                                 class="form-control form-control-solid" value="Loading..." required
@@ -567,6 +591,11 @@
                 $("#user_id").val(data.id)
                 $("#name").val(data.name)
                 $("#email").val(data.email)
+                $("#ibutton_key").val(data.ibutton_key)
+                $("#license").val(data.license)
+                $("#training_certificate").val(data.training_certificate)
+                $("#operator_id").val(data.operator_id)
+                $("#date_of_joining").val(data.date_of_joining)
                 $("#selectWarehouse").val(data.company_id)
                 $("#userType").val(data.type)
                 $("#phone").val(data.phone)
