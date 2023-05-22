@@ -289,19 +289,6 @@
                                     class="form-control">
                             </div>
                         </div>
-                        <div id="kt_card_widget_13_chart" class="row p-6">
-                            <div class="col-md-4">
-                                <label for="week-input">SERIE</label>
-                                <input type="week" id="week-input" onchange="weekChange()" name="week"
-                                    class="form-control">
-                            </div>
-
-                            <div class="col-md-4">
-                                <label for="month-input">Select Month:</label>
-                                <input type="month" id="month-input" onchange="monthChange()" name="month"
-                                    class="form-control">
-                            </div>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -827,7 +814,7 @@
         let last_time = "-"
         let speed = 0
         let braking = 0
-        let acceleration = 0
+        let accelerations = 0
         let contact = "Off"
         let motion = "Machine Stopped"
         if (data.position != null) {
