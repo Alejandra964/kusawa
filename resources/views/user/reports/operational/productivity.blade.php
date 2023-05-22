@@ -819,7 +819,7 @@
         let last_time = "-"
         let speed = 0
         let braking = 0
-        let acceleration = 0
+        let accelerations = 0
         let contact = "Off"
         let motion = "Machine Stopped"
         if (data.position != null) {
