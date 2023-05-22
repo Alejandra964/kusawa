@@ -11,6 +11,8 @@ use App\Http\Requests\ValidationMessages;
 use App\Http\Resources\ErrorResource;
 use App\Helpers\Curl;
 use App\Models\CustomInspectionQuestions;
+use App\Models\Forklift;
+use App\Models\User;
 use \stdClass;
 
 class InspectionController extends Controller
@@ -43,11 +45,13 @@ class InspectionController extends Controller
         }
         $forkliftInspection = new ForkliftInspection;
         $forkliftInspection->operator_id = $request->user()->id;
-        $forkliftInspection->forklift_id = 1;
-        $forkliftInspection->radiator_level = $request->radiator_level;
-        $forkliftInspection->radiator_level_remark = $request->radiator_level_remark;
-        $forkliftInspection->engine_oil = $request->engine_oil;
-        $forkliftInspection->engine_oil_remark = $request->engine_oil_remark;
+        $forkliftInspection->forklift_id = Forklift::whereRaw("FIND_IN_SET(?, operator_id)", [$request->user()->id])->first();
+        if(isset($request->radiator_level) && isset($request->engine_oil)){
+            $forkliftInspection->radiator_level = $request->radiator_level;
+            $forkliftInspection->radiator_level_remark = $request->radiator_level_remark;
+            $forkliftInspection->engine_oil = $request->engine_oil;
+            $forkliftInspection->engine_oil_remark = $request->engine_oil_remark;
+        }
         $forkliftInspection->hydraulic_oil = $request->hydraulic_oil;
         $forkliftInspection->hydraulic_oil_remark = $request->hydraulic_oil_remark;
         $forkliftInspection->brake_fluid = $request->brake_fluid;

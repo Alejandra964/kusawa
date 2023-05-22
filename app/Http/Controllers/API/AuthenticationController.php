@@ -66,8 +66,14 @@ class AuthenticationController extends Controller
                     $driver->fcm_token = $request->fcm_token;
                     $driver->save();
                 }
+                $forklift = Forklift::whereRaw("FIND_IN_SET(?, operator_id)", [$driver->id])->first();
                 $data = new stdClass();
                 $data->bearer_token = $driver->createToken('DriverLoginAuth')->accessToken;
+                if($forklift == null){
+                    $data->forklift_id = 0;
+                }else{
+                    $data->forklift_id = $forklift->id;
+                }
                 return $this->apiJsonResponse(200, "Login Success", $data, "");
             } else {
                 return $this->apiJsonResponse(400, "Invalid Login", '', "Driver Credentials do not match");
