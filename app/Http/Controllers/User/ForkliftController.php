@@ -160,12 +160,20 @@ class ForkliftController extends Controller
     }
     public function positions()
     {
-        $forklifts = Forklift::where('id', '>', 0)->where('device_id', '!=', 'Not Assigned')->with('device', 'company')->get();
-        $device_ids = '';
+        $forklifts = Forklift::where('company_id', Auth::user()->company_id)->where('device_id', '!=', null)->with('device', 'company')->get();
+        // dd($forklifts);
+        // $device_ids = '';
+        // foreach ($forklifts as $value) {
+        //     if($value->device != null)
+        //     $device_ids .= 'deviceId=' . $value->device->tc_device_id . "&";
+        // }
+        // $device_ids = substr($device_ids, 0, -1);
         $data = [];
+        // $device_ids = substr($device_ids, 0, -1);
         $positions = $this->TcDeviceService->positions();
         foreach ($forklifts as $key => $value) {
             foreach ($positions as $val) {
+                if($value->device != null)
                 if ($value->device->tc_device_id == $val->deviceId) {
                     $data[$key]['id'] = $value->device->tc_device_id;
                     $data[$key]['make'] = $value->make;
@@ -180,6 +188,7 @@ class ForkliftController extends Controller
                 }
             }
         }
+        // var_dump($data);
         return $data;
     }
 }

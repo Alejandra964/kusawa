@@ -605,6 +605,7 @@
                 for (let property in data) {
                     var modifiedProperty = property.replace(/_/g, ' ');
                     modifiedProperty = modifiedProperty.charAt(0).toUpperCase() + modifiedProperty.slice(1);
+                    // console.log(modifiedProperty);
                     if (modifiedProperty == "Moving") {
                         labels.push("Working");
                         values.push(data[property]);
@@ -617,7 +618,7 @@
                     } else if (modifiedProperty == "Transit") {
                         labels.push("Transit");
                         values.push(data[property]);
-                    } else if (modifiedProperty == "No-data") {
+                    } else if (modifiedProperty == "No data") {
                         labels.push("No Data");
                         values.push(data[property]);
                     }
@@ -634,7 +635,7 @@
                         type: "donut"
                     },
                     // colors: ["green", "yellow", "red", "blue", 'violet', 'gray'],
-                    colors: ["#1BC5BD", "#FFA800", "#F64E60", "#c86fe3", "#8c8c8c", "#73abff"],
+                    colors: ["#1BC5BD", "#FFA800", "#F64E60", "#8c8c8c", "#c86fe3", "#73abff"],
                     plotOptions: {
                         pie: {
                             donut: {

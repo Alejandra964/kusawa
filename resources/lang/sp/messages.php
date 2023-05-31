@@ -11,13 +11,14 @@ return [
     'enter_user_pass' => 'Ingresa tu usuario y contraseña',
     'username' => 'Usuario',
     'welcome' => 'Este es un mensaje de bienvenida!',
-    'sign_out'=>'desconectar',
+    'sign_out'=>'Desconectar',
     'home'=>'Hogar',
     'dashboard'=>'Panel',
     'working'=>'Trabajando',
-    'status_idling'=>'En Ralenti',
+    'status_idling'=>'En Ralentí',
     'shutdown'=>'Apagados',
     'download'=>'Descargar',
+    'maintenance'=>'Mantenimiento',
     'in_maintenance'=>'Mantenimiento',
     'options'=>'Opciones',
     'companies'=>'Empresa',
@@ -53,6 +54,7 @@ return [
     'user_managment'=>'Administradores',
     'devices'=>'Dispositivos',
     'register_d'=>'Registrar dispositivo',
+    'passed' => 'Aprobado',
     'unique_id'=>'IMEI Rastreador',
     'total_warehouse'=>'Total Áreas de Operación',
     'add_new'=>'Agregar Área',
@@ -67,7 +69,7 @@ return [
     'assign_warehouse'=>'Asignar Almacén',
     'assign_device'=>'Asignar dispositivo',
     'assign_driver'=>'Asignar conductor',
-    'register'=>'Registrar',
+    'register'=>'Registro',
     'cancel'=>'Cancelar',
     'add_forklift'=>'Agregar montacargas',
     'add'=>'Agregar',
@@ -124,7 +126,8 @@ return [
     'add_operator'=>'Agregar operador',
     'inspections'=>'Inspecciones',
     'routine_inspections'=>'Inspecciones de rutina',
-    'custom_inspectins'=>'Inspecciones personalizadas',
+    'custom_inspections'=>'Inspecciones personalizadas',
+    'view'=>'Vista',
     'question'=>'Pregunta',
     'new'=>'Nueva',
     'another'=>'Agrega otro',
@@ -148,7 +151,7 @@ return [
     'yesterday'=>'Ayer',
     'month'=>'Mes',
     'week'=>'Semana',
-    'last_reading'=>'Última lectura',
+    'last_reading'=>'Última Lectura',
     'activities'=>'Actividades',
     'alarms'=>'alarmas',
     'on'=>'EN',
@@ -174,7 +177,7 @@ return [
     'main_dashboard'=>'Tablero principal ',
     'fleet_status'=>'Estado de la flota',
     'use_of_fleet'=>'Uso de la flota durante el turno',
-    'idle'=>'Flota en Ralenq',
+    'idle'=>'Flota en Ralentí',
     'summary'=>'Resumen de la lista de verificación',
     'observation'=>'Sin Observaciones',
     'with_observation'=>'Con Observaciones',
@@ -199,11 +202,12 @@ return [
     'working'=>'Trabajando',
     //user->reports
     'productivity'=>'Productividad', 
-    'odometer'=>'Odómetro',
+    'odometer'=>'Horómetro',
     'hr_main'=>'Horas restantes Mantenimiento Prev',
     'scheduled_hrs'=>'Horas programadas Mantenimiento',
     'add_maintenance'=>'Agregar Mantenimiento',
     'general_maintenance'=>'Mantenimiento General',
+    'no_preventive_maintenance'=>'Nro. Mantenimiento Preventivo',
     'preventive_maintenance'=>'Mantenimiento Preventivo',
     'register_maintenance'=>'Registrar Mantenimiento',
     'update_odometer'=>'Actualizar Odómetro',
@@ -227,6 +231,7 @@ return [
     'productivity_driving'=>'Productividad-Marcha',
     'productivity_load'=>'Productividad-Carga',
 
+    'shift_hours'=>'Horas de turno',
     'seat_belt'=>'Cinturón de seguridad',
     'checklist_configured'=>'Lista de verificación configurada',
     'checklist_registration'=>'Registro de lista de verificación',
@@ -242,6 +247,7 @@ return [
     'items_with_problem'=>'Ítems con Problemas',
     'hrs_remaining_maintenance'=>'Horas Restantes Mantenimiento',
 
+    'number_of_forklifts'=>'Número de montacargas',
     'number_of_faults'=>'Número de faltas',
     'proper_maintenance'=>'Mantenimiento Correctivo',
     'gas_emission_certificate'=>'Certificado Emisión de Gases',
@@ -267,8 +273,7 @@ return [
     'key_id_button'=>'Llave de Identificación',
     'driver_license'=>'Licencia de conducir',
     'plant_where_you_work'=>'Planta donde trabajas',
-    'Date_of_entry_to_work_with_the_company'=>'Fecha de entrada a
-    trabajar con el
+    'Date_of_entry_to_work_with_the_company'=>'Fecha de entrada a trabajar con el
     compañía',
     'id_button'=>'Llave de identificación',
     'documentation'=>'Documentación',
@@ -280,6 +285,7 @@ return [
     'no'=>'No',
 
     
+    'in_transit' => 'En Traslado',
     'in_active' => ' Activo',
     'stopped' => ' Detenido',
     'moving' => 'Moviente',
@@ -320,6 +326,7 @@ return [
     'bad_items' => 'Items con problemas',
 
     
+    'trends' => 'Tendencia',
     'number_of_events' => 'Numero de eventos',
 
 

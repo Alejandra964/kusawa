@@ -57,6 +57,83 @@
         </div>
     </div>
     <!--end::Subheader-->
+    <div class="sec-header mb-5">
+        <!--begin::Container-->
+        <div class="container-fluid row d-flex align-items-stretch justify-content-between p-5">
+            <!--begin::Header Menu Wrapper-->
+            <div class="col-md-9" id="kt_header_menu_wrapper">
+                <!--begin::Header Menu-->
+                <div id="kt_header_menu" class="d-flex h-100 align-items-center">
+                    <!--begin::Header Nav-->
+                    <ul class="nav align-items-center">
+    
+                        <li class="nav-item dropdown">
+                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#" role="button"
+                                aria-haspopup="true" aria-expanded="false">
+                                {{ __('messages.users') }}
+                            </a>
+                            <span class="mx-2 text-muted"></span>
+
+                            <div class="dropdown-menu">
+                                <a class="dropdown-item " href="{{ url('users') }}">
+                                    {{ __('messages.user_managment') }}</a>
+                                <a class="dropdown-item" href="{{ url('operators') }}">
+                                    {{ __('messages.operator') }}</a>
+                                {{-- <a class="dropdown-item" href="{{ url('operational/productivity') }}">{{__('messages.productivity')}}</a>
+                                <a class="dropdown-item "
+                                    href="{{ url('operational/security') }}">{{ __('messages.security') }}</a> --}}
+                            </div>
+                        </li>
+                        {{-- text-white mx-2 bg-primary rounded-0 --}}
+                        <li class="nav-item ">
+                            <a class="nav-link" href="{{ url('warehouses') }}" role="button" aria-haspopup="true">
+                                {{ __('messages.warehouse') }}
+                            </a>
+                            <span class="mx-2 text-muted"></span>
+                            
+                        </li>
+                        <li class="nav-item ">
+                            <a class="nav-link  mx-2  rounded-0" href="{{ url('forklifts') }}" role="button"
+                                aria-haspopup="true">
+                                {{ __('messages.forklifts') }}
+                            </a>
+                            <span class="mx-2 text-muted"></span>
+                        </li>
+                        <li class="nav-item ">
+                            <a class="nav-link " href="{{ url('/maintenance') }}" role="button" aria-haspopup="true">
+                                {{ __('messages.maintenance') }}
+                            </a>
+                            <span class="mx-2 text-muted"></span>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link h-100 dropdown-toggle active" data-toggle="dropdown" href="#" role="button"
+                                aria-haspopup="true" aria-expanded="false">
+                                {{ __('messages.inspections') }}
+                            </a>
+                            <span class="mx-2 text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>{{ __('messages.custom_inspections') }}</span>
+
+                            <div class="dropdown-menu">
+                                <a class="dropdown-item  " href="{{ url('/inspections') }}">
+                                    {{ __('messages.routine_inspections') }}</a>
+                                <a class="dropdown-item active " href="{{ url('custom/inspections') }}">
+                                    {{ __('messages.custom_inspections') }}</a>
+                                {{-- <a class="dropdown-item" href="{{ url('admin/operational/productivity') }}">{{__('messages.productivity')}}</a>
+                                <a class="dropdown-item "
+                                    href="{{ url('admin/operational/security') }}">{{ __('messages.security') }}</a> --}}
+                            </div>
+                        </li>
+                    </ul>
+                    <!--end::Header Nav-->
+                </div>
+                <!--end::Header Menu-->
+            </div>
+            <!--end::Header Menu Wrapper-->
+            <!--begin::Topbar-->
+            
+            <!--end::Topbar-->
+        </div>
+        <!--end::Container-->
+    </div>
     <!--begin::Entry-->
     <div class="d-flex flex-column-fluid">
         <!--begin::Container-->
@@ -82,7 +159,7 @@
                 @endif
                 <div class="card-header flex-wrap border-0 pt-6 pb-0">
                     <div class="card-title">
-                        <h3 class="card-label">{{ __('messages.custom_inspectins') }}</h3>
+                        <h3 class="card-label">{{ __('messages.custom_inspections') }}</h3>
                     </div>
                     <div class="card-toolbar">
                         <button id="add-warehouse" data-toggle="modal" data-target="#warehouseAddModal"
@@ -188,6 +265,7 @@
     $("#custom_inspection_menu").addClass("menu-item-active");
     $("#inspections_main_menu").addClass("menu-item-open");
     $("#inspections_sub_menu").attr('style', "");
+    $("#users_main_menu").addClass("menu-item-active");
 
     $(document).ready(function() {
         var questionNo = 1;
@@ -281,7 +359,7 @@
                     orientation: 'landscape',
                     pageSize: 'LEGAL',
                     exportOptions: {
-                        columns: ':visible:not(:last-child)'
+                        columns: ':visible:not(:last-child):not(:first-child)'
                     },
                     customize: function(doc) {
                         doc.content[1].table.widths = Array(doc.content[1].table.body[0]
@@ -296,14 +374,14 @@
                     text: '{{ __('messages.print_pdf') }}',
                     title: $('h3').text(),
                     exportOptions: {
-                        columns: ':visible:not(:last-child)',
+                        columns: ':visible:not(:last-child):not(:first-child)',
                     },
                 }, {
                     extend: 'excel',
                     text: '{{ __('messages.Excel') }}',
                     title: $('h3').text(),
                     exportOptions: {
-                        columns: ':visible:not(:last-child)'
+                        columns: ':visible:not(:last-child):not(:first-child)'
                     }
                 },
                 {
@@ -311,7 +389,7 @@
                     text: '{{ __('messages.Copy') }}',
                     title: $('h3').text(),
                     exportOptions: {
-                        columns: ':visible:not(:last-child)'
+                        columns: ':visible:not(:last-child):not(:first-child)'
                     }
                 }
 

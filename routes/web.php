@@ -21,6 +21,7 @@ use App\Http\Controllers\User\TrendsController as UserTrendsController;
 use App\Http\Controllers\Admin\TrendsController as AdminTrendsController;
 use App\Http\Controllers\User\StatsController as UserStatsController;
 use App\Http\Controllers\Admin\StatsController as AdminStatsController;
+use App\Http\Controllers\Admin\InspectionController as AdminInspectionController;
 
 /*
 |--------------------------------------------------------------------------
@@ -111,6 +112,15 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::get('/forklifts/positions', [AdminForkliftsController::class, 'positions']);
   Route::get('/checklist/disable/{forklift}', [UserInspectionController::class, 'disableChecklist']);
   Route::post('/update/forklift/status', [AdminForkliftsController::class, 'changeAvailability']);
+
+
+  //Inspections
+  Route::get('/inspections', [AdminInspectionController::class, 'index']);
+  Route::get('/inspection/details/{id}', [AdminInspectionController::class, 'details']);
+  Route::get('custom/inspections', [AdminInspectionController::class, 'customInspections']);
+  Route::post('/create/custom/inspection/questions', [AdminInspectionController::class, 'storeCustomQuestions']);
+  Route::get('custom/inspection/details/{id}', [AdminInspectionController::class, 'customInspectionDetails']);
+  Route::get('/checklist/disable/{forklift}', [AdminInspectionController::class, 'disableChecklist']);
 
 
   //Reports

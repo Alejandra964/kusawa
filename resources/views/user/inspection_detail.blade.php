@@ -17,6 +17,86 @@
         </div>
     </div>
     <!--end::Subheader-->
+    
+    <div class="sec-header mb-5">
+        <!--begin::Container-->
+        <div class="container-fluid row d-flex align-items-stretch justify-content-between p-5">
+            <!--begin::Header Menu Wrapper-->
+            <div class="col-md-10" id="kt_header_menu_wrapper">
+                <!--begin::Header Menu-->
+                <div id="kt_header_menu" class="d-flex h-100 align-items-center">
+                    <!--begin::Header Nav-->
+                    <ul class="nav align-items-center">
+    
+                        <li class="nav-item dropdown">
+                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#" role="button"
+                                aria-haspopup="true" aria-expanded="false">
+                                {{ __('messages.users') }}
+                            </a>
+                            <span class="mx-2 text-muted"></span>
+
+                            <div class="dropdown-menu">
+                                <a class="dropdown-item " href="{{ url('users') }}">
+                                    {{ __('messages.user_managment') }}</a>
+                                <a class="dropdown-item" href="{{ url('operators') }}">
+                                    {{ __('messages.operator') }}</a>
+                                {{-- <a class="dropdown-item" href="{{ url('operational/productivity') }}">{{__('messages.productivity')}}</a>
+                                <a class="dropdown-item "
+                                    href="{{ url('operational/security') }}">{{ __('messages.security') }}</a> --}}
+                            </div>
+                        </li>
+                        {{-- text-white mx-2 bg-primary rounded-0 --}}
+                        <li class="nav-item ">
+                            <a class="nav-link" href="{{ url('warehouses') }}" role="button" aria-haspopup="true">
+                                {{ __('messages.warehouse') }}
+                            </a>
+                            <span class="mx-2 text-muted"></span>
+                            
+                        </li>
+                        <li class="nav-item ">
+                            <a class="nav-link  mx-2  rounded-0" href="{{ url('forklifts') }}" role="button"
+                                aria-haspopup="true">
+                                {{ __('messages.forklifts') }}
+                            </a>
+                            <span class="mx-2 text-muted"></span>
+                        </li>
+                        <li class="nav-item ">
+                            <a class="nav-link " href="{{ url('/maintenance') }}" role="button" aria-haspopup="true">
+                                {{ __('messages.maintenance') }}
+                            </a>
+                            <span class="mx-2 text-muted"></span>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link h-100 dropdown-toggle active" data-toggle="dropdown" href="#" role="button"
+                                aria-haspopup="true" aria-expanded="false">
+                                {{ __('messages.inspections') }}
+                            </a>
+                            <span class="mx-2 text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>{{ __('messages.routine_inspections') }}</span>
+                            <span class="mx-2 text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>{{ __('messages.view') }}</span>
+
+                            <div class="dropdown-menu">
+                                <a class="dropdown-item active " href="{{ url('/inspections') }}">
+                                    {{ __('messages.routine_inspections') }}</a>
+                                <a class="dropdown-item " href="{{ url('custom/inspections') }}">
+                                    {{ __('messages.custom_inspections') }}</a>
+                                {{-- <a class="dropdown-item" href="{{ url('admin/operational/productivity') }}">{{__('messages.productivity')}}</a>
+                                <a class="dropdown-item "
+                                    href="{{ url('admin/operational/security') }}">{{ __('messages.security') }}</a> --}}
+                            </div>
+                        </li>
+                    </ul>
+                    <!--end::Header Nav-->
+                </div>
+                <!--end::Header Menu-->
+            </div>
+            <a href="{{ URL::previous() }}" class="btn btn-secondary btn-pill p-5"> <i class="fa fa-reply"></i> Back</a>
+            <!--end::Header Menu Wrapper-->
+            <!--begin::Topbar-->
+            
+            <!--end::Topbar-->
+        </div>
+        <!--end::Container-->
+    </div>
     <!--begin::Entry-->
     <div class="d-flex flex-column-fluid">
         <!--begin::Container-->
@@ -62,7 +142,7 @@
 
                         <div class="col-xl-3">
                             <!--begin::Stats Widget 13-->
-                            <a href="#" class="card card-custom  card-stretch gutter-b" style="background: #1376d9">
+                            <a href="#" class="card card-custom  card-stretch gutter-b" style="background: #6b869b">
                                 <!--begin::Body-->
                                 <div class="card-body">
                        
@@ -79,7 +159,7 @@
 
                         <div class="col-xl-3">
                             <!--begin::Stats Widget 13-->
-                            <a href="#" class="card card-custom   card-stretch gutter-b" style="background: rgba(97,189,181,255)">
+                            <a href="#" class="card card-custom   card-stretch gutter-b" style="background: #8db1cc">
                                 <!--begin::Body-->
                                 <div class="card-body">
                                   
@@ -240,6 +320,7 @@
 
 
 
+$("#users_main_menu").addClass("menu-item-active");
 
 
 

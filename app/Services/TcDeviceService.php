@@ -164,41 +164,42 @@ class TcDeviceService
         // $data['harshAcceleration'] = 0;
         $i = 0;
         $data = [];
+        $data['alarms'] = [];
+        $data['activities'] = [];
         foreach ($events as $key => $event) {
-            if ($key == 0) {
-                // $data[$i]['deviceId']  = $event->deviceId;
-                array_push($device_array, $event->deviceId);
-                // $data[$i]['hardBreaking'] = 0;
-                // $data[$i]['harshAcceleration'] = 0;
-                // $data[$i]['transmission'] = 0;
-                // $data[$i]['oil'] = 0;
-                // $data[$i]['temperature'] = 0;
-                // $data[$i]['impacts'] = 0;
-            }
+            // if ($key == 0) {
+            //     // $data[$i]['deviceId']  = $event->deviceId;
+            //     array_push($device_array, $event->deviceId);
+            //     // $data[$i]['hardBreaking'] = 0;
+            //     // $data[$i]['harshAcceleration'] = 0;
+            //     // $data[$i]['transmission'] = 0;
+            //     // $data[$i]['oil'] = 0;
+            //     // $data[$i]['temperature'] = 0;
+            //     // $data[$i]['impacts'] = 0;
+            // }
             
-            if ($event->type == 'deviceOnline') {
-                $data[] = $event;
-            }
-            if ($event->type == 'deviceMoving') {
-                $data[] = $event;
-            }
             if ($event->type == 'deviceOffline') {
-                $data[] = $event;
+                $data['activities'][] = $event;
+            }elseif ($event->type == 'deviceUnknown') {
+                $data['activities'][] = $event;
+            }elseif ($event->type == 'deviceOnline') {
+                $data['activities'][] = $event;
+            }elseif ($event->type == 'deviceMoving') {
+                $data['activities'][] = $event;
+            }elseif ($event->type == 'deviceStopped') {
+                $data['activities'][] = $event;
+            }elseif ($event->type == 'ignitionOn') {
+                $data['activities'][] = $event;
+            }elseif ($event->type == 'ignitionOff') {
+                $data['activities'][] = $event;
+            }else{
+                $data['alarms'][] = $event;
             }
-            if ($event->type == 'deviceUnknown') {
-                $data[] = $event;
-            }
-            if ($event->type == 'ignitionOn') {
-                $data[] = $event;
-            }
-            if ($event->type == 'ignitionOff') {
-                $data[] = $event;
-            }
-            if ($key > 0 && !in_array($event->deviceId, $device_array)) {
-                $i++;
-                // $event= $event->deviceId;
-                array_push($device_array, $event->deviceId);
-            }
+            // if ($key > 0 && !in_array($event->deviceId, $device_array)) {
+            //     $i++;
+            //     // $event= $event->deviceId;
+            //     array_push($device_array, $event->deviceId);
+            // }
         }
         // dd($data);
         return $data;
@@ -380,7 +381,7 @@ class TcDeviceService
         $count['idle'] = 0;
         $count['inActive'] = 0;
         $count['stopped'] = 0;
-        $count['no-data'] = 0;
+        $count['no_data'] = 0;
         $count['moving_off'] = 0;
         foreach ($position_response as $key => $value) {
             if(in_array($value->deviceId,$devices)){

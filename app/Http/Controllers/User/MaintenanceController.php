@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 use App\Services\TcDeviceService;
 use Carbon\Carbon;
 use Yajra\DataTables\DataTables;
-
+use Illuminate\Support\Facades\Auth;
 class MaintenanceController extends Controller
 {
     protected $TcDeviceService;
@@ -22,9 +22,12 @@ class MaintenanceController extends Controller
     public function index(Request $request)
     {
         if ($request->ajax()) {
-            $data = Maintenance::where('id', '>', 0)->with('forklift')->orderBy('created_at', 'DESC');
+            $data = Maintenance::where('id', '>', 0)->with('forklift')->orderBy('created_at', 'DESC')->get();
             $device_ids = '';
-            foreach ($data as $value) {
+            foreach ($data as $key => $value) {
+                if($value->forklift->company_id != Auth::user()->company_id){
+                    $data->forget($key);
+                }
                 if ($value->device != null)
                     $device_ids .= "deviceId=" . $value->device->tc_device_id . "&";
             }
@@ -32,7 +35,7 @@ class MaintenanceController extends Controller
             return DataTables::of($data)->addIndexColumn()->make(true);
         }
 
-        $forklifts = Forklift::all();
+        $forklifts = Forklift::where('company_id',Auth::user()->company_id)->get();
         // dd($forklifts);
         return view('user.maintenance', compact('forklifts'));
     }

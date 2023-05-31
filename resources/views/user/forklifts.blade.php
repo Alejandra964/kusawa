@@ -64,6 +64,28 @@
                                 aria-haspopup="true">
                                 {{ __('messages.forklifts') }}
                             </a>
+                        </li>                             
+                        <li class="nav-item ">
+                            <a class="nav-link " href="{{ url('/maintenance') }}" role="button" aria-haspopup="true">
+                                {{ __('messages.maintenance') }}
+                            </a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link h-100 dropdown-toggle " data-toggle="dropdown" href="#" role="button"
+                                aria-haspopup="true" aria-expanded="false">
+                                {{ __('messages.inspections') }}
+                            </a>
+                            {{-- <span class="mx-2 text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>{{ __('messages.operator') }}</span> --}}
+
+                            <div class="dropdown-menu">
+                                <a class="dropdown-item " href="{{ url('/inspections') }}">
+                                    {{ __('messages.routine_inspections') }}</a>
+                                <a class="dropdown-item " href="{{ url('custom/inspections') }}">
+                                    {{ __('messages.custom_inspections') }}</a>
+                                {{-- <a class="dropdown-item" href="{{ url('admin/operational/productivity') }}">{{__('messages.productivity')}}</a>
+                                <a class="dropdown-item "
+                                    href="{{ url('admin/operational/security') }}">{{ __('messages.security') }}</a> --}}
+                            </div>
                         </li>
                     </ul>
                     <!--end::Header Nav-->
@@ -340,6 +362,7 @@
         allPositions();
     }, 5000);
     var markers = [];
+    var fitbounds = true;
     allPositions()
     var caricon = "{{ asset('/assets/media/icons/forklift.png') }}";
 
@@ -360,7 +383,8 @@
                 var i = 0;
                 var markerCoords = [];
                 var bounds = L.latLngBounds();
-                data.forEach(data => {
+                console.log(typeof data)
+                    Object.entries(data).forEach(([key, data]) => {
                     var coordinates = [data.latitude, data.longitude];
                     markerCoords.push(coordinates);
 
@@ -397,7 +421,10 @@
                     i++
                 });
 
-                leaflet.fitBounds(bounds);
+                if(fitbounds){
+                    leaflet.fitBounds(bounds);
+                    fitbounds = false
+                }
 
             }
         });
@@ -721,37 +748,40 @@
                 "sInfo": "@lang('messages.showing_entries', ['from' => '_START_', 'to' => '_END_', 'total' => '_TOTAL_'])"
             },
             dom: 'Bfrtip',
-            buttons: [{
-                    extend: 'pdfHtml5',
-                    text: '{{ __('messages.export') }}',
-                    title: $('h3').text(),
-                    orientation: 'landscape',
-                    pageSize: 'LEGAL',
-                    exportOptions: {
-                        columns: ':visible:not(:last-child)'
-                    },
-                    customize: function(doc) {
-                        doc.content[1].table.widths = Array(doc.content[1].table.body[0]
-                            .length + 1).join('*').split('');
-                        doc.defaultStyle.alignment = 'center';
-                        doc.styles.tableHeader.alignment = 'center';
+            buttons: [
+                // {
+                //     extend: 'pdfHtml5',
+                //     text: '{{ __('messages.export') }}',
+                //     title: $('h3').text(),
+                //     orientation: 'landscape',
+                //     pageSize: 'LEGAL',
+                //     exportOptions: {
+                //         columns: ':not(:last-child):not(:first-child)'
+                //     },
+                //     customize: function(doc) {
+                //         doc.content[1].table.widths = Array(doc.content[1].table.body[0]
+                //             .length + 1).join('*').split('');
+                //         doc.defaultStyle.alignment = 'center';
+                //         doc.styles.tableHeader.alignment = 'center';
 
-                    },
+                //     },
 
-                }, {
+                // },
+                 {
                     extend: 'print',
                     text: '{{ __('messages.print_pdf') }}',
                     title: $('h3').text(),
                     // pageSize: 'LEGAL',
                     exportOptions: {
-                        columns: ':visible:not(:last-child)',
+                        columns: ':not(:last-child):not(:first-child)'
+
                     },
                 }, {
                     extend: 'excel',
                     text: '{{ __('messages.Excel') }}',
                     title: $('h3').text(),
                     exportOptions: {
-                        columns: ':visible:not(:last-child)'
+                        columns: ':not(:last-child):not(:first-child)'
                     }
                 },
                 {
@@ -759,7 +789,7 @@
                     text: '{{ __('messages.Copy') }}',
                     title: $('h3').text(),
                     exportOptions: {
-                        columns: ':visible:not(:last-child)'
+                        columns: ':not(:last-child):not(:first-child)'
                     }
                 }
 
