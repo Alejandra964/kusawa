@@ -37,6 +37,11 @@
     <!--end::Layout Themes-->
     <link rel="shortcut icon" href="{{ asset('/assets/media/logos/geoliftec-title-logo.png') }}" />
 
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
+
+
 
 </head>
 <div class="sec-header">
@@ -54,7 +59,7 @@
                             role="button" aria-haspopup="true" aria-expanded="false">
                             {{ __('messages.operational') }}
                         </a>
-                        <span class="text-muted position-absolute" style="top:90%; left:15%"><svg
+                        <span class="text-muted position-absolute" style="top:90%; "><svg
                                 xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                                 fill="none" stroke="#000000" stroke-width="0" stroke-linecap="round"
                                 stroke-linejoin="round">
@@ -174,7 +179,7 @@
             <div class="col-lg-4 mb-5">
                 <div class="card">
                     <div class="card-header pb-0">
-                        <h4 class="card-title">{{ __('messages.forklifts') }} ID: <span id="fork_id"> SURMER -30147
+                        <h4 class="card-title">{{ __('messages.forklifts') }} ID: <span id="fork_id"> -
                             </span></h4>
                     </div>
                     <div class="card-body p-0">
@@ -182,14 +187,13 @@
                             class="row d-flex justify-content-center align-items-center min-h-auto p-6 mb-3"
                             style="">
                             <div class="col-md-9 p-0">
-                                <span><b>{{ __('messages.location') }}: </b> <span id="fork_loc">Islamabad,
-                                        Pakistan</span> </span><br>
-                                <span><b>{{ __('messages.brand') }}: </b> <span id="fork_brand">Toyota</span>
+                                <span><b>{{ __('messages.location') }}: </b> <span id="fork_loc"   style="cursor: pointer;">-</span> </span><br>
+                                <span><b>{{ __('messages.brand') }}: </b> <span id="fork_brand">-</span>
                                 </span><br>
-                                <span><b>{{ __('messages.model') }}: </b> <span id="fork_model">452-92</span>
+                                <span><b>{{ __('messages.model') }}: </b> <span id="fork_model">-</span>
                                 </span><br>
-                                <span><b>SERIE: </b> <span id="fork_serie">-</span> </span><br>
-                                <span><b>Type: </b> <span id="fork_type">Fuel</span> </span><br>
+                                <span><b>Serie: </b> <span id="fork_serie">-</span> </span><br>
+                                <span><b>{{ __("messages.type") }}: </b> <span id="fork_type">-</span> </span><br>
                             </div>
                             <div class="col-md-3 p-0 d-flex">
                                 <img src="{{ asset('assets/media/icons/Forklift icon.png') }}"
@@ -676,11 +680,78 @@
 
     </div>
 </div>
+<div class="modal fade" id="mapModal" tabindex="-1" role="dialog" aria-labelledby="mapModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="mapModalLabel">Path </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <i aria-hidden="true" class="ki ki-close"></i>
+                </button>
+            </div>
+            <div class="modal-body">
 
+                <div id="map" style="height: 470px;"></div>
+
+            </div>
+        </div>
+    </div>
+</div>
 <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>
 
+<script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 
 <script>
+    
+
+var leaflet = L.map('map', {
+        center: [45.521743896993634, -74.18518066406251],
+        zoom: 9,
+        fullscreenControl: true,
+    })
+
+    var leafletTitleLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    }).addTo(leaflet);
+    var Stadia_AlidadeSmoothDark = L.tileLayer(
+        'https://tiles.stadiamaps.com/tiles/alidade_smooth_dark/{z}/{x}/{y}{r}.png?api_key=d289f31a-a71d-4025-9b8d-c4716090f011', {
+            // 'Stadia-Auth':'d289f31a-a71d-4025-9b8d-c4716090f011',
+            attribution: '© <a href="https://stadiamaps.com/">Stadia Maps</a>, © <a href="https://openmaptiles.org/">OpenMapTiles</a> © <a href="http://openstreetmap.org">OpenStreetMap</a> contributors'
+        });
+    var osm = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"),
+        mqi = L.tileLayer("https://{s}.mqcdn.com/tiles/1.0.0/sat/{z}/{x}/{y}.png", {
+            subdomains: ['otile1', 'otile2', 'otile3', 'otile4']
+        });
+
+
+
+    var googleStreets = L.tileLayer('https://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+        maxZoom: 20,
+        subdomains: ['mt0', 'mt1', 'mt2', 'mt3']
+    });
+    // set custom SVG icon marker
+    var googleHybrid = L.tileLayer('https://{s}.google.com/vt/lyrs=s,h&x={x}&y={y}&z={z}', {
+        maxZoom: 20,
+        subdomains: ['mt0', 'mt1', 'mt2', 'mt3']
+    });
+    var googleSat = L.tileLayer('https://{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', {
+        maxZoom: 20,
+        subdomains: ['mt0', 'mt1', 'mt2', 'mt3']
+    });
+    var googleTerrain = L.tileLayer('https://{s}.google.com/vt/lyrs=p&x={x}&y={y}&z={z}', {
+        maxZoom: 20,
+        subdomains: ['mt0', 'mt1', 'mt2', 'mt3']
+    });
+    var baseMaps = {
+        "Street View": googleStreets,
+        "Open Hybrid View": googleHybrid,
+        "Google View": googleSat,
+        "Terrain View": googleTerrain,
+        "Dark Mode": Stadia_AlidadeSmoothDark
+    };
+    L.control.layers(baseMaps).addTo(leaflet);
     $(document).on('ready', function() {
 
         $("#reports_menu").addClass("menu-item-active");
@@ -808,12 +879,23 @@
         });
 
     }
+    function refreshMap() {
+        setTimeout(function() {
+            leaflet.eachLayer(function(layer) {
+                leaflet.removeLayer(layer);
+            });
+            leafletTitleLayer.addTo(leaflet);
+            leaflet.invalidateSize();
+        }, 500);
+    }
 
+    var selected = null
 
     $(".forklifts").on('click', function() {
         $(".forklifts").css("background-color", "");
         $(this).css("background-color", "#cfe4fd");
         var data = JSON.parse($(this).attr('data'));
+        selected = data
         console.log(data);
         let address = "-"
         let last_time = "-"
@@ -857,6 +939,27 @@
         $("#fork_alarms").html(braking + accelerations);
         $("#contact").html(contact);
         $(".info-table-header:first").trigger("click");
+    });
+    $("#fork_loc").on('click', function() {
+        $("#mapModal").modal("show");
+        refreshMap()
+
+        setTimeout(function() {
+            if (selected != null && selected.position != null) {
+
+                console.log(selected.position.latitude);
+                var startLatLng = [selected.position.latitude, selected.position.longitude];
+                var startMarker = L.marker(startLatLng).addTo(leaflet);
+                startMarker.bindPopup('Last Location').openPopup();
+                // leaflet.fitBounds(startMarker.getBounds());
+                leaflet.setView([selected.position.latitude, selected.position.longitude], 13);
+                toastr.success('Updated Location!');
+            } else {
+
+                toastr.error('Location not found!');
+            }
+        }, 2000);
+
     });
 </script>
 

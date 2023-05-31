@@ -18,6 +18,7 @@ return [
     'status_idling'=>'Idling',
     'shutdown'=>'Shutdown',
     'download'=>'Download',
+    'maintenance'=>'Maintenance',
     'in_maintenance'=>'In Maintenance',
     'options'=>'Options',
     'companies'=>'Companies',
@@ -125,7 +126,7 @@ return [
     'add_operator'=>'Add Operator',
     'inspections'=>'Inspections',
     'routine_inspections'=>'Routine Inspections',
-    'custom_inspectins'=>'Custom Inspectins',
+    'custom_inspections'=>'Custom Inspections',
     'question'=>'Question',
     'new'=>'New',
     'another'=>'Add another',
@@ -157,6 +158,7 @@ return [
     'speed'=>'Speed',
     'machine_state'=>'Machine State',
     'machine_stop'=>'Machine Stopped',
+    'view'=>'View',
     'route'=>'View Route',
     'navigate_date'=>'Navigate Date',
     'geofence_sector'=>'Geofence Sector',
@@ -170,6 +172,7 @@ return [
     'use_of_fleet'=>'Use of the fleet during the shift',
     'idle'=>'Idle Time',
     
+    'shift_hours'=>'Shift Hours',
     'summary'=>'Checklist Summary',
     'observation'=>'No Observation',
     'with_observation'=>'With Observation',
@@ -206,6 +209,7 @@ return [
     'march'=>'March',
     'scheduled_hrs'=>'Scheduled Hrs',
     'general_maintenance'=>'Maintenance General',
+    'no_preventive_maintenance'=>'Preventive Maintenance',
     'preventive_maintenance'=>'Preventive Maintenance',
     'register_maintenance'=>'Register Maintenance',
     'update_odometer'=>'Update Odometer',
@@ -244,6 +248,7 @@ return [
     'items_with_problem'=>'Items with problem',
     'hrs_remaining_maintenance'=>'Hrs Remaining Maintenance',
 
+    'number_of_forklifts'=>'Number of Forklifts',
     'number_of_faults'=>'Number of Faults',
     'proper_maintenance'=>' Proper Maintenance',
     'gas_emission_certificate'=>'Gas Emission Certificate',
@@ -281,6 +286,8 @@ return [
     'documentation_up_to_date'=>'Documentation up to date',
     'no'=>'No',
 
+    'passed' => 'Passed',
+    'in_transit' => ' In Transit',
     'in_active' => ' In-Active',
     'stopped' => ' Stopped',
     'moving' => 'Moving',
@@ -310,6 +317,7 @@ return [
     'good_items' => 'Items with problems',
     'bad_items' => 'Items withh problems',
 
+    'trends' => 'Trends',
     'number_of_events' => 'Number of events',
 
 

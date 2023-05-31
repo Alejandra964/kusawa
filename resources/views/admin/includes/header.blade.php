@@ -16,7 +16,7 @@
                                 <span class="menu-text">{{__('messages.home')}}</span>
                                 <i class="menu-arrow"></i>
                             </a>
-                          
+
                         </li>
                         </ul> --}}
                     <!--end::Header Nav-->
@@ -31,8 +31,8 @@
                     <div class="btn btn-icon w-auto btn-clean d-flex align-items-center btn-lg px-2" >
                         <span class="text-muted font-weight-bold font-size-base d-none d-md-inline mr-1">{{ __('messages.hi') }},</span>
                         <span class="text-dark-50 font-weight-bolder font-size-base d-none d-md-inline mr-3">{{ Auth::user()->name }}</span>
-                        <span class="symbol symbol-35 symbol-light-success">
-                            <span class="symbol-label font-size-h5 font-weight-bold">{{ substr(Auth::user()->name, 0, 1); }}</span>
+                        <span class="symbol symbol-35 ">
+                            <span class="symbol-label font-size-h5 font-weight-bold text-white" style="background:#6b869b">{{ substr(Auth::user()->name, 0, 1); }}</span>
                         </span>
                     </div>
                 </a>
@@ -42,7 +42,7 @@
                         <option value="sp" {{ session()->get('locale') == 'sp' ? 'selected' : '' }}>Español</option>                    
                     </select>
                 </div>
-                    <a href="{{ url('/logout') }}"  class="btn btn-light-primary m-auto font-weight-bold" >{{ __('messages.sign_out') }}</a>
+                    <a href="{{ url('/logout') }}"  class="btn  m-auto font-weight-bold text-white"  style="background:#bea19c">{{ __('messages.sign_out') }}</a>
 
                 <!--end::User-->
             </div>

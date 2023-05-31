@@ -229,4 +229,15 @@ class Forklift extends Model
             ->latest('maintenance_at')
             ->limit(1);
     }
+
+    public function corrective_hours()
+    {
+        return $this->hasOne(Maintenance::class, 'forklift_id')
+            ->where('preventive', 0)
+            ->where('status', 0)
+            ->where('type', 'Time')
+            ->where('maintenance_at', '>=', now())
+            ->latest('maintenance_at')
+            ->limit(1);
+    }
 }

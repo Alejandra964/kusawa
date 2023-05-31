@@ -99,6 +99,7 @@ class StatsController extends Controller
         $forklift = Forklift::where('device_id', '!=', null)->where('status', '!=', "Transit")->where('status', '!=', "Maintenance")->with('device')->get();
         $transit = Forklift::where('device_id', '!=', null)->where('status', "Transit")->count();
         $maintenance = Forklift::where('device_id', '!=', null)->where('status', "Maintenance")->count();
+        $no_data = Forklift::where('device_id', "Not Assigned")->orWhere('device_id',null)->count();
         $device_ids = [];
         foreach ($forklift as $key => $value) {
             if ($value->device != null) {
@@ -110,6 +111,7 @@ class StatsController extends Controller
         unset($data['moving_off']);
         $data['transit'] = $transit;
         $data['maintenance'] = $maintenance;
+        $data['no_data'] = $data['no_data'] + $no_data;
         // dd($data);
         return $data;
     }

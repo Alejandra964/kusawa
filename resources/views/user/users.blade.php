@@ -31,7 +31,7 @@
                     <ul class="nav align-items-center">
     
                         <li class="nav-item dropdown">
-                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#" role="button"
+                            <a class="nav-link h-100 dropdown-toggle active" data-toggle="dropdown" href="#" role="button"
                                 aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.users') }}
                             </a>
@@ -42,6 +42,7 @@
                                     {{ __('messages.user_managment') }}</a>
                                 <a class="dropdown-item" href="{{ url('operators') }}">
                                     {{ __('messages.operator') }}</a>
+
                                 {{-- <a class="dropdown-item" href="{{ url('operational/productivity') }}">{{__('messages.productivity')}}</a>
                                 <a class="dropdown-item "
                                     href="{{ url('operational/security') }}">{{ __('messages.security') }}</a> --}}
@@ -51,6 +52,8 @@
                             <a class="nav-link" href="{{ url('warehouses') }}" role="button" aria-haspopup="true">
                                 {{ __('messages.warehouse') }}
                             </a>
+                            <span class="mx-2 text-muted"></span>
+
                             
                         </li>
                         <li class="nav-item ">
@@ -58,6 +61,31 @@
                                 aria-haspopup="true">
                                 {{ __('messages.forklifts') }}
                             </a>
+                            <span class="mx-2 text-muted"></span>
+
+                        </li>
+                        <li class="nav-item ">
+                            <a class="nav-link " href="{{ url('/maintenance') }}" role="button" aria-haspopup="true">
+                                {{ __('messages.maintenance') }}
+                            </a>
+                            <span class="mx-2 text-muted"></span>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link h-100 dropdown-toggle " data-toggle="dropdown" href="#" role="button"
+                                aria-haspopup="true" aria-expanded="false">
+                                {{ __('messages.inspections') }}
+                            </a>
+                            <span class="mx-2 text-muted"></span>
+
+                            <div class="dropdown-menu">
+                                <a class="dropdown-item " href="{{ url('/inspections') }}">
+                                    {{ __('messages.routine_inspections') }}</a>
+                                <a class="dropdown-item " href="{{ url('custom/inspections') }}">
+                                    {{ __('messages.custom_inspections') }}</a>
+                                {{-- <a class="dropdown-item" href="{{ url('admin/operational/productivity') }}">{{__('messages.productivity')}}</a>
+                                <a class="dropdown-item "
+                                    href="{{ url('admin/operational/security') }}">{{ __('messages.security') }}</a> --}}
+                            </div>
                         </li>
                     </ul>
                     <!--end::Header Nav-->
@@ -104,7 +132,7 @@
                         <!--begin::Button-->
 
                         <button id="addUser" data-toggle="modal" data-target="#userAddModal"
-                            class="btn btn-primary font-weight-bolder">
+                            class="btn font-weight-bolder text-white" style="background: #6b869b">
                             <span class="svg-icon svg-icon-md">
                                 <!--begin::Svg Icon | path:assets/media/svg/icons/Design/Flatten.svg-->
                                 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
@@ -133,7 +161,7 @@
                         <div class="col-xl-3">
                             <!--begin::Stats Widget 13-->
                             <a href="#" class="card card-custom  card-stretch gutter-b"
-                                style="background: #1376d9">
+                                style="background: #6b869b">
                                 <!--begin::Body-->
                                 <div class="card-body">
                                     <span class="svg-icon svg-icon-2x svg-icon-white">
@@ -167,7 +195,7 @@
                         <div class="col-xl-3">
                             <!--begin::Stats Widget 13-->
                             <a href="#" class="card card-custom   card-stretch gutter-b"
-                                style="background: rgba(97,189,181,255)">
+                                style="background: #8db1cc">
                                 <!--begin::Body-->
                                 <div class="card-body">
                                     <span class="svg-icon svg-icon-2x svg-icon-white">
@@ -200,7 +228,7 @@
                         <div class="col-xl-3">
                             <!--begin::Stats Widget 13-->
                             <a href="#" class="card card-custom  card-stretch gutter-b "
-                                style="background: rgba(159,197,28,255); ">
+                                style="background: #2d6e66 ">
                                 <!--begin::Body-->
                                 <div class="card-body">
                                     <span class="svg-icon svg-icon-2x svg-icon-white">
@@ -661,7 +689,8 @@
                     orientation: 'landscape',
                     pageSize: 'LEGAL',
                     exportOptions: {
-                        columns: ':visible:not(:last-child)'
+                    columns: ':visible:not(:nth-child(2)):not(:last-child):not(:first-child)'
+
                     },
                     customize: function(doc) {
                         doc.content[1].table.widths = Array(doc.content[1].table.body[0]
@@ -677,14 +706,16 @@
                     title: $('h3').text(),
                     // pageSize: 'LEGAL',
                     exportOptions: {
-                        columns: ':visible:not(:last-child)',
+                    columns: ':visible:not(:nth-child(2)):not(:last-child):not(:first-child)'
+                        
                     },
                 }, {
                     extend: 'excel',
                     text: '{{ __('messages.Excel') }}',
                     title: $('h3').text(),
                     exportOptions: {
-                        columns: ':visible:not(:last-child)'
+                    columns: ':visible:not(:nth-child(2)):not(:last-child):not(:first-child)'
+                        
                     }
                 },
                 {
@@ -692,7 +723,8 @@
                     text: '{{ __('messages.Copy') }}',
                     title: $('h3').text(),
                     exportOptions: {
-                        columns: ':visible:not(:last-child)'
+                    columns: ':visible:not(:nth-child(2)):not(:last-child):not(:first-child)'
+                        
                     }
                 }
 

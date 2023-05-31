@@ -7,17 +7,21 @@ use Illuminate\Http\Request;
 use App\Services\DashboardService;
 use Auth;
 use App;
+use App\Models\Forklift;
 use App\Models\ForkliftInspection;
 use App\Models\Maintenance;
+use App\Services\TcDeviceService;
 use App\Models\User;
 
 class DashboardController extends Controller
 { 
     protected $DashboardService;
+    protected $TcDeviceService;
 
-    public function __construct(DashboardService $DashboardService)
+    public function __construct(DashboardService $DashboardService, TcDeviceService $TcDeviceService)
     {
         $this->DashboardService = $DashboardService;
+        $this->TcDeviceService = $TcDeviceService;
     }
 
 
@@ -54,7 +58,27 @@ class DashboardController extends Controller
 
     public function status(Request $request)
     {
-        return $this->DashboardService->status();
+        // return $this->DashboardService->status();
+
+        $forklift = Forklift::where('company_id', Auth::user()->company_id)->where('status', '!=', "Transit")->where('status', '!=', "Maintenance")->with('device')->get();
+        $transit = Forklift::where('company_id', Auth::user()->company_id)->where('status', "Transit")->count();
+        $maintenance = Forklift::where('company_id', Auth::user()->company_id)->where('status', "Maintenance")->count();
+        $no_data = Forklift::where('company_id', Auth::user()->company_id)->where('device_id', "Not Assigned")->orWhere('device_id',null)->count();
+
+        $device_ids = [];
+        foreach ($forklift as $key => $value) {
+            if ($value->device != null) {
+                array_push($device_ids, $value->device->tc_device_id);
+            }
+        }
+        $data = $this->TcDeviceService->deviceStatus($device_ids);
+        $data['moving'] = $data['moving'] + $data['moving_off'];
+        unset($data['moving_off']);
+        $data['transit'] = $transit;
+        $data['maintenance'] = $maintenance;
+        $data['no_data'] = $data['no_data'] + $no_data;
+        // dd($data);
+        return $data;
        
     }
 

@@ -56,6 +56,28 @@
                                 {{ __('messages.forklifts') }}
                             </a>
                         </li>
+                        <li class="nav-item ">
+                            <a class="nav-link " href="{{ url('/maintenance') }}" role="button" aria-haspopup="true">
+                                {{ __('messages.maintenance') }}
+                            </a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link h-100 dropdown-toggle " data-toggle="dropdown" href="#" role="button"
+                                aria-haspopup="true" aria-expanded="false">
+                                {{ __('messages.inspections') }}
+                            </a>
+                            {{-- <span class="mx-2 text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>{{ __('messages.operator') }}</span> --}}
+
+                            <div class="dropdown-menu">
+                                <a class="dropdown-item " href="{{ url('/inspections') }}">
+                                    {{ __('messages.routine_inspections') }}</a>
+                                <a class="dropdown-item " href="{{ url('custom/inspections') }}">
+                                    {{ __('messages.custom_inspections') }}</a>
+                                {{-- <a class="dropdown-item" href="{{ url('admin/operational/productivity') }}">{{__('messages.productivity')}}</a>
+                                <a class="dropdown-item "
+                                    href="{{ url('admin/operational/security') }}">{{ __('messages.security') }}</a> --}}
+                            </div>
+                        </li>
                     </ul>
                     <!--end::Header Nav-->
                 </div>
@@ -131,7 +153,7 @@
                         <div class="col-xl-4">
                             <!--begin::Stats Widget 13-->
                             <a href="#" class="card card-custom  card-stretch gutter-b"
-                                style="background: #1376d9">
+                                style="background: #6b869b">
                                 <!--begin::Body-->
                                 <div class="card-body">
                                     <span class="svg-icon svg-icon-2x svg-icon-white">

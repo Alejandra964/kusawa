@@ -43,7 +43,7 @@
         }
 
         span svg path {
-            fill: #1376d9 !important;
+            fill: #6b869b !important;
         }
 
         .aside-menu .menu-nav>.menu-item .menu-submenu .menu-item:not(.menu-item-parent):not(.menu-item-open):not(.menu-item-here):not(.menu-item-active):hover {
@@ -72,7 +72,7 @@
 
         .aside-menu .menu-nav>.menu-item.menu-item-active>.menu-heading,
         .aside-menu .menu-nav>.menu-item.menu-item-active>.menu-link {
-            background-color: #1376d9 !important;
+            background-color: #6b869b !important;
             color: white !important;
         }
 
@@ -82,8 +82,7 @@
 
         .aside-menu .menu-nav>.menu-item .menu-submenu .menu-item.menu-item-active>.menu-heading,
         .aside-menu .menu-nav>.menu-item .menu-submenu .menu-item.menu-item-active>.menu-link {
-            background-color: #1376d9 !important;
-
+            background-color: #6b869b !important;
         }
 
         .aside-minimize .brand .brand-logo span {
@@ -300,10 +299,10 @@
                                     <span class="menu-text">&nbsp;&nbsp;{{ __('messages.dashboard') }}</span></a>
 
                             </li>
-                            <li class="menu-item menu-item-submenu" id="stats_main_menu"><a
+                            <li class="menu-item menu-item-submenu" id="stats_main_menu" aria-haspopup="true"><a
                                     href="{{ url('stats/checklists') }}" class="menu-link">
-                                    <span class="svg-icon svg-icon-primary svg-icon-2x">
-                                        <!--begin::Svg Icon | path:/var/www/preview.keenthemes.com/metronic/releases/2021-05-14-112058/theme/html/demo8/dist/../src/media/svg/icons/Code/Option.svg--><svg
+                                    <span class="svg-icon menu-icon">
+                                        <svg
                                             xmlns="http://www.w3.org/2000/svg"
                                             xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px"
                                             viewBox="0 0 24 24" version="1.1">
@@ -318,12 +317,12 @@
                                         </svg>
                                         <!--end::Svg Icon-->
                                     </span>
-                                    <span class="menu-text">&nbsp;&nbsp;{{ __('messages.reports') }}</a>
+                                    <span class="menu-text">&nbsp;{{ __('messages.reports') }}</a>
 
                             </li>
                             <li class="menu-item menu-item-submenu" id="trends_main_menu"><a
                                     href="{{ url('trends/checklists') }}" class="menu-link">
-                                    <span class="svg-icon svg-icon-primary svg-icon-2x">
+                                    <span class="svg-icon menu-icon">
                                         <!--begin::Svg Icon | path:/var/www/preview.keenthemes.com/metronic/releases/2021-05-14-112058/theme/html/demo8/dist/../src/media/svg/icons/Shopping/Chart-line2.svg--><svg
                                             xmlns="http://www.w3.org/2000/svg"
                                             xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px"
@@ -341,7 +340,7 @@
                                         </svg>
                                         <!--end::Svg Icon-->
                                     </span>
-                                    <span class="menu-text">&nbsp;&nbsp;Trends</span></a>
+                                    <span class="menu-text">&nbsp;{{ __("messages.trends") }}</span></a>
 
                             </li>
                         </ul>

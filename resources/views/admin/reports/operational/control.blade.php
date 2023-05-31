@@ -59,7 +59,12 @@
                             role="button" aria-haspopup="true" aria-expanded="false">
                             {{ __('messages.operational') }}
                         </a>
-                    <span class="text-muted position-absolute" style="top:90%; left:15%"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>{{ __('messages.control') }}</span>
+                        <span class="text-muted position-absolute" style="top:90%; "><svg
+                                xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                fill="none" stroke="#000000" stroke-width="0" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M5 12h13M12 5l7 7-7 7" />
+                            </svg>{{ __('messages.control') }}</span>
 
                         <div class="dropdown-menu">
                             <a class="dropdown-item active" href="{{ url('admin/operational/control') }}">
@@ -175,7 +180,7 @@
             <div class="col-lg-4 mb-5">
                 <div class="card">
                     <div class="card-header pb-0">
-                        <h4 class="card-title">{{ __('messages.forklifts') }} ID: <span id="fork_id"> SURMER -30147
+                        <h4 class="card-title">{{ __('messages.forklifts') }} ID: <span id="fork_id"> -
                             </span></h4>
                     </div>
                     <div class="card-body p-0">
@@ -184,14 +189,13 @@
                             style="">
                             <div class="col-md-9 p-0">
                                 <span><b>{{ __('messages.location') }}: </b> <span id="fork_loc"
-                                        style="cursor: pointer;">Islamabad,
-                                        Pakistan</span> </span><br>
-                                <span><b>{{ __('messages.brand') }}: </b> <span id="fork_brand">Toyota</span>
+                                        style="cursor: pointer;">-</span> </span><br>
+                                <span><b>{{ __('messages.brand') }}: </b> <span id="fork_brand">-</span>
                                 </span><br>
-                                <span><b>{{ __('messages.model') }}: </b> <span id="fork_model">452-92</span>
+                                <span><b>{{ __('messages.model') }}: </b> <span id="fork_model">-</span>
                                 </span><br>
-                                <span><b>SERIE: </b> <span id="fork_serie">-</span> </span><br>
-                                <span><b>Type: </b> <span id="fork_type">Fuel</span> </span><br>
+                                <span><b>Serie: </b> <span id="fork_serie">-</span> </span><br>
+                                <span><b>{{ __("messages.type") }}: </b> <span id="fork_type">-</span> </span><br>
                             </div>
                             <div class="col-md-3 p-0 d-flex">
                                 <img src="{{ asset('assets/media/icons/Forklift icon.png') }}"
@@ -278,7 +282,7 @@
                                     </svg>
                                     <span id="fork_last_time"> 10 Mar 2023 9:03</span></span>
                             </div>
-                            <div class="col-lg-4 three-tabs spanflx p-0">
+                            <div class="col-lg-4 three-tabs spanflx p-0" id='activities_div' style="cursor: pointer">
                                 <p class="fw-600">{{ __('messages.activities') }}</p> <span class="text-muted">
                                     <svg width="18" height="16" viewBox="0 0 18 16" fill="none"
                                         xmlns="http://www.w3.org/2000/svg">
@@ -294,7 +298,7 @@
                                         <path
                                             d="M2.81253 12.9369C2.85615 12.9369 2.89933 12.9321 2.94187 12.9221C2.98462 12.9121 3.02542 12.8974 3.06448 12.8778C3.10354 12.8583 3.14 12.8344 3.17342 12.8064C3.20706 12.7784 3.23701 12.7467 3.26305 12.7118L7.86548 6.57574L10.232 9.88824C10.2576 9.92405 10.2871 9.9566 10.3206 9.98568C10.354 10.0145 10.3902 10.0393 10.4295 10.0599C10.4686 10.0803 10.5096 10.0959 10.5525 10.1068C10.5953 10.1176 10.6389 10.1233 10.6832 10.1237C10.7275 10.1246 10.7711 10.1202 10.8145 10.1107C10.8577 10.1011 10.8991 10.0864 10.9388 10.0668C10.9785 10.0473 11.0154 10.0232 11.0493 9.99479C11.0834 9.96637 11.1133 9.93446 11.1396 9.89866L15.3368 4.30209L15.4744 5.67904C15.4779 5.71333 15.4844 5.74718 15.4942 5.78038C15.5039 5.81359 15.5165 5.84549 15.5319 5.8763C15.5476 5.90712 15.5658 5.93642 15.5868 5.96398C15.6077 5.99132 15.6311 6.01671 15.6567 6.03993C15.6823 6.06315 15.7099 6.08377 15.7392 6.10178C15.7687 6.12001 15.7995 6.1352 15.8316 6.14779C15.864 6.16016 15.8969 6.16949 15.931 6.176C15.9649 6.18229 15.9992 6.18555 16.0339 6.18555C16.0525 6.18555 16.0712 6.18446 16.0903 6.18273C16.1272 6.17904 16.1632 6.17188 16.1986 6.16103C16.234 6.15018 16.2678 6.13607 16.3004 6.11871C16.3329 6.10113 16.3635 6.08073 16.392 6.05729C16.4206 6.03386 16.4464 6.00781 16.4699 5.97917C16.4933 5.95052 16.5137 5.91992 16.5311 5.88737C16.5484 5.8546 16.5623 5.82075 16.5732 5.78538C16.5838 5.75 16.5907 5.71398 16.5944 5.67709C16.5979 5.64041 16.5979 5.60352 16.5942 5.56684L16.313 2.75369C16.3106 2.75434 16.2767 2.58551 16.2288 2.50977C16.1986 2.46137 16.1619 2.41884 16.1187 2.38151C16.0753 2.3444 16.0276 2.31467 15.9751 2.2921C15.9228 2.26975 15.8681 2.25564 15.8114 2.24978C15.7548 2.24393 15.6984 2.24675 15.6426 2.25825L12.8295 2.82075C12.7936 2.82834 12.7589 2.83941 12.7253 2.85395C12.6914 2.86827 12.6595 2.88585 12.6291 2.90647C12.599 2.9273 12.571 2.95074 12.5454 2.97678C12.5196 3.00304 12.4968 3.03125 12.4766 3.06185C12.4564 3.09267 12.4395 3.12478 12.4256 3.15886C12.4117 3.19271 12.4013 3.22765 12.3943 3.26367C12.3874 3.2997 12.3839 3.33594 12.3839 3.37261C12.3841 3.40929 12.3878 3.44553 12.395 3.48156C12.4022 3.51758 12.4128 3.55252 12.4267 3.58637C12.4408 3.62023 12.4579 3.65235 12.4783 3.68294C12.4985 3.71333 12.5217 3.74176 12.5476 3.76758C12.5734 3.79362 12.6014 3.81684 12.6318 3.83746C12.6621 3.85786 12.6943 3.87522 12.7281 3.88954C12.7617 3.90386 12.7967 3.91472 12.8325 3.92209C12.8685 3.92947 12.9048 3.93338 12.9414 3.93381C12.9781 3.93403 13.0143 3.93077 13.0504 3.92405L14.4195 3.65039L10.7005 8.60851L8.33401 5.29601C8.3084 5.25998 8.27889 5.22765 8.24547 5.19857C8.21205 5.16949 8.17581 5.14475 8.13674 5.12435C8.09747 5.10395 8.05645 5.08833 8.0137 5.07748C7.97073 5.06663 7.92711 5.06098 7.88306 5.06055H7.87655C7.83293 5.06055 7.78974 5.06554 7.74721 5.07552C7.70467 5.08551 7.66387 5.10048 7.62481 5.12001C7.58575 5.13954 7.54951 5.1632 7.51609 5.19119C7.48245 5.21919 7.4525 5.25065 7.42646 5.28581L2.36287 12.0371C2.33162 12.0788 2.30667 12.1241 2.288 12.1727C2.26934 12.2216 2.25762 12.2719 2.25306 12.3238C2.24829 12.3759 2.25089 12.4275 2.26044 12.4787C2.27021 12.53 2.2867 12.579 2.31014 12.6257C2.33336 12.6723 2.36266 12.7148 2.39781 12.7535C2.43297 12.7921 2.47268 12.8251 2.51717 12.8524C2.56144 12.88 2.60875 12.9008 2.65888 12.9151C2.70901 12.9295 2.76023 12.9366 2.81253 12.9369Z"
                                             fill="#989898" />
-                                    </svg> 4</span>
+                                    </svg> <span id="fork_activities">0</span> </span>
                             </div>
                             <div class="col-lg-4 three-tabs spanflx p-0" id="alarms_div" style="cursor: pointer">
                                 <p class="fw-600">{{ __('messages.alarms') }}</p> <span class="text-muted">
@@ -1474,6 +1478,7 @@
     function ajaxCall(from, to) {
         // Send the AJAX request
         var alarms = []
+        var activities = []
         $.ajax({
             type: "POST",
             url: "{{ url('/admin/get/alarms') }}",
@@ -1488,8 +1493,10 @@
             },
             success: function(response) {
                 // Do something with the response
-                alarms = response
-                $("#fork_alarms").html(response.length);
+                alarms = response.alarms
+                activities = response.activities
+                $("#fork_activities").html(response.activities.length);
+                $("#fork_alarms").html(response.alarms.length);
             },
             error: function() {
                 // Handle errors
@@ -1513,13 +1520,32 @@
                     addTableRow([formattedDate, alarms[i].type])
                 }
             }
+        });
+
+
+        $("#activities_div").on('click', function() {
+
+            $("#activitiesModal").modal("show");
+
+            $("#activities_table_body").html("")
+
+            if (activities.length == 0) {
+                $("#activities_table_body").html("<tr ><td colspan='2'>No data</td></tr>")
+
+            } else {
+                for (let i = 0; i < activities.length; i++) {
+                    console.log(activities[i].eventTime);
+                    var formattedDate = (new Date(activities[i].eventTime)).toISOString().replace(/T|Z/g, ' ')
+                        .trim();
+
+                    addTableRow([formattedDate, activities[i].type])
+                }
+            }
 
 
         });
 
     }
-
-
     function addTableRow(data) {
         var table = document.getElementById("activities_table");
         var tbody = table.getElementsByTagName('tbody')[0];
@@ -1549,37 +1575,39 @@
         let acceleration = 0
         let contact = "Off"
         let motion = "Machine Stopped"
-        if(data.position != null){
+        if (data.position != null) {
             let serverTime = new Date(data.position.serverTime);
             last_time =
                 `${serverTime.getDate()}-${serverTime.getMonth()+1}-${serverTime.getFullYear()} ${serverTime.getHours()}:${serverTime.getMinutes()}:${serverTime.getSeconds()}`;
             braking = typeof data.braking !== 'undefined' ? data.braking : 0;
             accelerations = typeof data.accelerations !== 'undefined' ? data.accelerations : 0;
-            contact = typeof data.position.attributes.ignition !== 'undefined' ? data.position.attributes.ignition : "Off";
+            contact = typeof data.position.attributes.ignition !== 'undefined' ? data.position.attributes
+                .ignition : "Off";
             speed = (data.position.speed * 1.852).toFixed(2)
             motion = data.position.attributes.motion ? "Machine in Motion" : "Machine Stopped"
         }
 
-        if(data.forklift.device != null){
+        if (data.forklift.device != null) {
             $("#tc_device_id").val(data.forklift.device.tc_device_id)
         }
-        if(data.forklift.warehouse != null){
+        if (data.forklift.warehouse != null) {
             address = data.forklift.warehouse.name
         }
 
-        
+
         $("#contact").html(contact);
         $("#fork_loc").html(address)
         $("#fork_speed").html(speed);
         $("#fork_state").html(motion);
-        
+
         $("#fork_serie").html(data.forklift.serie)
 
 
         $("#fork_id").html(data.forklift.reg_no)
         $("#fork_brand").html(data.forklift.make)
         $("#fork_model").html(data.forklift.model)
-        $("#fork_type").html(data.forklift.electric == 0 ? "{{ __('messages.electric') }}" : "{{ __('messages.internal_combustion') }}");
+        $("#fork_type").html(data.forklift.electric == 0 ? "{{ __('messages.electric') }}" :
+            "{{ __('messages.internal_combustion') }}");
         $("#fork_last_time").html(last_time)
         $("#fork_alarms").html(braking + accelerations);
         $(".info-table-header:first").trigger("click");
