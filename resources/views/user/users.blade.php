@@ -695,8 +695,8 @@
                     customize: function(doc) {
                         doc.content[1].table.widths = Array(doc.content[1].table.body[0]
                             .length + 1).join('*').split('');
-                        doc.defaultStyle.alignment = 'center';
-                        doc.styles.tableHeader.alignment = 'center';
+                        doc.defaultStyle.alignment = 'left';
+                        doc.styles.tableHeader.alignment = 'left';
 
                     },
 

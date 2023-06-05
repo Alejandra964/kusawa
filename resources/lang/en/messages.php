@@ -62,6 +62,7 @@ return [
     'register_forklifts'=>'Register Forklifts',
     'make'=>'Make',
     'model'=>'Model',
+    'reg_date'=>'Registration Date',
     'registration'=>'Registration ',
     'operator'=>'Operator',
     'assign_company'=>'Assign Company',
@@ -69,6 +70,8 @@ return [
     'assign_device'=>'Assign Device',
     'assign_driver'=>'Assign Driver',
     'register'=>'Register',
+    'status'=>'Status',
+    'change_status'=>'Change Status',
     'cancel'=>'Cancel',
     'add_forklift'=>'Add Forklift',
     'add'=>'Add',
@@ -174,6 +177,7 @@ return [
     
     'shift_hours'=>'Shift Hours',
     'summary'=>'Checklist Summary',
+    'observations'=>'Observations',
     'observation'=>'No Observation',
     'with_observation'=>'With Observation',
     'temp_alarm'=>'Temperature Alarm',
@@ -215,6 +219,7 @@ return [
     'update_odometer'=>'Update Odometer',
     'activate_cutting'=>'Activate Cutting',
     'disable_cutting'=>'Disable Cutting',
+    'high_temperature'=>'High Temperature',
     'temperature'=>'Temperature',
     'Oil_pressure'=>'Oil Pressure',
     'transmission_oil'=>'Transmission Oil',
@@ -223,6 +228,14 @@ return [
     'observed_checklist'=>'Observed Checklist',
     'commulative_hours'=>'Commulative Hours',
     'remaining_hours'=>'Remaining Hours',
+
+
+    
+    'status_maintenance' => 'In Maintenance',
+    'available' => 'Available',
+    'overdue' => 'Overdue',
+    'deposit' => 'Deposit',
+    'transit' => 'In Transit',
 
     'usage'=>'Usage',
     'driving_productivity'=>'Driving Productivity',
@@ -243,6 +256,7 @@ return [
     'disable_restriction'=>'Disable restriction',
     'enable_restriction'=>'Enable restriction',
     'security_elements'=>'Security Elements',
+    'daily_inspection'=>'Daily Inspection',
     'daily_checklist'=>'Daily Checklist',
     'items_without_problem'=>'Items Without Problem',
     'items_with_problem'=>'Items with problem',
@@ -320,8 +334,10 @@ return [
     'trends' => 'Trends',
     'number_of_events' => 'Number of events',
 
-
-
+    'optimum' => 'Optimum',
+    'half' => 'Half',
+    'deficient' => 'Deficient',
+    'or' => 'or',
 
 
 
