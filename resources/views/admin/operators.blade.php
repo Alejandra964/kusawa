@@ -1,5 +1,12 @@
 @include('admin.includes.sidebar')
 @include('admin.includes.header')
+
+<style>
+    .multiselect-container.dropdown-menu {
+        height: 450px;
+        overflow-y: scroll;
+    }
+</style>
 <!--begin::Content-->
 <div class="content d-flex flex-column flex-column-fluid" id="kt_content">
     <!--begin::Subheader-->
@@ -322,13 +329,30 @@
                             </div>
                         </div>
 
-                        <div class="form-group">
+                        {{-- <div class="form-group">
                             <label>{{ __('messages.assign_company') }}:</label>
                             <select class="form-control form-control-solid" name="company_id">
                                 @foreach ($companies as $key => $value)
                                     <option value="{{ $value->id }}"
                                         @if (old('company_id') == $value->id) selected @endif>{{ $value->name }}</option>
                                 @endforeach
+                            </select>
+                        </div> --}}
+
+                        <div class="form-group">
+                            <label>{{ __('messages.assign_company') }}:</label>
+                            <select class="form-control form-control-solid" name="company_id" id="forklift_create">
+                                <option>{{ __('messages.not_assigned') }}</option>
+                                @foreach ($companies as $key => $value)
+                                    <option value="{{ $value->id }}">{{ $value->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>{{ __('messages.assign_warehouse') }}:</label>
+                            <select class="form-control form-control-solid" name="warehouse_id" id="warhouse_create">
+                                <option value="">{{ __('messages.select_company_first') }}</option>
                             </select>
                         </div>
 
@@ -588,6 +612,11 @@
 <script src="{{ asset('/assets/plugins/custom/datatables/datatables.bundle.js?v=7.0.5') }}"></script>
 {{-- <script src="{{ asset('/assets/js/pages/crud/datatables/basic/paginations.js?v=7.0.5') }}"></script> --}}
 
+<link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.16/css/bootstrap-multiselect.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.16/js/bootstrap-multiselect.min.js">
+</script>
+
 <script>
     "use strict";
 
@@ -628,7 +657,54 @@
     $("#operators_menu").addClass("menu-item-active");
     $("#users_main_menu").addClass("menu-item-active");
     $("#users_sub_menu").attr('style', "");
+    $('#forklift_create').on('change', function() {
+        var value = this.value;
+        $.ajax({
+            url: "{{ url('admin/get/company/warehouses') }}" + "/" + value,
+            method: "GET",
+            success: function(response) {
+                var options = '';
+                if (response.length == 0) {
+                    options += '<option> No Warehouse Available </option>';
+                } else {
+                    options += '<option>---Select Warehouse---</option>';
+                }
+                for (var j = 0, len = response.length; j < len; ++j) {
+                    options += '<option value="' + response[j]['id'] + '">' + response[j]['name'] +
+                        '</option>';
+                }
 
+                $("#warhouse_create").html(options);
+            }
+        });
+
+
+
+
+        $.ajax({
+            url: "{{ url('admin/get/company/operators') }}" + "/" + value,
+            method: "GET",
+            success: function(response) {
+                var options = '';
+                if (response.length == 0) {
+                    options += '<option disabled> No Operator Available </option>';
+                } else {
+                    options += '<option disabled>---Select Operator---</option>';
+                }
+                for (var j = 0, len = response.length; j < len; ++j) {
+                    options += '<option value="' + response[j]['id'] + '">' + response[j]['name'] +
+                        '</option>';
+                }
+
+                $("#operator_id_create").html(options);
+
+                $('#operator_id_create').multiselect('rebuild');
+
+            }
+        });
+
+
+    });
     $(document).on('click', '.edit-user', function() {
         let user = $(this).attr('user_id');
         // $("input[type=checkbox]").removeAttr('checked')
@@ -678,6 +754,33 @@
         $("#passChangeModal").modal('show');
     });
     $(document).ready(function() {
+                $('#operator_id_create').multiselect({
+            buttonWidth: '100%', // Minimum width
+            // enableFiltering: true, // Enable search
+            filterPlaceholder: '{{ __('messages.search') }}...', // Search placeholder
+            nonSelectedText: '{{ __('messages.select_an_operator') }}', // Default text
+            allSelectedText: '{{ __('messages.all_operators_selected') }}', // Text when all options are selected
+            includeSelectAllOption: true, // Show Select All option
+            selectAllText: '{{ __('messages.select_all') }}', // Select All text
+            enableCaseInsensitiveFiltering: true, // Enable case insensitive search
+            templates: { // Add search icon to the search box
+                filter: '<li class="multiselect-item filter"><div class="input-group"><input class="form-control multiselect-search" type="text"></div></li>',
+            }
+        });
+
+        $('#operator_id').multiselect({
+            buttonWidth: '100%', // Minimum width
+            // enableFiltering: true, // Enable search
+            filterPlaceholder: '{{ __('messages.search') }}...', // Search placeholder
+            nonSelectedText: '{{ __('messages.select_an_operator') }}', // Default text
+            allSelectedText: '{{ __('messages.all_operators_selected') }}', // Text when all options are selected
+            includeSelectAllOption: true, // Show Select All option
+            selectAllText: '{{ __('messages.select_all') }}...', // Select All text
+            enableCaseInsensitiveFiltering: true, // Enable case insensitive search
+            templates: { // Add search icon to the search box
+                filter: '<li class="multiselect-item filter"><div class="input-group"><input class="form-control multiselect-search" type="text"></div></li>',
+            }
+        });
         var table = $('#users_datatable').DataTable({
             paging: true,
             // pageLength : parseInt(vv),

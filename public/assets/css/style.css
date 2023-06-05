@@ -15,6 +15,9 @@ body {
 
     background: #F5F5F5 !important;
 }
+tbody tr{
+    text-align: left !important;
+}
 .bold-20{
     font-weight: 600;
     font-size:x-large;

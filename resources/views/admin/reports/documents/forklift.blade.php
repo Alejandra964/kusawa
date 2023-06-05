@@ -410,7 +410,7 @@
                                                         fill="white" />
                                                 </svg>
 
-                                                <span>{{ __('messages.certification_status') }}</span>
+                                                <span>{{ __('messages.status') }}</span>
                                             </div>
                                         </th>
                                         <th class="th-lg" scope="col">
@@ -423,7 +423,7 @@
                                                 </svg>
 
 
-                                                <span>{{ __('messages.last_renewal_date') }}</span>
+                                                <span>{{ __('messages.issue') }}</span>
                                             </div>
                                         </th>
                                         <th class="th-lg" scope="col">
@@ -503,7 +503,7 @@
                                                         fill="white" />
                                                 </svg>
 
-                                                <span>{{ __('messages.expiration_date') }} </span>
+                                                <span>{{ __('messages.validity') }} </span>
                                             </div>
                                         </th>
                                     </tr>
