@@ -22,6 +22,7 @@ return [
     'in_maintenance'=>'In Maintenance',
     'options'=>'Options',
     'companies'=>'Companies',
+    'company_id'=>'Company ID',
     'use'=>'Use',
     'users'=>'Users',
     'tracking_device'=>'Tracking Device',
@@ -189,7 +190,7 @@ return [
     'excessive_acceleration'=>'Excessive Acceleration',
     'impact'=>'Impacts',
     'maintenance_reminder'=>'Maintenance Reminder',
-    'up_to_date'=>'Up to date',
+    'up_to_date'=>'Valid',
     'expire'=>'Expired',
     'expire_doc'=>'Expired',
     'operator_documentation'=>'Operator Documentation',
@@ -202,6 +203,8 @@ return [
     'enter_password'=>'Enter Password',
     'driving_license'=>'License#',
     'training_certificate'=>'Training Certificate',
+    'forklift_training'=>'Forklift Training',
+
     'Registration_date_forklift'=>'Registration date',
     'not_assigned'=>'Not assigned',
     'select_company_first'=>'-- Select Company First --',
@@ -279,15 +282,20 @@ return [
     'certification'=>'Certification',
     'certification_status'=>'Certification status',
     'last_renewal_date'=>'Last Renewal Date',
+    'issue'=>'Issue',
     'duration'=>'Duration',
     'expiration_date'=>' Expiration Date',
-    
+    'validity'=>' Validity',
+    'domicile'=>'Domicile',
     'operator_name'=>'Operator Name',
     'id'=>'ID',
     'cell_phone'=>'Cell phone',
     'key_id_button'=>'Key ID button',
     'driver_license'=>'Driver License',
     'plant_where_you_work'=>'Plant where you work',
+    'operation_area'=>'Operation Area',
+    'incorporation_date'=>'Fecha de Incorporación',
+
     'Date_of_entry_to_work_with_the_company'=>'Date of entry to
     work with the
     company',
