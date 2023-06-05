@@ -597,7 +597,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="forkliftStatusModalLabel">Change Status</h5>
+                <h5 class="modal-title" id="forkliftStatusModalLabel">{{ __("messages.change_status") }}</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <i aria-hidden="true" class="ki ki-close"></i>
                 </button>
@@ -606,14 +606,14 @@
                 @csrf
                 <div class="modal-body">
                     <div class="form-group">
-                        <label> Status:</label>
+                        <label> {{ __("messages.status") }}:</label>
                         <select class="form-control form-control-solid" id="status" required name="status">
                             {{-- <option value="0">Cancelled</option> --}}
-                            <option selected value="Available">Available </option>
-                            <option value="Maintenance">Maintenance</option>
-                            <option value="Transit">Transit</option>
-                            <option value="Dangerous">Dangerous</option>
-                            <option value="Deposit">Deposit</option>
+                            <option selected value="Available">{{ __("messages.available") }} </option>
+                            <option value="Maintenance">{{ __("messages.status_maintenance") }}</option>
+                            <option value="Transit">{{ __("messages.transit") }}</option>
+                            <option value="Overdue">{{ __("messages.overdue") }}</option>
+                            <option value="Deposit">{{ __("messages.deposit") }}</option>
                         </select>
                     </div>
                 </div>
@@ -621,7 +621,7 @@
                     <input type="hidden" id="forkliftId" name="forklift_id" />
                     <input type="submit" class="btn btn-primary font-weight-bold" value="Update" />
                     <button type="button" class="btn btn-light-primary font-weight-bold"
-                        data-dismiss="modal">Close</button>
+                        data-dismiss="modal">{{ __("messages.Close") }}</button>
                 </div>
             </form>
 
@@ -1205,7 +1205,7 @@
                 }
             }, {
                 data: 'reg_date',
-                title: '{{ __('messages.registration') }}'
+                title: '{{ __('messages.reg_date') }}'
 
             }, {
                 data: 'reg_no',
@@ -1252,8 +1252,23 @@
             }, {
                 data: 'status',
                 title: '{{ __('messages.availability') }}',
-                render: function(data, type, row) {
-                    return data
+                render: function (data,type,row){
+                    if(data == "Available"){
+                        return "{{ __('messages.available') }}"
+                    }
+                    if(data == "Maintenance"){
+                        return "{{ __('messages.status_maintenance') }}"
+                    }
+                    if(data == "Overdue"){
+                        return "{{ __('messages.overdue') }}"
+                    }
+                    if(data == "Deposit"){
+                        return "{{ __('messages.deposit') }}"
+                    }
+                    if(data == "Transit"){
+                        return "{{ __('messages.transit') }}"
+                    }
+                    return "-"
                 }
 
             }, {
