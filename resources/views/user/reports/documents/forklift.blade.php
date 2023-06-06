@@ -215,7 +215,7 @@
                             <div class="col-lg-6 three-tabs spanflx  p-0">
                                 <p class="fw-600">{{ __('messages.gas_emission_certificate') }}</p> <span class="text-muted" id="fork_gas_certificate" >
                                         <svg width="50" height="50">
-                                            <circle cx="26" cy="26" r="22" stroke="green" stroke-width="4" fill="green" /> 
+                                            <circle cx="26" cy="26" r="22" stroke="#6f8e84" stroke-width="4" fill="#6f8e84" /> 
                                              <text fill="#ffffff" font-size="9
                                              " font-family="Verdana"
                                             x="5" y="32">{{ __('messages.current') }}</text>
@@ -224,7 +224,7 @@
                             <div class="col-lg-6 three-tabs spanflx  p-0">
                                 <p class="fw-600">{{ __('messages.certificate_of_capacity') }}</p> <span class="text-muted" id="fork_ability_certificate">
                                         <svg width="50" height="50">
-                                            <circle cx="26" cy="26" r="22" stroke="red" stroke-width="4" fill="red" /> 
+                                            <circle cx="26" cy="26" r="22" stroke="#d70504" stroke-width="4" fill="#d70504" /> 
                                              <text fill="#ffffff" font-size="9
                                              " font-family="Verdana"
                                             x="5" y="32">{{ __('messages.expired') }}</text>
@@ -648,9 +648,9 @@ var leaflet = L.map('map', {
     }
 
     var current_cert =
-        ' <svg width="50" height="50"><circle cx="26" cy="26" r="22" stroke="green"stroke-width="4" fill="green" /><text fill="#ffffff"font-size="9"font-family="Verdana" x="5" y="32">' + "{{ __('messages.current') }}" + '</text></svg>'
+        ' <svg width="50" height="50"><circle cx="26" cy="26" r="22" stroke="#6f8e84"stroke-width="4" fill="#6f8e84" /><text fill="#ffffff"font-size="9"font-family="Verdana" x="5" y="32">' + "{{ __('messages.current') }}" + '</text></svg>'
     var expired_cert =
-        ' <svg width="50" height="50"><circle cx="26" cy="26" r="22" stroke="red"stroke-width="4" fill="red" /><text fill="#ffffff"font-size="9"font-family="Verdana" x="5" y="32">' + "{{ __('messages.expired') }}" + '</text></svg>'
+        ' <svg width="50" height="50"><circle cx="26" cy="26" r="22" stroke="#d70504"stroke-width="4" fill="#d70504" /><text fill="#ffffff"font-size="9"font-family="Verdana" x="5" y="32">' + "{{ __('messages.expired') }}" + '</text></svg>'
 
     var selected = null
     $(".forklifts").on('click', function() {
