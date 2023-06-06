@@ -221,38 +221,39 @@
                             </table>
                         </div>
                         <div id="kt_card_widget_13_chart" class="row p-6 mb-3">
+                            <b class="fw-600">{{ __('messages.security_elements') }}</b>
                             <div class="col-lg-4 three-tabs spanflx p-0 ">
                                 <p class="fw-600">{{ __('messages.seat_belt') }}</p>
                                 <span class="text-muted">
 
                                     <span id="fork_temperature">
                                         <svg width="50" height="50">
-                                            <circle cx="25" cy="25" r="20" stroke="red"
-                                                stroke-width="4" fill="red" />
+                                            <circle cx="25" cy="25" r="20" stroke="#d70504"
+                                                stroke-width="4" fill="#d70504" />
                                             <text fill="#ffffff" font-size="20" font-family="Verdana" x="10"
                                                 y="33">NO</text>
                                         </svg></span>
                                 </span>
                             </div>
                             <div class="col-lg-4 three-tabs spanflx p-0 ">
-                                <p class="fw-600">{{ __('messages.operator_id') }} </p>
+                                <p class="fw-600">{{ __('messages.operator_identifier') }} </p>
                                 <span class="text-muted">
                                     <span id="fork_operator">
                                         <svg width="50" height="50">
-                                            <circle cx="25" cy="25" r="20" stroke="red"
-                                                stroke-width="4" fill="red" />
+                                            <circle cx="25" cy="25" r="20" stroke="#d70504"
+                                                stroke-width="4" fill="#d70504" />
                                             <text fill="#ffffff" font-size="20" font-family="Verdana" x="10"
                                                 y="33">NO</text>
                                         </svg></span>
                                 </span>
                             </div>
                             <div class="col-lg-4 three-tabs spanflx p-0 ">
-                                <p class="fw-600">{{ __('messages.checklist_configured') }} </p>
+                                <p class="fw-600">{{ __('messages.inspection_configured') }} </p>
                                 <span class="text-muted">
                                     <span id="fork_checklist">
                                         <svg width="50" height="50">
-                                            <circle cx="25" cy="25" r="20" stroke="red"
-                                                stroke-width="4" fill="red" />
+                                            <circle cx="25" cy="25" r="20" stroke="#d70504"
+                                                stroke-width="4" fill="#d70504" />
                                             <text fill="#ffffff" font-size="20" font-family="Verdana" x="10"
                                                 y="33">NO</text>
                                         </svg></span>
@@ -260,8 +261,9 @@
                             </div>
                         </div>
                         <div id="kt_card_widget_13_chart" class="row p-6">
+                            <b class="fw-600">{{ __('messages.daily_inspection') }}</b>
                             <div class="col-lg-4 three-tabs spanflx p-0 ">
-                                <p class="fw-600">{{ __('messages.checklist_registration') }}</p>
+                                <p class="fw-600">{{ __('messages.inspection_registration') }}</p>
                                 <span class="text-muted">
 
                                     <span id="good_percentage"> 0</span>
@@ -287,12 +289,12 @@
                         <div id="kt_card_widget_13_chart" class="row p-6">
                             <div class="col-md-6 text-center" style="border-right: 3px solid #b7b6b6;">
                                 <div class="col-lg-12 three-tabs spanflx p-0 ">
-                                    <a href="{{ url('/inspections') }}">{{ __('messages.start_checklist') }}</a>
+                                    <a href="{{ url('/inspections') }}">{{ __('messages.daily_inspection') }}</a>
 
                                 </div>
                                 <div class="col-lg-12 three-tabs spanflx p-0 ">
                                     <a href="javascript:void(0);" class="badge badge-danger my-1"
-                                        id="disable_checklist">{{ __('messages.disable_checklist') }}</a>
+                                        id="disable_checklist">{{ __('messages.personalize_checklist') }}</a>
 
                                 </div>
 
@@ -300,13 +302,13 @@
                             <div class="col-md-6">
                                 <div class="col-lg-12 three-tabs">
                                     <a href="javascript:void(0);" class="badge badge-danger my-1"
-                                        id="disable_restriction">{{ __('messages.disable_restriction') }}</a>
+                                        id="disable_restriction">{{ __('messages.disable_machine') }}</a>
 
 
                                 </div>
                                 <div class="col-lg-12 three-tabs">
                                     <a href="javascript:void(0);" class="badge badge-success my-1"
-                                        id="enable_restriction">{{ __('messages.enable_restriction') }}</a>
+                                        id="enable_restriction">{{ __('messages.enable_machine') }}</a>
 
 
                                 </div>
@@ -623,7 +625,7 @@
                                                 </svg>
 
 
-                                                <span>{{ __('messages.security_elements') }}</span>
+                                                <span>{{ __('messages.seat_belt') }}</span>
                                             </div>
                                         </th>
                                         <th class="th-lg" scope="col">
@@ -635,7 +637,7 @@
                                                         fill="white" />
                                                 </svg>
 
-                                                <span>{{ __('messages.operator_id') }}</span>
+                                                <span>{{ __('messages.id_operator') }}</span>
                                             </div>
                                         </th>
                                         <th class="th-lg" scope="col">
@@ -647,7 +649,7 @@
                                                         fill="white" />
                                                 </svg>
 
-                                                <span>{{ __('messages.daily_checklist') }}</span>
+                                                <span>{{ __('messages.daily_inspection') }}</span>
                                             </div>
                                         </th>
                                         <th class="th-lg" scope="col">
@@ -877,9 +879,9 @@ var leaflet = L.map('map', {
     L.control.layers(baseMaps).addTo(leaflet);
     var
         htmlNo =
-        ' <svg width="50" height="50"><circle cx="25" cy="25" r="20" stroke="red"stroke-width="4" fill="red" /><text fill="#ffffff" font-size="20" font-family="Verdana" x="10"y="33">NO</text></svg>'
+        ' <svg width="50" height="50"><circle cx="25" cy="25" r="20" stroke="#d70504"stroke-width="4" fill="#d70504" /><text fill="#ffffff" font-size="20" font-family="Verdana" x="10"y="33">NO</text></svg>'
     var htmlYes =
-        ' <svg width="50" height="50"><circle cx="25" cy="25" r="20" stroke="green"stroke-width="4" fill="green" /><text fill="#ffffff" font-size="15" font-family="Verdana" x="11"y="32">YES</text></svg> '
+        ' <svg width="50" height="50"><circle cx="25" cy="25" r="20" stroke="#6f8e84"stroke-width="4" fill="#6f8e84" /><text fill="#ffffff" font-size="15" font-family="Verdana" x="11"y="32">YES</text></svg> '
     $(document).on('ready', function() {
 
 
