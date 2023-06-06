@@ -95,7 +95,7 @@
                             <div class="card-body row">
         
                                 <div class="mb-2 col-md-4">
-                                    <p class="fs-4 bold-20">Fleet Utilization</p>
+                                    <h4 class="fs-4 ">Fleet Utilization</h4>
         
                                     <div class="py-5 text-center">
                                         {{-- <canvas id="fleet_utilization" width="200" height="200"></canvas> --}}
@@ -116,7 +116,7 @@
                                     </div>
                                 </div>
                                 <div class="mb-2 col-md-4">
-                                    <p class="fs-4 bold-20">Fleet Inactivity</p>
+                                    <h4 class="fs-4 ">Fleet Inactivity</h4>
                                     <div class="py-5 text-center">
                                         {{-- <canvas id="fleet_inactivity" width="200" height="200"></canvas> --}}
                                         <div class=" py-5" id="progress_two"
@@ -134,7 +134,7 @@
                                     </div>
                                 </div>
                                 <div class="mb-2 col-md-4">
-                                    <p class="fs-4 bold-20">Gross Fleet Utilization</p>
+                                    <h4 class="fs-4 ">Gross Fleet Utilization</h4>
         
                                     <div class="py-5 text-center">
                                         {{-- <canvas id="gross_utilization" width="200" height="200"></canvas> --}}
@@ -152,8 +152,8 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="mb-2 col-md-4">
-                                    <p class="fs-4 bold-20">Ignition Productivity</p>
+                                <div class="mt-5 col-md-4">
+                                    <h4 class="fs-4 ">Ignition Productivity</h4>
         
                                     <div class="py-5 text-center">
                                         {{-- <canvas id="ignition_productivity" width="200" height="200"></canvas> --}}
@@ -171,8 +171,8 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="mb-2 col-md-4">
-                                    <p class="fs-4 bold-20">Driving Productivity</p>
+                                <div class="mt-5 col-md-4">
+                                    <h4 class="fs-4 ">Driving Productivity</h4>
         
                                     <div class="py-5 text-center">
                                         {{-- <canvas id="driving_productivity" width="200" height="200"></canvas> --}}
@@ -191,11 +191,10 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="mb-2 col-md-4">
-                                    <p class="fs-4 bold-20">Idling</p>
+                                <div class="mt-5 col-md-4">
+                                    <h4 class="fs-4 ">Idling</h4>
         
                                     <div class="py-5 text-center">
-                                        {{-- <canvas id="idling" width="200" height="200"></canvas> --}}
                                         <div class=" py-5" id="progress_six"
                                             style="position: relative; margin: 4px; height: 160px; background: none; width: 320px; background: none; float: left; text-align: center;">
                                             <div class="barOverflow"

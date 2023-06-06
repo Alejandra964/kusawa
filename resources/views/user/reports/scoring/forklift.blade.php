@@ -566,7 +566,7 @@
 
                                     </tr>
                                 </thead>
-                                <tbody class="text-center">
+                                <tbody class="text-left">
                                     @foreach ($response as $value)
                                         <tr class="forklifts" data="{{ json_encode($value) }}"
                                             style="cursor:pointer">

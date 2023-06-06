@@ -53,13 +53,13 @@
                         </a>
                     </li>
                     <li class="nav-item ">
-                        <a class="nav-link text-white mx-2 bg-primary rounded-0" href="{{ url('trends/maintenance') }}" role="button"
+                        <a class="nav-link rounded-0" href="{{ url('trends/maintenance') }}" role="button"
                             aria-haspopup="true">
                             {{ __('messages.maintainance') }}
                         </a>
                     </li>
                     <li class="nav-item ">
-                        <a class="nav-link" href="{{ url('trends/productivity') }}" role="button"
+                        <a class="nav-link bg-primary  text-white mx-2" href="{{ url('trends/productivity') }}" role="button"
                             aria-haspopup="true">
                             {{ __('messages.productivity') }}
                         </a>

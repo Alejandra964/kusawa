@@ -187,13 +187,14 @@
                             class="row d-flex justify-content-center align-items-center min-h-auto p-6 mb-3"
                             style="">
                             <div class="col-md-9 p-0">
-                                <span><b>{{ __('messages.location') }}: </b> <span id="fork_loc"   style="cursor: pointer;">-</span> </span><br>
+                                <span><b>{{ __('messages.location') }}: </b> <span id="fork_loc"
+                                        style="cursor: pointer;">-</span> </span><br>
                                 <span><b>{{ __('messages.brand') }}: </b> <span id="fork_brand">-</span>
                                 </span><br>
                                 <span><b>{{ __('messages.model') }}: </b> <span id="fork_model">-</span>
                                 </span><br>
                                 <span><b>Serie: </b> <span id="fork_serie">-</span> </span><br>
-                                <span><b>{{ __("messages.type") }}: </b> <span id="fork_type">-</span> </span><br>
+                                <span><b>{{ __('messages.type') }}: </b> <span id="fork_type">-</span> </span><br>
                             </div>
                             <div class="col-md-3 p-0 d-flex">
                                 <img src="{{ asset('assets/media/icons/Forklift icon.png') }}"
@@ -229,40 +230,47 @@
                             <div class="col-lg-4 three-tabs spanflx p-0 ">
                                 <p class="fw-600">{{ __('messages.usage') }}</p>
                                 <span class="text-muted">
-                                    {{-- <div class="progress">
-                                        <div class="barOverflow">
-                                          <div class="bar"></div>
+                                    <div class=" py-5" id="progress_one"
+                                        style="position: relative; margin: 4px; height: 80px; background: none; width: 160px; background: none; float: left; text-align: center;">
+                                        <div class="barOverflow"
+                                            style="position: relative; width: 80px; height: 40px; margin-bottom: -14px; overflow: hidden;">
+                                            <div class="bar"
+                                                style="position: absolute; top: 0; left: 0; width: 80px; height: 80px; border-radius: 50%; box-sizing: border-box; border: 10px solid #ccc; border-bottom-color: rgb(0, 255, 115); border-right-color: rgb(0, 255, 89); transform: rotate(45deg);">
+                                            </div>
                                         </div>
-                                        <span>56.5</span>%
-                                      </div> --}}
+                                        <span
+                                            style="font-size: 15px; position: absolute; top: 80%; left: 40px; transform: translate(-50%, -50%);"><span
+                                                id="heading_one">0</span><span>%</span></span>
+                                    </div>
 
-                                    <span id="fork_temperature"> 0</span>
                                 </span>
                             </div>
                             <div class="col-lg-4 three-tabs spanflx p-0 ">
                                 <p class="fw-600">{{ __('messages.driving_productivity') }}</p>
                                 <span class="text-muted">
-                                    {{-- <div class="progress">
-                                        <div class="barOverflow">
-                                          <div class="bar"></div>
+                                    <div class=" py-5" id="progress_two"
+                                        style="position: relative; margin: 4px; height: 80px; background: none; width: 160px; background: none; float: left; text-align: center;">
+                                        <div class="barOverflow"
+                                            style="position: relative; width: 80px; height: 40px; margin-bottom: -14px; overflow: hidden;">
+                                            <div class="bar"
+                                                style="position: absolute; top: 0; left: 0; width: 80px; height: 80px; border-radius: 50%; box-sizing: border-box; border: 10px solid #ccc; border-bottom-color: rgb(170, 125, 11); border-right-color: rgb(205, 171, 22); transform: rotate(45deg);">
+                                            </div>
                                         </div>
-                                        <span>56.5</span>%
-                                      </div> --}}
-
-                                    <span id="fork_oil"> 0</span>
+                                        <span
+                                            style="font-size: 15px; position: absolute; top: 80%; left: 40px; transform: translate(-50%, -50%);"><span
+                                                id="heading_two">0</span><span>%</span></span>
+                                    </div>
                                 </span>
                             </div>
                             <div class="col-lg-4 three-tabs spanflx p-0 ">
                                 <p class="fw-600">{{ __('messages.availability') }}</p>
-                                <span class="text-muted">
-                                    {{-- <div class="progress">
-                                        <div class="barOverflow">
-                                          <div class="bar"></div>
-                                        </div>
-                                        <span>56.5</span>%
-                                      </div> --}}
-
-                                    <span id="fork_availability"> -</span>
+                                <span class="text-muted row">
+                                    <div class="col-md-12" >
+                                    <div id="fork_availability_icon"
+                                        style="border-radius:50%;width:40px;margin-left:10px; height:40px; background: #d70504">
+                                    </div>
+                                    </div>
+                                    <div class="col-md-12" id ="fork_availability"> -</div>
                                 </span>
                             </div>
 
@@ -277,24 +285,27 @@
                             <div class="col-lg-4 three-tabs spanflx p-0 ">
                                 <p class="fw-600">{{ __('messages.march') }}</p>
                                 <span class="text-muted justify-content-start">
-                                    <span id="odometer"> 0</span></span>
+                                  <i class="fa fa-clock"></i> &nbsp; <span id="odometer"> 0</span>&nbsp; Hs</span>
                             </div>
                             <div class="col-lg-4 three-tabs spanflx p-0 ">
                                 <p class="fw-600">{{ __('messages.loadcontrol') }} </p>
                                 <span class="text-muted justify-content-start">
-                                    <span id="odometer"> 0</span></span>
+                                  <i class="fa fa-clock"></i> &nbsp; <span id="odometer"> 0</span>&nbsp; Hs</span>
+                                    
                             </div>
 
                         </div>
                         <div id="kt_card_widget_13_chart" class="row p-6">
                             <div class="form-group">
                                 <label for="week-input">Select Week:</label>
-                                <input type="week" id="week-input" onchange="weekChange()" name="week" class="form-control">
+                                <input type="week" id="week-input" onchange="weekChange()" name="week"
+                                    class="form-control">
                             </div>
 
                             <div class="form-group">
                                 <label for="month-input">Select Month:</label>
-                                <input type="month" id="month-input" onchange="monthChange()" name="month" class="form-control">
+                                <input type="month" id="month-input" onchange="monthChange()" name="month"
+                                    class="form-control">
                             </div>
                         </div>
                     </div>
@@ -625,7 +636,7 @@
                                         </th>
                                     </tr>
                                 </thead>
-                                <tbody class="text-center">
+                                <tbody class="text-left">
                                     @foreach ($response as $value)
                                         <tr class="forklifts" data="{{ json_encode($value) }}"
                                             style="cursor:pointer">
@@ -634,15 +645,22 @@
                                                 @if ($value->position != null)
                                                     @if ($value->position->status == 'in_active')
                                                         {{ __('messages.in_active') }}
+                                                        <div style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#8db1cc;"></div>
                                                     @elseif($value->position->status == 'stopped')
                                                         {{ __('messages.stopped') }}
+                                                        <div style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#d70507;"></div>
                                                     @elseif($value->position->status == 'idle')
                                                         {{ __('messages.idle') }}
+                                                        <div style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#8c6d73;"></div>
                                                     @elseif($value->position->status == 'moving')
                                                         {{ __('messages.moving') }}
+                                                        <div style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#2d6e66;"></div>
+
                                                     @endif
                                                 @else
                                                     {{ __('messages.no_data') }}
+                                                    <div style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:black;"></div>
+
                                                 @endif
                                             </td>
                                             <td>{{ $value->forklift->reg_no }}</td>
@@ -705,9 +723,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 
 <script>
-    
-
-var leaflet = L.map('map', {
+    var leaflet = L.map('map', {
         center: [45.521743896993634, -74.18518066406251],
         zoom: 9,
         fullscreenControl: true,
@@ -880,6 +896,7 @@ var leaflet = L.map('map', {
         });
 
     }
+
     function refreshMap() {
         setTimeout(function() {
             leaflet.eachLayer(function(layer) {
@@ -932,7 +949,27 @@ var leaflet = L.map('map', {
         $("#fork_type").html(data.forklift.electric == 0 ? "{{ __('messages.electric') }}" :
             "{{ __('messages.internal_combustion') }}");
         $("#fork_id").html(data.forklift.reg_no)
-        $("#fork_availability").html(data.forklift.status)
+
+        if (data.forklift.status == "Available") {
+            document.getElementById("fork_availability_icon").style.background = "green"
+            $("#fork_availability").html("{{ __('messages.in_transit') }}")
+        }
+        if (data.forklift.status == "Maintenance") {
+            document.getElementById("fork_availability_icon").style.background = "#6b869b"
+            $("#fork_availability").html("{{ __('messages.status_maintenance') }}")
+        }
+        if (data.forklift.status == "Overdue") {
+            document.getElementById("fork_availability_icon").style.background = "#d70504"
+            $("#fork_availability").html("{{ __('messages.overdue') }}")
+        }
+        if (data.forklift.status == "Deposit") {
+            document.getElementById("fork_availability_icon").style.background = "#8c6d73"
+            $("#fork_availability").html("{{ __('messages.deposit') }}")
+        }
+        if (data.forklift.status == "Transit") {
+            document.getElementById("fork_availability_icon").style.background = "#bea19c"
+            $("#fork_availability").html("{{ __('messages.transit') }}")
+        }
         $("#fork_loc").html(address)
         $("#fork_brand").html(data.forklift.make)
         $("#fork_model").html(data.forklift.model)
@@ -961,6 +998,42 @@ var leaflet = L.map('map', {
             }
         }, 2000);
 
+    });
+
+    var progressData = [{
+            containerId: "progress_one",
+            headingId: "heading_one"
+        },
+        {
+            containerId: "progress_two",
+            headingId: "heading_two"
+        }
+    ];
+
+    $.each(progressData, function(index, data) {
+        var $container = $("#" + data.containerId);
+        var $bar = $container.find(".bar");
+        var $val = $container.find("#" + data.headingId);
+        // var perc = parseInt($val.text(), 10);
+        var perc = 23
+
+        console.log();
+        $({
+            p: 0
+        }).animate({
+            p: perc
+        }, {
+            duration: 3000,
+            easing: "swing",
+            step: function(p) {
+                $bar.css({
+                    transform: "rotate(" + (45 + p * 1.8) + "deg)",
+                    // 100% = 180°, so: ° = % * 1.8
+                    // 45 is to add the needed rotation to have the green borders at the bottom
+                });
+                $val.text(Math.round(p));
+            }
+        });
     });
 </script>
 
