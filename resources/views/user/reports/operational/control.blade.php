@@ -1115,7 +1115,7 @@
 
                                     </tr>
                                 </thead>
-                                <tbody class="text-center">
+                                <tbody class="text-left">
                                     @foreach ($response as $value)
                                         <tr class="forklifts" data="{{ json_encode($value) }}"
                                             style="cursor:pointer">
@@ -1124,15 +1124,30 @@
                                                 @if ($value->position != null)
                                                     @if ($value->position->status == 'in_active')
                                                         {{ __('messages.in_active') }}
+                                                        <div
+                                                            style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#8db1cc;">
+                                                        </div>
                                                     @elseif($value->position->status == 'stopped')
                                                         {{ __('messages.stopped') }}
+                                                        <div
+                                                            style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#d70507;">
+                                                        </div>
                                                     @elseif($value->position->status == 'idle')
                                                         {{ __('messages.idle') }}
+                                                        <div
+                                                            style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#8c6d73;">
+                                                        </div>
                                                     @elseif($value->position->status == 'moving')
                                                         {{ __('messages.moving') }}
+                                                        <div
+                                                            style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#2d6e66;">
+                                                        </div>
                                                     @endif
                                                 @else
                                                     {{ __('messages.no_data') }}
+                                                    <div
+                                                        style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:black;">
+                                                    </div>
                                                 @endif
                                             </td>
                                             <td>{{ $value->forklift->reg_no }}</td>
