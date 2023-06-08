@@ -110,11 +110,13 @@ class ReportsController extends Controller
     public function getDevicePathIgnition(Request $request)
     {
         // dd($request->all());
-        $from_date = date('Y-m-d', strtotime('now'));
+        $from_date = date('Y-m-d', strtotime('-10 days'));
         $to_date = date('Y-m-d', strtotime('now'));
         $from = $from_date . 'T00:00:00Z';
         $to = $to_date . 'T23:59:59Z';
-        $data =  $this->TcDeviceService->getDevicePathIgnition("deviceId=" . $request->device, $from, $to);
+        $from =  $this->TcDeviceService->getIgnitionTime("deviceId=" . $request->device, $from, $to);
+        // dd($from);
+        $data =  $this->TcDeviceService->playback("deviceId=" . $request->device, $from, $to);
 
         return $data;
     }
@@ -125,7 +127,7 @@ class ReportsController extends Controller
         $to_date = date('Y-m-d', strtotime($request->to));
         $from = $from_date . 'T00:00:00Z';
         $to = $to_date . 'T23:59:59Z';
-        $data =  $this->TcDeviceService->devicePositions("deviceId=" . $request->device, $from, $to);
+        $data =  $this->TcDeviceService->playback("deviceId=" . $request->device, $from, $to);
         // $response = 0;
         // dd($data);
 

@@ -40,6 +40,7 @@ return [
     'email'=>'Correo Electrónico',
     'contact'=>'Contacto',
     'address'=>'Dirección',
+    'time'=>'Tiempo',
     'domicile'=>'Domicilio',
     'phone'=>'Teléfono Celular del Operador',
     'carrier' => "Telefonica",
@@ -360,6 +361,10 @@ return [
     'half' => 'Medio',
     'deficient' => 'Deficiente',
     'or' => 'ó',
+
+    
+    'data_found'  => 'Datos encontrados!',
+    'no_data_found'  => 'Datos no encontrados!',
 
 
 ];

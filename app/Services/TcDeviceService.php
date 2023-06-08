@@ -22,8 +22,8 @@ class TcDeviceService
         $data = 'email=' . $adminEmail . '&password=' . $adminPassword;
         $response = static::curl('/api/session', 'POST', '', $data, array(Config::get('constants.Constants.urlEncoded')));
         $res = json_decode($response->response);
-        if(!isset($res->id))
-            return redirect()->back()->with('error','Internet Connection error.');
+        if (!isset($res->id))
+            return redirect()->back()->with('error', 'Internet Connection error.');
         session(['tc_id' => $res->id]);
     }
 
@@ -84,9 +84,9 @@ class TcDeviceService
         $sessionId = session('cookie');
         $data =  self::curl('/api/positions', 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
         $data = json_decode($data->response);
-        foreach($data as $key => $value){
+        foreach ($data as $key => $value) {
             // print_r($data[$key]->serverTime);
-            $data[$key]->serverTime = date('Y-m-d H:i:s',strtotime($value->serverTime . '-4 hours'));
+            $data[$key]->serverTime = date('Y-m-d H:i:s', strtotime($value->serverTime . '-4 hours'));
             // print_r($data[$key]->serverTime);
             // die();
         }
@@ -101,7 +101,7 @@ class TcDeviceService
         // dd($data);
         return json_decode($data->response);
     }
-    public function devicePositions($device,$from, $to)
+    public function devicePositions($device, $from, $to)
     {
         $sessionId = session('cookie');
         // $tc_device = new stdClass();
@@ -109,35 +109,54 @@ class TcDeviceService
 
         $data =  self::curl('/api/positions?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
         $data = json_decode($data->response);
-        $latlongs =[];
-        foreach($data as $value){
+        $latlongs = [];
+        foreach ($data as $value) {
             array_push($latlongs, [$value->latitude, $value->longitude]);
         }
         // dd($latlongs);
         return $latlongs;
     }
-    public function getDevicePathIgnition($device,$from, $to)
+    public function playback($id, $fromTime, $toTime)
+    {
+        $this->adminLogin();
+        $sessionId = Session('cookie');
+        $from = date('Y-m-d\TH:i', strtotime(($fromTime)));
+        $to = date('Y-m-d\TH:i', strtotime(($toTime)));
+        $from = $from . ":00Z";
+        $to = $to . ":00Z";
+        $latlongs = array();
+        $routes = $id . '&from=' . $from . '&to=' . $to;
+        $routes = self::curl('/api/reports/route?' . $routes, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
+        $routes = json_decode($routes->response);
+        // print_r($routes);
+        foreach ($routes as $i => $value) {
+            
+            $dateTime = new DateTime($value->deviceTime);
+            // $dateTime->modify('+3 hour');
+
+            $latlongs[$i]['latitude'] = $value->latitude;
+            $latlongs[$i]['longitude'] = $value->longitude;
+            $latlongs[$i]['speed'] = $value->speed * 1.15078;
+            $latlongs[$i]['address'] = $value->address;
+            $latlongs[$i]['updatedTime'] = $dateTime->format('M d, Y H:i ');;
+            $latlongs[$i]['course'] = $value->course;
+        }
+        // dd($latlongs);
+        return $latlongs;
+    }
+    public function getIgnitionTime($device, $from, $to)
     {
         $sessionId = session('cookie');
         // $tc_device = new stdClass();
         $data = $device . '&from=' . $from . '&to=' . $to . "&type=ignitionOn";
         $events = static::curl('/api/reports/events?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
         $events = json_decode($events->response);
-        $latlongs =[];
-        if(count($events) == 0 ){
-            return $latlongs;
-        }        
-        $from_date = date('Y-m-d', strtotime($events[count($events) -1]->eventTime));
-        $to_date = date('Y-m-d', strtotime('now'));
-        $from = $from_date . 'T00:00:00Z';
-        $to = $to_date . 'T23:59:59Z';
-        $data = $device . '&from=' . $from . '&to=' . $to ;
-        $data =  self::curl('/api/positions?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
-        $data = json_decode($data->response) ;
-        foreach($data as $key => $value){
-            array_push($latlongs, [$value->latitude, $value->longitude]);
+        $latlongs = [];
+        if (count($events) == 0) {
+            return date('Y-m-d H:i:s', strtotime('now'));;
         }
-        return $latlongs;
+        $from_date = date('Y-m-d H:i:s', strtotime($events[count($events) - 1]->eventTime));
+        return $from_date;
     }
 
     public function all_alarms($device_ids, $from, $to)
@@ -155,7 +174,7 @@ class TcDeviceService
         //         $device_ids .= "&";
         //     }
         // }
-        $events=[];
+        $events = [];
         $data = $device_ids . '&from=' . $from . '&to=' . $to;
         $events = static::curl('/api/reports/events?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
         $events = json_decode($events->response);
@@ -177,22 +196,22 @@ class TcDeviceService
             //     // $data[$i]['temperature'] = 0;
             //     // $data[$i]['impacts'] = 0;
             // }
-            
+
             if ($event->type == 'deviceOffline') {
                 $data['activities'][] = $event;
-            }elseif ($event->type == 'deviceUnknown') {
+            } elseif ($event->type == 'deviceUnknown') {
                 $data['activities'][] = $event;
-            }elseif ($event->type == 'deviceOnline') {
+            } elseif ($event->type == 'deviceOnline') {
                 $data['activities'][] = $event;
-            }elseif ($event->type == 'deviceMoving') {
+            } elseif ($event->type == 'deviceMoving') {
                 $data['activities'][] = $event;
-            }elseif ($event->type == 'deviceStopped') {
+            } elseif ($event->type == 'deviceStopped') {
                 $data['activities'][] = $event;
-            }elseif ($event->type == 'ignitionOn') {
+            } elseif ($event->type == 'ignitionOn') {
                 $data['activities'][] = $event;
-            }elseif ($event->type == 'ignitionOff') {
+            } elseif ($event->type == 'ignitionOff') {
                 $data['activities'][] = $event;
-            }else{
+            } else {
                 $data['alarms'][] = $event;
             }
             // if ($key > 0 && !in_array($event->deviceId, $device_array)) {
@@ -208,7 +227,7 @@ class TcDeviceService
     public function alarms($device_ids, $from, $to)
     {
         $sessionId = session('cookie');
-        $events=[];
+        $events = [];
         $data = $device_ids . '&from=' . $from . '&to=' . $to;
         $events = static::curl('/api/reports/events?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
         $events = json_decode($events->response);
@@ -228,7 +247,7 @@ class TcDeviceService
                 $data[$i]['temperature'] = 0;
                 $data[$i]['impacts'] = 0;
             }
-            
+
             if ($event->type == 'deviceOnline') {
                 $data[$i]['hardBreaking']++;
             }
@@ -384,7 +403,7 @@ class TcDeviceService
         $count['no_data'] = 0;
         $count['moving_off'] = 0;
         foreach ($position_response as $key => $value) {
-            if(in_array($value->deviceId,$devices)){
+            if (in_array($value->deviceId, $devices)) {
                 if (strtotime($value->serverTime) <= strtotime('-1 hour')) {
                     $count['inActive']++;
                 } else {
@@ -399,9 +418,8 @@ class TcDeviceService
                     }
                     if ((!isset($value->attributes->motion) || (isset($value->attributes->motion) && $value->attributes->motion == 0)) && (!isset($value->attributes->ignition) || (isset($value->attributes->ignition) && $value->attributes->ignition == 0)) && (strtotime($value->serverTime) >= strtotime('-1 hour'))) {
                         $count['stopped']++;
-                    }else{
+                    } else {
                         $count['no_data']++;
-
                     }
                 }
             }
