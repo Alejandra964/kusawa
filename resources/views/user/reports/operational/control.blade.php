@@ -59,7 +59,12 @@
                             role="button" aria-haspopup="true" aria-expanded="false">
                             {{ __('messages.operational') }}
                         </a>
-                    <span class="text-muted position-absolute" style="top:90%; "><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>{{ __('messages.control') }}</span>
+                        <span class="text-muted position-absolute" style="top:90%; "><svg
+                                xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                fill="none" stroke="#000000" stroke-width="0" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M5 12h13M12 5l7 7-7 7" />
+                            </svg>{{ __('messages.control') }}</span>
 
                         <div class="dropdown-menu">
                             <a class="dropdown-item active" href="{{ url('/operational/control') }}">
@@ -189,7 +194,7 @@
                                 <span><b>{{ __('messages.model') }}: </b> <span id="fork_model">-</span>
                                 </span><br>
                                 <span><b>Serie: </b> <span id="fork_serie">-</span> </span><br>
-                                <span><b>{{ __("messages.type") }}: </b> <span id="fork_type">-</span> </span><br>
+                                <span><b>{{ __('messages.type') }}: </b> <span id="fork_type">-</span> </span><br>
                             </div>
                             <div class="col-md-3 p-0 d-flex">
                                 <img src="{{ asset('assets/media/icons/Forklift icon.png') }}"
@@ -1221,6 +1226,65 @@
                 </button>
             </div>
             <div class="modal-body">
+                <div class="form-group row mt-3 col-sm-12 my-3 mx-auto" id="plabackControls"
+                    style="display: none">
+                    <div class="row">
+                        <table class="table text-center">
+                            <thead>
+                                <tr>
+                                    <th style="width: 20%;">{{ __("messages.speed") }}</th>
+                                    <th style="width: 20%;">{{ __("messages.time") }}</th>
+                                    <th style="width: 60%;">{{ __("messages.address") }}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="height: 60px;">
+                                    <td style="text-align: center;">
+
+                                        <span class=""
+                                                id="speed"></span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span class=""
+                                                id="lastUpdate"></span>
+
+                                    </td>
+                                    <td style="text-align: center;">
+
+                                       <span class=""
+                                                id="address"></span>
+                                    </td>
+                                </tr>
+
+                                <!-- Add more rows as needed -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="input-group">
+                        <div class="input-group-append history-player">
+                            <span class=" track-play btn btn-sm btn-success rounded "><i class="fas fa-play"
+                                    style="padding-top: 7px;"></i></span>
+                            &nbsp;<span class=" track-pause btn btn-sm btn-danger rounded "><i class="fas fa-pause"
+                                    style="padding-top: 7px;"></i></span>
+                            &nbsp;<span class=" track-replay btn btn-sm btn-primary rounded "><i
+                                    class="fas fa-sync-alt" style="padding-top: 7px;"></i></span>
+                        </div>&nbsp;
+                        <select class="form-control" id="play-speed">
+                            <option value="10">1 X</option>
+                            <option value="20">2 X</option>
+                            <option value="40">3 X</option>
+                            <option value="70">4 X</option>
+                            <option value="100">5 X</option>
+                            <option value="200">6 X</option>
+                            <option value="350">7 X</option>
+                            <option value="500">8 X</option>
+                            <option value="700">9 X</option>
+                            <option value="1000">10 X</option>
+                        </select>
+
+                    </div>
+
+                </div>
 
                 <div id="map" style="height: 470px;"></div>
 
@@ -1228,13 +1292,15 @@
         </div>
     </div>
 </div>
+
+
 <div class="modal fade p-5" id="activitiesModal" tabindex="-1" role="dialog"
     aria-labelledby="activitiesModalLabel" aria-hidden="true">
     <div class="modal-dialog " role="document">
         <div class="modal-content">
             <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                 <span aria-hidden="true" style="    float: right;margin: 5px;">&times;</span>
-              </button>
+            </button>
             <table id="activities_table" class="table table-striped text-center">
                 <thead>
                     <tr>
@@ -1243,7 +1309,9 @@
                     </tr>
                 </thead>
                 <tbody id="activities_table_body">
-                    <tr ><td colspan='2'>No data</td></tr>
+                    <tr>
+                        <td colspan='2'>No data</td>
+                    </tr>
                 </tbody>
             </table>
         </div>
@@ -1257,6 +1325,20 @@
 
 
 <script>
+    var current_device,
+        animatedMarker,
+        line,
+        data_response,
+        polyline,
+        check = true,
+        latlng = [],
+        speed_address_time_course = [],
+        myTimeout;
+
+
+    $(".track-pause").hide();
+    $(".track-replay").hide();
+
     var leaflet = L.map('map', {
         center: [45.521743896993634, -74.18518066406251],
         zoom: 9,
@@ -1345,6 +1427,7 @@
 
     function buttonFunction(event, id) {
         event.stopPropagation();
+        clearTimeout(myTimeout);
         $("#mapModal").modal("show");
         refreshMap()
         getPathSinceIgnition(id)
@@ -1352,25 +1435,27 @@
     }
 
     function getPathSinceIgnition(device) {
+        clearTimeout(myTimeout);
         $.ajax({
-            url: '/get/device/path/ignition',
+            url: '{{ url("/get/device/path/ignition")}}',
             method: 'GET',
             data: {
                 device
             },
             success: function(response) {
+                data_response = response
                 if (response.length == 0) {
-                    toastr.error('No data found!');
+                    toastr.error('{{ __('messages.no_data_found') }}');
+                    $("#speed").html("No data");
+                    $("#lastUpdate").html("No data");
+                    $("#address").html("No data");
 
                 } else {
-                    const polyline = L.polyline(response, {
-                        color: 'red'
-                    }).addTo(leaflet);
-                    const startLatLng = response[0];
-                    const startMarker = L.marker(startLatLng).addTo(leaflet);
-                    startMarker.bindPopup('Ignition On').openPopup();
-                    leaflet.fitBounds(polyline.getBounds());
-                    toastr.success('Polyline drawn successfully!');
+                    $(".track-replay").hide()
+                    document.getElementById("plabackControls").style.display = "block"
+                    myTimeout = setTimeout(playback(response), 2000);
+                    toastr.success('{{ __('messages.data_found') }}');
+                    playback(response);
 
                 }
             },
@@ -1381,8 +1466,9 @@
     }
 
     function getPath(device, from, to) {
+        clearTimeout(myTimeout);
         $.ajax({
-            url: '/get/device/path',
+            url: "{{ url('/get/device/path') }}",
             method: 'GET',
             data: {
                 device,
@@ -1390,19 +1476,18 @@
                 to
             },
             success: function(response) {
+                data_response = response
                 if (response.length == 0) {
-                    toastr.error('No data found!');
-
+                    toastr.error('{{ __('messages.no_data_found') }}');
+                    $("#speed").html("No data");
+                    $("#lastUpdate").html("No data");
+                    $("#address").html("No data");
                 } else {
-                    const polyline = L.polyline(response, {
-                        color: 'red'
-                    }).addTo(leaflet);
-                    const startLatLng = response[0];
-                    const startMarker = L.marker(startLatLng).addTo(leaflet);
-                    startMarker.bindPopup('Start').openPopup();
-                    leaflet.fitBounds(polyline.getBounds());
-                    toastr.success('Polyline drawn successfully!');
-
+                    $(".track-replay").hide()
+                    document.getElementById("plabackControls").style.display = "block"
+                    myTimeout = setTimeout(playback(data_response), 2000);
+                    toastr.success('{{ __('messages.no_data_found') }}');
+                    playback(response);
                 }
             },
             error: function(error) {
@@ -1410,7 +1495,6 @@
             }
         });
     }
-
     $("#show-route").on('click', function() {
         let device = $("#tc_device_id").val()
         $("#mapModal").modal("show");
@@ -1509,45 +1593,47 @@
         });
 
         $("#alarms_div").on('click', function() {
-    
+
             $("#activitiesModal").modal("show");
-    
+
             $("#activities_table_body").html("")
-    
-            if(alarms.length == 0 ){
+
+            if (alarms.length == 0) {
                 $("#activities_table_body").html("<tr ><td colspan='2'>No data</td></tr>")
-                
-            }else{
-                for(let i =0; i < alarms.length; i++){
+
+            } else {
+                for (let i = 0; i < alarms.length; i++) {
                     console.log(alarms[i].eventTime);
-                    var formattedDate = (new Date(alarms[i].eventTime)).toISOString().replace(/T|Z/g, ' ').trim();
+                    var formattedDate = (new Date(alarms[i].eventTime)).toISOString().replace(/T|Z/g, ' ')
+                    .trim();
 
                     addTableRow([formattedDate, alarms[i].type])
                 }
             }
-    
-            
+
+
         });
 
         $("#activities_div").on('click', function() {
-    
+
             $("#activitiesModal").modal("show");
-    
+
             $("#activities_table_body").html("")
-    
-            if(activities.length == 0 ){
+
+            if (activities.length == 0) {
                 $("#activities_table_body").html("<tr ><td colspan='2'>No data</td></tr>")
-                
-            }else{
-                for(let i =0; i < activities.length; i++){
+
+            } else {
+                for (let i = 0; i < activities.length; i++) {
                     console.log(activities[i].eventTime);
-                    var formattedDate = (new Date(activities[i].eventTime)).toISOString().replace(/T|Z/g, ' ').trim();
+                    var formattedDate = (new Date(activities[i].eventTime)).toISOString().replace(/T|Z/g, ' ')
+                        .trim();
 
                     addTableRow([formattedDate, activities[i].type])
                 }
             }
-    
-            
+
+
         });
     }
 
@@ -1579,33 +1665,35 @@
         let acceleration = 0
         let contact = "Off"
         let motion = "Machine Stopped"
-        if(data.position != null){
+        if (data.position != null) {
             let serverTime = new Date(data.position.serverTime);
             last_time =
                 `${serverTime.getDate()}-${serverTime.getMonth()+1}-${serverTime.getFullYear()} ${serverTime.getHours()}:${serverTime.getMinutes()}:${serverTime.getSeconds()}`;
             braking = typeof data.braking !== 'undefined' ? data.braking : 0;
             accelerations = typeof data.accelerations !== 'undefined' ? data.accelerations : 0;
-            contact = typeof data.position.attributes.ignition !== 'undefined' ? data.position.attributes.ignition : "Off";
-            speed = (data.position.speed * 1.852).toFixed(2)
+            contact = typeof data.position.attributes.ignition !== 'undefined' ? data.position.attributes
+                .ignition : "Off";
+            speed = (data.position.speed * 1.15078).toFixed(2)
             motion = data.position.attributes.motion ? "Machine in Motion" : "Machine Stopped"
         }
 
-        if(data.forklift.device != null){
+        if (data.forklift.device != null) {
             $("#tc_device_id").val(data.forklift.device.tc_device_id)
         }
-        if(data.forklift.warehouse != null){
+        if (data.forklift.warehouse != null) {
             address = data.forklift.warehouse.name
         }
-        
+
         $("#fork_loc").html(address)
-        $("#fork_speed").html(speed);
+        $("#fork_speed").html(speed + " mph");
         $("#fork_state").html(motion);
         $("#fork_serie").html(data.forklift.serie)
 
         $("#fork_id").html(data.forklift.reg_no)
         $("#fork_brand").html(data.forklift.make)
         $("#fork_model").html(data.forklift.model)
-        $("#fork_type").html(data.forklift.electric == 0 ? "{{ __('messages.electric') }}" : "{{ __('messages.internal_combustion') }}");
+        $("#fork_type").html(data.forklift.electric == 0 ? "{{ __('messages.electric') }}" :
+            "{{ __('messages.internal_combustion') }}");
         $("#fork_last_time").html(last_time)
         $("#fork_alarms").html(braking + accelerations);
         $("#contact").html(contact);
@@ -1613,6 +1701,7 @@
     });
 
     $("#fork_loc").on('click', function() {
+        document.getElementById("plabackControls").style.display = "none"
         $("#mapModal").modal("show");
         refreshMap()
 
@@ -1633,6 +1722,266 @@
         }, 2000);
 
     });
+
+
+
+
+
+
+    $(".track-replay").on('click', function() {
+        // document.getElementByClassName("track-play").style.visibility = ""
+        $(this).hide()
+        myTimeout = setTimeout(playback(data_response), 2000);
+    });
+
+
+    function playback(response) {
+
+        leaflet.eachLayer(function(layer) {
+            leaflet.removeLayer(layer);
+        });
+        leafletTitleLayer.addTo(leaflet);
+
+        $(".track-pause").hide();
+        $(".track-play").show();
+        document.getElementById("plabackControls").style.visibility = "visible"
+        var chunkedLatLngs = [];
+        speed_address_time_course = [];
+        latlng = [];
+        var leafletIcon1 = "{{ asset('/images/admindriveractive3535.png') }}";
+        for (var i in response) {
+            // check++;
+            var marker1,
+                check = 0;
+            // for (var k in response[i]) {
+            if (check == 0) {
+                marker1 = L.marker([response[i]['latitude'], response[i]['longitude']], {
+                    icon: leafletIcon1
+                });
+                marker1.bindPopup("Trip# " + i + "<br>" + response[
+                    i]['duration'] + response[i][
+                    'stop_time'
+                ] + response[i]['date_time'], {
+                    closeButton: false
+                });
+                check++;
+            }
+            latlng.push([response[i]['latitude'], response[
+                i]['longitude']]);
+            speed_address_time_course.push([response[i]['speed'], response[
+                i]['address'], response[i]['updatedTime'], response[i]['course']]);
+            if (i == 0) {
+                leaflet.setView([response[i]['latitude'], response[
+                    i]['longitude']], 16);
+            }
+            // }
+            var line = L.polyline(latlng, {});
+        }
+        var car_icon = L.icon({
+            iconUrl: "{{ asset('/images/admindriveractive3535.png') }}",
+            iconSize: [35, 35],
+            shadowSize: [50, 64],
+            iconAnchor: [15, 20],
+            shadowAnchor: [4, 62],
+            popupAnchor: [0, 0],
+
+
+        });
+        $("#speed").html((speed_address_time_course[0][0]).toFixed(2) + " mph");
+        $("#lastUpdate").html(speed_address_time_course[0][2]);
+        $("#address").html(speed_address_time_course[0][1] == null ? "N/A" :
+            speed_address_time_course[0][1]);
+        var animatedMarker = L.AnimatedMarker = L.Marker.extend({
+            options: {
+                // meters
+                distance: $("#play-speed").children('option:selected').val(),
+                // ms
+                interval: 100,
+                // rotationAngle: 45,
+                // rotationAngle: 30,
+                draggable: false,
+                // animate on add?
+                autoStart: false
+                    // callback onend
+                    ,
+                onEnd: function() {
+                    $(".track-pause").hide();
+                    $(".track-play").hide();
+                    $(".track-replay").show();
+                    this._i = 0;
+                    // leaflet.removeLayer(this);
+                },
+                clickable: false
+            },
+
+            initialize: function(latlngs, options) {
+                this.setLine(latlngs);
+                L.Marker.prototype.initialize.call(this, latlngs[0], options);
+            },
+
+            // Breaks the line up into tiny chunks (see options) ONLY if CSS3 animations
+            // are not supported.
+            _chunk: function(latlngs) {
+                var i,
+                    len = latlngs.length,
+                    chunkedLatLngs = [];
+
+                for (i = 1; i < len; i++) {
+                    // console.log('Next Option ' + i);
+                    var cur = latlngs[i - 1],
+                        next = latlngs[i],
+                        dist = cur.distanceTo(next),
+                        factor = this.options.distance / dist,
+                        dLat = factor * (next.lat - cur.lat),
+                        dLng = factor * (next.lng - cur.lng);
+
+                    if (dist > this.options.distance) {
+                        while (dist > this.options.distance) {
+                            cur = new L.LatLng(cur.lat + dLat, cur.lng + dLng);
+                            dist = cur.distanceTo(next);
+                            chunkedLatLngs.push(cur);
+                        }
+                    } else {
+                        chunkedLatLngs.push(cur);
+                    }
+
+                }
+                chunkedLatLngs.push(latlngs[len - 1]);
+                return chunkedLatLngs;
+            },
+
+            onAdd: function(map) {
+                this.i = 0;
+
+                L.Marker.prototype.onAdd.call(this, map);
+                var that = this;
+                $("body").on("click", ".track-play", function() {
+                    that.start();
+                    $(".track-pause").show();
+                    $(".track-play").hide();
+                    // console.log('Has started');
+                });
+                $("body").on("click", ".track-pause", function() {
+                    that.stop();
+                    $(".track-pause").hide();
+                    $(".track-play").show();
+                    // console.log('Has stoped');
+                });
+                // Start animating when added to the map
+                if (this.options.autoStart) {
+                    this.start();
+                }
+            },
+
+            animate: function() {
+                var getDistance = $("#play-speed").children('option:selected').val();
+                this.options.distance = getDistance;
+                var self = this,
+                    len = this._latlngs.length,
+                    speed = this.options.interval;
+
+                // Normalize the transition speed from vertex to vertex
+                if (this._i < len && this._i > 0) {
+                    speed = this._latlngs[this._i - 1].distanceTo(this._latlngs[this._i]) / this.options
+                        .distance * this.options.interval;
+                }
+
+                // Only if CSS3 transitions are supported
+                if (L.DomUtil.TRANSITION) {
+                    if (this._icon) {
+                        this._icon.style[L.DomUtil.TRANSITION] = ('all ' + speed + 'ms linear');
+                    }
+                    if (this._shadow) {
+                        this._shadow.style[L.DomUtil.TRANSITION] = 'all ' + speed + 'ms linear';
+                    }
+                }
+
+                // Move to the next vertex
+                this.setLatLng(this._latlngs[this._i]);
+                this._i++;
+
+                // Queue up the animation to the next next vertex
+                this._tid = setTimeout(function() {
+                    if (self._i === len) {
+                        self.options.onEnd.apply(self, Array.prototype.slice.call(arguments));
+                    } else {
+                        self.animate();
+                    }
+                }, speed);
+                var zoom;
+                if (this.options.distance < 60)
+                    zoom = 17;
+                else if (this.options.distance > 60 && this.options.distance < 260)
+                    zoom = 16;
+                else if (this.options.distance > 260 && this.options.distance < 200)
+                    zoom = 15;
+                else if (this.options.distance > 200 && this.options.distance < 400)
+                    zoom = 14;
+                else
+                    zoom = 13;
+
+                // console.log(speed_address_time_course)
+                $("#speed").html((speed_address_time_course[this._i][0]).toFixed(2) + " mph");
+                $("#lastUpdate").html(speed_address_time_course[this._i][2]);
+                $("#address").html(speed_address_time_course[this._i][1] == null ? "N/A" :
+                    speed_address_time_course[this._i][1]);
+                // console.log(this._i);
+                if (this._i > 1) {
+                    polyline = L.polyline([
+                        [latlng[this._i - 2][0], latlng[this._i - 2][1]],
+                        [latlng[this._i - 1][0], latlng[this._i - 1][1]]
+                    ], {
+                        color: 'blue'
+                    });
+                    leaflet.addLayer(polyline);
+                    // leaflet.setView(new L.LatLng(latlng[this._i - 1][0], latlng[this._i - 1][1]), zoom);
+                    leaflet.panTo([latlng[this._i - 1][0], latlng[this._i - 1][1]], {
+                        duration: 0.5, // Panning duration in seconds
+                        easeLinearity: 0.5, // Smoothness of the panning
+                        zoom: 10
+                    });
+
+                }
+
+            },
+
+            // Start the animation
+            start: function() {
+                this.animate();
+            },
+
+            // Stop the animation in place
+            stop: function() {
+                if (this._tid) {
+                    clearTimeout(this._tid);
+                    // document.getElementById("plabackControls").style.visibility = "hidden"
+                    // $(".track-replay").show();
+                }
+            },
+
+            setLine: function(latlngs) {
+                if (L.DomUtil.TRANSITION) {
+                    // No need to to check up the line if we can animate using CSS3
+                    this._latlngs = latlngs;
+                } else {
+                    // Chunk up the lines into options.distance bits
+                    this._latlngs = this._chunk(latlngs);
+                    this.options.distance = 5;
+                    this.options.interval = 100;
+                }
+                this._i = 0;
+            }
+
+        });
+
+        L.animatedMarker = function(latlngs, options) {
+            return new L.AnimatedMarker(latlngs, options);
+        };
+        var animatedMarker = L.animatedMarker(line.getLatLngs(), {
+            // icon: car_icon,
+        });
+        leaflet.addLayer(animatedMarker);
+    }
 </script>
 
 @include('user.include.footer')

@@ -41,6 +41,7 @@ return [
     'email'=>'Email',
     'contact'=>'Contact',
     'address'=>'Address',
+    'time'=>'Time',
     'phone'=>'Phone',
     'carrier' => "Carrier",
     'image'=>'Image',
@@ -355,7 +356,8 @@ return [
     'deficient' => 'Deficient',
     'or' => 'or',
 
-
+    'no_data_found'  => 'No Data Found!',
+    'data_found'  => 'Data Found!',
 
 
 ];
