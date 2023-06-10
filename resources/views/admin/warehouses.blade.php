@@ -60,6 +60,13 @@
                             </a>
                         </li>
                         <li class="nav-item ">
+                            <a class="nav-link" href="{{ url('admin/devices') }}" role="button"
+                                aria-haspopup="true">
+                                {{ __('messages.devices') }}
+                            </a>
+                            {{-- <span class="mx-2 text-muted"></span> --}}
+                        </li>
+                        <li class="nav-item ">
                             <a class="nav-link" href="{{ url('admin/maintenance') }}" role="button" aria-haspopup="true">
                                 {{ __('messages.maintenance') }}
                             </a>
