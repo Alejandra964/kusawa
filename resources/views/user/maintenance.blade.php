@@ -57,7 +57,7 @@
                                 aria-haspopup="true">
                                 {{ __('messages.forklifts') }}
                             </a>
-                        </li>                             
+                        </li>
                         <li class="nav-item ">
                             <a class="nav-link text-white  bg-primary" href="{{ url('/maintenance') }}" role="button" aria-haspopup="true">
                                 {{ __('messages.maintenance') }}

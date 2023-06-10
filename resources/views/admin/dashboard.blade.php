@@ -446,12 +446,12 @@
                                         <div class="col-8 text-end">
                                             {{-- <span class="greater-90">&#62;90 C</span> --}}
                                             <span class="text-center"
-                                                style="color: white;background:#d70504;border-radius: 8px;height: 50px;background:#d70504;width: 90px;border-radius: 8px;display: inline-block;padding: 0.25rem;font-weight: bold;">20%
+                                                style="color: white;background:#d70504;border-radius: 8px;height: 50px;background:#d70504;width: 90px;border-radius: 8px;display: inline-block;padding: 0.25rem;font-weight: bold;">0%
                                                 {{ __('messages.vehicle') }}</span>
                                         </div>
                                     </div>
-                                    <div style="float: right;margin-right:15px;margin-top: 15px;">
-                                        <span class="spa-num" id="temperature">40</span>
+                                    <div class="text-white"  style="float: right;margin-right:15px;">
+                                        <span class="spa-num" id="temperature">0</span>
                                         <span class="spa-third">{{ __('messages.alert') }}</span>
 
                                     </div>
@@ -506,12 +506,12 @@
                                         <div class="col-7 text-end">
                                             {{-- <span class="greater-90">&#62;90 C</span> --}}
                                             <span class="text-center"
-                                            style="color: white;background:#d70504;border-radius: 8px;height: 50px;background:#d70504;width: 90px;border-radius: 8px;display: inline-block;padding: 0.25rem;font-weight: bold;">20%
+                                            style="color: white;background:#d70504;border-radius: 8px;height: 50px;background:#d70504;width: 90px;border-radius: 8px;display: inline-block;padding: 0.25rem;font-weight: bold;">0%
                                                 {{ __('messages.vehicle') }}</span>
                                         </div>
                                     </div>
-                                        <div style="float: right;margin-right:15px;margin-top: 15px;">
-                                            <span class="spa-num" id="oil">40</span>
+                                        <div class="text-white"  style="float: right;margin-right:15px;">
+                                            <span class="spa-num" id="oil">0</span>
                                             <span class="spa-third">{{ __('messages.alert') }}</span>
                                         </div>
 
@@ -616,12 +616,12 @@
                                         <div class="col-7 text-end">
                                             {{-- <span class="greater-90">&#62;90 C</span> --}}
                                             <span class="text-center"
-                                            style="color: white;background:#d70504;border-radius: 8px;height: 50px;background:#d70504;width: 90px;border-radius: 8px;display: inline-block;padding: 0.25rem;font-weight: bold;">20%
+                                            style="color: white;background:#d70504;border-radius: 8px;height: 50px;background:#d70504;width: 90px;border-radius: 8px;display: inline-block;padding: 0.25rem;font-weight: bold;">0%
                                                 {{ __('messages.vehicle') }}</span>
                                         </div>
                                     </div>
-                                        <div style="float: right;margin-right:15px;">
-                                            <span class="spa-num" id="transmission">38</span>
+                                        <div class="text-white"  style="float: right;margin-right:15px;">
+                                            <span class="spa-num" id="transmission">0</span>
                                             <span class="spa-third">{{ __('messages.alert') }}</span>
 
                                         </div>
@@ -742,12 +742,12 @@
                                             {{-- <span class="greater-90">&#62;90 C</span> --}}
                                            
                                             <span class="text-center"
-                                            style="color: white;background:#d70504;border-radius: 8px;height: 50px;background:#d70504;width: 90px;border-radius: 8px;display: inline-block;padding: 0.25rem;font-weight: bold;">20%
+                                            style="color: white;background:#d70504;border-radius: 8px;height: 50px;background:#d70504;width: 90px;border-radius: 8px;display: inline-block;padding: 0.25rem;font-weight: bold;">0%
                                                 {{ __('messages.vehicle') }}</span>
                                         </div>
                                     </div>
-                                        <div style="float: right;margin-right:15px;margin-top:-5px;">
-                                            <span class="spa-num" id="braking">25</span>
+                                        <div class="text-white"  style="float: right;margin-right:15px;margin-top:-5px;">
+                                            <span class="spa-num" id="braking">0</span>
                                             <span class="spa-third">{{ __('messages.alert') }}</span>    
                                         </div>
 
@@ -843,12 +843,12 @@
                                         <div class="col-7 text-end">
                                             {{-- <span class="greater-90">&#62;90 C</span> --}}
                                             <span class="text-center"
-                                            style="color: white;background:#d70504;border-radius: 8px;height: 50px;background:#d70504;width: 90px;border-radius: 8px;display: inline-block;padding: 0.25rem;font-weight: bold;">20%
+                                            style="color: white;background:#d70504;border-radius: 8px;height: 50px;background:#d70504;width: 90px;border-radius: 8px;display: inline-block;padding: 0.25rem;font-weight: bold;">0%
                                             {{ __('messages.vehicle') }}</span>
                                         </div>
                                     </div>
-                                        <div style="float: right;margin-right:15px;">
-                                            <span class="spa-num" id="acceleration">38</span>
+                                        <div class="text-white"  style="float: right;margin-right:15px;">
+                                            <span class="spa-num" id="acceleration">0</span>
                                             <span class="spa-third">{{ __('messages.alert') }}</span>
                                         </div>
 
@@ -947,12 +947,12 @@
                                         <div class="col-7 text-end">
                                             {{-- <span class="greater-90">&#62;90 C</span> --}}
                                             <span class="text-center"
-                                            style="color: white;background:#d70504;border-radius: 8px;height: 50px;background:#d70504;width: 90px;border-radius: 8px;display: inline-block;padding: 0.25rem;font-weight: bold;">20%
+                                            style="color: white;background:#d70504;border-radius: 8px;height: 50px;background:#d70504;width: 90px;border-radius: 8px;display: inline-block;padding: 0.25rem;font-weight: bold;">0%
                                             {{ __('messages.vehicle') }}</span>
                                         </div>
                                     </div>
-                                        <div style="float: right;margin-right:15px;">
-                                            <span class="spa-num" id="impacts">38</span>
+                                        <div class="text-white"  style="float: right;margin-right:15px;    margin-top: -20px;">
+                                            <span class="spa-num" id="impacts">0</span>
                                             <span class="spa-third">{{ __('messages.alert') }}</span>
                                             
                                         </div>
@@ -1149,7 +1149,7 @@ $("#dashboard_menu").addClass("menu-item-active");
                 height: 240,
                 type: "donut",
             },
-            colors: ["#8c6d73", "#dddbdc", "#6b869b", "#d70504", "#de79f7", "#ababab"],
+            colors: ["#8c6d73", "#dddbdc", "#6b869b", "#d70504", "#98b6b0", "#d7d29f"],
             plotOptions: {
                 pie: {
                     donut: {
@@ -1190,17 +1190,17 @@ $("#dashboard_menu").addClass("menu-item-active");
                 ]); // update the chart data values
                 chart.updateOptions({ // update the chart options (labels and tooltip)
                     labels: [
-                        '<div class="d-inline-block p-2" style="background-color: rgba(140, 109, 115, 0.5);"><span class="fs-5 bold-20 d-inline-block ">' +
+                        '<div class="d-inline-block p-2" style="background-color: #8c6d73;"><span class="fs-5 bold-20 d-inline-block ">' +
                         data.moving + ' </span>&nbsp;{{ __('messages.working') }}</div>',
-                        '<div class="d-inline-block p-2" style="background-color: rgba(221, 219, 220, 0.5);"><span class="fs-5 bold-20 d-inline-block ">' +
+                        '<div class="d-inline-block p-2" style="background-color: #dddbdc;"><span class="fs-5 bold-20 d-inline-block ">' +
                         data.idle + ' </span>&nbsp;{{ __('messages.status_idling') }}</div>',
-                        '<div class="d-inline-block p-2" style="background-color: rgba(107, 134, 155, 0.5);"><span class="fs-5 bold-20 d-inline-block ">' +
+                        '<div class="d-inline-block p-2" style="background-color: #6b869b;"><span class="fs-5 bold-20 d-inline-block ">' +
                         data.inActive + ' </span>&nbsp;{{ __('messages.shutdown') }}</div>',
-                        '<div class="d-inline-block p-2" style="  background-color: rgba(215, 5, 4, 0.5);"><span class="fs-5 bold-20 d-inline-block ">' +
+                        '<div class="d-inline-block p-2" style="  background-color: #d70504;"><span class="fs-5 bold-20 d-inline-block ">' +
                         data.maintenance + ' </span>&nbsp;{{ __('messages.in_maintenance') }}</div>' ,
-                        '<div class="d-inline-block p-2" style="  background-color: #de79f7;"><span class="fs-5 bold-20 d-inline-block ">' +
+                        '<div class="d-inline-block p-2" style="  background-color: #98b6b0;"><span class="fs-5 bold-20 d-inline-block ">' +
                         data.transit + ' </span>&nbsp;{{ __('messages.in_transit') }}</div>' ,
-                        '<div class="d-inline-block p-2" style="  background-color: #ababab;"><span class="fs-5 bold-20 d-inline-block ">' +
+                        '<div class="d-inline-block p-2" style="  background-color: #d7d29f;"><span class="fs-5 bold-20 d-inline-block ">' +
                         data.no_data + ' </span>&nbsp;{{ __('messages.no_data') }}</div>'
                     ],
                     dataLabels: {
@@ -1337,12 +1337,12 @@ $("#dashboard_menu").addClass("menu-item-active");
                 dataType: "json",
                 success: function(data) {
                     console.log(data);
-                    $("#temperature").html(data.temperature)
-                    $("#oil").html(data.oil)
-                    $("#acceleration").html(data.acceleration)
-                    $("#braking").html(data.braking)
-                    $("#impacts").html(data.impacts)
-                    $("#transmission").html(data.transmission)
+                    // $("#temperature").html(data.temperature)
+                    // $("#oil").html(data.oil)
+                    // $("#acceleration").html(data.acceleration)
+                    // $("#braking").html(data.braking)
+                    // $("#impacts").html(data.impacts)
+                    // $("#transmission").html(data.transmission)
                 }
             });
         }

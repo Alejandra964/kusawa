@@ -206,7 +206,7 @@
                                 <h4 class="fw-600">{{ __('messages.scoring') }}</h4>
                                 <span class="text-muted">
                                     <span id="fork_oil">
-                                        <div style="border-radius:50%;width:20px;  height:20px; background: #d70504">
+                                        <div style="border-radius:50%;width:20px;  height:20px; background: #6f8e84">
                                         </div>
                                     </span>
                                 </span>
@@ -570,7 +570,7 @@
 
                                             <td>
                                                 <div
-                                                    style="border-radius:50%;width:20px;margin-left:10px; height:20px; background: #d70504">
+                                                    style="border-radius:50%;width:20px;margin-left:10px; height:20px; background: #6f8e84">
                                                 </div>
                                             </td>
                                             <td>{{ $value->forklift->reg_no }}</td>
