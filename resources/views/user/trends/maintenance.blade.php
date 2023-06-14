@@ -44,29 +44,26 @@
                         <a class="nav-link" href="{{ url('trends/checklists') }}" role="button" aria-haspopup="true">
                             {{ __('messages.checklist') }}
                         </a>
-                        
+
                     </li>
                     <li class="nav-item ">
-                        <a class="nav-link" href="{{ url('trends/control') }}" role="button"
-                            aria-haspopup="true">
+                        <a class="nav-link" href="{{ url('trends/control') }}" role="button" aria-haspopup="true">
                             {{ __('messages.control') }}
                         </a>
                     </li>
                     <li class="nav-item ">
-                        <a class="nav-link text-white mx-2 bg-primary rounded-0" href="{{ url('trends/maintenance') }}" role="button"
-                            aria-haspopup="true">
+                        <a class="nav-link text-white mx-2 bg-primary rounded-0" href="{{ url('trends/maintenance') }}"
+                            role="button" aria-haspopup="true">
                             {{ __('messages.maintainance') }}
                         </a>
                     </li>
                     <li class="nav-item ">
-                        <a class="nav-link" href="{{ url('trends/productivity') }}" role="button"
-                            aria-haspopup="true">
+                        <a class="nav-link" href="{{ url('trends/productivity') }}" role="button" aria-haspopup="true">
                             {{ __('messages.productivity') }}
                         </a>
                     </li>
                     <li class="nav-item ">
-                        <a class="nav-link" href="{{ url('trends/security') }}" role="button"
-                            aria-haspopup="true">
+                        <a class="nav-link" href="{{ url('trends/security') }}" role="button" aria-haspopup="true">
                             {{ __('messages.security') }}
                         </a>
                     </li>
@@ -77,7 +74,7 @@
         </div>
         <!--end::Header Menu Wrapper-->
         <!--begin::Topbar-->
-        
+
         <!--end::Topbar-->
     </div>
     <!--end::Container-->
@@ -88,61 +85,74 @@
             {{-- <div class="col-xl-7 mb-5 mb-xl-10">
                 <div class="row g-lg-5 g-xl-10"> --}}
 
+
             <div class="col-md-12 col-xl-12 mb-5 mb-xl-10">
 
-                <div class="card h-md-100" dir="ltr" style="min-height: 400px;">
-                    <div class="card-body row">
-                        <div class="mb-2 col-md-4">
-                            <p class="fs-4 bold-20">Maintenance</p>
+                <div class="h-md-100" dir="ltr" style="min-height: 400px;">
+                    <div class="row">
+                        <div class="p-1 col-md-4">
+                            <div class="p-2 card">
+                                <h4 class="fs-4 bold-20">Maintenance</h4>
 
-                            <div class="py-5 text-center">
-                                <canvas id="maintenance-chart" height="280"></canvas>
-                            </div>
-                        </div>
-                        <div class="mb-2 col-md-4">
-                            <p class="fs-4 bold-20"> Next Preventive Maintenance</p>
-
-                            <div class="py-5 text-center">
-                                <div id="next-preventive">
-                                    <div class="spinner"></div>
-
+                                <div class="py-5 text-center">
+                                    <canvas id="maintenance-chart" height="295"></canvas>
                                 </div>
                             </div>
                         </div>
-                        <div class="mb-2 col-md-4">
-                            <p class="fs-4 bold-20"> Next General Maintenance</p>
+                        <div class="p-1 col-md-4">
+                            <div class="p-2 card" style="background-color: rgba(215, 5, 4, 0.3);">
+                                <h4 class="fs-4 bold-20">{{ __('messages.preventive_maintenance') }}</h4>
 
-                            <div class="py-5 text-center">
-                                <div id="next-corrective">
-                                    <div class="spinner"></div>
+                                <div class="py-5 text-center">
+                                    <div id="next-preventive">
+                                        <div class="spinner"></div>
 
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="mb-2 col-md-6">
-                            <p class="fs-4 bold-20">Evolution</p>
+                        <div class="p-1 col-md-4">
+                            <div class="p-2 card" style=" background-color: rgba(45, 110, 102, 0.2);">
+                                <h4 class="fs-4 bold-20"> General Maintenance</h4>
 
-                            <div class="py-2 text-center">
-                                <canvas id="evolution" height="220"></canvas>
-                            </div>
-                        </div>
-                        <div class="mb-2 col-md-6">
-                            <p class="fs-4 bold-20">Odometer Forklift with Current Preventive Maintenance</p>
+                                <div class="py-5 text-center">
+                                    <div id="next-corrective">
+                                        <div class="spinner"></div>
 
-                            <div class="py-5 text-center">
-                                <div id="odometer-chart">
-                                    {{-- <div class="spinner"></div> --}}
-
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="mb-2 col-md-12">
-                            <p class="fs-4 bold-20">Hours Accumulated by Forklift Brands</p>
+                        <div class="p-1 col-md-6">
+                            <div class="p-2 card">
+                                <h4 class="fs-4 bold-20">Evolution</h4>
 
-                            <div class="py-5 text-center">
-                                <div id="hours-chart">
-                                    {{-- <div class="spinner"></div> --}}
+                                <div class="py-2 text-center">
+                                    <canvas id="evolution" height="150"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-1 col-md-6">
+                            <div class="p-2 card" style="background-color: rgba(155, 27, 48, 0.2);">
+                                <h4 class="fs-4 bold-20">Odometer Forklift with Current Preventive Maintenance</h4>
 
+                                <div class="py-5 text-center">
+                                    <div id="odometer-chart">
+                                        {{-- <div class="spinner"></div> --}}
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-1 col-md-12">
+                            <div class="p-1 card">
+                                <h4 class="fs-4 bold-20">Hours Accumulated by Forklift Brands</h4>
+
+                                <div class="py-5 text-center">
+                                    <div id="hours-chart">
+                                        {{-- <div class="spinner"></div> --}}
+
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -179,7 +189,7 @@
 
 
     $("#trends_main_menu").addClass("menu-item-active");
-    $("#trends_sub_menu").attr('style',"");
+    $("#trends_sub_menu").attr('style', "");
     $("#trends_maintenance_menu").addClass("menu-item-active");
 
 
@@ -358,7 +368,7 @@
                             }
                         }
                     },
-                    colors: ['#FF6384']
+                    colors: ['#d70504']
                 };
                 var chart1 = new ApexCharts(document.querySelector("#next-preventive"), options1);
                 chart1.render();
@@ -405,7 +415,7 @@
                             }
                         }
                     },
-                    colors: ['#59ff5f']
+                    colors: ['#2d6e66']
                 };
 
                 var chart1 = new ApexCharts(document.querySelector("#next-corrective"), options1);

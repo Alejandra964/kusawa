@@ -46,7 +46,7 @@
                         {{-- text-white mx-2 bg-primary rounded-0 --}}
                         <li class="nav-item ">
                             <a class="nav-link text-white mx-2 bg-primary rounded-0" href="{{ url('warehouses') }}" role="button" aria-haspopup="true">
-                                {{ __('messages.warehouse') }}
+                                {!! __('messages.warehouse') !!}
                             </a>
                             
                         </li>
@@ -116,7 +116,7 @@
                 @endif
                 <div class="card-header flex-wrap border-0 pt-6 pb-0">
                     <div class="card-title">
-                        <h3 class="card-label">{{ __('messages.warehouse') }}
+                        <h3 class="card-label">{!! __('messages.warehouse') !!}
                             {{-- <span class="d-block text-muted pt-2 font-size-sm">Warehouse management made easy</span> --}}
                         </h3>
                     </div>

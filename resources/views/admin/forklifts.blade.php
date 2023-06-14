@@ -56,7 +56,7 @@
                         {{-- text-white mx-2 bg-primary rounded-0 --}}
                         <li class="nav-item ">
                             <a class="nav-link" href="{{ url('admin/warehouses') }}" role="button" aria-haspopup="true">
-                                {{ __('messages.warehouse') }}
+                                {!! __('messages.warehouse') !!}
                             </a>
                             
                         </li>
@@ -301,7 +301,7 @@
                         </div>
 
                         <div class="form-group">
-                            <label>{{ __('messages.select_status_asset') }}:</label>
+                            <label>{!! __('messages.select_status_asset') !!}:</label>
 
                             <select class="form-control form-control-solid" name="asset_status">
                                 <option value="0">{{ __('messages.owned') }}</option>
@@ -311,7 +311,7 @@
 
                         <div class="form-group row">
                             <label
-                                class="col-xl-3 col-lg-3 col-form-label">{{ __('messages.gas_certificate') }}</label>
+                                class="col-xl-3 col-lg-3 col-form-label">{!! __('messages.gas_certificate') !!}</label>
                             <div class="form-group row">
                                 {{-- <input class="form-control" type="file" style="height: auto;"
                                     name="gas_certificate"> --}}
@@ -334,7 +334,7 @@
                         </div>
                         <div class="form-group row">
                             <label
-                                class="col-xl-3 col-lg-3 col-form-label">{{ __('messages.ability_certificate') }}</label>
+                                class="col-xl-3 col-lg-3 col-form-label">{!! __('messages.ability_certificate') !!}</label>
                             <div class="form-group row">
                                 {{-- <input class="form-control" type="file" style="height: auto;"
                                     name="ability_certificate"> --}}
@@ -358,7 +358,7 @@
                         </div>
                         <div class="form-group row">
                             <label
-                                class="col-xl-3 col-lg-3 col-form-label">{{ __('messages.equipment_certificate') }}</label>
+                                class="col-xl-3 col-lg-3 col-form-label">{!! __('messages.equipment_certificate') !!}</label>
                             <div class="form-group row">
                                 {{-- <input class="form-control" type="file" style="height: auto;"
                                     name="equipment_certificate"> --}}
@@ -496,7 +496,7 @@
                         </div>
 
                         <div class="form-group">
-                            <label>{{ __('messages.select_status_asset') }}:</label>
+                            <label>{!! __('messages.select_status_asset') !!}:</label>
 
                             <select class="form-control form-control-solid" name="asset_status" id="asset_status">
                                 <option value="0">{{ __('messages.owned') }}</option>
@@ -506,7 +506,7 @@
 
                         <div class="form-group row">
                             <label
-                                class="col-xl-3 col-lg-3 col-form-label">{{ __('messages.gas_certificate') }}</label>
+                                class="col-xl-3 col-lg-3 col-form-label">{!! __('messages.gas_certificate') !!}</label>
                             {{-- <input class="form-control" type="file" name="gas_certificate"> --}}
                             <label class="custom-file-upload"
                                 style="border: 1px solid #ccc; padding: 6px 12px; cursor: pointer;">
@@ -526,7 +526,7 @@
                         </div>
                         <div class="form-group row">
                             <label
-                                class="col-xl-3 col-lg-3 col-form-label">{{ __('messages.ability_certificate') }}</label>
+                                class="col-xl-3 col-lg-3 col-form-label">{!! __('messages.ability_certificate') !!}</label>
                             {{-- <input class="form-control" type="file" name="ability_certificate"> --}}
                             <label class="custom-file-upload"
                                 style="border: 1px solid #ccc; padding: 6px 12px; cursor: pointer;">
@@ -545,7 +545,7 @@
                         </div>
                         <div class="form-group row">
                             <label
-                                class="col-xl-3 col-lg-3 col-form-label">{{ __('messages.equipment_certificate') }}</label>
+                                class="col-xl-3 col-lg-3 col-form-label">{!! __('messages.equipment_certificate') !!}</label>
                             {{-- <input class="form-control" type="file" name="equipment_certificate"> --}}
                             <label class="custom-file-upload"
                                 style="border: 1px solid #ccc; padding: 6px 12px; cursor: pointer;">
@@ -1164,37 +1164,42 @@
                 title: '{{ __('messages.companies') }}',
                 render: function(data, type, row) {
                     if (row.company == null) {
-                        return "<span class=''>Not Assigned</span>"
+                        return "<span class=''>Not&nbsp;Assigned</span>"
                     } else {
-                        return row.company.name
+                        return row.company.name.replace(/ /g, '\u00A0');
                     }
                 }
-
             }, {
                 data: 'warehouse_id',
-                title: '{{ __('messages.warehouse') }}',
+                title: '{!! __('messages.warehouse') !!}',
                 render: function(data, type, row) {
                     if (row.warehouse == null) {
-                        return "<span class=''>Not Assigned</span>"
+                        return "<span class=''>Not&nbsp;Assigned</span>"
                     } else {
-                        return row.warehouse.name
+                        return row.warehouse.name.replace(/ /g, '\u00A0');
                     }
                 }
             }, {
                 data: 'make',
-                title: '{{ __('messages.make') }}'
+                title: '{{ __('messages.make') }}',
+                render:function(data,type,row){
+                    return data.replace(/ /g, '\u00A0');
+                }
 
             }, {
                 data: 'model',
-                title: '{{ __('messages.model') }}'
+                title: '{{ __('messages.model') }}',
+                render: function(data,type,row){
+                    return data.replace(/ /g, '\u00A0');
+                }
             }, {
                 data: 'electric',
                 title: '{{ __('messages.type') }}',
                 render:function(data,type,row){
                     if(data == 1){
-                        return "{{ __('messages.electric') }}"
+                        return "{!! __('messages.electric') !!}"
                     }else{
-                        return "{{ __('messages.internal_combustion') }}"
+                        return "{!! __('messages.internal_combustion') !!}"
                     }
                 }
             }, {
@@ -1212,7 +1217,7 @@
                 }
             }, {
                 data: 'reg_date',
-                title: '{{ __('messages.reg_date') }}'
+                title: '{!! __('messages.reg_date') !!}'
 
             }, {
                 data: 'reg_no',
@@ -1247,7 +1252,7 @@
                 title: 'FRM',
             }, {
                 data: 'rented',
-                title: '{{ __('messages.select_status_asset') }}',
+                title: '{!! __('messages.status_of_assets') !!}',
                 render: function(data, type, row) {
                     if (data == 1) {
                         return "{{ __('messages.rented') }}"
@@ -1280,7 +1285,7 @@
 
             }, {
                 data: 'gas_certificate',
-                title: '{{ __('messages.gas_certificate') }}',
+                title: '{!! __('messages.gas_certificate') !!}',
                 render: function(data, type, row) {
                     if (data != null) {
                         let url = "{{ asset('assets/media/forklift-document-images') }}" +
@@ -1301,7 +1306,7 @@
             }, {
 
                 data: 'ability_certificate',
-                title: '{{ __('messages.ability_certificate') }}',
+                title: '{!! __('messages.ability_certificate') !!}',
                 render: function(data, type, row) {
                     if (data != null) {
                         let url = "{{ asset('assets/media/forklift-document-images') }}" +
@@ -1322,7 +1327,7 @@
             }, {
 
                 data: 'equipment_certificate',
-                title: '{{ __('messages.equipment_certificate') }}',
+                title: '{!! __('messages.equipment_certificate') !!}',
                 render: function(data, type, row) {
                     if (data != null) {
                         let url = "{{ asset('assets/media/forklift-document-images') }}" +

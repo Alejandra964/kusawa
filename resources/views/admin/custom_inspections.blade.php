@@ -87,7 +87,7 @@
                         {{-- text-white mx-2 bg-primary rounded-0 --}}
                         <li class="nav-item ">
                             <a class="nav-link" href="{{ url('admin/warehouses') }}" role="button" aria-haspopup="true">
-                                {{ __('messages.warehouse') }}
+                                {!! __('messages.warehouse') !!}
                             </a>
                             <span class="mx-2 text-muted"></span>
                             
@@ -115,7 +115,7 @@
                             
                         </li>
                         <li class="nav-item dropdown">
-                            <a class="nav-link h-100 dropdown-toggle active" data-toggle="dropdown" href="#" role="button"
+                            <a class="nav-link h-100 dropdown-toggle active bg-primary text-white" data-toggle="dropdown" href="#" role="button"
                                 aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.inspections') }}
                             </a>

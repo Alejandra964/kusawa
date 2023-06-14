@@ -55,7 +55,7 @@
                         {{-- text-white mx-2 bg-primary rounded-0 --}}
                         <li class="nav-item ">
                             <a class="nav-link" href="{{ url('warehouses') }}" role="button" aria-haspopup="true">
-                                {{ __('messages.warehouse') }}
+                                {!! __('messages.warehouse') !!}
                             </a>
                             
                         </li>
@@ -641,14 +641,20 @@
                 }
             }, {
                 data: 'make',
-                title: '{{ __('messages.make') }}'
+                title: '{{ __('messages.make') }}',
+                render:function(data,type,row){
+                    return data.replace(/ /g, '\u00A0');
+                }
 
             }, {
                 data: 'model',
-                title: '{{ __('messages.model') }}'
+                title: '{{ __('messages.model') }}',
+                render:function(data,type,row){
+                    return data.replace(/ /g, '\u00A0');
+                }
             }, {
                 data: 'reg_date',
-                title: '{{ __('messages.reg_date') }}'
+                title: '{!! __('messages.reg_date') !!}'
 
             }, {
                 data: 'device_id',
@@ -662,12 +668,12 @@
                 }
             }, {
                 data: 'warehouse_id',
-                title: '{{ __('messages.warehouse') }}',
+                title: '{!! __('messages.warehouse') !!}',
                 render: function(data, type, row) {
                     if (row.warehouse == null) {
-                        return "<span class=''>Not Assigned</span>"
+                        return "<span class=''>Not&nbsp;Assigned</span>"
                     } else {
-                        return row.warehouse.name
+                        return row.warehouse.name.replace(/ /g, '\u00A0');
                     }
                 }
             }, {

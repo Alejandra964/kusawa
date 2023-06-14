@@ -44,29 +44,26 @@
                         <a class="nav-link" href="{{ url('trends/checklists') }}" role="button" aria-haspopup="true">
                             {{ __('messages.checklist') }}
                         </a>
-                        
+
                     </li>
                     <li class="nav-item ">
-                        <a class="nav-link text-white mx-2 bg-primary rounded-0" href="{{ url('trends/control') }}" role="button"
-                            aria-haspopup="true">
+                        <a class="nav-link text-white mx-2 bg-primary rounded-0" href="{{ url('trends/control') }}"
+                            role="button" aria-haspopup="true">
                             {{ __('messages.control') }}
                         </a>
                     </li>
                     <li class="nav-item ">
-                        <a class="nav-link" href="{{ url('trends/maintenance') }}" role="button"
-                            aria-haspopup="true">
+                        <a class="nav-link" href="{{ url('trends/maintenance') }}" role="button" aria-haspopup="true">
                             {{ __('messages.maintainance') }}
                         </a>
                     </li>
                     <li class="nav-item ">
-                        <a class="nav-link" href="{{ url('trends/productivity') }}" role="button"
-                            aria-haspopup="true">
+                        <a class="nav-link" href="{{ url('trends/productivity') }}" role="button" aria-haspopup="true">
                             {{ __('messages.productivity') }}
                         </a>
                     </li>
                     <li class="nav-item ">
-                        <a class="nav-link" href="{{ url('trends/security') }}" role="button"
-                            aria-haspopup="true">
+                        <a class="nav-link" href="{{ url('trends/security') }}" role="button" aria-haspopup="true">
                             {{ __('messages.security') }}
                         </a>
                     </li>
@@ -77,7 +74,7 @@
         </div>
         <!--end::Header Menu Wrapper-->
         <!--begin::Topbar-->
-        
+
         <!--end::Topbar-->
     </div>
     <!--end::Container-->
@@ -90,57 +87,72 @@
 
             <div class="col-md-12 col-xl-12 mb-5 mb-xl-10">
 
-                <div class="card h-md-100" dir="ltr" style="min-height: 400px;">
-                    <div class="card-body row">
-                        <div class="mb-2 col-md-4">
-                            <p class="fs-4 bold-20">Fleet Status</p>
+                <div class=" h-md-100" dir="ltr" style="min-height: 400px;">
+                    <div class="row">
+                        <div class="p-1 col-md-4">
+                            <div class="card p-2" style="background-color: rgba(215, 5, 4, 0.2);">
+                                <h4 class="fs-4 bold-20">{{ __('messages.fleet_status') }}</h4>
 
-                            <div class="py-10 text-center">
-                                <div id="not-observed">
-                                    <div class="spinner"></div>
+                                <div class="py-10 text-center">
+                                    <div id="not-observed">
+                                        <div class="spinner"></div>
 
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="mb-2 col-md-4">
-                            <p class="fs-4 bold-20"> Distribution by Engine Condition</p>
+                        <div class="p-1 col-md-4">
+                            <div class="card p-2">
 
-                            <div class="py-10 text-center">
-                                <canvas id="ignition-chart" height="280"></canvas>
-                            </div>
-                        </div>
-                        <div class="mb-2 col-md-4">
-                            <p class="fs-4 bold-20">Hours at Idle</p>
+                                <h4 class="fs-4 bold-20"> {{ __('messages.distribution_by_engine') }}</h4>
 
-                            <div class="py-10 text-center">
-                                <div id="idle-chart">
-                                    <div class="spinner"></div>
-
+                                <div class="py-10 text-center">
+                                    <canvas id="ignition-chart" height="290"></canvas>
                                 </div>
                             </div>
                         </div>
-                        <div class="mb-2 col-md-4">
-                            <p class="fs-4 bold-20">Excessive Accelerations</p>
+                        <div class="p-1 col-md-4">
+                            <div class="card p-2" style="  background-color: rgba(159, 0, 15, 0.2);">
+                                <h4 class="fs-4 bold-20">{{ __('messages.hours_at_idle') }}</h4>
 
-                            <div class="py-10 text-center">
-                                <canvas id="acceleration-chart" height="280"></canvas>
+                                <div class="py-10 text-center">
+                                    <div id="idle-chart">
+                                        <div class="spinner"></div>
+
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                        <div class="mb-2 col-md-4">
-                            <p class="fs-4 bold-20">Hard Braking</p>
+                        <div class="p-1 col-md-4">
+                            <div class="card p-2" style="background-color: rgba(249, 201, 91, 0.2);">
 
-                            <div class="py-10 text-center">
-                                <canvas id="braking-chart" height="280"></canvas>
+                                <h4 class="fs-4 bold-20">{{ __('messages.distribution_by_engine') }}</h4>
+
+                                <div class="py-10 text-center">
+                                    <canvas id="acceleration-chart" height="280"></canvas>
+                                </div>
                             </div>
                         </div>
-                        <div class="mb-2 col-md-4">
-                            <p class="fs-4 bold-20">Impacts</p>
+                        <div class="p-1 col-md-4">
+                            <div class="card p-2" style="  background-color: rgba(190, 161, 156, 0.2);">
 
-                            <div class="py-10 text-center">
-                                <canvas id="impact-chart" height="280"></canvas>
+                                <h4 class="fs-4 bold-20">{{ __('messages.hard_braking') }}</h4>
+
+                                <div class="py-10 text-center">
+                                    <canvas id="braking-chart" height="280"></canvas>
+                                </div>
                             </div>
                         </div>
+                        <div class="p-1 col-md-4">
+                            <div class="card p-2" style="background-color: rgba(215, 5, 4, 0.2);">
 
+                                <h4 class="fs-4 bold-20">{{ __('messages.impacts') }}</h4>
+
+                                <div class="py-10 text-center">
+                                    <canvas id="impact-chart" height="280"></canvas>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -246,7 +258,10 @@
                         }
                     },
                     xaxis: {
-                        title: 'Months',
+                        title: {
+                                    display: true,
+                                    text: '{{ __("messages.months") }}'
+                                },
                         categories: months
                     },
                     yaxis: {
@@ -256,9 +271,13 @@
                                 return Math.round(
                                     val);
                             }
-                        }
+                        },
+                        title: {
+                                    display: true,
+                                    text: '{{ __("messages.number_of_forklifts") }}'
+                                },
                     },
-                    colors: ['#FF6384']
+                    colors: ['#d70504']
                 };
                 var chart1 = new ApexCharts(document.querySelector("#not-observed"), options1);
                 chart1.render();
@@ -293,7 +312,10 @@
                         }
                     },
                     xaxis: {
-                        title: 'Months',
+                        title: {
+                                    display: true,
+                                    text: '{{ __("messages.months") }}'
+                                },
                         categories: months
                     },
                     yaxis: {
@@ -303,9 +325,13 @@
                                 return Math.round(
                                     val);
                             }
-                        }
+                        },
+                        title: {
+                                display: true,
+                                text: '{{ __('messages.number_of_hours_at_idle') }}'
+                            },
                     },
-                    colors: ['#59ff5f']
+                    colors: ['#9F000F']
                 };
 
                 var chart1 = new ApexCharts(document.querySelector("#idle-chart"), options1);
@@ -334,9 +360,6 @@
                     braking.push(data[month])
 
                 });
-
-
-
                 var ignitionOn = []
                 var ignitionOff = []
                 months.forEach(function(month, index) {
@@ -351,11 +374,11 @@
                     labels: months,
                     datasets: [{
                         label: "Off",
-                        backgroundColor: "red",
+                        backgroundColor: "#d70504",
                         data: ignitionOff
                     }, {
                         label: "On",
-                        backgroundColor: "green",
+                        backgroundColor: "#2d6e66",
                         data: ignitionOn
                     }]
                 };
@@ -365,11 +388,21 @@
                     responsive: true,
                     maintainAspectRatio: false,
                     scales: {
-                        yAxes: [{
+                        x: {
+                            title: {
+                                display: true,
+                                text: '{{ __('messages.months') }}'
+                            }
+                        },
+                        y: {
                             ticks: {
                                 beginAtZero: true
+                            },
+                            title: {
+                                display: true,
+                                text: '{{ __('messages.number_of_forklifts') }}'
                             }
-                        }]
+                        }
                     }
                 };
                 // Initialize the chart
@@ -405,7 +438,7 @@
                     labels: months,
                     datasets: [{
                         label: "Acceleration",
-                        backgroundColor: "orange",
+                        backgroundColor: "#f9c95b",
                         data: accelerations
                     }]
                 };
@@ -414,14 +447,23 @@
                     responsive: true,
                     maintainAspectRatio: false,
                     scales: {
-                        yAxes: [{
+                        x: {
+                            title: {
+                                display: true,
+                                text: '{{ __('messages.months') }}'
+                            }
+                        },
+                        y: {
                             ticks: {
                                 beginAtZero: true
+                            },
+                            title: {
+                                display: true,
+                                text: '{{ __('messages.number_of_forklifts') }}'
                             }
-                        }]
+                        }
                     }
                 };
-
                 // Initialize the chart
                 var ctx = document.getElementById("acceleration-chart").getContext("2d");
                 var myChart = new Chart(ctx, {
@@ -455,7 +497,7 @@
                     labels: months,
                     datasets: [{
                         label: "Braking",
-                        backgroundColor: "violet",
+                        backgroundColor: "#bea19c",
                         data: braking
                     }]
                 };
@@ -464,11 +506,21 @@
                     responsive: true,
                     maintainAspectRatio: false,
                     scales: {
-                        yAxes: [{
+                        x: {
+                            title: {
+                                display: true,
+                                text: '{{ __('messages.months') }}'
+                            }
+                        },
+                        y: {
                             ticks: {
                                 beginAtZero: true
+                            },
+                            title: {
+                                display: true,
+                                text: '{{ __('messages.number_of_forklifts') }}'
                             }
-                        }]
+                        }
                     }
                 };
 
@@ -495,16 +547,13 @@
             success: function(data) {
                 var impact = []
                 months.forEach(function(month, index) {
-
-                    // console.log(month);
                     impact.push(data[month])
-
                 });
                 var chartData = {
                     labels: months,
                     datasets: [{
                         label: "Impacts",
-                        backgroundColor: "red",
+                        backgroundColor: "#d70504",
                         data: impact
                     }]
                 };
@@ -513,11 +562,21 @@
                     responsive: true,
                     maintainAspectRatio: false,
                     scales: {
-                        yAxes: [{
+                        x: {
+                            title: {
+                                display: true,
+                                text: '{{ __('messages.months') }}'
+                            }
+                        },
+                        y: {
                             ticks: {
                                 beginAtZero: true
+                            },
+                            title: {
+                                display: true,
+                                text: "{{ __('messages.number_of_forklifts') }}"
                             }
-                        }]
+                        }
                     }
                 };
 

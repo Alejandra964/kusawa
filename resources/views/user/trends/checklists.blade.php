@@ -41,32 +41,29 @@
                 <ul class="nav align-items-center">
                     {{-- text-white mx-2 bg-primary rounded-0 --}}
                     <li class="nav-item ">
-                        <a class="nav-link text-white mx-2 bg-primary rounded-0" href="{{ url('trends/checklists') }}" role="button" aria-haspopup="true">
+                        <a class="nav-link text-white mx-2 bg-primary rounded-0" href="{{ url('trends/checklists') }}"
+                            role="button" aria-haspopup="true">
                             {{ __('messages.checklist') }}
                         </a>
-                        
+
                     </li>
                     <li class="nav-item ">
-                        <a class="nav-link" href="{{ url('trends/control') }}" role="button"
-                            aria-haspopup="true">
+                        <a class="nav-link" href="{{ url('trends/control') }}" role="button" aria-haspopup="true">
                             {{ __('messages.control') }}
                         </a>
                     </li>
                     <li class="nav-item ">
-                        <a class="nav-link" href="{{ url('trends/maintenance') }}" role="button"
-                            aria-haspopup="true">
+                        <a class="nav-link" href="{{ url('trends/maintenance') }}" role="button" aria-haspopup="true">
                             {{ __('messages.maintainance') }}
                         </a>
                     </li>
                     <li class="nav-item ">
-                        <a class="nav-link" href="{{ url('trends/productivity') }}" role="button"
-                            aria-haspopup="true">
+                        <a class="nav-link" href="{{ url('trends/productivity') }}" role="button" aria-haspopup="true">
                             {{ __('messages.productivity') }}
                         </a>
                     </li>
                     <li class="nav-item ">
-                        <a class="nav-link" href="{{ url('trends/security') }}" role="button"
-                            aria-haspopup="true">
+                        <a class="nav-link" href="{{ url('trends/security') }}" role="button" aria-haspopup="true">
                             {{ __('messages.security') }}
                         </a>
                     </li>
@@ -77,7 +74,7 @@
         </div>
         <!--end::Header Menu Wrapper-->
         <!--begin::Topbar-->
-        
+
         <!--end::Topbar-->
     </div>
     <!--end::Container-->
@@ -90,38 +87,50 @@
 
             <div class="col-md-12 col-xl-12 mb-5 mb-xl-10">
 
-                <div class="card h-md-100" dir="ltr" style="min-height: 400px;">
-                    <div class="card-body row">
-                        <div class="mb-2 col-md-6">
-                            <p class="fs-4 bold-20">Checklists No Comments</p>
+                <div class=" h-md-100" dir="ltr" style="min-height: 400px;">
+                    <div class=" row">
+                        <div class="p-1 col-md-6">
+                            <div class="card" style="background-color: rgba(215, 5, 4, 0.3);">
+                                <div class=" card-body mb-2 ">
+                                    <h4 class="fs-4 bold-20">{{ __('messages.checklists_comments') }}</h4>
 
-                            <div class="py-10 text-center">
-                                <div id="not-observed">
-                                    <div class="spinner"></div>
+                                    <div class="py-10 text-center">
+                                        <div id="not-observed">
+                                            <div class="spinner"></div>
 
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="mb-2 col-md-6">
-                            <p class="fs-4 bold-20">Checklists With Observations</p>
+                        <div class="p-1 col-md-6">
+                            <div class="card" style=" background-color: rgba(111, 142, 132, 0.3);">
+                                <div class="card-body mb-2 ">
+                                    <h4 class="fs-4 bold-20">{{ __('messages.observed_checklist') }}</h4>
 
-                            <div class="py-10 text-center">
-                                <div id="observed">
-                                    <div class="spinner"></div>
+                                    <div class="py-10 text-center">
+                                        <div id="observed">
+                                            <div class="spinner"></div>
 
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="mb-2 col-md-12">
-                            <p class="fs-4 bold-20">Evolution</p>
+                        <div class="p-1 col-md-12">
+                            <div class="card ">
+                                <div class="card-body mb-2">
+                                    <h4 class="fs-4 bold-20">{{ __('messages.evolution') }}</h4>
 
-                            <div class="py-10 text-center">
-                                <canvas id="myChart"></canvas>
+                                    <div class="py-10 text-center">
+                                        <canvas id="myChart"></canvas>
+                                    </div>
+                                </div>
+
                             </div>
                         </div>
-
                     </div>
                 </div>
 
@@ -150,9 +159,9 @@
 
 
 
-    
+
     $("#trends_main_menu").addClass("menu-item-active");
-    $("#trends_sub_menu").attr('style',"");
+    $("#trends_sub_menu").attr('style', "");
     $("#trends_checklists_menu").addClass("menu-item-active");
 
     noObservations()
@@ -226,7 +235,9 @@
                         }
                     },
                     xaxis: {
-                        title: 'Months',
+                        title: {
+                            text: '{{ __('messages.months') }}'
+                        },
                         categories: months
                     },
                     yaxis: {
@@ -236,9 +247,12 @@
                                 return Math.round(
                                     val);
                             }
-                        }
+                        },
+                        title: {
+                            text: '{{ __('messages.number_of_inspections') }}'
+                        },
                     },
-                    colors: ['#FF6384']
+                    colors: ['#d70504']
                 };
                 var chart1 = new ApexCharts(document.querySelector("#not-observed"), options1);
                 chart1.render();
@@ -273,7 +287,9 @@
                         }
                     },
                     xaxis: {
-                        title: 'Months',
+                        title: {
+                            text: '{{ __('messages.months') }}'
+                        },
                         categories: months
                     },
                     yaxis: {
@@ -283,9 +299,12 @@
                                 return Math.round(
                                     val);
                             }
-                        }
+                        },
+                        title: {
+                            text: '{{ __('messages.number_of_inspections') }}'
+                        },
                     },
-                    colors: ['#59ff5f']
+                    colors: ['#6f8e84']
                 };
 
                 var chart1 = new ApexCharts(document.querySelector("#observed"), options1);
@@ -310,93 +329,99 @@
                 var chart_data = {
                     labels: months,
                     datasets: [{
-                            label: 'Engine Oil',
+                            label: '{{ __('messages.radiator_level') }}',
+                            data: data.radiator_level,
+                            borderColor: '#41515e',
+                            tension: 0.4
+                        },
+                        {
+                            label: '{{ __('messages.engine_oil') }}',
                             data: data.engine_oil,
-                            borderColor: '#FF0000',
+                            borderColor: '#d70504',
                             tension: 0.4
                         },
                         {
-                            label: 'Hydraulic Oil',
+                            label: '{{ __('messages.hydraulic_oil') }}',
                             data: data.hydraulic_oil,
-                            borderColor: '#FFA500 ',
+                            borderColor: '#fbe5b2 ',
                             tension: 0.4
                         },
                         {
-                            label: 'Brake Fluid',
+                            label: '{{ __('messages.brake_fluid') }}',
                             data: data.brake_fluid,
-                            borderColor: '#FFFF00',
+                            borderColor: '#f9c95b',
                             tension: 0.4
                         },
                         {
-                            label: 'Battery Electrolyte',
+                            label: '{{ __('messages.battery_electrolyte') }}',
                             data: data.battery_electrolyte,
-                            borderColor: '#008000',
+                            borderColor: '#6f8e84',
                             tension: 0.4
                         },
                         {
-                            label: 'Fuel',
+                            label: '{{ __('messages.fuel') }}',
                             data: data.fuel,
-                            borderColor: '#00FFFF',
+                            borderColor: '#bea19c',
                             tension: 0.4
                         },
                         {
-                            label: 'Leaks',
+                            label: '{{ __('messages.leaks') }}',
                             data: data.Leaks,
-                            borderColor: '#0000FF ',
+                            borderColor: '#9bb8b2 ',
                             tension: 0.4
                         },
                         {
-                            label: 'Mast Chains',
+                            label: '{{ __('messages.mast_chains') }}',
                             data: data.mast_chains,
-                            borderColor: '#800080',
+                            borderColor: '#00000',
                             tension: 0.4
                         },
                         {
-                            label: 'Hydraulic Drive',
+                            label: '{{ __('messages.hydraulic_drive') }}',
                             data: data.hydraulic_drive,
-                            borderColor: '#FFC0CB ',
+                            borderColor: '#8db1cc ',
                             tension: 0.4
                         },
                         {
-                            label: 'Hydraulic Hoses',
+                            label: '{{ __('messages.hydraulic_hoses') }}',
                             data: data.hydraulic_hoses,
-                            borderColor: '#808080',
+                            borderColor: '#6B859B',
                             tension: 0.4
                         },
                         {
-                            label: 'Mirrors',
+                            label: '{{ __('messages.mirrors') }}',
                             data: data.mirrors,
-                            borderColor: '#FFD700',
+                            borderColor: '#da7070',
                             tension: 0.4
                         },
                         {
-                            label: 'Pedals',
+                            label: '{{ __('messages.pedals') }}',
                             data: data.pedals,
-                            borderColor: '#00FF00 ',
+                            borderColor: '#9e9d9e ',
                             tension: 0.4
                         },
                         {
-                            label: 'Tires',
+                            label: '{{ __('messages.tires') }}',
                             data: data.tires,
-                            borderColor: '#800000',
+                            borderColor: '#8C6D73',
                             tension: 0.4
                         },
                         {
-                            label: 'Forks',
+                            label: '{{ __('messages.forks') }}',
                             data: data.forks,
-                            borderColor: '#FF69B4',
+                            borderColor: '#dddbdc',
                             tension: 0.4
                         },
                         {
-                            label: 'Retro horn',
+                            label: '{{ __('messages.retro_horns') }}',
                             data: data.retro_horn,
-                            borderColor: '#9400D3',
+                            borderColor: '#d7d29f',
                             tension: 0.4
                         },
                         {
-                            label: 'Flasher-Beacon',
+                            label: '{{ __('messages.flasher_beacon') }}',
                             data: data.flasher_beacon,
-                            borderColor: '#00BFFF ',
+                            borderColor: '#2d6e66 ',
                             tension: 0.4
                         },
                     ]
@@ -409,13 +434,27 @@
                     options: {
                         responsive: true,
                         plugins: {
-                            title: {
-                                display: true,
-                                text: ' Evolution of Checklist Observations'
-                            },
+                            // title: {
+                            //     display: true,
+                            //     text: ' Evolution of Checklist Observations'
+                            // },
                             legend: {
                                 display: true,
                                 position: 'bottom'
+                            }
+                        },
+                        scales: {
+                            x: {
+                                title: {
+                                    display: true,
+                                    text: '{{ __("messages.months") }}'
+                                }
+                            },
+                            y: {
+                                title: {
+                                    display: true,
+                                    text: '{{ __("messages.number_of_observations") }}'
+                                }
                             }
                         }
                     }
