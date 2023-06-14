@@ -29,13 +29,17 @@
                 <div id="kt_header_menu" class="d-flex h-100 align-items-center">
                     <!--begin::Header Nav-->
                     <ul class="nav align-items-center">
-    
+
                         <li class="nav-item dropdown">
-                            <a class="nav-link h-100 dropdown-toggle active" data-toggle="dropdown" href="#" role="button"
-                                aria-haspopup="true" aria-expanded="false">
+                            <a class="nav-link h-100 dropdown-toggle active bg-primary text-white" data-toggle="dropdown" href="#"
+                                role="button" aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.users') }}
                             </a>
-                            <span class="mx-2 text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>{{ __('messages.user_managment') }}</span>
+                            <span class="mx-2 text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="16"
+                                    height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M5 12h13M12 5l7 7-7 7" />
+                                </svg>{{ __('messages.user_managment') }}</span>
 
                             <div class="dropdown-menu">
                                 <a class="dropdown-item active" href="{{ url('users') }}">
@@ -50,15 +54,14 @@
                         </li>
                         <li class="nav-item ">
                             <a class="nav-link" href="{{ url('warehouses') }}" role="button" aria-haspopup="true">
-                                {{ __('messages.warehouse') }}
+                                {!! __('messages.warehouse') !!}
                             </a>
                             <span class="mx-2 text-muted"></span>
 
-                            
+
                         </li>
                         <li class="nav-item ">
-                            <a class="nav-link" href="{{ url('forklifts') }}" role="button"
-                                aria-haspopup="true">
+                            <a class="nav-link" href="{{ url('forklifts') }}" role="button" aria-haspopup="true">
                                 {{ __('messages.forklifts') }}
                             </a>
                             <span class="mx-2 text-muted"></span>
@@ -71,8 +74,8 @@
                             <span class="mx-2 text-muted"></span>
                         </li>
                         <li class="nav-item dropdown">
-                            <a class="nav-link h-100 dropdown-toggle " data-toggle="dropdown" href="#" role="button"
-                                aria-haspopup="true" aria-expanded="false">
+                            <a class="nav-link h-100 dropdown-toggle " data-toggle="dropdown" href="#"
+                                role="button" aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.inspections') }}
                             </a>
                             <span class="mx-2 text-muted"></span>
@@ -94,7 +97,7 @@
             </div>
             <!--end::Header Menu Wrapper-->
             <!--begin::Topbar-->
-            
+
             <!--end::Topbar-->
         </div>
         <!--end::Container-->
@@ -139,7 +142,8 @@
                                     width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
                                     <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
                                         <rect x="0" y="0" width="24" height="24"></rect>
-                                        <circle fill="#000000" cx="9" cy="15" r="6"></circle>
+                                        <circle fill="#000000" cx="9" cy="15" r="6">
+                                        </circle>
                                         <path
                                             d="M8.8012943,7.00241953 C9.83837775,5.20768121 11.7781543,4 14,4 C17.3137085,4 20,6.6862915 20,10 C20,12.2218457 18.7923188,14.1616223 16.9975805,15.1987057 C16.9991904,15.1326658 17,15.0664274 17,15 C17,10.581722 13.418278,7 9,7 C8.93357256,7 8.86733422,7.00080962 8.8012943,7.00241953 Z"
                                             fill="#000000" opacity="0.3"></path>
@@ -266,7 +270,10 @@
 
                     </div>
 
-                    <table class="table table-separate table-head-custom table-checkable" id="users_datatable">
+                    {{-- <div style=" overflow-x: auto; max-width: 100%;"> --}}
+                        <table class="table table-separate table-head-custom table-checkable" id="users_datatable" >
+
+                    {{-- </div> --}}
 
                     </table>
                     <!--end: Datatable-->
@@ -313,7 +320,7 @@
                                 class="form-control form-control-solid" required placeholder="Enter password" />
                         </div>
                         <div class="form-group">
-                            <label>{{ __('messages.phone') }}:</label>
+                            <label>{!! __('messages.phone') !!}:</label>
                             <input type="text" name="phone" class="form-control form-control-solid" required
                                 placeholder="Enter phone" />
                         </div>
@@ -323,7 +330,7 @@
                             <textarea name="address" class="form-control form-control-solid" required placeholder="Enter Address"></textarea>
                         </div>
                         <div class="form-group row">
-                            <label class="col-xl-3 col-lg-3 col-form-label">{{ __('messages.image') }}</label>
+                            <label class="col-xl-3 col-lg-3 col-form-label">{!! __('messages.image') !!}</label>
                             <div class="col-lg-9 col-xl-6">
                                 <div class="image-input image-input-outline" id="kt_profile_avatar"
                                     style="background-image: url({{ asset(auth::user()->image) }})">
@@ -414,7 +421,7 @@
                                 placeholder="Loading..." />
                         </div>
                         <div class="form-group">
-                            <label>{{ __('messages.phone') }}:</label>
+                            <label>{!! __('messages.phone') !!}:</label>
                             <input type="text" name="phone" id="phone"
                                 class="form-control form-control-solid" value="Loading..." required
                                 placeholder="Loading..." />
@@ -607,6 +614,24 @@
             ajax: {
                 url: "{{ url('/users') }}"
             },
+            // columnDefs: [{
+            //         targets: [0],
+            //         width: '20px'
+            //     },
+            //     {
+            //         targets: [1],
+            //         width: '20%'
+            //     },
+            //     {
+            //         targets: [2],
+            //         width: '10%'
+            //     },
+
+            //     {
+            //         targets: [5],
+            //         width: '25%'
+            //     },
+            // ],
 
             columns: [{
                 "data": "id",
@@ -616,27 +641,27 @@
                 }
             }, {
                 data: 'image',
-                title: '{{ __('messages.image') }}'
+                title: '{!! __('messages.image') !!}'
             }, {
                 data: 'name',
                 title: '{{ __('messages.name') }}'
             }, {
                 data: 'type',
                 title: '{{ __('messages.type') }}',
-                render:function(data,type,row){
-                    if(data == "Admin")
-                    return "{{__('messages.admin')}}"
-                    if(data == "Manager")
-                    return "{{__('messages.manager')}}"
+                render: function(data, type, row) {
+                    if (data == "Admin")
+                        return "{{ __('messages.admin') }}"
+                    if (data == "Manager")
+                        return "{{ __('messages.manager') }}"
                 }
 
             }, {
                 data: 'email',
-                title: '{{ __('messages.email') }}'
+                title: '{!! __('messages.email') !!}'
 
             }, {
                 data: 'phone',
-                title: '{{ __('messages.phone') }}'
+                title: '{!! __('messages.phone') !!}'
             }, {
                 data: 'address',
                 title: '{{ __('messages.address') }}'
@@ -689,7 +714,7 @@
                     orientation: 'landscape',
                     pageSize: 'LEGAL',
                     exportOptions: {
-                    columns: ':visible:not(:nth-child(2)):not(:last-child):not(:first-child)'
+                        columns: ':visible:not(:nth-child(2)):not(:last-child):not(:first-child)'
 
                     },
                     customize: function(doc) {
@@ -706,16 +731,16 @@
                     title: $('h3').text(),
                     // pageSize: 'LEGAL',
                     exportOptions: {
-                    columns: ':visible:not(:nth-child(2)):not(:last-child):not(:first-child)'
-                        
+                        columns: ':visible:not(:nth-child(2)):not(:last-child):not(:first-child)'
+
                     },
                 }, {
                     extend: 'excel',
                     text: '{{ __('messages.Excel') }}',
                     title: $('h3').text(),
                     exportOptions: {
-                    columns: ':visible:not(:nth-child(2)):not(:last-child):not(:first-child)'
-                        
+                        columns: ':visible:not(:nth-child(2)):not(:last-child):not(:first-child)'
+
                     }
                 },
                 {
@@ -723,8 +748,8 @@
                     text: '{{ __('messages.Copy') }}',
                     title: $('h3').text(),
                     exportOptions: {
-                    columns: ':visible:not(:nth-child(2)):not(:last-child):not(:first-child)'
-                        
+                        columns: ':visible:not(:nth-child(2)):not(:last-child):not(:first-child)'
+
                     }
                 }
 

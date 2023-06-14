@@ -39,7 +39,7 @@
 
         .aside-menu .menu-nav>.menu-item:not(.menu-item-parent):not(.menu-item-open):not(.menu-item-here):not(.menu-item-active):hover>.menu-heading,
         .aside-menu .menu-nav>.menu-item:not(.menu-item-parent):not(.menu-item-open):not(.menu-item-here):not(.menu-item-active):hover>.menu-link {
-            background-color: #cfe4fd !important;
+            background-color: #8db1cc !important;
         }
 
         span svg path {
@@ -47,17 +47,17 @@
         }
 
         .aside-menu .menu-nav>.menu-item .menu-submenu .menu-item:not(.menu-item-parent):not(.menu-item-open):not(.menu-item-here):not(.menu-item-active):hover {
-            background-color: #cfe4fd !important;
+            background-color: #8db1cc !important;
         }
 
         .aside-menu .menu-nav>.menu-item .menu-submenu .menu-item:not(.menu-item-parent):not(.menu-item-open):not(.menu-item-here):not(.menu-item-active):hover>.menu-heading,
         .aside-menu .menu-nav>.menu-item .menu-submenu .menu-item:not(.menu-item-parent):not(.menu-item-open):not(.menu-item-here):not(.menu-item-active):hover>.menu-link {
-            background-color: #cfe4fd !important;
+            background-color: #8db1cc !important;
         }
 
         .aside-menu .menu-nav>.menu-item.menu-item-here>.menu-heading,
         .aside-menu .menu-nav>.menu-item.menu-item-here>.menu-link {
-            background-color: #cfe4fd !important;
+            background-color: #8db1cc !important;
         }
 
         .aside-menu .menu-nav>.menu-item.menu-item-active>.menu-heading .menu-text,
@@ -77,7 +77,7 @@
         }
 
         .aside-menu .menu-nav>.menu-item.menu-item-open>.menu-link {
-            background-color: #cfe4fd !important;
+            background-color: #8db1cc !important;
         }
 
         .aside-menu .menu-nav>.menu-item .menu-submenu .menu-item.menu-item-active>.menu-heading,

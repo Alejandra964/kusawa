@@ -70,12 +70,12 @@
                         </div>
                     </li>
                     <li class="nav-item dropdown">
-                        <a class="nav-link h-100 dropdown-toggle active" data-toggle="dropdown" href="#"
+                        <a class="nav-link h-100 dropdown-toggle active bg-primary text-white" data-toggle="dropdown" href="#"
                             role="button" aria-haspopup="true" aria-expanded="false">
                             {{ __('messages.documents') }}
                             
                         </a>
-                        <span class=" position-absolute text-muted" style="top:90%; left:15%"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>{{ __('messages.forklifts') }}</span>
+                        <span class=" position-absolute text-muted my-1" style="top:90%; left:15%"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>{{ __('messages.forklifts') }}</span>
                         <div class="dropdown-menu">
                             <a class="dropdown-item active"
                                 href="{{ url('documents/forklifts') }}">{{ __('messages.forklifts') }}</a>
@@ -196,7 +196,7 @@
                         <input type="hidden" id="tc_device_id" value="0">
                         <div id="kt_card_widget_13_chart" class="row p-6 mb-3">
                             <div class="col-lg-6 three-tabs spanflx p-0 ">
-                                <p class="fw-600">{{ __('messages.status_of_assets') }}</p>
+                                <p class="fw-600">{!! __('messages.select_status_asset') !!}</p>
                                 <span class="text-muted">
                                       
                                     <span id="fork_temperature"> 

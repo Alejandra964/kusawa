@@ -307,7 +307,7 @@
 
 
                     <div class="navbar navbar-expand-lg navbar-light">
-                        <h3 class="card-label"> {{ __('messages.companies') }} {{ __('messages.warehouse') }}</h3>
+                        <h3 class="card-label"> {{ __('messages.companies') }} {!! __('messages.warehouse') !!}</h3>
                         <button class="navbar-toggler" type="button" data-toggle="collapse"
                             data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
                             aria-label="Toggle navigation">
@@ -439,7 +439,7 @@
                                 class="form-control form-control-solid" required />
                         </div>
                         <div class="form-group">
-                            <label>{{ __('messages.phone') }}:</label>
+                            <label>{!! __('messages.phone') !!}:</label>
                             <input type="text" name="phone" class="form-control form-control-solid" required />
                         </div>
                         <div class="form-group">
@@ -448,7 +448,7 @@
                             <textarea name="address" id="address" class="form-control form-control-solid" required></textarea>
                         </div>
                         <div class="form-group row">
-                            <label class="col-xl-3 col-lg-3 col-form-label">{{ __('messages.image') }}</label>
+                            <label class="col-xl-3 col-lg-3 col-form-label">{!! __('messages.image') !!}</label>
                             <div class="col-lg-9 col-xl-6">
                                 <div class="image-input image-input-outline" id="kt_profile_avatar"
                                     style="background-image: url({{ asset(auth::user()->image) }})">
@@ -540,7 +540,7 @@
                                 placeholder="Loading..." />
                         </div>
                         <div class="form-group">
-                            <label>{{ __('messages.phone') }}:</label>
+                            <label>{!! __('messages.phone') !!}:</label>
                             <input type="text" name="phone" id="phone"
                                 class="form-control form-control-solid" value="Loading..." required
                                 placeholder="Loading..." />
@@ -691,7 +691,7 @@
                             </select>
                         </div>
                         <div class="form-group">
-                            <label>{{ __('messages.warehouse') }} {{ __('messages.name') }}:</label>
+                            <label>{!! __('messages.warehouse') !!} {{ __('messages.name') }}:</label>
                             <input type="text" name="name" id="warehouseName"
                                 class="form-control form-control-solid" required />
                         </div>
@@ -1037,17 +1037,17 @@
                 }
             }, {
                 data: 'image',
-                title: '{{ __('messages.image') }}'
+                title: '{!! __('messages.image') !!}'
             }, {
                 data: 'name',
                 title: '{{ __('messages.name') }}'
             }, {
                 data: 'email',
-                title: '{{ __('messages.email') }}'
+                title: '{!! __('messages.email') !!}'
 
             }, {
                 data: 'phone',
-                title: '{{ __('messages.phone') }}#'
+                title: '{!! __('messages.phone') !!}'
             }, {
                 data: 'address',
                 title: '{{ __('messages.address') }}'
@@ -1670,7 +1670,7 @@
                 }
             }, {
                 data: 'warehouse_id',
-                title: '{{ __('messages.warehouse') }}',
+                title: '{!! __('messages.warehouse') !!}',
                 render: function(data, type, row) {
                     if (row.warehouse == null) {
                         return "<span class=''>Not Assigned</span>"

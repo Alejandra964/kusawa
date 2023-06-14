@@ -131,7 +131,7 @@ class TrendsController extends Controller
 
     public function evolution()
     {
-        $columns = ['engine_oil', 'hydraulic_oil', 'brake_fluid', 'battery_electrolyte', 'fuel', 'Leaks', 'mast_chains', 'hydraulic_drive', 'hydraulic_hoses', 'mirrors', 'pedals', 'tires', 'forks', 'retro_horn', 'flasher_beacon'];
+        $columns = ['radiator_level','engine_oil', 'hydraulic_oil', 'brake_fluid', 'battery_electrolyte', 'fuel', 'Leaks', 'mast_chains', 'hydraulic_drive', 'hydraulic_hoses', 'mirrors', 'pedals', 'tires', 'forks', 'retro_horn', 'flasher_beacon'];
 
         $countArray = [];
 

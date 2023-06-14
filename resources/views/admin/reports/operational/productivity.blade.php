@@ -52,11 +52,11 @@
                 <ul class="nav">
 
                     <li class="nav-item dropdown">
-                        <a class="nav-link h-100 dropdown-toggle active" data-toggle="dropdown" href="#"
+                        <a class="nav-link h-100 dropdown-toggle active bg-primary text-white" data-toggle="dropdown" href="#"
                             role="button" aria-haspopup="true" aria-expanded="false">
                             {{ __('messages.operational') }}
                         </a>
-                        <span class="text-muted position-absolute" style="top:90%; "><svg
+                        <span class="text-muted position-absolute my-1" style="top:90%; "><svg
                                 xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                                 fill="none" stroke="#000000" stroke-width="0" stroke-linecap="round"
                                 stroke-linejoin="round">
@@ -1004,8 +1004,6 @@
         }, 2000);
 
     });
-
-
     var progressData = [{
             containerId: "progress_one",
             headingId: "heading_one"

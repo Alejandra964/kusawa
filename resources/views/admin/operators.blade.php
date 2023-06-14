@@ -38,7 +38,7 @@
                     <ul class="nav align-items-center">
 
                         <li class="nav-item dropdown">
-                            <a class="nav-link h-100 dropdown-toggle active" data-toggle="dropdown" href="#"
+                            <a class="nav-link h-100 dropdown-toggle active bg-primary text-white" data-toggle="dropdown" href="#"
                                 role="button" aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.users') }}
                             </a>
@@ -62,7 +62,7 @@
                         <li class="nav-item ">
                             <a class="nav-link" href="{{ url('admin/warehouses') }}" role="button"
                                 aria-haspopup="true">
-                                {{ __('messages.warehouse') }}
+                                {!! __('messages.warehouse') !!}
                             </a>
                             <span class="mx-2 text-muted"></span>
 
@@ -251,12 +251,12 @@
                                 value="{{ old('name') }}" required />
                         </div>
                         <div class="form-group">
-                            <label>{{ __('messages.operator_id') }}:</label>
+                            <label>{!! __('messages.operator_id') !!}:</label>
                             <input type="text" name="operator_id" class="form-control form-control-solid"
                                 value="{{ old('operator_id') }}" required />
                         </div>
                         <div class="form-group">
-                            <label>{{ __('messages.i_button') }}:</label>
+                            <label>{!! __('messages.i_button') !!}:</label>
                             <input type="text" name="ibutton_key" class="form-control form-control-solid"
                                 value="{{ old('ibutton_key') }}" required />
                         </div>
@@ -271,7 +271,7 @@
                                 value="{{ old('training_certificate') }}" required />
                         </div>
                         <div class="form-group">
-                            <label>{{ __('messages.joining_date') }}:</label>
+                            <label>{!! __('messages.joining_date') !!}:</label>
                             <input type="date" name="date_of_joining" class="form-control form-control-solid"
                                 value="{{ old('date_of_joining') }}" required />
                         </div>
@@ -287,7 +287,7 @@
                                 placeholder="{{ __('messages.enter_password') }}" />
                         </div>
                         <div class="form-group">
-                            <label>{{ __('messages.phone') }}:</label>
+                            <label>{!! __('messages.phone') !!}:</label>
                             <input type="text" name="phone" class="form-control form-control-solid" required
                                 value="{{ old('phone') }}" />
                         </div>
@@ -298,7 +298,7 @@
                                 placeholder="{{ __('messages.enter_address') }}">{{ old('address') }}</textarea>
                         </div>
                         <div class="form-group row">
-                            <label class="col-xl-3 col-lg-3 col-form-label">{{ __('messages.image') }}:</label>
+                            <label class="col-xl-3 col-lg-3 col-form-label">{!! __('messages.image') !!}:</label>
                             <div class="col-lg-9 col-xl-6">
                                 <div class="image-input image-input-outline" id="kt_profile_avatar"
                                     style="background-image: url({{ asset(auth::user()->image) }})">
@@ -429,12 +429,12 @@
                                 placeholder="Loading..." />
                         </div>
                         <div class="form-group">
-                            <label>{{ __('messages.operator_id') }}:</label>
+                            <label>{!! __('messages.operator_id') !!}:</label>
                             <input type="text" name="operator_id" id="operator_id"
                                 class="form-control form-control-solid" value="{{ old('operator_id') }}" required />
                         </div>
                         <div class="form-group">
-                            <label>{{ __('messages.i_button') }}:</label>
+                            <label>{!! __('messages.i_button') !!}:</label>
                             <input type="text" name="ibutton_key" id="ibutton_key"
                                 class="form-control form-control-solid" value="{{ old('ibutton_key') }}" required />
                         </div>
@@ -450,7 +450,7 @@
                                 required />
                         </div>
                         <div class="form-group">
-                            <label>{{ __('messages.joining_date') }}:</label>
+                            <label>{!! __('messages.joining_date') !!}:</label>
                             <input type="date" name="date_of_joining" id="date_of_joining"
                                 class="form-control form-control-solid" value="{{ old('date_of_joining') }}"
                                 required />
@@ -462,7 +462,7 @@
                                 placeholder="Loading..." />
                         </div>
                         <div class="form-group">
-                            <label>{{ __('messages.phone') }}:</label>
+                            <label>{!! __('messages.phone') !!}:</label>
                             <input type="text" name="phone" id="phone"
                                 class="form-control form-control-solid" value="Loading..." required
                                 placeholder="Loading..." />
@@ -699,11 +699,10 @@
 
                 $("#operator_id_create").html(options);
 
-                $('#operator_id_create').multiselect('rebuild');
+                // $('#operator_id_create').multiselect('rebuild');
 
             }
         });
-
 
     });
     $(document).on('click', '.edit-user', function() {
@@ -755,33 +754,6 @@
         $("#passChangeModal").modal('show');
     });
     $(document).ready(function() {
-                $('#operator_id_create').multiselect({
-            buttonWidth: '100%', // Minimum width
-            // enableFiltering: true, // Enable search
-            filterPlaceholder: '{{ __('messages.search') }}...', // Search placeholder
-            nonSelectedText: '{{ __('messages.select_an_operator') }}', // Default text
-            allSelectedText: '{{ __('messages.all_operators_selected') }}', // Text when all options are selected
-            includeSelectAllOption: true, // Show Select All option
-            selectAllText: '{{ __('messages.select_all') }}', // Select All text
-            enableCaseInsensitiveFiltering: true, // Enable case insensitive search
-            templates: { // Add search icon to the search box
-                filter: '<li class="multiselect-item filter"><div class="input-group"><input class="form-control multiselect-search" type="text"></div></li>',
-            }
-        });
-
-        $('#operator_id').multiselect({
-            buttonWidth: '100%', // Minimum width
-            // enableFiltering: true, // Enable search
-            filterPlaceholder: '{{ __('messages.search') }}...', // Search placeholder
-            nonSelectedText: '{{ __('messages.select_an_operator') }}', // Default text
-            allSelectedText: '{{ __('messages.all_operators_selected') }}', // Text when all options are selected
-            includeSelectAllOption: true, // Show Select All option
-            selectAllText: '{{ __('messages.select_all') }}...', // Select All text
-            enableCaseInsensitiveFiltering: true, // Enable case insensitive search
-            templates: { // Add search icon to the search box
-                filter: '<li class="multiselect-item filter"><div class="input-group"><input class="form-control multiselect-search" type="text"></div></li>',
-            }
-        });
         var table = $('#users_datatable').DataTable({
             paging: true,
             // pageLength : parseInt(vv),
@@ -801,25 +773,30 @@
                 }
             }, {
                 data: 'image',
-                title: '{{ __('messages.image') }}'
+                title: '{!! __('messages.image') !!}'
             }, {
                 data: 'name',
-                title: '{{ __('messages.name') }}'
+                title: '{{ __('messages.name') }}',
+                render: function (data,type,row){
+                    return data.replace(/ /g, '\u00A0');
+                }
             }, {
                 data: 'type',
-                title: '{{ __('messages.type') }}'
+                title: '{{ __('messages.type') }}',
+                render: function (data,type,row){
+                    return data.replace(/ /g, '\u00A0');
+                }
 
             }, {
                 data: 'email',
-                title: '{{ __('messages.email') }}'
-
+                title: '{!! __('messages.email') !!}'
             }, {
                 data: 'operator_id',
-                title: '{{ __('messages.operator_id') }}'
+                title: '{!! __('messages.operator_id') !!}'
 
             }, {
                 data: 'ibutton_key',
-                title: '{{ __('messages.i_button') }}'
+                title: '{!! __('messages.i_button') !!}'
 
             }, {
                 data: 'license',
@@ -831,11 +808,11 @@
 
             }, {
                 data: 'date_of_joining',
-                title: '{{ __('messages.joining_date') }}'
+                title: '{!! __('messages.joining_date') !!}'
 
             }, {
                 data: 'phone',
-                title: '{{ __('messages.phone') }}'
+                title: '{!! __('messages.phone') !!}'
             }, {
                 data: 'address',
                 title: '{{ __('messages.address') }}'

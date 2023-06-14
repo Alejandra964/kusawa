@@ -64,7 +64,7 @@ return [
     'register_forklifts'=>'Register Forklifts',
     'make'=>'Make',
     'model'=>'Model',
-    'reg_date'=>'Registration Date',
+    'reg_date'=>'Registration&nbsp;Date',
     'registration'=>'Registration ',
     'operator'=>'Operator',
     'assign_company'=>'Assign Company',
@@ -122,7 +122,7 @@ return [
     'operator_identifier'=>'Operator Identifier',
     'training'=>'Training',
     'certificate'=>'Certificate',
-    'joining_date'=>'Date of Joining',
+    'joining_date'=>'Date&nbsp;of&nbsp;Joining',
     'identification_n'=>'Identification Number',
     'company_overiew'=>'Company Overiew',
     'total_forklifts'=>'Total Forklifts',
@@ -280,7 +280,7 @@ return [
     'gas_emission_certificate'=>'Gas Emission Certificate',
     'certificate_of_ability'=>'Certificate of Ability',
 
-    'status_of_assets'=>'Status of l Assets',
+    'status_of_assets'=>'Status&nbsp;of&nbsp;Assets',
     'owned'=>'Owned',
     'state_of_vehicle'=>'State of Vehicle',
     'active'=>'Active',
@@ -316,7 +316,6 @@ return [
     'daily_checklist'=>'Daily Checklist',
     'documentation_up_to_date'=>'Documentation up to date',
     'no'=>'No',
-
     'passed' => 'Passed',
     'in_transit' => ' In Transit',
     'in_active' => ' In-Active',
@@ -325,11 +324,11 @@ return [
     'select_an_operator' => 'Select an Operator',
     'all_operators_selected' => 'All operators selected',
     'select_all' => 'Select All',
-    'select_status_asset' => 'Select Status of Asset',
+    'select_status_asset' => 'Select&nbsp;Status&nbsp;of&nbsp;Asset',
     'rented' => 'Rented',
-    'gas_certificate' => 'Gas Emission Certificate',
-    'equipment_certificate' => 'Equipment Certificate',
-    'ability_certificate' => 'Ability Certificate',
+    'gas_certificate' => 'Gas&nbsp;Emission&nbsp;Certificate',
+    'equipment_certificate' => 'Equipment&nbsp;Certificate',
+    'ability_certificate' => 'Ability&nbsp;Certificate',
     'choose_file' => 'Choose File',
     'no_file_chosen' => 'No File Chosen',
     'expiry' => 'Expiry',
@@ -342,7 +341,7 @@ return [
     'select_type' => 'Select Type',
     'edit_maintenance' => 'Edit Maintenance',
     'electric' => 'Electric',
-    'internal_combustion' => 'Internal Combustion',
+    'internal_combustion' => 'Internal&nbsp;Combustion',
    
 
     'good_items' => 'Items with problems',
@@ -350,7 +349,6 @@ return [
 
     'trends' => 'Trends',
     'number_of_events' => 'Number of events',
-
     'optimum' => 'Optimum',
     'half' => 'Half',
     'deficient' => 'Deficient',
@@ -358,6 +356,40 @@ return [
 
     'no_data_found'  => 'No Data Found!',
     'data_found'  => 'Data Found!',
+    
+    'evolution'  => 'Evolution of Observations in Inspections',
+
+    'flasher_beacon'  => 'Flasher Beacon',
+    'retro_horns'  => 'Retro Horns',
+    'forks'  => 'Forks',
+    'pedals'  => 'Pedals',
+    'mirrors'  => 'Mirrors',
+    'hydraulic_hoses'  => 'Hydraulic Hoses',
+    'hydraulic_drive'  => 'Hydraulic Drive',
+    'tires'  => 'Tires',
+    'mast_chains'  => 'Mast Chains',
+    'leaks'  => 'Leaks',
+    'hydraulic_oil'  => 'Hydraulic Oil',
+    'battery_electrolyte'  => 'Battery Electrolyte',
+    'fuel'  => 'Fuel',
+    'brake_fluid'  => 'Brake Fluid',
+    'engine_oil'  => 'Engine Oil',
+    'radiator_level'  => 'Radiator Level',  
+
+
+    'months'  => 'Months',  
+    'number_of_inspections'  => 'Number of Inspections',     
+    'number_of_observations'  => 'Number of Observations',    
+    'distribution_by_engine'  => 'Distribution by engine condition', 
+    'hours_at_idle'  => 'Hours at Idle', 
+    'number_of_hours_at_idle'  => 'Number of hours at idle', 
+    'accessive_accelerations'  => 'Accessive Accelerations', 
+
+    'fleet_utilization'  => 'Fleet Utilization', 
+    'fleet_inactivity'  => 'Inactivity in shift', 
+    'ignition_in_shift'  => 'Ignition in shift', 
+    'driving_in_shift'  => 'Driving in shift', 
+    'activity_in_designated_area'  => 'Activity in designated area', 
 
 
 ];

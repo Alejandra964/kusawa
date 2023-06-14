@@ -13,15 +13,9 @@
             animation: spinner 1s ease-in-out infinite;
         }
 
-
-
         .spinner::before {
-
             display: none;
-
         }
-
-
 
         @keyframes spinner {
             to {
@@ -41,10 +35,11 @@
                 <ul class="nav align-items-center">
                     {{-- text-white mx-2 bg-primary rounded-0 --}}
                     <li class="nav-item ">
-                        <a class="nav-link" href="{{ url('admin/trends/checklists') }}" role="button" aria-haspopup="true">
+                        <a class="nav-link" href="{{ url('admin/trends/checklists') }}" role="button"
+                            aria-haspopup="true">
                             {{ __('messages.checklist') }}
                         </a>
-                        
+
                     </li>
                     <li class="nav-item ">
                         <a class="nav-link" href="{{ url('admin/trends/control') }}" role="button"
@@ -53,8 +48,8 @@
                         </a>
                     </li>
                     <li class="nav-item ">
-                        <a class="nav-link text-white mx-2 bg-primary rounded-0" href="{{ url('admin/trends/maintenance') }}" role="button"
-                            aria-haspopup="true">
+                        <a class="nav-link text-white mx-2 bg-primary rounded-0"
+                            href="{{ url('admin/trends/maintenance') }}" role="button" aria-haspopup="true">
                             {{ __('messages.maintainance') }}
                         </a>
                     </li>
@@ -77,7 +72,7 @@
         </div>
         <!--end::Header Menu Wrapper-->
         <!--begin::Topbar-->
-        
+
         <!--end::Topbar-->
     </div>
     <!--end::Container-->
@@ -88,71 +83,83 @@
             {{-- <div class="col-xl-7 mb-5 mb-xl-10">
                 <div class="row g-lg-5 g-xl-10"> --}}
 
-           
-                    <div class="col-md-12 col-xl-12 mb-5 mb-xl-10">
 
-                        <div class="card h-md-100" dir="ltr" style="min-height: 400px;">
-                            <div class="card-body row">
-                                <div class="mb-2 col-md-4">
-                                    <p class="fs-4 bold-20">Maintenance</p>
-        
-                                    <div class="py-5 text-center">
-                                        <canvas id="maintenance-chart" height="280"></canvas>
-                                    </div>
+            <div class="col-md-12 col-xl-12 mb-5 mb-xl-10">
+
+                <div class="h-md-100" dir="ltr" style="min-height: 400px;">
+                    <div class="row">
+                        <div class="p-1 col-md-4">
+                            <div class="p-2 card">
+                                <h4 class="fs-4 bold-20">Maintenance</h4>
+
+                                <div class="py-5 text-center">
+                                    <canvas id="maintenance-chart" height="295"></canvas>
                                 </div>
-                                <div class="mb-2 col-md-4">
-                                    <p class="fs-4 bold-20">{{__('messages.preventive_maintenance')}}</p>
-        
-                                    <div class="py-5 text-center">
-                                        <div id="next-preventive">
-                                            <div class="spinner"></div>
-        
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="mb-2 col-md-4">
-                                    <p class="fs-4 bold-20"> General Maintenance</p>
-        
-                                    <div class="py-5 text-center">
-                                        <div id="next-corrective">
-                                            <div class="spinner"></div>
-        
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="mb-2 col-md-6">
-                                    <p class="fs-4 bold-20">Evolution</p>
-        
-                                    <div class="py-2 text-center">
-                                        <canvas id="evolution" height="220"></canvas>
-                                    </div>
-                                </div>
-                                <div class="mb-2 col-md-6">
-                                    <p class="fs-4 bold-20">Odometer Forklift with Current Preventive Maintenance</p>
-        
-                                    <div class="py-5 text-center">
-                                        <div id="odometer-chart">
-                                            {{-- <div class="spinner"></div> --}}
-        
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="mb-2 col-md-12">
-                                    <p class="fs-4 bold-20">Hours Accumulated by Forklift Brands</p>
-        
-                                    <div class="py-5 text-center">
-                                        <div id="hours-chart">
-                                            {{-- <div class="spinner"></div> --}}
-        
-                                        </div>
-                                    </div>
-                                </div>
-        
                             </div>
                         </div>
-        
+                        <div class="p-1 col-md-4">
+                            <div class="p-2 card" style="background-color: rgba(215, 5, 4, 0.3);">
+                                <h4 class="fs-4 bold-20">{{ __('messages.preventive_maintenance') }}</h4>
+
+                                <div class="py-5 text-center">
+                                    <div id="next-preventive">
+                                        <div class="spinner"></div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-1 col-md-4">
+                            <div class="p-2 card" style=" background-color: rgba(45, 110, 102, 0.2);">
+                                <h4 class="fs-4 bold-20"> General Maintenance</h4>
+
+                                <div class="py-5 text-center">
+                                    <div id="next-corrective">
+                                        <div class="spinner"></div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-1 col-md-6">
+                            <div class="p-2 card">
+                                <h4 class="fs-4 bold-20">Evolution</h4>
+
+                                <div class="py-2 text-center">
+                                    <canvas id="evolution" height="150"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-1 col-md-6">
+                            <div class="p-2 card" style="background-color: rgba(155, 27, 48, 0.2);">
+                                <h4 class="fs-4 bold-20">Odometer Forklift with Current Preventive Maintenance</h4>
+
+                                <div class="py-5 text-center">
+                                    <div id="odometer-chart">
+                                        {{-- <div class="spinner"></div> --}}
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-1 col-md-12">
+                            <div class="p-1 card">
+                                <h4 class="fs-4 bold-20">Hours Accumulated by Forklift Brands</h4>
+
+                                <div class="py-5 text-center">
+                                    <div id="hours-chart">
+                                        {{-- <div class="spinner"></div> --}}
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
                     </div>
-        
+                </div>
+
+            </div>
+
 
             {{-- </div>
             </div> --}}
@@ -182,16 +189,16 @@
 
 
     $("#trends_main_menu").addClass("menu-item-active");
-    $("#trends_sub_menu").attr('style',"");
+    $("#trends_sub_menu").attr('style', "");
     $("#trends_maintenance_menu").addClass("menu-item-active");
 
-    
+
     odometer()
-    
+
     function odometer() {
         var months_try = ["January", "February", "March", "April", "May", "June"];
         var not_observed_months = [30, 40, 35, 50, 45, 60];
-    
+
         var options1 = {
             chart: {
                 height: 280,
@@ -223,21 +230,21 @@
                 title: 'Months',
                 categories: months_try
             },
-            
+
             colors: ['#9B1B30']
         };
-    
+
         var chart1 = new ApexCharts(document.querySelector("#odometer-chart"), options1);
         chart1.render();
     }
     hours()
-    
+
     function hours() {
         var months_try = ["January", "February", "March", "April", "May", "June"];
         var not_observed_months = [30, 40, 35, 50, 45, 60];
         var not_observed_months1 = [10, 30, 75, 5, 450, 500];
         var not_observed_months2 = [50, 50, 75, 150, 105, 60];
-    
+
         var options1 = {
             chart: {
                 height: 280,
@@ -255,10 +262,10 @@
             series: [{
                 name: "Volvo",
                 data: not_observed_months
-            },{
+            }, {
                 name: "Mod6",
                 data: not_observed_months1
-            },{
+            }, {
                 name: "T34ERS",
                 data: not_observed_months2
             }],
@@ -275,147 +282,146 @@
                 title: 'Months',
                 categories: months_try
             },
-            
-            colors: ['#fcc100','#0061fc','#6500fc']
+
+            colors: ['#fcc100', '#0061fc', '#6500fc']
         };
-    
+
         var chart1 = new ApexCharts(document.querySelector("#hours-chart"), options1);
         chart1.render();
     }
     nextMaintenance()
 
-function nextMaintenance() {
-    $.ajax({
-        url: "{{ url('admin/trends/maintenance/next') }}",
-        method: "GET",
-        dataType: "json",
-        success: function(data) {
+    function nextMaintenance() {
+        $.ajax({
+            url: "{{ url('admin/trends/maintenance/next') }}",
+            method: "GET",
+            dataType: "json",
+            success: function(data) {
 
 
 
-            var upcoming_months = []
-            const date = new Date();
-            date.setDate(10);
-            for (let i = 0; i < 6; i++) {
-                var monthName = date.toLocaleString('default', {
-                    month: 'long'
+                var upcoming_months = []
+                const date = new Date();
+                date.setDate(10);
+                for (let i = 0; i < 6; i++) {
+                    var monthName = date.toLocaleString('default', {
+                        month: 'long'
+                    });
+                    upcoming_months.push(monthName);
+                    date.setMonth(date.getMonth() + 1);
+                }
+                // upcoming_months = upcoming_months.reverse()
+
+
+                var preventive = []
+                var corrective = []
+                upcoming_months.forEach(function(month, index) {
+                    corrective[index] = data[month][0]
+                    preventive[index] = data[month][1]
                 });
-                upcoming_months.push(monthName);
-                date.setMonth(date.getMonth() + 1);
+
+
+                $("#next-preventive").html('')
+                $("#next-corrective").html('')
+                // console.log(data);
+                var options1 = {
+                    chart: {
+                        height: 280,
+                        type: "area",
+                        toolbar: {
+                            show: false
+                        },
+                        zoom: {
+                            enabled: false
+                        }
+                    },
+
+                    dataLabels: {
+                        enabled: false
+                    },
+                    series: [{
+                        name: "Maintenance",
+                        data: preventive
+                    }],
+
+                    fill: {
+                        type: "gradient",
+                        gradient: {
+                            shadeIntensity: 1,
+                            opacityFrom: 0.7,
+                            opacityTo: 0.9,
+                            stops: upcoming_months
+                        }
+                    },
+                    xaxis: {
+                        title: 'Upcoming Months',
+                        categories: upcoming_months
+                    },
+                    yaxis: {
+                        tickAmount: Math.max(...preventive),
+                        labels: {
+                            formatter: function(val) {
+                                return Math.round(
+                                    val);
+                            }
+                        }
+                    },
+                    colors: ['#d70504']
+                };
+                var chart1 = new ApexCharts(document.querySelector("#next-preventive"), options1);
+                chart1.render();
+
+                var options1 = {
+                    chart: {
+                        height: 280,
+                        type: "area",
+                        toolbar: {
+                            show: false
+                        },
+                        zoom: {
+                            enabled: false
+                        }
+                    },
+                    dataLabels: {
+                        enabled: false
+                    },
+                    series: [{
+                        name: "Maintenance",
+                        data: corrective
+                    }],
+
+                    fill: {
+                        type: "gradient",
+                        gradient: {
+                            shadeIntensity: 1,
+                            opacityFrom: 0.7,
+                            opacityTo: 0.9,
+                            stops: upcoming_months
+                        }
+                    },
+                    xaxis: {
+                        title: 'Upcoming Months',
+                        categories: upcoming_months
+                    },
+                    yaxis: {
+                        tickAmount: Math.max(...corrective),
+                        labels: {
+                            formatter: function(val) {
+                                return Math.round(
+                                    val);
+                            }
+                        }
+                    },
+                    colors: ['#2d6e66']
+                };
+
+                var chart1 = new ApexCharts(document.querySelector("#next-corrective"), options1);
+                chart1.render();
+
             }
-            // upcoming_months = upcoming_months.reverse()
+        });
 
-
-            var preventive = []
-            var corrective = []
-            upcoming_months.forEach(function(month, index) {
-                corrective[index] = data[month][0]
-                preventive[index] = data[month][1]
-            });
-            
-
-            $("#next-preventive").html('')
-            $("#next-corrective").html('')
-            // console.log(data);
-            var options1 = {
-                chart: {
-                    height: 280,
-                    type: "area",
-                    toolbar: {
-                        show: false
-                    },
-                    zoom: {
-                        enabled: false
-                    }
-                },
-
-                dataLabels: {
-                    enabled: false
-                },
-                series: [{
-                    name: "Maintenance",
-                    data: preventive
-                }],
-
-                fill: {
-                    type: "gradient",
-                    gradient: {
-                        shadeIntensity: 1,
-                        opacityFrom: 0.7,
-                        opacityTo: 0.9,
-                        stops: upcoming_months
-                    }
-                },
-                xaxis: {
-                    title: 'Upcoming Months',
-                    categories: upcoming_months
-                },
-                yaxis: {
-                    tickAmount: Math.max(...preventive),
-                    labels: {
-                        formatter: function(val) {
-                            return Math.round(
-                                val);
-                        }
-                    }
-                },
-                colors: ['#FF6384']
-            };
-            var chart1 = new ApexCharts(document.querySelector("#next-preventive"), options1);
-            chart1.render();
-
-            var options1 = {
-                chart: {
-                    height: 280,
-                    type: "area",
-                    toolbar: {
-                        show: false
-                    },
-                    zoom: {
-                        enabled: false
-                    }
-                },
-
-                dataLabels: {
-                    enabled: false
-                },
-                series: [{
-                    name: "Maintenance",
-                    data: corrective
-                }],
-
-                fill: {
-                    type: "gradient",
-                    gradient: {
-                        shadeIntensity: 1,
-                        opacityFrom: 0.7,
-                        opacityTo: 0.9,
-                        stops: upcoming_months
-                    }
-                },
-                xaxis: {
-                    title: 'Upcoming Months',
-                    categories: upcoming_months
-                },
-                yaxis: {
-                    tickAmount: Math.max(...corrective),
-                    labels: {
-                        formatter: function(val) {
-                            return Math.round(
-                                val);
-                        }
-                    }
-                },
-                colors: ['#59ff5f']
-            };
-
-            var chart1 = new ApexCharts(document.querySelector("#next-corrective"), options1);
-            chart1.render();
-
-        }
-    });
-
-}
+    }
 
 
     maintenance()

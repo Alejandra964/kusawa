@@ -41,10 +41,11 @@
                 <ul class="nav align-items-center">
                     {{-- text-white mx-2 bg-primary rounded-0 --}}
                     <li class="nav-item ">
-                        <a class="nav-link" href="{{ url('admin/trends/checklists') }}" role="button" aria-haspopup="true">
+                        <a class="nav-link" href="{{ url('admin/trends/checklists') }}" role="button"
+                            aria-haspopup="true">
                             {{ __('messages.checklist') }}
                         </a>
-                        
+
                     </li>
                     <li class="nav-item ">
                         <a class="nav-link" href="{{ url('admin/trends/control') }}" role="button"
@@ -65,8 +66,8 @@
                         </a>
                     </li>
                     <li class="nav-item ">
-                        <a class="nav-link text-white mx-2 bg-primary rounded-0" href="{{ url('admin/trends/security') }}" role="button"
-                            aria-haspopup="true">
+                        <a class="nav-link text-white mx-2 bg-primary rounded-0"
+                            href="{{ url('admin/trends/security') }}" role="button" aria-haspopup="true">
                             {{ __('messages.security') }}
                         </a>
                     </li>
@@ -77,7 +78,7 @@
         </div>
         <!--end::Header Menu Wrapper-->
         <!--begin::Topbar-->
-        
+
         <!--end::Topbar-->
     </div>
     <!--end::Container-->
@@ -90,47 +91,57 @@
 
             <div class="col-md-12 col-xl-12 mb-5 mb-xl-10">
 
-                <div class="card h-md-100" dir="ltr" style="min-height: 400px;">
-                    <div class="card-body row">
-                        <div class="mb-2 col-md-4">
-                            <p class="fs-4 bold-20">Operator Documentation</p>
+                <div class=" h-md-100" dir="ltr" style="min-height: 400px;">
+                    <div class=" row">
+                        <div class="p-1 col-md-4">
+                            <div class="p-2 card">
+                                <h4 class="fs-4 bold-20">Operator Documentation</h4>
 
-                            <div class="py-10 text-center">
-                                <canvas id="operator-chart" height="280"></canvas>
-                            </div>
-                        </div>
-                        <div class="mb-2 col-md-4">
-                            <p class="fs-4 bold-20">Seat Belt</p>
-
-                            <div class="py-10 text-center">
-                                <div id="seat_belt_alarms">
-                                    <div class="spinner"></div>
-
+                                <div class="py-10 text-center">
+                                    <canvas id="operator-chart" height="280"></canvas>
                                 </div>
                             </div>
                         </div>
-                        <div class="mb-2 col-md-4">
-                            <p class="fs-4 bold-20">Checklifts</p>
+                        <div class="p-1 col-md-4">
+                            <div class="p-2 card">
+                                <h4 class="fs-4 bold-20">Seat Belt</h4>
 
-                            <div class="py-10 text-center">
-                                <canvas id="checklist-chart" height="280"></canvas>
-                            </div>
-                        </div>
-                        <div class="mb-2 col-md-6">
-                            <p class="fs-4 bold-20">Geofence Exit Alarms</p>
+                                <div class="py-10 text-center">
+                                    <div id="seat_belt_alarms">
+                                        <div class="spinner"></div>
 
-                            <div class="py-10 text-center">
-                                <div id="geofence_alarms">
-                                    <div class="spinner"></div>
-
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="mb-2 col-md-6">
-                            <p class="fs-4 bold-20">Impacts</p>
+                        <div class="p-1 col-md-4">
+                            <div class="p-2 card">
+                                <h4 class="fs-4 bold-20">Checklifts</h4>
 
-                            <div class="py-10 text-center">
-                                <canvas id="impact-chart" height="280"></canvas>
+                                <div class="py-10 text-center">
+                                    <canvas id="checklist-chart" height="280"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-1 col-md-6">
+                            <div class="p-2 card">
+                                <h4 class="fs-4 bold-20">Geofence Exit Alarms</h4>
+
+                                <div class="py-10 text-center">
+                                    <div id="geofence_alarms">
+                                        <div class="spinner"></div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-1 col-md-6">
+                            <div class="p-2 card">
+                                <h4 class="fs-4 bold-20">Impacts</h4>
+
+                                <div class="py-10 text-center">
+                                    <canvas id="impact-chart" height="280"></canvas>
+                                </div>
                             </div>
                         </div>
 
@@ -165,7 +176,7 @@
 
 
     $("#trends_main_menu").addClass("menu-item-active");
-    $("#trends_sub_menu").attr('style',"");
+    $("#trends_sub_menu").attr('style', "");
     $("#trends_security_menu").addClass("menu-item-active");
 
 
@@ -321,7 +332,7 @@
 
         var options1 = {
             chart: {
-                height: 280,
+                height: 270,
                 type: "area",
                 toolbar: {
                     show: false

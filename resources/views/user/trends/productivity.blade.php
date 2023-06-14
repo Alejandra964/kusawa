@@ -91,66 +91,81 @@
 
             <div class="col-md-12 col-xl-12 mb-5 mb-xl-10">
 
-                <div class="card h-md-100" dir="ltr" style="min-height: 400px;">
-                    <div class="card-body row">
+                <div class=" h-md-100" dir="ltr" style="min-height: 400px;">
+                    <div class="row">
 
-                        <div class="mb-2 col-md-4">
-                            <p class="fs-4 bold-20">Fleet Utilization</p>
+                        <div class="p-1 col-md-4">
+                            <div class="p-2 card" style=" background-color: rgba(111, 143, 131, 0.2);">
+                                <h4 class="fs-4 bold-20">{{ __("messages.fleet_utilization") }}</h4>
 
-                            <div class="py-5 text-center">
-                                <div id="fleet-utilization">
-                                    <div class="spinner"></div>
+                                <div class="py-5 text-center">
+                                    <div id="fleet-utilization">
+                                        <div class="spinner"></div>
 
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="mb-2 col-md-4">
-                            <p class="fs-4 bold-20">Fleet Inactivity</p>
+                        <div class="p-1 col-md-4">
+                            <div class="p-2 card" style="background-color: rgba(215, 5, 4, 0.2);">
+                                <h4 class="fs-4 bold-20">{{ __("messages.fleet_inactivity") }}</h4>
 
-                            <div class="py-5 text-center">
-                                <div id="fleet-inactivity">
-                                    <div class="spinner"></div>
+                                <div class="py-5 text-center">
+                                    <div id="fleet-inactivity">
+                                        <div class="spinner"></div>
 
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="mb-2 col-md-4">
-                            <p class="fs-4 bold-20">Gross Fleet Utilization</p>
+                        <div class="p-1 col-md-4">
+                            <div class="p-2 card" style="background-color: rgba(249, 201, 91, 0.2);">
 
-                            <div class="py-5 text-center">
-                                <div id="gross-utilization">
-                                    <div class="spinner"></div>
+                                <h4 class="fs-4 bold-20">{{ __("messages.excessive_idling") }}</h4>
 
+                                <div class="py-5 text-center">
+                                    <div id="gross-utilization">
+                                        <div class="spinner"></div>
+
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="mb-2 col-md-4">
-                            <p class="fs-4 bold-20">Ignition Productivity</p>
+                        <div class="p-1 col-md-4">
+                            <div class="p-2 card" style="background-color: rgba(65, 81, 94, 0.2);">
+                                <h4 class="fs-4 bold-20">{{ __("messages.ignition_in_shift") }}</h4>
 
-                            <div class="py-5 text-center">
-                                <div id="ignition-productivity">
-                                    <div class="spinner"></div>
+                                <div class="py-5 text-center">
+                                    <div id="ignition-productivity">
+                                        <div class="spinner"></div>
 
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="mb-2 col-md-4">
-                            <p class="fs-4 bold-20">Driving Productivity</p>
+                        <div class="p-1 col-md-4">
+                            <div class="p-2 card" style=" background-color: rgba(140, 109, 115, 0.2);">
 
-                            <div class="py-5 text-center">
-                                <div id="driving-productivity">
-                                    <div class="spinner"></div>
+                                <h4 class="fs-4 bold-20">{{ __("messages.driving_in_shift") }}</h4>
 
+                                <div class="py-5 text-center">
+                                    <div id="driving-productivity">
+                                        <div class="spinner"></div>
+
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="mb-2 col-md-4">
-                            <p class="fs-4 bold-20">Idling</p>
+                        <div class="p-1 col-md-4">
+                            <div class="p-2 card" style="background-color: rgba(158, 157, 158, 0.1);">
 
-                            <div class="py-5 text-center">
-                                <div id="idling">
-                                    <div class="spinner"></div>
+                                <h4 class="fs-4 bold-20">{{ __("messages.activity_in_designated_area") }}</h4>
 
+                                <div class="py-5 text-center">
+                                    <div id="idling">
+                                        <div class="spinner"></div>
+
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -220,7 +235,7 @@
                 categories: months_try
             },
 
-            colors: ['#9B1B30']
+            colors: ['#6F8F83']
         };
 
         var chart1 = new ApexCharts(document.querySelector("#fleet-utilization"), options1);
@@ -266,7 +281,7 @@
                 categories: months_try
             },
 
-            colors: ['#3C1B30']
+            colors: ['#d70504']
         };
 
         var chart1 = new ApexCharts(document.querySelector("#fleet-inactivity"), options1);
@@ -312,7 +327,7 @@
                 categories: months_try
             },
 
-            colors: ['#6D0B30']
+            colors: ['#F9C95B']
         };
 
         var chart1 = new ApexCharts(document.querySelector("#gross-utilization"), options1);
@@ -358,7 +373,7 @@
                 categories: months_try
             },
 
-            colors: ['#60CB30']
+            colors: ['#41515e']
         };
 
         var chart1 = new ApexCharts(document.querySelector("#ignition-productivity"), options1);
@@ -404,7 +419,7 @@
                 categories: months_try
             },
 
-            colors: ['#CD4V30']
+            colors: ['#8C6D73']
         };
 
         var chart1 = new ApexCharts(document.querySelector("#driving-productivity"), options1);
@@ -450,7 +465,7 @@
                 categories: months_try
             },
 
-            colors: ['#C00V30']
+            colors: ['#9e9d9e']
         };
 
         var chart1 = new ApexCharts(document.querySelector("#idling"), options1);

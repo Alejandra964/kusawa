@@ -172,7 +172,7 @@
                         </div>
 
                         <div class="form-group">
-                            <label>{{ __('messages.phone') }}:</label>
+                            <label>{!! __('messages.phone') !!}:</label>
                             <input type="text" name="phone" class="form-control form-control-solid" required
                                 placeholder="Enter phone" />
                         </div>
@@ -257,7 +257,7 @@
                                 placeholder="Loading..." />
                         </div>
                         <div class="form-group">
-                            <label>{{ __('messages.phone') }}:</label>
+                            <label>{!! __('messages.phone') !!}:</label>
                             <input type="text" name="phone" id="phone"
                                 class="form-control form-control-solid" value="Loading..." required
                                 placeholder="Loading..." />
@@ -443,7 +443,7 @@
                 title: '{{ __('messages.name') }}'
             }, {
                 data: 'email',
-                title: '{{ __('messages.email') }}'
+                title: '{!! __('messages.email') !!}'
 
             }, {
                 data: 'contact_no',

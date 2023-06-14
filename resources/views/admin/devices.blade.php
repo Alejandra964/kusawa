@@ -49,7 +49,7 @@
                         </li>
                         <li class="nav-item ">
                             <a class="nav-link" href="{{ url('admin/warehouses') }}" role="button" aria-haspopup="true">
-                                {{ __('messages.warehouse') }}
+                                {!! __('messages.warehouse') !!}
                             </a>
                             <span class="mx-2 text-muted"></span>
                             
@@ -201,7 +201,7 @@
                                 required placeholder="Enter unique identifier" />
                         </div>
                         <div class="form-group">
-                            <label>{{ __('messages.phone') }}:</label>
+                            <label>{!! __('messages.joining_date') !!}:</label>
                             <input type="text" name="phone" value="{{ $errors->first('phone') }}"
                                 class="form-control form-control-solid" required placeholder="Enter phone" />
                         </div>
@@ -257,7 +257,7 @@
                                 placeholder="Enter unique identifier" />
                         </div>
                         <div class="form-group">
-                            <label>{{ __('messages.phone') }}:</label>
+                            <label>{!! __('messages.joining_date') !!}:</label>
                             <input type="text" name="phone" id="phone"
                                 class="form-control form-control-solid" value="Loading..." required
                                 placeholder="Loading..." />

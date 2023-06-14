@@ -28,7 +28,7 @@
                     <ul class="nav align-items-center">
 
                         <li class="nav-item dropdown">
-                            <a class="nav-link h-100 dropdown-toggle active" data-toggle="dropdown" href="#"
+                            <a class="nav-link h-100 dropdown-toggle active bg-primary text-white" data-toggle="dropdown" href="#"
                                 role="button" aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.users') }}
                             </a>
@@ -51,7 +51,7 @@
                         {{-- text-white mx-2 bg-primary rounded-0 --}}
                         <li class="nav-item ">
                             <a class="nav-link" href="{{ url('warehouses') }}" role="button" aria-haspopup="true">
-                                {{ __('messages.warehouse') }}
+                                {!! __('messages.warehouse') !!}
                             </a>
                             <span class="mx-2 text-muted"></span>
 
@@ -154,7 +154,7 @@
                 </div>
                 <!--end::Header-->
                 <!--begin::Body-->
-                <div class="card-body " style="overflow: auto;">
+                <div class="card-body " >
                     <!--begin: Datatable-->
                     <div class="row">
 
@@ -196,7 +196,10 @@
 
                     </div>
 
-                    <table class="table table-separate table-head-custom table-checkable" id="users_datatable">
+                    <div style="overflow: auto;">
+
+                        <table class="table table-separate table-head-custom table-checkable" id="users_datatable" >
+                    </div>
 
                     </table>
                     <!--end: Datatable-->
@@ -233,12 +236,12 @@
                                 value="{{ old('name') }}" required />
                         </div>
                         <div class="form-group">
-                            <label>{{ __('messages.operator_id') }}:</label>
+                            <label>{!! __('messages.operator_id') !!}:</label>
                             <input type="text" name="operator_id" class="form-control form-control-solid"
                                 value="{{ old('operator_id') }}" required />
                         </div>
                         <div class="form-group">
-                            <label>{{ __('messages.i_button') }}</label>
+                            <label>{!! __('messages.i_button') !!}</label>
                             <input type="text" name="ibutton_key" class="form-control form-control-solid"
                                 value="{{ old('ibutton_key') }}" required />
                         </div>
@@ -248,12 +251,12 @@
                                 value="{{ old('license') }}" />
                         </div>
                         <div class="form-group">
-                            <label>{{ __('messages.training') }}&nbsp{{ __('messages.certificate') }}</label>
+                            <label>{{ __('messages.training') }}&nbsp;{{ __('messages.certificate') }}</label>
                             <input type="text" name="training_certificate" class="form-control form-control-solid"
                                 value="{{ old('training_certificate') }}" required />
                         </div>
                         <div class="form-group">
-                            <label>{{ __('messages.joining_date') }}</label>
+                            <label>{!! __('messages.joining_date') !!}</label>
                             <input type="date" name="date_of_joining" class="form-control form-control-solid"
                                 value="{{ old('date_of_joining') }}" required />
                         </div>
@@ -269,7 +272,7 @@
                                 value="{{ old('password') }}" />
                         </div>
                         <div class="form-group">
-                            <label>{{ __('messages.phone') }}:</label>
+                            <label>{!! __('messages.phone') !!}:</label>
                             <input type="text" name="phone" class="form-control form-control-solid" required
                                 value="{{ old('phone') }}" />
                         </div>
@@ -279,7 +282,7 @@
                             <textarea name="address" class="form-control form-control-solid" required placeholder="Enter Address">{{ old('address') }}</textarea>
                         </div>
                         <div class="form-group row">
-                            <label class="col-xl-3 col-lg-3 col-form-label">{{ __('messages.image') }}</label>
+                            <label class="col-xl-3 col-lg-3 col-form-label">{!! __('messages.image') !!}</label>
                             <div class="col-lg-9 col-xl-6">
                                 <div class="image-input image-input-outline" id="kt_profile_avatar"
                                     style="background-image: url({{ asset(auth::user()->image) }})">
@@ -382,12 +385,12 @@
                                 placeholder="Loading..." />
                         </div>
                         <div class="form-group">
-                            <label>{{ __('messages.operator_id') }}:</label>
+                            <label>{!! __('messages.operator_id') !!}:</label>
                             <input type="text" name="operator_id" id="operator_id"
                                 class="form-control form-control-solid" value="{{ old('operator_id') }}" required />
                         </div>
                         <div class="form-group">
-                            <label>{{ __('messages.i_button') }}:</label>
+                            <label>{!! __('messages.i_button') !!}:</label>
                             <input type="text" name="ibutton_key" id="ibutton_key"
                                 class="form-control form-control-solid" value="{{ old('ibutton_key') }}" required />
                         </div>
@@ -403,7 +406,7 @@
                                 required />
                         </div>
                         <div class="form-group">
-                            <label>{{ __('messages.joining_date') }}:</label>
+                            <label>{!! __('messages.joining_date') !!}:</label>
                             <input type="date" name="date_of_joining" id="date_of_joining"
                                 class="form-control form-control-solid" value="{{ old('date_of_joining') }}"
                                 required />
@@ -415,7 +418,7 @@
                                 placeholder="Loading..." />
                         </div>
                         <div class="form-group">
-                            <label>{{ __('messages.phone') }}:</label>
+                            <label>{!! __('messages.phone') !!}:</label>
                             <input type="text" name="phone" id="phone"
                                 class="form-control form-control-solid" value="Loading..." required
                                 placeholder="Loading..." />
@@ -665,7 +668,6 @@
             ajax: {
                 url: "{{ url('operators') }}"
             },
-
             columns: [{
                 "data": "id",
                 "title": "#",
@@ -674,25 +676,30 @@
                 }
             }, {
                 data: 'image',
-                title: '{{ __('messages.image') }}'
+                title: '{!! __('messages.image') !!}'
             }, {
                 data: 'name',
-                title: '{{ __('messages.name') }}'
+                title: '{{ __('messages.name') }}',
+                render: function (data,type,row){
+                    return data.replace(/ /g, '\u00A0');
+                }
             }, {
                 data: 'type',
-                title: '{{ __('messages.type') }}'
+                title: '{{ __('messages.type') }}',
+                render: function (data,type,row){
+                    return data.replace(/ /g, '\u00A0');
+                }
 
             }, {
                 data: 'email',
-                title: '{{ __('messages.email') }}'
-
+                title: '{!! __('messages.email') !!}'
             }, {
                 data: 'operator_id',
-                title: '{{ __('messages.operator_id') }}'
+                title: '{!! __('messages.operator_id') !!}'
 
             }, {
                 data: 'ibutton_key',
-                title: '{{ __('messages.i_button') }}'
+                title: '{!! __('messages.i_button') !!}'
 
             }, {
                 data: 'license',
@@ -704,11 +711,11 @@
 
             }, {
                 data: 'date_of_joining',
-                title: '{{ __('messages.joining_date') }}'
+                title: '{!! __('messages.joining_date') !!}'
 
             }, {
                 data: 'phone',
-                title: '{{ __('messages.phone') }}'
+                title: '{!! __('messages.phone') !!}'
             }, {
                 data: 'address',
                 title: '{{ __('messages.address') }}'
@@ -809,8 +816,8 @@
                     return html;
                 }
             }],
-
-            "autoWidth": true,
+            
+            "autoWidth": false,
 
             "lengthMenu": [
                 [10, 25, 50, -1],
