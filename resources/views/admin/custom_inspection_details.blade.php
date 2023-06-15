@@ -44,6 +44,12 @@
                                     href="{{ url('operational/security') }}">{{ __('messages.security') }}</a> --}}
                             </div>
                         </li>
+                        <li class="nav-item ">
+                            <a class="nav-link" href="{{ url('admin/companies') }}" role="button" aria-haspopup="true">
+                                {!! __('messages.companies') !!}
+                            </a>
+                            <span class="mx-2 text-muted"></span>
+                        </li>
                         {{-- text-white mx-2 bg-primary rounded-0 --}}
                         <li class="nav-item ">
                             <a class="nav-link" href="{{ url('admin/warehouses') }}" role="button" aria-haspopup="true">

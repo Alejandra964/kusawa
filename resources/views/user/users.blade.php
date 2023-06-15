@@ -31,8 +31,9 @@
                     <ul class="nav align-items-center">
 
                         <li class="nav-item dropdown">
-                            <a class="nav-link h-100 dropdown-toggle active bg-primary text-white" data-toggle="dropdown" href="#"
-                                role="button" aria-haspopup="true" aria-expanded="false">
+                            <a class="nav-link h-100 dropdown-toggle active bg-primary text-white"
+                                data-toggle="dropdown" href="#" role="button" aria-haspopup="true"
+                                aria-expanded="false">
                                 {{ __('messages.users') }}
                             </a>
                             <span class="mx-2 text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="16"
@@ -271,9 +272,9 @@
                     </div>
 
                     {{-- <div style=" overflow-x: auto; max-width: 100%;"> --}}
-                        <table class="table table-separate table-head-custom table-checkable" id="users_datatable" >
+                    <table class="table table-separate table-head-custom table-checkable" id="users_datatable">
 
-                    {{-- </div> --}}
+                        {{-- </div> --}}
 
                     </table>
                     <!--end: Datatable-->
@@ -513,13 +514,19 @@
                     @csrf
                     <input type="hidden" name="user_id" id="changePassUser" />
                     <div class="form-group">
-                        <label>{{ __('messages.change') }}:</label>
+                        <label>{{ __('messages.new_password') }}:</label>
                         <input type="password" name="password" minlength="8" id="password"
-                            class="form-control form-control-solid" required placeholder="Enter new password" />
+                            class="form-control form-control-solid" required placeholder="" />
+                    </div>
+                    <div class="form-group">
+                        <label>{{ __('messages.confirm_password') }}:</label>
+                        <input type="password" name="password" minlength="8" id="confirm_password"
+                            class="form-control form-control-solid" required placeholder="" />
                     </div>
                 </div>
                 <div class="card-footer">
-                    <button type="submit" class="btn btn-primary mr-2">{{ __('messages.change') }}</button>
+                    <button type="button" id="change_password_button"
+                        class="btn btn-primary mr-2">{{ __('messages.change') }}</button>
                     <button type="reset" class="btn btn-secondary"
                         data-dismiss="modal">{{ __('messages.cancel') }}</button>
                 </div>
@@ -536,6 +543,35 @@
 <script>
     "use strict";
 
+    $("#change_password_button").on('click', function() {
+        let password = $("#password").val()
+        let confirm_password = $("#confirm_password").val()
+        if (password.length < 8) {
+            swal.fire({
+                text: "Password must be atleast 8 character long",
+                icon: "error",
+                buttonsStyling: false,
+                confirmButtonText: "Ok!",
+                customClass: {
+                    confirmButton: "btn font-weight-bold btn-light-danger"
+                }
+            }).then(function() {
+            });
+        }else if (password != confirm_password) {
+            swal.fire({
+                text: "Password do not match",
+                icon: "error",
+                buttonsStyling: false,
+                confirmButtonText: "Ok!",
+                customClass: {
+                    confirmButton: "btn font-weight-bold btn-light-danger"
+                }
+            }).then(function() {
+            });
+        }else{
+            $("#changePasswordForm").submit()
+        }
+    })
     // Class definition
     var KTProfile = function() {
         // Elements
@@ -688,7 +724,7 @@
                             '" title="un-blocked" class="switch switch-sm " href="javascript:;" > <label> <input class="block-customer" type="checkbox"   name="status" /> <span></span> </label> </a>'
                     }
                     html +=
-                        '&nbsp;<a class="btn btn-sm btn-clean btn-icon mr-2" href="javascript:void(0;)"><span class="svg-icon svg-icon-md"><img title="Change Password" user_id=' +
+                        '&nbsp;<a class="btn btn-sm btn-clean btn-icon mr-2" href="javascript:void(0);"><span class="svg-icon svg-icon-md"><img title="Change Password" user_id=' +
                         data +
                         ' class="change-pass cursor-pointer" src="{{ asset('/assets/media/svg/icons/Code/Lock-overturning.svg') }}"/></span></a>'
 

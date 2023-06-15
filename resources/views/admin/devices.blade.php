@@ -48,10 +48,16 @@
                             </div>
                         </li>
                         <li class="nav-item ">
+                            <a class="nav-link" href="{{ url('admin/companies') }}" role="button" aria-haspopup="true">
+                                {!! __('messages.companies') !!}
+                            </a>
+                            {{-- <span class="mx-2 text-muted"></span> --}}
+                        </li>
+                        <li class="nav-item ">
                             <a class="nav-link" href="{{ url('admin/warehouses') }}" role="button" aria-haspopup="true">
                                 {!! __('messages.warehouse') !!}
                             </a>
-                            <span class="mx-2 text-muted"></span>
+                            {{-- <span class="mx-2 text-muted"></span> --}}
                             
                         </li>
                         <li class="nav-item ">
@@ -59,20 +65,20 @@
                                 aria-haspopup="true">
                                 {{ __('messages.forklifts') }}
                             </a>
-                            <span class="mx-2 text-muted"></span>
+                            {{-- <span class="mx-2 text-muted"></span> --}}
                         </li>
                         <li class="nav-item ">
                             <a class="nav-link text-white mx-2 bg-primary" href="{{ url('admin/devices') }}" role="button"
                                 aria-haspopup="true">
                                 {{ __('messages.devices') }}
                             </a>
-                            <span class="mx-2 text-muted"></span>
+                            {{-- <span class="mx-2 text-muted"></span> --}}
                         </li>
                         <li class="nav-item ">
                             <a class="nav-link" href="{{ url('admin/maintenance') }}" role="button" aria-haspopup="true">
                                 {{ __('messages.maintenance') }}
                             </a>
-                            <span class="mx-2 text-muted"></span>
+                            {{-- <span class="mx-2 text-muted"></span> --}}
                             
                         </li>
                         <li class="nav-item dropdown">
@@ -80,7 +86,7 @@
                                 aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.inspections') }}
                             </a>
-                            <span class="mx-2 text-muted"></span>
+                            {{-- <span class="mx-2 text-muted"></span> --}}
                             {{-- <span class="mx-2 text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>{{ __('messages.routine_inspections') }}</span> --}}
 
                             <div class="dropdown-menu">

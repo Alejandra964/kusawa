@@ -391,6 +391,10 @@ return [
     'driving_in_shift'  => 'Driving in shift', 
     'activity_in_designated_area'  => 'Activity in designated area', 
 
+ 
+    'new_password'  => 'New password', 
+    'confirm_password'  => 'Confirm Password', 
+
 
 ];
 ?>

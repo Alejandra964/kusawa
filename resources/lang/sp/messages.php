@@ -398,5 +398,8 @@ return [
     'driving_in_shift'  => 'Marcha en el Turno', 
     'activity_in_designated_area'  => 'Actividad en Área Asignada', 
     
+    'new_password'  => 'Nueva contraseña', 
+    'confirm_password'  => 'Confirmar Contraseña', 
+     
 ];
 ?>

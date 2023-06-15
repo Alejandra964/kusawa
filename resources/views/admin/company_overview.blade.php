@@ -17,6 +17,99 @@
         </div>
     </div>
     <!--end::Subheader-->
+    <div class="sec-header mb-5">
+        <!--begin::Container-->
+        <div class="container-fluid row d-flex align-items-stretch justify-content-between p-5">
+            <!--begin::Header Menu Wrapper-->
+            <div class="col-md-9" id="kt_header_menu_wrapper">
+                <!--begin::Header Menu-->
+                <div id="kt_header_menu" class="d-flex h-100 align-items-center">
+                    <!--begin::Header Nav-->
+                    <ul class="nav align-items-center">
+    
+                        <li class="nav-item dropdown">
+                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#" role="button"
+                                aria-haspopup="true" aria-expanded="false">
+                                {{ __('messages.users') }}
+                            </a>
+                            <span class="mx-2 text-muted"></span>
+
+                            <div class="dropdown-menu">
+                                <a class="dropdown-item " href="{{ url('admin/users') }}">
+                                    {{ __('messages.user_managment') }}</a>
+                                <a class="dropdown-item" href="{{ url('admin/operators') }}">
+                                    {{ __('messages.operator') }}</a>
+                                {{-- <a class="dropdown-item" href="{{ url('admin/operational/productivity') }}">{{__('messages.productivity')}}</a>
+                                <a class="dropdown-item "
+                                    href="{{ url('admin/operational/security') }}">{{ __('messages.security') }}</a> --}}
+                            </div>
+                        </li>
+                        <li class="nav-item ">
+                            <a class="nav-link text-white mx-2 bg-primary" href="{{ url('admin/companies') }}" role="button" aria-haspopup="true">
+                                {!! __('messages.companies') !!}
+                            </a>
+                            <span class="mx-2 text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>{{ __('messages.view') }}</span>
+                        </li>
+
+                        {{-- text-white mx-2 bg-primary rounded-0 --}}
+                        <li class="nav-item ">
+                            <a class="nav-link mx-2 rounded-0" href="{{ url('admin/warehouses') }}" role="button" aria-haspopup="true">
+                                {!! __('messages.warehouse') !!}
+                            </a>
+                            <span class="mx-2 text-muted"></span>
+                            
+                        </li>
+                        <li class="nav-item ">
+                            <a class="nav-link" href="{{ url('admin/forklifts') }}" role="button"
+                                aria-haspopup="true">
+                                {{ __('messages.forklifts') }}
+                            </a>
+                            <span class="mx-2 text-muted"></span>
+
+                        </li>
+                        <li class="nav-item ">
+                            <a class="nav-link" href="{{ url('admin/devices') }}" role="button"
+                                aria-haspopup="true">
+                                {{ __('messages.devices') }}
+                            </a>
+                            <span class="mx-2 text-muted"></span>
+                        </li>
+                        <li class="nav-item ">
+                            <a class="nav-link" href="{{ url('admin/maintenance') }}" role="button" aria-haspopup="true">
+                                {{ __('messages.maintenance') }}
+                            </a>
+                            <span class="mx-2 text-muted"></span>
+                            
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link h-100 dropdown-toggle " data-toggle="dropdown" href="#" role="button"
+                                aria-haspopup="true" aria-expanded="false">
+                                {{ __('messages.inspections') }}
+                            </a>
+                            <span class="mx-2 text-muted"></span>
+
+                            <div class="dropdown-menu">
+                                <a class="dropdown-item  " href="{{ url('/admin/inspections') }}">
+                                    {{ __('messages.routine_inspections') }}</a>
+                                <a class="dropdown-item " href="{{ url('admin/custom/inspections') }}">
+                                    {{ __('messages.custom_inspections') }}</a>
+                                {{-- <a class="dropdown-item" href="{{ url('admin/operational/productivity') }}">{{__('messages.productivity')}}</a>
+                                <a class="dropdown-item "
+                                    href="{{ url('admin/operational/security') }}">{{ __('messages.security') }}</a> --}}
+                            </div>
+                        </li>
+                    </ul>
+                    <!--end::Header Nav-->
+                </div>
+                <!--end::Header Menu-->
+            </div>
+            <!--end::Header Menu Wrapper-->
+            <!--begin::Topbar-->
+            
+            <!--end::Topbar-->
+        </div>
+        <!--end::Container-->
+    </div>
     <!--begin::Entry-->
     <div class="d-flex flex-column-fluid">
         <!--begin::Container-->
@@ -62,7 +155,7 @@
                         <div class="col-xl-3">
                             <!--begin::Stats Widget 13-->
                             <a href="#" class="card card-custom  card-stretch gutter-b"
-                                style="background: #1376d9">
+                                style="background: #6b869b">
                                 <!--begin::Body-->
                                 <div class="card-body">
                                     <span class="svg-icon svg-icon-2x svg-icon-white">
@@ -96,7 +189,7 @@
                         <div class="col-xl-3">
                             <!--begin::Stats Widget 13-->
                             <a href="#" class="card card-custom   card-stretch gutter-b"
-                                style="background: rgba(97,189,181,255)">
+                                style="background: #8db1cc">
                                 <!--begin::Body-->
                                 <div class="card-body">
                                     <span class="svg-icon svg-icon-2x svg-icon-white">
@@ -129,7 +222,7 @@
                         <div class="col-xl-3">
                             <!--begin::Stats Widget 13-->
                             <a href="#" class="card card-custom  card-stretch gutter-b "
-                                style="background: rgba(159,197,28,255); ">
+                                style="background: #2d6e66">
                                 <!--begin::Body-->
                                 <div class="card-body">
                                     <span class="svg-icon svg-icon-2x svg-icon-white">
@@ -162,7 +255,7 @@
                         <div class="col-xl-3">
                             <!--begin::Stats Widget 13-->
                             <a href="#" class="card card-custom card-stretch gutter-b"
-                                style="background: #FFA800 !important ">
+                                style="background: #d7d29f ">
                                 <!--begin::Body-->
                                 <div class="card-body">
                                     <span class="svg-icon svg-icon-2x svg-icon-white">
@@ -196,7 +289,7 @@
                         <div class="col-xl-3">
                             <!--begin::Stats Widget 13-->
                             <a href="#" class="card card-custom card-stretch gutter-b"
-                                style="background: #FFA800">
+                                style="background: #8c6d73">
                                 <!--begin::Body-->
                                 <div class="card-body">
                                     <span class="svg-icon svg-icon-2x svg-icon-white">
@@ -227,7 +320,7 @@
                         <div class="col-xl-3">
                             <!--begin::Stats Widget 13-->
                             <a href="#" class="card card-custom  card-stretch gutter-b "
-                                style="background: rgba(159,197,28,255); ">
+                                style="background: #9e9d9e ">
                                 <!--begin::Body-->
                                 <div class="card-body">
                                     <span class="svg-icon svg-icon-2x svg-icon-white">
@@ -645,15 +738,21 @@
                     @csrf
                     <input type="hidden" name="user_id" id="changePassUser" />
                     <div class="form-group">
-                        <label>{{ __('messages.change') }} :</label>
+                        <label>{{ __('messages.new_password') }}:</label>
                         <input type="password" name="password" minlength="8" id="password"
-                            class="form-control form-control-solid" required />
+                            class="form-control form-control-solid" required placeholder="" />
+                    </div>
+                    <div class="form-group">
+                        <label>{{ __('messages.confirm_password') }}:</label>
+                        <input type="password" name="password" minlength="8" id="confirm_password"
+                            class="form-control form-control-solid" required placeholder="" />
                     </div>
                 </div>
                 <div class="card-footer">
-                    <button type="submit" class="btn btn-primary mr-2">{{ __('messages.change') }} </button>
+                    <button type="button" id="change_password_button"
+                        class="btn btn-primary mr-2">{{ __('messages.change') }}</button>
                     <button type="reset" class="btn btn-secondary"
-                        data-dismiss="modal">{{ __('messages.cancel') }} </button>
+                        data-dismiss="modal">{{ __('messages.cancel') }}</button>
                 </div>
             </form>
         </div>
@@ -935,6 +1034,19 @@
 <script>
     "use strict";
 
+    $("#change_password_button").on('click', function() {
+        let password = $("#password").val()
+        let confirm_password = $("#confirm_password").val()
+        if (password.length < 8) {
+            sweetAlert("Error", "Password must be atleast 8 characters long.", "error");
+
+        }else if (password != confirm_password) {
+            sweetAlert("Error", "Password donot match.", "error");
+
+        }else{
+            $("#changePasswordForm").submit()
+        }
+    })
     // Class definition
     var KTProfile = function() {
         // Elements
@@ -1090,7 +1202,7 @@
                             '" title="un-blocked" class="switch-user switch switch-sm " href="javascript:;" > <label> <input class="block-customer" type="checkbox"   name="status" /> <span></span> </label> </a>'
                     }
                     html +=
-                        '&nbsp;<a class="btn btn-sm btn-clean btn-icon mr-2" href="javascript:void(0;)"><span class="svg-icon svg-icon-md"><img title="Change Password" user_id=' +
+                        '&nbsp;<a class="btn btn-sm btn-clean btn-icon mr-2" href="javascript:void(0);"><span class="svg-icon svg-icon-md"><img title="Change Password" user_id=' +
                         data +
                         ' class="change-pass cursor-pointer" src="{{ asset('/assets/media/svg/icons/Code/Lock-overturning.svg') }}"/></span></a>'
 
@@ -1694,13 +1806,23 @@
                 }
 
             }, {
-                data: 'operator_id',
+                data: 'operator_names',
                 title: '{{ __('messages.operator') }}',
                 render: function(data, type, row) {
-                    if (data != null)
-                        return row.operator.name;
+                    let html = ''
+                    if (row.operator_id != null) {
+                        for (let i = 0; i < data.length; i++) {
+                            html += data[i]
+
+                            if (i < data.length - 1) {
+                                html += ", "
+                            }
+                        }
+                        return html
+                    }
                     return 'Not Assigned'
                 }
+
             }, {
                 data: "id",
                 title: '{{ __('messages.action') }}',
