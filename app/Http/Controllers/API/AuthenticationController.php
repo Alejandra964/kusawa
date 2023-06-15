@@ -119,14 +119,16 @@ class AuthenticationController extends Controller
     {
 
         try {
-            $forklift = Forklift::where('operator_id', $request->user()->id)->with('warehouse')->first();
+            $forklift = Forklift::where('operator_id', $request->user()->id)->with('warehouse','company')->first();
             $data = new stdClass();
             $data->make = $forklift->make;
             $data->model = $forklift->model;
             $data->electric = $forklift->electric;
             $data->reg_date = $forklift->reg_date;
             $data->reg_no = $forklift->reg_no;
+            $data->serie = $forklift->serie;
             $data->warehouse = $forklift->warehouse->name;
+            $data->company = $forklift->company->name;
             return $this->apiJsonResponse(200, "Success", $data, "");
         } catch (\Throwable $e) {
             return $this->apiJsonResponse(400, "Something went wrong", '', $e->getMessage());
