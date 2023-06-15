@@ -16,14 +16,20 @@ class Forklift extends Model
     {
         return $this->belongsTo(Device::class);
     }
+   
+    public function operator()
+{
+    $operatorIds = explode(',', $this->operator_id);
 
-    // public function operator()
-    // {
-    //     $monitorId = $this->getOriginal('operator_id');
-    //     // dd($monitorId);
-    //     $monitorId = '1,2,3';
-    //     return User::whereIn('id', explode(',', $monitorId))->get();
-    // }
+    // Remove any empty or null values from the array
+    $operatorIds = array_filter($operatorIds);
+
+    return User::whereIn('id', $operatorIds)->get();
+}
+
+    
+
+    
     public function company()
     {
         return $this->belongsTo(Company::class);

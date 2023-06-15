@@ -11,6 +11,7 @@ use App\Models\Warehouse;
 use App\Models\Device;
 use Yajra\DataTables\DataTables;
 use URL;
+use Illuminate\Support\Facades\DB;
 
 class CompaniesController extends Controller
 {
@@ -145,8 +146,18 @@ class CompaniesController extends Controller
     public function companyForklifts($id)
     {
 
-        $users = Forklift::with('company', 'device', 'operator', 'warehouse')->where('company_id', $id)->get();
-        return DataTables::of($users)->editColumn('logo', function ($img) {
+        $forklifts = Forklift::with('company', 'device', 'warehouse')->where('company_id', $id)->get();
+        foreach ($forklifts as $key => $value) {
+            if ($value->operator_id != null) {
+                $operatorIds = explode(',', $value->operator_id);
+                $operatorNames = DB::table('users')
+                    ->whereIn('id',  $operatorIds)
+                    ->pluck('name')
+                    ->toArray();
+                $forklifts[$key]->operator_names = $operatorNames;
+            }
+        }
+        return DataTables::of($forklifts)->editColumn('logo', function ($img) {
             $path = URL::asset('assets/media/company-profile-images/' . $img->logo);
             return "<img src='" . $path . "' height='120' width='120'>";
         })->escapeColumns([])->make(true);  
