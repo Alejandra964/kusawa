@@ -260,6 +260,12 @@
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.css">
 
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.16/css/bootstrap-multiselect.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.16/js/bootstrap-multiselect.min.js">
+</script>
+
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.js"></script>
 <script>
     $("#custom_inspection_menu").addClass("menu-item-active");
@@ -282,6 +288,20 @@
     });
 
     $(document).ready(function() {
+        $('#operator_select_option_id').multiselect({
+            buttonWidth: '100%', // Minimum width
+            // enableFiltering: true, // Enable search
+            filterPlaceholder: '{{ __('messages.search') }}...', // Search placeholder
+            nonSelectedText: '{{ __('messages.select_an_operator') }}', // Default text
+            allSelectedText: '{{ __('messages.all_operators_selected') }}', // Text when all options are selected
+            includeSelectAllOption: true, // Show Select All option
+            selectAllText: '{{ __('messages.select_all') }}', // Select All text
+            enableCaseInsensitiveFiltering: true, // Enable case insensitive search
+            templates: { // Add search icon to the search box
+                filter: '<li class="multiselect-item filter"><div class="input-group"><input class="form-control multiselect-search" type="text"></div></li>',
+            }
+        });
+
         var table = $('#inspections_datatable').DataTable({
             paging: true,
             responsive: false,
