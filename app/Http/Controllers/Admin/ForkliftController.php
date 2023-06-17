@@ -139,7 +139,15 @@ class ForkliftController extends Controller
         $data['device'] = Device::find($data['forklift']->device_id);
         $data['warehouses'] = Warehouse::where('company_id', $data['forklift']->company_id)->get();
 
-        $data['availableOperators'] = User::where('type', 'Forklift Operator')->where('company_id', $data['forklift']->company_id)
+        $operatorIds = Forklift::pluck('operator_id');
+        $operatorIdsArray = explode(',', $operatorIds); // Split the comma-separated string into an array of IDs
+        $operatorIdsArray = array_map(function ($operatorId) {
+            $operatorId = trim($operatorId, "[]\"");
+            return ($operatorId !== "null") ? $operatorId : null;
+        }, $operatorIdsArray);
+        $operatorIdsArray = array_unique(array_filter($operatorIdsArray));
+        // dd($operatorIdsArray);
+        $data['availableOperators'] = User::where('type', 'Forklift Operator')->whereNotIn('id', $operatorIdsArray)->where('company_id', $data['forklift']->company_id)
             ->get();
 
         return $data;
@@ -171,8 +179,6 @@ class ForkliftController extends Controller
         }
         return redirect()->back()->with('error', 'Something went wrong.');
     }
-
-
 
     public function updateRestriction($forklift, $status)
     {
@@ -225,7 +231,11 @@ class ForkliftController extends Controller
             }
             $forklift->operator_id = implode(',', $newOperatorIds);
         }
+        
+        if($request->company_id == null){
+            $forklift->operator_id = null;
 
+        }
         $forklift->make = $request->make;
         $forklift->model = $request->model;
         $forklift->electric = $request->electric;

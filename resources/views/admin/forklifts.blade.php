@@ -1017,13 +1017,15 @@
                         data['availableOperators'][j]['name'] +
                         '</option>';
                 }
+                console.log(options)
+                for (var j = 0, len = data['operator'].length; j < len; ++j) {
+                    options += '<option value="' + data['operator'][j]['id'] + '">' +
+                        data['operator'][j]['name'] +
+                        '</option>';
+                    }
+                    console.log(options)
 
-                // if (data['operator'] != undefined) {
-
-                //     options += '<option value="' + data['operator'].id +
-                //         '" selected="selected">' + data['operator'].name + '</option>';
-                // }
-
+              
                 $("#operator_id").html(options);
                 $('#operator_id').multiselect('rebuild');
 
@@ -1031,7 +1033,7 @@
 
                 var selectedIdsArray = data['forklift'].operator_id.split(",");
 
-                console.log(selectedIdsArray);
+                // console.log(selectedIdsArray);
                 var selectElement = document.getElementById('operator_id');
                 var selectOptions = selectElement.options;
 

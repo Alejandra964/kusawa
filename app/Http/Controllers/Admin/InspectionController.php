@@ -44,23 +44,34 @@ class InspectionController extends Controller
     public function customInspections(Request $request)
     {
         if ($request->ajax()) {
-            $users = ForkliftInspection::where('custom',1)->with('forklift', 'operator')->get();
+            $users = ForkliftInspection::where('custom', 1)->with('forklift', 'operator')->get();
             return DataTables::of($users)->make(true);
         }
         $operatorIds = Forklift::pluck('operator_id');
-        $operators = User::whereIn('id', $operatorIds)
+        $operatorIdsArray = explode(',', $operatorIds); // Split the comma-separated string into an array of IDs
+        $operatorIdsArray = array_map(function ($operatorId) {
+            $operatorId = trim($operatorId, "[]\"");
+            return ($operatorId !== "null") ? $operatorId : null;
+        }, $operatorIdsArray);
+        $operatorIdsArray = array_unique(array_filter($operatorIdsArray));
+        $operators = User::whereIn('id', $operatorIdsArray)
             ->where('type', 'Forklift Operator')
-            ->where('company_id', Auth::user()->company_id)
+            // ->where('company_id', Auth::user()->company_id)
             ->get();
         //dd($operators);
-
         return view('admin/custom_inspections', compact('operators'));
     }
 
     public function storeCustomQuestions(Request $request)
     {
         foreach ($request->operators as $operator) {
-            $forklift = Forklift::where('operator_id',$operator)->with('warehouse','operator')->first();
+            // $forklift = Forklift::where('operator_id',$operator)->with('warehouse')->first();
+            $forklift = Forklift::where(function ($query) use ($operator) {
+                $query->whereRaw("FIND_IN_SET('$operator', operator_id) = 0")
+                    ->orWhereNull('operator_id');
+            })
+                ->with('warehouse')
+                ->first();
             $forkliftInspection = new ForkliftInspection;
             $forkliftInspection->operator_id = $operator;
             $forkliftInspection->forklift_id = $forklift->id;
@@ -68,10 +79,14 @@ class InspectionController extends Controller
             $forkliftInspection->submitted = 0;
             $forkliftInspection->save();
             $id = $forkliftInspection->id;
-            
-            if($forklift->operator->fcm_token!=null){
-                
-                $this->messageToOperator($forklift->operator->fcm_token);
+
+            $operatorIdsArray = explode(',', $forklift->operator_id);
+
+            if (in_array($operator, $operatorIdsArray)) {
+                $user = User::find($operator);
+                if ($user->fcm_token != null) {    
+                    $this->messageToOperator($user->fcm_token);
+                }
             }
             foreach ($request->question as $question) {
                 $customInspectionQuestion = new CustomInspectionQuestions;
@@ -80,34 +95,35 @@ class InspectionController extends Controller
                 $customInspectionQuestion->save();
             }
         }
-        return redirect()->back()->with('success', 'Forklift updated successfully.');
+        return redirect()->back()->with('success', 'Custom Inspection created successfully.');
     }
 
     public function customInspectionDetails($id)
     {
-        $detail = ForkliftInspection::where('id', $id)->with('forklift', 'operator')->first();
+        $detail = ForkliftInspection::where('id', $id)->with('forklift')->first();
         $questions = CustomInspectionQuestions::where('inspection_id', $id)->get();
-        return view('admin/custom_inspection_details', compact('questions','detail'));
+        return view('admin/custom_inspection_details', compact('questions', 'detail'));
     }
     public function disableChecklist($forklift)
     {
-        $inspection = ForkliftInspection::where('forklift_id',$forklift)->where('created_at','>=', date('Y-m-d',strtotime('now')))->first();
+        $inspection = ForkliftInspection::where('forklift_id', $forklift)->where('created_at', '>=', date('Y-m-d', strtotime('now')))->first();
         $inspection->disabled = 0;
         return $inspection->save();
     }
 
-    public function messageToOperator($fcm_token){
+    public function messageToOperator($fcm_token)
+    {
         //dd(env('FIREBASE_SERVER_API_KEY')); 
         $SERVER_API_KEY = env('FIREBASE_SERVER_API_KEY');
         $data = [
             "to" => $fcm_token,
-           
-            "notification"=>[
-                
-                    "title" => 'Inspection due',
-                    "body" => 'please fill inspection details',
-                    'icon'=>'',  
-                
+
+            "notification" => [
+
+                "title" => 'Inspection due',
+                "body" => 'please fill inspection details',
+                'icon' => '',
+
             ]
         ];
         $dataString = json_encode($data);
@@ -127,8 +143,7 @@ class InspectionController extends Controller
         if ($response === false) {
             $error = curl_error($ch);
         }
-       
+
         $responseData = json_decode($response, true);
-        
     }
 }

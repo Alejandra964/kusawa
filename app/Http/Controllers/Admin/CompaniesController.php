@@ -165,13 +165,22 @@ class CompaniesController extends Controller
 
     public function companyOperators($company_id)
     {
-        $operators = User::where('type', 'Forklift Operator')->where('company_id', $company_id)
-        ->whereDoesntHave('forklift', function ($query) {
-            $query->where(function ($subquery) {
-                $subquery->whereRaw("FIND_IN_SET(users.operator_id, operator_id) = 0")
-                        ->orWhereNull('operator_id');
-            });
-        })
+        $operatorIds = Forklift::pluck('operator_id');
+        $operatorIdsArray = explode(',', $operatorIds); // Split the comma-separated string into an array of IDs
+        $operatorIdsArray = array_map(function ($operatorId) {
+            $operatorId = trim($operatorId, "[]\"");
+            return ($operatorId !== "null") ? $operatorId : null;
+        }, $operatorIdsArray);
+        $operatorIdsArray = array_unique(array_filter($operatorIdsArray));
+
+        $operators = User::whereNotIn('id', $operatorIdsArray)
+        ->where('company_id', $company_id)
+        // ->whereDoesntHave('forklift', function ($query) {
+        //     $query->where(function ($subquery) {
+        //         $subquery->whereRaw("FIND_IN_SET(users.operator_id, operator_id) = 0")
+        //                 ->orWhereNull('operator_id');
+        //     });
+        // })
         ->get();
         return $operators;
     }
