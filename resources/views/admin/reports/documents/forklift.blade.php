@@ -197,16 +197,15 @@
 
                                 <img src="{{ asset('assets/media/icons/Forklift icon.png') }}"
                                     style="width: 100px; max-width: 100%;" alt="Forklift icon">
-
                             </div>
                         </div>
                         <input type="hidden" id="tc_device_id" value="0">
                         <div id="kt_card_widget_13_chart" class="row p-6 mb-3">
                             <div class="col-lg-6 three-tabs spanflx p-0 ">
-                                <p class="fw-600">{!! __('messages.select_status_asset') !!}</p>
+                                <p class="fw-600">{!! __('messages.status_of_assets') !!}</p>
                                 <span class="text-muted">
 
-                                    <span id="fork_temperature">
+                                    <span id="fork_status">
                                         {{ __('messages.owned') }}</span>
                                 </span>
                             </div>
@@ -220,7 +219,7 @@
                         </div>
                         <div id="kt_card_widget_13_chart" class="row p-6">
                             <div class="col-lg-6 three-tabs spanflx  p-0">
-                                <p class="fw-600">{{ __('messages.gas_emission_certificate') }}</p> <span
+                                <p class="fw-600">{!! __('messages.gas_certificate') !!}</p> <span
                                     class="text-muted" id="fork_gas_certificate">
                                     <svg width="50" height="50">
                                         <circle cx="26" cy="26" r="22" stroke="#6f8e84"
@@ -233,7 +232,7 @@
                                     </svg></span>
                             </div>
                             <div class="col-lg-6 three-tabs spanflx  p-0">
-                                <p class="fw-600">{{ __('messages.certificate_of_capacity') }}</p> <span
+                                <p class="fw-600">{!! __('messages.ability_certificate') !!}</p> <span
                                     class="text-muted" id="fork_ability_certificate">
                                     <svg width="50" height="50">
                                         <circle cx="26" cy="26" r="22" stroke="#d70504"
@@ -253,16 +252,12 @@
             </div>
             <div class="col-lg-8 mb-5">
                 <div class="card">
-                    {{-- <div class="card-header">
-                  <h4 class="card-title">Always responsive</h4>
-                </div> --}}
                     <div class="card-content">
                         <!-- table responsive -->
                         <div class="table-responsive scroll-inner">
                             <table id="forklift_table" class="table mb-0">
                                 <thead>
                                     <tr>
-                                        {{-- <th class="th-lg" scope="col">#</th> --}}
                                         <th class="th-lg" scope="col">
                                             <div><svg width="46" height="32" viewBox="0 0 46 32"
                                                     fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -517,89 +512,149 @@
                                             <td>{{ $value->forklift->reg_no }}</td>
                                             <td>
                                                 @if ($value->forklift->gas_certificate != null)
-                                                    Gas&nbsp;Emission&nbsp;Certificate
+                                                    {!! __('messages.gas_certificate') !!}
                                                 @endif
                                                 @if ($value->forklift->ability_certificate != null)
-                                                    <br>Ability&nbsp;Certificate
+                                                    {!! __('messages.ability_certificate') !!}
                                                 @endif
-                                                @if ($value->forklift->equipment_certificate != null)
-                                                    <br>Equipment&nbsp;Certificate
+                                                {{-- @if ($value->forklift->equipment_certificate != null)
+                                                    {!! __('messages.equipment_certificate') !!}
+                                                @endif --}}
+                                            </td>
+                                            <td>
+                                               
+                                                @if ($value->forklift->gas_certificate_expiry == null)
+                                                    {{ "-" }} <br>
+                                                @elseif($value->forklift->gas_certificate_expiry < date('Y-m-d', strtotime('now')))
+                                                    <span style='color:#d70504'> {{ __('messages.expired') }}<span><br>
+                                                @elseif( date('Y-m-d',strtotime('now')) > date('Y-m-d', strtotime($value->forklift->gas_certificate_expiry . '-40 days')))
+                                                    <span style='color:#f9c95b'> {{ __('messages.alert') }}<span><br>
+                                                @else
+                                                    <span style='color:#6f8e84'> {{ __('messages.valid') }}<span><br>
                                                 @endif
+
+
+                                                @if ($value->forklift->ability_certificate_expiry == null)
+                                                    {{ "-" }} <br>
+                                                @elseif($value->forklift->ability_certificate_expiry < date('Y-m-d', strtotime('now')))
+                                                    <span style='color:#d70504'> {{ __('messages.expired') }}<span><br>
+                                                @elseif( date('Y-m-d',strtotime('now')) > date('Y-m-d', strtotime($value->forklift->ability_certificate_expiry . '-40 days')))
+                                                    <span style='color:#f9c95b'> {{ __('messages.alert') }}<span><br>
+                                                @else
+                                                    <span style='color:#6f8e84'> {{ __('messages.valid') }}<span><br>
+                                                @endif
+
+
+                                                {{-- @if ($value->forklift->equipment_certificate_expiry == null)
+                                                    {{ "-" }} <br>
+                                                @elseif($value->forklift->equipment_certificate_expiry < date('Y-m-d', strtotime('now')))
+                                                    <span style='color:#d70504'> {{ __('messages.expired') }}<span><br>
+                                                @elseif( date('Y-m-d',strtotime('now')) > date('Y-m-d', strtotime($value->forklift->equipment_certificate_expiry . '-40 days')))
+                                                    <span style='color:#f9c95b'> {{ __('messages.alert') }}<span><br>
+                                                @else
+                                                    <span style='color:#6f8e84'> {{ __('messages.valid') }}<span><br>
+                                                @endif --}}
                                             </td>
                                             <td>
                                                 @php
-                                                    $html = '';
-                                                    if ($value->forklift->gas_certificate_expiry != null && $value->forklift->gas_certificate_expiry < date('Y-m-d', strtotime('now'))) {
-                                                        $html = 'Gas Certificate Expired';
-                                                    } elseif ($value->forklift->ability_certificate_expiry != null && $value->forklift->ability_certificate_expiry < date('Y-m-d', strtotime('now'))) {
-                                                        $html = 'Ability Certificate Expired';
-                                                    } elseif ($value->forklift->equipment_certificate_expiry != null && $value->forklift->equipment_certificate_expiry < date('Y-m-d', strtotime('now'))) {
-                                                        $html = 'Equipment Certificate Expired';
-                                                    }
-                                                    
-                                                    echo $html;
-                                                @endphp
-                                            </td>
-                                            <td>
-                                                @php
-                                                    $latestRenewDate = max($value->forklift->gas_certificate_renew, $value->forklift->ability_certificate_renew, $value->forklift->equipment_certificate_renew);
-                                                    $latestRenewDate = date('d-M-Y', strtotime($latestRenewDate));
-                                                    if ($latestRenewDate != '01-Jan-1970') {
-                                                        echo $latestRenewDate;
+                                                    if ($value->forklift->gas_certificate_renew != null) {
+                                                        echo date('d-M-Y', strtotime($value->forklift->gas_certificate_renew)) . "<br>"; 
                                                     } else {
-                                                        echo '-';
+                                                        echo '- <br>';
                                                     }
+                                                    if ($value->forklift->ability_certificate_renew != null) {
+                                                        echo date('d-M-Y', strtotime($value->forklift->ability_certificate_renew)) . "<br>"; 
+                                                    } else {
+                                                        echo '- <br>';
+                                                    }
+                                                    // if ($value->forklift->equipment_certificate_renew != null) {
+                                                    //     echo date('d-M-Y', strtotime($value->forklift->equipment_certificate_renew)) . "<br>"; 
+                                                    // } else {
+                                                    //     echo '- <br>';
+                                                    // }
                                                 @endphp
                                             </td>
                                             <td>
                                                 @php
-                                                    $days = 0;
-                                                    $expiry = '';
+                                                    $months1 = 0;
+                                                    $expiry1 = '';
                                                     
+                                                    $months2 = 0;
+                                                    $expiry2 = '';
+                                                    
+                                                    $days3 = 0;
+                                                    $expiry3 = '';
+                                                    
+                                                    if ($value->forklift->gas_certificate_expiry != null)
+                                                    $expiry1 = date('d-M-Y', strtotime($value->forklift->gas_certificate_expiry));
                                                     if ($value->forklift->gas_certificate_expiry != null && $value->forklift->gas_certificate_expiry > date('Y-m-d')) {
                                                         $html = strtotime($value->forklift->gas_certificate_expiry) - strtotime('today');
-                                                        $html = ceil($html / (24 * 60 * 60)); // Calculate days
+                                                        $html = ceil($html / (30 * 24 * 60 * 60)); // Calculate days
                                                     
-                                                        if ($days == 0 || $days > $html) {
-                                                            $expiry = date('d-M-Y', strtotime($value->forklift->gas_certificate_expiry));
-                                                            $days = $html;
+                                                        if ($months1 == 0 || $months1 > $html) {
+                                                            $months1 = $html;
                                                         }
                                                     }
                                                     
+                                                    if ($value->forklift->ability_certificate_expiry != null)
+                                                    $expiry2 = date('d-M-Y', strtotime($value->forklift->ability_certificate_expiry));
                                                     if ($value->forklift->ability_certificate_expiry != null && $value->forklift->ability_certificate_expiry > date('Y-m-d')) {
                                                         $html = strtotime($value->forklift->ability_certificate_expiry) - strtotime('today');
-                                                        $html = ceil($html / (24 * 60 * 60)); // Calculate days
+                                                        $html = ceil($html / (30 * 24 * 60 * 60)); // Calculate days
                                                     
-                                                        if ($days == 0 || $days > $html) {
-                                                            $expiry = date('d-M-Y', strtotime($value->forklift->ability_certificate_expiry));
-                                                            $days = $html;
+                                                        if ($months2 == 0 || $months2 > $html) {
+                                                            $months2 = $html;
                                                         }
                                                     }
                                                     
-                                                    if ($value->forklift->equipment_certificate_expiry != null && $value->forklift->equipment_certificate_expiry > date('Y-m-d')) {
-                                                        $html = strtotime($value->forklift->equipment_certificate_expiry) - strtotime('today');
-                                                        $html = ceil($html / (24 * 60 * 60)); // Calculate days
+                                                    // if ($value->forklift->equipment_certificate_expiry != null)
+                                                    // $expiry3 = date('d-M-Y', strtotime($value->forklift->equipment_certificate_expiry));
+                                                    // if ($value->forklift->equipment_certificate_expiry != null && $value->forklift->equipment_certificate_expiry > date('Y-m-d')) {
+                                                    //     $html = strtotime($value->forklift->equipment_certificate_expiry) - strtotime('today');
+                                                    //     $html = ceil($html / (24 * 60 * 60)); // Calculate days
                                                     
-                                                        if ($days == 0 || $days > $html) {
-                                                            $expiry = date('d-M-Y', strtotime($value->forklift->equipment_certificate_expiry));
-                                                            $days = $html;
-                                                        }
-                                                    }
+                                                    //     if ($days3 == 0 || $days3 > $html) {
+                                                    //         $days3 = $html;
+                                                    //     }
+                                                    // }
                                                     
-                                                    if($expiry == ""){
-                                                        echo '-';
-                                                    }elseif($days < 45) {
-                                                        echo '<span class="badge badge-danger">' . $days .'</span>';
-                                                    }else if( $days < 0 ){
-                                                        echo '<span class="badge badge-danger">{{ __("messages.passed") }}</span>';
+                                                    if($expiry1 == ""){
+                                                        echo '- <br>';
+                                                    }elseif ($months1 < 45) {
+                                                        echo '<span class=" my-1">' . $months1 . " " . __("messages.months") . '  </span><br>';
+                                                    }else if( $months1 < 0 ){
+                                                        echo '<span class=" my-1">{{ __("messages.passed") }}</span>';
                                                     }else{
-                                                        echo $days;
+                                                        echo $months1 . "<br>";
                                                     }
-                                                    
+
+                                                    if($expiry2 == ""){
+                                                        echo '- <br>';
+                                                    }elseif ($months2 < 45) {
+                                                        echo '<span class=" my-1">' . $months2 . " " . __("messages.months") . '</span><br>';
+                                                    }else if( $months2 < 0 ){
+                                                        echo '<span class=" my-1">{{ __("messages.passed") }}</span>';
+                                                    }else{
+                                                        echo $months2 . "<br>";
+                                                    }
+
+                                                    // if($expiry3 == ""){
+                                                    //     echo '- <br>';
+                                                    // }elseif ($days3 < 45) {
+                                                    //     echo '<span class=" my-1">' . $days3 .'</span><br>';
+                                                    // }else if( $days3 < 0 ){
+                                                    //     echo '<span class=" my-1">{{ __("messages.passed") }}</span>';
+                                                    // }else{
+                                                    //     echo $days3 . "<br>";
+                                                    // }
                                                 @endphp
                                             </td>
                                             
-                                            <td>{{ $expiry != '' ? $expiry : '-' }}</td>
+                                            <td>
+                                                {{ $expiry1 != "" ? $expiry1 : '-' }} <br>
+                                                {{ $expiry2 != "" ? $expiry2 : '-' }} <br>
+                                                {{-- {{ $expiry3 != "" ? $expiry3 : '-' }} <br> --}}
+                                            </td>
                                         </tr>
                                     @endforeach
                                 </tbody>
@@ -735,9 +790,11 @@
 
     var selected = null
     var current_cert =
-        ' <svg width="50" height="50"><circle cx="26" cy="26" r="22" stroke="#6f8e84"stroke-width="4" fill="#6f8e84" /><text fill="#ffffff"font-size="9"font-family="Verdana" x="5" y="32">CURRENT</text></svg>'
+        ' <svg width="50" height="50"><circle cx="26" cy="26" r="22" stroke="#6f8e84"stroke-width="4" fill="#6f8e84" /><text fill="#ffffff"font-size="9"font-family="Verdana" x="5" y="32">' + "{{ __('messages.current') }}" + '</text></svg>'
+    var expired_soon =
+        ' <svg width="50" height="50"><circle cx="26" cy="26" r="22" stroke="#f9c95b"stroke-width="4" fill="#f9c95b" /><text fill="#ffffff"font-size="9"font-family="Verdana" x="5" y="32">' + "{{ __('messages.alert') }}" + '</text></svg>'
     var expired_cert =
-        ' <svg width="50" height="50"><circle cx="26" cy="26" r="22" stroke="#d70504"stroke-width="4" fill="#d70504" /><text fill="#ffffff"font-size="9"font-family="Verdana" x="5" y="32">EXPIRED</text></svg>'
+        ' <svg width="50" height="50"><circle cx="26" cy="26" r="22" stroke="#d70504"stroke-width="4" fill="#d70504" /><text fill="#ffffff"font-size="9"font-family="Verdana" x="5" y="32">' + "{{ __('messages.expired') }}" + '</text></svg>'
     $(".forklifts").on('click', function() {
         $(".forklifts").css("background-color", "");
         $(this).css("background-color", "#cfe4fd");
@@ -760,35 +817,46 @@
         $("#fork_id").html(data.forklift.reg_no)
         $("#fork_brand").html(data.forklift.make)
         $("#fork_model").html(data.forklift.model)
-        $("#fork_status").html(data.forklift.rented == 0 ? "Rented" : "Owned")
+        $("#fork_status").html(data.forklift.rented == 0 ? "{{ __('messages.rented') }}" : "{{ __('messages.owned') }}")
 
         const now = new Date();
+                
         if (data.forklift.gas_certificate_expiry != null) {
             var certDate = new Date(data.forklift.gas_certificate_expiry);
+            var fortyDaysBehind = new Date(certDate);
+            fortyDaysBehind.setDate(fortyDaysBehind.getDate() - 40);
+            
+            console.log(certDate);
+            console.log(fortyDaysBehind);
+
             if (certDate < now) {
-                $("#fork_gas_certificate").html(expired_cert)
-
+                $("#fork_gas_certificate").html(expired_cert);
+            } else if (fortyDaysBehind <= now ) {
+                $("#fork_gas_certificate").html(expired_soon);
             } else {
-                $("#fork_gas_certificate").html(current_cert)
+                $("#fork_gas_certificate").html(current_cert);
             }
-
         } else {
-            $("#fork_gas_certificate").html('-')
-
+            $("#fork_gas_certificate").html(expired_cert);
         }
 
         if (data.forklift.ability_certificate_expiry != null) {
             var certDate = new Date(data.forklift.ability_certificate_expiry);
+            var fortyDaysBehind = new Date(certDate);
+            fortyDaysBehind.setDate(fortyDaysBehind.getDate() - 40);
+            
+            console.log(certDate);
+            console.log(fortyDaysBehind);
+
             if (certDate < now) {
-                $("#fork_ability_certificate").html(expired_cert)
-
+                $("#fork_ability_certificate").html(expired_cert);
+            } else if (fortyDaysBehind <= now ) {
+                $("#fork_ability_certificate").html(expired_soon);
             } else {
-                $("#fork_ability_certificate").html(current_cert)
+                $("#fork_ability_certificate").html(current_cert);
             }
-
         } else {
-            $("#fork_ability_certificate").html('-')
-
+            $("#fork_ability_certificate").html(expired_cert);
         }
 
         $("#fork_state").html(data.forklift.status == "Maintenance" ? "Maintenance" : "Available");

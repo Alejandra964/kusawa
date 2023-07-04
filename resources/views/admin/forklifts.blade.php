@@ -322,7 +322,7 @@
                                 {{-- <input class="form-control" type="file" style="height: auto;"
                                     name="gas_certificate"> --}}
                                 <label class="custom-file-upload"
-                                    style="border: 1px solid #ccc; padding: 6px 12px; cursor: pointer;">
+                                    style="border: 1px solid #ccc; padding: 6px 12px; cursor: pointer;    margin-left: 55px;">
                                     <input class="form-control" type="file" name="gas_certificate"
                                         style="display: none;"
                                         onchange="updateFileName(this, 'gas-certificate-create');">
@@ -515,7 +515,7 @@
                                 class="col-xl-3 col-lg-3 col-form-label">{!! __('messages.gas_certificate') !!}</label>
                             {{-- <input class="form-control" type="file" name="gas_certificate"> --}}
                             <label class="custom-file-upload"
-                                style="border: 1px solid #ccc; padding: 6px 12px; cursor: pointer;">
+                                style="border: 1px solid #ccc; padding: 6px 12px; cursor: pointer;    margin-left: 50px;">
                                 <input class="form-control" type="file" name="gas_certificate"
                                     style="display: none;" onchange="updateFileName(this, 'gas-certificate');">
                                 <span id="file-name-gas-certificate"
@@ -678,36 +678,48 @@
     flatpickr('#gas_expiry', {
         disableMobile: true, // Disable mobile input to prevent the native date picker from showing
         allowInput: false, // Disable manual input
+        dateFormat: 'd/m/Y',
+
         // Add any additional configuration options for flatpickr as needed
     });
 
     flatpickr('#ability_expiry', {
         disableMobile: true, // Disable mobile input to prevent the native date picker from showing
         allowInput: false, // Disable manual input
+        dateFormat: 'd/m/Y',
+
         // Add any additional configuration options for flatpickr as needed
     });
 
     flatpickr('#equipment_expiry', {
         disableMobile: true, // Disable mobile input to prevent the native date picker from showing
         allowInput: false, // Disable manual input
+        dateFormat: 'd/m/Y',
+
         // Add any additional configuration options for flatpickr as needed
     });
 
     flatpickr('#gas_expiry_create', {
         disableMobile: true, // Disable mobile input to prevent the native date picker from showing
         allowInput: false, // Disable manual input
+        dateFormat: 'd/m/Y',
+
         // Add any additional configuration options for flatpickr as needed
     });
 
     flatpickr('#ability_expiry_create', {
         disableMobile: true, // Disable mobile input to prevent the native date picker from showing
         allowInput: false, // Disable manual input
+        dateFormat: 'd/m/Y',
+
         // Add any additional configuration options for flatpickr as needed
     });
 
     flatpickr('#equipment_expiry_create', {
         disableMobile: true, // Disable mobile input to prevent the native date picker from showing
         allowInput: false, // Disable manual input
+        dateFormat: 'd/m/Y',
+
         // Add any additional configuration options for flatpickr as needed
     });
 
@@ -1031,7 +1043,9 @@
 
 
 
-                var selectedIdsArray = data['forklift'].operator_id.split(",");
+                var selectedIdsArray = [];
+                if(data['forklift'].operator_id != null)
+                    selectedIdsArray = data['forklift'].operator_id.split(",");
 
                 // console.log(selectedIdsArray);
                 var selectElement = document.getElementById('operator_id');
@@ -1225,7 +1239,12 @@
                 }
             }, {
                 data: 'reg_date',
-                title: '{!! __('messages.reg_date') !!}'
+                title: '{!! __('messages.reg_date') !!}',
+                render: function(data, type, row) {
+                    let date = data.split(' ')[0]
+                    let html =  date.split('-')[2] + "/" + date.split('-')[1] + "/" + date.split('-')[0];
+                    return html
+                }
 
             }, {
                 data: 'reg_no',
@@ -1302,9 +1321,8 @@
                         let html = "<a class='btn btn-primary' href='" + url +
                             "' download target='_blank'>{{ __('messages.download') }}</a>"
                         if (row.gas_certificate_expiry != null) {
-                            html += "<br><br>{{ __('messages.expiry') }}: " + new Date(row
-                                    .gas_certificate_expiry)
-                                .toISOString().split('T')[0];
+                            let date = row.gas_certificate_expiry.split(' ')[0];
+                            html += "<br><br>{{ __('messages.expiry') }}: " + date.split('-')[2] + "/" + date.split('-')[1] + "/" + date.split('-')[0];
                         }
                         return html
                     }
@@ -1323,9 +1341,8 @@
                         let html = "<a class='btn btn-primary' href='" + url +
                             "' download target='_blank'>{{ __('messages.download') }}</a>"
                         if (row.ability_certificate_expiry != null) {
-                            html += "<br><br>{{ __('messages.expiry') }}: " + new Date(row
-                                    .ability_certificate_expiry)
-                                .toISOString().split('T')[0];
+                            let date = row.ability_certificate_expiry.split(' ')[0];
+                            html += "<br><br>{{ __('messages.expiry') }}: " + date.split('-')[2] + "/" + date.split('-')[1] + "/" + date.split('-')[0];
                         }
                         return html
                     }
@@ -1344,9 +1361,8 @@
                         let html = "<a class='btn btn-primary' href='" + url +
                             "' download target='_blank'>{{ __('messages.download') }}</a>"
                         if (row.equipment_certificate_expiry != null) {
-                            html += "<br><br>{{ __('messages.expiry') }}: " + new Date(row
-                                    .equipment_certificate_expiry)
-                                .toISOString().split('T')[0];
+                            let date = row.equipment_certificate_expiry.split(' ')[0];
+                            html += "<br><br>{{ __('messages.expiry') }}: " + date.split('-')[2] + "/" + date.split('-')[1] + "/" + date.split('-')[0];
                         }
                         return html
                     }

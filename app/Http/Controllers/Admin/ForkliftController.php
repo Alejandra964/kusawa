@@ -75,7 +75,6 @@ class ForkliftController extends Controller
                     if ($newOperator != null)
                         $this->TcUserService->assginDeviceToTcUser($newOperator->tc_user_id, $newDevice->tc_device_id);
                 }
-
             }
         }
         if (!empty($request->device_id)  && !empty($request->warehouse_id)) {
@@ -83,7 +82,6 @@ class ForkliftController extends Controller
             if ($newWarehouse != null)
                 $this->GeofenceService->assignGeofence($newDevice->tc_device_id, $newWarehouse->geofence_id);
         }
-
         $forklift = new Forklift();
         $forklift->make = $request->make;
         $forklift->model = $request->model;
@@ -101,28 +99,26 @@ class ForkliftController extends Controller
         if (isset($request->operator_id)  && !empty($request->operator_id)) {
             $forklift->operator_id = implode(',', $request->operator_id);
         }
-
-        
         if ($request->file('gas_certificate')) {
             $image = time() . '' . rand(10, 10000) . '.' . $request->file('gas_certificate')->getClientOriginalExtension();
             $request->gas_certificate->move(public_path('assets/media/forklift-document-images'), $image);
             $forklift->gas_certificate = $image;
             $forklift->gas_certificate_renew = Carbon::now();
-            $forklift->gas_certificate_expiry = $request->gas_expiry;
+            $forklift->gas_certificate_expiry = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->gas_expiry)));
         }
         if ($request->file('ability_certificate')) {
             $image = time() . '' . rand(10, 10000) . '.' . $request->file('ability_certificate')->getClientOriginalExtension();
             $request->ability_certificate->move(public_path('assets/media/forklift-document-images'), $image);
             $forklift->ability_certificate = $image;
             $forklift->ability_certificate_renew = Carbon::now();
-            $forklift->ability_certificate_expiry = $request->ability_expiry;
+            $forklift->ability_certificate_expiry = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->ability_expiry)));
         }
         if ($request->file('equipment_certificate')) {
             $image = time() . '' . rand(10, 10000) . '.' . $request->file('equipment_certificate')->getClientOriginalExtension();
             $request->equipment_certificate->move(public_path('assets/media/forklift-document-images'), $image);
             $forklift->equipment_certificate = $image;
             $forklift->equipment_certificate_renew = Carbon::now();
-            $forklift->equipment_certificate_expiry = $request->equipment_expiry;
+            $forklift->equipment_certificate_expiry = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->equipment_expiry)));       
         }
         if ($forklift->save()) {
             return redirect()->back()->with('success', 'Forklift added successfully.');
@@ -260,9 +256,14 @@ class ForkliftController extends Controller
         if ($forklift->equipment_certificate_expiry < $request->equipment_expiry) {
             $forklift->equipment_certificate_renew = Carbon::now();
         }
-        $forklift->gas_certificate_expiry = $request->gas_expiry;
-        $forklift->ability_certificate_expiry = $request->ability_expiry;
-        $forklift->equipment_certificate_expiry = $request->equipment_expiry;
+        // $forklift->gas_certificate_expiry = $request->gas_expiry;
+        // $forklift->ability_certificate_expiry = $request->ability_expiry;
+        // $forklift->equipment_certificate_expiry = $request->equipment_expiry;
+
+        $forklift->gas_certificate_expiry = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->gas_expiry)));
+        $forklift->ability_certificate_expiry = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->ability_expiry)));
+        $forklift->equipment_certificate_expiry = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->equipment_expiry)));
+       
 
         if ($request->file('gas_certificate')) {
             $image = time() . '' . rand(10, 10000) . '.' . $request->file('gas_certificate')->getClientOriginalExtension();

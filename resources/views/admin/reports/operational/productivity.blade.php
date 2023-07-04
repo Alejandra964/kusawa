@@ -70,7 +70,6 @@
                                 {{ __('messages.maintainance') }}</a>
                             <a class="dropdown-item active"
                                 href="{{ url('admin/operational/productivity') }}">{{ __('messages.productivity') }}</a>
-                            {{-- <div class="dropdown-divider"></div> --}}
 
                             <a class="dropdown-item"
                                 href="{{ url('admin/operational/security') }}">{{ __('messages.security') }}</a>
@@ -109,16 +108,12 @@
         <!--begin::Topbar-->
         <div class="nav col-md-3 align-items-center">
             <!-- Right navbar links -->
-            {{-- <ul class="navbar-nav ml-auto">
-              <!-- Navbar Search -->
-              <li class="nav-item"> --}}
             <div class="pagination-links text-center">
                 <span>
                     {{ __('messages.showing_entries', ['from' => $forklift->firstItem(), 'to' => $forklift->lastItem(), 'total' => $forklift->total()]) }}
 
                 </span>
                 <ul class="pagination justify-content-center mt-3">
-                    {{-- Previous Page Link --}}
                     @if ($forklift->onFirstPage())
                         <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.previous')">
                             <span class="page-link" aria-hidden="true">&lsaquo;</span>
@@ -130,7 +125,6 @@
                         </li>
                     @endif
 
-                    {{-- Pagination Elements --}}
                     @foreach ($forklift->getUrlRange(1, $forklift->lastPage()) as $page => $url)
                         @if ($page == $forklift->currentPage())
                             <li class="page-item active" aria-current="page"><span
@@ -141,7 +135,6 @@
                         @endif
                     @endforeach
 
-                    {{-- Next Page Link --}}
                     @if ($forklift->hasMorePages())
                         <li class="page-item">
                             <a class="page-link" href="{{ $forklift->nextPageUrl() }}" rel="next"
@@ -275,7 +268,7 @@
                         </div>
                         <div id="kt_card_widget_13_chart" class="row p-6">
                             <div class="col-lg-4 three-tabs spanflx p-0 ">
-                                <p class="fw-600">{{ __('messages.contact_us') }}</p>
+                                <p class="fw-600">{{ __('messages.contact') }}</p>
                                 <span class="text-muted justify-content-start">
                                     <span id="odometer"> 0</span></span>
                             </div>
@@ -310,16 +303,12 @@
             </div>
             <div class="col-lg-8 mb-5">
                 <div class="card">
-                    {{-- <div class="card-header">
-                  <h4 class="card-title">Always responsive</h4>
-                </div> --}}
                     <div class="card-content">
                         <!-- table responsive -->
                         <div class="table-responsive scroll-inner">
                             <table id="forklift_table" class="table mb-0">
                                 <thead>
                                     <tr>
-                                        {{-- <th class="th-lg" scope="col">#</th> --}}
                                         <th class="th-lg" scope="col">
                                             <div><svg width="32" height="22" viewBox="0 0 32 22"
                                                     fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -639,44 +628,29 @@
                                             style="cursor:pointer">
 
                                             <td>
-                                                @if ($value->position != null)
-                                                    @if ($value->position->status == 'in_active')
-                                                        {{ __('messages.in_active') }}
-                                                        <div
-                                                            style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#8db1cc;">
-                                                        </div>
-                                                    @elseif($value->position->status == 'stopped')
-                                                        {{ __('messages.stopped') }}
-                                                        <div
-                                                            style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#d70507;">
-                                                        </div>
-                                                    @elseif($value->position->status == 'idle')
-                                                        {{ __('messages.idle') }}
-                                                        <div
-                                                            style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#8c6d73;">
-                                                        </div>
-                                                    @elseif($value->position->status == 'moving')
-                                                        {{ __('messages.moving') }}
-                                                        <div
-                                                            style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#2d6e66;">
-                                                        </div>
+                                                @if ($value->forklift->status == 'Available')
+                                                {{ __('messages.in_transit') }}
+                                                        <div style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#6b869b;"></div>
+                                                    @elseif($value->forklift->status == 'Maintenance')
+                                                        {{ __('messages.status_maintenance') }}
+                                                        <div style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#d70504;"></div>
+                                                    @elseif($value->forklift->status == 'Overdue')
+                                                        {{ __('messages.overdue') }}
+                                                        <div style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#bea19c;"></div>
+                                                    @elseif($value->forklift->status == 'Deposit')
+                                                        {{ __('messages.deposit') }}
+                                                        <div style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#8c6d73;"></div>
+                                                    @elseif($value->forklift->status == 'Transit')
+                                                        {{ __('messages.transit') }}
+                                                        <div style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#6f8e84;"></div>
+
                                                     @endif
-                                                @else
-                                                    {{ __('messages.no_data') }}
-                                                    <div
-                                                        style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:black;">
-                                                    </div>
-                                                @endif
                                             </td>
                                             <td>{{ $value->forklift->reg_no }}</td>
-                                            <td>{{ $value->forklift->operator_names != '' ? $value->forklift->operator_names : 'Not Assigned' }}
-                                            </td>
                                             <td>
-                                                @if ($value->position != null)
-                                                    {{ $value->position->address != null ? $value->position->address : '-' }}
-                                                @else
-                                                    -
-                                                @endif
+                                                {{ $value->forklift->warehouse != null ? $value->forklift->warehouse->name : '-' }}
+                                            </td>
+                                            <td>{{ $value->forklift->operator_names != '' ? $value->forklift->operator_names : 'Not Assigned' }}
                                             </td>
                                             <td>
                                                 @if ($value->position != null)
@@ -685,10 +659,10 @@
                                                     -
                                                 @endif
                                             </td>
-                                            <td>0</td>
-                                            <td>0</td>
-                                            <td>0</td>
-                                            <td>0</td>
+                                            <td>0%</td>
+                                            <td>0%</td>
+                                            <td>0%</td>
+                                            <td>0%</td>
                                             <td>0</td>
 
                                         </tr>
@@ -947,17 +921,16 @@
             $("#tc_device_id").val(data.forklift.device.tc_device_id)
         }
         $("#fork_serie").html(data.forklift.serie)
-
         if (data.forklift.status == "Available") {
-            document.getElementById("fork_availability_icon").style.background = "green"
+            document.getElementById("fork_availability_icon").style.background = "#6b869b"
             $("#fork_availability").html("{{ __('messages.in_transit') }}")
         }
         if (data.forklift.status == "Maintenance") {
-            document.getElementById("fork_availability_icon").style.background = "#6b869b"
+            document.getElementById("fork_availability_icon").style.background = "#d70504"
             $("#fork_availability").html("{{ __('messages.status_maintenance') }}")
         }
         if (data.forklift.status == "Overdue") {
-            document.getElementById("fork_availability_icon").style.background = "#d70504"
+            document.getElementById("fork_availability_icon").style.background = "#bea19c"
             $("#fork_availability").html("{{ __('messages.overdue') }}")
         }
         if (data.forklift.status == "Deposit") {
@@ -965,10 +938,9 @@
             $("#fork_availability").html("{{ __('messages.deposit') }}")
         }
         if (data.forklift.status == "Transit") {
-            document.getElementById("fork_availability_icon").style.background = "#bea19c"
+            document.getElementById("fork_availability_icon").style.background = "#6f8e84"
             $("#fork_availability").html("{{ __('messages.transit') }}")
         }
-
 
         $("#fork_speed").html(speed);
         $("#fork_state").html(motion);

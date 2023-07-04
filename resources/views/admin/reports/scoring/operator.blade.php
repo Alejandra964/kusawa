@@ -176,7 +176,7 @@
                             class="row d-flex justify-content-center align-items-center min-h-auto p-6 mb-3"
                             style="">
                             <div class="col-md-9 p-0">
-                                <span><b>{{ __('messages.id') }}: </b> <span id="operator_id">Toyota</span>
+                                <span><b>{!! __('messages.id') !!}: </b> <span id="operator_id">Toyota</span>
                                 </span><br>
                                 <span><b>{{ __('messages.cell_phone') }}: </b> <span id="operator_phone">452-92</span>
                                 </span><br>
@@ -199,7 +199,7 @@
                                 <h4 class="fw-600">{{ __('messages.scoring') }}</h4>
                                 <span class="text-muted">
                                     <span id="fork_oil">    <div
-                                        style="border-radius:50%;width:20px;  height:20px; background: #d70504">
+                                        style="border-radius:50%;width:20px;  height:20px; background: #6f8e84">
                                     </div></span>
                                 </span>
                             </div>
@@ -316,7 +316,7 @@
                                                     </svg>
                                                     
                                                 <span>{{ __('messages.operator') }}
-                                                    {{ __('messages.id') }}</span></div>
+                                                    {!! __('messages.id') !!}</span></div>
                                         </th>
                                         <th class="th-lg" scope="col">
                                             <div>
@@ -497,7 +497,7 @@
                                             <td> @if($value->company != null){{ $value->company->name }} @else - @endif</td>
                                             <td>
                                                 <div
-                                                    style="border-radius:50%;width:20px;margin-left:10px; height:20px; background: #d70504">
+                                                    style="border-radius:50%;width:20px;margin-left:10px; height:20px; background: #6f8e84">
                                                 </div>
                                             </td>
                                             <td>{{ $value->name }}</td>

@@ -141,10 +141,11 @@ class ReportsController extends Controller
         $forklift = Forklift::where('forklifts.company_id', Auth::user()->company_id)
             ->leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names FROM forklifts LEFT JOIN users ON FIND_IN_SET(users.id, forklifts.operator_id) > 0 GROUP BY forklifts.id) as operator_names'), 'forklifts.id', '=', 'operator_names.id')
             // ->where('device_id','!=', null)
-            ->with('device', 'pending_maintenance','corrective_hours', 'company', 'warehouse')
-            ->withCount('total_inspections', 'observed_inspections', 'preventive')
+            ->with('device', 'daily_checklist' , 'pending_maintenance','corrective_hours', 'company', 'warehouse')
+            ->withCount('total_inspections', 'observed_inspections', 'preventive','corrective')
             ->paginate(10);
 
+            // dd($forklift);
         $device_ids = '';
         $data =  $this->TcDeviceService->positions();
         $response = [];
@@ -223,6 +224,33 @@ class ReportsController extends Controller
 
         // dd($data);
         $data['maintenance'] = Maintenance::where('preventive', 1)->where('status', 1)->where('maintenance_at', '>=', $from_date)->where('maintenance_at', '<=', $to_date)->count();
+
+        return $data;
+    }
+    public function maintenanceCount(Request $request)
+    {
+        $from_date = date('Y-m-d', strtotime($request->from));
+        $to_date = date('Y-m-d', strtotime($request->to));
+        $from = $from_date . 'T00:00:00Z';
+        $to = $to_date . 'T23:59:59Z';
+        // $data =  $this->TcDeviceService->maintenanceAlarms("deviceId=" . $request->deviceId, $from, $to);
+        $data = [];
+        $data['preventive'] = Maintenance::where('forklift_id',$request->forklift_id)
+        ->where('status',1)
+        ->where('preventive',1)
+        ->where('completed_at','>',$from)
+        ->where('completed_at','<',$to)
+        ->count();
+
+        $data['corrective'] = Maintenance::where('forklift_id',$request->forklift_id)
+        ->where('status',1)
+        ->where('preventive',0)
+        ->where('completed_at','>',$from)
+        ->where('completed_at','<',$to)
+        ->count();
+
+        // dd($data);
+        // $data['maintenance'] = Maintenance::where('preventive', 1)->where('status', 1)->where('maintenance_at', '>=', $from_date)->where('maintenance_at', '<=', $to_date)->count();
 
         return $data;
     }
@@ -548,7 +576,7 @@ class ReportsController extends Controller
     public function operator(Request $request)
     {
         // if ($request->ajax()) {
-        $operator  = User::where('type', "Forklift Operator")->with('company')->paginate(10);
+        $operator  = User::where('type', "Forklift Operator")->with('company','warehouse')->paginate(10);
         // dd($operator);
 
         return view('user.reports.documents.operator', compact('operator'));

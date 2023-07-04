@@ -16,6 +16,7 @@ use App\Services\TcUserService;
 use App\Services\TcDeviceService;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Carbon\Carbon;
 
 class ForkliftController extends Controller
 {
@@ -143,20 +144,45 @@ class ForkliftController extends Controller
             }
         }
 
-
         if (!empty($request->device_id)  && !empty($request->warehouse_id)) {
             $newWarehouse = Warehouse::find($request->warehouse_id);
             $this->GeofenceService->assignGeofence($newDevice->tc_device_id, $newWarehouse->geofence_id);
         }
 
 
+
         if($request->company_id == null){
             $forklift->operator_id = null;
-
         }
-
         $forklift->warehouse_id = $request->warehouse_id;
         $forklift->operator_id = implode(',', $newOperatorIds);
+        $forklift->b_sisa = $request->b_sisa;
+        $forklift->dui = $request->dui;
+        $forklift->frm = $request->frm;
+        if ($forklift->gas_certificate_expiry < $request->gas_expiry) {
+            $forklift->gas_certificate_renew = Carbon::now();
+        }
+        if ($forklift->ability_certificate_expiry < $request->ability_expiry) {
+            $forklift->ability_certificate_renew = Carbon::now();
+        }
+
+        // dd(strtotime(str_replace('/', '-', $request->gas_expiry)));
+        // dd(date('Y-m-d H:i:s',strtotime($request->gas_expiry)));
+        $forklift->gas_certificate_expiry = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->gas_expiry)));
+        $forklift->ability_certificate_expiry = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->ability_expiry)));
+       
+        if ($request->file('gas_certificate')) {
+            $image = time() . '' . rand(10, 10000) . '.' . $request->file('gas_certificate')->getClientOriginalExtension();
+            $request->gas_certificate->move(public_path('assets/media/forklift-document-images'), $image);
+            $forklift->gas_certificate = $image;
+        }
+        if ($request->file('ability_certificate')) {
+            $image = time() . '' . rand(10, 10000) . '.' . $request->file('ability_certificate')->getClientOriginalExtension();
+            $request->ability_certificate->move(public_path('assets/media/forklift-document-images'), $image);
+            $forklift->ability_certificate = $image;
+        }
+
+        // dd($forklift);
 
         if ($forklift->save()) {
             return redirect()->back()->with('success', 'Forklift updated successfully.');

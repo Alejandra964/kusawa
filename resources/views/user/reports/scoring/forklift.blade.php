@@ -204,11 +204,11 @@
                             <div class="col-lg-5 three-tabs spanflx p-0 ">
                                 <h4 class="fw-600">{{ __('messages.number_of_faults') }}</h4>
                                 <span class="text-muted">
-                                    <span id="fork_temperature">0</span>
+                                    <span id="fork_faults">0</span>
                                 </span>
                                 <h4 class="fw-600">{{ __('messages.scoring') }}</h4>
                                 <span class="text-muted">
-                                    <span id="fork_oil">
+                                    <span id="fork_score">
                                         <div style="border-radius:50%;width:20px;  height:20px; background: #6f8e84">
                                         </div>
                                     </span>
@@ -526,7 +526,7 @@
                                                 </svg>
 
 
-                                                <span>{{ __('messages.gas_emission_certificate') }}</span>
+                                                <span>{!! __('messages.gas_certificate') !!}</span>
                                             </div>
                                         </th>
 
@@ -558,12 +558,9 @@
                                                         fill="white" />
                                                 </svg>
 
-
-
-                                                <span>{{ __('messages.certificate_of_ability') }}</span>
+                                                <span>{!! __('messages.ability_certificate') !!}</span>
                                             </div>
                                         </th>
-
                                     </tr>
                                 </thead>
                                 <tbody class="text-left">
@@ -571,31 +568,44 @@
                                         <tr class="forklifts" data="{{ json_encode($value) }}"
                                             style="cursor:pointer">
 
+                                            @php
+                                                $latest_preventive = 0;
+                                                if ($value->forklift->latest_preventive != null && isset($value->forklift->latest_preventive[0]) && $value->forklift->latest_preventive[0]->completed_at != null && isset($value->forklift->latest_preventive[0]) && $value->forklift->latest_preventive[0]->maintenance_at < date('Y-m-d', strtotime('now'))) {
+                                                    $latest_preventive = 1;
+                                                }
+                                            @endphp
+
+                                            @php
+                                                $latest_corrective = 0;
+                                                if ($value->forklift->latest_corrective != null && isset($value->forklift->latest_corrective[0]) && $value->forklift->latest_corrective[0]->completed_at != null && isset($value->forklift->latest_corrective[0]) && $value->forklift->latest_corrective[0]->maintenance_at < date('Y-m-d', strtotime('now'))) {
+                                                    $latest_corrective = 1;
+                                                }
+                                            @endphp
                                             <td>
-                                                <div 
-                                                    style="border-radius:50%;width:20px;margin-left:10px;  height:20px; background: #6f8e84">
-                                                </div>
+                                                @if ($latest_preventive + $latest_corrective == 0)
+                                                    <div 
+                                                        style="border-radius:50%;width:20px;margin-left:10px;  height:20px; background: #6f8e84">
+                                                    </div>
+                                                @elseif($latest_preventive + $latest_corrective < 3)                    
+                                                    <div
+                                                        style="border-radius:50%;width:20px;margin-left:10px;   height:20px; background: #f9c95b">
+                                                    </div>
+                                                @elseif($latest_preventive + $latest_corrective > 2)
+                                                    <div
+                                                        style="border-radius:50%;width:20px;margin-left:10px;   height:20px; background: #d70504">
+                                                    </div>              
+                                                @endif
                                             </td>
                                             <td>{{ $value->forklift->reg_no }}</td>
                                             <td>{{ $value->forklift->make }}</td>
                                             <td>{{ $value->forklift->model }}</td>
-                                            <td>
-                                                @php
-                                                    $html = 0;
-                                                    if ($value->forklift->latest_preventive != null && isset($value->forklift->latest_preventive[0]) && $value->forklift->latest_preventive[0]->completed_at != null && isset($value->forklift->latest_preventive[0]) && $value->forklift->latest_preventive[0]->maintenance_at < date('Y-m-d', strtotime('now'))) {
-                                                        $html = 1;
-                                                    }
-                                                    echo $html;
-                                                @endphp
+                                             
+                                            <td id="latest_preventive_{{ $value->forklift->id }}" data="{{ $latest_preventive }}">
+                                                {{ $latest_preventive }}
                                             </td>
-                                            <td>
-                                                @php
-                                                    $html = 0;
-                                                    if ($value->forklift->latest_corrective != null && isset($value->forklift->latest_corrective[0]) && $value->forklift->latest_corrective[0]->completed_at != null && isset($value->forklift->latest_corrective[0]) && $value->forklift->latest_corrective[0]->maintenance_at < date('Y-m-d', strtotime('now'))) {
-                                                        $html = 1;
-                                                    }
-                                                    echo $html;
-                                                @endphp
+                                                
+                                            <td id="latest_corrective_{{ $value->forklift->id }}" data="{{ $latest_corrective }}">
+                                                {{ $latest_corrective }}
                                             </td>
                                             <td>{{ $value->forklift->corrective_count }}</td>
                                             <td>
@@ -737,6 +747,7 @@
         $(".forklifts").css("background-color", "");
         $(this).css("background-color", "#cfe4fd");
         var data = JSON.parse($(this).attr('data'));
+        console.log(data);
         selected = data
         let address = "-"
         if (data.forklift.warehouse != null) {
@@ -747,11 +758,24 @@
 
         $("#fork_id").html(data.forklift.reg_no)
         $("#fork_loc").html(address)
-        $("#fork_type").html(data.forklift.electric == 0 ? "{{ __('messages.el  ectric') }}" :
+        $("#fork_type").html(data.forklift.electric == 0 ? "{{ __('messages.electric') }}" :
             "{{ __('messages.internal_combustion') }}");
         $("#fork_brand").html(data.forklift.make)
         $("#fork_model").html(data.forklift.model)
-        $("#fork_type").html("Fuel")
+        
+        let preventive = parseInt($("#latest_preventive_" + data.forklift.id).attr('data'))
+        let corrective = parseInt($("#latest_corrective_" + data.forklift.id).attr('data'))
+        $("#fork_faults").html(preventive + corrective)
+        if(preventive + corrective == 0){
+            $("#fork_score").html('<div style="border-radius:50%;width:20px;  height:20px; background: #6f8e84"></div>')
+        }else if( preventive + corrective < 3){
+            $("#fork_score").html('<div style="border-radius:50%;width:20px;  height:20px; background: #f9c95b"></div>')
+            
+        }else if(preventive + corrective > 2){
+            $("#fork_score").html('<div style="border-radius:50%;width:20px;  height:20px; background: #d70504"></div>')
+
+        }
+        // console.log();
     });
 
     $("#fork_loc").on('click', function() {

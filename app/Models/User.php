@@ -62,5 +62,8 @@ class User extends Authenticatable
         return $this->hasOne("App\Models\Company", "id", "company_id");
     }
 
-    
+    public function warehouse()
+    {
+        return $this->hasOne("App\Models\Warehouse", "id", "warehouse_id");
+    }    
 }

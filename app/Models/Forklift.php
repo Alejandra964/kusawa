@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\DB;
 use App\Models\User;
-
+use Carbon\Carbon;
 class Forklift extends Model
 {
     use HasFactory, SoftDeletes;
@@ -16,20 +16,17 @@ class Forklift extends Model
     {
         return $this->belongsTo(Device::class);
     }
-   
+
     public function operator()
-{
-    $operatorIds = explode(',', $this->operator_id);
+    {
+        $operatorIds = explode(',', $this->operator_id);
 
-    // Remove any empty or null values from the array
-    $operatorIds = array_filter($operatorIds);
+        // Remove any empty or null values from the array
+        $operatorIds = array_filter($operatorIds);
 
-    return User::whereIn('id', $operatorIds)->get();
-}
+        return User::whereIn('id', $operatorIds)->get();
+    }
 
-    
-
-    
     public function company()
     {
         return $this->belongsTo(Company::class);
@@ -166,14 +163,14 @@ class Forklift extends Model
                     ->orWhere('retro_horn', 'Bad')
                     ->orWhere('flasher_beacon', 'Bad');
             });
-            // ->orWhere(function ($query) {
-            //     $query->where('custom', 1)
-            //         ->whereIn('id', function ($subquery) {
-            //             $subquery->select('inspection_id')
-            //                 ->from('custom_inspection_questions')
-            //                 ->where('condition', 'Bad');
-            //         });
-            // });
+        // ->orWhere(function ($query) {
+        //     $query->where('custom', 1)
+        //         ->whereIn('id', function ($subquery) {
+        //             $subquery->select('inspection_id')
+        //                 ->from('custom_inspection_questions')
+        //                 ->where('condition', 'Bad');
+        //         });
+        // });
     }
 
     public function not_observed_inspections()
@@ -197,14 +194,14 @@ class Forklift extends Model
                     ->where('retro_horn', 'Good')
                     ->where('flasher_beacon', 'Good');
             });
-            // ->orWhere(function ($query) {
-            //     $query->where('custom', 1)
-            //         ->whereIn('id', function ($subquery) {
-            //             $subquery->select('inspection_id')
-            //                 ->from('custom_inspection_questions')
-            //                 ->where('condition', 'Good');
-            //         });
-            // });
+        // ->orWhere(function ($query) {
+        //     $query->where('custom', 1)
+        //         ->whereIn('id', function ($subquery) {
+        //             $subquery->select('inspection_id')
+        //                 ->from('custom_inspection_questions')
+        //                 ->where('condition', 'Good');
+        //         });
+        // });
     }
     public function preventive()
     {
@@ -245,5 +242,29 @@ class Forklift extends Model
             ->where('maintenance_at', '>=', now())
             ->latest('maintenance_at')
             ->limit(1);
+    }
+
+    public function next_preventive()
+    {
+        return $this->hasOne(Maintenance::class, 'forklift_id')
+        ->where('preventive', 1)
+        ->where('status', 0)
+        ->where('type', 'Time')
+        ->where(function ($query) {
+            $query->where('maintenance_at', '>=', now())
+                ->orWhere(function ($query) {
+                    $query->where('maintenance_at', '<', now())
+                        ->whereNotExists(function ($query) {
+                            $query->select(DB::raw(1))
+                                ->from('maintenances')
+                                ->whereColumn('forklift_id', '=', 'maintenances.forklift_id')
+                                ->where('maintenance_at', '>', now())
+                                ->where('preventive', 1);
+                        });
+                });
+        })
+        ->orderBy('maintenance_at', 'asc')
+        ->orderBy('id', 'desc')
+        ->limit(1);
     }
 }

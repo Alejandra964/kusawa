@@ -685,11 +685,7 @@
                                             <td>{{ $value->forklift->operator_names != '' ? $value->forklift->operator_names : 'Not Assigned' }}
                                             </td>
                                             <td>
-                                                @if ($value->position != null)
-                                                    {{ $value->position->address != null ? $value->position->address : '-' }}
-                                                @else
-                                                    -
-                                                @endif
+                                                {{ $value->forklift->warehouse != null ? $value->forklift->warehouse->name : '-' }}
                                             </td>
                                             <td>
                                                 @if ($value->position != null)
