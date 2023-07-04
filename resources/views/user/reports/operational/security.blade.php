@@ -64,7 +64,6 @@
                             <a class="dropdown-item" href="{{ url('operational/maintainence') }}">
                                 {{ __('messages.maintainance') }}</a>
                             <a class="dropdown-item" href="{{ url('operational/productivity') }}">{{ __('messages.productivity') }}</a>
-                            {{-- <div class="dropdown-divider"></div> --}}
                             <a class="dropdown-item active"
                                 href="{{ url('operational/security') }}">{{ __('messages.security') }}</a>
                         </div>
@@ -102,16 +101,12 @@
         <!--begin::Topbar-->
         <div class="nav col-md-3 align-items-center">
             <!-- Right navbar links -->
-            {{-- <ul class="navbar-nav ml-auto">
-              <!-- Navbar Search -->
-              <li class="nav-item"> --}}
                 <div class="pagination-links text-center">
                     <span>
                         {{ __('messages.showing_entries', ['from' => $forklift->firstItem(), 'to' => $forklift->lastItem(), 'total' => $forklift->total()]) }}
 
                     </span>
                     <ul class="pagination justify-content-center mt-3">
-                        {{-- Previous Page Link --}}
                         @if ($forklift->onFirstPage())
                             <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.previous')">
                                 <span class="page-link" aria-hidden="true">&lsaquo;</span>
@@ -123,7 +118,6 @@
                             </li>
                         @endif
     
-                        {{-- Pagination Elements --}}
                         @foreach ($forklift->getUrlRange(1, $forklift->lastPage()) as $page => $url)
                             @if ($page == $forklift->currentPage())
                                 <li class="page-item active" aria-current="page"><span
@@ -134,7 +128,6 @@
                             @endif
                         @endforeach
     
-                        {{-- Next Page Link --}}
                         @if ($forklift->hasMorePages())
                             <li class="page-item">
                                 <a class="page-link" href="{{ $forklift->nextPageUrl() }}" rel="next"
@@ -151,9 +144,6 @@
                     </span>
                 </div>
 
-
-            {{-- </li>
-          </ul> --}}
 
         </div>
         <!--end::Topbar-->
@@ -317,16 +307,12 @@
             </div>
             <div class="col-lg-8 mb-5">
                 <div class="card">
-                    {{-- <div class="card-header">
-                  <h4 class="card-title">Always responsive</h4>
-                </div> --}}
                     <div class="card-content">
                         <!-- table responsive -->
                         <div class="table-responsive scroll-inner">
                             <table id="forklift_table" class="table mb-0">
                                 <thead>
                                     <tr>
-                                        {{-- <th class="th-lg" scope="col">#</th> --}}
                                         <th class="th-lg" scope="col">
                                             <div><svg width="46" height="32" viewBox="0 0 46 32"
                                                     fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -738,11 +724,7 @@
                                             <td>{{ $value->forklift->operator_names != '' ? $value->forklift->operator_names : 'Not Assigned' }}
                                             </td>
                                             <td>
-                                                @if ($value->position != null)
-                                                    {{ $value->position->address != null ? $value->position->address : '-' }}
-                                                @else
-                                                    -
-                                                @endif
+                                                {{ $value->forklift->warehouse != null ? $value->forklift->warehouse->name : '-' }}
                                             </td>
                                             <td>
                                                 @if ($value->position != null)
@@ -1042,6 +1024,7 @@ var leaflet = L.map('map', {
         updateRestriction(0);
     });
 
+    
     function updateRestriction(status) {
         $.ajax({
             type: "GET",

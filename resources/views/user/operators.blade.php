@@ -281,6 +281,15 @@
                             {{-- <input type="text" name="address" class="form-control form-control-solid" required placeholder="Entere address" /> --}}
                             <textarea name="address" class="form-control form-control-solid" required placeholder="Enter Address">{{ old('address') }}</textarea>
                         </div>
+                        <div class="form-group">
+                            <label>{{ __('messages.assign_warehouse') }}:</label>
+                            <select class="form-control form-control-solid" name="warehouse_id">
+                                <option hidden value="" >--Select Warehouse--</option>
+                                @foreach ($warehouses as $key => $value)
+                                    <option value="{{ $value->id }}">{{ $value->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
                         <div class="form-group row">
                             <label class="col-xl-3 col-lg-3 col-form-label">{!! __('messages.image') !!}</label>
                             <div class="col-lg-9 col-xl-6">
@@ -313,40 +322,64 @@
                                 <span class="form-text text-muted">{{ __('messages.allowed_file') }}</span>
                             </div>
                         </div>
-                        <div class="col-lg-9 col-xl-6">
-                            <label class="col-xl-3 col-lg-3 col-form-label"> ID
+                        <div class="col-lg-12 col-xl-12">
+                            <label class="col-xl-6 col-lg-6 col-form-label">  {!! __("messages.id") !!}
                             </label>
-                            <input class="form-control" type="file" style="height: auto;" name="id_card">
+                            {{-- <input class="form-control" type="file" style="height: auto;" name="id_card"> --}}
+                            <label class="custom-file-upload"
+                                style="border: 1px solid #ccc; padding: 6px 12px; cursor: pointer;">
+                                <input class="form-control" type="file" name="id_card"
+                                    style="display: none;" onchange="updateFileName(this, 'id');">
+                                <span id="file-name-id"
+                                    style="display: inline-block;">{{ __('messages.no_file_chosen') }}</span>
+                                <span style="display: none;">{{ __('messages.choose_file') }}</span>
+                            </label>
 
                         </div>
                         <div class="form-group">
-                            <label>ID Expiry:</label>
-                            <input type="date" name="id_expiry" class="form-control form-control-solid"
+                            <label>{{ __("messages.expiry") }}:</label>
+                            <input type="date" name="id_expiry" id="id_expiry_create" class="form-control form-control-solid"
                                 value="{{ old('id_expiry') }}" />
                         </div>
 
-                        <div class="col-lg-9 col-xl-6">
-                            <label class="col-xl-3 col-lg-3 col-form-label"> License
+                        <div class="col-lg-12 col-xl-12">
+                            <label class="col-xl-6 col-lg-6 col-form-label"> {!! __("messages.driving_license") !!}
                             </label>
-                            <input class="form-control" type="file" style="height: auto;" name="license_image">
+                            {{-- <input class="form-control" type="file" style="height: auto;" name="license_image"> --}}
+                            <label class="custom-file-upload"
+                                style="border: 1px solid #ccc; padding: 6px 12px; cursor: pointer;">
+                                <input class="form-control" type="file" name="license_image"
+                                    style="display: none;" onchange="updateFileName(this, 'license');">
+                                <span id="file-name-license"
+                                    style="display: inline-block;">{{ __('messages.no_file_chosen') }}</span>
+                                <span style="display: none;">{{ __('messages.choose_file') }}</span>
+                            </label>
 
                         </div>
                         <div class="form-group">
-                            <label>License Expiry:</label>
-                            <input type="date" name="license_expiry" class="form-control form-control-solid"
+                            <label>{{ __("messages.expiry") }}:</label>
+                            <input type="date" name="license_expiry" id="license_expiry_create" class="form-control form-control-solid"
                                 value="{{ old('license_expiry') }}" />
                         </div>
 
-                        <div class="col-lg-9 col-xl-6">
-                            <label class="col-xl-3 col-lg-3 col-form-label"> Training Certificate
+                        <div class="col-lg-12 col-xl-12">
+                            <label class="col-xl-6 col-lg-6 col-form-label"> {!! __("messages.training_certificate") !!}
                             </label>
-                            <input class="form-control" type="file" style="height: auto;" name="id_card">
+                            {{-- <input class="form-control" type="file" style="height: auto;" name="id_card"> --}}
+                            <label class="custom-file-upload"
+                                style="border: 1px solid #ccc; padding: 6px 12px; cursor: pointer;">
+                                <input class="form-control" type="file" name="training_image"
+                                    style="display: none;" onchange="updateFileName(this, 'training');">
+                                <span id="file-name-training"
+                                    style="display: inline-block;">{{ __('messages.no_file_chosen') }}</span>
+                                <span style="display: none;">{{ __('messages.choose_file') }}</span>
+                            </label>
 
                         </div>
                         <br>
                         <div class="form-group">
-                            <label>Training Certificate Expiry:</label>
-                            <input type="date" name="training_expiry" class="form-control form-control-solid"
+                            <label> {{ __("messages.expiry") }}:</label>
+                            <input type="date" name="training_expiry" id="training_expiry_create" class="form-control form-control-solid"
                                 value="{{ old('training_expiry') }}" />
                         </div>
 
@@ -395,12 +428,12 @@
                                 class="form-control form-control-solid" value="{{ old('ibutton_key') }}" required />
                         </div>
                         <div class="form-group">
-                            <label>{{ __('messages.driving_license') }}:</label>
+                            <label>{!! __('messages.driving_license') !!}:</label>
                             <input type="text" name="license" id="license"
                                 class="form-control form-control-solid" required value="{{ old('license') }}" />
                         </div>
                         <div class="form-group">
-                            <label>{{ __('messages.training_certificate') }}:</label>
+                            <label>{!! __('messages.training_certificate') !!}:</label>
                             <input type="text" name="training_certificate" id="training_certificate"
                                 class="form-control form-control-solid" value="{{ old('training_certificate') }}"
                                 required />
@@ -427,8 +460,17 @@
                             <label>{{ __('messages.address') }}:</label>
                             <textarea name="address" id="address" class="form-control form-control-solid" required placeholder="Loading..."></textarea>
                         </div>
+                        <div class="form-group">
+                            <label>{{ __('messages.assign_warehouse') }}:</label>
+                            <select class="form-control form-control-solid" name="warehouse_id" id="warehouse_edit">
+                                <option hidden value="" >--{{ "messages.assign_warehouse" }}--</option>
+                                @foreach ($warehouses as $key => $value)
+                                    <option value="{{ $value->id }}">{{ $value->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
                         <div class="col-lg-9 col-xl-6">
-                            <label class="col-xl-3 col-lg-3 col-form-label"> Image</label>
+                            <label class="col-xl-3 col-lg-3 col-form-label"></label>
                             <div class="image-input image-input-outline logo" id="kt_profile_avatar1"
                                 style="background-image: url({{ asset(auth::user()->image) }})">
                                 <div class="image-input-wrapper"
@@ -448,48 +490,73 @@
                         </div>
 
                         <br><br>
-                        <div class="col-lg-9 col-xl-6">
-                            <label class="col-xl-3 col-lg-3 col-form-label"> Training
+                        <div class="col-lg-12 col-xl-12">
+                            <label class="col-xl-6 col-lg-6 col-form-label"> {!! __("messages.id") !!}
                             </label>
-                            <input class="form-control" type="file" style="height: auto;" name="id_card">
+                            {{-- <input class="form-control" type="file" style="height: auto;" name="id_card"> --}}
+                            <label class="custom-file-upload"
+                                style="border: 1px solid #ccc; padding: 6px 12px; cursor: pointer;">
+                                <input class="form-control" type="file" name="id_card"
+                                    style="display: none;" onchange="updateFileName(this, 'id-edit');">
+                                <span id="file-name-id-edit"
+                                    style="display: inline-block;">{{ __('messages.no_file_chosen') }}</span>
+                                <span style="display: none;">{{ __('messages.choose_file') }}</span>
+                            </label>
 
                         </div>
                         <br>
 
                         <div class="form-group">
-                            <label>ID Expiry:</label>
+                            <label>{{ __("messages.expiry") }}:</label>
                             <input type="date" name="id_expiry" id="id_expiry"
                                 class="form-control form-control-solid" />
                         </div>
                         <br><br>
 
-                        <div class="col-lg-9 col-xl-6">
-                            <label class="col-xl-3 col-lg-3 col-form-label"> License
+                        <div class="col-lg-12 col-xl-12">
+                            <label class="col-xl-6 col-lg-6 col-form-label"> {!! __("messages.driving_license") !!}
                             </label>
-                            <input class="form-control" type="file" style="height: auto;" name="license_image">
+                            {{-- <input class="form-control" type="file" style="height: auto;" name="license_image"> --}}
+                            <label class="custom-file-upload"
+                                style="border: 1px solid #ccc; padding: 6px 12px; cursor: pointer;">
+                                <input class="form-control" type="file" name="license_image"
+                                    style="display: none;" onchange="updateFileName(this, 'license-edit');">
+                                <span id="file-name-license-edit"
+                                    style="display: inline-block;">{{ __('messages.no_file_chosen') }}</span>
+                                <span style="display: none;">{{ __('messages.choose_file') }}</span>
+                            </label>
 
                         </div>
                         <br>
                         <div class="form-group">
-                            <label>License Expiry:</label>
+                            <label>{{ __("messages.expiry") }}:</label>
                             <input type="date" name="license_expiry" id="license_expiry"
                                 class="form-control form-control-solid" />
                         </div>
                         <br><br>
-                        <div class="col-lg-9 col-xl-6">
-                            <label class="col-xl-3 col-lg-3 col-form-label"> Training
+                        <div class="col-lg-12 col-xl-12">
+                            <label class="col-xl-6 col-lg-6 col-form-label"> {!! __("messages.training_certificate") !!}
                             </label>
-                            <input class="form-control" type="file" style="height: auto;" name="training_image">
+                            {{-- <input class="form-control" type="file" style="height: auto;" name="training_image"> --}}
+                            <label class="custom-file-upload"
+                                style="border: 1px solid #ccc; padding: 6px 12px; cursor: pointer;">
+                                <input class="form-control" type="file" name="training_image"
+                                    style="display: none;" onchange="updateFileName(this, 'training-edit');">
+                                <span id="file-name-training-edit"
+                                    style="display: inline-block;">{{ __('messages.no_file_chosen') }}</span>
+                                <span style="display: none;">{{ __('messages.choose_file') }}</span>
+                            </label>
+
 
                         </div>
                         <span class="form-text text-muted">{{ __('messages.allowed_file') }}</span>
+                        <div class="form-group">
+                            <label>{{ __("messages.expiry") }}:</label>
+                            <input type="date" name="training_expiry" id="training_expiry"
+                                class="form-control form-control-solid" />
+                        </div>
                     </div>
                     <br>
-                    <div class="form-group">
-                        <label>Training Expiry:</label>
-                        <input type="date" name="training_expiry" id="training_expiry"
-                            class="form-control form-control-solid" />
-                    </div>
 
 
 
@@ -566,8 +633,64 @@
 @include('user.include.footer')
 
 <script src="{{ asset('/assets/plugins/custom/datatables/datatables.bundle.js?v=7.0.5') }}"></script>
+
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
 <script>
     "use strict";
+
+    flatpickr('#id_expiry', {
+        disableMobile: true, // Disable mobile input to prevent the native date picker from showing
+        allowInput: false, // Disable manual input
+        dateFormat: 'd-m-Y',
+        // Add any additional configuration options for flatpickr as needed
+    });
+    flatpickr('#id_expiry_create', {
+        disableMobile: true, // Disable mobile input to prevent the native date picker from showing
+        allowInput: false, // Disable manual input
+        dateFormat: 'd-m-Y',
+        // Add any additional configuration options for flatpickr as needed
+    });
+
+    flatpickr('#license_expiry', {
+        disableMobile: true, // Disable mobile input to prevent the native date picker from showing
+        allowInput: false, // Disable manual input
+        dateFormat: 'd-m-Y',
+        // Add any additional configuration options for flatpickr as needed
+    });
+
+    flatpickr('#license_expiry_create', {
+        disableMobile: true, // Disable mobile input to prevent the native date picker from showing
+        allowInput: false, // Disable manual input
+        dateFormat: 'd-m-Y',
+        // Add any additional configuration options for flatpickr as needed
+    });
+
+    flatpickr('#training_expiry', {
+        disableMobile: true, // Disable mobile input to prevent the native date picker from showing
+        allowInput: false, // Disable manual input
+        dateFormat: 'd-m-Y',
+        // Add any additional configuration options for flatpickr as needed
+    });
+
+    flatpickr('#training_expiry_create', {
+        disableMobile: true, // Disable mobile input to prevent the native date picker from showing
+        allowInput: false, // Disable manual input
+        dateFormat: 'd-m-Y',
+        // Add any additional configuration options for flatpickr as needed
+    });
+
+    function updateFileName(input, identifier) {
+        const fileNameSpan = document.getElementById('file-name-' + identifier);
+
+        if (input.files.length > 0) {
+            fileNameSpan.textContent = input.files[0].name;
+        } else {
+            fileNameSpan.textContent = '{{ __('messages.no_file_chosen') }}';
+        }
+    }
 
     $("#change_password_button").on('click', function() {
         let password = $("#password").val()
@@ -655,6 +778,7 @@
                 $("#userEditModal").modal('show');
             },
             success: function(data) {
+                console.log(data);
                 $("#user_id").val(data.id)
                 $("#name").val(data.name)
                 $("#ibutton_key").val(data.ibutton_key)
@@ -666,6 +790,9 @@
                 $("#userType").val(data.type)
                 $("#phone").val(data.phone)
                 $("textarea#address").val(data.address)
+                if(data.warehouse_id != null){
+                    $("#warehouse_edit").val(data.warehouse_id)
+                }
                 $(".logo").css('background-image', 'url(' + '/assets/media/user-profile-images' +
                     '/' + data.image + ')');
 
@@ -742,12 +869,19 @@
 
             }, {
                 data: 'training_certificate',
-                title: '{{ __('messages.training') }}&nbsp{{ __('messages.certificate') }}'
+                title: '{!! __('messages.training_certificate') !!}'
 
             }, {
                 data: 'date_of_joining',
-                title: '{!! __('messages.joining_date') !!}'
-
+                title: '{!! __('messages.joining_date') !!}',
+                render: function(data, type, row) {
+                    if(data != null){
+                        let date = data.split(' ')[0]
+                        let html =  date.split('-')[2] + "/" + date.split('-')[1] + "/" + date.split('-')[0];
+                        return html
+                    }
+                    return "-"
+                }
             }, {
                 data: 'phone',
                 title: '{!! __('messages.phone') !!}'
@@ -755,8 +889,17 @@
                 data: 'address',
                 title: '{{ __('messages.address') }}'
             }, {
+                data: 'warehouse',
+                title: '{!! __('messages.warehouse') !!}',
+                render:function(data,type,row){
+                    if(data != null){
+                        return data.name
+                    }
+                    return '-'
+                }
+            }, {
                 data: 'id_card',
-                title: 'ID&nbsp;Document',
+                title: '{!! __('messages.id') !!}',
                 render: function(data, type, row) {
                     if (data != null) {
                         let url = "{{ asset('assets/media/user-profile-images') }}" +
@@ -765,8 +908,8 @@
                         let html = "<a class='btn btn-primary' href='" + url +
                             "' download target='_blank'>{{ __('messages.download') }}</a>"
                         if (row.id_expiry != null) {
-                            html += "<br><br>{{ __('messages.expiry') }}: " + new Date(row.id_expiry)
-                                .toISOString().split('T')[0];
+                            let date = row.id_expiry.split(' ')[0];
+                            html += "<br><br>{{ __('messages.expiry') }}: " + date.split('-')[2] + "/" + date.split('-')[1] + "/" + date.split('-')[0];
                         }
                         return html
                     }
@@ -774,7 +917,7 @@
                 }
             }, {
                 data: 'license_image',
-                title: 'License&nbsp;Document',
+                title: '{!! __('messages.driving_license') !!}',
                 render: function(data, type, row) {
                     if (data != null) {
                         let url = "{{ asset('assets/media/user-profile-images') }}" +
@@ -783,8 +926,8 @@
                         let html = "<a class='btn btn-primary' href='" + url +
                             "' download target='_blank'>{{ __('messages.download') }}</a>"
                         if (row.license_expiry != null) {
-                            html += "<br><br>{{ __('messages.expiry') }}: " + new Date(row.license_expiry)
-                                .toISOString().split('T')[0];
+                            let date = row.license_expiry.split(' ')[0];
+                            html += "<br><br>{{ __('messages.expiry') }}: " + date.split('-')[2] + "/" + date.split('-')[1] + "/" + date.split('-')[0];
                         }
                         return html
                     }
@@ -792,7 +935,7 @@
                 }
             }, {
                 data: 'training_image',
-                title: 'Training&nbsp;Certificate&nbsp;Document',
+                title: '{!! __('messages.training_certificate') !!}',
                 render: function(data, type, row) {
                     if (data != null) {
                         let url = "{{ asset('assets/media/user-profile-images') }}" +
@@ -801,8 +944,8 @@
                         let html = "<a class='btn btn-primary' href='" + url +
                             "' download target='_blank'>{{ __('messages.download') }}</a>"
                         if (row.training_expiry != null) {
-                            html += "<br><br>{{ __('messages.expiry') }}: " + new Date(row.training_expiry)
-                                .toISOString().split('T')[0];
+                            let date = row.training_expiry.split(' ')[0];
+                            html += "<br><br>{{ __('messages.expiry') }}: " + date.split('-')[2] + "/" + date.split('-')[1] + "/" + date.split('-')[0];
                         }
                         return html
                     }

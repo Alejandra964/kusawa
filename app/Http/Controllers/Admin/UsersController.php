@@ -54,7 +54,7 @@ class UsersController extends Controller
     public function operators(Request $request)
     {
         if ($request->ajax()) {
-            $users = User::where('type', 'Forklift Operator')->with('company')->get();
+            $users = User::where('type', 'Forklift Operator')->with('company','warehouse')->get();
             return DataTables::of($users)->editColumn('image', function ($img) {
                 $path = URL::asset('assets/media/user-profile-images/' . $img->image);
                 return "<img src='" . $path . "' height='120' width='120'>";
@@ -68,7 +68,6 @@ class UsersController extends Controller
     public function profile(Request $request)
     {
         if (count($request->all())) {
-
             $user = User::find(Auth::id());
             if (request()->hasFile('profile_avatar')) {
                 $image = time().''.rand(10,10000).'.'.$request->file('profile_avatar')->getClientOriginalExtension();
@@ -146,6 +145,8 @@ class UsersController extends Controller
             $user->training_certificate = $request->training_certificate;
             $user->date_of_joining = $request->date_of_joining;
             $user->type = "Forklift Operator";
+            $user->company_id = $request->company_id;
+            $user->warehouse_id = $request->warehouse_id;
 
 
             if ($request->file('profile_avatar')) {
@@ -159,7 +160,7 @@ class UsersController extends Controller
                 $image = time() . '' . rand(10, 10000) . '.' . $request->file('license_image')->getClientOriginalExtension();
                 $request->license_image->move(public_path('assets/media/user-profile-images'), $image);
                 $user->license_uploaded_at = Carbon::now();
-                $user->license_expiry = $request->license_expiry;
+                $user->license_expiry = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->license_expiry)));
                 $user->license_renew = Carbon::now();
                 $user->license_image = $image;
             }
@@ -169,7 +170,7 @@ class UsersController extends Controller
                 $user->id_uploaded_at = Carbon::now();
                 $user->id_card = $image;
                 $user->id_renew = Carbon::now();
-                $user->id_expiry = $request->id_expiry;
+                $user->id_expiry = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->id_expiry)));
             }
             if ($request->file('training_image')) {
                 $image = time() . '' . rand(10, 10000) . '.' . $request->file('training_image')->getClientOriginalExtension();
@@ -177,10 +178,9 @@ class UsersController extends Controller
                 $user->training_uploaded_at = Carbon::now();
                 $user->training_renew = Carbon::now();
                 $user->training_image  = $image;
-                $user->training_expiry = $request->training_expiry;
+                $user->training_expiry = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->training_expiry)));
             }
 
-            $user->company_id = $request->company_id;
             if ($user->save()) {
                 return redirect()->back()->with('success', 'User created successfully.');
             }
@@ -190,6 +190,7 @@ class UsersController extends Controller
 
     public function updateOperator(Request $request)
     {
+        // dd($request->all());
         $user = User::where('email', $request->email)->where('id', '!=', $request->user_id)->first();
         if (isset($user->id)) {
             return redirect()->back()->with('error', 'Email already exists.');
@@ -206,6 +207,7 @@ class UsersController extends Controller
         $user->date_of_joining = $request->date_of_joining;
         $user->type = "Forklift Operator";
         $user->company_id = $request->company_id;
+        $user->warehouse_id = $request->warehouse_id;
 
         
         
@@ -228,7 +230,7 @@ class UsersController extends Controller
             $image = time() . '' . rand(10, 10000) . '.' . $request->file('license_image')->getClientOriginalExtension();
             $request->license_image->move(public_path('assets/media/user-profile-images'), $image);
             $user->license_image = $image;
-            $user->license_expiry = $request->license_expiry;
+            $user->license_expiry = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->license_expiry)));
 
             if ($user->license_uploaded_at == null) {
                 $user->license_uploaded_at = Carbon::now();
@@ -239,6 +241,8 @@ class UsersController extends Controller
             $request->id_card->move(public_path('assets/media/user-profile-images'), $image);
             $user->id_card = $image;
             $user->id_expiry = $request->id_expiry;
+            $user->id_expiry = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->id_expiry)));
+
 
             if ($user->id_uploaded_at == null) {
                 $user->id_uploaded_at = Carbon::now();
@@ -248,7 +252,7 @@ class UsersController extends Controller
             $image = time() . '' . rand(10, 10000) . '.' . $request->file('training_image')->getClientOriginalExtension();
             $request->training_image->move(public_path('assets/media/user-profile-images'), $image);
             $user->training_image  = $image;
-            $user->training_expiry = $request->training_expiry;
+            $user->training_expiry = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->training_expiry)));
 
             if ($user->training_uploaded_at == null) {
                 $user->training_uploaded_at = Carbon::now();

@@ -210,6 +210,61 @@
                                 @endforeach
                             </select>
                         </div>
+
+                        <div class="form-group">
+                            <label>B-SISA:</label>
+                            <input type="Text" name="b_sisa" id="b_sisa"
+                                class="form-control form-control-solid" required />
+                        </div>
+                        <div class="form-group">
+                            <label>DUI (Declaración Única de Importación):</label>
+                            <input type="Text" name="dui" id="dui"
+                                class="form-control form-control-solid" required />
+                        </div>
+                        <div class="form-group">
+                            <label>FRM (Formulario de Registro de Maquinaria):</label>
+                            <input type="Text" name="frm" id="frm"
+                                class="form-control form-control-solid" required />
+                        </div>
+                        <div class="form-group row">
+                            <label
+                                class="col-xl-3 col-lg-3 col-form-label">{!! __('messages.gas_certificate') !!}</label>
+                            {{-- <input class="form-control" type="file" name="gas_certificate"> --}}
+                            <label class="custom-file-upload"
+                                style="border: 1px solid #ccc; padding: 6px 12px; cursor: pointer;    margin-left: 50px;">
+                                <input class="form-control" type="file" name="gas_certificate"
+                                    style="display: none;" onchange="updateFileName(this, 'gas-certificate');">
+                                <span id="file-name-gas-certificate"
+                                    style="display: inline-block;">{{ __('messages.no_file_chosen') }}</span>
+                                <span style="display: none;">{{ __('messages.choose_file') }}</span>
+                            </label>
+
+
+                        </div>
+                        <div class="form-group">
+                            <label>{{ __('messages.expiry') }}:</label>
+                            <input type="date" name="gas_expiry" id="gas_expiry" readonly
+                                class="form-control form-control-solid" />
+                        </div>
+                        <div class="form-group row">
+                            <label
+                                class="col-xl-3 col-lg-3 col-form-label">{!! __('messages.ability_certificate') !!}</label>
+                            {{-- <input class="form-control" type="file" name="ability_certificate"> --}}
+                            <label class="custom-file-upload"
+                                style="border: 1px solid #ccc; padding: 6px 12px; cursor: pointer;">
+                                <input class="form-control" type="file" name="ability_certificate"
+                                    style="display: none;" onchange="updateFileName(this, 'ability-certificate');">
+                                <span id="file-name-ability-certificate"
+                                    style="display: inline-block;">{{ __('messages.no_file_chosen') }}</span>
+                                <span style="display: none;">{{ __('messages.choose_file') }}</span>
+                            </label>
+
+                        </div>
+                        <div class="form-group">
+                            <label>{{ __('messages.expiry') }}:</label>
+                            <input type="date" name="ability_expiry" id="ability_expiry" readonly
+                                class="form-control form-control-solid" />
+                        </div>
                     </div>
                     <div class="card-footer">
                         <button type="submit" class="btn btn-primary mr-2">{{ __('messages.update') }}</button>
@@ -241,10 +296,10 @@
                         <label> {{ __("messages.status") }}:</label>
                         <select class="form-control form-control-solid" id="status" required name="status">
                             {{-- <option value="0">Cancelled</option> --}}
-                            <option selected value="Available">{{ __("messages.available") }} </option>
+                            {{-- <option selected value="Available">{{ __("messages.available") }} </option> --}}
                             <option value="Maintenance">{{ __("messages.status_maintenance") }}</option>
                             <option value="Transit">{{ __("messages.transit") }}</option>
-                            <option value="Overdue">{{ __("messages.overdue") }}</option>
+                            {{-- <option value="Overdue">{{ __("messages.overdue") }}</option> --}}
                             <option value="Deposit">{{ __("messages.deposit") }}</option>
                         </select>
                     </div>
@@ -307,9 +362,36 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.16/js/bootstrap-multiselect.min.js">
 </script>
 
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 
 <script>
     "use strict";
+
+
+    function updateFileName(input, identifier) {
+        const fileNameSpan = document.getElementById('file-name-' + identifier);
+
+        if (input.files.length > 0) {
+            fileNameSpan.textContent = input.files[0].name;
+        } else {
+            fileNameSpan.textContent = '{{ __('messages.no_file_chosen') }}';
+        }
+    }
+
+    flatpickr('#gas_expiry', {
+        disableMobile: true, // Disable mobile input to prevent the native date picker from showing
+        allowInput: false, // Disable manual input
+        dateFormat: 'd/m/Y',
+        // Add any additional configuration options for flatpickr as needed
+    });
+
+    flatpickr('#ability_expiry', {
+        disableMobile: true, // Disable mobile input to prevent the native date picker from showing
+        allowInput: false, // Disable manual input
+        dateFormat: 'd/m/Y',
+        // Add any additional configuration options for flatpickr as needed
+    });
 
     var leaflet = L.map('map', {
         center: [-16.887074, -64.709964],
@@ -504,6 +586,10 @@
                 $("#make").val(data['forklift'].make)
                 $("#model").val(data['forklift'].model)
                 $("#city").val(data['forklift'].city)
+                $("#b_sisa").val(data['forklift'].b_sisa)
+                $("#dui").val(data['forklift'].dui)
+                $("#frm").val(data['forklift'].frm)
+                $("#company_id").val(data['forklift'].company_id)
 
                 if (data['device'] != null) {
                     $('#device_id').append('<option value="' + data['device'].id +
@@ -513,24 +599,25 @@
 
                 $("#device_id").val(data['forklift'].device_id)
                 $("#company_id").val(data['forklift'].company_id)
+                
+                if (data.forklift.gas_certificate_expiry != null) {
+                    let time = data.forklift.gas_certificate_expiry.split(' ')[0]
+                    $("#gas_expiry").val(time)
+                    console.log(time);
+
+                }
+                if (data.forklift.ability_certificate_expiry != null) {
+                    let time = data.forklift.ability_certificate_expiry.split(' ')[0]
+                    $("#ability_expiry").val(time)
+                    console.log(time);
+
+                }
 
                 options = '';
 
-
-                // if (data['availableOperators'].length == 0 && data['operator'] == undefined) {
-                //     options += '<option value=""> No Operator Available </option>';
-                // } else {
-                //     options += '<option value=""> ---Select Operator--- </option>';
-                // }
-                // for (var j = 0, len = data['availableOperators'].length; j < len; ++j) {
-                //     options += '<option value="' + data['availableOperators'][j]['id'] + '">' +
-                //         data['availableOperators'][j]['name'] +
-                //         '</option>';
-                // }
-
-
-                var selectedIdsArray = data['forklift'].operator_id.split(",");
-
+                var selectedIdsArray = [];
+                if(data['forklift'].operator_id != null)
+                    selectedIdsArray = data['forklift'].operator_id.split(",");
                 console.log(selectedIdsArray);
                 var selectElement = document.getElementById('operator_id');
                 var selectOptions = selectElement.options;
@@ -553,16 +640,6 @@
                         // }
                     }
                 }
-                // for (let i = 0; i < selectedIdsArray.length; i++) {
-                //     var inputValue = selectedIdsArray[i];
-                //     var inputElement = $("input[type='checkbox'][value='" + inputValue + "']")
-                //         .filter(
-                //             ":input");
-                //     inputElement.prop("checked", true);
-                //     inputElement.closest(".dropdown-item").addClass("active");
-                // }
-
-                // $("#operator_id").val(data['forklift'].operator_id)
                 $("#reg_no").val(data['forklift'].reg_no)
                 $("#reg_date").val(data['forklift'].reg_date)
             }
@@ -640,6 +717,10 @@
                     return meta.row + meta.settings._iDisplayStart + 1;
                 }
             }, {
+                data: 'reg_no',
+                title: '{!! __('messages.forklift_id') !!}'
+
+            }, {
                 data: 'make',
                 title: '{{ __('messages.make') }}',
                 render:function(data,type,row){
@@ -652,21 +733,7 @@
                 render:function(data,type,row){
                     return data.replace(/ /g, '\u00A0');
                 }
-            }, {
-                data: 'reg_date',
-                title: '{!! __('messages.reg_date') !!}'
-
-            }, {
-                data: 'device_id',
-                title: '{{ __('messages.devices') }}',
-                render: function(data, type, row) {
-                    if (row.device == null) {
-                        return "<span class=''>Not Assigned</span>"
-                    } else {
-                        return row.device.name
-                    }
-                }
-            }, {
+            },  {
                 data: 'warehouse_id',
                 title: '{!! __('messages.warehouse') !!}',
                 render: function(data, type, row) {
@@ -698,31 +765,6 @@
                     return "-"
                 }
             }, {
-                data: 'device_id',
-                title: '{{ __('messages.devices') }}',
-                render: function(data, type, row) {
-                    if (row.device == null) {
-                        return "<span class=''>Not Assigned</span>"
-                    } else {
-                        return row.device.name
-                    }
-                }
-            }, {
-                data: 'reg_no',
-                title: '{{ __('messages.registration') }}'
-
-            }, {
-                data: 'company_id',
-                title: '{{ __('messages.companies') }}',
-                render: function(data, type, row) {
-                    if (row.company == null) {
-                        return "<span class=''>Not Assigned</span>"
-                    } else {
-                        return row.company.name
-                    }
-                }
-
-            }, {
                 data: 'operator_names',
                 title: '{{ __('messages.operator') }}',
                 render: function(data, type, row) {
@@ -738,6 +780,63 @@
                         return html
                     }
                     return 'Not Assigned'
+                }
+
+            },{
+                data: 'b_sisa',
+                title: 'BSISA',
+            }, {
+                data: 'dui',
+                title: 'DUI',
+            }, {
+                data: 'frm',
+                title: 'FRM',
+            },{
+                data: 'gas_certificate',
+                title: '{!! __('messages.gas_certificate') !!}',
+                render: function(data, type, row) {
+                    if (data != null) {
+                        let url = "{{ asset('assets/media/forklift-document-images') }}" +
+                            "/" +
+                            data
+                        let html = "<a class='btn btn-primary' href='" + url +
+                            "' download target='_blank'>{{ __('messages.download') }}</a>"
+                        if (row.gas_certificate_expiry != null) {
+                            let date = row.gas_certificate_expiry.split(' ')[0];
+                            html += "<br><br>{{ __('messages.expiry') }}: " + date.split('-')[2] + "/" + date.split('-')[1] + "/" + date.split('-')[0];
+                        }
+                        return html
+                    }
+                    return "Not Found"
+                }
+
+            }, {
+
+                data: 'ability_certificate',
+                title: '{!! __('messages.ability_certificate') !!}',
+                render: function(data, type, row) {
+                    if (data != null) {
+                        let url = "{{ asset('assets/media/forklift-document-images') }}" +
+                            "/" +
+                            data
+                        let html = "<a class='btn btn-primary' href='" + url +
+                            "' download target='_blank'>{{ __('messages.download') }}</a>"
+                        if (row.ability_certificate_expiry != null) {
+                            let date = row.ability_certificate_expiry.split(' ')[0]
+                            html += "<br><br>{{ __('messages.expiry') }}: " + date.split('-')[2] + "/" + date.split('-')[1] + "/" + date.split('-')[0];;
+                        }
+                        return html
+                    }
+                    return "Not Found"
+                }
+
+            }, {
+                data: 'reg_date',
+                title: '{!! __('messages.reg_date') !!}',
+                render: function(data, type, row) {
+                    let date = data.split(' ')[0]
+                    let html =  date.split('-')[2] + "/" + date.split('-')[1] + "/" + date.split('-')[0];
+                    return html
                 }
 
             }, {

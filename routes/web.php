@@ -126,6 +126,7 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   //Reports
   Route::get('operational/control', [AdminReportsController::class, 'control']);
   Route::get('operational/maintainence', [AdminReportsController::class, 'maintenance']);
+  Route::post('get/maintenance/count', [AdminReportsController::class, 'maintenanceCount']);
   Route::get('operational/productivity', [AdminReportsController::class, 'productivity']);
   Route::get('operational/security', [AdminReportsController::class, 'security']);
   Route::post('/get/operator/checklists', [AdminReportsController::class, 'getChecklists']);
@@ -249,6 +250,7 @@ Route::group(['middleware' => ['userauth']], function () {
 
   Route::get('operational/control', [UserReportsController::class, 'control']);
   Route::get('operational/maintainence', [UserReportsController::class, 'maintenance']);
+  Route::post('get/maintenance/count', [UserReportsController::class, 'maintenanceCount']);
   Route::get('operational/productivity', [UserReportsController::class, 'productivity']);
   Route::get('operational/security', [UserReportsController::class, 'security']);
   Route::post('/get/operator/checklists', [UserReportsController::class, 'getChecklists']);

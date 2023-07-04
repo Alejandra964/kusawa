@@ -247,7 +247,7 @@
                                         </svg>
                                         <!--end::Svg Icon-->
                                     </span>
-                                    <span class="menu-text ">{{ __('messages.dashboard') }}</span>
+                                    <span class="menu-text ">{{ __('messages.home') }}</span>
                                 </a>
                             </li>
                             <li class="menu-section">

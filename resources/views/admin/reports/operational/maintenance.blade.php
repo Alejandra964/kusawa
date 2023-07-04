@@ -261,38 +261,47 @@
                         </div>
                         <div id="kt_card_widget_13_chart" class="row p-6">
                             <div class="col-lg-4 three-tabs spanflx p-0 ">
-                                <p class="fw-600">{{ __('messages.odometer') }}</p>
-                                <span class="text-muted justify-content-start">
-                                    <span id="odometer"> 0</span></span>
-                            </div>
-                            <div class="col-lg-4 three-tabs spanflx p-0 ">
-                                <p class="fw-600">{{ __('messages.hr_main') }}</p>
+                                <p class="fw-600">{{ __('messages.hr_prev_main') }}</p>
                                 <span class="text-muted justify-content-start">
                                     <span id="hrs_to_next_maintenance"> 0</span></span>
                             </div>
                             <div class="col-lg-4 three-tabs spanflx p-0 ">
-                                <p class="fw-600">{{ __('messages.scheduled_hrs') }}</p>
+                                <p class="fw-600">{{ __('messages.hr_corr_main') }}</p>
                                 <span class="text-muted justify-content-start">
                                     <span id="corrective_hours"> 0</span></span>
+                            </div>
+                            <div class="col-lg-4 three-tabs spanflx p-0 ">
+                                <p class="fw-600">{{ __('messages.observed_checklist') }}</p>
+                                <span class="text-muted justify-content-start">
+                                    <span id="checklists_forklift"> 0</span></span>
                             </div>
                         </div>
                         <hr>
                         <div id="kt_card_widget_13_chart" class="row p-6">
                             <div class="col-md-6 text-center" style="border-right: 3px solid #b7b6b6;">
-                                <div class="col-lg-12 three-tabs spanflx p-0 ">
-                                    <p class="fw-600">{{ __('messages.register_maintenance') }}</p>
-                                    <span class="text-muted justify-content-center">
-                                        <span id="preventive_maintenance"> 0</span></span>
-                                </div>
-                                <div class="col-lg-12 three-tabs spanflx p-0 ">
-                                    <p class="fw-600">{{ __('messages.update_odometer') }}</p>
-                                    <span class="text-muted justify-content-center">
-                                        <span id="odometer"> 0</span></span>
+                                <p class="fw-600">{{ __('messages.register_maintenance') }}</p>
+                                <div class="row">
+
+                                    <div class="col-lg-6 three-tabs spanflx p-0 ">
+                                        <p class="fw-600">{{ __('messages.no_corrective_maintenance') }}</p>
+                                        <span class="text-muted justify-content-center">
+                                            <span id="corective_maintenance"> 0</span></span>
+                                    </div>
+                                    <div class="col-lg-6 three-tabs spanflx p-0 ">
+                                        <p class="fw-600">{{ __('messages.no_preventive_maintenance') }}</p>
+                                        <span class="text-muted justify-content-center">
+                                            <span id="preventive_maintenance"> 0</span></span>
+                                    </div>
+                                    <div class="col-lg-12 three-tabs spanflx p-0 ">
+                                        <p class="fw-600">{{ __('messages.odometer') }}</p>
+                                        <span class="text-muted justify-content-center">
+                                            <span id="odometer"> 0</span></span>
+                                    </div>
                                 </div>
 
                             </div>
                             <div class="col-md-6">
-                                <div class="col-lg-12 three-tabs">
+                                {{-- <div class="col-lg-12 three-tabs">
                                     <button class="btn btn-success my-1"
                                         type="button">{{ __('messages.update_odometer') }}</button>
 
@@ -301,7 +310,9 @@
                                     <button class="btn btn-danger my-1"
                                         type="button">{{ __('messages.disable_cutting') }}</button>
 
-                                </div>
+                                </div> --}}
+                                <h5 style="text-align: center;">{{ __('messages.activate_cutting') }}</h5>
+                                <a style="margin-left: 40%;" title="" class="switch switch-lg" href="javascript:;" > <label> <input class="forklift-status" type="checkbox"   name="status" /> <span></span> </label> </a>
 
                             </div>
                         </div>
@@ -441,7 +452,7 @@
                                             </div>
                                         </th>
 
-                                        <th class="th-lg" scope="col">
+                                        {{-- <th class="th-lg" scope="col">
                                             <div>
                                                 <svg width="14" height="24" viewBox="0 0 14 24"
                                                     fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -470,7 +481,7 @@
 
                                                 <span>{{ __('messages.no_preventive_maintenance') }}</span>
                                             </div>
-                                        </th>
+                                        </th> --}}
                                         <th class="th-lg" scope="col">
                                             <div>
                                                 <svg width="30" height="30" viewBox="0 0 30 30"
@@ -496,7 +507,7 @@
                                                     </g>
                                                 </svg>
 
-                                                <span>{{ __('messages.commulative_hours') }}</span>
+                                                <span>{{ __('messages.hr_prev_main') }}</span>
                                             </div>
                                         </th>
                                         <th class="th-lg" scope="col">
@@ -527,7 +538,7 @@
                                                     </g>
                                                 </svg>
 
-                                                <span>{{ __('messages.remaining_hours') }}</span>
+                                                <span>{{ __('messages.hr_corr_main') }}</span>
                                             </div>
                                         </th>
                                         <th class="th-lg" scope="col">
@@ -730,7 +741,7 @@
                                                 <span>{{ __('messages.daily_inspection') }}</span>
                                             </div>
                                         </th>
-                                        <th class="th-lg" scope="col">
+                                        {{-- <th class="th-lg" scope="col">
                                             <div>
                                                 <svg width="19" height="27" viewBox="0 0 19 27"
                                                     fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -741,7 +752,7 @@
 
                                                 <span>{{ __('messages.checklists_comments') }}</span>
                                             </div>
-                                        </th>
+                                        </th> --}}
                                         <th class="th-lg" scope="col">
                                             <div>
                                                 <svg width="18" height="26" viewBox="0 0 18 26"
@@ -775,34 +786,23 @@
                                             style="cursor:pointer">
 
                                             <td>
-                                                @if ($value->position != null)
-                                                @if ($value->position->status == 'in_active')
-                                                    {{ __('messages.in_active') }}
-                                                    <div
-                                                        style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#8db1cc;">
-                                                    </div>
-                                                @elseif($value->position->status == 'stopped')
-                                                    {{ __('messages.stopped') }}
-                                                    <div
-                                                        style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#d70507;">
-                                                    </div>
-                                                @elseif($value->position->status == 'idle')
-                                                    {{ __('messages.idle') }}
-                                                    <div
-                                                        style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#8c6d73;">
-                                                    </div>
-                                                @elseif($value->position->status == 'moving')
-                                                    {{ __('messages.moving') }}
-                                                    <div
-                                                        style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#2d6e66;">
-                                                    </div>
-                                                @endif
-                                            @else
-                                                {{ __('messages.no_data') }}
-                                                <div
-                                                    style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:black;">
-                                                </div>
-                                            @endif
+                                                @if ($value->forklift->status == 'Available')
+                                                {{ __('messages.in_transit') }}
+                                                        <div style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#6b869b;"></div>
+                                                    @elseif($value->forklift->status == 'Maintenance')
+                                                        {{ __('messages.status_maintenance') }}
+                                                        <div style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#d70504;"></div>
+                                                    @elseif($value->forklift->status == 'Overdue')
+                                                        {{ __('messages.overdue') }}
+                                                        <div style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#bea19c;"></div>
+                                                    @elseif($value->forklift->status == 'Deposit')
+                                                        {{ __('messages.deposit') }}
+                                                        <div style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#8c6d73;"></div>
+                                                    @elseif($value->forklift->status == 'Transit')
+                                                        {{ __('messages.transit') }}
+                                                        <div style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#6f8e84;"></div>
+
+                                                    @endif
                                             </td>
                                             <td>{{ $value->forklift->reg_no }}</td>
                                             <td>
@@ -812,17 +812,43 @@
                                                     -
                                                 @endif
                                             </td>
-                                            <td>{{ $value->forklift->preventive_count }}</td>
-                                            <td>0</td>
-                                            <td id="{{ 'remaining-hours-' . $value->forklift->id }}" data-corrective="{{ $value->forklift->corrective_hours == null ? '-' :  now()->diffInHours($value->forklift->corrective_hours->maintenance_at) }}">
-                                                {{ $value->forklift->pending_maintenance == null ? '-' : now()->diffInHours($value->forklift->pending_maintenance->maintenance_at) }}
+                                            {{-- <td>{{ $value->forklift->preventive_count }}</td> --}}
+                                            @php
+                                                $preventive = '-';
+                                                $preventive_count = '0';
+                                                if($value->forklift->pending_maintenance != null){
+                                                    $preventive_count = now()->diffInHours($value->forklift->pending_maintenance->maintenance_at);
+                                                    if($value->forklift->pending_maintenance->maintenance_at < now()){
+                                                        $preventive = '<span class="badge badge-danger">- ' . $preventive_count . '</span>';
+                                                    }else{
+                                                        $preventive = '<span class=""> ' . $preventive_count . '</span>';
+                                                    }
+                                                }
+                                            @endphp
+                                            <td id="{{ 'remaining-hours-' . $value->forklift->id }}" data-preventive="{{ $preventive_count }}">
+                                                {!! $preventive !!}
+                                            </td>
+                                            @php
+                                                $corrective = '-';
+                                                $corrective_count = '0';
+                                                if($value->forklift->corrective_hours != null){
+                                                    $corrective_count = now()->diffInHours($value->forklift->corrective_hours->maintenance_at);
+                                                    if($value->forklift->corrective_hours->maintenance_at < now()){
+                                                        $corrective = '<span class="badge badge-danger">- ' . $corrective_count . '</span>';
+                                                    }else{
+                                                        $corrective = '<span class=""> ' . $corrective_count . '</span>';
+                                                    }
+                                                }
+                                            @endphp
+                                            <td id="{{ 'remaining-hours-corrective-' . $value->forklift->id }}" data-corrective="{{ $corrective_count }}">
+                                                {!! $corrective !!}
                                             </td>
                                             <td>{{ $value->temperature }}</td>
                                             <td>{{ $value->oil }}</td>
                                             <td>{{ $value->transmission }}</td>
-                                            <td>{{ $value->forklift->total_inspections_count }}</td>
-                                            <td>{{ $value->forklift->total_inspections_count - $value->forklift->observed_inspections_count }}
-                                            </td>
+                                            <td>{{ $value->forklift->daily_checklist != null ? __("messages.yes") : __("messages.no") }}</td>
+                                            {{-- <td>{{ $value->forklift->total_inspections_count - $value->forklift->observed_inspections_count }}
+                                            </td> --}}
                                             <td>{{ $value->forklift->observed_inspections_count }}</td>
                                             
                                         </tr>
@@ -1104,6 +1130,27 @@
             }
         });
 
+        $.ajax({
+            method: "POST",
+            url: "{{ url('/admin/get/maintenance/count') }}" ,
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            data: {
+                forklift_id:  $("#forklift_id").val(),
+                // type: type,
+                from: from,
+                to: to
+            },
+            success: function(response){
+                $("#preventive_maintenance").html(response.preventive);
+                $("#corrective_maintenance").html(response.corrective);
+            },
+            error: function() {
+                // Handle errors
+            }
+        });
+
     }
 
     function addTableRow(data) {
@@ -1170,6 +1217,7 @@
             diffInHrs = Math.floor(diffInMs / (1000 * 60 * 60));
         }
 
+        $("#forklift_id").val(data.forklift.id);
 
         $("#fork_serie").html(data.forklift.serie)
         $("#fork_loc").html(address)
@@ -1182,8 +1230,9 @@
         $("#fork_last_time").html(last_time)
         $("#fork_alarms").html(braking + accelerations);
         $("#contact").html(contact);
-        $("#hrs_to_next_maintenance").html($("#remaining-hours-" + data.forklift.id).html());
-        $("#corrective_hours").html($("#remaining-hours-" + data.forklift.id).attr('data-corrective'));
+        $("#checklists_forklift").html(data.forklift.observed_inspections_count);
+        $("#hrs_to_next_maintenance").html($("#remaining-hours-" + data.forklift.id).attr('data-preventive') + " hrs" );
+        $("#corrective_hours").html($("#remaining-hours-corrective-" + data.forklift.id).attr('data-corrective') + " hrs" );
         $(".info-table-header:first").trigger("click");
     });
 

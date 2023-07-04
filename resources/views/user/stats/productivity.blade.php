@@ -260,13 +260,6 @@
                 var value = fit.toFixed(0);
                 var minValue = 0;
                 var maxValue = data.length;
-                // drawSpeedMeter("fleet_utilization", value, minValue, maxValue, '#6F4E37');
-                // drawSpeedMeter("fleet_inactivity", value, minValue, maxValue, 'yellow');
-                // drawSpeedMeter("gross_utilization", value, minValue, maxValue, '#49b2fc');
-                // drawSpeedMeter("ignition_productivity", value, minValue, maxValue, 'blue');
-                // drawSpeedMeter("driving_productivity", value, minValue, maxValue, 'green');
-                // drawSpeedMeter("idling", value, minValue, maxValue, 'red');
-                // $(".progress").each(function() {
                 var progressData = [{
                         containerId: "progress_one",
                         headingId: "heading_one"
@@ -297,7 +290,6 @@
                     var $container = $("#" + data.containerId);
                     var $bar = $container.find(".bar");
                     var $val = $container.find("#" + data.headingId);
-                    // var perc = parseInt($val.text(), 10);
                     var perc = percentage
 
                     console.log();
@@ -311,8 +303,6 @@
                         step: function(p) {
                             $bar.css({
                                 transform: "rotate(" + (45 + p * 1.8) + "deg)",
-                                // 100% = 180°, so: ° = % * 1.8
-                                // 45 is to add the needed rotation to have the green borders at the bottom
                             });
                             $val.text(Math.round(p));
                         }
