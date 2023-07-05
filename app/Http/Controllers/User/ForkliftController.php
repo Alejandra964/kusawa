@@ -43,6 +43,8 @@ class ForkliftController extends Controller
                         ->pluck('name')
                         ->toArray();
                     $forklifts[$key]->operator_names = $operatorNames;
+                }else{
+                    $forklifts[$key]->operator_names = [];
                 }
             }
             return DataTables::of($forklifts)->editColumn('logo', function ($img) {
@@ -122,7 +124,11 @@ class ForkliftController extends Controller
 
         $oldOperatorIds = explode(',', $forklift->operator_id);
 
-        $newOperatorIds = $request->input('operator_id');
+        if($request->input('operator_id') != null){
+            $newOperatorIds = $request->input('operator_id');
+        }else{
+            $newOperatorIds = [];
+        }
         $removedOperatorIds = array_diff($oldOperatorIds, $newOperatorIds);
         $newlyAddedOperatorIds = array_diff($newOperatorIds, $oldOperatorIds);
 
@@ -155,7 +161,11 @@ class ForkliftController extends Controller
             $forklift->operator_id = null;
         }
         $forklift->warehouse_id = $request->warehouse_id;
-        $forklift->operator_id = implode(',', $newOperatorIds);
+        if(empty($newOperatorIds)){
+            $forklift->operator_id = null;
+        }else{
+            $forklift->operator_id = implode(',', $newOperatorIds);
+        }
         $forklift->b_sisa = $request->b_sisa;
         $forklift->dui = $request->dui;
         $forklift->frm = $request->frm;
@@ -168,8 +178,12 @@ class ForkliftController extends Controller
 
         // dd(strtotime(str_replace('/', '-', $request->gas_expiry)));
         // dd(date('Y-m-d H:i:s',strtotime($request->gas_expiry)));
-        $forklift->gas_certificate_expiry = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->gas_expiry)));
-        $forklift->ability_certificate_expiry = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->ability_expiry)));
+        if($request->gas_expiry != null){
+            $forklift->gas_certificate_expiry = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->gas_expiry)));
+        }
+        if($request->ability_expiry != null){
+            $forklift->ability_certificate_expiry = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->ability_expiry)));
+        }
        
         if ($request->file('gas_certificate')) {
             $image = time() . '' . rand(10, 10000) . '.' . $request->file('gas_certificate')->getClientOriginalExtension();
