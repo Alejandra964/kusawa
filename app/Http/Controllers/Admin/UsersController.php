@@ -160,6 +160,7 @@ class UsersController extends Controller
                 $image = time() . '' . rand(10, 10000) . '.' . $request->file('license_image')->getClientOriginalExtension();
                 $request->license_image->move(public_path('assets/media/user-profile-images'), $image);
                 $user->license_uploaded_at = Carbon::now();
+                if($request->license_expiry != null)
                 $user->license_expiry = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->license_expiry)));
                 $user->license_renew = Carbon::now();
                 $user->license_image = $image;
@@ -170,6 +171,7 @@ class UsersController extends Controller
                 $user->id_uploaded_at = Carbon::now();
                 $user->id_card = $image;
                 $user->id_renew = Carbon::now();
+                if($request->id_expiry != null)
                 $user->id_expiry = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->id_expiry)));
             }
             if ($request->file('training_image')) {
@@ -178,6 +180,7 @@ class UsersController extends Controller
                 $user->training_uploaded_at = Carbon::now();
                 $user->training_renew = Carbon::now();
                 $user->training_image  = $image;
+                if($request->training_expiry != null)
                 $user->training_expiry = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->training_expiry)));
             }
 
@@ -230,6 +233,7 @@ class UsersController extends Controller
             $image = time() . '' . rand(10, 10000) . '.' . $request->file('license_image')->getClientOriginalExtension();
             $request->license_image->move(public_path('assets/media/user-profile-images'), $image);
             $user->license_image = $image;
+            if($request->license_expiry != null)
             $user->license_expiry = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->license_expiry)));
 
             if ($user->license_uploaded_at == null) {
@@ -240,7 +244,7 @@ class UsersController extends Controller
             $image = time() . '' . rand(10, 10000) . '.' . $request->file('id_card')->getClientOriginalExtension();
             $request->id_card->move(public_path('assets/media/user-profile-images'), $image);
             $user->id_card = $image;
-            $user->id_expiry = $request->id_expiry;
+            if($request->id_expiry != null)
             $user->id_expiry = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->id_expiry)));
 
 
@@ -252,6 +256,7 @@ class UsersController extends Controller
             $image = time() . '' . rand(10, 10000) . '.' . $request->file('training_image')->getClientOriginalExtension();
             $request->training_image->move(public_path('assets/media/user-profile-images'), $image);
             $user->training_image  = $image;
+            if($request->training_expiry != null)
             $user->training_expiry = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->training_expiry)));
 
             if ($user->training_uploaded_at == null) {
