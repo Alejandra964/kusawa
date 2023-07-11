@@ -180,6 +180,7 @@ return [
     'impacts'=>'Impacts',
     'main_dashboard'=>'Main Dashboard ',
     'fleet_status'=>'Fleet Status',
+    'fleet'=>'Fleet',
     'use_of_fleet'=>'Use of the fleet during the shift',
     'idle'=>'Idle Time',
     
@@ -193,6 +194,8 @@ return [
     'vehicle'=>'Vehicles',
     'oil_reserved'=>'Oil Pressure Alarm',
     'transmission_alarm'=>'Transmission Alarm',
+    'transmission'=>'Transmission',
+
     'hard_braking'=>'Hard Braking',
     'excessive_acceleration'=>'Excessive Acceleration',
     'impact'=>'Impacts',
@@ -219,6 +222,7 @@ return [
     //user->reports
     'productivity'=>'Productivity', 
     'odometer'=>'Odometer',
+    'odometer_general_forklift'=>'Odometer Forklift with current General Maintenance',
     'hr_prev_main'=>'Hrs to next Preventive Maint.',
     'hr_corr_main'=>'Hrs to next Corrective Maint.',
     'march'=>'March',
@@ -226,7 +230,10 @@ return [
     'general_maintenance'=>'Maintenance General',
     'no_preventive_maintenance'=>'Preventive Maintenance',
     'no_corrective_maintenance'=>'Corrective Maintenance',
+    'corrective'=>'Corrective',
     'preventive_maintenance'=>'Preventive Maintenance',
+    'preventive'=>'Preventive',
+
     'register_maintenance'=>'Register Maintenance',
     'update_odometer'=>'Update Odometer',
     'activate_cutting'=>'Activate Cut Forklift',
@@ -234,12 +241,15 @@ return [
     'high_temperature'=>'High Temperature',
     'temperature'=>'Temperature',
     'Oil_pressure'=>'Oil Pressure',
+    'oil_pressure'=>'Oil Pressure',
+
     'transmission_oil'=>'Transmission Oil',
     'checklist'=>'GeoLiftCheck',
     'checklists_comments'=>'Checklists no comments',
     'observed_checklist'=>'Observed Checklist',
     'commulative_hours'=>'Commulative Hours',
     'remaining_hours'=>'Remaining Hours',
+    'accumulated_hours'=>'Accumulated Hours',
 
 
     
@@ -390,6 +400,9 @@ return [
     'distribution_of_checklists'  => 'Distribution of checklist observations', 
     'distribution_by_engine'  => 'Distribution by engine condition', 
     'hours_at_idle'  => 'Hours at Idle', 
+    'hours_remaining_for_preventive'  => 'Hours Remaining for Preventive Maintenance', 
+    'hours_remaining_for_general'  => 'Hours Remaining for General Maintenance', 
+
     'number_of_hours_at_idle'  => 'Number of hours at idle', 
     'accessive_accelerations'  => 'Accessive Accelerations', 
 
@@ -406,6 +419,8 @@ return [
     'checklist_remark'  => 'Checklist Remarks',
     'remark'  => 'Remarks', 
     'number_of_cases'  => 'Number of cases', 
+    'more_than_100'  => 'More than 1000', 
+
     'cases'  => 'Cases', 
     'transfer'  => 'Transfer', 
     'idling_operators'  => 'Idling in Operators', 
