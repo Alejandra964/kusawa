@@ -122,9 +122,11 @@ return [
     'id_operator'=>'ID Operator',
     'operator_identifier'=>'Operator Identifier',
     'training'=>'Training',
+    'forklift_handle_training'=>'Forklift Handling Training',
     'certificate'=>'Certificate',
     'joining_date'=>'Date&nbsp;of&nbsp;Joining',
     'identification_n'=>'Identification Number',
+    'identity_card'=>'Identity Card',
     'company_overiew'=>'Company Overiew',
     'total_forklifts'=>'Total Forklifts',
     'add_forklifts'=>'Add Forklifts',
@@ -408,6 +410,9 @@ return [
 
     'fleet_utilization'  => 'Fleet Utilization', 
     'fleet_inactivity'  => 'Inactivity in shift', 
+    'inactivity_fleet'  => 'Fleet Inactivity', 
+    'gross_fleet_utilization'  => 'Gross Fleet Utilization', 
+
     'ignition_in_shift'  => 'Ignition in shift', 
     'driving_in_shift'  => 'Driving in shift', 
     'activity_in_designated_area'  => 'Activity in designated area', 
