@@ -94,48 +94,46 @@
                 <div class="row">
                 <div class="mb-4 col-md-4" style="min-height: 400px;">
                     <div class="card h-md-100 p-1" dir="ltr">
+                        <div class="card-body row align-items-center" style="min-height:400px">
+                            <div class="mb-2">
+                                {{-- <h3>Operators</h3> --}}
+                                <div class=" row">
+                                    <div class="mb-2 col-md-6">
+                                        <p class="fs-4 bold-20">{{ __('messages.status_maintenance') }}</p>
+                                        <h2 class="p-5" style="color:#8db1cc" id="maintenance_count"> 0</h2>
 
-                    <div class="card-body row align-items-center" style="min-height:400px">
-                        <div class="mb-2">
-                            {{-- <h3>Operators</h3> --}}
-                            <div class=" row">
-                                <div class="mb-2 col-md-6">
-                                    <p class="fs-4 bold-20">{{ __('messages.status_maintenance') }}</p>
-                                    <h2 class="p-5" style="color:lightblue" id="maintenance_count"> 0</h2>
+                                    </div>
 
-                                </div>
+                                    <div class="mb-2 col-md-6">
+                                        <p class="fs-4 bold-20">% {{ __('messages.fleet') }}</p>
+                                        <h2 class="p-5 " style="color: #6b869b;" id="fleet_percentage"> 0%</h2>
+                                    </div>
+                                    <div class="mb-2 col-md-6">
+                                        <p class="fs-4 bold-20">{{ __('messages.preventive') }}</p>
+                                        <h2 class="p-5" style="color:#2d6e66" id="preventive_count"> 0</h2>
 
-                                <div class="mb-2 col-md-6">
-                                    <p class="fs-4 bold-20">% {{ __('messages.fleet') }}</p>
-                                    <h2 class="p-5 " style="    color: lightblue;" id="fleet_percentage"> 0%</h2>
-                                </div>
-                                <div class="mb-2 col-md-6">
-                                    <p class="fs-4 bold-20">{{ __('messages.preventive') }}</p>
-                                    <h2 class="p-5 text-success" id="preventive_count"> 0</h2>
+                                    </div>
+                                    <div class="mb-2 col-md-6">
+                                        <p class="fs-4 bold-20">{{ __('messages.corrective') }}</p>
+                                        <h2 class="p-5" style="color:#d70504" id="corrective_count"> 0</h2>
 
-                                </div>
-                                <div class="mb-2 col-md-6">
-                                    <p class="fs-4 bold-20">{{ __('messages.corrective') }}</p>
-                                    <h2 class="p-5 text-danger" id="corrective_count"> 0</h2>
+                                    </div>
 
                                 </div>
 
                             </div>
-
                         </div>
                     </div>
-                </div>
                 </div>
                 <div class="mb-4 col-md-4" style="min-height: 400px;">
                     <div class="card h-md-100 p-1" dir="ltr">
-
-                    <div class="card-body row align-items-center" style="min-height:400px">        
-                        <div class="mb-2">
-                            <h4 class="mb-2">{{ __('messages.hours_remaining_for_preventive') }}</h4>
-                            <canvas id="preventiveChart" height="250" width="250"></canvas>
+                        <div class="card-body row align-items-center" style="min-height:400px">        
+                            <div class="mb-2">
+                                <h4 class="mb-2">{{ __('messages.hours_remaining_for_preventive') }}</h4>
+                                <canvas id="preventiveChart" height="250" width="250"></canvas>
+                            </div>
                         </div>
                     </div>
-                </div>
                 </div>
                 <div class="mb-4 col-md-4" style="min-height: 400px;">
                     <div class="card h-md-100 p-1" dir="ltr">
@@ -157,17 +155,17 @@
                             <div class=" row">
                                 <div class="col-md-12">
                                     <p class="fs-4 bold-20"> {{ __('messages.temperature') }}</p>
-                                    <h2 class="p-2 text-danger" id="temperature_count"> 0</h2>
+                                    <h2 class="p-2 " style="color:#2d6e66" id="temperature_count"> 0</h2>
 
                                 </div>
 
                                 <div class="col-md-12">
                                     <p class="fs-4 bold-20">{{ __('messages.oil_pressure') }}</p>
-                                    <h2 class="p-2 " style="    color: orange;" id="oil_count"> 0</h2>
+                                    <h2 class="p-2 " style="color:#d7d29f" id="oil_count"> 0</h2>
                                 </div>
                                 <div class="col-md-12">
                                     <p class="fs-4 bold-20">{{ __('messages.transmission') }} </p>
-                                    <h2 class="p-2 " style="    color: violet;" id="transmission_count"> 0</h2>
+                                    <h2 class="p-2 " style="    color: #d70504;" id="transmission_count"> 0</h2>
 
                                 </div>
 

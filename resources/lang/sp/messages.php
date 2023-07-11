@@ -122,9 +122,11 @@ return [
     'operator_identifier'=>'Registro Identificador de Operador',
     'id_operator'=>'Identificador de Operador',
     'training'=>'Capacitación',
+    'forklift_handle_training'=>'Certificado Manejo Montacargas',
     'certificate'=>'Certificado',
     'joining_date'=>'Fecha&nbsp;de&nbsp;Registro&nbsp;del&nbsp;Operador',
     'identification_n'=>'Número de identificación',
+    'identity_card'=>'Carnet de Identidad',
     'company_overiew'=>'Resumen de la empresa',
     'total_forklifts'=>'Carretillas elevadoras totales',
     'add_forklifts'=>'Añadir carretillas elevadoras',
@@ -413,6 +415,9 @@ return [
 
     'fleet_utilization'  => 'Utilización de la Flota', 
     'fleet_inactivity'  => 'Inactividad en el Turno', 
+    'inactivity_fleet'  => 'Inactividad Flota', 
+    'gross_fleet_utilization'  => 'Utilización Bruta de la Flota', 
+
     'ignition_in_shift'  => 'Ignición en el Turno', 
     'driving_in_shift'  => 'Marcha en el Turno', 
     'activity_in_designated_area'  => 'Actividad en Área Asignada', 
