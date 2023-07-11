@@ -16,6 +16,7 @@ return [
     'working'=>'Working',
     'status_idling'=>'Idling',
     'shutdown'=>'Shutdown',
+    'off'=>'Off',
     'download'=>'Download',
     'maintenance'=>'Maintenance',
     'in_maintenance'=>'In Maintenance',
@@ -51,6 +52,7 @@ return [
     'total_users'=>'Total Users',
     'total_admin'=>'Total Admins',
     'total_manager'=>'Total Managers',
+    'operators'=>'Operators',
     'total_op'=>'Total Operators',
     'add_user'=>'Add User',
     'user_managment'=>'Management Users',
@@ -135,6 +137,7 @@ return [
     'custom_inspections'=>'Custom Inspections',
     'question'=>'Question',
     'new'=>'New',
+    'other'=>'Other',
     'another'=>'Add another',
     'remove'=>'Remove',
     'add_question'=>'Add question',
@@ -162,6 +165,7 @@ return [
     'activities'=>'Activities',
     'alarms'=>'Alarms',
     'on'=>'ON',
+    'switched_on'=>'Switched on',
     'speed'=>'Speed',
     'machine_state'=>'Machine State',
     'machine_stop'=>'Machine Stopped',
@@ -383,6 +387,7 @@ return [
     'months'  => 'Months',  
     'number_of_inspections'  => 'Number of Inspections',     
     'number_of_observations'  => 'Number of Observations',    
+    'distribution_of_checklists'  => 'Distribution of checklist observations', 
     'distribution_by_engine'  => 'Distribution by engine condition', 
     'hours_at_idle'  => 'Hours at Idle', 
     'number_of_hours_at_idle'  => 'Number of hours at idle', 
@@ -397,6 +402,13 @@ return [
  
     'new_password'  => 'New password', 
     'confirm_password'  => 'Confirm Password', 
+
+    'checklist_remark'  => 'Checklist Remarks',
+    'remark'  => 'Remarks', 
+    'number_of_cases'  => 'Number of cases', 
+    'cases'  => 'Cases', 
+    'transfer'  => 'Transfer', 
+    'idling_operators'  => 'Idling in Operators', 
 
 
 ];

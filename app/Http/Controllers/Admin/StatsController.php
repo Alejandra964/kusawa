@@ -48,18 +48,20 @@ class StatsController extends Controller
 
         $forklift  = Forklift::where('device_id', '!=', null)->with('daily_observed')->get();
         // dd($forklift);
-        $data['observations'] = 0;
-        $data['cases'] = 0;
-        $data['total_cases'] = 0;
+        $data= [];
+        $i =0;
         foreach ($forklift as $value) {
             foreach ($value->daily_observed as  $val) {
-                $data['observations']++;
+                $data[$i]['observations'] = $val;
+                $data[$i]['total_cases'] = 0;
+                $data[$i]['cases'] = 0;
                 foreach ($columns as $column) {
-                    $data['total_cases']++;
+                    $data[$i]['total_cases']++;
                     if ($val[$column] == "Bad") {
-                        $data['cases']++;
+                        $data[$i]['cases']++;
                     }
                 }
+                $i++;
             }
         }
         return $data;
@@ -67,7 +69,7 @@ class StatsController extends Controller
 
     public function remark()
     {
-        $columns = ['radiator_level', 'engine_oil', 'hydraulic_oil', 'brake_fluid', 'battery_electrolyte', 'fuel', 'Leaks', 'mast_chains', 'hydraulic_drive', 'hydraulic_hoses', 'mirrors', 'pedals', 'tires', 'forks', 'retro_horn', 'flasher_beacon'];
+        $columns = ['radiator_level', 'engine_oil', 'hydraulic_oil', 'brake_fluid', 'battery_electrolyte', 'fuel', 'leaks', 'mast_chains', 'hydraulic_drive', 'hydraulic_hoses', 'mirrors', 'pedals', 'tires', 'forks', 'retro_horn', 'flasher_beacon'];
 
         $forklift  = Forklift::where('device_id', '!=', null)->with('daily_observed')->get();
         // dd($forklift);

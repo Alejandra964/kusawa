@@ -16,6 +16,7 @@ return [
     'dashboard'=>'Panel',
     'working'=>'Trabajando',
     'status_idling'=>'En Ralentí',
+    'off'=>'Apagado',
     'shutdown'=>'Apagados',
     'download'=>'Descargar',
     'maintenance'=>'Mantenimiento',
@@ -111,6 +112,7 @@ return [
     'edit_forklift'=>'Editar montacargas',
     'del_forklift'=>'Eliminar carretilla elevadora',
     'sure_del_forklift'=>'¿Estás segura de eliminar esta carretilla elevadora?',
+    'operators'=>'Operadores',
     'manage_operators'=>'Administrar Operadores',
     'total_operators'=>'Total Operadores',
     'i_button'=>'Llave&nbsp;iButton',
@@ -135,6 +137,7 @@ return [
     'view'=>'Vista',
     'question'=>'Pregunta',
     'new'=>'Nueva',
+    'other'=>'Otras',
     'another'=>'Agrega otro',
     'remove'=>'Eliminar',
     'add_question'=>'Agregar pregunta',
@@ -161,6 +164,7 @@ return [
     'activities'=>'Actividades',
     'alarms'=>'Alarmas',
     'on'=>'EN',
+    'switched_on'=>'Encendido',
     'speed'=>'Velocidad',
     'machine_state'=>'Estado de la máquina',
     'machine_stop'=>'Máquina detenida',
@@ -185,7 +189,7 @@ return [
     'use_of_fleet'=>'Uso de la flota durante el turno',
     'idle'=>'Flota en Ralentí',
     'summary'=>'Resumen de la lista de verificación',
-    'observations'=>'Observaciones',
+    'observations'=>'Observacion',
     'observation'=>'Sin Observaciones',
     'with_observation'=>'Con Observaciones',
     'temp_alarm'=>'Alarma Temperatura',
@@ -194,7 +198,7 @@ return [
     'oil_reserved'=>'Alarma Presión de Aceite',
     'transmission_alarm'=>'Alarma Transmisión',
     'hard_braking'=>'Frenadas Bruscas',
-    'excessive_acceleration'=>'Aceleración excesiva',
+    'excessive_acceleration'=>'Aceleración Excesiva',
     'reports' => 'Informes',
     'hi'=>'Hola',
     'home'=>'Inicio',
@@ -357,7 +361,7 @@ return [
 
     
     'trends' => 'Tendencia',
-    'number_of_events' => 'Numero de eventos',
+    'number_of_events' => 'Número de eventos',
 
     'optimum' => 'Optimo',
     'half' => 'Medio',
@@ -390,9 +394,10 @@ return [
     'number_of_inspections'  => 'Número de Inspecciones',      
     'number_of_observations'  => 'Número de Observaciones',     
 
+    'distribution_of_checklists'  => 'Distribución de Observaciones', 
     'distribution_by_engine'  => 'Distribución por Estado del Motor', 
-    'number_of_hours_at_idle'  => 'Número de Horas en Raleno', 
-    'hours_at_idle'  => 'Horas en Raleno', 
+    'number_of_hours_at_idle'  => 'Número de Horas en Ralenti', 
+    'hours_at_idle'  => 'Horas en Ralenti', 
     'accessive_accelerations'  => 'Aceleración Excesiva', 
 
     'fleet_utilization'  => 'Utilización de la Flota', 
@@ -403,6 +408,15 @@ return [
     
     'new_password'  => 'Nueva contraseña', 
     'confirm_password'  => 'Confirmar Contraseña', 
+
+    'checklist_remark'  => 'Observaciones de Inspecciones', 
+    'remark'  => 'Observación', 
+    'number_of_cases'  => 'Número de Casos', 
+    'cases'  => 'Casos', 
+    'transfer'  => 'Translado', 
+    'idling_operators'  => 'Ralenti en Operadores', 
+
+
      
 ];
 ?>

@@ -41,7 +41,8 @@
                 <ul class="nav align-items-center">
                     {{-- text-white mx-2 bg-primary rounded-0 --}}
                     <li class="nav-item ">
-                        <a class="nav-link" href="{{ url('admin/stats/checklists') }}" role="button" aria-haspopup="true">
+                        <a class="nav-link" href="{{ url('admin/stats/checklists') }}" role="button"
+                            aria-haspopup="true">
                             {{ __('messages.checklist') }}
                         </a>
 
@@ -53,17 +54,20 @@
                         </a>
                     </li>
                     <li class="nav-item ">
-                        <a class="nav-link" href="{{ url('admin/stats/maintenance') }}" role="button" aria-haspopup="true">
+                        <a class="nav-link" href="{{ url('admin/stats/maintenance') }}" role="button"
+                            aria-haspopup="true">
                             {{ __('messages.maintainance') }}
                         </a>
                     </li>
                     <li class="nav-item ">
-                        <a class="nav-link" href="{{ url('admin/stats/productivity') }}" role="button" aria-haspopup="true">
+                        <a class="nav-link" href="{{ url('admin/stats/productivity') }}" role="button"
+                            aria-haspopup="true">
                             {{ __('messages.productivity') }}
                         </a>
                     </li>
                     <li class="nav-item ">
-                        <a class="nav-link" href="{{ url('admin/stats/security') }}" role="button" aria-haspopup="true">
+                        <a class="nav-link" href="{{ url('admin/stats/security') }}" role="button"
+                            aria-haspopup="true">
                             {{ __('messages.security') }}
                         </a>
                     </li>
@@ -86,61 +90,29 @@
                 <div class="row g-lg-5 g-xl-10"> --}}
 
             <div class="col-md-12 col-xl-12 mb-5 mb-xl-10">
-                <div class="card h-md-100" dir="ltr" style="min-height: 400px;">
+                {{-- <div class="h-md-100" dir="ltr" style="min-height: 400px;"> --}}
 
-                    <div class="card-body row">
-                        <div class="mb-2 col-md-6">
-                            {{-- <h3>Operators</h3> --}}
-                            <div class=" row">
-                                <div class="mb-2 col-md-8">
-                                    <p class="fs-4 bold-20"> Fleet Status</p>
-                                    <div id="statusChart" height="300" width="300"></div>
+                <div class="row">
+                    <div class="col-md-6" style=" display: flex;">
+                        {{-- <h3>Operators</h3> --}}
+                        <div style=" flex-grow: 1;display: flex;">
+                            <div class="card p-2" style=" flex-grow: 1;height: 100%;">
+                                <div class="row">
+                                    <div class="mb-2 col-md-12">
+                                        <h4 class="fs-4 bold-20"> {{ __('messages.fleet_status') }}</h4>
+                                        <div id="statusChart" height="300" width="300"></div>
 
 
-                                </div>
-
-                                <div class="mb-2 col-md-4">
-                                    <div class="row">
-                                        <div class=" col-md-12">
-                                            <p class="fs-4 bold-20">Working</p>
-                                            <h2 class="text-success" id="working_count"> 0</h2>
-
-                                        </div>
-                                        <div class=" col-md-12">
-                                            <p class="fs-4 bold-20">Idling</p>
-                                            <h2 class="text-warning" id="idling_count"> 0</h2>
-
-                                        </div>
-                                        <div class=" col-md-12">
-                                            <p class="fs-4 bold-20">Shutdown</p>
-                                            <h2 class="text-danger" id="in_active_count"> 0</h2>
-
-                                        </div>
-                                        <div class=" col-md-12">
-                                            <p class="fs-4 bold-20">In Transit</p>
-                                            <h2 style="color:violet" id="transit_count"> 0</h2>
-
-                                        </div>
-                                        <div class=" col-md-12">
-                                            <p class="fs-4 bold-20">No data</p>
-                                            <h2 style="color:gray" id="no_data_count"> 0</h2>
-
-                                        </div>
-                                        <div class=" col-md-12">
-                                            <p class="fs-4 bold-20">In Maintenance</p>
-                                            <h2 style="color:lightblue" id="maintenance_count"> 0</h2>
-
-                                        </div>
                                     </div>
                                 </div>
-
-
                             </div>
-
                         </div>
 
-                        <div class="mb-2 col-md-3">
-                            <h4>Distribution by engine condition</h4>
+                    </div>
+
+                    <div class=" col-md-3">
+                        <div class="card p-2">
+                            <h4>{{ __('messages.distribution_by_engine') }}</h4>
                             <div class=" row">
 
                                 <div class="mb-2 col-md-12">
@@ -157,48 +129,59 @@
 
 
                         </div>
+                    </div>
 
-                        <div class="mb-2 col-md-3">
+                    <div class=" col-md-3 text-center" style="display: flex">
+                        <div class="card p-2">
                             <div class=" row">
-                                <div class="mb-2 col-md-12">
-                                    <h4>Idle Hours</h4>
-                                    <h2 class="p-5 text-primary" id="license_count"> 0%</h2>
+
+                                <div class="mb-2 col-md-12 h-50">
+                                    <h4>{{ __('messages.hours_at_idle') }}</h4>
+                                    <h2 class="p-5 text-primary"
+                                        style="color: #6b869b;font-size: 40px;font-weight: 700;" id="license_count"> 0%
+                                    </h2>
                                 </div>
-
                                 <div class="mb-2 col-md-12">
-                                    <h4>Idle operators</h4>
-                                    <h2 class="p-5 " style="    color: orange;" id="idle_operators"> No Operator</h2>
+                                    <h4>{{ __('messages.idling_operators') }}</h4>
+                                    {{-- <h2 class="p-5 " style="    color: orange;" id="idle_operators"> No Operator</h2> --}}
+                                    <div class="mb-2 col-md-12">
+                                        {{-- <p style="font-weight:bold"> Off</p> --}}
+                                        <canvas id="operatorsIdling" height="180" width="210"></canvas>
+
+                                    </div>
                                 </div>
-
-
                             </div>
 
-                        </div>
 
-                        <div class="mb-2 col-md-4">
-                            <div class="row" style="margin-top: 50px;">
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="card p-5" style="margin-top: 50px;">
+                            <div class="row">
                                 <div class="mb-2 col-md-8">
                                     <div class="col-md-12 mb-10">
                                         <!--begin::Engage widget 1-->
-                                        <div class="card  h-md-100 text-light" dir="ltr"
-                                            style="background: #2d6e66; border: 0.5px solid #2d6e66; min-height: 220px;box-shadow: 0px 2px 10px rgba(80, 80, 80, 0.25); border-radius: 20px;">
+                                        <div class="card  h-md-100 " dir="ltr"
+                                            style="background: #8db1cc; border: 0.5px solid #8db1cc; min-height: 220px;box-shadow: 0px 2px 10px rgba(80, 80, 80, 0.25); border-radius: 20px;">
                                             <!--begin::Body-->
-                                            <div class="card-body p-5 d-flex flex-column flex-center">
+                                            <div class="card-body p-5 d-flex flex-column ">
                                                 <!--begin::Heading-->
                                                 <div class="mb-2 card-ins">
                                                     <span style="font-weight: bold;font-size: 17px;">
                                                         {{ __('messages.excessive_acceleration') }}</span>
 
-                                                    <div class="row d-flex justify-content-around align-items-center">
-                                                        <svg class="col-5 p-0" width="74" height="87"
+                                                    <div
+                                                        class="row d-flex justify-content-around align-items-center mt-11">
+                                                        <svg class="col-5 p-0" width="74" height="50"
                                                             viewBox="0 0 74 68" fill="none"
                                                             xmlns="http://www.w3.org/2000/svg">
                                                             <path
                                                                 d="M12.9963 32.044C13.0169 28.5622 13.0402 25.0868 13.0629 21.6119C13.1014 15.9335 13.1393 10.255 13.1682 4.55028C13.1717 4.01816 13.1445 3.54007 13.1226 3.16179C13.0746 2.3065 13.0458 1.80803 13.4126 1.26527C13.9679 0.445001 14.662 0.448256 16.3308 0.456082L40.9099 0.571349C41.5246 0.574231 41.3867 0.574121 41.4286 0.574318C42.406 0.567636 42.8614 0.565481 43.3735 1.06569C43.8092 1.49151 43.8594 1.89513 43.954 2.65194C43.9788 2.85268 44.0103 3.10173 44.0808 3.52369L50.0369 39.0598L47.6684 39.4521L41.7128 3.91651C41.6574 3.58796 41.6125 3.22995 41.5773 2.94066C41.5758 2.93153 41.5758 2.92348 41.5758 2.91597C41.551 2.94643 41.5096 2.96823 41.4367 2.96843C41.0837 2.96999 41.1175 2.97498 40.8986 2.97395L16.3196 2.85868C15.5509 2.85508 15.5639 2.36216 15.397 2.6076C15.3079 2.74022 15.4986 2.68049 15.5184 3.03195C15.5391 3.41076 15.5664 3.88938 15.5633 4.56151C15.5333 10.2663 15.4959 15.9447 15.458 21.6231C15.4353 25.098 15.4115 28.5734 15.3903 32.0552L12.9963 32.044ZM41.6934 2.77598C41.5754 2.6601 41.6211 2.7574 41.6035 2.85119C41.6681 2.80644 41.8136 2.89295 41.6934 2.77598Z"
                                                                 fill="white" />
                                                             <mask id="mask0_1_414" style="mask-type:luminance"
-                                                                maskUnits="userSpaceOnUse" x="54"
-                                                                y="0" width="20" height="52">
+                                                                maskUnits="userSpaceOnUse" x="54" y="0"
+                                                                width="20" height="52">
                                                                 <path
                                                                     d="M55.0418 0.940506L73.0788 1.02509L72.8424 51.4351L54.8054 51.3505L55.0418 0.940506Z"
                                                                     fill="white" />
@@ -247,14 +230,11 @@
                                                         </svg>
 
 
-
                                                         <div class="col-7 text-end">
                                                             {{-- <span class="greater-90">&#62;90 C</span> --}}
                                                             <span class="spa-num" id="acceleration">0</span>
 
                                                         </div>
-
-
                                                     </div>
                                                     <span
                                                         style="color:white;background: transparent; border-radius: 8px; display: inline-block;  padding: 0.25rem;">
@@ -268,22 +248,24 @@
                                         <!--end::Engage widget 1-->
                                     </div>
                                 </div>
-                                <div class="mb-2 col-md-4">
+                                <div class="text-center mb-2 col-md-4">
                                     <h6>Operators</h6>
                                     <h2 class="p-2" style="color: red;"> 0</h2>
-                                    <span class="p-2 btn btn-warning" >{{ __('messages.location') }}</span>
+                                    <span class="p-2 btn btn-warning">{{ __('messages.location') }}</span>
                                 </div>
                             </div>
-
                         </div>
-                        <div class="mb-2 col-md-4">
-                            <div class="row" style="margin-top: 50px;">
+
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card p-5" style="margin-top: 50px;">
+                            <div class="row">
                                 <div class="mb-2 col-md-8">
 
                                     <div class="col-md-12 mb-10">
                                         <!--begin::Engage widget 1-->
                                         <div class="card  h-md-100" dir="ltr"
-                                            style="background: #fbefb2; border: 0.5px solid #fbefb2; min-height: 220px;box-shadow: 0px 2px 10px rgba(80, 80, 80, 0.25); border-radius: 20px;">
+                                            style="background: #d7d295; border: 0.5px solid #d7d295; min-height: 220px;box-shadow: 0px 2px 10px rgba(80, 80, 80, 0.25); border-radius: 20px;">
                                             <!--begin::Body-->
                                             <div class="card-body p-5 d-flex flex-column flex-center">
                                                 <!--begin::Heading-->
@@ -393,10 +375,11 @@
 
 
                                                     </div>
-                                                    <span
-                                                        style="color:white;background: transparent; border-radius: 8px; display: inline-block;  padding: 0.25rem;">
-                                                        {{ __('messages.number_of_events') }}</span>
+
                                                 </div>
+                                                <span
+                                                    style="color:white;background: transparent; border-radius: 8px; display: inline-block;  padding: 0.25rem;">
+                                                    {{ __('messages.number_of_events') }}</span>
                                                 <!--end::Heading-->
 
                                             </div>
@@ -405,16 +388,18 @@
                                         <!--end::Engage widget 1-->
                                     </div>
                                 </div>
-                                <div class="mb-2 col-md-4">
+                                <div class="text-center  mb-2 col-md-4">
                                     <h6>Operators</h6>
                                     <h2 class="p-2" style="color: red;"> 0</h2>
-                                    <span class="p-2 btn btn-warning" >{{ __('messages.location') }}</span>
+                                    <span class="p-2 btn btn-warning">{{ __('messages.location') }}</span>
                                 </div>
                             </div>
-
                         </div>
-                        <div class="mb-2 col-md-4">
-                            <div class="row" style="margin-top: 50px;">
+
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card p-5" style="margin-top: 50px;">
+                            <div class="row">
                                 <div class="mb-2 col-md-8">
                                     <div class="col-md-12 mb-10">
                                         <!--begin::Engage widget 1-->
@@ -505,8 +490,6 @@
                                                             <span class="spa-num" id="impacts">38</span>
 
                                                         </div>
-
-
                                                     </div>
                                                     <span
                                                         style="color:white;background: transparent; border-radius: 8px; display: inline-block;  padding: 0.25rem;">
@@ -520,17 +503,18 @@
                                         <!--end::Engage widget 1-->
                                     </div>
                                 </div>
-                                <div class="mb-2 col-md-4">
+                                <div class="text-center  mb-2 col-md-4">
                                     <h6>Operators</h6>
                                     <h2 class="p-2" style="color: red;"> 0</h2>
-                                    <span class="p-2 btn btn-warning" >{{ __('messages.location') }}</span>
+                                    <span class="p-2 btn btn-warning">{{ __('messages.location') }}</span>
                                 </div>
                             </div>
-
                         </div>
-                    </div>
 
+                    </div>
                 </div>
+
+                {{-- </div> --}}
             </div>
         </div>
     </div>
@@ -560,52 +544,12 @@
                 $("#maintenance_count").html(data.maintenance)
                 $("#transit_count").html(data.transit)
                 $("#no_data_count").html(data.no_data)
-                // var labels = [];
-                // var values = [];
-                // for (let property in data) {
-                //     var modifiedProperty = property.replace(/_/g, ' ');
-                //     modifiedProperty = modifiedProperty.charAt(0).toUpperCase() + modifiedProperty.slice(1);
-                //     labels.push(modifiedProperty);
-                //     values.push(data[property]);
-                // }
-                // var radarCanvas = document.getElementById("radarChart");
-                // var data = {
-                //     labels: labels,
-                //     datasets: [{
-                //         label: "Number of cases",
-                //         data: values, // Add your data values here
-                //         backgroundColor: "red", // Set the background color
-                //         borderColor: "red", // Set the border color
-                //         pointBackgroundColor: "red", // Set the point background color
-                //         pointBorderColor: "#fff", // Set the point border color
-                //         pointHoverBackgroundColor: "#fff", // Set the point hover background color
-                //         pointHoverBorderColor: "red", // Set the point hover border color
-                //     }, ],
-                // };
-                // var options = {
-                //     scale: {
-                //         ticks: {
-                //             beginAtZero: true,
-                //             min: 0,
-                //             max: 100,
-                //             stepSize: 20,
-                //         },
-                //     },
-                // };
-                // var radarChart = new Chart(radarCanvas, {
-                //     type: "radar",
-                //     data: data,
-                //     options: options,
-                // });
-
-
 
                 var labels = [];
                 var values = [];
                 for (let property in data) {
                     var modifiedProperty = property.replace(/_/g, ' ');
                     modifiedProperty = modifiedProperty.charAt(0).toUpperCase() + modifiedProperty.slice(1);
-                    // console.log(modifiedProperty);
                     if (modifiedProperty == "Moving") {
                         labels.push("Working");
                         values.push(data[property]);
@@ -626,63 +570,59 @@
                 labels.push("Maintenance");
                 values.push(data.maintenance);
 
-                console.log(labels);
-                console.log(values);
-                var statusChart = new ApexCharts(document.querySelector("#statusChart"), {
+
+                var chart = new ApexCharts(document.querySelector("#statusChart"), {
                     series: values,
                     chart: {
-                        width: 380,
-                        type: "donut"
+                        width: 620,
+                        height: 350,
+                        type: "donut",
                     },
-                    // colors: ["green", "yellow", "red", "blue", 'violet', 'gray'],
-                    colors: ["#1BC5BD", "#FFA800", "#F64E60", "#8c8c8c", "#c86fe3", "#73abff"],
+                    colors: ["#8c6d73", "#dddbdc", "#6b869b", "#d70504", "#98b6b0", "#d7d29f"],
                     plotOptions: {
                         pie: {
                             donut: {
-                                labels: {}
-                            },
-                            customScale: 1,
-                            offsetX: 0,
-                            offsetY: 0,
-                            dataLabels: {
-                                offset: 0
-                            },
-                            // colors: ["green", "yellow", "red", "blue", 'violet', 'gray'],
+                                labels: {
+
+                                }
+                            }
                         }
                     },
-                    labels: labels,
-                    tooltip: {},
-                    legend: {
-                        show: true
-                    },
+                    labels: [
+                        '<div class="d-inline-block p-2 my-3" style="background-color: #8c6d73;"><span class="fs-5 bold-20 d-inline-block ">' +
+                        data.moving + ' </span>&nbsp;{{ __('messages.working') }}</div>',
+                        '<div class="d-inline-block p-2 my-3" style="background-color: #dddbdc;"><span class="fs-5 bold-20 d-inline-block ">' +
+                        data.idle + ' </span>&nbsp;{{ __('messages.status_idling') }}</div>',
+                        '<div class="d-inline-block p-2 my-3" style="background-color: #6b869b;"><span class="fs-5 bold-20 d-inline-block ">' +
+                        data.inActive + ' </span>&nbsp;{{ __('messages.shutdown') }}</div>',
+                        '<div class="d-inline-block p-2 my-3" style="  background-color: #d70504;"><span class="fs-5 bold-20 d-inline-block ">' +
+                        data.maintenance +
+                        ' </span>&nbsp;{{ __('messages.in_maintenance') }}</div>',
+                        '<div class="d-inline-block p-2 my-3" style="  background-color: #98b6b0;"><span class="fs-5 bold-20 d-inline-block ">' +
+                        data.transit + ' </span>&nbsp;{{ __('messages.in_transit') }}</div>',
+                        '<div class="d-inline-block p-2 my-3" style="  background-color: #d7d29f;"><span class="fs-5 bold-20 d-inline-block ">' +
+                        data.no_data + ' </span>&nbsp;{{ __('messages.no_data') }}</div>'
+                    ],
                     dataLabels: {
                         enabled: true,
                         formatter: function(val, opts) {
                             return val.toFixed(0) + '%';
                         },
                         style: {
-                            fontSize: '14px',
+                            fontSize: '18px',
                             fontWeight: 'bold'
                         }
+                    },
+                    tooltip: {
+                        // your tooltip options here
+                    },
+                    legend: {
+                        show: true,
                     }
                 });
-                statusChart.render();
-
-                // chart.updateSeries([data.moving, data.idle, data.inActive, data.stopped]);
-                // chart.updateOptions({
-                //     labels: [
-                //         '<div class="d-inline-block p-2" style="background-color: rgba(140, 109, 115, 0.5);"><span class="fs-5 bold-20 d-inline-block ">' +
-                //         data.moving + ' </span>&nbsp;{{ __('messages.working') }}</div>',
-                //         '<div class="d-inline-block p-2" style="background-color: rgba(221, 219, 220, 0.5);"><span class="fs-5 bold-20 d-inline-block ">' +
-                //         data.idle + ' </span>&nbsp;{{ __('messages.status_idling') }}</div>',
-                //         '<div class="d-inline-block p-2" style="background-color: rgba(107, 134, 155, 0.5);"><span class="fs-5 bold-20 d-inline-block ">' +
-                //         data.inActive + ' </span>&nbsp;{{ __('messages.shutdown') }}</div>',
-                //         '<div class="d-inline-block p-2" style="  background-color: rgba(215, 5, 4, 0.5);"><span class="fs-5 bold-20 d-inline-block ">' +
-                //         data.stopped +
-                //         ' </span>&nbsp;{{ __('messages.in_maintenance') }}</div>'
-                //     ]
-                // });
-
+                chart.render();
+                getStatus();
+                setInterval(getStatus, 5000);
             }
         });
 
@@ -705,9 +645,12 @@
 
 
                 for (let property in data[0]) {
-                    var modifiedProperty = property.split('_')[0];
-                    modifiedProperty = modifiedProperty.charAt(0).toUpperCase() + modifiedProperty.slice(1);
-                    labels.push(modifiedProperty);
+                    if (property == "moving")
+                        labels.push("{{ __('messages.working') }}");
+                    if (property == "idle")
+                        labels.push("{{ __('messages.idling') }}");
+                    if (property == "maintenance_on")
+                        labels.push("{{ __('messages.maintenance') }}");
                     values.push(data[0][property]);
                 }
 
@@ -725,7 +668,7 @@
                         labels: labels,
                         datasets: [{
                             data: values,
-                            label: "On",
+                            url: "{{ url('/stats/control/ignition') }}",
                             backgroundColor: 'blue',
                         }]
                     },
@@ -767,9 +710,12 @@
 
 
                 for (let property in data[1]) {
-                    var modifiedProperty = property.split('_')[0];
-                    modifiedProperty = modifiedProperty.charAt(0).toUpperCase() + modifiedProperty.slice(1);
-                    labels.push(modifiedProperty);
+                    if (property == "moving_off")
+                        labels.push("{{ __('messages.transfer') }}");
+                    if (property == "stopped")
+                        labels.push("{{ __('messages.shutdown') }}");
+                    if (property == "maintenance_off")
+                        labels.push("{{ __('messages.maintenance') }}");
                     values.push(data[1][property]);
                 }
 
@@ -786,7 +732,7 @@
                         labels: labels,
                         datasets: [{
                             data: values,
-                            label: "Off",
+                            label: "{{ __('messages.off') }}",
                             backgroundColor: 'red',
                         }]
                     },
@@ -824,6 +770,60 @@
             }
         });
 
+
+        
+        // Get the canvas element
+        var ctx = document.getElementById('operatorsIdling').getContext('2d');
+
+        // Create the chart
+        var myChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: [],
+                datasets: [{
+                    data: [],
+                    label: "{{ __('messages.idling_operators') }}",
+                    backgroundColor: '#D70504',
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: false,
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.label + ": " + context.parsed.x;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            display: false
+                        },
+                        title: {
+                            display: true,
+                            text: "{{ __('messages.operators') }}"
+                        },
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        },
+                        title: {
+                            display: true,
+                            text: "{{ __('messages.hours_at_idle') }}"
+                        },
+                        ticks: {
+                            precision: 0
+                        }
+                    }
+                },
+            }
+        });
     }
 </script>
 
