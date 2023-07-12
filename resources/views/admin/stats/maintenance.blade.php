@@ -87,35 +87,83 @@
 <div id="kt_app_content " class="app-content  flex-column-fluid pt-12">
     <div id="kt_app_content_container" class="app-container  container-xxl ">
         <div class="row gy-5 g-xl-10">
-            {{-- <div class="col-xl-7 mb-5 mb-xl-10">
-                <div class="row g-lg-5 g-xl-10"> --}}
 
             <div class="col-md-12 col-xl-12 mb-5 mb-xl-10">
                 <div class="row">
-                <div class="mb-4 col-md-4" style="min-height: 400px;">
-                    <div class="card h-md-100 p-1" dir="ltr">
-                        <div class="card-body row align-items-center" style="min-height:400px">
+                    <div class="mb-4 col-md-4" style="min-height: 400px;">
+                        <div class="card h-md-100 p-1" dir="ltr">
+                            <div class="card-body row align-items-center" style="min-height:400px">
+                                <div class="mb-2">
+                                    {{-- <h3>Operators</h3> --}}
+                                    <div class=" row">
+                                        <div class="mb-2 col-md-6">
+                                            <p class="fs-4 bold-20">{{ __('messages.status_maintenance') }}</p>
+                                            <h2 class="p-5" style="color:#8db1cc" id="maintenance_count"> 0</h2>
+
+                                        </div>
+
+                                        <div class="mb-2 col-md-6">
+                                            <p class="fs-4 bold-20">% {{ __('messages.fleet') }}</p>
+                                            <h2 class="p-5 " style="color: #6b869b;" id="fleet_percentage"> 0%</h2>
+                                        </div>
+                                        <div class="mb-2 col-md-6">
+                                            <p class="fs-4 bold-20">{{ __('messages.preventive') }}</p>
+                                            <h2 class="p-5" style="color:#2d6e66" id="preventive_count"> 0</h2>
+
+                                        </div>
+                                        <div class="mb-2 col-md-6">
+                                            <p class="fs-4 bold-20">{{ __('messages.corrective') }}</p>
+                                            <h2 class="p-5" style="color:#d70504" id="corrective_count"> 0</h2>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-4 col-md-4" style="min-height: 400px;">
+                        <div class="card h-md-100 p-1" dir="ltr">
+                            <div class="card-body row align-items-center" style="min-height:400px">        
+                                <div class="mb-2">
+                                    <h4 class="mb-2">{{ __('messages.hours_remaining_for_preventive') }}</h4>
+                                    <canvas id="preventiveChart" height="250" width="250"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-4 col-md-4" style="min-height: 400px;">
+                        <div class="card h-md-100 p-1" dir="ltr">
+
+                        <div class="card-body row align-items-center" style="min-height:400px">  
                             <div class="mb-2">
-                                {{-- <h3>Operators</h3> --}}
+                                <h4>{{ __('messages.hours_remaining_for_general') }}</h4>
+                                <canvas id="correctiveChart" height="250" width="250"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                    <div class="mb-4 col-md-4" style="min-height: 400px;">
+                        <div class="card h-md-100 p-1" dir="ltr">
+
+                        <div class="card-body row align-items-center" style="min-height:400px">  
+                            <div class="col-md-12 mb-2">
+                                <h3 class="mb-3">{{ __('messages.alarms') }}</h3>
                                 <div class=" row">
-                                    <div class="mb-2 col-md-6">
-                                        <p class="fs-4 bold-20">{{ __('messages.status_maintenance') }}</p>
-                                        <h2 class="p-5" style="color:#8db1cc" id="maintenance_count"> 0</h2>
+                                    <div class="col-md-12">
+                                        <p class="fs-4 bold-20"> {{ __('messages.temperature') }}</p>
+                                        <h2 class="p-2 " style="color:#2d6e66" id="temperature_count"> 0</h2>
 
                                     </div>
 
-                                    <div class="mb-2 col-md-6">
-                                        <p class="fs-4 bold-20">% {{ __('messages.fleet') }}</p>
-                                        <h2 class="p-5 " style="color: #6b869b;" id="fleet_percentage"> 0%</h2>
+                                    <div class="col-md-12">
+                                        <p class="fs-4 bold-20">{{ __('messages.oil_pressure') }}</p>
+                                        <h2 class="p-2 " style="color:#d7d29f" id="oil_count"> 0</h2>
                                     </div>
-                                    <div class="mb-2 col-md-6">
-                                        <p class="fs-4 bold-20">{{ __('messages.preventive') }}</p>
-                                        <h2 class="p-5" style="color:#2d6e66" id="preventive_count"> 0</h2>
-
-                                    </div>
-                                    <div class="mb-2 col-md-6">
-                                        <p class="fs-4 bold-20">{{ __('messages.corrective') }}</p>
-                                        <h2 class="p-5" style="color:#d70504" id="corrective_count"> 0</h2>
+                                    <div class="col-md-12">
+                                        <p class="fs-4 bold-20">{{ __('messages.transmission') }} </p>
+                                        <h2 class="p-2 " style="    color: #d70504;" id="transmission_count"> 0</h2>
 
                                     </div>
 
@@ -124,79 +172,29 @@
                             </div>
                         </div>
                     </div>
-                </div>
-                <div class="mb-4 col-md-4" style="min-height: 400px;">
-                    <div class="card h-md-100 p-1" dir="ltr">
-                        <div class="card-body row align-items-center" style="min-height:400px">        
+                    </div>
+                    <div class="mb-4 col-md-4" style="min-height: 400px;">
+                        <div class="card h-md-100 p-1" dir="ltr">
+
+                        <div class="card-body row align-items-center" style="min-height:400px">  
                             <div class="mb-2">
-                                <h4 class="mb-2">{{ __('messages.hours_remaining_for_preventive') }}</h4>
-                                <canvas id="preventiveChart" height="250" width="250"></canvas>
+                                <h4>{{ __('messages.odometer_general_forklift') }} </h4>
+                                <canvas id="odometerChart" height="250" width="250"></canvas>
                             </div>
                         </div>
                     </div>
-                </div>
-                <div class="mb-4 col-md-4" style="min-height: 400px;">
-                    <div class="card h-md-100 p-1" dir="ltr">
-
-                    <div class="card-body row align-items-center" style="min-height:400px">  
-                        <div class="mb-2">
-                            <h4>{{ __('messages.hours_remaining_for_general') }}</h4>
-                            <canvas id="correctiveChart" height="250" width="250"></canvas>
-                        </div>
                     </div>
-                </div>
-                </div>
-                <div class="mb-4 col-md-4" style="min-height: 400px;">
-                    <div class="card h-md-100 p-1" dir="ltr">
+                    <div class="mb-4 col-md-4" style="min-height: 400px;">
+                        <div class="card h-md-100 p-1" dir="ltr">
 
-                    <div class="card-body row align-items-center" style="min-height:400px">  
-                        <div class="col-md-12 mb-2">
-                            <h3 class="mb-3">{{ __('messages.alarms') }}</h3>
-                            <div class=" row">
-                                <div class="col-md-12">
-                                    <p class="fs-4 bold-20"> {{ __('messages.temperature') }}</p>
-                                    <h2 class="p-2 " style="color:#2d6e66" id="temperature_count"> 0</h2>
-
-                                </div>
-
-                                <div class="col-md-12">
-                                    <p class="fs-4 bold-20">{{ __('messages.oil_pressure') }}</p>
-                                    <h2 class="p-2 " style="color:#d7d29f" id="oil_count"> 0</h2>
-                                </div>
-                                <div class="col-md-12">
-                                    <p class="fs-4 bold-20">{{ __('messages.transmission') }} </p>
-                                    <h2 class="p-2 " style="    color: #d70504;" id="transmission_count"> 0</h2>
-
-                                </div>
-
+                        <div class="card-body row align-items-center" style="min-height:400px">  
+                            <div class="col-md-12 mb-2">
+                                <h4>{{ __('messages.accumulated_hours') }}</h4>
+                                <canvas id="accumulatedChart" height="250" width="250"></canvas>
                             </div>
-
                         </div>
                     </div>
-                </div>
-                </div>
-                <div class="mb-4 col-md-4" style="min-height: 400px;">
-                    <div class="card h-md-100 p-1" dir="ltr">
-
-                    <div class="card-body row align-items-center" style="min-height:400px">  
-                        <div class="mb-2">
-                            <h4>{{ __('messages.odometer_general_forklift') }} </h4>
-                            <canvas id="odometerChart" height="250" width="250"></canvas>
-                        </div>
                     </div>
-                </div>
-                </div>
-                <div class="mb-4 col-md-4" style="min-height: 400px;">
-                    <div class="card h-md-100 p-1" dir="ltr">
-
-                    <div class="card-body row align-items-center" style="min-height:400px">  
-                        <div class="col-md-12 mb-2">
-                            <h4>{{ __('messages.accumulated_hours') }}</h4>
-                            <canvas id="accumulatedChart" height="250" width="250"></canvas>
-                        </div>
-                    </div>
-                </div>
-                </div>
                 </div>
                     {{-- </div>
                 </div> --}}

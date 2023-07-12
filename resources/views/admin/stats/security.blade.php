@@ -90,120 +90,119 @@
 
             <div class="col-md-12 col-xl-12 mb-5 mb-xl-10">
                 <div class="row">
+                    <div class="col-md-4 mb-4" style="min-height: 400px;">
+                        <div class="card h-md-100" dir="ltr" style="min-height: 400px;">
+                        <div class="card-body row">
+                            <div class="col-md-12 mb-2">
+                                <h3>{{ __('messages.operators') }}</h3>
+                                <div class=" row">
+                                    <div class="mb-2 col-md-12">
+                                        <p class="fs-4 bold-20"> {{ __('messages.driver_license') }}</p>
+                                        <h2 class="p-5" style="    color: #6b896b;"  id="license_count"> 0%</h2>
 
-                <div class="col-md-4 mb-4" style="min-height: 400px;">
-                    <div class="card h-md-100" dir="ltr" style="min-height: 400px;">
-                    <div class="card-body row">
-                        <div class="col-md-12 mb-2">
-                            <h3>{{ __('messages.operators') }}</h3>
-                            <div class=" row">
-                                <div class="mb-2 col-md-12">
-                                    <p class="fs-4 bold-20"> {{ __('messages.driver_license') }}</p>
-                                    <h2 class="p-5" style="    color: #6b896b;"  id="license_count"> 0%</h2>
+                                    </div>
 
-                                </div>
+                                    <div class="mb-2 col-md-12">
+                                        <p class="fs-4 bold-20">{{ __('messages.forklift_handle_training') }}</p>
+                                        <h2 class="p-5 " style="    color: #d7d29f;" id="training_count"> 0%</h2>
+                                    </div>
+                                    <div class="mb-2 col-md-12">
+                                        <p class="fs-4 bold-20">{{ __('messages.identity_card') }}</p>
+                                        <h2 class="p-5" style="color:#d70504" id="id_count"> 0%</h2>
 
-                                <div class="mb-2 col-md-12">
-                                    <p class="fs-4 bold-20">{{ __('messages.forklift_handle_training') }}</p>
-                                    <h2 class="p-5 " style="    color: #d7d29f;" id="training_count"> 0%</h2>
-                                </div>
-                                <div class="mb-2 col-md-12">
-                                    <p class="fs-4 bold-20">{{ __('messages.identity_card') }}</p>
-                                    <h2 class="p-5" style="color:#d70504" id="id_count"> 0%</h2>
+                                    </div>
 
                                 </div>
 
                             </div>
-
+                        </div>
                         </div>
                     </div>
-                    </div>
-                </div>
-                <div class="col-md-4 mb-4" style="min-height: 400px;">
-                    <div class="card h-md-100" dir="ltr" style="min-height: 400px;">
-                    <div class="card-body row">
-                        <div class="col-md-12 mb-2">
-                            <h3>{{ __('messages.seat_belt') }}</h3>
-                            <div class="row" style="margin-top: 50px;">
-                                <div class="mb-2 col-md-6">
-                                    <p class="fs-4 bold-20">{{ __('messages.yes') }}</p>
-                                    <h2 class="p-5 " style="color: #26e66;"> 0</h2>
+                    <div class="col-md-4 mb-4" style="min-height: 400px;">
+                        <div class="card h-md-100" dir="ltr" style="min-height: 400px;">
+                        <div class="card-body row">
+                            <div class="col-md-12 mb-2">
+                                <h3>{{ __('messages.seat_belt') }}</h3>
+                                <div class="row" style="margin-top: 50px;">
+                                    <div class="mb-2 col-md-6">
+                                        <p class="fs-4 bold-20">{{ __('messages.yes') }}</p>
+                                        <h2 class="p-5 " style="color: #26e66;"> 0</h2>
+                                    </div>
+                                    <div class="mb-2 col-md-6">
+                                        <p class="fs-4 bold-20">{{ __('messages.no') }}</p>
+                                        <h2 class="p-5 " style="color: #d70504;"> 0</h2>
+                                    </div>
                                 </div>
-                                <div class="mb-2 col-md-6">
-                                    <p class="fs-4 bold-20">{{ __('messages.no') }}</p>
-                                    <h2 class="p-5 " style="color: #d70504;"> 0</h2>
-                                </div>
+
                             </div>
-
+                        </div>
                         </div>
                     </div>
-                    </div>
-                </div>
-                <div class="col-md-4 mb-4" style="min-height: 400px;">
-                    <div class="card h-md-100" dir="ltr" style="min-height: 400px;">
-                    <div class="card-body row">
-                        <div class="col-md-12 mb-2">
-                            <h3>Checklists</h3>
-                            <div class="row" style="margin-top: 50px;">
-                                <div class="mb-2 col-md-6">
-                                    <p class="fs-4 bold-20">No Observations</p>
-                                    <h2 class="p-5 " style="color: green;" id="no_comments_count"> 0</h2>
+                    <div class="col-md-4 mb-4" style="min-height: 400px;">
+                        <div class="card h-md-100" dir="ltr" style="min-height: 400px;">
+                        <div class="card-body row">
+                            <div class="col-md-12 mb-2">
+                                <h3>{{ __('messages.checklists') }}</h3>
+                                <div class="row" style="margin-top: 50px;">
+                                    <div class="mb-2 col-md-6">
+                                        <p class="fs-4 bold-20">{{ __('messages.observation') }}</p>
+                                        <h2 class="p-5 " style="color: #8db1cc;" id="no_comments_count"> 0</h2>
+                                    </div>
+                                    <div class="mb-2 col-md-6">
+                                        <p class="fs-4 bold-20">{{ __('messages.with_observation') }}</p>
+                                        <h2 class="p-5 " style="color: #8c6d73;" id="observed_count"> 0</h2>
+                                    </div>
                                 </div>
-                                <div class="mb-2 col-md-6">
-                                    <p class="fs-4 bold-20">With Observations</p>
-                                    <h2 class="p-5 " style="color: red;" id="observed_count"> 0</h2>
-                                </div>
+
                             </div>
-
+                        </div>
                         </div>
                     </div>
-                    </div>
-                </div>
-                <div class="col-md-6 mb-4" >
-                    <div class="card h-md-100" dir="ltr" >
-                    <div class="card-body row">
-                        <div class="mb-2 col-md-12">
-                            <h3>Geofence Exit Alarms</h3>
-                            <div class="row">
-                                <div class="mb-2 col-md-6">
-                                    {{-- <p class="fs-4 bold-20"></p> --}}
-                                    <h2 class="p-5 " style="color: orange;" id="geofence_count"> 0</h2>
+                    <div class="col-md-6 mb-4" >
+                        <div class="card h-md-100" dir="ltr" >
+                        <div class="card-body row">
+                            <div class="mb-2 col-md-12">
+                                <h3>{{ __('messages.geofence_exit_alarm') }}</h3>
+                                <div class="row">
+                                    <div class="mb-2 col-md-6">
+                                        {{-- <p class="fs-4 bold-20"></p> --}}
+                                        <h2 class="p-5 " style="color: #f9c95b;" id="geofence_count"> 0</h2>
+                                    </div>
+                                    <div class="mb-2 col-md-6">
+                                        {{-- <p class="fs-4 bold-20"> </p> --}}
+                                        {{-- <h2 class="p-5 " style="color: red;"> 0</h2> --}}
+                                        <button class="btn  show-locations" style="background: orange"
+                                            type="geofence">{{ __('messages.location') }}</button>
+                                    </div>
                                 </div>
-                                <div class="mb-2 col-md-6">
-                                    {{-- <p class="fs-4 bold-20"> </p> --}}
-                                    {{-- <h2 class="p-5 " style="color: red;"> 0</h2> --}}
-                                    <button class="btn  show-locations" style="background: orange"
-                                        type="geofence">Locations</button>
-                                </div>
+
                             </div>
-
+                        </div>
                         </div>
                     </div>
-                    </div>
-                </div>
-                <div class="col-md-6 mb-4" >
-                    <div class="card h-md-100" dir="ltr" >
-                    <div class="card-body row">
-                        <div class="mb-2 col-md-12">
-                            <h3>Impacts</h3>
-                            <div class="row">
-                                <div class="mb-2 col-md-6">
-                                    {{-- <p class="fs-4 bold-20">Location of Impacts</p> --}}
-                                    <h2 class="p-5 " style="color: red;"> 0</h2>
+                    <div class="col-md-6 mb-4" >
+                        <div class="card h-md-100" dir="ltr" >
+                        <div class="card-body row">
+                            <div class="mb-2 col-md-12">
+                                <h3>{{ __('messages.impacts') }}</h3>
+                                <div class="row">
+                                    <div class="mb-2 col-md-6">
+                                        {{-- <p class="fs-4 bold-20">Location of Impacts</p> --}}
+                                        <h2 class="p-5 " style="color: #d70504;"> 0</h2>
 
-                                </div>
-                                <div class="mb-2 col-md-6">
-                                    {{-- <p class="fs-4 bold-20"> </p> --}}
-                                    {{-- <h2 class="p-5 " style="color: red;"> 0</h2> --}}
-                                    <button class="btn btn-danger show-locations" type="impacts">Locations</button>
+                                    </div>
+                                    <div class="mb-2 col-md-6">
+                                        {{-- <p class="fs-4 bold-20"> </p> --}}
+                                        {{-- <h2 class="p-5 " style="color: red;"> 0</h2> --}}
+                                        <button class="btn btn-danger show-locations" type="impacts">{{ __('messages.location') }}</button>
 
+                                    </div>
                                 </div>
+
                             </div>
-
+                        </div>
                         </div>
                     </div>
-                    </div>
-                </div>
                 </div>
             </div>
         </div>
