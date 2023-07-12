@@ -91,121 +91,155 @@
 
                     <div class="col-md-12 col-xl-12 mb-5 mb-xl-10">
 
-                        <div class="card h-md-100" dir="ltr" style="min-height: 400px;">
-                            <div class="card-body row">
-        
-                                <div class="mb-2 col-md-4">
-                                    <h4 class="fs-4 ">Fleet Utilization</h4>
-        
-                                    <div class="py-5 text-center">
-                                        {{-- <canvas id="fleet_utilization" width="200" height="200"></canvas> --}}
-                                        <div class=" py-5" id="progress_one"
-                                            style="position: relative; margin: 4px; height: 160px; background: none; width: 320px; background: none; float: left; text-align: center;">
-                                            <div class="barOverflow"
-                                                style="position: relative; width: 280px; height: 140px; margin-bottom: -14px; overflow: hidden;">
-                                                <div class="bar"
-                                                    style="position: absolute; top: 0; left: 0; width: 280px; height: 280px; border-radius: 50%; box-sizing: border-box; border: 10px solid #ccc; border-bottom-color: #0bf; border-right-color: #0bf; transform: rotate(45deg);">
+                        <div class="row">
+                            <div class="col-md-4 mb-4">
+                                <div class="card h-md-100" dir="ltr" style="min-height: 400px;">
+                                    <div class="card-body row">
+                                        <div class="mb-2 col-md-4">
+                                            <p class="fs-4 bold-20">{{ __('messages.fleet_utilization') }}</p>
+                
+                                            <div class="py-5 text-center">
+                                                {{-- <canvas id="fleet_utilization" width="200" height="200"></canvas> --}}
+                                                <div class=" py-5" id="progress_one"
+                                                    style="position: relative; margin: 4px; height: 160px; background: none; width: 320px; background: none; float: left; text-align: center;">
+                                                    <div class="barOverflow"
+                                                        style="position: relative; width: 280px; height: 140px; margin-bottom: -14px; overflow: hidden;">
+                                                        <div class="bar"
+                                                            style="position: absolute; top: 0; left: 0; width: 280px; height: 280px; border-radius: 50%; box-sizing: border-box; border: 10px solid #ccc; border-bottom-color: #41515e; border-right-color: #41515e; transform: rotate(45deg);">
+                                                        </div>
+                                                    </div>
+                                                    <span
+                                                        style="font-size: 25px; position: absolute; top: 80%; left: 45%; transform: translate(-50%, -50%);"><span
+                                                            id="heading_one">0</span><span>%</span></span>
                                                 </div>
+                
+                
                                             </div>
-                                            <span
-                                                style="font-size: 25px; position: absolute; top: 80%; left: 45%; transform: translate(-50%, -50%);"><span
-                                                    id="heading_one">0</span><span>%</span></span>
-                                        </div>
-        
-        
-                                    </div>
-                                </div>
-                                <div class="mb-2 col-md-4">
-                                    <h4 class="fs-4 ">Fleet Inactivity</h4>
-                                    <div class="py-5 text-center">
-                                        {{-- <canvas id="fleet_inactivity" width="200" height="200"></canvas> --}}
-                                        <div class=" py-5" id="progress_two"
-                                            style="position: relative; margin: 4px; height: 160px; background: none; width: 320px; background: none; float: left; text-align: center;">
-                                            <div class="barOverflow"
-                                                style="position: relative; width: 280px; height: 140px; margin-bottom: -14px; overflow: hidden;">
-                                                <div class="bar"
-                                                    style="position: absolute; top: 0; left: 0; width: 280px; height: 280px; border-radius: 50%; box-sizing: border-box; border: 10px solid #ccc; border-bottom-color: #0bf; border-right-color: #0bf; transform: rotate(45deg);">
-                                                </div>
-                                            </div>
-                                            <span
-                                                style="font-size: 25px; position: absolute; top: 80%; left: 45%; transform: translate(-50%, -50%);"><span
-                                                    id="heading_two">0</span><span>%</span></span>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="mb-2 col-md-4">
-                                    <h4 class="fs-4 ">Gross Fleet Utilization</h4>
-        
-                                    <div class="py-5 text-center">
-                                        {{-- <canvas id="gross_utilization" width="200" height="200"></canvas> --}}
-                                        <div class=" py-5" id="progress_three"
-                                            style="position: relative; margin: 4px; height: 160px; background: none; width: 320px; background: none; float: left; text-align: center;">
-                                            <div class="barOverflow"
-                                                style="position: relative; width: 280px; height: 140px; margin-bottom: -14px; overflow: hidden;">
-                                                <div class="bar"
-                                                    style="position: absolute; top: 0; left: 0; width: 280px; height: 280px; border-radius: 50%; box-sizing: border-box; border: 10px solid #ccc; border-bottom-color: #0bf; border-right-color: #0bf; transform: rotate(45deg);">
+                            </div>
+                            <div class="col-md-4 mb-4">
+                                <div class="card h-md-100" dir="ltr" style="min-height: 400px;">
+                                    <div class="card-body row">
+                                        <div class="mb-2 col-md-4">
+                                            <p class="fs-4 bold-20">{{ __('messages.inactivity_fleet') }}</p>
+                                            <div class="py-5 text-center">
+                                                {{-- <canvas id="fleet_inactivity" width="200" height="200"></canvas> --}}
+                                                <div class=" py-5" id="progress_two"
+                                                    style="position: relative; margin: 4px; height: 160px; background: none; width: 320px; background: none; float: left; text-align: center;">
+                                                    <div class="barOverflow"
+                                                        style="position: relative; width: 280px; height: 140px; margin-bottom: -14px; overflow: hidden;">
+                                                        <div class="bar"
+                                                            style="position: absolute; top: 0; left: 0; width: 280px; height: 280px; border-radius: 50%; box-sizing: border-box; border: 10px solid #ccc; border-bottom-color: #6b869b; border-right-color: #6b869b; transform: rotate(45deg);">
+                                                        </div>
+                                                    </div>
+                                                    <span
+                                                        style="font-size: 25px; position: absolute; top: 80%; left: 45%; transform: translate(-50%, -50%);"><span
+                                                            id="heading_two">0</span><span>%</span></span>
                                                 </div>
                                             </div>
-                                            <span
-                                                style="font-size: 25px; position: absolute; top: 80%; left: 45%; transform: translate(-50%, -50%);"><span
-                                                    id="heading_three">0</span><span>%</span></span>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="mt-5 col-md-4">
-                                    <h4 class="fs-4 ">Ignition Productivity</h4>
+                            </div>
+                            <div class="col-md-4 mb-4">
+                                <div class="card h-md-100" dir="ltr" style="min-height: 400px;">
+                                    <div class="card-body row">
+                                        <div class="mb-2 col-md-4">
+                                            <p class="fs-4 bold-20">{{ __('messages.gross_fleet_utilization') }}</p>
         
-                                    <div class="py-5 text-center">
-                                        {{-- <canvas id="ignition_productivity" width="200" height="200"></canvas> --}}
-                                        <div class=" py-5" id="progress_four"
-                                            style="position: relative; margin: 4px; height: 160px; background: none; width: 320px; background: none; float: left; text-align: center;">
-                                            <div class="barOverflow"
-                                                style="position: relative; width: 280px; height: 140px; margin-bottom: -14px; overflow: hidden;">
-                                                <div class="bar"
-                                                    style="position: absolute; top: 0; left: 0; width: 280px; height: 280px; border-radius: 50%; box-sizing: border-box; border: 10px solid #ccc; border-bottom-color: #0bf; border-right-color: #0bf; transform: rotate(45deg);">
+                                            <div class="py-5 text-center">
+                                                {{-- <canvas id="gross_utilization" width="200" height="200"></canvas> --}}
+                                                <div class=" py-5" id="progress_three"
+                                                    style="position: relative; margin: 4px; height: 160px; background: none; width: 320px; background: none; float: left; text-align: center;">
+                                                    <div class="barOverflow"
+                                                        style="position: relative; width: 280px; height: 140px; margin-bottom: -14px; overflow: hidden;">
+                                                        <div class="bar"
+                                                            style="position: absolute; top: 0; left: 0; width: 280px; height: 280px; border-radius: 50%; box-sizing: border-box; border: 10px solid #ccc; border-bottom-color: #8db1cc; border-right-color: #8db1cc; transform: rotate(45deg);">
+                                                        </div>
+                                                    </div>
+                                                    <span
+                                                        style="font-size: 25px; position: absolute; top: 80%; left: 45%; transform: translate(-50%, -50%);"><span
+                                                            id="heading_three">0</span><span>%</span></span>
                                                 </div>
                                             </div>
-                                            <span
-                                                style="font-size: 25px; position: absolute; top: 80%; left: 45%; transform: translate(-50%, -50%);"><span
-                                                    id="heading_four">0</span><span>%</span></span>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="mt-5 col-md-4">
-                                    <h4 class="fs-4 ">Driving Productivity</h4>
+                            </div>
+                            <div class="col-md-4 mb-4">
+                                <div class="card h-md-100" dir="ltr" style="min-height: 400px;">
+                                    <div class="card-body row">
+                                        <div class="mb-2 col-md-4">
+                                            <p class="fs-4 bold-20">{{ __('messages.ignition_productivity') }}</p>
         
-                                    <div class="py-5 text-center">
-                                        {{-- <canvas id="driving_productivity" width="200" height="200"></canvas> --}}
-                                        <div class=" py-5" id="progress_five"
-                                            style="position: relative; margin: 4px; height: 160px; background: none; width: 320px; background: none; float: left; text-align: center;">
-                                            <div class="barOverflow"
-                                                style="position: relative; width: 280px; height: 140px; margin-bottom: -14px; overflow: hidden;">
-                                                <div class="bar"
-                                                    style="position: absolute; top: 0; left: 0; width: 280px; height: 280px; border-radius: 50%; box-sizing: border-box; border: 10px solid #ccc; border-bottom-color: #0bf; border-right-color: #0bf; transform: rotate(45deg);">
+                                            <div class="py-5 text-center">
+                                                {{-- <canvas id="ignition_productivity" width="200" height="200"></canvas> --}}
+                                                <div class=" py-5" id="progress_four"
+                                                    style="position: relative; margin: 4px; height: 160px; background: none; width: 320px; background: none; float: left; text-align: center;">
+                                                    <div class="barOverflow"
+                                                        style="position: relative; width: 280px; height: 140px; margin-bottom: -14px; overflow: hidden;">
+                                                        <div class="bar"
+                                                            style="position: absolute; top: 0; left: 0; width: 280px; height: 280px; border-radius: 50%; box-sizing: border-box; border: 10px solid #ccc; border-bottom-color: #2d6e66; border-right-color: #2d6e66; transform: rotate(45deg);">
+                                                        </div>
+                                                    </div>
+                                                    <span
+                                                        style="font-size: 25px; position: absolute; top: 80%; left: 45%; transform: translate(-50%, -50%);"><span
+                                                            id="heading_four">0</span><span>%</span></span>
                                                 </div>
                                             </div>
-                                            <span
-                                                style="font-size: 25px; position: absolute; top: 80%; left: 45%; transform: translate(-50%, -50%);"><span
-                                                    id="heading_five">0</span><span>%</span></span>
-        
                                         </div>
                                     </div>
                                 </div>
-                                <div class="mt-5 col-md-4">
-                                    <h4 class="fs-4 ">Idling</h4>
+                            </div>
+                            <div class="col-md-4 mb-4">
+                                <div class="card h-md-100" dir="ltr" style="min-height: 400px;">
+                                    <div class="card-body row">
+                                        <div class="mb-2 col-md-4">
+                                            <p class="fs-4 bold-20">{{ __('messages.productivity_driving') }}</p>
         
-                                    <div class="py-5 text-center">
-                                        <div class=" py-5" id="progress_six"
-                                            style="position: relative; margin: 4px; height: 160px; background: none; width: 320px; background: none; float: left; text-align: center;">
-                                            <div class="barOverflow"
-                                                style="position: relative; width: 280px; height: 140px; margin-bottom: -14px; overflow: hidden;">
-                                                <div class="bar"
-                                                    style="position: absolute; top: 0; left: 0; width: 280px; height: 280px; border-radius: 50%; box-sizing: border-box; border: 10px solid #ccc; border-bottom-color: #0bf; border-right-color: #0bf; transform: rotate(45deg);">
+                                            <div class="py-5 text-center">
+                                                {{-- <canvas id="driving_productivity" width="200" height="200"></canvas> --}}
+                                                <div class=" py-5" id="progress_five"
+                                                    style="position: relative; margin: 4px; height: 160px; background: none; width: 320px; background: none; float: left; text-align: center;">
+                                                    <div class="barOverflow"
+                                                        style="position: relative; width: 280px; height: 140px; margin-bottom: -14px; overflow: hidden;">
+                                                        <div class="bar"
+                                                            style="position: absolute; top: 0; left: 0; width: 280px; height: 280px; border-radius: 50%; box-sizing: border-box; border: 10px solid #ccc; border-bottom-color: #bea19c; border-right-color: #bea19c; transform: rotate(45deg);">
+                                                        </div>
+                                                    </div>
+                                                    <span
+                                                        style="font-size: 25px; position: absolute; top: 80%; left: 45%; transform: translate(-50%, -50%);"><span
+                                                            id="heading_five">0</span><span>%</span></span>
+        
                                                 </div>
                                             </div>
-                                            <span
-                                                style="font-size: 25px; position: absolute; top: 80%; left: 45%; transform: translate(-50%, -50%);"><span
-                                                    id="heading_six">0</span><span>%</span></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-4">
+                                <div class="card h-md-100" dir="ltr" style="min-height: 400px;">
+                                    <div class="card-body row">
+                                        <div class="mb-2 col-md-4">
+                                            <p class="fs-4 bold-20">{{ __('messages.excessive_idling') }}</p>
+        
+                                            <div class="py-5 text-center">
+                                                {{-- <canvas id="idling" width="200" height="200"></canvas> --}}
+                                                <div class=" py-5" id="progress_six"
+                                                    style="position: relative; margin: 4px; height: 160px; background: none; width: 320px; background: none; float: left; text-align: center;">
+                                                    <div class="barOverflow"
+                                                        style="position: relative; width: 280px; height: 140px; margin-bottom: -14px; overflow: hidden;">
+                                                        <div class="bar"
+                                                            style="position: absolute; top: 0; left: 0; width: 280px; height: 280px; border-radius: 50%; box-sizing: border-box; border: 10px solid #ccc; border-bottom-color: #8c6d73; border-right-color: #8c6d73; transform: rotate(45deg);">
+                                                        </div>
+                                                    </div>
+                                                    <span
+                                                        style="font-size: 25px; position: absolute; top: 80%; left: 45%; transform: translate(-50%, -50%);"><span
+                                                            id="heading_six">0</span><span>%</span></span>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
