@@ -366,15 +366,9 @@
                         <div class="form-group">
                             <label>{{ __('messages.designation') }}</label>
                             <select class="form-control form-control-solid" name="type" required>
-                                @foreach ($types as $key => $value)
-                                    <option value="{{ $value }}">
-                                        @if ($value == 'Admin')
-                                            {{ __('messages.admin') }}
-                                        @elseif($value == 'Manager')
-                                            {{ __('messages.manager') }}
-                                        @endif
-                                    </option>
-                                @endforeach
+                                <option value="Manager" selected>
+                                    {{ __('messages.manager') }}
+                                </option>
                             </select>
                         </div>
 
@@ -452,15 +446,9 @@
                         <div class="form-group">
                             <label>{{ __('messages.designation') }}</label>
                             <select class="form-control form-control-solid" id="userType" name="type" required>
-                                @foreach ($types as $key => $value)
-                                    <option value="{{ $value }}">
-                                        @if ($value == 'Admin')
-                                            {{ __('messages.admin') }}
-                                        @elseif($value == 'Manager')
-                                            {{ __('messages.manager') }}
-                                        @endif
-                                    </option>
-                                @endforeach
+                                <option value="Manager" selected>
+                                    {{ __('messages.manager') }}
+                                </option>
                             </select>
                         </div>
 
@@ -555,9 +543,8 @@
                 customClass: {
                     confirmButton: "btn font-weight-bold btn-light-danger"
                 }
-            }).then(function() {
-            });
-        }else if (password != confirm_password) {
+            }).then(function() {});
+        } else if (password != confirm_password) {
             swal.fire({
                 text: "Password do not match",
                 icon: "error",
@@ -566,9 +553,8 @@
                 customClass: {
                     confirmButton: "btn font-weight-bold btn-light-danger"
                 }
-            }).then(function() {
-            });
-        }else{
+            }).then(function() {});
+        } else {
             $("#changePasswordForm").submit()
         }
     })

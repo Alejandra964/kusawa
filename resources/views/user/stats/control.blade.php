@@ -170,7 +170,7 @@
                                                         {{ __('messages.excessive_acceleration') }}</span>
 
                                                     <div
-                                                        class="row d-flex justify-content-around align-items-center mt-11">
+                                                        class="row d-flex justify-content-around align-items-center mt-5">
                                                         <svg class="col-5 p-0" width="74" height="50"
                                                             viewBox="0 0 74 64" fill="none"
                                                             xmlns="http://www.w3.org/2000/svg">
@@ -230,14 +230,14 @@
 
                                                         <div class="col-7 text-end">
                                                             {{-- <span class="greater-90">&#62;90 C</span> --}}
-                                                            <span class="spa-num" id="acceleration">0</span>
+                                                            <span class="spa-num" style="font-size: 25px;"  id="acceleration">0</span>
 
                                                         </div>
                                                     </div>
-                                                    <span
-                                                        style="color:white;background: transparent; border-radius: 8px; display: inline-block;  padding: 0.25rem;">
-                                                        {{ __('messages.number_of_events') }}</span>
                                                 </div>
+                                                <span
+                                                    style="color:white;background: transparent; border-radius: 8px; margin-left: 40px;display: inline-block;  padding: 0.25rem;">
+                                                    {{ __('messages.number_of_events') }}</span>
                                                 <!--end::Heading-->
 
                                             </div>
@@ -367,7 +367,7 @@
 
                                                         <div class="col-7 text-end">
                                                             {{-- <span class="greater-90">&#62;90 C</span> --}}
-                                                            <span class="spa-num" id="braking">0</span>
+                                                            <span class="spa-num" style="font-size: 25px;"  id="braking">0</span>
 
                                                         </div>
 
@@ -376,7 +376,7 @@
 
                                                 </div>
                                                 <span
-                                                    style="color:white;background: transparent; border-radius: 8px; display: inline-block;  padding: 0.25rem;">
+                                                    style="color:white;background: transparent; border-radius: 8px; display: inline-block; margin-top: -35px;    margin-left: 40px; padding: 0.25rem;">
                                                     {{ __('messages.number_of_events') }}</span>
                                                 <!--end::Heading-->
 
@@ -485,16 +485,16 @@
 
                                                         <div class="col-7 text-end">
                                                             {{-- <span class="greater-90">&#62;90 C</span> --}}
-                                                            <span class="spa-num" id="impacts">38</span>
+                                                            <span class="spa-num" style="font-size: 25px;"  id="impacts">0</span>
 
                                                         </div>
 
 
                                                     </div>
-                                                    <span
-                                                        style="color:white;background: transparent; border-radius: 8px; display: inline-block;  padding: 0.25rem;">
-                                                        {{ __('messages.number_of_events') }}</span>
                                                 </div>
+                                                <span
+                                                    style="color:white;background: transparent; border-radius: 8px; display: inline-block; margin-top: -35px;    margin-left: 40px; padding: 0.25rem;">
+                                                    {{ __('messages.number_of_events') }}</span>
                                                 <!--end::Heading-->
 
                                             </div>
@@ -529,8 +529,8 @@
     $("#stats_sub_menu").attr('style', "");
     $("#stats_control_menu").addClass("menu-item-active");
 
-    status()
 
+    status()
     function status() {
         $.ajax({
             url: "{{ url('/stats/control/status') }}",
@@ -625,13 +625,9 @@
                 setInterval(getStatus, 5000);
             }
         });
-
     }
 
-
-
     ignition()
-
     function ignition() {
         $.ajax({
             url: "{{ url('/stats/control/ignition') }}",
@@ -642,8 +638,6 @@
                 console.log(data);
                 var labels = [];
                 var values = [];
-
-
                 for (let property in data[0]) {
                     if (property == "moving")
                         labels.push("{{ __('messages.working') }}");
@@ -653,11 +647,6 @@
                         labels.push("{{ __('messages.maintenance') }}");
                     values.push(data[0][property]);
                 }
-
-                console.log(labels);
-                console.log(values);
-
-
 
                 var ctx = document.getElementById('ignitionOnChart').getContext('2d');
 

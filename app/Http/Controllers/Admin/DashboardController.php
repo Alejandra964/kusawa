@@ -151,8 +151,8 @@ class DashboardController extends Controller
     }
 
     public function maintenance(Request $request){
-        $expired = Maintenance::where('completed_at','!=',null)->where('maintenance_at','<', date('Y-m-d H:i:s',strtotime('now')))->count();
-        $upToDate = Maintenance::where('completed_at','!=',null)->count();
+        $expired = Maintenance::where('completed_at','!=',null)->where('maintenance_at','<', date('Y-m-d H:i:s',strtotime('now')))->groupBy('forklift_id')->count();
+        $upToDate = Maintenance::where('completed_at','!=',null)->groupBy('forklift_id')->count();
            
         $data = [];
         $data['expired'] = $expired;

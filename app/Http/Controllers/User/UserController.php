@@ -39,8 +39,9 @@ class UserController extends Controller
         if ($request->ajax()) {
             $users = User::where('type', '!=', 'SuperAdmin')
                 ->where('type', '!=', 'Forklift Operator')
+                ->where('type', '!=', 'Admin')
                 ->where('company_id', Auth::user()->company_id)
-                ->where('id', '!=', Auth::user()->id)
+                // ->where('id', '!=', Auth::user()->id)
                 ->get();
             return DataTables::of($users)->editColumn('image', function ($img) {
                 $path = URL::asset('assets/media/user-profile-images/' . $img->image);
@@ -49,13 +50,12 @@ class UserController extends Controller
         }
         $companies = Company::get();
         $types = User::userTypes();
-        $totalUsers = (User::where('type', '!=', 'Forklift Operator')
+        $totalUsers = User::where('type', '!=', 'Forklift Operator')
             ->where('company_id', Auth::user()->company_id)
-            ->count())
-            - 1;
-        $totalAdmins = (User::where('type', 'Admin')
+            ->count();
+        $totalAdmins = User::where('type', 'Admin')
             ->where('company_id', Auth::user()->company_id)
-            ->count()) - 1;
+            ->count();
         $totalManagers = User::where('type', 'Manager')
             ->where('company_id', Auth::user()->company_id)->count();
         return view('user/users', compact('companies', 'types', 'totalUsers', 'totalAdmins', 'totalManagers'));
@@ -130,7 +130,7 @@ class UserController extends Controller
                 return "<img src='" . $path . "' height='120' width='120'>";
             })->escapeColumns([])->make(true);
         }
-        $warehouses = Warehouse::get();
+        $warehouses = Warehouse::where('company_id',Auth::user()->company_id)->get();
         $totalOperators = User::where('type', 'Forklift Operator')
             ->where('company_id', Auth::user()->company_id)
             ->count();

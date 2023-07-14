@@ -1064,12 +1064,12 @@
                             <div class="card-body p-5 d-flex flex-column">
                                 <!--begin::Heading-->
                                 <div class="mb-2 card-ins">
-                                    <p style="font-weight: bold;font-size: 15px;">{{ __('messages.effective_use') }}</p>
+                                    <p style="font-weight: bold;font-size: 15px;">{{ __('messages.fleet_utilization') }}</p>
     
                                     <div class="row d-flex text-center align-items-center">
                                         <div class="col-12">
-                                            <p
-                                                class="m-auto  bold-20" style="color:#6b869b;font-size:40px;font-weight: 700;">40%</p>
+                                            <p id="fleet_utilization"
+                                                class="m-auto  bold-20" style="color:#6b869b;font-size:40px;font-weight: 700;">0%</p>
                                         </div>
                                     </div>
                                 </div>
@@ -1100,12 +1100,12 @@
                             <div class="card-body p-5 d-flex flex-column ">
                                 <!--begin::Heading-->
                                 <div class="mb-2 card-ins">
-                                    <p style="font-weight: bold;font-size: 15px;">{{ __('messages.effective_utilization') }}</p>
+                                    <p style="font-weight: bold;font-size: 15px;">{{ __('messages.fleet_inactivity') }}</p>
     
                                     <div class="row d-flex text-center align-items-center">
                                         <div class="col-12">
                                             <p
-                                                class="m-auto bold-20" style="color:#6b869b;font-size:40px;font-weight: 700;">75%</p>
+                                                class="m-auto bold-20" style="color:#6b869b;font-size:40px;font-weight: 700;">0%</p>
                                         </div>
                                     </div>
                                 </div>
@@ -1216,6 +1216,9 @@ $("#dashboard_menu").addClass("menu-item-active");
                 });
                 $("#total-fleet-status").html("<h2 class='px-5'>" + (total_fleet) +
                     "</h2>{{ __('messages.forklifts') }}")
+
+                $("#fleet_utilization").html( (((data.moving + data.idle) / total_fleet) * 100 ).toFixed(0) + "%")
+
             }
         });
     }

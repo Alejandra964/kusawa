@@ -964,9 +964,11 @@ var leaflet = L.map('map', {
             type: "GET",
             url: "{{ url('admin/checklist/disable') }}" + "/" + $("#forklift_id").val(),
             success: function(response) {
-                // Do something with the response
-                // $("#operator_checklists").html(response);
-                toastr.success('Disabled successfully!');
+                if(response == false){
+                    toastr.error("Checklist not found")
+                }else{
+                    toastr.success('Disabled successfully!');
+                }
 
             },
             error: function() {
@@ -1064,21 +1066,6 @@ var leaflet = L.map('map', {
             $("#fork_operator").html(htmlNo)
         }
 
-
-        // if (data.forklift.daily_checklist == null) {
-
-        //     $("#fork_checklist").html(htmlNo)
-        //     $("#fork_checklist_not").html(htmlYes)
-        // } else {
-        //     $("#fork_checklist").html(htmlYes)
-        //     $("#fork_checklist_not").html(htmlNo)
-
-        // }
-        // if (data.forklift.restricted == 1) {
-        //     $("#fork_restricted").html(htmlYes)
-        // } else {
-        //     $("#fork_restricted").html(htmlNo)
-        // }
 
         $("#fork_serie").html(data.forklift.serie)
 

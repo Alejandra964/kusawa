@@ -27,10 +27,10 @@
                 <div id="kt_header_menu" class="d-flex h-100 align-items-center">
                     <!--begin::Header Nav-->
                     <ul class="nav align-items-center">
-    
+
                         <li class="nav-item dropdown">
-                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#" role="button"
-                                aria-haspopup="true" aria-expanded="false">
+                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#"
+                                role="button" aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.users') }}
                             </a>
                             <span class="mx-2 text-muted"></span>
@@ -51,7 +51,7 @@
                                 {!! __('messages.warehouse') !!}
                             </a>
                             <span class="mx-2 text-muted"></span>
-                            
+
                         </li>
                         <li class="nav-item ">
                             <a class="nav-link  mx-2  rounded-0" href="{{ url('forklifts') }}" role="button"
@@ -67,11 +67,16 @@
                             <span class="mx-2 text-muted"></span>
                         </li>
                         <li class="nav-item dropdown">
-                            <a class="nav-link h-100 dropdown-toggle active bg-primary text-white" data-toggle="dropdown" href="#" role="button"
-                                aria-haspopup="true" aria-expanded="false">
+                            <a class="nav-link h-100 dropdown-toggle active bg-primary text-white"
+                                data-toggle="dropdown" href="#" role="button" aria-haspopup="true"
+                                aria-expanded="false">
                                 {{ __('messages.inspections') }}
                             </a>
-                            <span class="mx-2 text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>{{ __('messages.routine_inspections') }}</span>
+                            <span class="mx-2 text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="16"
+                                    height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M5 12h13M12 5l7 7-7 7" />
+                                </svg>{{ __('messages.routine_inspections') }}</span>
 
                             <div class="dropdown-menu">
                                 <a class="dropdown-item active " href="{{ url('/inspections') }}">
@@ -90,7 +95,7 @@
             </div>
             <!--end::Header Menu Wrapper-->
             <!--begin::Topbar-->
-            
+
             <!--end::Topbar-->
         </div>
         <!--end::Container-->
@@ -173,21 +178,22 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.js"></script>
 <script>
-   
-
-   $("#inspection_menu").addClass("menu-item-active");
+    $("#inspection_menu").addClass("menu-item-active");
     $("#inspections_main_menu").addClass("menu-item-open");
     $("#inspections_sub_menu").attr('style', "");
     $("#users_main_menu").addClass("menu-item-active");
 
- 
+
     $(document).ready(function() {
         var table = $('#inspections_datatable').DataTable({
             paging: true,
             responsive: false,
             processing: false,
             serverSide: false,
-
+            columnDefs: [{
+                orderable: false,
+                targets: [0,1,2,3,4]
+            }],
             ajax: {
                 url: "{{ url('/inspections') }}"
             },
@@ -217,6 +223,23 @@
                     } else {
                         return row.operator.name
                     }
+                }
+
+            }, {
+                data: 'created_at',
+                title: '{{ __('messages.time') }}',
+                render: function(data, type, row) {
+                    const dateString = data;
+                    const date = new Date(dateString);
+
+                    const day = date.getDate().toString().padStart(2, '0');
+                    const month = (date.getMonth() + 1).toString().padStart(2, '0');
+                    const year = date.getFullYear().toString();
+                    const hours = date.getHours().toString().padStart(2, '0');
+                    const minutes = date.getMinutes().toString().padStart(2, '0');
+
+                    const formattedDate = `${day}/${month}/${year} ${hours}:${minutes}`;
+                    return formattedDate;
                 }
 
             }, {
@@ -289,5 +312,4 @@
 
         });
     });
-
 </script>

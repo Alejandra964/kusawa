@@ -1004,9 +1004,11 @@ var leaflet = L.map('map', {
             type: "GET",
             url: "{{ url('/checklist/disable') }}" + "/" + $("#forklift_id").val(),
             success: function(response) {
-                // Do something with the response
-                // $("#operator_checklists").html(response);
-                toastr.success('Disabled successfully!');
+                if(response == false){
+                    toastr.error("Checklist not found")
+                }else{
+                    toastr.success('Disabled successfully!');
+                }
 
             },
             error: function() {

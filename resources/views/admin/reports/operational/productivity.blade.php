@@ -991,7 +991,7 @@
         var $bar = $container.find(".bar");
         var $val = $container.find("#" + data.headingId);
         // var perc = parseInt($val.text(), 10);
-        var perc = 23
+        var perc = 0
 
         console.log();
         $({

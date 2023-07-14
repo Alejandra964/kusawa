@@ -203,7 +203,10 @@
             responsive: false,
             processing: false,
             serverSide: false,
-
+            columnDefs: [{
+                orderable: false,
+                targets: [0,1,2,3,4]
+            }],
             ajax: {
                 url: "{{ url('/admin/inspections') }}"
             },
@@ -233,6 +236,23 @@
                     } else {
                         return row.operator.name
                     }
+                }
+
+            }, {
+                data: 'created_at',
+                title: '{{ __('messages.time') }}',
+                render: function(data, type, row) {
+                    const dateString = data;
+                    const date = new Date(dateString);
+
+                    const day = date.getDate().toString().padStart(2, '0');
+                    const month = (date.getMonth() + 1).toString().padStart(2, '0');
+                    const year = date.getFullYear().toString();
+                    const hours = date.getHours().toString().padStart(2, '0');
+                    const minutes = date.getMinutes().toString().padStart(2, '0');
+
+                    const formattedDate = `${day}/${month}/${year} ${hours}:${minutes}`;
+                    return formattedDate;
                 }
 
             }, {

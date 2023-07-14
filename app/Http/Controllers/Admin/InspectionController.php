@@ -29,7 +29,7 @@ class InspectionController extends Controller
     public function index(Request $request)
     {
         if ($request->ajax()) {
-            $users = ForkliftInspection::with('forklift', 'operator')->get();
+            $users = ForkliftInspection::with('forklift', 'operator')->orderBy('created_at','desc')->get();
             return DataTables::of($users)->make(true);
         }
         return view('admin/inspections');
@@ -44,7 +44,7 @@ class InspectionController extends Controller
     public function customInspections(Request $request)
     {
         if ($request->ajax()) {
-            $users = ForkliftInspection::where('custom', 1)->with('forklift', 'operator')->get();
+            $users = ForkliftInspection::where('custom', 1)->with('forklift', 'operator')->orderBy('created_at','desc')->get();
             return DataTables::of($users)->make(true);
         }
         $operatorIds = Forklift::pluck('operator_id');
@@ -106,9 +106,11 @@ class InspectionController extends Controller
     }
     public function disableChecklist($forklift)
     {
-        $inspection = ForkliftInspection::where('forklift_id', $forklift)->where('created_at', '>=', date('Y-m-d', strtotime('now')))->first();
-        $inspection->disabled = 0;
-        return $inspection->save();
+        $inspection = ForkliftInspection::where('forklift_id', $forklift)->where('created_at', '>=', date('Y-m-d', strtotime('now')))->where('custom',null)->first();
+        if($inspection != null){
+            return $inspection->delete();
+        }
+        return false;
     }
 
     public function messageToOperator($fcm_token)

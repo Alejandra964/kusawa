@@ -45,7 +45,7 @@ class UsersController extends Controller
         }
         $companies = Company::get();
         $types = User::userTypes();
-        $totalUsers = (User::where('type', '!=', 'Forklift Operator')->count()) - 1;
+        $totalUsers = User::where('type', '!=', 'Forklift Operator')->count();
         $totalAdmins = User::where('type', 'Admin')->count();
         $totalManagers = User::where('type', 'Manager')->count();
         return view('admin/users', compact('companies', 'types', 'totalUsers', 'totalAdmins', 'totalManagers'));
@@ -95,6 +95,12 @@ class UsersController extends Controller
         $user = User::where('email', $request->email)->first();
         if (isset($user->id)) {
             return redirect()->back()->with('error', 'Email already exists.');
+        }
+        if($request->type == "Admin"){
+            $user = User::where('company_id',$request->company_id)->where('type','Admin')->first();
+            if($user != null){
+                return redirect()->back()->with('error','Admin for this company already exists');
+            }
         }
         $tc_user_id = $this->TcUserService->createTcUser($request);
         if ($tc_user_id) {
@@ -277,6 +283,15 @@ class UsersController extends Controller
         $user = User::where('email', $request->email)->where('id', '!=', $request->user_id)->first();
         if (isset($user->id)) {
             return redirect()->back()->with('error', 'Email already exists.');
+        }
+        if($request->type == "Admin"){
+            $user = User::where('company_id',$request->company_id)
+            ->where('id','!=',$request->user_id)
+            ->where('type','Admin')
+            ->first();
+            if($user != null){
+                return redirect()->back()->with('error','Admin for this company already exists');
+            }
         }
         $user = User::find($request->user_id);
         $user->name = $request->name;

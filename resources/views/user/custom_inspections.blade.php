@@ -176,7 +176,7 @@
                                     </g>
                                 </svg>
                                 <!--end::Svg Icon-->
-                            </span>{{ __('messages.add_new') }}
+                            </span>{{ __('messages.add_inspection') }}
                         </button>
                     </div>
                 </div>
@@ -213,7 +213,6 @@
                     method="POST">
                     @csrf
                     <div class="card-body">
-
                         <div class="form-group">
                             <label>{{ __('messages.operator') }}:</label>
                             <select class="form-control form-control" id="operator_select_option_id" required multiple
@@ -307,6 +306,10 @@ href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.16/css/bo
             responsive: false,
             processing: false,
             serverSide: false,
+            columnDefs: [{
+                orderable: false,
+                targets: [0,1,2,3,4]
+            }],
             ajax: {
                 url: "{{ url('custom/inspections') }}"
             },
@@ -338,6 +341,23 @@ href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.16/css/bo
                 }
 
             }, {
+                data: 'created_at',
+                title: '{{ __('messages.time') }}',
+                render: function(data, type, row) {
+                    const dateString = data;
+                    const date = new Date(dateString);
+
+                    const day = date.getDate().toString().padStart(2, '0');
+                    const month = (date.getMonth() + 1).toString().padStart(2, '0');
+                    const year = date.getFullYear().toString();
+                    const hours = date.getHours().toString().padStart(2, '0');
+                    const minutes = date.getMinutes().toString().padStart(2, '0');
+
+                    const formattedDate = `${day}/${month}/${year} ${hours}:${minutes}`;
+                    return formattedDate;
+                }
+
+            },{
                 data: 'operator_id',
                 title: '{{ __('messages.status') }}',
                 render: function(data, type, row) {

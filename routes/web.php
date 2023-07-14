@@ -110,7 +110,7 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::get('/get/company/operators/{id}', [AdminCompaniesController::class, 'companyOperators']);
   Route::put('/forklift-status/{id}', [AdminForkliftsController::class, 'changeStatus']);
   Route::get('/forklifts/positions', [AdminForkliftsController::class, 'positions']);
-  Route::get('/checklist/disable/{forklift}', [UserInspectionController::class, 'disableChecklist']);
+  // Route::get('/checklist/disable/{forklift}', [UserInspectionController::class, 'disableChecklist']);
   Route::post('/update/forklift/status', [AdminForkliftsController::class, 'changeAvailability']);
 
 
@@ -127,6 +127,7 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::get('operational/control', [AdminReportsController::class, 'control']);
   Route::get('operational/maintainence', [AdminReportsController::class, 'maintenance']);
   Route::post('get/maintenance/count', [AdminReportsController::class, 'maintenanceCount']);
+  Route::get('immobilize/forklift/{id}/{type}', [AdminReportsController::class, 'immobilize']);
   Route::get('operational/productivity', [AdminReportsController::class, 'productivity']);
   Route::get('operational/security', [AdminReportsController::class, 'security']);
   Route::post('/get/operator/checklists', [AdminReportsController::class, 'getChecklists']);
@@ -205,6 +206,7 @@ Route::group(['middleware' => ['userauth']], function () {
   Route::get('get/checklists/count', [UserDashboardController::class, 'checklists']);
   Route::get('get/maintenances/count', [UserDashboardController::class, 'maintenance']);
   Route::get('get/operators/count', [UserDashboardController::class, 'operator']);
+  Route::get('get/forklift/utilization', [UserDashboardController::class, 'utilization']);
   Route::get('devices/idle', [UserDashboardController::class, 'idle_time']);
   Route::get('devices/alarms', [UserDashboardController::class, 'alarms']);
   Route::get('devices/status', [UserDashboardController::class, 'status']);
@@ -251,6 +253,7 @@ Route::group(['middleware' => ['userauth']], function () {
   Route::get('operational/control', [UserReportsController::class, 'control']);
   Route::get('operational/maintainence', [UserReportsController::class, 'maintenance']);
   Route::post('get/maintenance/count', [UserReportsController::class, 'maintenanceCount']);
+  Route::get('immobilize/forklift/{id}/{type}', [UserReportsController::class, 'immobilize']);
   Route::get('operational/productivity', [UserReportsController::class, 'productivity']);
   Route::get('operational/security', [UserReportsController::class, 'security']);
   Route::post('/get/operator/checklists', [UserReportsController::class, 'getChecklists']);

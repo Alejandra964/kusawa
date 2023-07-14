@@ -254,6 +254,7 @@
                                 <h4 class="menu-text ">{{ __('messages.options') }}</h4>
                                 <i class="menu-icon ki ki-bold-more-hor icon-md"></i>
                             </li>
+                            @if(auth()->user()->type == "Admin")
                             <li class="menu-item menu-item-submenu" id="users_main_menu"><a
                                     href="{{ url('users') }}" class="menu-link">
                                     <span class="svg-icon menu-icon">
@@ -277,6 +278,7 @@
                                     <span class="menu-text">&nbsp;&nbsp;{{ __('messages.register') }}</span></a>
 
                             </li>
+                            @endif
                             <li class="menu-item menu-item-submenu" id="reports_menu" aria-haspopup="true"><a
                                     href="{{ url('operational/control') }}" class="menu-link">
                                     <span class="svg-icon menu-icon ">

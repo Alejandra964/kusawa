@@ -194,7 +194,7 @@
                             </div>
                             <div class="col-md-3 p-0 d-flex">
                                 <img src="{{ asset('assets/media/icons/Forklift icon.png') }}"
-                                    style="width: 100px; max-width: 100%;" alt="Forklift icon">x
+                                    style="width: 100px; max-width: 100%;" alt="Forklift icon">
                             </div>
                         </div>
                         <div id="kt_card_widget_13_chart" class="row p-6 mb-3">
