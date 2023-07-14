@@ -34,10 +34,12 @@ class MaintenanceController extends Controller
             $response  = $this->TcDeviceService->devicePosition($device_ids);
             return DataTables::of($data)->addIndexColumn()->make(true);
         }
-
+        $forklift_ids = Forklift::where('company_id',Auth::user()->company_id)->pluck('id');
+        $pending = Maintenance::whereIn('forklift_id',$forklift_ids)->where('completed_at',null)->count();
+        $performed = Maintenance::whereIn('forklift_id',$forklift_ids)->where('completed_at','!=',null)->count();
         $forklifts = Forklift::where('company_id',Auth::user()->company_id)->get();
         // dd($forklifts);
-        return view('user.maintenance', compact('forklifts'));
+        return view('user.maintenance', compact('forklifts','pending','performed'));
     }
 
 
@@ -53,7 +55,7 @@ class MaintenanceController extends Controller
         $data->days = 0;
         if ($request->type == "Time") {
             $current_timestamp = time();
-            $new_timestamp = strtotime('+' . ($request->hours == null ? 0 : $request->hours) . ' hours', $current_timestamp);
+            $new_timestamp = strtotime('+' . ($request->hours == null ? 0 : ($request->hours - 4)) . ' hours', $current_timestamp);
             $data->maintenance_at = date('Y-m-d H:i:s',$new_timestamp);
             $data->hours = $request->hours;
         }else{
@@ -95,7 +97,7 @@ class MaintenanceController extends Controller
         $data->description = $request->description;
         if ($request->type == "Time") {
             $current_timestamp = strtotime($data->created_at);
-            $new_timestamp = strtotime('+' . ($request->hours == null ? 0 : $request->hours) . ' hours', $current_timestamp);
+            $new_timestamp = strtotime('+' . ($request->hours == null ? 0 : ($request->hours - 4)) . ' hours', $current_timestamp);
             $data->maintenance_at = date('Y-m-d H:i:s',$new_timestamp);
             // $data->days = $request->days;
             $data->hours = $request->hours;

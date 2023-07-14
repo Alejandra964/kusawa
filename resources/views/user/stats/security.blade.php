@@ -94,19 +94,19 @@
                             <div class="col-md-12 mb-2">
                                 <h3>{{ __('messages.operators') }}</h3>
                                 <div class=" row">
-                                    <div class="mb-2 col-md-12">
+                                    <div class="col-md-12">
                                         <p class="fs-4 bold-20"> {{ __('messages.driver_license') }}</p>
-                                        <h2 class="p-5" style="    color: #6b896b;"  id="license_count"> 0%</h2>
+                                        <h2 class="p-4" style="    color: #6b896b;"  id="license_count"> 0%</h2>
 
                                     </div>
 
-                                    <div class="mb-2 col-md-12">
+                                    <div class="col-md-12">
                                         <p class="fs-4 bold-20">{{ __('messages.forklift_handle_training') }}</p>
-                                        <h2 class="p-5 " style="    color: #d7d29f;" id="training_count"> 0%</h2>
+                                        <h2 class="p-4 " style="    color: #d7d29f;" id="training_count"> 0%</h2>
                                     </div>
-                                    <div class="mb-2 col-md-12">
+                                    <div class="col-md-12">
                                         <p class="fs-4 bold-20">{{ __('messages.identity_card') }}</p>
-                                        <h2 class="p-5" style="color:#d70504" id="id_count"> 0%</h2>
+                                        <h2 class="p-4" style="color:#d70504" id="id_count"> 0%</h2>
 
                                     </div>
 

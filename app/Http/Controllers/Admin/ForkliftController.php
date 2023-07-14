@@ -288,6 +288,7 @@ class ForkliftController extends Controller
             $forklift->equipment_certificate = $image;
         }
 
+        dd($forklift);
         if ($forklift->save()) {
             return redirect()->back()->with('success', 'Forklift updated successfully.');
         }

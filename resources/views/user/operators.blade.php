@@ -245,16 +245,7 @@
                             <input type="text" name="ibutton_key" class="form-control form-control-solid"
                                 value="{{ old('ibutton_key') }}" required />
                         </div>
-                        <div class="form-group">
-                            <label>{{ __('messages.driving') }} {{ __('messages.license') }}#</label>
-                            <input type="text" name="license" class="form-control form-control-solid" required
-                                value="{{ old('license') }}" />
-                        </div>
-                        <div class="form-group">
-                            <label>{{ __('messages.training') }}&nbsp;{{ __('messages.certificate') }}</label>
-                            <input type="text" name="training_certificate" class="form-control form-control-solid"
-                                value="{{ old('training_certificate') }}" required />
-                        </div>
+                       
                         <div class="form-group">
                             <label>{!! __('messages.joining_date') !!}</label>
                             <input type="date" name="date_of_joining" class="form-control form-control-solid"
@@ -361,6 +352,11 @@
                             <input type="date" name="license_expiry" id="license_expiry_create" class="form-control form-control-solid"
                                 value="{{ old('license_expiry') }}" />
                         </div>
+                        <div class="form-group">
+                            <label>{{ __('messages.driving') }} {{ __('messages.license') }}#</label>
+                            <input type="text" name="license" class="form-control form-control-solid" required
+                                value="{{ old('license') }}" />
+                        </div>
 
                         <div class="col-lg-12 col-xl-12">
                             <label class="col-xl-6 col-lg-6 col-form-label"> {!! __("messages.training_certificate") !!}
@@ -381,6 +377,11 @@
                             <label> {{ __("messages.expiry") }}:</label>
                             <input type="date" name="training_expiry" id="training_expiry_create" class="form-control form-control-solid"
                                 value="{{ old('training_expiry') }}" />
+                        </div>
+                        <div class="form-group">
+                            <label>{{ __('messages.training') }}&nbsp;{{ __('messages.certificate') }}</label>
+                            <input type="text" name="training_certificate" class="form-control form-control-solid"
+                                value="{{ old('training_certificate') }}" required />
                         </div>
 
                     </div>
@@ -428,17 +429,6 @@
                                 class="form-control form-control-solid" value="{{ old('ibutton_key') }}" required />
                         </div>
                         <div class="form-group">
-                            <label>{!! __('messages.driving_license') !!}:</label>
-                            <input type="text" name="license" id="license"
-                                class="form-control form-control-solid" required value="{{ old('license') }}" />
-                        </div>
-                        <div class="form-group">
-                            <label>{!! __('messages.training_certificate') !!}:</label>
-                            <input type="text" name="training_certificate" id="training_certificate"
-                                class="form-control form-control-solid" value="{{ old('training_certificate') }}"
-                                required />
-                        </div>
-                        <div class="form-group">
                             <label>{!! __('messages.joining_date') !!}:</label>
                             <input type="date" name="date_of_joining" id="date_of_joining"
                                 class="form-control form-control-solid" value="{{ old('date_of_joining') }}"
@@ -463,7 +453,7 @@
                         <div class="form-group">
                             <label>{{ __('messages.assign_warehouse') }}:</label>
                             <select class="form-control form-control-solid" name="warehouse_id" id="warehouse_edit">
-                                <option hidden value="" >--{{ "messages.assign_warehouse" }}--</option>
+                                <option hidden value="" >--{{ __("messages.assign_warehouse") }}--</option>
                                 @foreach ($warehouses as $key => $value)
                                     <option value="{{ $value->id }}">{{ $value->name }}</option>
                                 @endforeach
@@ -533,6 +523,12 @@
                             <input type="date" name="license_expiry" id="license_expiry"
                                 class="form-control form-control-solid" />
                         </div>
+                        
+                        <div class="form-group">
+                            <label>{!! __('messages.driving_license') !!}:</label>
+                            <input type="text" name="license" id="license"
+                                class="form-control form-control-solid" required value="{{ old('license') }}" />
+                        </div>
                         <br><br>
                         <div class="col-lg-12 col-xl-12">
                             <label class="col-xl-6 col-lg-6 col-form-label"> {!! __("messages.training_certificate") !!}
@@ -554,6 +550,13 @@
                             <label>{{ __("messages.expiry") }}:</label>
                             <input type="date" name="training_expiry" id="training_expiry"
                                 class="form-control form-control-solid" />
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>{!! __('messages.training_certificate') !!}:</label>
+                            <input type="text" name="training_certificate" id="training_certificate"
+                                class="form-control form-control-solid" value="{{ old('training_certificate') }}"
+                                required />
                         </div>
                     </div>
                     <br>

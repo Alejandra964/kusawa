@@ -42,40 +42,47 @@
 
 
     <style>
-        .progress {
+        .toggle-switch {
             position: relative;
-            margin: 4px;
-            float: left;
-            /* height: 150px; */
-            text-align: center;
+            width: 60px;
+            height: 30px;
         }
 
-        .barOverflow {
-            /* Wraps the rotating .bar */
-            position: relative;
-            overflow: hidden;
-            /* Comment this line to understand the trick */
-            width: 90px;
-            height: 45px;
-            /* Half circle (overflow) */
-            margin-bottom: -14px;
-            /* bring the numbers up */
+        .toggle-input {
+            display: none;
         }
 
-        .bar {
-            position: absolute;
+        .toggle-label {
+            display: block;
+            position: relative;
             top: 0;
-            left: 0;
-            width: 90px;
-            height: 90px;
-            /* full circle! */
+            left: 100%;
+            width: 100%;
+            height: 100%;
+            background-color: #969696;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .toggle-input:checked+.toggle-label {
+            background-color: #d70504;
+        }
+
+        .toggle-label:before {
+            content: "";
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 24px;
+            height: 24px;
+            background-color: #ffffff;
             border-radius: 50%;
-            box-sizing: border-box;
-            border: 5px solid #eee;
-            /* half gray, */
-            border-bottom-color: #0bf;
-            /* half azure */
-            border-right-color: #0bf;
+            transition: transform 0.3s ease;
+        }
+
+        .toggle-input:checked+.toggle-label:before {
+            transform: translateX(30px);
         }
     </style>
 </head>
@@ -88,10 +95,9 @@
             <div id="kt_header_menu" class="d-flex h-100 align-items-center">
                 <!--begin::Header Nav-->
                 <ul class="nav">
-
                     <li class="nav-item dropdown">
-                        <a class="nav-link h-100 dropdown-toggle active bg-primary text-white" data-toggle="dropdown" href="#"
-                            role="button" aria-haspopup="true" aria-expanded="false">
+                        <a class="nav-link h-100 dropdown-toggle active bg-primary text-white" data-toggle="dropdown"
+                            href="#" role="button" aria-haspopup="true" aria-expanded="false">
                             {{ __('messages.operational') }}
                         </a>
                         <span class="text-muted position-absolute my-1" style="top:90%; "><svg
@@ -201,7 +207,6 @@
     </div>
     <!--end::Container-->
 </div>
-
 <div id="kt_app_content " class="app-content  flex-column-fluid pt-12">
     <!--begin::Content container-->
     <div id="kt_app_content_container" class="app-container  mx-5 ">
@@ -219,13 +224,14 @@
                             class="row d-flex justify-content-center align-items-center min-h-auto p-6 mb-3"
                             style="">
                             <div class="col-md-9 p-0">
-                                <span><b>{{ __('messages.location') }}: </b> <span id="fork_loc"   style="cursor: pointer;">-</span> </span><br>
+                                <span><b>{{ __('messages.location') }}: </b> <span id="fork_loc"
+                                        style="cursor: pointer;">-</span> </span><br>
                                 <span><b>{{ __('messages.brand') }}: </b> <span id="fork_brand">-</span>
                                 </span><br>
                                 <span><b>{{ __('messages.model') }}: </b> <span id="fork_model">-</span>
                                 </span><br>
                                 <span><b>Serie: </b> <span id="fork_serie">-</span> </span><br>
-                                <span><b>{{ __("messages.type") }}: </b> <span id="fork_type">-</span> </span><br>
+                                <span><b>{{ __('messages.type') }}: </b> <span id="fork_type">-</span> </span><br>
                             </div>
                             <div class="col-md-3 p-0 d-flex">
                                 <img src="{{ asset('assets/media/icons/Forklift icon.png') }}"
@@ -332,15 +338,19 @@
                                 </div> --}}
 
                                 <h5 style="text-align: center;">{{ __('messages.activate_cutting') }}</h5>
-                                <a style="margin-left: 40%;" title="" class="switch switch-lg" href="javascript:;" > <label> <input class="forklift-status" type="checkbox"   name="status" /> <span></span> </label> </a>
+                                {{-- <a style="margin-left: 40%;" title="" class="switch switch-lg"
+                                    href="javascript:;"> <label> <input class="forklift-status" id="immobilize"
+                                            type="checkbox" name="status" /> <span></span> </label> </a> --}}
 
-
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="toggle" class="toggle-input">
+                                    <label for="toggle" class="toggle-label"></label>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-
             <div class="col-lg-8 mb-5">
                 <div class="card">
                     {{-- <div class="card-header">
@@ -407,8 +417,6 @@
                                                     </g>
                                                 </svg> <span>{{ __('messages.forklifts') }} ID</span></div>
                                         </th>
-
-
                                         <th width="20%" class="th-lg" scope="col">
                                             <div>
                                                 <svg width="24" height="23" viewBox="0 0 24 23"
@@ -475,7 +483,6 @@
                                                 <span> {{ __('messages.last_reading') }}</span>
                                             </div>
                                         </th>
-
                                         {{-- <th class="th-lg" scope="col">
                                             <div>
                                                 <svg width="14" height="24" viewBox="0 0 14 24"
@@ -530,7 +537,6 @@
                                                             fill="white" />
                                                     </g>
                                                 </svg>
-
                                                 <span>{{ __('messages.hr_prev_main') }}</span>
                                             </div>
                                         </th>
@@ -561,7 +567,6 @@
                                                             fill="white" />
                                                     </g>
                                                 </svg>
-
                                                 <span>{{ __('messages.hr_corr_main') }}</span>
                                             </div>
                                         </th>
@@ -636,11 +641,9 @@
                                                             fill="white" />
                                                     </g>
                                                 </svg>
-
                                                 <span>{{ __('messages.high_temperature') }}</span>
                                             </div>
                                         </th>
-
                                         <th class="th-lg" scope="col">
                                             <div>
                                                 <svg width="51" height="18" viewBox="0 0 51 18"
@@ -668,10 +671,7 @@
                                                         d="M48.5009 13.8473C47.808 13.8473 47.2445 13.2485 47.2445 12.5123C47.2445 12.0483 47.8871 10.9435 48.5013 10.0513C49.1151 10.9426 49.7572 12.0475 49.7572 12.5123C49.7572 13.2485 49.1937 13.8473 48.5009 13.8473ZM48.0265 8.66636C47.6956 9.09623 46.0469 11.3022 46.0469 12.5123C46.0469 13.9093 47.1476 15.0454 48.5009 15.0454C49.8541 15.0454 50.9548 13.9093 50.9548 12.5123C50.9548 11.3026 49.3057 9.09665 48.9753 8.66636C48.7489 8.3709 48.2528 8.3709 48.0265 8.66636Z"
                                                         fill="white" />
                                                 </svg>
-
                                                 <span>{{ __('messages.Oil_pressure') }}</span>
-
-
                                             </div>
                                         </th>
                                         <th class="th-lg" scope="col">
@@ -741,7 +741,6 @@
                                                             fill="white" />
                                                     </g>
                                                 </svg>
-
                                                 <span>{{ __('messages.transmission_oil') }}</span>
                                             </div>
                                         </th>
@@ -811,22 +810,31 @@
 
                                             <td>
                                                 @if ($value->forklift->status == 'Available')
-                                                {{ __('messages.in_transit') }}
-                                                        <div style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#6b869b;"></div>
-                                                    @elseif($value->forklift->status == 'Maintenance')
-                                                        {{ __('messages.status_maintenance') }}
-                                                        <div style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#d70504;"></div>
-                                                    @elseif($value->forklift->status == 'Overdue')
-                                                        {{ __('messages.overdue') }}
-                                                        <div style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#bea19c;"></div>
-                                                    @elseif($value->forklift->status == 'Deposit')
-                                                        {{ __('messages.deposit') }}
-                                                        <div style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#8c6d73;"></div>
-                                                    @elseif($value->forklift->status == 'Transit')
-                                                        {{ __('messages.transit') }}
-                                                        <div style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#6f8e84;"></div>
-
-                                                    @endif
+                                                    {{ __('messages.in_transit') }}
+                                                    <div
+                                                        style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#6b869b;">
+                                                    </div>
+                                                @elseif($value->forklift->status == 'Maintenance')
+                                                    {{ __('messages.status_maintenance') }}
+                                                    <div
+                                                        style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#d70504;">
+                                                    </div>
+                                                @elseif($value->forklift->status == 'Overdue')
+                                                    {{ __('messages.overdue') }}
+                                                    <div
+                                                        style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#bea19c;">
+                                                    </div>
+                                                @elseif($value->forklift->status == 'Deposit')
+                                                    {{ __('messages.deposit') }}
+                                                    <div
+                                                        style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#8c6d73;">
+                                                    </div>
+                                                @elseif($value->forklift->status == 'Transit')
+                                                    {{ __('messages.transit') }}
+                                                    <div
+                                                        style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#6f8e84;">
+                                                    </div>
+                                                @endif
                                             </td>
                                             <td>{{ $value->forklift->reg_no }}</td>
                                             <td>
@@ -841,37 +849,40 @@
                                             @php
                                                 $preventive = '-';
                                                 $preventive_count = '0';
-                                                if($value->forklift->pending_maintenance != null){
+                                                if ($value->forklift->pending_maintenance != null) {
                                                     $preventive_count = now()->diffInHours($value->forklift->pending_maintenance->maintenance_at);
-                                                    if($value->forklift->pending_maintenance->maintenance_at < now()){
+                                                    if ($value->forklift->pending_maintenance->maintenance_at < now()) {
                                                         $preventive = '<span class="badge badge-danger">- ' . $preventive_count . '</span>';
-                                                    }else{
+                                                    } else {
                                                         $preventive = '<span class=""> ' . $preventive_count . '</span>';
                                                     }
                                                 }
                                             @endphp
-                                            <td id="{{ 'remaining-hours-' . $value->forklift->id }}" data-preventive="{{ $preventive_count }}">
+                                            <td id="{{ 'remaining-hours-' . $value->forklift->id }}"
+                                                data-preventive="{{ $preventive_count }}">
                                                 {!! $preventive !!}
                                             </td>
                                             @php
                                                 $corrective = '-';
                                                 $corrective_count = '0';
-                                                if($value->forklift->corrective_hours != null){
+                                                if ($value->forklift->corrective_hours != null) {
                                                     $corrective_count = now()->diffInHours($value->forklift->corrective_hours->maintenance_at);
-                                                    if($value->forklift->corrective_hours->maintenance_at < now()){
+                                                    if ($value->forklift->corrective_hours->maintenance_at < now()) {
                                                         $corrective = '<span class="badge badge-danger">- ' . $corrective_count . '</span>';
-                                                    }else{
+                                                    } else {
                                                         $corrective = '<span class=""> ' . $corrective_count . '</span>';
                                                     }
                                                 }
                                             @endphp
-                                            <td id="{{ 'remaining-hours-corrective-' . $value->forklift->id }}" data-corrective="{{ $corrective_count }}">
+                                            <td id="{{ 'remaining-hours-corrective-' . $value->forklift->id }}"
+                                                data-corrective="{{ $corrective_count }}">
                                                 {!! $corrective !!}
                                             </td>
                                             <td>{{ $value->temperature }}</td>
                                             <td>{{ $value->oil }}</td>
                                             <td>{{ $value->transmission }}</td>
-                                            <td>{{ $value->forklift->daily_checklist != null ? __("messages.yes") : __("messages.no") }}</td>
+                                            <td>{{ $value->forklift->daily_checklist != null ? __('messages.yes') : __('messages.no') }}
+                                            </td>
                                             {{-- <td>{{ $value->forklift->total_inspections_count - $value->forklift->observed_inspections_count }}
                                             </td> --}}
                                             <td>{{ $value->forklift->observed_inspections_count }}</td>
@@ -938,9 +949,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 
 <script>
-
-
-var leaflet = L.map('map', {
+    var leaflet = L.map('map', {
         center: [45.521743896993634, -74.18518066406251],
         zoom: 9,
         fullscreenControl: true,
@@ -1007,7 +1016,7 @@ var leaflet = L.map('map', {
         });
     });
 
-    
+
     function refreshMap() {
         setTimeout(function() {
             leaflet.eachLayer(function(layer) {
@@ -1106,7 +1115,8 @@ var leaflet = L.map('map', {
 
                     } else {
                         for (let i = 0; i < response.temperature.length; i++) {
-                            var formattedDate = (new Date(response.temperature[i].eventTime)).toISOString()
+                            var formattedDate = (new Date(response.temperature[i].eventTime))
+                                .toISOString()
                                 .replace(/T|Z/g, ' ')
                                 .trim();
 
@@ -1148,7 +1158,8 @@ var leaflet = L.map('map', {
 
                     } else {
                         for (let i = 0; i < response.transmission.length; i++) {
-                            var formattedDate = (new Date(response.transmission[i].eventTime)).toISOString()
+                            var formattedDate = (new Date(response.transmission[i].eventTime))
+                                .toISOString()
                                 .replace(/T|Z/g, ' ')
                                 .trim();
                             addTableRow([formattedDate, response.transmission[i].type])
@@ -1165,17 +1176,17 @@ var leaflet = L.map('map', {
         });
         $.ajax({
             method: "POST",
-            url: "{{ url('/get/maintenance/count') }}" ,
+            url: "{{ url('/get/maintenance/count') }}",
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
             data: {
-                forklift_id:  $("#forklift_id").val(),
+                forklift_id: $("#forklift_id").val(),
                 // type: type,
                 from: from,
                 to: to
             },
-            success: function(response){
+            success: function(response) {
                 $("#preventive_maintenance").html(response.preventive);
                 $("#corrective_maintenance").html(response.corrective);
             },
@@ -1212,21 +1223,22 @@ var leaflet = L.map('map', {
         let acceleration = 0
         let contact = "Off"
         let motion = "Machine Stopped"
-        if(data.position != null){
+        if (data.position != null) {
             let serverTime = new Date(data.position.serverTime);
             last_time =
                 `${serverTime.getDate()}-${serverTime.getMonth()+1}-${serverTime.getFullYear()} ${serverTime.getHours()}:${serverTime.getMinutes()}:${serverTime.getSeconds()}`;
             braking = typeof data.braking !== 'undefined' ? data.braking : 0;
             accelerations = typeof data.accelerations !== 'undefined' ? data.accelerations : 0;
-            contact = typeof data.position.attributes.ignition !== 'undefined' ? data.position.attributes.ignition : "Off";
+            contact = typeof data.position.attributes.ignition !== 'undefined' ? data.position.attributes
+                .ignition : "Off";
             speed = (data.position.speed * 1.852).toFixed(2)
             motion = data.position.attributes.motion ? "Machine in Motion" : "Machine Stopped"
         }
 
-        if(data.forklift.device != null){
+        if (data.forklift.device != null) {
             $("#tc_device_id").val(data.forklift.device.tc_device_id)
         }
-        if(data.forklift.warehouse != null){
+        if (data.forklift.warehouse != null) {
             address = data.forklift.warehouse.name
         }
 
@@ -1240,6 +1252,18 @@ var leaflet = L.map('map', {
             diffInHrs = Math.floor(diffInMs / (1000 * 60 * 60));
         }
 
+        if (data.engineKill !== "undefined") {
+            if (data.engineKill) {
+                if (!$("#toggle").is(":checked")) {
+                    toggleSwitch()
+                }
+            } else {
+                if ($("#toggle").is(":checked")) {
+                    toggleSwitch()
+                }
+            }
+        }
+
         $("#forklift_id").val(data.forklift.id);
 
         $("#fork_serie").html(data.forklift.serie)
@@ -1247,15 +1271,18 @@ var leaflet = L.map('map', {
         $("#fork_loc").html(address)
         $("#fork_speed").html(speed);
         $("#fork_state").html(motion);
-        $("#fork_type").html(data.forklift.electric == 0 ? "{{ __('messages.electric') }}" : "{{ __('messages.internal_combustion') }}");
+        $("#fork_type").html(data.forklift.electric == 0 ? "{{ __('messages.electric') }}" :
+            "{{ __('messages.internal_combustion') }}");
         $("#fork_id").html(data.forklift.reg_no)
         $("#fork_brand").html(data.forklift.make)
         $("#fork_model").html(data.forklift.model)
         $("#fork_last_time").html(last_time)
         $("#fork_alarms").html(braking + accelerations);
         $("#contact").html(contact);
-        $("#hrs_to_next_maintenance").html($("#remaining-hours-" + data.forklift.id).attr('data-preventive') + " hrs");
-        $("#corrective_hours").html($("#remaining-hours-corrective-" + data.forklift.id).attr('data-corrective') + " hrs");
+        $("#hrs_to_next_maintenance").html($("#remaining-hours-" + data.forklift.id).attr('data-preventive') +
+            " hrs");
+        $("#corrective_hours").html($("#remaining-hours-corrective-" + data.forklift.id).attr(
+            'data-corrective') + " hrs");
         $(".info-table-header:first").trigger("click");
     });
 
@@ -1280,6 +1307,44 @@ var leaflet = L.map('map', {
         }, 2000);
 
     });
+    $('.toggle-input').change(function() {
+        $(this).siblings('.toggle-label').toggleClass('checked');
+    });
+
+    $("#toggle").on('click', function() {
+        var type = $(this).is(':checked')
+        var id = $("#forklift_id").val()
+        // console.log();
+        $.ajax({
+            url: "{{ url('immobilize/forklift') }}" + "/" + id + "/" + type,
+            method: "GET",
+            success: function(data, status, xhr) {
+                if (data.result == "failed") {
+                    toastr.error('Location not found!');
+                    toggleSwitch();
+                } else if (data.result == "success") {
+                    if (type)
+                        toastr.success('Engine cut off successfully!');
+                    else
+                        toastr.success('Engine restored successfully!');
+                } else if (data.result == "device") {
+                    toastr.error('No device attached!');
+                    toggleSwitch();
+                } else {
+                    toastr.warning('Something went wrong.');
+
+                }
+            }
+        });
+    });
+    // Toggle the switch on an event
+    function toggleSwitch() {
+        var checkbox = document.getElementById('toggle');
+        checkbox.checked = !checkbox.checked;
+        $(checkbox).trigger('change');
+    }
+
+    // Example usage
 </script>
 
 @include('user.include.footer')

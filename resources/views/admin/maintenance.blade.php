@@ -165,6 +165,76 @@
                 <!--end::Header-->
                 <!--begin::Body-->
                 <div class="card-body " style="overflow: auto;">
+                    <div class="row">
+
+                        <div class="col-xl-3">
+                            <!--begin::Stats Widget 13-->
+                            <a href="#" class="card card-custom  card-stretch gutter-b"
+                                style="background: #6b869b">
+                                <!--begin::Body-->
+                                <div class="card-body">
+                                    <span class="svg-icon svg-icon-primary svg-icon-2x">
+                                        <!--begin::Svg Icon | path:C:\wamp64\www\keenthemes\themes\metronic\theme\html\demo1\dist/../src/media/svg/icons\General\Settings-2.svg--><svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px"
+                                            viewBox="0 0 24 24" version="1.1">
+                                            <g stroke="#ffffff" stroke-width="1" fill="none" fill-rule="evenodd">
+                                                <rect x="0" y="0" width="24" height="24" />
+                                                <path
+                                                    d="M5,8.6862915 L5,5 L8.6862915,5 L11.5857864,2.10050506 L14.4852814,5 L19,5 L19,9.51471863 L21.4852814,12 L19,14.4852814 L19,19 L14.4852814,19 L11.5857864,21.8994949 L8.6862915,19 L5,19 L5,15.3137085 L1.6862915,12 L5,8.6862915 Z M12,15 C13.6568542,15 15,13.6568542 15,12 C15,10.3431458 13.6568542,9 12,9 C10.3431458,9 9,10.3431458 9,12 C9,13.6568542 10.3431458,15 12,15 Z"
+                                                    fill="#000000" />
+                                            </g>
+                                        </svg>
+                                        <!--end::Svg Icon-->
+                                    </span>
+                                    <div class="text-inverse-danger font-weight-bolder font-size-h5 mb-2 mt-5">
+                                        {{ $performed }}</div>
+                                    <div class="font-weight-bold text-inverse-danger font-size-sm">
+                                        {{ __('messages.total_performed') }}
+                                    </div>
+                                </div>
+                                <!--end::Body-->
+                            </a>
+                            <!--end::Stats Widget 13-->
+                        </div>
+
+                        <div class="col-xl-3">
+                            <!--begin::Stats Widget 13-->
+                            <a href="#" class="card card-custom   card-stretch gutter-b"
+                                style="background: #8db1cc">
+                                <!--begin::Body-->
+                                <div class="card-body">
+                                    <span class="svg-icon svg-icon-primary svg-icon-2x">
+                                        <!--begin::Svg Icon | path:C:\wamp64\www\keenthemes\themes\metronic\theme\html\demo1\dist/../src/media/svg/icons\General\Settings-2.svg--><svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px"
+                                            viewBox="0 0 24 24" version="1.1">
+                                            <g stroke="#ffffff" stroke-width="1" fill="none" fill-rule="evenodd">
+                                                <rect x="0" y="0" width="24" height="24" />
+                                                <path
+                                                    d="M5,8.6862915 L5,5 L8.6862915,5 L11.5857864,2.10050506 L14.4852814,5 L19,5 L19,9.51471863 L21.4852814,12 L19,14.4852814 L19,19 L14.4852814,19 L11.5857864,21.8994949 L8.6862915,19 L5,19 L5,15.3137085 L1.6862915,12 L5,8.6862915 Z M12,15 C13.6568542,15 15,13.6568542 15,12 C15,10.3431458 13.6568542,9 12,9 C10.3431458,9 9,10.3431458 9,12 C9,13.6568542 10.3431458,15 12,15 Z"
+                                                    fill="#000000" />
+                                            </g>
+                                        </svg>
+                                        <!--end::Svg Icon-->
+                                    </span>
+                                    <div class="text-inverse-danger font-weight-bolder font-size-h5 mb-2 mt-5">
+                                        {{ $pending }}</div>
+                                    <div class="font-weight-bold text-inverse-danger font-size-sm">
+                                        {{ __('messages.total_pending') }}
+                                    </div>
+                                </div>
+                                <!--end::Body-->
+                            </a>
+                            <!--end::Stats Widget 13-->
+                        </div>
+                        <!--end::Body-->
+
+                        <!--end::Stats Widget 13-->
+
+
+                    </div>
+
                     <!--begin: Datatable-->
                     <table class="table table-separate table-head-custom table-checkable" id="maintenance_datatable">
 
@@ -205,7 +275,7 @@
                             <select class="form-control form-control-solid" name="forklift_id" required>
                                 <option value="" selected hidden>-- {{ __('messages.select_forklift') }} --</option>
                                 @foreach ($forklifts as $key => $value)
-                                    <option value="{{ $value->id }}">{{ $value->make . ' ' . $value->model }}
+                                    <option value="{{ $value->id }}">{{ $value->make . ' ' . $value->model . " - " . $value->reg_no }}
                                     </option>
                                 @endforeach
                             </select>
@@ -278,7 +348,7 @@
                         <select class="form-control form-control-solid" name="forklift_id" id="forklifts" required>
                             <option value="" selected hidden>-- {{ __('messages.select_forklift') }} --</option>
                             @foreach ($forklifts as $key => $value)
-                                <option value="{{ $value->id }}">{{ $value->make . ' ' . $value->model }}
+                                <option value="{{ $value->id }}">{{ $value->make . ' ' . $value->model . " - " . $value->reg_no }}
                                 </option>
                             @endforeach
                         </select>
@@ -530,7 +600,7 @@
                 data: 'forklift',
                 title: 'Forklift',
                 render: function(data, type, row) {
-                    return data.make + " " + data.model
+                    return data.make + " " + data.model + " - " + data.reg_no
                 }
             }, {
                 data: 'maintenance_at',
@@ -540,9 +610,9 @@
                     if (row.type == "Time") {
                         const dateString = data;
                         const dateObj = new Date(dateString);
-                        const currentTime = new Date();
-                        const timeDiffMs = dateObj - currentTime;
-                        const remainingHours = Math.round(timeDiffMs / (1000 * 60 * 60));
+const currentTime = new Date();
+const timeDiffMs = dateObj - currentTime;
+const remainingHours = Math.round(timeDiffMs / (1000 * 60 * 60));
                         if (remainingHours < 0 && row.status == 1) {
                             return "Completed"
                         }

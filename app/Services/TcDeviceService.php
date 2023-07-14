@@ -37,7 +37,14 @@ class TcDeviceService
             $data = '?id=' . $id;
         }
         $data = static::curl('/api/devices' . $data, 'GET', $sessionId, '', array());
+        $veh_data = json_decode($data->response);
+        return $veh_data;
+    }
+
+    public function getAll()
+    {
         $sessionId = Session('cookie');
+        $data = static::curl('/api/devices', 'GET', $sessionId, '', array());
         $veh_data = json_decode($data->response);
         return $veh_data;
     }
@@ -84,6 +91,7 @@ class TcDeviceService
         $sessionId = session('cookie');
         $data =  self::curl('/api/positions', 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
         $data = json_decode($data->response);
+        // dd($data);
         foreach ($data as $key => $value) {
             // print_r($data[$key]->serverTime);
             $data[$key]->serverTime = date('Y-m-d H:i:s', strtotime($value->serverTime . '-4 hours'));
@@ -133,7 +141,6 @@ class TcDeviceService
             
             $dateTime = new DateTime($value->deviceTime);
             // $dateTime->modify('+3 hour');
-
             $latlongs[$i]['latitude'] = $value->latitude;
             $latlongs[$i]['longitude'] = $value->longitude;
             $latlongs[$i]['speed'] = $value->speed * 1.15078;
@@ -186,16 +193,6 @@ class TcDeviceService
         $data['alarms'] = [];
         $data['activities'] = [];
         foreach ($events as $key => $event) {
-            // if ($key == 0) {
-            //     // $data[$i]['deviceId']  = $event->deviceId;
-            //     array_push($device_array, $event->deviceId);
-            //     // $data[$i]['hardBreaking'] = 0;
-            //     // $data[$i]['harshAcceleration'] = 0;
-            //     // $data[$i]['transmission'] = 0;
-            //     // $data[$i]['oil'] = 0;
-            //     // $data[$i]['temperature'] = 0;
-            //     // $data[$i]['impacts'] = 0;
-            // }
 
             if ($event->type == 'deviceOffline') {
                 $data['activities'][] = $event;
@@ -426,4 +423,50 @@ class TcDeviceService
         }
         return $count;
     }
+
+    public function immobilize($id,$type){
+        // dd($type);
+        if($type == "true"){
+            $type = "engineStop";
+        }
+        if($type == "false"){
+            $type = "engineResume";
+        }
+        
+        $sessionId = Session('cookie');
+        $position = static::curl('/api/positions?deviceId=' . $id, 'GET', $sessionId, '', array());
+        $position = json_decode($position->response);
+        if(count($position) == 0){
+          return false;  
+        }
+        $value = new stdClass();
+        if($position[0]->protocol == "teltonika"){
+            $value->type = 'custom';
+            if($type == "engineResume"){
+                $value->data = 'setdigout 0';
+            }else{
+                $value->data = 'setdigout 1';
+            }
+        }else{
+            $value->type = $type;
+            $value->description = "Auto Kill Command";
+        }
+        $value->deviceId = $id;
+        
+        $device = static::curl('/api/devices?id=' . $id, 'GET', $sessionId, '', array());
+        $device = json_decode($device->response);
+        if($type == "engineStop"){
+            $device[0]->attributes->engineKill = 1 ;
+        }else{
+            $device[0]->attributes->engineKill = 0 ;
+        }
+        // dd($device);     
+        $data = static::curl('/api/commands/send', 'POST', $sessionId, json_encode($value), array('Content-Type: application/json', 'Accept: application/json'));
+        if($data->responseCode == 202 || $data->responseCode == 200){
+            $device = self::curl('/api/devices/' . $id, 'PUT', $sessionId, json_encode($device[0]), array('Content-Type: application/json', 'Accept: application/json'));
+            return response()->json(['result' => true]);
+        }
+        return response()->json(['result' => false ]);
+    }
+
 }

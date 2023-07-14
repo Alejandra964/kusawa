@@ -5,13 +5,13 @@ namespace App\Http\Controllers\User;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Services\DashboardService;
-use Auth;
 use App;
 use App\Models\Forklift;
 use App\Models\ForkliftInspection;
 use App\Models\Maintenance;
 use App\Services\TcDeviceService;
 use App\Models\User;
+use Illuminate\Support\Facades\Auth;
 
 class DashboardController extends Controller
 { 
@@ -153,19 +153,22 @@ class DashboardController extends Controller
         
     }
 
-    public function maintenance(Request $request){
-        $expired = Maintenance::where('completed_at','!=',null)->where('maintenance_at','<', date('Y-m-d H:i:s',strtotime('now')))->count();
-        $upToDate = Maintenance::where('completed_at','!=',null)->count();
+    public function maintenance(){
+        $forklifts_ids = Forklift::where('company_id',Auth::user()->company_id)->pluck('id')->toArray();
+        // dd($forklifts_ids);
+        $expired = Maintenance::whereIn('forklift_id',$forklifts_ids)->where('completed_at','==',null)->where('maintenance_at','<', date('Y-m-d H:i:s',strtotime('now')))->groupBy('forklift_id')->count();
+        $upToDate = Maintenance::whereIn('forklift_id',$forklifts_ids)->where('completed_at','!=',null)->groupBy('forklift_id')->count();
            
         $data = [];
         $data['expired'] = $expired;
         $data['upToDate'] = $upToDate;
 
         return $data;
-
     }
     public function operator(Request $request){
-        $upToDate = User::where('type', 'Forklift Operator')
+        $upToDate = User::
+        where('company_id', Auth::user()->company_id)
+        ->where('type', 'Forklift Operator')
         ->where(function ($query) {
             $now = now();
             $query->where('training_expiry', '<', $now)
@@ -173,7 +176,9 @@ class DashboardController extends Controller
                   ->orWhere('license_expiry', '<', $now);
         })
         ->count();
-        $expired = User::where('type', 'Forklift Operator')
+        $expired = User::
+        where('company_id', Auth::user()->company_id)
+        ->where('type', 'Forklift Operator')
         ->where(function ($query) {
             $now = now();
             $query->where('training_expiry', '>', $now)
@@ -186,7 +191,6 @@ class DashboardController extends Controller
         $data['upToDate'] = $upToDate;
 
         return $data;
-
     }
 
 

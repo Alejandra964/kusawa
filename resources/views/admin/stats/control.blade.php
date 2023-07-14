@@ -172,7 +172,7 @@
                                                         {{ __('messages.excessive_acceleration') }}</span>
 
                                                     <div
-                                                        class="row d-flex justify-content-around align-items-center mt-11">
+                                                        class="row d-flex justify-content-around align-items-center mt-5">
                                                         <svg class="col-5 p-0" width="74" height="50"
                                                             viewBox="0 0 74 68" fill="none"
                                                             xmlns="http://www.w3.org/2000/svg">
@@ -228,18 +228,16 @@
                                                                 d="M29.1458 20.9976C29.1596 21.0181 33.8919 27.4458 33.1181 33.7832L41.1681 33.821L41.1568 36.2236L30.096 36.1717L30.508 34.662C32.0554 28.9971 27.2187 22.4252 27.2037 22.4063L29.1458 20.9976Z"
                                                                 fill="white" />
                                                         </svg>
-
-
                                                         <div class="col-7 text-end">
                                                             {{-- <span class="greater-90">&#62;90 C</span> --}}
-                                                            <span class="spa-num" id="acceleration">0</span>
+                                                            <span class="spa-num" style="font-size: 25px;" id="acceleration">0</span>
 
                                                         </div>
                                                     </div>
-                                                    <span
-                                                        style="color:white;background: transparent; border-radius: 8px; display: inline-block;  padding: 0.25rem;">
-                                                        {{ __('messages.number_of_events') }}</span>
                                                 </div>
+                                                <span
+                                                    style="color:white;background: transparent; border-radius: 8px; display: inline-block;    margin-left: 40px;  padding: 0.25rem;">
+                                                    {{ __('messages.number_of_events') }}</span>
                                                 <!--end::Heading-->
 
                                             </div>
@@ -369,7 +367,7 @@
 
                                                         <div class="col-7 text-end">
                                                             {{-- <span class="greater-90">&#62;90 C</span> --}}
-                                                            <span class="spa-num" id="braking">0</span>
+                                                            <span class="spa-num" style="font-size: 25px;" id="braking">0</span>
 
                                                         </div>
 
@@ -378,7 +376,7 @@
 
                                                 </div>
                                                 <span
-                                                    style="color:white;background: transparent; border-radius: 8px; display: inline-block;  padding: 0.25rem;">
+                                                    style="color:white;background: transparent; border-radius: 8px; display: inline-block;  padding: 0.25rem;    margin-left: 40px;    margin-top: -35px;">
                                                     {{ __('messages.number_of_events') }}</span>
                                                 <!--end::Heading-->
 
@@ -415,7 +413,7 @@
                                                     <div class="row d-flex justify-content-around align-items-center">
 
                                                         <svg class="col-5 p-0" width="112" height="109"
-                                                            viewBox="0 0 112 109" fill="none"
+                                                        viewBox="20 0 82 140" fill="none"
                                                             xmlns="http://www.w3.org/2000/svg">
                                                             <path
                                                                 d="M31.9155 52.6175C31.9361 49.1356 31.9594 45.6602 31.9821 42.1854C32.0205 36.507 32.0584 30.8285 32.0873 25.1238C32.0909 24.5916 32.0636 24.1136 32.0418 23.7353C31.9938 22.88 31.965 22.3815 32.3318 21.8388C32.8871 21.0185 33.5812 21.0217 35.25 21.0296L59.829 21.1448C60.4438 21.1477 60.3059 21.1476 60.3477 21.1478C61.3251 21.1411 61.7806 21.139 62.2927 21.6392C62.7284 22.065 62.7785 22.4686 62.8731 23.2254C62.898 23.4262 62.9295 23.6752 62.9999 24.0972L68.9561 59.6333L66.5875 60.0256L60.6319 24.49C60.5766 24.1614 60.5316 23.8034 60.4965 23.5141C60.4949 23.505 60.495 23.497 60.495 23.4895C60.4702 23.5199 60.4288 23.5417 60.3558 23.5419C60.0028 23.5435 60.0366 23.5485 59.8178 23.5474L35.2387 23.4322C34.47 23.4286 34.4831 22.9356 34.3162 23.1811C34.227 23.3137 34.4177 23.254 34.4376 23.6054C34.4583 23.9842 34.4856 24.4629 34.4824 25.135C34.4524 30.8397 34.4151 36.5182 34.3772 42.1966C34.3545 45.6715 34.3306 49.1469 34.3095 52.6287L31.9155 52.6175ZM60.6126 23.3495C60.4946 23.2336 60.5403 23.3309 60.5227 23.4247C60.5872 23.3799 60.7327 23.4664 60.6126 23.3495Z"
@@ -487,14 +485,14 @@
 
                                                         <div class="col-7 text-end">
                                                             {{-- <span class="greater-90">&#62;90 C</span> --}}
-                                                            <span class="spa-num" id="impacts">38</span>
+                                                            <span class="spa-num" style="font-size: 25px; " id="impacts">0</span>
 
                                                         </div>
                                                     </div>
-                                                    <span
-                                                        style="color:white;background: transparent; border-radius: 8px; display: inline-block;  padding: 0.25rem;">
-                                                        {{ __('messages.number_of_events') }}</span>
                                                 </div>
+                                                <span
+                                                    style="color:white;background: transparent; border-radius: 8px; display: inline-block;  padding: 0.25rem;   margin-top: -35px;    margin-left: 40px;">
+                                                    {{ __('messages.number_of_events') }}</span>
                                                 <!--end::Heading-->
 
                                             </div>

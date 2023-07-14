@@ -29,7 +29,9 @@ class InspectionController extends Controller
     public function index(Request $request)
     {
         if ($request->ajax()) {
-            $users = ForkliftInspection::with('forklift', 'operator')->get();
+            $forklift_ids = Forklift::where('company_id',Auth::user()->company_id)->pluck('id');
+            // dd($forklift_ids);
+            $users = ForkliftInspection::whereIn('forklift_id',$forklift_ids)->with('forklift', 'operator')->orderBy('created_at','desc')->get();
             return DataTables::of($users)->make(true);
         }
         return view('user/inspections');
@@ -44,10 +46,11 @@ class InspectionController extends Controller
     public function customInspections(Request $request)
     {
         if ($request->ajax()) {
-            $users = ForkliftInspection::where('custom', 1)->with('forklift', 'operator')->get();
+            $forklift_ids = Forklift::where('company_id',Auth::user()->company_id)->pluck('id');
+            $users = ForkliftInspection::whereIn('forklift_id',$forklift_ids)->where('custom', 1)->with('forklift', 'operator')->orderBy('created_at','desc')->get();
             return DataTables::of($users)->make(true);
         }
-        $operatorIds = Forklift::pluck('operator_id');
+        $operatorIds = Forklift::where('company_id',Auth::user()->company_id)->pluck('operator_id');
         $operatorIdsArray = explode(',', $operatorIds); // Split the comma-separated string into an array of IDs
         $operatorIdsArray = array_map(function ($operatorId) {
             $operatorId = trim($operatorId, "[]\"");
@@ -107,9 +110,11 @@ class InspectionController extends Controller
     }
     public function disableChecklist($forklift)
     {
-        $inspection = ForkliftInspection::where('forklift_id', $forklift)->where('created_at', '>=', date('Y-m-d', strtotime('now')))->first();
-        $inspection->disabled = 0;
-        return $inspection->save();
+        $inspection = ForkliftInspection::where('forklift_id', $forklift)->where('created_at', '>=', date('Y-m-d', strtotime('now')))->where('custom',null)->first();
+        if($inspection != null){
+            return $inspection->delete();
+        }
+        return false;
     }
 
     public function messageToOperator($fcm_token)

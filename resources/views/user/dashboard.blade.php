@@ -12,11 +12,7 @@
             border-top-color: #333;
             animation: spinner 1s ease-in-out infinite;
         }
-
-
-
         .spinner::before {
-
             display: none;
 
         }
@@ -164,7 +160,7 @@
                                 <div id="kt_card_widget_13_chart"
                                     class="d-flex justify-content-center align-items-center min-h-auto pb-2"
                                     style="height: 100px; min-height: 140px; ">
-                                    {{-- <svg width="103" height="70" viewBox="0 0 103 70" fill="none"
+                                    {{-- <svg width=" 103" height="70" viewBox="0 0 103 70" fill="none"
                                         xmlns="http://www.w3.org/2000/svg">
                                         <mask id="mask0_1_491" style="mask-type:luminance" maskUnits="userSpaceOnUse"
                                             x="73" y="18" width="30" height="37">
@@ -249,10 +245,6 @@
                             <!--end::Card body-->
                         </div>
                         <!--end::Card widget 13-->
-
-
-
-
                         <!--begin::Card widget 7-->
                         <div class="card card-flush h-md-50 mb-lg-10" style="height:225px;">
                             <!--begin::Header-->
@@ -436,7 +428,6 @@
                                     <div class="text-white" style="float: right;margin-right:15px;">
                                         <span class="spa-num" id="temperature">0</span>
                                         <span class="spa-third">{{ __('messages.alert') }}</span>
-
                                     </div>
                                 </div>
                                 <!--end::Heading-->
@@ -497,19 +488,14 @@
                                         <span class="spa-num" id="oil">0</span>
                                         <span class="spa-third">{{ __('messages.alert') }}</span>
                                     </div>
-
-
                                 </div>
                                 <!--end::Heading-->
-
                             </div>
                             <!--end::Body-->
                         </div>
                         <!--end::Engage widget 1-->
                     </div>
                 </div>
-
-
             </div>
             <!--end::Col-->
 
@@ -733,8 +719,6 @@
                                         <span class="spa-num" id="braking">0</span>
                                         <span class="spa-third">{{ __('messages.alert') }}</span>
                                     </div>
-
-
                                 </div>
                                 <!--end::Heading-->
 
@@ -1057,13 +1041,13 @@
                             <div class="card-body p-5 d-flex flex-column">
                                 <!--begin::Heading-->
                                 <div class="mb-2 card-ins">
-                                    <p style="font-weight: bold;font-size: 15px;">{{ __('messages.effective_use') }}
+                                    <p style="font-weight: bold;font-size: 15px;">{{ __('messages.fleet_utilization') }}
                                     </p>
 
                                     <div class="row d-flex text-center align-items-center">
                                         <div class="col-12">
-                                            <p class="m-auto  bold-20"
-                                                style="color:#6b869b;font-size:40px;font-weight: 700;">40%</p>
+                                            <p class="m-auto  bold-20" id="fleet_utilization"
+                                                style="color:#6b869b;font-size:40px;font-weight: 700;">0%</p>
                                         </div>
                                     </div>
                                 </div>
@@ -1095,17 +1079,16 @@
                                 <!--begin::Heading-->
                                 <div class="mb-2 card-ins">
                                     <p style="font-weight: bold;font-size: 15px;">
-                                        {{ __('messages.effective_utilization') }}</p>
+                                        {{ __('messages.fleet_inactivity') }}</p>
 
                                     <div class="row d-flex text-center align-items-center">
                                         <div class="col-12">
                                             <p class="m-auto bold-20"
-                                                style="color:#6b869b;font-size:40px;font-weight: 700;">75%</p>
+                                                style="color:#6b869b;font-size:40px;font-weight: 700;">0%</p>
                                         </div>
                                     </div>
                                 </div>
                                 <!--end::Heading-->
-
                             </div>
                             <!--end::Body-->
                         </div>
@@ -1207,6 +1190,9 @@
                 });
                 $("#total-fleet-status").html("<h2 class='px-5'>" + (total_fleet) +
                     "</h2>{{ __('messages.forklifts') }}")
+
+                $("#fleet_utilization").html( (((data.moving + data.idle) / total_fleet) * 100 ).toFixed(0) + "%")
+                
             }
         });
     }
@@ -1390,6 +1376,20 @@
                 }
             });
         }
+
+        // utilization();
+
+        // function utilization() {
+        //     $.ajax({
+        //         url: "{{ url('/get/forklift/utilization') }}",
+        //         method: "GET",
+        //         dataType: "json",
+        //         success: function(data) {
+        //             $("#operator_up_to_date").html(data.upToDate)
+        //             $("#operator_expired").html(data.expired)
+        //         }
+        //     });
+        // }
     });
 </script>
 @include('user.include.footer')

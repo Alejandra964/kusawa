@@ -34,8 +34,10 @@ class MaintenanceController extends Controller
         }
 
         $forklifts = Forklift::all();
+        $pending = Maintenance::where('completed_at',null)->count();
+        $performed = Maintenance::where('completed_at','!=',null)->count();
         // dd($forklifts);
-        return view('admin.maintenance', compact('forklifts'));
+        return view('admin.maintenance', compact('forklifts','performed','pending'));
     }
 
 
@@ -51,7 +53,7 @@ class MaintenanceController extends Controller
         $data->days = 0;
         if ($request->type == "Time") {
             $current_timestamp = time();
-            $new_timestamp = strtotime('+' . ($request->hours == null ? 0 : $request->hours) . ' hours', $current_timestamp);
+            $new_timestamp = strtotime('+' . ($request->hours == null ? 0 : ($request->hours - 4)) . ' hours', $current_timestamp);
             $data->maintenance_at = date('Y-m-d H:i:s',$new_timestamp);
             $data->hours = $request->hours;
         }else{
@@ -62,6 +64,7 @@ class MaintenanceController extends Controller
             $data->odometer = $request->odometer;
         }
      
+        // dd($data);
         if ($data->save()) {
             return redirect()->back()->with('success', 'Maintenance added successfully.');
         }
@@ -93,7 +96,7 @@ class MaintenanceController extends Controller
         $data->description = $request->description;
         if ($request->type == "Time") {
             $current_timestamp = strtotime($data->created_at);
-            $new_timestamp = strtotime('+' . ($request->hours == null ? 0 : $request->hours) . ' hours', $current_timestamp);
+            $new_timestamp = strtotime('+' . ($request->hours == null ? 0 : ($request->hours - 4)) . ' hours', $current_timestamp);
             $data->maintenance_at = date('Y-m-d H:i:s',$new_timestamp);
             // $data->days = $request->days;
             $data->hours = $request->hours;

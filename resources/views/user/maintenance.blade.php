@@ -28,10 +28,10 @@
                 <div id="kt_header_menu" class="d-flex h-100 align-items-center">
                     <!--begin::Header Nav-->
                     <ul class="nav align-items-center">
-    
+
                         <li class="nav-item dropdown">
-                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#" role="button"
-                                aria-haspopup="true" aria-expanded="false">
+                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#"
+                                role="button" aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.users') }}
                             </a>
 
@@ -50,7 +50,7 @@
                             <a class="nav-link" href="{{ url('warehouses') }}" role="button" aria-haspopup="true">
                                 {!! __('messages.warehouse') !!}
                             </a>
-                            
+
                         </li>
                         <li class="nav-item ">
                             <a class="nav-link mx-2  rounded-0" href="{{ url('forklifts') }}" role="button"
@@ -59,13 +59,14 @@
                             </a>
                         </li>
                         <li class="nav-item ">
-                            <a class="nav-link text-white  bg-primary" href="{{ url('/maintenance') }}" role="button" aria-haspopup="true">
+                            <a class="nav-link text-white  bg-primary" href="{{ url('/maintenance') }}" role="button"
+                                aria-haspopup="true">
                                 {{ __('messages.maintenance') }}
                             </a>
                         </li>
                         <li class="nav-item dropdown">
-                            <a class="nav-link h-100 dropdown-toggle " data-toggle="dropdown" href="#" role="button"
-                                aria-haspopup="true" aria-expanded="false">
+                            <a class="nav-link h-100 dropdown-toggle " data-toggle="dropdown" href="#"
+                                role="button" aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.inspections') }}
                             </a>
                             {{-- <span class="mx-2 text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>{{ __('messages.operator') }}</span> --}}
@@ -87,7 +88,7 @@
             </div>
             <!--end::Header Menu Wrapper-->
             <!--begin::Topbar-->
-            
+
             <!--end::Topbar-->
         </div>
         <!--end::Container-->
@@ -140,7 +141,7 @@
                                     </g>
                                 </svg>
                                 <!--end::Svg Icon-->
-                            </span> {{__("messages.add_maintenance")}}
+                            </span> {{ __('messages.add_maintenance') }}
                         </button>
 
                         <!--end::Button-->
@@ -157,27 +158,24 @@
                                 style="background: #6b869b">
                                 <!--begin::Body-->
                                 <div class="card-body">
-                                    <span class="svg-icon svg-icon-2x svg-icon-white">
-                                        <!--begin::Svg Icon | path:assets/media/svg/icons/Communication/Group.svg-->
-                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                    <span class="svg-icon svg-icon-primary svg-icon-2x">
+                                        <!--begin::Svg Icon | path:C:\wamp64\www\keenthemes\themes\metronic\theme\html\demo1\dist/../src/media/svg/icons\General\Settings-2.svg--><svg
+                                            xmlns="http://www.w3.org/2000/svg"
                                             xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px"
                                             viewBox="0 0 24 24" version="1.1">
-                                            <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-                                                <polygon points="0 0 24 0 24 24 0 24"></polygon>
+                                            <g stroke="#ffffff" stroke-width="1" fill="none" fill-rule="evenodd">
+                                                <rect x="0" y="0" width="24" height="24" />
                                                 <path
-                                                    d="M18,14 C16.3431458,14 15,12.6568542 15,11 C15,9.34314575 16.3431458,8 18,8 C19.6568542,8 21,9.34314575 21,11 C21,12.6568542 19.6568542,14 18,14 Z M9,11 C6.790861,11 5,9.209139 5,7 C5,4.790861 6.790861,3 9,3 C11.209139,3 13,4.790861 13,7 C13,9.209139 11.209139,11 9,11 Z"
-                                                    fill="#000000" fill-rule="nonzero" opacity="0.3"></path>
-                                                <path
-                                                    d="M17.6011961,15.0006174 C21.0077043,15.0378534 23.7891749,16.7601418 23.9984937,20.4 C24.0069246,20.5466056 23.9984937,21 23.4559499,21 L19.6,21 C19.6,18.7490654 18.8562935,16.6718327 17.6011961,15.0006174 Z M0.00065168429,20.1992055 C0.388258525,15.4265159 4.26191235,13 8.98334134,13 C13.7712164,13 17.7048837,15.2931929 17.9979143,20.2 C18.0095879,20.3954741 17.9979143,21 17.2466999,21 C13.541124,21 8.03472472,21 0.727502227,21 C0.476712155,21 -0.0204617505,20.45918 0.00065168429,20.1992055 Z"
-                                                    fill="#000000" fill-rule="nonzero"></path>
+                                                    d="M5,8.6862915 L5,5 L8.6862915,5 L11.5857864,2.10050506 L14.4852814,5 L19,5 L19,9.51471863 L21.4852814,12 L19,14.4852814 L19,19 L14.4852814,19 L11.5857864,21.8994949 L8.6862915,19 L5,19 L5,15.3137085 L1.6862915,12 L5,8.6862915 Z M12,15 C13.6568542,15 15,13.6568542 15,12 C15,10.3431458 13.6568542,9 12,9 C10.3431458,9 9,10.3431458 9,12 C9,13.6568542 10.3431458,15 12,15 Z"
+                                                    fill="#000000" />
                                             </g>
                                         </svg>
                                         <!--end::Svg Icon-->
                                     </span>
                                     <div class="text-inverse-danger font-weight-bolder font-size-h5 mb-2 mt-5">
-                                        {{ 0 }}</div>
+                                        {{ $performed }}</div>
                                     <div class="font-weight-bold text-inverse-danger font-size-sm">
-                                        {{ __('messages.total_users') }}
+                                        {{ __('messages.total_performed') }}
                                     </div>
                                 </div>
                                 <!--end::Body-->
@@ -191,67 +189,30 @@
                                 style="background: #8db1cc">
                                 <!--begin::Body-->
                                 <div class="card-body">
-                                    <span class="svg-icon svg-icon-2x svg-icon-white">
-                                        <!--begin::Svg Icon | path:assets/media/svg/icons/Communication/Group.svg-->
-                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                    <span class="svg-icon svg-icon-primary svg-icon-2x">
+                                        <!--begin::Svg Icon | path:C:\wamp64\www\keenthemes\themes\metronic\theme\html\demo1\dist/../src/media/svg/icons\General\Settings-2.svg--><svg
+                                            xmlns="http://www.w3.org/2000/svg"
                                             xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px"
                                             viewBox="0 0 24 24" version="1.1">
-                                            <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-                                                <polygon points="0 0 24 0 24 24 0 24"></polygon>
+                                            <g stroke="#ffffff" stroke-width="1" fill="none" fill-rule="evenodd">
+                                                <rect x="0" y="0" width="24" height="24" />
                                                 <path
-                                                    d="M18,14 C16.3431458,14 15,12.6568542 15,11 C15,9.34314575 16.3431458,8 18,8 C19.6568542,8 21,9.34314575 21,11 C21,12.6568542 19.6568542,14 18,14 Z M9,11 C6.790861,11 5,9.209139 5,7 C5,4.790861 6.790861,3 9,3 C11.209139,3 13,4.790861 13,7 C13,9.209139 11.209139,11 9,11 Z"
-                                                    fill="#000000" fill-rule="nonzero" opacity="0.3"></path>
-                                                <path
-                                                    d="M17.6011961,15.0006174 C21.0077043,15.0378534 23.7891749,16.7601418 23.9984937,20.4 C24.0069246,20.5466056 23.9984937,21 23.4559499,21 L19.6,21 C19.6,18.7490654 18.8562935,16.6718327 17.6011961,15.0006174 Z M0.00065168429,20.1992055 C0.388258525,15.4265159 4.26191235,13 8.98334134,13 C13.7712164,13 17.7048837,15.2931929 17.9979143,20.2 C18.0095879,20.3954741 17.9979143,21 17.2466999,21 C13.541124,21 8.03472472,21 0.727502227,21 C0.476712155,21 -0.0204617505,20.45918 0.00065168429,20.1992055 Z"
-                                                    fill="#000000" fill-rule="nonzero"></path>
+                                                    d="M5,8.6862915 L5,5 L8.6862915,5 L11.5857864,2.10050506 L14.4852814,5 L19,5 L19,9.51471863 L21.4852814,12 L19,14.4852814 L19,19 L14.4852814,19 L11.5857864,21.8994949 L8.6862915,19 L5,19 L5,15.3137085 L1.6862915,12 L5,8.6862915 Z M12,15 C13.6568542,15 15,13.6568542 15,12 C15,10.3431458 13.6568542,9 12,9 C10.3431458,9 9,10.3431458 9,12 C9,13.6568542 10.3431458,15 12,15 Z"
+                                                    fill="#000000" />
                                             </g>
                                         </svg>
                                         <!--end::Svg Icon-->
                                     </span>
                                     <div class="text-inverse-danger font-weight-bolder font-size-h5 mb-2 mt-5">
-                                        {{ 0 }}</div>
+                                        {{ $pending }}</div>
                                     <div class="font-weight-bold text-inverse-danger font-size-sm">
-                                        {{ __('messages.total_admin') }}
+                                        {{ __('messages.total_pending') }}
                                     </div>
                                 </div>
                                 <!--end::Body-->
                             </a>
                             <!--end::Stats Widget 13-->
                         </div>
-                        <div class="col-xl-3">
-                            <!--begin::Stats Widget 13-->
-                            <a href="#" class="card card-custom  card-stretch gutter-b "
-                                style="background: #2d6e66 ">
-                                <!--begin::Body-->
-                                <div class="card-body">
-                                    <span class="svg-icon svg-icon-2x svg-icon-white">
-                                        <!--begin::Svg Icon | path:assets/media/svg/icons/Communication/Group.svg-->
-                                        <svg xmlns="http://www.w3.org/2000/svg"
-                                            xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px"
-                                            viewBox="0 0 24 24" version="1.1">
-                                            <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-                                                <polygon points="0 0 24 0 24 24 0 24"></polygon>
-                                                <path
-                                                    d="M18,14 C16.3431458,14 15,12.6568542 15,11 C15,9.34314575 16.3431458,8 18,8 C19.6568542,8 21,9.34314575 21,11 C21,12.6568542 19.6568542,14 18,14 Z M9,11 C6.790861,11 5,9.209139 5,7 C5,4.790861 6.790861,3 9,3 C11.209139,3 13,4.790861 13,7 C13,9.209139 11.209139,11 9,11 Z"
-                                                    fill="#000000" fill-rule="nonzero" opacity="0.3"></path>
-                                                <path
-                                                    d="M17.6011961,15.0006174 C21.0077043,15.0378534 23.7891749,16.7601418 23.9984937,20.4 C24.0069246,20.5466056 23.9984937,21 23.4559499,21 L19.6,21 C19.6,18.7490654 18.8562935,16.6718327 17.6011961,15.0006174 Z M0.00065168429,20.1992055 C0.388258525,15.4265159 4.26191235,13 8.98334134,13 C13.7712164,13 17.7048837,15.2931929 17.9979143,20.2 C18.0095879,20.3954741 17.9979143,21 17.2466999,21 C13.541124,21 8.03472472,21 0.727502227,21 C0.476712155,21 -0.0204617505,20.45918 0.00065168429,20.1992055 Z"
-                                                    fill="#000000" fill-rule="nonzero"></path>
-                                            </g>
-                                        </svg>
-                                        <!--end::Svg Icon-->
-                                    </span>
-                                    <div class="text-inverse-danger font-weight-bolder font-size-h5 mb-2 mt-5">
-                                        {{ 0 }}</div>
-                                    <div class="font-weight-bold text-inverse-danger font-size-sm">
-                                        {{ __('messages.total_manager') }}
-                                    </div>
-                                </div>
-                                <!--end::Body-->
-                            </a>
-                            <!--end::Stats Widget 13-->
-                        </div>
-
                         <!--end::Body-->
 
                         <!--end::Stats Widget 13-->
@@ -297,15 +258,16 @@
                         <div class="form-group">
                             <label>{{ __('messages.select_forklift') }}:</label>
                             <select class="form-control form-control-solid" name="forklift_id" required>
-                                <option value="" selected hidden>-- {{ __('messages.select_forklift') }} --</option>
+                                <option value="" selected hidden>-- {{ __('messages.select_forklift') }} --
+                                </option>
                                 @foreach ($forklifts as $key => $value)
-                                    <option value="{{ $value->id }}">{{ $value->make . ' ' . $value->model }}
+                                    <option value="{{ $value->id }}">{{ $value->make . ' ' . $value->model . " - " . $value->reg_no}}
                                     </option>
                                 @endforeach
                             </select>
                         </div>
                         <div class="form-group">
-                            <label>{{__('messages.select_type')}}:</label>
+                            <label>{{ __('messages.select_type') }}:</label>
                             <select class="form-control form-control-solid" name="preventive" required>
                                 <option value="0" selected>General</option>
                                 <option value="1">Preventive</option>
@@ -316,7 +278,7 @@
                         <div class="form-group" style="display: none">
                             <label>Select Type:</label>
                             <select class="form-control form-control-solid type-maintenance" name="type" required>
-                                <option value="Distance" >Distance</option>
+                                <option value="Distance">Distance</option>
                                 <option value="Time" selected>Time</option>
 
                             </select>
@@ -328,7 +290,7 @@
                             <input type="number" name="odometer" placeholder="Enter distance..."
                                 class=" form-control form-control-solid" />
                         </div>
-                        <div class="form-group maintenance-duration" >
+                        <div class="form-group maintenance-duration">
 
                             <label>{{ __('messages.hours') }}:</label>
                             <input type="number" name="hours" placeholder="{{ __('messages.insert_hours') }}..."
@@ -358,7 +320,7 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="maintenanceEditModalLabel">{{__('messages.edit_maintenance')}}</h5>
+                <h5 class="modal-title" id="maintenanceEditModalLabel">{{ __('messages.edit_maintenance') }}</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <i aria-hidden="true" class="ki ki-close"></i>
                 </button>
@@ -373,13 +335,13 @@
                         <select class="form-control form-control-solid" name="forklift_id" id="forklifts" required>
                             <option value="" selected hidden>-- {{ __('messages.select_forklift') }} --</option>
                             @foreach ($forklifts as $key => $value)
-                                <option value="{{ $value->id }}">{{ $value->make . ' ' . $value->model }}
+                                <option value="{{ $value->id }}">{{ $value->make . ' ' . $value->model . " - " . $value->reg_no }}
                                 </option>
                             @endforeach
                         </select>
                     </div>
                     <div class="form-group">
-                        <label>{{__('messages.select_type')}}:</label>
+                        <label>{{ __('messages.select_type') }}:</label>
                         <select class="form-control form-control-solid" name="preventive" id="preventive" required>
                             <option value="0" selected>General</option>
                             <option value="1">Preventive</option>
@@ -391,22 +353,22 @@
                         <label>Select Type:</label>
                         <select class="form-control form-control-solid type-maintenance" name="type"
                             id="type" required>
-                            <option value="Distance" >Distance</option>
+                            <option value="Distance">Distance</option>
                             <option value="Time" selected>Time</option>
 
                         </select>
                     </div>
 
 
-                    <div class="form-group odometer"  style="display:none;">
+                    <div class="form-group odometer" style="display:none;">
                         <label>Distance (km):</label>
                         <input type="number" name="odometer" placeholder="Enter distance..." id="odometer"
                             class=" form-control form-control-solid" />
                     </div>
                     <div class="form-group maintenance-duration">
                         <label>{{ __('messages.hours') }}:</label>
-                        <input type="number" name="hours" placeholder="{{ __('messages.insert_hours') }}..." id="hours"
-                            class="form-control form-control-solid" />
+                        <input type="number" name="hours" placeholder="{{ __('messages.insert_hours') }}..."
+                            id="hours" class="form-control form-control-solid" />
                     </div>
                     <div class="form-group">
                         <label>{{ __('messages.description') }}</label>
@@ -625,7 +587,7 @@
                 data: 'forklift',
                 title: 'Forklift',
                 render: function(data, type, row) {
-                    return data.make + " " + data.model
+                    return data.make + " " + data.model + " - " + data.reg_no
                 }
             }, {
                 data: 'maintenance_at',
@@ -667,15 +629,15 @@
                 data: 'status',
                 title: 'Status',
                 render: function(data, type, row) {
-                    
+
                     if (data == 1) {
                         return "<span class='badge badge-success'>Completed</span>"
-                    } else if(row.type == "Time"){
-                        if(Date.now() > new Date(row.maintenance_at).getTime()){
+                    } else if (row.type == "Time") {
+                        if (Date.now() > new Date(row.maintenance_at).getTime()) {
                             return "<span class='badge badge-danger'>Expired</span>"
                         }
                         return "<span class='badge badge-warning'>Pending</span>"
-                    }else {
+                    } else {
                         return "<span class='badge badge-warning'>Pending</span>"
                     }
                 }
