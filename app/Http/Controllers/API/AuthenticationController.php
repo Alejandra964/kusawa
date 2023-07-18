@@ -117,7 +117,6 @@ class AuthenticationController extends Controller
 
     public function dashboard(Request $request)
     {
-
         try {
             $forklift = Forklift::where('operator_id', $request->user()->id)->with('warehouse','company')->first();
             $data = new stdClass();

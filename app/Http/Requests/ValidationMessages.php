@@ -27,6 +27,15 @@ class ValidationMessages
         ]);
     }
 
+
+    public function inspectionGetValidationMessages(): array
+    {
+        return ([
+            'forklift_id.required' => 'forklift id is required.',
+            'forklift_id.exists' => 'forklift record not found.',
+        ]);
+    }
+
     public function driverFcmTokenUpdateValidationMessages(): array
     {
         return ([

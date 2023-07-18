@@ -11,20 +11,25 @@ use App\Http\Requests\ValidationMessages;
 use App\Http\Resources\ErrorResource;
 use App\Helpers\Curl;
 use App\Models\CustomInspectionQuestions;
+use App\Models\Device;
 use App\Models\Forklift;
-use App\Models\User;
+use App\Services\TcDeviceService;
+// use Illuminate\Support\Facades\Config;
+// use App\Models\User;
 use \stdClass;
 
 class InspectionController extends Controller
 {
     protected $rules;
+    protected $TcDeviceService;
     protected $validationMessages;
     use curl;
 
-    public function __construct(ValidationRules $rules, ValidationMessages $validationMessages)
+    public function __construct(ValidationRules $rules, ValidationMessages $validationMessages, TcDeviceService $TcDeviceService)
     {
         $this->rules = $rules;
         $this->validationMessages = $validationMessages;
+        $this->TcDeviceService = $TcDeviceService;
     }
 
     public function apiJsonResponse($code, $message, $data, $error)
@@ -35,6 +40,80 @@ class InspectionController extends Controller
         $response->error = $error;
         $response->data = $data;
         return response()->json($response, $response->status_code);
+    }
+
+    // public function adminLogin()
+    // {
+    //     $adminEmail =  Config::get('constants.Constants.adminEmail');
+    //     $adminPassword = Config::get('constants.Constants.adminPassword');
+    //     $data = 'email=' . $adminEmail . '&password=' . $adminPassword;
+    //     $response = static::curl('/api/session', 'POST', '', $data, array(Config::get('constants.Constants.urlEncoded')));
+    //     dd($response);
+    //     $res = json_decode($response->response);
+    //     if(!isset($res->id))
+    //         return redirect()->back()->with('error','Internet Connection error.');
+    //     session(['tc_id' => $res->id]);
+    // }
+
+
+    public function get(Request $request, Validate $validate)
+    {
+        $validationErrors = $validate->validate($request, $this->rules->inspectionGetValidationRules(), $this->validationMessages->inspectionGetValidationMessages());
+        if ($validationErrors) {
+            return (new ErrorResource($validationErrors))->response()->setStatusCode(400);
+        }
+
+        try {
+            $inspection = ForkliftInspection::where('forklift_id', $request->forklift_id)->where('operator_id',  $request->user()->id)->where('custom', null)->where('created_at',">",now()->format('Y-m-d'))->first();
+            if($inspection == null){
+            return $this->apiJsonResponse(200, "You can create an inspection", "", "");
+            }
+            $data = new stdClass();
+            $data->created_at = date('Y-m-d H:i:s',strtotime($inspection->created_at));
+            return $this->apiJsonResponse(200, "Success", $data, "");
+        } catch (\Throwable $e) {
+            return $this->apiJsonResponse(400, "Something went wrong", '', $e->getMessage());
+        }
+
+        // $this->adminLogin();
+        // $inspection = ForkliftInspection::where('created_at',">",now()->format('Y-m-d'))->where('operator_id',$request->user()->id)->first();
+        // if($inspection == null){
+        //     return $this->apiJsonResponse(200, "You can create an inspection for today", "", "");
+        // }
+
+        // $forklifts = Forklift::whereRaw("FIND_IN_SET(?, operator_id)", [$request->user()->id])->pluck('device_id');
+        // $devices = Device::whereIn('id',$forklifts)->pluck('tc_device_id');
+        // // dd($devices);
+        // $device_ids = '';
+        // foreach($devices as $key =>$value ){
+        //     $device_ids .= "deviceId=" . $value;
+        //     if($key < (count($devices) - 1)){
+        //         $device_ids .= "&";
+        //     }
+        // }
+        // $respone = $this->TcDeviceService->getEvents($device_ids);
+        // // dd($respone);
+        // // dd($request->user()->ibutton_key);
+        // $current_id = null;
+        // foreach($respone as $value){
+        //     $attr = ($value->attributes);
+        //     if(isset($attr->driverUniqueId)){
+        //         if($attr->driverUniqueId == $request->user()->ibutton_key){
+        //             $current_id = $value->deviceId;
+        //         }
+        //         // dd($value);
+        //     }
+        // }
+        // if($current_id != null){
+        //     $forklift_id = Device::where('tc_device_id',$current_id)->join('forklifts','forklifts.device_id','devices.id')->pluck('forklifts.id');
+        //     $inspection = ForkliftInspection::where('created_at',">",now()->format('Y-m-d'))->where('operator_id',$request->user()->id)->where('forklift_id',$forklift_id)->first();
+        //     if($inspection == null){
+        //         return $this->apiJsonResponse(200, "You can create an inspection for today", "", "");
+        //     }
+    
+        // }
+        // dd($forklift_id);
+        // $sessionId = session('cookie');
     }
 
     public function store(Request $request, Validate $validate)
