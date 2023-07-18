@@ -36,6 +36,11 @@ class CompaniesController extends Controller
         if (isset($user->id)) {
             return redirect()->back()->with('error', 'Email already exists.');
         }
+        $user = Company::where('name', $request->name)->first();
+        if($user != null){
+            return redirect()->back()->with('error', 'Company name already exists.');
+
+        }
         $user = new Company();
         $user->name = $request->name;
         $user->email = $request->email;
