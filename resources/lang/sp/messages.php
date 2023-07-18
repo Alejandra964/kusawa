@@ -150,6 +150,8 @@ return [
     'add_question'=>'Agregar pregunta',
     'enter'=>'Ingresar',
     'write'=>'Escribir',
+    'device_status'=>'Dispositivo Estado',
+    'forklift_status'=>'Montacargas Estado',
     'status'=>'Estado',
     'forklift_re'=>'Número de registro del montacargas',
     'forklift_id'=>'Montacargas&nbsp;ID',

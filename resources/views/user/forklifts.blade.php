@@ -296,10 +296,10 @@
                         <label> {{ __("messages.status") }}:</label>
                         <select class="form-control form-control-solid" id="status" required name="status">
                             {{-- <option value="0">Cancelled</option> --}}
-                            {{-- <option selected value="Available">{{ __("messages.available") }} </option> --}}
+                            <option selected value="Available">{{ __("messages.available") }} </option>
                             <option value="Maintenance">{{ __("messages.status_maintenance") }}</option>
                             <option value="Transit">{{ __("messages.transit") }}</option>
-                            {{-- <option value="Overdue">{{ __("messages.overdue") }}</option> --}}
+                            <option value="Overdue">{{ __("messages.overdue") }}</option>
                             <option value="Deposit">{{ __("messages.deposit") }}</option>
                         </select>
                     </div>
