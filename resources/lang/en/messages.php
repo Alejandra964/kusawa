@@ -79,6 +79,8 @@ return [
     'assign_driver'=>'Assign Driver',
     'register'=>'Register',
     'status'=>'Status',
+    'device_status'=>'Device Status',
+    'forklift_status'=>'Forklift Status',
     'change_status'=>'Change Status',
     'cancel'=>'Cancel',
     'add_forklift'=>'Add Forklift',
