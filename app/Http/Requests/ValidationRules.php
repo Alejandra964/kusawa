@@ -57,4 +57,10 @@ class ValidationRules
             'flasher_beacon_remark' => 'nullable|string|max:255',
         ];
     }
+    public function inspectionGetValidationRules(): array
+    {
+        return [
+            'forklift_id' => 'required|exists:forklifts,id',
+        ];
+    }
 }

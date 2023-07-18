@@ -20,6 +20,7 @@ Route::post('/login', [AuthenticationController::class, 'login']);
 
 Route::middleware('auth:api')->group(function () {
     Route::get('/logout', [AuthenticationController::class, 'logout']);
+    Route::get('/get/inspection', [InspectionController::class, 'get']);
     Route::post('/inspection', [InspectionController::class, 'store']);
     Route::get('/profile', [AuthenticationController::class, 'profile']);
     Route::get('/dashboard', [AuthenticationController::class, 'dashboard']);

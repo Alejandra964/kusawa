@@ -166,6 +166,25 @@ class TcDeviceService
         return $from_date;
     }
 
+    public function getEvents($device)
+    {
+        // dd($device);
+        $this->adminLogin();
+        $sessionId = session('cookie');
+        // $tc_device = new stdClass();
+        $from = date('Y-m-d H:i:s',strtotime('-30 days'));
+        $from = str_replace(' ','T',$from);
+        $from .= 'Z';
+        $to = date('Y-m-d H:i:s',strtotime('now'));
+        $to = str_replace(' ','T',$to);
+        $to .= 'Z';
+        $data = $device . '&from=' . $from . '&to=' . $to;
+        $events = static::curl('/api/reports/events?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
+        $events = json_decode($events->response);
+        // dd($events);
+        return $events;
+    }
+
     public function all_alarms($device_ids, $from, $to)
     {
         $sessionId = session('cookie');
