@@ -26,7 +26,6 @@ class ReportsController extends Controller
 
     public function control(Request $request)
     {
-        // if ($request->ajax()) {
         // $forklift  = Forklift::where('company_id', Auth::user()->company_id)->where('device_id','!=', null)->with('device', 'company', 'warehouse', 'operator')->paginate(10);
         $forklift = Forklift::where('forklifts.company_id', Auth::user()->company_id)
             // ->where('device_id', '!=', null)
@@ -59,6 +58,7 @@ class ReportsController extends Controller
                         }
                         array_push($device_array, $object->position->deviceId);
                         array_push($response, $object);
+                        break;
                     }
                 }
                 if ($found_position == 0) {
@@ -83,7 +83,6 @@ class ReportsController extends Controller
         $from = $current_date . 'T00:00:00Z';
         $to = $current_date . 'T23:59:59Z';
         $data =  $this->TcDeviceService->alarms($device_ids, $from, $to);
-
         foreach ($response as $key => $value) {
             foreach ($data as $val) {
                 if ($value->position != null) {
@@ -99,9 +98,7 @@ class ReportsController extends Controller
                 }
             }
         }
-
         // dd($response);   
-        // }
         return view('user.reports.operational.control', compact('response', 'forklift'));
     }
 
