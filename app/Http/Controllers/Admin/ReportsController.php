@@ -25,9 +25,10 @@ class ReportsController extends Controller
 
     public function control(Request $request)
     {
-        $forklift = Forklift::where('device_id', '!=', null)
-            ->where('device_id', '!=', 'Not assigned')
-            ->leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names FROM forklifts LEFT JOIN users ON FIND_IN_SET(users.id, forklifts.operator_id) > 0 GROUP BY forklifts.id) as operator_names'), 'forklifts.id', '=', 'operator_names.id')
+        $forklift = Forklift::
+            // where('device_id', '!=', null)
+            // ->where('device_id', '!=', 'Not assigned')
+            leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names FROM forklifts LEFT JOIN users ON FIND_IN_SET(users.id, forklifts.operator_id) > 0 GROUP BY forklifts.id) as operator_names'), 'forklifts.id', '=', 'operator_names.id')
             ->with('device', 'company', 'warehouse')
             ->paginate(10);
         // dd($forklift);
@@ -56,6 +57,7 @@ class ReportsController extends Controller
                         }
                         array_push($device_array, $object->position->deviceId);
                         array_push($response, $object);
+                        break;
                     }
                 }
                 if ($found_position == 0) {
@@ -67,7 +69,12 @@ class ReportsController extends Controller
                 } else {
                     $found_position = 0;
                 }
-            }
+            }else{  
+                $object = new stdClass();
+                $object->forklift = $value;
+                $object->position = null;
+                // dd($object);
+                array_push($response, $object);}
         }
         $device_ids = substr($device_ids, 0, -1);
         $current_date = date('Y-m-d', strtotime('now'));
@@ -133,9 +140,10 @@ class ReportsController extends Controller
     public function maintenance(Request $request)
     {
         // $forklift  = Forklift::where('device_id', '!=', null)->with('device', 'pending_maintenance', 'company', 'warehouse', 'operator')->withCount('total_inspections', 'observed_inspections', 'preventive')->paginate(10);
-        $forklift = Forklift::where('device_id', '!=', null)
-            ->where('device_id', '!=', 'Not assigned')
-            ->leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names FROM forklifts LEFT JOIN users ON FIND_IN_SET(users.id, forklifts.operator_id) > 0 GROUP BY forklifts.id) as operator_names'), 'forklifts.id', '=', 'operator_names.id')
+        $forklift = Forklift::
+            // where('device_id', '!=', null)
+            // ->where('device_id', '!=', 'Not assigned')
+            leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names FROM forklifts LEFT JOIN users ON FIND_IN_SET(users.id, forklifts.operator_id) > 0 GROUP BY forklifts.id) as operator_names'), 'forklifts.id', '=', 'operator_names.id')
             ->with('device', 'pending_maintenance', 'daily_checklist', 'corrective_hours', 'company', 'warehouse')
             ->withCount('total_inspections', 'observed_inspections', 'preventive')
             ->paginate(10);
@@ -172,6 +180,7 @@ class ReportsController extends Controller
                         }
                         array_push($device_array, $object->position->deviceId);
                         array_push($response, $object);
+                        break;
                     }
                 }
                 if ($found_position == 0) {
@@ -183,6 +192,12 @@ class ReportsController extends Controller
                 } else {
                     $found_position = 0;
                 }
+            }else{
+                $object = new stdClass();
+                $object->forklift = $value;
+                $object->position = null;
+                // dd($object);
+                array_push($response, $object);
             }
         }
         $device_ids = substr($device_ids, 0, -1);
@@ -282,8 +297,8 @@ class ReportsController extends Controller
         // if ($request->ajax()) {
         // $forklift  = Forklift::where('id', '>', 0)->where('device_id', '!=', null)->with('device', 'company', 'warehouse', 'operator')->paginate(10);
         $forklift = Forklift::select('forklifts.*', DB::raw('operator_names.operator_names'))
-            ->where('device_id', '!=', null)
-            ->where('device_id', '!=', 'Not assigned')
+            // ->where('device_id', '!=', null)
+            // ->where('device_id', '!=', 'Not assigned')
             ->leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names FROM forklifts LEFT JOIN users ON FIND_IN_SET(users.id, forklifts.operator_id) > 0 GROUP BY forklifts.id) as operator_names'), 'forklifts.id', '=', 'operator_names.id')
             ->with('device', 'company', 'warehouse')
             ->paginate(10);
@@ -312,6 +327,7 @@ class ReportsController extends Controller
                         }
                         array_push($device_array, $object->position->deviceId);
                         array_push($response, $object);
+                        break;
                     }
                 }
                 if ($found_position == 0) {
@@ -323,6 +339,12 @@ class ReportsController extends Controller
                 } else {
                     $found_position = 0;
                 }
+            }else{
+                $object = new stdClass();
+                $object->forklift = $value;
+                $object->position = null;
+                // dd($object);
+                array_push($response, $object);
             }
         }
         $device_ids = substr($device_ids, 0, -1);
@@ -358,8 +380,8 @@ class ReportsController extends Controller
         // if ($request->ajax()) {
         // $forklift  = Forklift::where('id', '>', 0)->where('device_id', '!=', null)->with('device', 'company', 'warehouse', 'operator', 'daily_checklist', 'pending_maintenance')->paginate(10);
         $forklift = Forklift::where('forklifts.id', '>', 0)
-            ->where('device_id', '!=', null)
-            ->where('device_id', '!=', 'Not assigned')
+            // ->where('device_id', '!=', null)
+            // ->where('device_id', '!=', 'Not assigned')
             ->leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names FROM forklifts LEFT JOIN users ON FIND_IN_SET(users.id, forklifts.operator_id) > 0 GROUP BY forklifts.id) as operator_names'), 'forklifts.id', '=', 'operator_names.id')
             // ->leftJoin('users', function ($join) {
             //     $join->on(DB::raw("FIND_IN_SET(users.id, forklifts.operator_id)"), '>', DB::raw("'0'"));
@@ -390,6 +412,7 @@ class ReportsController extends Controller
                         }
                         array_push($device_array, $object->position->deviceId);
                         array_push($response, $object);
+                        break;
                     }
                 }
                 if ($found_position == 0) {
@@ -401,6 +424,12 @@ class ReportsController extends Controller
                 } else {
                     $found_position = 0;
                 }
+            }else{
+                $object = new stdClass();
+                $object->forklift = $value;
+                $object->position = null;
+                // dd($object);
+                array_push($response, $object);
             }
         }
         $device_ids = substr($device_ids, 0, -1);
@@ -526,8 +555,8 @@ class ReportsController extends Controller
         // $forklift  = Forklift::where('id', '>', 0)->where('device_id', '!=', null)->with('device', 'company', 'warehouse', 'operator')->paginate(10);
         $forklift = Forklift::select('forklifts.*', DB::raw('operator_names.operator_names'))
             ->where('forklifts.id', '>', 0)
-            ->where('device_id', '!=', 'Not assigned')
-            ->where('device_id', '!=', null)
+            // ->where('device_id', '!=', 'Not assigned')
+            // ->where('device_id', '!=', null)
             ->leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names FROM forklifts LEFT JOIN users ON FIND_IN_SET(users.id, forklifts.operator_id) > 0 GROUP BY forklifts.id) as operator_names'), 'forklifts.id', '=', 'operator_names.id')
             ->with('device', 'company', 'warehouse')
             ->paginate(10);
@@ -556,6 +585,7 @@ class ReportsController extends Controller
                         }
                         array_push($device_array, $object->position->deviceId);
                         array_push($response, $object);
+                        break;
                     }
                 }
                 if ($found_position == 0) {
@@ -567,6 +597,12 @@ class ReportsController extends Controller
                 } else {
                     $found_position = 0;
                 }
+            }else{
+                $object = new stdClass();
+                $object->forklift = $value;
+                $object->position = null;
+                // dd($object);
+                array_push($response, $object);
             }
         }
         $device_ids = substr($device_ids, 0, -1);
@@ -643,8 +679,8 @@ class ReportsController extends Controller
     public function forklift_scoring(Request $request)
     {
         $forklift  = Forklift::where('id', '>', 0)
-        ->where('device_id', '!=', 'Not assigned')
-        ->where('device_id', '!=', null)
+        // ->where('device_id', '!=', 'Not assigned')
+        // ->where('device_id', '!=', null)
         ->with('device', 'company', 'warehouse', 'latest_preventive', 'latest_corrective')->withCount('corrective')->paginate(10);
         $device_ids = '';
         $data =  $this->TcDeviceService->positions();
@@ -671,6 +707,7 @@ class ReportsController extends Controller
                         }
                         array_push($device_array, $object->position->deviceId);
                         array_push($response, $object);
+                        break;
                     }
                 }
                 if ($found_position == 0) {
@@ -682,6 +719,12 @@ class ReportsController extends Controller
                 } else {
                     $found_position = 0;
                 }
+            }else{
+                $object = new stdClass();
+                $object->forklift = $value;
+                $object->position = null;
+                // dd($object);
+                array_push($response, $object);
             }
         }
         // dd($response);

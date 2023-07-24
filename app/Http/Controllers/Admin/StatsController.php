@@ -98,10 +98,10 @@ class StatsController extends Controller
     }
     public function status(Request $request)
     {
-        $forklift = Forklift::where('device_id', '!=', null)->where('status', '!=', "Transit")->where('status', '!=', "Maintenance")->with('device')->get();
-        $transit = Forklift::where('device_id', '!=', null)->where('status', "Transit")->count();
-        $maintenance = Forklift::where('device_id', '!=', null)->where('status', "Maintenance")->count();
-        $no_data = Forklift::where('device_id', "Not Assigned")->orWhere('device_id',null)->count();
+        $forklift = Forklift::where('status', '!=', "Maintenance")->with('device')->get();
+        // $transit = Forklift::where('device_id', '!=', null)->where('status', "Transit")->count();
+        $maintenance = Forklift::where('status', "Maintenance")->count();
+        $no_data = Forklift::where('device_id', "Not Assigned")->orWhere('device_id',null)->where('status', '!=', "Maintenance")->count();
         $device_ids = [];
         foreach ($forklift as $key => $value) {
             if ($value->device != null) {
@@ -109,9 +109,9 @@ class StatsController extends Controller
             }
         }
         $data = $this->TcDeviceService->deviceStatus($device_ids);
-        $data['moving'] = $data['moving'] + $data['moving_off'];
-        unset($data['moving_off']);
-        $data['transit'] = $transit;
+        $data['moving'] = $data['moving'] ;
+        // unset($data['moving_off']);
+        $data['transit'] =  $data['in_transit'];
         $data['maintenance'] = $maintenance;
         $data['no_data'] = $data['no_data'] + $no_data;
         // dd($data);
@@ -120,9 +120,9 @@ class StatsController extends Controller
 
     public function ignition(Request $request)
     {
-        $forklift = Forklift::where('device_id', '!=', null)->where('status', '!=', "Maintenance")->with('device')->get();
-        // $transit = Forklift::where('device_id', '!=', null)->where('status', "Transit")->count();
-        $maintenance = Forklift::where('device_id', '!=', null)->where('status', "Maintenance")->with('device')->get();
+        $forklift = Forklift::where('status', '!=', "Maintenance")->with('device')->get();
+        // $transit = Forklift::where('status', "Transit")->count();
+        $maintenance = Forklift::where('status', "Maintenance")->with('device')->get();
         $device_ids = [];
         $maintenance_device_ids = [];
         foreach ($maintenance as $key => $value) {
@@ -142,8 +142,8 @@ class StatsController extends Controller
         $response[0]['idle'] = $data['idle'];
         $response[0]['maintenance_on'] = $data2['idle'] + $data2['moving'];
         $response[1]['stopped'] = $data['stopped'];
-        $response[1]['maintenance_off'] = $data2['stopped'] + $data2['moving_off'];
-        $response[1]['moving_off'] = $data2['moving_off'];
+        $response[1]['maintenance_off'] = $data2['stopped'] + $data2['in_transit'];
+        $response[1]['moving_off'] = $data2['in_transit'];
         // dd($data);
         return $response;
     }
