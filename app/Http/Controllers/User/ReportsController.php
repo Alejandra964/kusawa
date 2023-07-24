@@ -29,8 +29,8 @@ class ReportsController extends Controller
         // if ($request->ajax()) {
         // $forklift  = Forklift::where('company_id', Auth::user()->company_id)->where('device_id','!=', null)->with('device', 'company', 'warehouse', 'operator')->paginate(10);
         $forklift = Forklift::where('forklifts.company_id', Auth::user()->company_id)
-            ->where('device_id', '!=', null)
-            ->where('device_id', '!=', 'Not assigned')
+            // ->where('device_id', '!=', null)
+            // ->where('device_id', '!=', 'Not assigned')
             ->leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names FROM forklifts LEFT JOIN users ON FIND_IN_SET(users.id, forklifts.operator_id) > 0 GROUP BY forklifts.id) as operator_names'), 'forklifts.id', '=', 'operator_names.id')
             ->with('device', 'company', 'warehouse')
             ->paginate(10);
@@ -70,6 +70,12 @@ class ReportsController extends Controller
                 } else {
                     $found_position = 0;
                 }
+            } else {
+                $object = new stdClass();
+                $object->forklift = $value;
+                $object->position = null;
+                // dd($object);
+                array_push($response, $object);
             }
         }
         $device_ids = substr($device_ids, 0, -1);
@@ -173,8 +179,8 @@ class ReportsController extends Controller
                         } else if ((!isset($val->attributes->motion) || (isset($val->attributes->motion) && $val->attributes->motion == 0)) && (!isset($val->attributes->ignition) || (isset($val->attributes->ignition) && $val->attributes->ignition == 0)) && (strtotime($val->serverTime) >= strtotime('-1 hour'))) {
                             $object->position->status = "stopped";
                         }
-                        foreach($tc_devices as $tc_device){
-                            if($tc_device->id == $value->device->tc_device_id){
+                        foreach ($tc_devices as $tc_device) {
+                            if ($tc_device->id == $value->device->tc_device_id) {
                                 $object->engineKill =  !isset($tc_device->attributes->engineKill) ? 0 : ($tc_device->attributes->engineKill == 0 ? 0 : 1);
                             }
                         }

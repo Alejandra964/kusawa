@@ -176,6 +176,7 @@ return [
     'switched_on'=>'Encendido',
     'speed'=>'Velocidad',
     'machine_state'=>'Estado de la máquina',
+    'machine_in_motion'=>'Máquina en movimiento',
     'machine_stop'=>'Máquina detenida',
     'route'=>'Ver ruta',
     'navigate_date'=>'Fecha de navegación',

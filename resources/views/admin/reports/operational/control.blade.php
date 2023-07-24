@@ -55,8 +55,8 @@
                 <ul class="nav">
 
                     <li class="nav-item dropdown">
-                        <a class="nav-link h-100 dropdown-toggle active bg-primary text-white" data-toggle="dropdown" href="#"
-                            role="button" aria-haspopup="true" aria-expanded="false">
+                        <a class="nav-link h-100 dropdown-toggle active bg-primary text-white" data-toggle="dropdown"
+                            href="#" role="button" aria-haspopup="true" aria-expanded="false">
                             {{ __('messages.operational') }}
                         </a>
                         <span class="text-muted position-absolute my-1" style="top:90%; "><svg
@@ -1206,13 +1206,11 @@
                                                     <div
                                                         style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#98b6b0;">
                                                     </div>
-                               
                                                 @elseif ($value->forklift->status == 'Overdue')
                                                     {{ __('messages.overdue') }}
                                                     <div
                                                         style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#6b869b;">
                                                     </div>
-                               
                                                 @elseif ($value->forklift->status == 'Deposit')
                                                     {{ __('messages.deposit') }}
                                                     <div
@@ -1223,7 +1221,6 @@
                                                     <div
                                                         style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#8c6d73;">
                                                     </div>
-                               
                                                 @endif
                                             </td>
                                             <td>{{ $value->forklift->reg_no }}</td>
@@ -1258,9 +1255,9 @@
                                             </td>
                                             <td>
                                                 @if ($value->position != null)
-                                                    {{ isset($value->position->attributes->ignition) && $value->position->attributes->ignition ? 'On' : 'Off' }}
+                                                    {{ isset($value->position->attributes->ignition) && $value->position->attributes->ignition ? __('messages.on') : __('messages.off') }}
                                                 @else
-                                                    Off
+                                                    {{ __('messages.off') }}
                                                 @endif
                                             </td>
                                             <td>{{ isset($value->braking) ? $value->braking : 0 }}</td>
@@ -1299,27 +1296,24 @@
                         <table class="table text-center">
                             <thead>
                                 <tr>
-                                    <th style="width: 20%;">{{ __("messages.speed") }}</th>
-                                    <th style="width: 20%;">{{ __("messages.time") }}</th>
-                                    <th style="width: 60%;">{{ __("messages.address") }}</th>
+                                    <th style="width: 20%;">{{ __('messages.speed') }}</th>
+                                    <th style="width: 20%;">{{ __('messages.time') }}</th>
+                                    <th style="width: 60%;">{{ __('messages.address') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr style="height: 60px;">
                                     <td style="text-align: center;">
 
-                                        <span class=""
-                                                id="speed"></span>
+                                        <span class="" id="speed"></span>
                                     </td>
                                     <td style="text-align: center;">
-                                        <span class=""
-                                                id="lastUpdate"></span>
+                                        <span class="" id="lastUpdate"></span>
 
                                     </td>
                                     <td style="text-align: center;">
 
-                                       <span class=""
-                                                id="address"></span>
+                                        <span class="" id="address"></span>
                                     </td>
                                 </tr>
 
@@ -1692,11 +1686,10 @@
                     addTableRow([formattedDate, activities[i].type])
                 }
             }
-
-
         });
 
     }
+
     function addTableRow(data) {
         var table = document.getElementById("activities_table");
         var tbody = table.getElementsByTagName('tbody')[0];
@@ -1708,7 +1701,6 @@
             cell.innerHTML = data[i];
         }
     }
-
 
     var selected = null
     $(".forklifts").on('click', function() {
@@ -1734,22 +1726,30 @@
             accelerations = typeof data.accelerations !== 'undefined' ? data.accelerations : 0;
             contact = typeof data.position.attributes.ignition !== 'undefined' ? data.position.attributes
                 .ignition : "Off";
-            speed = (data.position.speed * 1.15078).toFixed(2)
+            speed = (data.position.speed * 1.852).toFixed(2)
             // motion = data.position.attributes.motion ? "Machine in Motion" : "Machine Stopped"
-            if(data.forklift.status == "Maintenance")
-                $("#fork_state").html('{{ __("messages.in_maintenance") }}');
-            else if(data.position.status == "in_active")
-                $("#fork_state").html('{{ __("messages.shutdown") }}');
-            else  if(data.position.status == "idle")
-                $("#fork_state").html('{{ __("messages.status_idling") }}');
-            else if(data.position.status == "moving")
-                $("#fork_state").html('{{ __("messages.working") }}');
-            else if(data.position.status == "stopped")
-                $("#fork_state").html('{{ __("messages.stopped") }}');
-            else 
-                $("#fork_state").html('{{ __("messages.no_data") }}');
-        }  else{
-            $("#fork_state").html('{{ __("messages.no_data") }}');
+            if (typeof data.position.attributes.ignition !== "undefined" && data.position.attributes.ignition ==
+                true) {
+                $("#contact").html('{{ __('messages.on') }}');
+            } else if (typeof data.position.attributes.ignition !== "undefined" && data.position.attributes
+                .ignition == false) {
+                $("#contact").html('{{ __('messages.off') }}');
+            } else {
+                $("#contact").html('{{ __('messages.off') }}');
+            }
+
+            if (typeof data.position.attributes.motion !== "undefined" && data.position.attributes.motion ==
+                true) {
+                $("#fork_state").html('{{ __('messages.machine_in_motion') }}');
+            } else if (typeof data.position.attributes.motion !== "undefined" && data.position.attributes
+                .motion == false) {
+                $("#fork_state").html('{{ __('messages.machine_stop') }}');
+            } else {
+                $("#fork_state").html('{{ __('messages.machine_stop') }}');
+            }
+        } else {
+            $("#fork_state").html('{{ __('messages.machine_stop') }}');
+            $("#contact").html('{{ __('messages.off') }}');
         }
         if (data.forklift.device != null) {
             $("#tc_device_id").val(data.forklift.device.tc_device_id)
@@ -1758,15 +1758,13 @@
             address = data.forklift.warehouse.name
         }
 
-
-        $("#contact").html(contact);
         $("#fork_loc").html(address)
-        $("#fork_speed").html(speed + " mph");
+        $("#fork_speed").html(speed + " kph");
         $("#fork_serie").html(data.forklift.serie)
         $("#fork_id").html(data.forklift.reg_no)
         $("#fork_brand").html(data.forklift.make)
         $("#fork_model").html(data.forklift.model)
-        $("#fork_type").html(data.forklift.electric == 0 ? "{{ __('messages.electric') }}" :
+        $("#fork_type").html(data.forklift.electric == 1 ? "{{ __('messages.electric') }}" :
             "{{ __('messages.internal_combustion') }}");
         $("#fork_last_time").html(last_time)
         $("#fork_alarms").html(braking + accelerations);
@@ -1852,7 +1850,7 @@
 
 
         });
-        $("#speed").html((speed_address_time_course[0][0]).toFixed(2) + " mph");
+        $("#speed").html((speed_address_time_course[0][0]).toFixed(2) + " kph");
         $("#lastUpdate").html(speed_address_time_course[0][2]);
         $("#address").html(speed_address_time_course[0][1] == null ? "N/A" :
             speed_address_time_course[0][1]);
@@ -1984,13 +1982,10 @@
                     zoom = 14;
                 else
                     zoom = 13;
-
-                // console.log(speed_address_time_course)
-                $("#speed").html((speed_address_time_course[this._i][0]).toFixed(2) + " mph");
+                $("#speed").html((speed_address_time_course[this._i][0]).toFixed(2) + " kph");
                 $("#lastUpdate").html(speed_address_time_course[this._i][2]);
                 $("#address").html(speed_address_time_course[this._i][1] == null ? "N/A" :
                     speed_address_time_course[this._i][1]);
-                // console.log(this._i);
                 if (this._i > 1) {
                     polyline = L.polyline([
                         [latlng[this._i - 2][0], latlng[this._i - 2][1]],
@@ -1999,31 +1994,21 @@
                         color: 'blue'
                     });
                     leaflet.addLayer(polyline);
-                    // leaflet.setView(new L.LatLng(latlng[this._i - 1][0], latlng[this._i - 1][1]), zoom);
                     leaflet.panTo([latlng[this._i - 1][0], latlng[this._i - 1][1]], {
                         duration: 0.5, // Panning duration in seconds
                         easeLinearity: 0.5, // Smoothness of the panning
                         zoom: 10
                     });
-
                 }
-
             },
-
-            // Start the animation
             start: function() {
                 this.animate();
             },
-
-            // Stop the animation in place
             stop: function() {
                 if (this._tid) {
                     clearTimeout(this._tid);
-                    // document.getElementById("plabackControls").style.visibility = "hidden"
-                    // $(".track-replay").show();
                 }
             },
-
             setLine: function(latlngs) {
                 if (L.DomUtil.TRANSITION) {
                     // No need to to check up the line if we can animate using CSS3
@@ -2036,17 +2021,12 @@
                 }
                 this._i = 0;
             }
-
         });
-
         L.animatedMarker = function(latlngs, options) {
             return new L.AnimatedMarker(latlngs, options);
         };
-        var animatedMarker = L.animatedMarker(line.getLatLngs(), {
-            // icon: car_icon,
-        });
+        var animatedMarker = L.animatedMarker(line.getLatLngs(), {});
         leaflet.addLayer(animatedMarker);
     }
 </script>
-
 @include('admin.includes.footer')

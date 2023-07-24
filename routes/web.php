@@ -170,7 +170,7 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
 
   Route::get('/trends/productivity', [AdminTrendsController::class, 'productivity']);
 
-  
+
   //Stats
   Route::get('/stats/checklists', [AdminStatsController::class, 'checklists']);
   Route::get('/stats/checklists/count', [AdminStatsController::class, 'countChecklists']);
@@ -196,8 +196,6 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
 
   Route::get('/stats/productivity', [AdminStatsController::class, 'productivity']);
   Route::get('/stats/productivity/utilization', [AdminStatsController::class, 'utilization']);
-
-
 });
 
 Route::group(['middleware' => ['userauth']], function () {
@@ -321,8 +319,4 @@ Route::group(['middleware' => ['userauth']], function () {
 
   Route::get('/stats/productivity', [UserStatsController::class, 'productivity']);
   Route::get('/stats/productivity/utilization', [UserStatsController::class, 'utilization']);
-
-
-
-
 });

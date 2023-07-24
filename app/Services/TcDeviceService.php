@@ -143,7 +143,7 @@ class TcDeviceService
             // $dateTime->modify('+3 hour');
             $latlongs[$i]['latitude'] = $value->latitude;
             $latlongs[$i]['longitude'] = $value->longitude;
-            $latlongs[$i]['speed'] = $value->speed * 1.15078;
+            $latlongs[$i]['speed'] = $value->speed * 1.852;
             $latlongs[$i]['address'] = $value->address;
             $latlongs[$i]['updatedTime'] = $dateTime->format('M d, Y H:i ');;
             $latlongs[$i]['course'] = $value->course;

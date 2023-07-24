@@ -178,6 +178,7 @@ return [
     'speed'=>'Speed',
     'machine_state'=>'Machine State',
     'machine_stop'=>'Machine Stopped',
+    'machine_in_motion'=>'Machine in Motion',
     'view'=>'View',
     'route'=>'View Route',
     'navigate_date'=>'Navigate Date',
