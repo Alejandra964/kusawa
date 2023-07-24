@@ -26,8 +26,6 @@ class TcDeviceService
             return redirect()->back()->with('error', 'Internet Connection error.');
         session(['tc_id' => $res->id]);
     }
-
-
     public function getDeviceByID($device_id)
     {
 
@@ -417,7 +415,7 @@ class TcDeviceService
         $count['inActive'] = 0;
         $count['stopped'] = 0;
         $count['no_data'] = 0;
-        $count['moving_off'] = 0;
+        $count['in_transit'] = 0;
         foreach ($position_response as $key => $value) {
             if (in_array($value->deviceId, $devices)) {
                 if (strtotime($value->serverTime) <= strtotime('-1 hour')) {
@@ -427,7 +425,7 @@ class TcDeviceService
                         $count['moving']++;
                     }
                     if ($value->attributes->motion == 1 && isset($value->attributes->ignition) && $value->attributes->ignition == 0) {
-                        $count['moving_off']++;
+                        $count['in_transit']++;
                     }
                     if (isset($value->attributes->ignition) && $value->attributes->ignition == 1 && $value->attributes->motion == 0  && (strtotime($value->serverTime) >= strtotime('-1 hour'))) {
                         $count['idle']++;
@@ -440,6 +438,7 @@ class TcDeviceService
                 }
             }
         }
+        // dd($count);
         return $count;
     }
 
