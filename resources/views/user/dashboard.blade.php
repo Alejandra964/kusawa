@@ -12,6 +12,7 @@
             border-top-color: #333;
             animation: spinner 1s ease-in-out infinite;
         }
+
         .spinner::before {
             display: none;
 
@@ -43,222 +44,58 @@
     </style>
 </head>
 <div id="kt_app_content " class="app-content  flex-column-fluid pt-12">
-    <!--begin::Content container-->
     <div id="kt_app_content_container" class="app-container  container-xxl ">
-        <!--begin::Row-->
         <div class="row gy-5 g-xl-10">
-            <!--begin::Col-->
             <div class="col-xl-5 mb-xl-10">
-
-                <!--begin::Engage widget 1-->
                 <div class="card mb-12 h-md-100" dir="ltr" style="height: 450px;">
-                    <!--begin::Body-->
                     <div class="card-body d-flex flex-column flex-center">
-                        <!--begin::Heading-->
                         <div class="mb-2">
-                            <!--begin::Title-->
                             <p class="m-5" style="font-weight: bold;font-size: 17px;">
                                 {{ __('messages.fleet_status') }}</p>
-
-                            <!--end::Title-->
-
-                            <!--begin::Illustration-->
                             <div class="py-18 text-left">
-                                {{-- <div id="donutchart" style="width: auto; height: auto;"></div> --}}
                                 <div id="chart"></div>
                                 <div id="total-fleet-status"></div>
                             </div>
-                            <!--end::Illustration-->
                         </div>
-                        <!--end::Heading-->
-
                     </div>
-                    <!--end::Body-->
                 </div>
-                <!--end::Engage widget 1-->
-
             </div>
-            <!--end::Col-->
-
-            <!--begin::Col-->
             <div class="col-xl-7 mb-5 mb-xl-10">
-                <!--begin::Row-->
                 <div class="row g-lg-5 g-xl-10">
-
                     <div class="col-md-6 col-xl-7 mb-5 mb-xl-10">
-
-                        <!--begin::Engage widget 1-->
                         <div class="card h-md-100" dir="ltr" style="height: 450px;">
-                            <!--begin::Body-->
                             <div class="card-body d-flex flex-column">
-                                <!--begin::Heading-->
                                 <div class="mb-2">
-                                    <!--begin::Title-->
                                     <p style="font-weight: bold;font-size: 17px;">{{ __('messages.use_of_fleet') }}</p>
-                                    <!--end::Title-->
-
-                                    <!--begin::Illustration-->
                                     <div class="py-9 text-center">
                                         <div id="area-chart">
                                             <div class="spinner"></div>
-
                                         </div>
                                     </div>
-                                    <!--end::Illustration-->
                                 </div>
-                                <!--end::Heading-->
-
-                                <!--begin::Links-->
-                                {{-- <div class="text-center mb-1">
-                                    <!--begin::Link-->
-                                    <a class="btn btn-sm btn-primary me-2" data-bs-target="#kt_modal_bidding"
-                                        data-bs-toggle="modal">
-                                        Start Now </a>
-                                    <!--end::Link-->
-        
-                                    <!--begin::Link-->
-                                    <a class="btn btn-sm btn-light"
-                                        href="/metronic8/demo1/../demo1/apps/invoices/view/invoice-2.html">
-                                        Quick Guide </a>
-                                    <!--end::Link-->
-                                </div> --}}
-                                <!--end::Links-->
                             </div>
-                            <!--end::Body-->
                         </div>
-                        <!--end::Engage widget 1-->
-
                     </div>
-                    <!--end::Col-->
-
-                    <!--begin::Col-->
                     <div class="col-md-6 col-xl-5 mb-md-5 mb-xl-10">
-
-                        <!--begin::Card widget 13-->
                         <div class="card card-sides overflow-hidden h-md-50 mb-1" style="height:225px;">
-                            <!--begin::Card body-->
                             <div class="card-body d-flex justify-content-between flex-column px-0 pb-0">
-                                <!--begin::Statistics-->
                                 <div class="mb-4 px-9">
-                                    <!--begin::Statistics-->
-                                    {{-- <div class="d-flex align-items-center mb-2">
-                                        <!--begin::Value-->
-                                        <span class="fs-2hx fw-bold text-gray-800 me-2 lh-1 ls-n2">259,786</span>
-                                        <!--end::Value-->
-                                        <!--begin::Label-->
-                                        <!--end::Label-->
-                                    </div> --}}
-                                    <!--end::Statistics-->
-
-                                    <!--begin::Description-->
                                     <p style="font-weight: bold;font-size: 17px;">{{ __('messages.idle') }}</p>
-                                    <!--end::Description-->
                                 </div>
-                                <!--end::Statistics-->
-
-                                <!--begin::Chart-->
                                 <div id="kt_card_widget_13_chart"
                                     class="d-flex justify-content-center align-items-center min-h-auto pb-2"
                                     style="height: 100px; min-height: 140px; ">
-                                    {{-- <svg width=" 103" height="70" viewBox="0 0 103 70" fill="none"
-                                        xmlns="http://www.w3.org/2000/svg">
-                                        <mask id="mask0_1_491" style="mask-type:luminance" maskUnits="userSpaceOnUse"
-                                            x="73" y="18" width="30" height="37">
-                                            <path d="M73.7231 18.7912H102.865V54.3072H73.7231V18.7912Z"
-                                                fill="white" />
-                                        </mask>
-                                        <g mask="url(#mask0_1_491)">
-                                            <path fill-rule="evenodd" clip-rule="evenodd"
-                                                d="M101.6 54.1195H86.4391C85.7749 54.1195 85.2352 53.6021 85.2352 52.9654V48.5611H79.3317C67.4871 48.5611 78.0675 42.831 78.2328 42.831H85.2352V20.0381C85.2352 19.4006 85.7749 18.8839 86.4391 18.8839H90.0069C90.6711 18.8839 91.2108 19.4014 91.2108 20.0381V48.3902L101.6 48.3894C102.264 48.3894 102.804 48.9076 102.804 49.5443V52.9654C102.805 53.6028 102.264 54.1195 101.6 54.1195Z"
-                                                fill="#4A5254" />
-                                        </g>
-                                        <path fill-rule="evenodd" clip-rule="evenodd"
-                                            d="M58.8724 37.0966H55.6915C55.3719 37.0966 55.0657 36.9751 54.8393 36.7584L51.8801 33.92C51.4101 33.4693 51.4101 32.7381 51.8801 32.2874C52.3508 31.8359 53.113 31.8359 53.5829 32.2874L56.1897 34.7876H58.8708C59.535 34.7876 60.0747 35.3051 60.0747 35.9417C60.077 36.5792 59.5366 37.0966 58.8724 37.0966Z"
-                                            fill="#4A5254" />
-                                        <path fill-rule="evenodd" clip-rule="evenodd"
-                                            d="M65.1374 29.5105C64.615 29.5105 64.1341 29.1806 63.9813 28.6751L55.8008 1.47414C55.6168 0.861458 55.9849 0.22178 56.6233 0.0440492C57.2624 -0.128431 57.929 0.22028 58.1138 0.833711L66.2943 28.0347C66.4784 28.6474 66.1095 29.287 65.4719 29.464C65.3607 29.4955 65.2487 29.5105 65.1374 29.5105Z"
-                                            fill="#4A5254" />
-                                        <path fill-rule="evenodd" clip-rule="evenodd"
-                                            d="M42.9074 42.1607C42.6576 42.1607 42.4249 42.0872 42.2322 41.962H32.3458C32.1797 41.962 32.045 41.833 32.045 41.6733V33.2187C31.5985 33.05 31.2821 32.633 31.2821 32.1448C31.2821 31.5074 31.8218 30.9907 32.486 30.9907H42.9074C43.5716 30.9907 44.1113 31.5074 44.1113 32.1448V41.0066C44.1113 41.644 43.5724 42.1607 42.9074 42.1607Z"
-                                            fill="#4A5254" />
-                                        <path fill-rule="evenodd" clip-rule="evenodd"
-                                            d="M58.8719 29.5105C58.5688 29.5105 58.2649 29.401 58.0307 29.182L53.5966 25.0365C53.1203 24.5911 53.1109 23.8606 53.5754 23.4039C54.0391 22.9472 54.802 22.9375 55.2782 23.3844L59.7123 27.53C60.1878 27.9754 60.1972 28.7059 59.7335 29.1626C59.4977 29.3943 59.1844 29.5105 58.8719 29.5105Z"
-                                            fill="#4A5254" />
-                                        <path fill-rule="evenodd" clip-rule="evenodd"
-                                            d="M29.5795 29.5104C28.9153 29.5104 28.3756 28.993 28.3756 28.3555V23.4938H14.9534V28.3555C14.9534 28.993 14.4145 29.5104 13.7495 29.5104C13.0853 29.5104 12.5457 28.993 12.5457 28.3555V22.339C12.5457 21.7023 13.0853 21.1848 13.7495 21.1848H29.5795C30.2437 21.1848 30.7834 21.7023 30.7834 22.339V28.3555C30.7834 28.993 30.2445 29.5104 29.5795 29.5104Z"
-                                            fill="#4A5254" />
-                                        <path fill-rule="evenodd" clip-rule="evenodd"
-                                            d="M22.6577 23.4932C21.9934 23.4932 21.4538 22.9757 21.4538 22.3383V1.15464C21.4538 0.517211 21.9934 0.000518799 22.6577 0.000518799H65.1971C65.8621 0.000518799 66.401 0.517211 66.401 1.15464C66.401 1.79207 65.8614 2.30876 65.1971 2.30876H23.8615V22.339C23.8615 22.9765 23.3234 23.4932 22.6577 23.4932Z"
-                                            fill="#4A5254" />
-                                        <mask id="mask1_1_491" style="mask-type:luminance" maskUnits="userSpaceOnUse"
-                                            x="0" y="27" width="85" height="35">
-                                            <path d="M0 27.0464H84.3505V61.0266H0V27.0464Z" fill="white" />
-                                        </mask>
-                                        <g mask="url(#mask1_1_491)">
-                                            <path fill-rule="evenodd" clip-rule="evenodd"
-                                                d="M83.0809 60.8863C57.0253 60.8863 30.3549 60.8848 4.31898 60.8848C1.98248 60.8863 0.0814819 59.0625 0.0814819 56.8217V31.2653C0.0814819 29.0246 1.98248 27.2015 4.31898 27.2015H32.4862C33.1512 27.2015 33.6901 27.7182 33.6901 28.3556V39.8511H57.6676V28.3556C57.6676 27.7182 58.2081 27.2015 58.8715 27.2015H65.1385C67.6543 27.2015 70.1459 27.5427 72.5459 28.2161C73.2594 28.4164 75.4338 29.0261 84.2401 59.4217C84.3404 59.7696 84.266 60.1416 84.0388 60.4296C83.8109 60.7175 83.4568 60.8863 83.0809 60.8863Z"
-                                                fill="#FF9621" />
-                                        </g>
-                                        <path fill-rule="evenodd" clip-rule="evenodd"
-                                            d="M5.36203 27.2015H26.7211V34.5799C26.7211 38.6482 23.2692 41.9584 19.027 41.9584H13.0561C8.81391 41.9584 5.36203 38.6482 5.36203 34.5799V27.2015Z"
-                                            fill="#FFCC00" />
-                                        <mask id="mask2_1_491" style="mask-type:luminance" maskUnits="userSpaceOnUse"
-                                            x="8" y="49" width="23" height="21">
-                                            <path d="M8.95609 49.3158H30.4115V70H8.95609V49.3158Z" fill="white" />
-                                        </mask>
-                                        <g mask="url(#mask2_1_491)">
-                                            <path fill-rule="evenodd" clip-rule="evenodd"
-                                                d="M19.6876 69.995C13.7857 69.995 8.98422 65.3905 8.98422 59.7309C8.98422 54.0713 13.7865 49.4676 19.6876 49.4676C25.5888 49.4676 30.3903 54.0713 30.3903 59.7317C30.3903 65.3913 25.5896 69.995 19.6876 69.995Z"
-                                                fill="#4D4D4D" />
-                                        </g>
-                                        <mask id="mask3_1_491" style="mask-type:luminance" maskUnits="userSpaceOnUse"
-                                            x="56" y="49" width="22" height="21">
-                                            <path d="M56.0777 49.3158H77.7336V70H56.0777V49.3158Z" fill="white" />
-                                        </mask>
-                                        <g mask="url(#mask3_1_491)">
-                                            <path fill-rule="evenodd" clip-rule="evenodd"
-                                                d="M66.8662 69.995C60.9642 69.995 56.1628 65.3905 56.1628 59.7309C56.1628 54.0713 60.9642 49.4676 66.8662 49.4676C72.7681 49.4676 77.568 54.0728 77.568 59.7317C77.568 65.3905 72.7673 69.995 66.8662 69.995Z"
-                                                fill="#4D4D4D" />
-                                        </g>
-                                        <path fill-rule="evenodd" clip-rule="evenodd"
-                                            d="M53.0327 27.1098C52.775 27.1098 52.5165 27.0311 52.2972 26.8691C51.7708 26.4799 51.6737 25.7547 52.0802 25.2493L54.8898 21.7577C55.2955 21.253 56.0522 21.1592 56.5785 21.5492C57.1049 21.9392 57.202 22.6636 56.7963 23.1683L53.9859 26.6606C53.7486 26.9553 53.3922 27.1098 53.0327 27.1098Z"
-                                            fill="#4A5254" />
-                                        <path fill-rule="evenodd" clip-rule="evenodd"
-                                            d="M53.1638 52.8629H46.029C45.3647 52.8629 44.8251 52.3455 44.8251 51.7088C44.8251 51.0721 45.3647 50.5547 46.029 50.5547H53.1638C53.828 50.5547 54.3677 51.0721 54.3677 51.7088C54.3677 52.3455 53.8288 52.8629 53.1638 52.8629Z"
-                                            fill="#4A5254" />
-                                        <path fill-rule="evenodd" clip-rule="evenodd"
-                                            d="M66.8654 64.2059C64.2924 64.2059 62.1987 62.1984 62.1987 59.7312C62.1987 57.2632 64.2924 55.2557 66.8654 55.2557C69.4385 55.2557 71.5314 57.2632 71.5314 59.7312C71.5314 62.1984 69.4385 64.2059 66.8654 64.2059Z"
-                                            fill="white" />
-                                        <path fill-rule="evenodd" clip-rule="evenodd"
-                                            d="M19.6875 64.2059C17.1144 64.2059 15.0208 62.1984 15.0208 59.7312C15.0208 57.2632 17.1144 55.2557 19.6875 55.2557C22.2605 55.2557 24.3534 57.2632 24.3534 59.7312C24.3534 62.1984 22.2605 64.2059 19.6875 64.2059Z"
-                                            fill="white" />
-                                        <path fill-rule="evenodd" clip-rule="evenodd"
-                                            d="M51.2736 34.8605C49.4979 34.8605 48.0536 33.4754 48.0536 31.7723C48.0536 30.07 49.4979 28.6849 51.2736 28.6849C53.0493 28.6849 54.4929 30.0708 54.4929 31.7723C54.4929 33.4754 53.0485 34.8605 51.2736 34.8605Z"
-                                            fill="#4A5254" />
-                                    </svg> --}}
                                     <img src="{{ asset('assets/media/icons/Forklift icon.png') }}"
                                         style="width: 100px; max-width: 100%;" alt="Forklift icon">
                                     <p class="bold-20" id="idle_time"></p>
                                 </div>
-                                <!--end::Chart-->
                             </div>
-                            <!--end::Card body-->
                         </div>
-                        <!--end::Card widget 13-->
-                        <!--begin::Card widget 7-->
                         <div class="card card-flush h-md-50 mb-lg-10" style="height:225px;">
-                            <!--begin::Header-->
-                            <!--begin::Title-->
                             <div class="card-title p-3 m-0">
-                                <!--begin::Amount-->
                                 <p style="font-weight: bold;font-size: 17px;">{{ __('messages.summary') }}</p>
                             </div>
-                            <!--end::Title-->
-                            <!--end::Header-->
-
-                            <!--begin::Card body-->
                             <div class="card-body d-flex flex-column justify-content-end pt-0">
-                                <!--begin::Title-->
                                 <div class="d-flex flex-column w-100">
                                     <span class="text-dark mr-2 font-size-lg font-weight-bolder p-3">
                                         {{ __('messages.observation') }}: <span id="notObserved">0</span>
@@ -279,75 +116,22 @@
                                             aria-valuemax="100"></div>
                                     </div>
                                 </div>
-                                {{-- <span class="fs-6 fw-bolder text-gray-800 d-block mb-2">Today’s Heroes</span> --}}
-                                <!--end::Title-->
-
-                                <!--begin::Users group-->
-                                {{-- <div class="symbol-group symbol-hover flex-nowrap">
-                                    <div class="symbol symbol-35px symbol-circle" data-bs-toggle="tooltip"
-                                        data-bs-original-title="Alan Warden" data-kt-initialized="1">
-                                        <span class="symbol-label bg-warning text-inverse-warning fw-bold">A</span>
-                                    </div>
-                                    <div class="symbol symbol-35px symbol-circle" data-bs-toggle="tooltip"
-                                        aria-label="Michael Eberon" data-bs-original-title="Michael Eberon"
-                                        data-kt-initialized="1">
-                                        <img alt="Pic"
-                                            src="https://preview.keenthemes.com/metronic8/demo1/assets/media/avatars/300-11.jpg">
-                                    </div>
-                                    <div class="symbol symbol-35px symbol-circle" data-bs-toggle="tooltip"
-                                        data-bs-original-title="Susan Redwood" data-kt-initialized="1">
-                                        <span class="symbol-label bg-primary text-inverse-primary fw-bold">S</span>
-                                    </div>
-                                    <div class="symbol symbol-35px symbol-circle" data-bs-toggle="tooltip"
-                                        aria-label="Melody Macy" data-bs-original-title="Melody Macy"
-                                        data-kt-initialized="1">
-                                        <img alt="Pic"
-                                            src="https://preview.keenthemes.com/metronic8/demo1/assets/media/avatars/300-2.jpg">
-                                    </div>
-                                    <div class="symbol symbol-35px symbol-circle" data-bs-toggle="tooltip"
-                                        data-bs-original-title="Perry Matthew" data-kt-initialized="1">
-                                        <span class="symbol-label bg-danger text-inverse-danger fw-bold">P</span>
-                                    </div>
-                                    <div class="symbol symbol-35px symbol-circle" data-bs-toggle="tooltip"
-                                        aria-label="Barry Walter" data-bs-original-title="Barry Walter"
-                                        data-kt-initialized="1">
-                                        <img alt="Pic"
-                                            src="https://preview.keenthemes.com/metronic8/demo1/assets/media/avatars/300-12.jpg">
-                                    </div>
-                                    <a href="#" class="symbol symbol-35px symbol-circle" data-bs-toggle="modal"
-                                        data-bs-target="#kt_modal_view_users">
-                                        <span class="symbol-label bg-light text-gray-400 fs-8 fw-bold">+42</span>
-                                    </a>
-                                </div> --}}
-                                <!--end::Users group-->
                             </div>
-                            <!--end::Card body-->
                         </div>
-                        <!--end::Card widget 7-->
                     </div>
-                    <!--end::Col-->
                 </div>
-                <!--end::Row-->
             </div>
-            <!--end::Col-->
         </div>
-        <!--end::Row-->
-
         <div class="row gy-5 g-xl-10 px-1">
-            <!--begin::Col-->
             <div class="col-xl-4 mb-xl-10">
                 <div class="row">
                     <div class="col-md-6 mb-10">
-                        <!--begin::Engage widget 1-->
                         <div class="card h-md-100" dir="ltr"
                             style="background: #9e9d9e; border: 0.5px solid #9e9d9e; box-shadow: 0px 2px 10px rgba(80, 80, 80, 0.25); border-radius: 20px;min-height: 220px;">
-                            <!--begin::Body-->
                             <div class="card-body p-5 d-flex flex-column ">
-                                <!--begin::Heading-->
                                 <div class="mb-2 card-ins">
                                     <span style="font-weight: bold;font-size: 17px;">
                                         {{ __('messages.temp_alarm') }}</span>
-
                                     <div class="row d-flex justify-content-around align-items-center mt-8">
                                         <svg class="col-4" width="30" height="62" viewBox="0 0 37 80"
                                             fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -592,29 +376,18 @@
                                     <div class="text-white" style="float: right;margin-right:15px;">
                                         <span class="spa-num" id="transmission">0</span>
                                         <span class="spa-third">{{ __('messages.alert') }}</span>
-
                                     </div>
-
-
                                 </div>
-                                <!--end::Heading-->
-
                             </div>
-                            <!--end::Body-->
                         </div>
-                        <!--end::Engage widget 1-->
                     </div>
                     <div class="col-md-6 mb-10">
-                        <!--begin::Engage widget 1-->
                         <div class="card  h-md-100" dir="ltr"
                             style="background: #d7d295; border: 0.5px solid #d7d295; min-height: 220px;box-shadow: 0px 2px 10px rgba(80, 80, 80, 0.25); border-radius: 20px;">
-                            <!--begin::Body-->
                             <div class="card-body p-5 d-flex flex-column ">
-                                <!--begin::Heading-->
                                 <div class="mb-5">
                                     <p style="font-weight: bold;font-size: 17px;">{{ __('messages.hard_braking') }}
                                     </p>
-
                                     <div class="row d-flex justify-content-around align-items-center mt-15">
                                         <svg class="col-5 p-0" width="90" height="80" viewBox="0 0 90 99"
                                             fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -918,7 +691,8 @@
                                                 {{ __('messages.vehicle') }}</span>
                                         </div>
                                     </div>
-                                    <div class="text-white" style="float: right;margin-right:15px;    margin-top: -20px;">
+                                    <div class="text-white"
+                                        style="float: right;margin-right:15px;    margin-top: -20px;">
                                         <span class="spa-num" id="impacts">0</span>
                                         <span class="spa-third">{{ __('messages.alert') }}</span>
 
@@ -1041,7 +815,8 @@
                             <div class="card-body p-5 d-flex flex-column">
                                 <!--begin::Heading-->
                                 <div class="mb-2 card-ins">
-                                    <p style="font-weight: bold;font-size: 15px;">{{ __('messages.fleet_utilization') }}
+                                    <p style="font-weight: bold;font-size: 15px;">
+                                        {{ __('messages.fleet_utilization') }}
                                     </p>
 
                                     <div class="row d-flex text-center align-items-center">
@@ -1117,7 +892,7 @@
 
     $(document).ready(function() {
         chart = new ApexCharts(document.querySelector("#chart"), {
-            series: [0, 0, 0, 0,0,0],
+            series: [0, 0, 0, 0, 0, 0],
             chart: {
                 width: 380,
                 height: 240,
@@ -1159,8 +934,10 @@
             method: "GET",
             dataType: "json",
             success: function(data) {
-                var total_fleet = data.moving + data.idle + data.inActive + data.maintenance + data.transit + data.no_data
-                chart.updateSeries([data.moving, data.idle, data.inActive, data.maintenance, data.transit, data.no_data
+                var total_fleet = data.moving + data.idle + data.inActive + data.maintenance + data
+                    .transit + data.no_data
+                chart.updateSeries([data.moving, data.idle, data.inActive, data.maintenance, data.transit,
+                    data.no_data
                 ]); // update the chart data values
                 chart.updateOptions({ // update the chart options (labels and tooltip)
                     labels: [
@@ -1171,9 +948,10 @@
                         '<div class="d-inline-block p-2" style="background-color: #6b869b;"><span class="fs-5 bold-20 d-inline-block ">' +
                         data.inActive + ' </span>&nbsp;{{ __('messages.shutdown') }}</div>',
                         '<div class="d-inline-block p-2" style="  background-color: #d70504;"><span class="fs-5 bold-20 d-inline-block ">' +
-                        data.maintenance + ' </span>&nbsp;{{ __('messages.in_maintenance') }}</div>' ,
+                        data.maintenance +
+                        ' </span>&nbsp;{{ __('messages.in_maintenance') }}</div>',
                         '<div class="d-inline-block p-2" style="  background-color: #98b6b0;"><span class="fs-5 bold-20 d-inline-block ">' +
-                        data.transit + ' </span>&nbsp;{{ __('messages.in_transit') }}</div>' ,
+                        data.transit + ' </span>&nbsp;{{ __('messages.in_transit') }}</div>',
                         '<div class="d-inline-block p-2" style="  background-color: #d7d29f;"><span class="fs-5 bold-20 d-inline-block ">' +
                         data.no_data + ' </span>&nbsp;{{ __('messages.no_data') }}</div>'
                     ],
@@ -1191,13 +969,13 @@
                 $("#total-fleet-status").html("<h2 class='px-5'>" + (total_fleet) +
                     "</h2>{{ __('messages.forklifts') }}")
 
-                $("#fleet_utilization").html( (((data.moving + data.idle) / total_fleet) * 100 ).toFixed(0) + "%")
-                
+                $("#fleet_utilization").html((((data.moving + data.idle) / total_fleet) * 100).toFixed(0) +
+                    "%")
+
             }
         });
     }
     shifts()
-    // setInterval(shifts, 10000);
 
     function shifts() {
         $.ajax({
@@ -1312,12 +1090,7 @@
                 method: "GET",
                 dataType: "json",
                 success: function(data) {
-                    // $("#temperature").html(data.temperature)
-                    // $("#oil").html(data.oil)
-                    // $("#acceleration").html(data.acceleration)
-                    // $("#braking").html(data.braking)
-                    // $("#impacts").html(data.impacts)
-                    // $("#transmission").html(data.transmission)
+                   
                 }
             });
         }
@@ -1377,19 +1150,6 @@
             });
         }
 
-        // utilization();
-
-        // function utilization() {
-        //     $.ajax({
-        //         url: "{{ url('/get/forklift/utilization') }}",
-        //         method: "GET",
-        //         dataType: "json",
-        //         success: function(data) {
-        //             $("#operator_up_to_date").html(data.upToDate)
-        //             $("#operator_expired").html(data.expired)
-        //         }
-        //     });
-        // }
     });
 </script>
 @include('user.include.footer')

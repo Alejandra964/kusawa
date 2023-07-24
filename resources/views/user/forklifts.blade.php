@@ -390,7 +390,6 @@
         disableMobile: true, // Disable mobile input to prevent the native date picker from showing
         allowInput: false, // Disable manual input
         dateFormat: 'd/m/Y',
-        // Add any additional configuration options for flatpickr as needed
     });
 
     var leaflet = L.map('map', {
@@ -470,7 +469,7 @@
                     var coordinates = [data.latitude, data.longitude];
                     markerCoords.push(coordinates);
 
-                    data.speed = (data.speed * 1.85).toFixed(2) + " km/h"
+                    data.speed = (data.speed * 1.85).toFixed(2) + " kph"
 
                     // set custom SVG icon marker
                     // Check if a marker already exists for this data
@@ -544,20 +543,12 @@
             }
         };
     }();
-
     jQuery(document).ready(function() {
         KTProfile.init();
-
-
     });
     $("#users_main_menu").addClass("menu-item-active");
-
-
     $(document).on('click', '.edit-forklift', function() {
-
         let user = $(this).attr('forklift_id');
-        // $("input[type=checkbox]").removeAttr('checked')
-
         $.ajax({
             url: "{{ url('get/forklift') }}" + "/" + user,
             method: "GET",
@@ -580,9 +571,7 @@
                 }
 
                 $("#ware_house_id").html(options);
-
                 $("#ware_house_id").val(data['forklift'].warehouse_id)
-
                 $("#make").val(data['forklift'].make)
                 $("#model").val(data['forklift'].model)
                 $("#city").val(data['forklift'].city)
@@ -590,13 +579,10 @@
                 $("#dui").val(data['forklift'].dui)
                 $("#frm").val(data['forklift'].frm)
                 $("#company_id").val(data['forklift'].company_id)
-
                 if (data['device'] != null) {
                     $('#device_id').append('<option value="' + data['device'].id +
                         '" selected="selected">' + data['device'].name + '</option>');
                 }
-
-
                 $("#device_id").val(data['forklift'].device_id)
                 $("#company_id").val(data['forklift'].company_id)
                 
@@ -612,9 +598,7 @@
                     console.log(time);
 
                 }
-
                 options = '';
-
                 var selectedIdsArray = [];
                 if(data['forklift'].operator_id != null)
                     selectedIdsArray = data['forklift'].operator_id.split(",");
@@ -644,9 +628,7 @@
                 $("#reg_date").val(data['forklift'].reg_date)
             }
         });
-
     });
-
     $(document).on('click', '.edit-status', function() {
         let id = $(this).attr('forklift_id')
         let status = $(this).attr('status')
@@ -701,7 +683,6 @@
         });
         var table = $('#forklift_datatable').DataTable({
             paging: true,
-            // pageLength : parseInt(vv),
             responsive: false,
             processing: false,
             serverSide: false,
@@ -781,7 +762,6 @@
                     }
                     return 'Not Assigned'
                 }
-
             },{
                 data: 'b_sisa',
                 title: 'BSISA',
@@ -850,7 +830,6 @@
                     html += '<div class="row">'
                     html += '<a href="javascript:;" forklift_id=' + data +
                         ' class="edit-forklift btn btn-sm btn-clean btn-icon mr-2" title="Edit details">	                            <span class="svg-icon svg-icon-md">	                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">	                                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">	                                        <rect x="0" y="0" width="24" height="24"></rect>	                                        <path d="M8,17.9148182 L8,5.96685884 C8,5.56391781 8.16211443,5.17792052 8.44982609,4.89581508 L10.965708,2.42895648 C11.5426798,1.86322723 12.4640974,1.85620921 13.0496196,2.41308426 L15.5337377,4.77566479 C15.8314604,5.0588212 16,5.45170806 16,5.86258077 L16,17.9148182 C16,18.7432453 15.3284271,19.4148182 14.5,19.4148182 L9.5,19.4148182 C8.67157288,19.4148182 8,18.7432453 8,17.9148182 Z" fill="#000000" fill-rule="nonzero" transform="translate(12.000000, 10.707409) rotate(-135.000000) translate(-12.000000, -10.707409) "></path>	                                        <rect fill="#000000" opacity="0.3" x="5" y="20" width="15" height="2" rx="1"></rect>	                                    </g>	                                </svg>	                            </span></a>'
-                    // console.log(row.blocked);
 
                     if (row.disabled == 1) {
                         html +=
@@ -882,24 +861,6 @@
             },
             dom: 'Bfrtip',
             buttons: [
-                // {
-                //     extend: 'pdfHtml5',
-                //     text: '{{ __('messages.export') }}',
-                //     title: $('h3').text(),
-                //     orientation: 'landscape',
-                //     pageSize: 'LEGAL',
-                //     exportOptions: {
-                //         columns: ':not(:last-child):not(:first-child)'
-                //     },
-                //     customize: function(doc) {
-                //         doc.content[1].table.widths = Array(doc.content[1].table.body[0]
-                //             .length + 1).join('*').split('');
-                //         doc.defaultStyle.alignment = 'center';
-                //         doc.styles.tableHeader.alignment = 'center';
-
-                //     },
-
-                // },
                  {
                     extend: 'print',
                     text: '{{ __('messages.print_pdf') }}',

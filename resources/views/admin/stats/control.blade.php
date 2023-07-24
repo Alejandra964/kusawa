@@ -370,10 +370,7 @@
                                                             <span class="spa-num" style="font-size: 25px;" id="braking">0</span>
 
                                                         </div>
-
-
                                                     </div>
-
                                                 </div>
                                                 <span
                                                     style="color:white;background: transparent; border-radius: 8px; display: inline-block;  padding: 0.25rem;    margin-left: 40px;    margin-top: -35px;">
@@ -626,8 +623,6 @@
 
     }
 
-
-
     ignition()
 
     function ignition() {
@@ -636,12 +631,8 @@
             method: "GET",
             dataType: "json",
             success: function(data) {
-
-                console.log(data);
                 var labels = [];
                 var values = [];
-
-
                 for (let property in data[0]) {
                     if (property == "moving")
                         labels.push("{{ __('messages.working') }}");
@@ -651,10 +642,6 @@
                         labels.push("{{ __('messages.maintenance') }}");
                     values.push(data[0][property]);
                 }
-
-                console.log(labels);
-                console.log(values);
-
 
                 // Get the canvas element
                 var ctx = document.getElementById('ignitionOnChart').getContext('2d');
@@ -701,11 +688,8 @@
                     }
                 });
 
-
-
                 var labels = [];
                 var values = [];
-
 
                 for (let property in data[1]) {
                     if (property == "moving_off")
@@ -768,8 +752,6 @@
             }
         });
 
-
-        
         // Get the canvas element
         var ctx = document.getElementById('operatorsIdling').getContext('2d');
 
@@ -824,5 +806,4 @@
         });
     }
 </script>
-
 @include('admin.includes.footer')

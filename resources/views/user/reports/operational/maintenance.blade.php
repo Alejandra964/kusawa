@@ -1026,7 +1026,7 @@
             leaflet.invalidateSize();
         }, 500);
     }
-
+    
 
     $(".info-table-header").on('click', function() {
         $(".info-table-header").not(this).removeClass("active");

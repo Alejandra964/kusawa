@@ -810,7 +810,7 @@
                     var coordinates = [data.latitude, data.longitude];
                     markerCoords.push(coordinates);
 
-                    data.speed = (data.speed * 1.85).toFixed(2) + " km/h"
+                    data.speed = (data.speed * 1.85).toFixed(2) + " kph"
 
                     // set custom SVG icon marker
                     // Check if a marker already exists for this data
