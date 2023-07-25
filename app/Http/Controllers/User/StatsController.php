@@ -217,7 +217,7 @@ class StatsController extends Controller
             }
         }
 
-        $data = $this->TcDeviceService->maintenanceAlarms(substr($device_ids, 0, -1));
+        $data = $this->TcDeviceService->maintenanceAlarmsCount(substr($device_ids, 0, -1));
         $response['temperature'] = 0;
         $response['oil'] = 0;
         $response['transmission'] = 0;
