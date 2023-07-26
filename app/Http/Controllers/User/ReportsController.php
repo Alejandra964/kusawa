@@ -38,6 +38,7 @@ class ReportsController extends Controller
         $response = [];
         $found_position = 0;
         $device_array  = [];
+        // dd($forklift);
         foreach ($forklift as $key => $value) {
             if ($value->device != null) {
                 foreach ($data as $val) {

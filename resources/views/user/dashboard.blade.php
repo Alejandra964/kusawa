@@ -935,8 +935,8 @@
             dataType: "json",
             success: function(data) {
                 var total_fleet = data.moving + data.idle + data.inActive + data.maintenance + data
-                    .transit + data.no_data
-                chart.updateSeries([data.moving, data.idle, data.inActive, data.maintenance, data.transit,
+                    .in_transit + data.no_data
+                chart.updateSeries([data.moving, data.idle, data.inActive, data.maintenance, data.in_transit,
                     data.no_data
                 ]); // update the chart data values
                 chart.updateOptions({ // update the chart options (labels and tooltip)
@@ -951,7 +951,7 @@
                         data.maintenance +
                         ' </span>&nbsp;{{ __('messages.in_maintenance') }}</div>',
                         '<div class="d-inline-block p-2" style="  background-color: #98b6b0;"><span class="fs-5 bold-20 d-inline-block ">' +
-                        data.transit + ' </span>&nbsp;{{ __('messages.in_transit') }}</div>',
+                        data.in_transit + ' </span>&nbsp;{{ __('messages.in_transit') }}</div>',
                         '<div class="d-inline-block p-2" style="  background-color: #d7d29f;"><span class="fs-5 bold-20 d-inline-block ">' +
                         data.no_data + ' </span>&nbsp;{{ __('messages.no_data') }}</div>'
                     ],

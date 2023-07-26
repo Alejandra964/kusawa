@@ -621,8 +621,8 @@
                     }
                 });
                 chart.render();
-                getStatus();
-                setInterval(getStatus, 5000);
+                // getStatus();
+                // setInterval(getStatus, 5000);
             }
         });
     }

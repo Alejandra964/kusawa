@@ -35,6 +35,7 @@ class ForkliftController extends Controller
     {
         if ($request->ajax()) {
             $forklifts = Forklift::where('company_id', Auth::user()->company_id)->with('company', 'device',  'warehouse')->get();
+            // dd($forklifts);
             foreach ($forklifts as $key => $value) {
                 if ($value->operator_id != null) {
                     $operatorIds = explode(',', $value->operator_id);
