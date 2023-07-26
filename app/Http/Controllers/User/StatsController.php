@@ -101,7 +101,15 @@ class StatsController extends Controller
         $forklift = Forklift::where('company_id', Auth::user()->company_id)->where('status', '!=', "Maintenance")->with('device')->get();
         // $transit = Forklift::where('company_id', Auth::user()->company_id)->where('status', "Transit")->count();
         $maintenance = Forklift::where('company_id', Auth::user()->company_id)->where('status', "Maintenance")->count();
-        $no_data = Forklift::where('company_id', Auth::user()->company_id)->where('device_id', "Not Assigned")->orWhere('device_id',null)->where('status', '!=', "Maintenance")->count();
+        // $no_data = Forklift::where('company_id', Auth::user()->company_id)->where('device_id', "Not Assigned")->orWhere('device_id',null)->where('status', '!=', "Maintenance")->count();
+        $no_data = Forklift::where('company_id', Auth::user()->company_id)
+            ->where('status', '!=', "Maintenance")
+            ->where(function ($query) {
+                $query->where('device_id', "Not Assigned")
+                    ->orWhere('device_id', null);
+            })
+            ->count();
+
         $device_ids = [];
         foreach ($forklift as $key => $value) {
             if ($value->device != null) {
