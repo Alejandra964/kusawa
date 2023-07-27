@@ -409,6 +409,7 @@ class TcDeviceService
     {
         $sessionId = Session('cookie');
         $position_response = static::curl('/api/positions', 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
+        // dd($position_response);
         $position_response = json_decode($position_response->response);
         $count['moving'] = 0;
         $count['idle'] = 0;
@@ -418,6 +419,10 @@ class TcDeviceService
         $count['in_transit'] = 0;
         foreach ($position_response as $key => $value) {
             if (in_array($value->deviceId, $devices)) {
+                $id_found = array_search($value->deviceId, $devices);
+                unset($devices[$id_found]);
+                $devices = array_values($devices);
+                // dd($devices);
                 if (strtotime($value->serverTime) <= strtotime('-1 hour')) {
                     $count['inActive']++;
                 } else {
@@ -438,6 +443,7 @@ class TcDeviceService
                 }
             }
         }
+        $count['no_data'] += count($devices);
         // dd($count);
         return $count;
     }
