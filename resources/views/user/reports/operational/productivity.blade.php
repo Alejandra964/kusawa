@@ -643,23 +643,39 @@
 
                                             <td>
 
-                                                @if ($value->forklift->status == 'Available')
-                                                        {{ __('messages.in_transit') }}
-                                                        <div style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#6b869b;"></div>
-                                                    @elseif($value->forklift->status == 'Maintenance')
-                                                        {{ __('messages.status_maintenance') }}
-                                                        <div style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#d70504;"></div>
-                                                    @elseif($value->forklift->status == 'Overdue')
-                                                        {{ __('messages.overdue') }}
-                                                        <div style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#bea19c;"></div>
-                                                    @elseif($value->forklift->status == 'Deposit')
-                                                        {{ __('messages.deposit') }}
-                                                        <div style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#8c6d73;"></div>
-                                                    @elseif($value->forklift->status == 'Transit')
-                                                        {{ __('messages.transit') }}
-                                                        <div style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#6f8e84;"></div>
-
-                                                    @endif
+                                                @if ($value->forklift->status == 'Maintenance')
+                                                {{ __('messages.status_maintenance') }}
+                                                <div
+                                                    style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#d70504;">
+                                                </div>
+                                            @elseif ($value->position != null)
+                                                @if ($value->position->status == 'in_active')
+                                                    {{ __('messages.shutdown') }}
+                                                    <div
+                                                        style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#6b869b;">
+                                                    </div>
+                                                @elseif($value->position->status == 'stopped')
+                                                    {{ __('messages.stopped') }}
+                                                    <div
+                                                        style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#d70507;">
+                                                    </div>
+                                                @elseif($value->position->status == 'idle')
+                                                    {{ __('messages.status_idling') }}
+                                                    <div
+                                                        style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#dddbdc;">
+                                                    </div>
+                                                @elseif($value->position->status == 'moving')
+                                                    {{ __('messages.working') }}
+                                                    <div
+                                                        style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#8c6d73;">
+                                                    </div>
+                                                @endif
+                                            @else
+                                                {{ __('messages.no_data') }}
+                                                <div
+                                                    style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#d7d29f;">
+                                                </div>
+                                            @endif
                                             </td>
                                             <td>{{ $value->forklift->reg_no }}</td>
                                             <td>

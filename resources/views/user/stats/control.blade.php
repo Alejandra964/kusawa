@@ -540,9 +540,9 @@
 
                 $("#working_count").html(data.moving)
                 $("#idling_count").html(data.idle)
-                $("#in_active_count").html(data.inActive)
+                $("#in_active_count").html((data.inActive + data.stopped))
                 $("#maintenance_count").html(data.maintenance)
-                $("#transit_count").html(data.transit)
+                $("#transit_count").html(data.in_transit)
                 $("#no_data_count").html(data.no_data)
 
                 var labels = [];
@@ -594,12 +594,12 @@
                         '<div class="d-inline-block p-2 my-3" style="background-color: #dddbdc;"><span class="fs-5 bold-20 d-inline-block ">' +
                         data.idle + ' </span>&nbsp;{{ __('messages.status_idling') }}</div>',
                         '<div class="d-inline-block p-2 my-3" style="background-color: #6b869b;"><span class="fs-5 bold-20 d-inline-block ">' +
-                        data.inActive + ' </span>&nbsp;{{ __('messages.shutdown') }}</div>',
+                        (data.inActive + data.stopped) + ' </span>&nbsp;{{ __('messages.shutdown') }}</div>',
                         '<div class="d-inline-block p-2 my-3" style="  background-color: #d70504;"><span class="fs-5 bold-20 d-inline-block ">' +
                         data.maintenance +
                         ' </span>&nbsp;{{ __('messages.in_maintenance') }}</div>',
                         '<div class="d-inline-block p-2 my-3" style="  background-color: #98b6b0;"><span class="fs-5 bold-20 d-inline-block ">' +
-                        data.transit + ' </span>&nbsp;{{ __('messages.in_transit') }}</div>',
+                        data.in_transit + ' </span>&nbsp;{{ __('messages.in_transit') }}</div>',
                         '<div class="d-inline-block p-2 my-3" style="  background-color: #d7d29f;"><span class="fs-5 bold-20 d-inline-block ">' +
                         data.no_data + ' </span>&nbsp;{{ __('messages.no_data') }}</div>'
                     ],

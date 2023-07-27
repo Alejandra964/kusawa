@@ -1186,7 +1186,7 @@ $("#dashboard_menu").addClass("menu-item-active");
             dataType: "json",
             success: function(data) {
                 var total_fleet = data.moving + data.idle + data.inActive + data.maintenance + data.in_transit + data.no_data + data.stopped
-                chart.updateSeries([data.moving, data.idle, data.inActive, data.maintenance, data.in_transit, data.no_data
+                chart.updateSeries([data.moving, data.idle, (data.inActive + data.stopped), data.maintenance, data.in_transit, data.no_data
                 ]); // update the chart data values
                 chart.updateOptions({ // update the chart options (labels and tooltip)
                     labels: [
