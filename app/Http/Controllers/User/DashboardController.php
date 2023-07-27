@@ -60,13 +60,13 @@ class DashboardController extends Controller
         // return $this->DashboardService->status();
 
         $forklift = Forklift::where('company_id', Auth::user()->company_id)->where('device_id', '!=', "Not Assigned")->where('device_id', '!=', null)->where('status', '!=', "Maintenance")->with('device')->get();
-        // $transit = Forklift::where('company_id', Auth::user()->company_id)->where('status', "Transit")->count();
+        // $forklift = Forklift::all();
         $maintenance = Forklift::where('company_id', Auth::user()->company_id)->where('status', "Maintenance")->count();
         // $no_data = Forklift::where('company_id', Auth::user()->company_id)->where('status', '!=', "Maintenance")->where('device_id', "Not Assigned")->orWhere('device_id',null)->get();
         $no_data = Forklift::where('company_id', Auth::user()->company_id)
             ->where('status', '!=', "Maintenance")
             ->where(function ($query) {
-                $query->where('device_id', "Not Assigned")
+                $query->where('device_id', "Not assigned")
                     ->orWhere('device_id', null);
             })
             ->count();

@@ -111,7 +111,7 @@ class StatsController extends Controller
         $data = $this->TcDeviceService->deviceStatus($device_ids);
         $data['moving'] = $data['moving'] ;
         // unset($data['moving_off']);
-        $data['transit'] =  $data['in_transit'];
+        // $data['transit'] =  $data['in_transit'];
         $data['maintenance'] = $maintenance;
         $data['no_data'] = $data['no_data'] + $no_data;
         // dd($data);
