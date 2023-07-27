@@ -935,7 +935,7 @@
             dataType: "json",
             success: function(data) {
                 var total_fleet = data.moving + data.idle + data.inActive + data.maintenance + data
-                    .in_transit + data.no_data
+                    .in_transit + data.no_data + data.stopped
                 chart.updateSeries([data.moving, data.idle, data.inActive, data.maintenance, data.in_transit,
                     data.no_data
                 ]); // update the chart data values
@@ -946,7 +946,7 @@
                         '<div class="d-inline-block p-2" style="background-color: #dddbdc;"><span class="fs-5 bold-20 d-inline-block ">' +
                         data.idle + ' </span>&nbsp;{{ __('messages.status_idling') }}</div>',
                         '<div class="d-inline-block p-2" style="background-color: #6b869b;"><span class="fs-5 bold-20 d-inline-block ">' +
-                        data.inActive + ' </span>&nbsp;{{ __('messages.shutdown') }}</div>',
+                        (data.inActive + data.stopped) + ' </span>&nbsp;{{ __('messages.shutdown') }}</div>',
                         '<div class="d-inline-block p-2" style="  background-color: #d70504;"><span class="fs-5 bold-20 d-inline-block ">' +
                         data.maintenance +
                         ' </span>&nbsp;{{ __('messages.in_maintenance') }}</div>',

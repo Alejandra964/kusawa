@@ -80,11 +80,11 @@ class DashboardController extends Controller
             }
         }
         $data = $this->TcDeviceService->deviceStatus($device_ids);
+        // dd($data);
         $data['moving'] = $data['moving'];
         // unset($data['in_transit']);
         $data['maintenance'] = $maintenance;
         $data['no_data'] = $data['no_data'] + $no_data;
-        // dd($data);
         return $data;
     }
     public function shifts(Request $request)

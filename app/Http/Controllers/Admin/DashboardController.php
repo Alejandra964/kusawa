@@ -45,14 +45,15 @@ class DashboardController extends Controller
     public function status(Request $request)
     {
         // return $this->DashboardService->status();
-        $forklift = Forklift::where('device_id', '!=',"Not assigned")->where('device_id','!=',null)->where('status', '!=', "Maintenance")->with('device')->get();
-        // $transit = Forklift::where('status', "Transit")->count();
-        $maintenance = Forklift::where('status', "Maintenance")->count();
+        $forklift = Forklift::where('device_id', '!=',"Not assigned")->whereNotNull('device_id')->where('status', '!=', "Maintenance")->with('device')->get();
+        // $forklift = Forklift::count();
+        // $transit = Forklift::count();
+        $maintenance = Forklift::where('status', "Maintenance")->get();
         $no_data = Forklift::where(function ($query) {
             $query->where('device_id', "Not assigned")
-                ->orWhere('device_id', null);
-        })->where('status', '!=', "Maintenance")->count();
-        // dd($forklift);
+            ->orWhere('device_id', null);
+        })->where('status', '!=', "Maintenance")->get();
+        // dd($maintenance);
         $device_ids = [];
         foreach ($forklift as $key => $value) {
             if ($value->device != null) {
@@ -60,7 +61,7 @@ class DashboardController extends Controller
             }
         }
         $data = $this->TcDeviceService->deviceStatus($device_ids);
-        // dd($device_ids);
+        // dd($no_data);
         $data['moving'] = $data['moving'] ;
         // unset($data['moving_off']);
         $data['maintenance'] = $maintenance;
@@ -185,13 +186,8 @@ class DashboardController extends Controller
         $data = [];
         $data['expired'] = $expired;
         $data['upToDate'] = $upToDate;
-
         return $data;
 
     }
-
-
-
-
 }
 

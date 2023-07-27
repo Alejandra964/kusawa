@@ -77,6 +77,7 @@ class DashboardService
         $from = $current_date . 'T00:00:00Z';
         $to = $current_date . 'T23:59:59Z';
         $device = static::curl('/api/devices?all=true', 'GET', $sessionId, '', array());
+        // dd($device);
         $device = json_decode($device->response);
         $device_ids = '';
         foreach ($device as $key => $value) {
