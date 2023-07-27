@@ -48,11 +48,11 @@ class DashboardController extends Controller
         $forklift = Forklift::where('device_id', '!=',"Not assigned")->whereNotNull('device_id')->where('status', '!=', "Maintenance")->with('device')->get();
         // $forklift = Forklift::count();
         // $transit = Forklift::count();
-        $maintenance = Forklift::where('status', "Maintenance")->get();
+        $maintenance = Forklift::where('status', "Maintenance")->count();
         $no_data = Forklift::where(function ($query) {
             $query->where('device_id', "Not assigned")
             ->orWhere('device_id', null);
-        })->where('status', '!=', "Maintenance")->get();
+        })->where('status', '!=', "Maintenance")->count();
         // dd($maintenance);
         $device_ids = [];
         foreach ($forklift as $key => $value) {
