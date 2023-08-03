@@ -526,9 +526,8 @@
                                                         if ($months3 == 0 || $months3 > $html) {
                                                             $months3 = $html;
                                                         }
-                                                    }                                                    
+                                                    }
                                                     echo $months1 . "<br>" . $months2 . "<br>" . $months3 . "<br>" ;
-                                                    
                                                 @endphp
                                             </td>
                                             <td>

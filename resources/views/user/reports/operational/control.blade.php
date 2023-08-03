@@ -1124,21 +1124,21 @@
                                         <tr class="forklifts" data="{{ json_encode($value) }}"
                                             style="cursor:pointer">
                                             <td>
-                                                @if ($value->forklift->status == 'Maintenance')
+                                                @if ($value->forklift->status == 'Transit')
+                                                    {{ __('messages.in_transit') }}
+                                                    <div
+                                                        style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#98b6b0;">
+                                                    </div>
+                                                @elseif ($value->forklift->status == 'Maintenance')
                                                     {{ __('messages.status_maintenance') }}
                                                     <div
                                                         style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#d70504;">
                                                     </div>
                                                 @elseif ($value->position != null)
-                                                    @if ($value->position->status == 'in_active')
+                                                    @if ($value->position->status == 'in_active' || $value->position->status == 'stopped')
                                                         {{ __('messages.shutdown') }}
                                                         <div
                                                             style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#6b869b;">
-                                                        </div>
-                                                    @elseif($value->position->status == 'stopped')
-                                                        {{ __('messages.stopped') }}
-                                                        <div
-                                                            style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#d70507;">
                                                         </div>
                                                     @elseif($value->position->status == 'idle')
                                                         {{ __('messages.status_idling') }}
@@ -1584,7 +1584,7 @@
                     var formattedDate = (new Date(alarms[i].eventTime)).toISOString().replace(/T|Z/g, ' ')
                         .trim();
 
-                    addTableRow([formattedDate, alarms[i].type])
+                    addTableRow([formattedDate, alarms[i].attributes.alarm])
                 }
             }
 
@@ -1639,7 +1639,7 @@
         let last_time = "-"
         let speed = 0
         let braking = 0
-        let acceleration = 0
+        let accelerations = 0
         let motion = "Machine Stopped"
         if (data.position != null) {
             let serverTime = new Date(data.position.serverTime);

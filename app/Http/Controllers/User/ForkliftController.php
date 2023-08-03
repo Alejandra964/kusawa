@@ -44,7 +44,7 @@ class ForkliftController extends Controller
                         ->pluck('name')
                         ->toArray();
                     $forklifts[$key]->operator_names = $operatorNames;
-                }else{
+                } else {
                     $forklifts[$key]->operator_names = [];
                 }
             }
@@ -125,9 +125,9 @@ class ForkliftController extends Controller
 
         $oldOperatorIds = explode(',', $forklift->operator_id);
 
-        if($request->input('operator_id') != null){
+        if ($request->input('operator_id') != null) {
             $newOperatorIds = $request->input('operator_id');
-        }else{
+        } else {
             $newOperatorIds = [];
         }
         $removedOperatorIds = array_diff($oldOperatorIds, $newOperatorIds);
@@ -158,34 +158,41 @@ class ForkliftController extends Controller
 
 
 
-        if($request->company_id == null){
+        if ($request->company_id == null) {
             $forklift->operator_id = null;
         }
         $forklift->warehouse_id = $request->warehouse_id;
-        if(empty($newOperatorIds)){
+        if (empty($newOperatorIds)) {
             $forklift->operator_id = null;
-        }else{
+        } else {
             $forklift->operator_id = implode(',', $newOperatorIds);
         }
         $forklift->b_sisa = $request->b_sisa;
         $forklift->dui = $request->dui;
         $forklift->frm = $request->frm;
-        if ($forklift->gas_certificate_expiry < $request->gas_expiry) {
-            $forklift->gas_certificate_renew = Carbon::now();
-        }
-        if ($forklift->ability_certificate_expiry < $request->ability_expiry) {
-            $forklift->ability_certificate_renew = Carbon::now();
-        }
+        // if ($forklift->gas_certificate_expiry < $request->gas_expiry) {
+        //     $forklift->gas_certificate_renew = Carbon::now();
+        // }
+        // if ($forklift->ability_certificate_expiry < $request->ability_expiry) {
+        //     $forklift->ability_certificate_renew = Carbon::now();
+        // }
+
+        if ($request->gas_issue != null)
+            $forklift->gas_certificate_renew = date('Y-m-d H:i:s', strtotime(str_replace('/', '-', $request->gas_issue)));
+
+        if ($request->ability_issue != null)
+            $forklift->ability_certificate_renew = date('Y-m-d H:i:s', strtotime(str_replace('/', '-', $request->ability_issue)));
+
 
         // dd(strtotime(str_replace('/', '-', $request->gas_expiry)));
         // dd(date('Y-m-d H:i:s',strtotime($request->gas_expiry)));
-        if($request->gas_expiry != null){
-            $forklift->gas_certificate_expiry = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->gas_expiry)));
+        if ($request->gas_expiry != null) {
+            $forklift->gas_certificate_expiry = date('Y-m-d H:i:s', strtotime(str_replace('/', '-', $request->gas_expiry)));
         }
-        if($request->ability_expiry != null){
-            $forklift->ability_certificate_expiry = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->ability_expiry)));
+        if ($request->ability_expiry != null) {
+            $forklift->ability_certificate_expiry = date('Y-m-d H:i:s', strtotime(str_replace('/', '-', $request->ability_expiry)));
         }
-       
+
         if ($request->file('gas_certificate')) {
             $image = time() . '' . rand(10, 10000) . '.' . $request->file('gas_certificate')->getClientOriginalExtension();
             $request->gas_certificate->move(public_path('assets/media/forklift-document-images'), $image);
@@ -225,19 +232,19 @@ class ForkliftController extends Controller
         $positions = $this->TcDeviceService->positions();
         foreach ($forklifts as $key => $value) {
             foreach ($positions as $val) {
-                if($value->device != null)
-                if ($value->device->tc_device_id == $val->deviceId) {
-                    $data[$key]['id'] = $value->device->tc_device_id;
-                    $data[$key]['make'] = $value->make;
-                    $data[$key]['model'] = $value->model;
-                    $data[$key]['reg_date'] = $value->reg_date;
-                    $data[$key]['reg_date'] = $value->reg_date;
-                    $data[$key]['company'] = $value->company == null ? "Not Assigned" : $value->company;
-                    $data[$key]['longitude'] = $val->longitude;
-                    $data[$key]['latitude'] = $val->latitude;
-                    $data[$key]['speed'] = $val->speed;
-                    $data[$key]['time'] = date('Y-m-d h:i A', strtotime($val->serverTime));
-                }
+                if ($value->device != null)
+                    if ($value->device->tc_device_id == $val->deviceId) {
+                        $data[$key]['id'] = $value->device->tc_device_id;
+                        $data[$key]['make'] = $value->make;
+                        $data[$key]['model'] = $value->model;
+                        $data[$key]['reg_date'] = $value->reg_date;
+                        $data[$key]['reg_date'] = $value->reg_date;
+                        $data[$key]['company'] = $value->company == null ? "Not Assigned" : $value->company;
+                        $data[$key]['longitude'] = $val->longitude;
+                        $data[$key]['latitude'] = $val->latitude;
+                        $data[$key]['speed'] = $val->speed;
+                        $data[$key]['time'] = date('Y-m-d h:i A', strtotime($val->serverTime));
+                    }
             }
         }
         // var_dump($data);

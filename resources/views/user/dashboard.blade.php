@@ -697,10 +697,8 @@
                                         <span class="spa-third">{{ __('messages.alert') }}</span>
 
                                     </div>
-
                                 </div>
                                 <!--end::Heading-->
-
                             </div>
                             <!--end::Body-->
                         </div>
@@ -708,7 +706,6 @@
                     </div>
                 </div>
                 <!--end::Engage widget 1-->
-
             </div>
             <!--end::Col-->
         </div>
@@ -749,7 +746,6 @@
                                     </div>
                                 </div>
                                 <!--end::Heading-->
-
                             </div>
                             <!--end::Body-->
                         </div>
@@ -797,8 +793,6 @@
                         <!--end::Engage widget 1-->
                     </div>
                 </div>
-
-
             </div>
             <!--end::Col-->
 
@@ -934,11 +928,8 @@
             method: "GET",
             dataType: "json",
             success: function(data) {
-                var total_fleet = data.moving + data.idle + data.inActive + data.maintenance + data
-                    .in_transit + data.no_data + data.stopped
-                chart.updateSeries([data.moving, data.idle, (data.inActive + data.stopped), data.maintenance, data.in_transit,
-                    data.no_data
-                ]); // update the chart data values
+                var total_fleet = data.moving + data.idle + data.maintenance + data.transit + data.no_data + data.shutdown
+                chart.updateSeries([data.moving, data.idle, data.shutdown, data.maintenance, data.transit, data.no_data ]); // update the chart data values
                 chart.updateOptions({ // update the chart options (labels and tooltip)
                     labels: [
                         '<div class="d-inline-block p-2" style="background-color: #8c6d73;"><span class="fs-5 bold-20 d-inline-block ">' +
@@ -946,12 +937,12 @@
                         '<div class="d-inline-block p-2" style="background-color: #dddbdc;"><span class="fs-5 bold-20 d-inline-block ">' +
                         data.idle + ' </span>&nbsp;{{ __('messages.status_idling') }}</div>',
                         '<div class="d-inline-block p-2" style="background-color: #6b869b;"><span class="fs-5 bold-20 d-inline-block ">' +
-                        (data.inActive + data.stopped) + ' </span>&nbsp;{{ __('messages.shutdown') }}</div>',
+                        data.shutdown + ' </span>&nbsp;{{ __('messages.shutdown') }}</div>',
                         '<div class="d-inline-block p-2" style="  background-color: #d70504;"><span class="fs-5 bold-20 d-inline-block ">' +
                         data.maintenance +
                         ' </span>&nbsp;{{ __('messages.in_maintenance') }}</div>',
                         '<div class="d-inline-block p-2" style="  background-color: #98b6b0;"><span class="fs-5 bold-20 d-inline-block ">' +
-                        data.in_transit + ' </span>&nbsp;{{ __('messages.in_transit') }}</div>',
+                        data.transit + ' </span>&nbsp;{{ __('messages.in_transit') }}</div>',
                         '<div class="d-inline-block p-2" style="  background-color: #d7d29f;"><span class="fs-5 bold-20 d-inline-block ">' +
                         data.no_data + ' </span>&nbsp;{{ __('messages.no_data') }}</div>'
                     ],
@@ -969,9 +960,7 @@
                 $("#total-fleet-status").html("<h2 class='px-5'>" + (total_fleet) +
                     "</h2>{{ __('messages.forklifts') }}")
 
-                $("#fleet_utilization").html((((data.moving + data.idle) / total_fleet) * 100).toFixed(0) +
-                    "%")
-
+                $("#fleet_utilization").html((((data.moving + data.idle) / total_fleet) * 100).toFixed(0) + "%")
             }
         });
     }

@@ -197,7 +197,7 @@
                             <div class="col-lg-6 three-tabs spanflx p-0 ">
                                 <p class="fw-600">{{ __('messages.state_of_vehicle') }} </p>
                                 <span class="text-muted">
-                                    <span id="fork_oil">
+                                    <span id="fork_state">
                                         {{ __('messages.active') }} </span>
                                 </span>
                             </div>
@@ -722,7 +722,7 @@ var leaflet = L.map('map', {
         $("#fork_serie").html(data.forklift.serie)
         
         $("#fork_loc").html(address)
-        $("#fork_type").html(data.forklift.electric == 0 ? "{{ __('messages.electric') }}" : "{{ __('messages.internal_combustion') }}");
+        $("#fork_type").html(data.forklift.electric == 1 ? "{{ __('messages.electric') }}" : "{{ __('messages.internal_combustion') }}");
         $("#fork_id").html(data.forklift.reg_no)
         $("#fork_brand").html(data.forklift.make)
         $("#fork_model").html(data.forklift.model)
@@ -769,7 +769,17 @@ var leaflet = L.map('map', {
         }
 
 
-        $("#fork_state").html(data.forklift.status == "Maintenance" ? "Maintenance" : "Available");
+        if (data.forklift.status == "Maintenance") {
+            $("#fork_state").html("{{ __('messages.status_maintenance') }}")
+        }else if (data.forklift.status == "Transit") {
+            $("#fork_state").html("{{ __('messages.in_transit') }}")
+        }else if (data.position == null) {
+            $("#fork_state").html("{{ __('messages.no_data') }}")
+        }else if (data.position.status == "in_active" || data.position.status == "stopped") {
+            $("#fork_state").html("{{ __('messages.shutdown') }}")
+        }else if (data.position.status == "moving" ) {
+            $("#fork_state").html("{{ __('messages.working') }}")
+        }     
         $(".info-table-header:first").trigger("click");
     });
     $("#fork_loc").on('click', function() {

@@ -542,7 +542,7 @@
                                                         fill="white" />
                                                 </svg><span>{{ __('messages.status') }}</span></div>
                                         </th>
-                                        
+
                                         <th class="th-lg" scope="col">
                                             <div><svg width="29" height="18" viewBox="0 0 29 18"
                                                     fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1167,21 +1167,21 @@
                                             style="cursor:pointer">
 
                                             <td>
-                                                @if ($value->forklift->status == 'Maintenance')
+                                                @if ($value->forklift->status == 'Transit')
+                                                    {{ __('messages.in_transit') }}
+                                                    <div
+                                                        style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#98b6b0;">
+                                                    </div>
+                                                @elseif ($value->forklift->status == 'Maintenance')
                                                     {{ __('messages.status_maintenance') }}
                                                     <div
                                                         style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#d70504;">
                                                     </div>
                                                 @elseif ($value->position != null)
-                                                    @if ($value->position->status == 'in_active')
+                                                    @if ($value->position->status == 'in_active' || $value->position->status == 'stopped')
                                                         {{ __('messages.shutdown') }}
                                                         <div
                                                             style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#6b869b;">
-                                                        </div>
-                                                    @elseif($value->position->status == 'stopped')
-                                                        {{ __('messages.stopped') }}
-                                                        <div
-                                                            style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#d70507;">
                                                         </div>
                                                     @elseif($value->position->status == 'idle')
                                                         {{ __('messages.status_idling') }}
@@ -1669,7 +1669,7 @@
                     var formattedDate = (new Date(alarms[i].eventTime)).toISOString().replace(/T|Z/g, ' ')
                         .trim();
 
-                    addTableRow([formattedDate, alarms[i].type])
+                    addTableRow([formattedDate, alarms[i].attributes.alarm])
                 }
             }
         });
@@ -1688,6 +1688,7 @@
                 for (let i = 0; i < activities.length; i++) {
                     var formattedDate = (new Date(activities[i].eventTime)).toISOString().replace(/T|Z/g, ' ')
                         .trim();
+
 
                     addTableRow([formattedDate, activities[i].type])
                 }
@@ -1721,7 +1722,7 @@
         let last_time = "-"
         let speed = 0
         let braking = 0
-        let acceleration = 0
+        let accelerations = 0
         let contact = "Off"
         let motion = "Machine Stopped"
         if (data.position != null) {
@@ -1743,7 +1744,6 @@
             } else {
                 $("#contact").html('{{ __('messages.off') }}');
             }
-
             if (typeof data.position.attributes.motion !== "undefined" && data.position.attributes.motion ==
                 true) {
                 $("#fork_state").html('{{ __('messages.machine_in_motion') }}');

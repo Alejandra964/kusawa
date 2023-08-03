@@ -757,7 +757,7 @@
             }
 
             $("#fork_loc").html(address)
-            $("#fork_type").html(data.forklift.electric == 0 ? "{{ __('messages.electric') }}" :
+            $("#fork_type").html(data.forklift.electric == 1 ? "{{ __('messages.electric') }}" :
                 "{{ __('messages.internal_combustion') }}");
             $("#fork_id").html(data.forklift.reg_no)
             $("#fork_brand").html(data.forklift.make)

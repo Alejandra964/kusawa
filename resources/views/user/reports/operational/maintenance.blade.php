@@ -809,21 +809,21 @@
                                             style="cursor:pointer">
 
                                             <td>
-                                                @if ($value->forklift->status == 'Maintenance')
+                                                @if ($value->forklift->status == 'Transit')
+                                                    {{ __('messages.in_transit') }}
+                                                    <div
+                                                        style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#98b6b0;">
+                                                    </div>
+                                                @elseif ($value->forklift->status == 'Maintenance')
                                                     {{ __('messages.status_maintenance') }}
                                                     <div
                                                         style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#d70504;">
                                                     </div>
                                                 @elseif ($value->position != null)
-                                                    @if ($value->position->status == 'in_active')
+                                                    @if ($value->position->status == 'in_active' || $value->position->status == 'stopped')
                                                         {{ __('messages.shutdown') }}
                                                         <div
                                                             style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#6b869b;">
-                                                        </div>
-                                                    @elseif($value->position->status == 'stopped')
-                                                        {{ __('messages.stopped') }}
-                                                        <div
-                                                            style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#d70507;">
                                                         </div>
                                                     @elseif($value->position->status == 'idle')
                                                         {{ __('messages.status_idling') }}
@@ -1033,7 +1033,7 @@
             leaflet.invalidateSize();
         }, 500);
     }
-    
+
 
     $(".info-table-header").on('click', function() {
         $(".info-table-header").not(this).removeClass("active");
@@ -1278,7 +1278,7 @@
         $("#fork_loc").html(address)
         $("#fork_speed").html(speed);
         $("#fork_state").html(motion);
-        $("#fork_type").html(data.forklift.electric == 0 ? "{{ __('messages.electric') }}" :
+        $("#fork_type").html(data.forklift.electric == 1 ? "{{ __('messages.electric') }}" :
             "{{ __('messages.internal_combustion') }}");
         $("#fork_id").html(data.forklift.reg_no)
         $("#fork_brand").html(data.forklift.make)

@@ -52,8 +52,8 @@
                 <ul class="nav">
 
                     <li class="nav-item dropdown">
-                        <a class="nav-link h-100 dropdown-toggle active bg-primary text-white" data-toggle="dropdown" href="#"
-                            role="button" aria-haspopup="true" aria-expanded="false">
+                        <a class="nav-link h-100 dropdown-toggle active bg-primary text-white" data-toggle="dropdown"
+                            href="#" role="button" aria-haspopup="true" aria-expanded="false">
                             {{ __('messages.operational') }}
                         </a>
                         <span class="text-muted position-absolute my-1" style="top:90%; "><svg
@@ -270,7 +270,7 @@
                             <div class="col-lg-4 three-tabs spanflx p-0 ">
                                 <p class="fw-600">{{ __('messages.contact') }}</p>
                                 <span class="text-muted justify-content-start">
-                                    <span id="odometer"> 0</span></span>
+                                    <i class="fa fa-clock"></i> &nbsp; <span id="engine_on"> 0</span>&nbsp; Hs</span>
                             </div>
                             <div class="col-lg-4 three-tabs spanflx p-0 ">
                                 <p class="fw-600">{{ __('messages.march') }}</p>
@@ -628,39 +628,39 @@
                                             style="cursor:pointer">
 
                                             <td>
-                                                @if ($value->forklift->status == 'Maintenance')
-                                                {{ __('messages.status_maintenance') }}
-                                                <div
-                                                    style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#d70504;">
-                                                </div>
-                                            @elseif ($value->position != null)
-                                                @if ($value->position->status == 'in_active')
-                                                    {{ __('messages.shutdown') }}
+                                                @if ($value->forklift->status == 'Transit')
+                                                    {{ __('messages.in_transit') }}
                                                     <div
-                                                        style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#6b869b;">
+                                                        style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#98b6b0;">
                                                     </div>
-                                                @elseif($value->position->status == 'stopped')
-                                                    {{ __('messages.stopped') }}
+                                                @elseif ($value->forklift->status == 'Maintenance')
+                                                    {{ __('messages.status_maintenance') }}
                                                     <div
-                                                        style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#d70507;">
+                                                        style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#d70504;">
                                                     </div>
-                                                @elseif($value->position->status == 'idle')
-                                                    {{ __('messages.status_idling') }}
+                                                @elseif ($value->position != null)
+                                                    @if ($value->position->status == 'in_active' || $value->position->status == 'stopped')
+                                                        {{ __('messages.shutdown') }}
+                                                        <div
+                                                            style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#6b869b;">
+                                                        </div>
+                                                    @elseif($value->position->status == 'idle')
+                                                        {{ __('messages.status_idling') }}
+                                                        <div
+                                                            style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#dddbdc;">
+                                                        </div>
+                                                    @elseif($value->position->status == 'moving')
+                                                        {{ __('messages.working') }}
+                                                        <div
+                                                            style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#8c6d73;">
+                                                        </div>
+                                                    @endif
+                                                @else
+                                                    {{ __('messages.no_data') }}
                                                     <div
-                                                        style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#dddbdc;">
-                                                    </div>
-                                                @elseif($value->position->status == 'moving')
-                                                    {{ __('messages.working') }}
-                                                    <div
-                                                        style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#8c6d73;">
+                                                        style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#d7d29f;">
                                                     </div>
                                                 @endif
-                                            @else
-                                                {{ __('messages.no_data') }}
-                                                <div
-                                                    style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#d7d29f;">
-                                                </div>
-                                            @endif
                                             </td>
                                             <td>{{ $value->forklift->reg_no }}</td>
                                             <td>
@@ -937,30 +937,26 @@
             $("#tc_device_id").val(data.forklift.device.tc_device_id)
         }
         $("#fork_serie").html(data.forklift.serie)
-        if (data.forklift.status == "Available") {
-            document.getElementById("fork_availability_icon").style.background = "#6b869b"
-            $("#fork_availability").html("{{ __('messages.in_transit') }}")
-        }
         if (data.forklift.status == "Maintenance") {
             document.getElementById("fork_availability_icon").style.background = "#d70504"
             $("#fork_availability").html("{{ __('messages.status_maintenance') }}")
-        }
-        if (data.forklift.status == "Overdue") {
-            document.getElementById("fork_availability_icon").style.background = "#bea19c"
-            $("#fork_availability").html("{{ __('messages.overdue') }}")
-        }
-        if (data.forklift.status == "Deposit") {
-            document.getElementById("fork_availability_icon").style.background = "#8c6d73"
-            $("#fork_availability").html("{{ __('messages.deposit') }}")
-        }
-        if (data.forklift.status == "Transit") {
+        }else if (data.forklift.status == "Transit") {
             document.getElementById("fork_availability_icon").style.background = "#6f8e84"
-            $("#fork_availability").html("{{ __('messages.transit') }}")
+            $("#fork_availability").html("{{ __('messages.in_transit') }}")
+        }else if (data.position == null) {
+            document.getElementById("fork_availability_icon").style.background = "#d7d29f"
+            $("#fork_availability").html("{{ __('messages.no_data') }}")
+        }else if (data.position.status == "in_active" || data.position.status == "stopped") {
+            document.getElementById("fork_availability_icon").style.background = "#6b869b"
+            $("#fork_availability").html("{{ __('messages.shutdown') }}")
+        }else if (data.position.status == "moving" ) {
+            document.getElementById("fork_availability_icon").style.background = "#8c6d73"
+            $("#fork_availability").html("{{ __('messages.working') }}")
         }
 
         $("#fork_speed").html(speed);
         $("#fork_state").html(motion);
-        $("#fork_type").html(data.forklift.electric == 0 ? "{{ __('messages.electric') }}" :
+        $("#fork_type").html(data.forklift.electric == 1 ? "{{ __('messages.electric') }}" :
             "{{ __('messages.internal_combustion') }}");
         $("#fork_id").html(data.forklift.reg_no)
         $("#fork_loc").html(address)

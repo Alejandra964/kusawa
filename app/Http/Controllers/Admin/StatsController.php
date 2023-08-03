@@ -96,33 +96,63 @@ class StatsController extends Controller
     {
         return view('admin.stats.control');
     }
-    public function status(Request $request)
-    {
-        $forklift = Forklift::where('status', '!=', "Maintenance")->with('device')->get();
-        // $transit = Forklift::where('device_id', '!=', null)->where('status', "Transit")->count();
-        $maintenance = Forklift::where('status', "Maintenance")->count();
-        $no_data = Forklift::where('device_id', "Not Assigned")->orWhere('device_id',null)->where('status', '!=', "Maintenance")->count();
+    // public function status(Request $request)
+    // {
+    //     $forklift = Forklift::where('status', '!=', "Maintenance")->with('device')->get();
+    //     // $transit = Forklift::where('device_id', '!=', null)->where('status', "Transit")->count();
+    //     $maintenance = Forklift::where('status', "Maintenance")->count();
+    //     $no_data = Forklift::where('device_id', "Not Assigned")->orWhere('device_id',null)->where('status', '!=', "Maintenance")->count();
+    //     $device_ids = [];
+    //     foreach ($forklift as $key => $value) {
+    //         if ($value->device != null) {
+    //             array_push($device_ids, $value->device->tc_device_id);
+    //         }
+    //     }
+    //     $data = $this->TcDeviceService->deviceStatus($device_ids);
+    //     $data['moving'] = $data['moving'] ;
+    //     // unset($data['moving_off']);
+    //     // $data['transit'] =  $data['in_transit'];
+    //     $data['maintenance'] = $maintenance;
+    //     $data['no_data'] = $data['no_data'] + $no_data;
+    //     // dd($data);
+    //     return $data;
+    // }
+
+
+    public function status(Request $request){
+        $forklifts = Forklift::with('device')->get();
+        $status['no_data'] = 0;
+        $status['maintenance'] = 0;
+        $status['transit'] = 0;
         $device_ids = [];
-        foreach ($forklift as $key => $value) {
-            if ($value->device != null) {
+        foreach($forklifts as $value){
+            if($value->status == 'Transit'){
+                $status['transit']++;
+            }elseif($value->status == 'Maintenance'){
+                $status['maintenance']++;
+            }elseif($value->device == null){
+                $status['no_data']++;
+            }else{
                 array_push($device_ids, $value->device->tc_device_id);
             }
         }
         $data = $this->TcDeviceService->deviceStatus($device_ids);
-        $data['moving'] = $data['moving'] ;
-        // unset($data['moving_off']);
-        // $data['transit'] =  $data['in_transit'];
-        $data['maintenance'] = $maintenance;
-        $data['no_data'] = $data['no_data'] + $no_data;
-        // dd($data);
-        return $data;
+        $status['no_data'] += $data['no_data'];
+        $status['idle'] = $data['idle'];
+        $status['moving'] = $data['moving'];
+        $status['shutdown'] = $data['shutdown'];
+
+        // dd($status);
+        return $status;
     }
+
 
     public function ignition(Request $request)
     {
-        $forklift = Forklift::where('status', '!=', "Maintenance")->with('device')->get();
+        $forklift = Forklift::where('status', '!=', "Maintenance")->where('status', '!=', "Transit")->with('device')->get();
         // $transit = Forklift::where('status', "Transit")->count();
         $maintenance = Forklift::where('status', "Maintenance")->with('device')->get();
+        $transit = Forklift::where('status', "Transit")->with('device')->count();
         $device_ids = [];
         $maintenance_device_ids = [];
         foreach ($maintenance as $key => $value) {
@@ -142,8 +172,8 @@ class StatsController extends Controller
         $response[0]['idle'] = $data['idle'];
         $response[0]['maintenance_on'] = $data2['idle'] + $data2['moving'];
         $response[1]['stopped'] = $data['stopped'];
-        $response[1]['maintenance_off'] = $data2['stopped'] + $data2['in_transit'];
-        $response[1]['moving_off'] = $data2['in_transit'];
+        $response[1]['maintenance_off'] = $data2['stopped'] + $transit;
+        $response[1]['moving_off'] = $transit;
         // dd($data);
         return $response;
     }

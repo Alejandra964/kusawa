@@ -268,7 +268,7 @@
                         <div class="form-group">
                             <label>{{ __('messages.assign_company') }}:</label>
                             <select class="form-control form-control-solid" name="company_id" id="forklift_create">
-                                <option>{{ __('messages.not_assigned') }}</option>
+                                <option value="" selected>{{ __('messages.not_assigned') }}</option>
                                 @foreach ($companies as $key => $value)
                                     <option value="{{ $value->id }}">{{ $value->name }}</option>
                                 @endforeach
@@ -466,7 +466,7 @@
                         <div class="form-group">
                             <label>{{ __('messages.assign_company') }}:</label>
                             <select class="form-control form-control-solid" name="company_id" id="company_id">
-                                <option>{{ __('messages.not_assigned') }}</option>
+                                <option value="">{{ __('messages.not_assigned') }}</option>
                                 @foreach ($companies as $key => $value)
                                     <option value="{{ $value->id }}">{{ $value->name }}</option>
                                 @endforeach
@@ -625,8 +625,8 @@
                             <option selected value="Available">{{ __("messages.available") }} </option>
                             <option value="Maintenance">{{ __("messages.status_maintenance") }}</option>
                             <option value="Transit">{{ __("messages.transit") }}</option>
-                            <option value="Overdue">{{ __("messages.overdue") }}</option>
-                            <option value="Deposit">{{ __("messages.deposit") }}</option>
+                            {{-- <option value="Overdue">{{ __("messages.overdue") }}</option> --}}
+                            {{-- <option value="Deposit">{{ __("messages.deposit") }}</option> --}}
                         </select>
                     </div>
                 </div>
@@ -1320,6 +1320,11 @@
                             data
                         let html = "<a class='btn btn-primary' href='" + url +
                             "' download target='_blank'>{{ __('messages.download') }}</a>"
+
+                        if (row.gas_certificate_renew != null) {
+                            let date = row.gas_certificate_renew.split(' ')[0];
+                            html += "<br><br>{{ __('messages.issue') }}: " + date.split('-')[2] + "/" + date.split('-')[1] + "/" + date.split('-')[0];
+                        }
                         if (row.gas_certificate_expiry != null) {
                             let date = row.gas_certificate_expiry.split(' ')[0];
                             html += "<br><br>{{ __('messages.expiry') }}: " + date.split('-')[2] + "/" + date.split('-')[1] + "/" + date.split('-')[0];
@@ -1340,6 +1345,11 @@
                             data
                         let html = "<a class='btn btn-primary' href='" + url +
                             "' download target='_blank'>{{ __('messages.download') }}</a>"
+
+                        if (row.ability_certificate_renew != null) {
+                            let date = row.ability_certificate_renew.split(' ')[0]
+                            html += "<br><br>{{ __('messages.issue') }}: " + date.split('-')[2] + "/" + date.split('-')[1] + "/" + date.split('-')[0];;
+                        }
                         if (row.ability_certificate_expiry != null) {
                             let date = row.ability_certificate_expiry.split(' ')[0];
                             html += "<br><br>{{ __('messages.expiry') }}: " + date.split('-')[2] + "/" + date.split('-')[1] + "/" + date.split('-')[0];
@@ -1360,6 +1370,11 @@
                             data;
                         let html = "<a class='btn btn-primary' href='" + url +
                             "' download target='_blank'>{{ __('messages.download') }}</a>"
+                        
+                        if (row.equipment_certificate_renew != null) {
+                            let date = row.equipment_certificate_renew.split(' ')[0]
+                            html += "<br><br>{{ __('messages.issue') }}: " + date.split('-')[2] + "/" + date.split('-')[1] + "/" + date.split('-')[0];;
+                        }
                         if (row.equipment_certificate_expiry != null) {
                             let date = row.equipment_certificate_expiry.split(' ')[0];
                             html += "<br><br>{{ __('messages.expiry') }}: " + date.split('-')[2] + "/" + date.split('-')[1] + "/" + date.split('-')[0];

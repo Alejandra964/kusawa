@@ -14,6 +14,7 @@ return [
     'sign_out'=>'Sign Out',
     'dashboard'=>'Dashboard',
     'working'=>'Working',
+    'working_graph'=>'<span style="width:50px;" >Working</span>',
     'status_idling'=>'Idling',
     'shutdown'=>'Shutdown',
     'off'=>'Off',
@@ -223,6 +224,8 @@ return [
     'enter_address'=>'Enter Address',
     'enter_password'=>'Enter Password',
     'driving_license'=>'Driving&nbsp;License',
+    'driving_license_no'=>'Driving&nbsp;License&nbsp;No.',
+    'date_of_issue'=>'Date of issue',
     'training_certificate'=>'Training Certificate',
     'forklift_training'=>'Forklif&nbsp;Training',
 
@@ -244,6 +247,7 @@ return [
     'corrective'=>'Corrective',
     'preventive_maintenance'=>'Preventive Maintenance',
     'preventive'=>'Preventive',
+    'general'=>'General',
 
     'register_maintenance'=>'Register Maintenance',
     'update_odometer'=>'Update Odometer',
