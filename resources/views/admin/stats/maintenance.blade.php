@@ -106,13 +106,18 @@
                                             <p class="fs-4 bold-20">% {{ __('messages.fleet') }}</p>
                                             <h2 class="p-5 " style="color: #6b869b;" id="fleet_percentage"> 0%</h2>
                                         </div>
-                                        <div class="mb-2 col-md-6">
+                                        <div class="mb-2 col-md-4">
                                             <p class="fs-4 bold-20">{{ __('messages.preventive') }}</p>
                                             <h2 class="p-5" style="color:#2d6e66" id="preventive_count"> 0</h2>
 
                                         </div>
-                                        <div class="mb-2 col-md-6">
+                                        <div class="mb-2 col-md-4">
                                             <p class="fs-4 bold-20">{{ __('messages.corrective') }}</p>
+                                            <h2 class="p-5" style="color:#d70504" id="corrective_count"> 0</h2>
+
+                                        </div>
+                                        <div class="mb-2 col-md-4">
+                                            <p class="fs-4 bold-20">{{ __('messages.general') }}</p>
                                             <h2 class="p-5" style="color:#d70504" id="corrective_count"> 0</h2>
 
                                         </div>
@@ -313,6 +318,9 @@
                             x: {
                                 grid: {
                                     display: false
+                                },
+                                ticks: {
+                                    precision: 0
                                 }
                             }
                         },
@@ -394,6 +402,9 @@
                             x: {
                                 grid: {
                                     display: false
+                                },
+                                ticks: {
+                                    precision: 0
                                 }
                             }
                         },
@@ -476,6 +487,9 @@
                             x: {
                                 grid: {
                                     display: false
+                                },
+                                ticks: {
+                                    precision: 0
                                 }
                             }
                         },

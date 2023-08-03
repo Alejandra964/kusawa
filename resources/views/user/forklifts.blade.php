@@ -242,6 +242,11 @@
 
                         </div>
                         <div class="form-group">
+                            <label>{{ __("messages.date_of_issue") }}:</label>
+                            <input type="date" name="gas_issue" id="gas_issue" class="form-control form-control-solid"
+                                value="{{ old('gas_issue') }}" />
+                        </div>
+                        <div class="form-group">
                             <label>{{ __('messages.expiry') }}:</label>
                             <input type="date" name="gas_expiry" id="gas_expiry" readonly
                                 class="form-control form-control-solid" />
@@ -259,6 +264,11 @@
                                 <span style="display: none;">{{ __('messages.choose_file') }}</span>
                             </label>
 
+                        </div>
+                        <div class="form-group">
+                            <label>{{ __("messages.date_of_issue") }}:</label>
+                            <input type="date" name="ability_issue" id="ability_issue" class="form-control form-control-solid"
+                                value="{{ old('ability_issue') }}" />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.expiry') }}:</label>
@@ -299,8 +309,8 @@
                             <option selected value="Available">{{ __("messages.available") }} </option>
                             <option value="Maintenance">{{ __("messages.status_maintenance") }}</option>
                             <option value="Transit">{{ __("messages.transit") }}</option>
-                            <option value="Overdue">{{ __("messages.overdue") }}</option>
-                            <option value="Deposit">{{ __("messages.deposit") }}</option>
+                            {{-- <option value="Overdue">{{ __("messages.overdue") }}</option> --}}
+                            {{-- <option value="Deposit">{{ __("messages.deposit") }}</option> --}}
                         </select>
                     </div>
                 </div>
@@ -386,7 +396,20 @@
         // Add any additional configuration options for flatpickr as needed
     });
 
+    flatpickr('#gas_issue', {
+        disableMobile: true, // Disable mobile input to prevent the native date picker from showing
+        allowInput: false, // Disable manual input
+        dateFormat: 'd/m/Y',
+        // Add any additional configuration options for flatpickr as needed
+    });
+
     flatpickr('#ability_expiry', {
+        disableMobile: true, // Disable mobile input to prevent the native date picker from showing
+        allowInput: false, // Disable manual input
+        dateFormat: 'd/m/Y',
+    });
+
+    flatpickr('#ability_issue', {
         disableMobile: true, // Disable mobile input to prevent the native date picker from showing
         allowInput: false, // Disable manual input
         dateFormat: 'd/m/Y',
@@ -589,15 +612,27 @@
                 if (data.forklift.gas_certificate_expiry != null) {
                     let time = data.forklift.gas_certificate_expiry.split(' ')[0]
                     $("#gas_expiry").val(time)
-                    console.log(time);
-
+                    // console.log(time);
                 }
+
                 if (data.forklift.ability_certificate_expiry != null) {
                     let time = data.forklift.ability_certificate_expiry.split(' ')[0]
                     $("#ability_expiry").val(time)
-                    console.log(time);
-
+                    // console.log(time)
                 }
+
+                if (data.forklift.ability_certificate_renew != null) {
+                    let time = data.forklift.ability_certificate_expiry.split(' ')[0]
+                    $("#ability_issue").val(time)
+                    // console.log(time);
+                }
+
+                if (data.forklift.gas_certificate_renew != null) {
+                    let time = data.forklift.gas_certificate_expiry.split(' ')[0]
+                    $("#gas_issue").val(time)
+                    console.log(time);
+                }
+
                 options = '';
                 var selectedIdsArray = [];
                 if(data['forklift'].operator_id != null)
@@ -714,6 +749,16 @@
                 render:function(data,type,row){
                     return data.replace(/ /g, '\u00A0');
                 }
+            }, {
+                data: 'electric',
+                title: '{{ __('messages.type') }}',
+                render:function(data,type,row){
+                    if(data == 1){
+                        return "{!! __('messages.electric') !!}"
+                    }else{
+                        return "{!! __('messages.internal_combustion') !!}"
+                    }
+                }
             },  {
                 data: 'warehouse_id',
                 title: '{!! __('messages.warehouse') !!}',
@@ -781,6 +826,10 @@
                             data
                         let html = "<a class='btn btn-primary' href='" + url +
                             "' download target='_blank'>{{ __('messages.download') }}</a>"
+                        if (row.gas_certificate_renew != null) {
+                            let date = row.gas_certificate_renew.split(' ')[0];
+                            html += "<br><br>{{ __('messages.issue') }}: " + date.split('-')[2] + "/" + date.split('-')[1] + "/" + date.split('-')[0];
+                        }
                         if (row.gas_certificate_expiry != null) {
                             let date = row.gas_certificate_expiry.split(' ')[0];
                             html += "<br><br>{{ __('messages.expiry') }}: " + date.split('-')[2] + "/" + date.split('-')[1] + "/" + date.split('-')[0];
@@ -801,6 +850,10 @@
                             data
                         let html = "<a class='btn btn-primary' href='" + url +
                             "' download target='_blank'>{{ __('messages.download') }}</a>"
+                        if (row.ability_certificate_renew != null) {
+                            let date = row.ability_certificate_renew.split(' ')[0]
+                            html += "<br><br>{{ __('messages.issue') }}: " + date.split('-')[2] + "/" + date.split('-')[1] + "/" + date.split('-')[0];;
+                        }
                         if (row.ability_certificate_expiry != null) {
                             let date = row.ability_certificate_expiry.split(' ')[0]
                             html += "<br><br>{{ __('messages.expiry') }}: " + date.split('-')[2] + "/" + date.split('-')[1] + "/" + date.split('-')[0];;

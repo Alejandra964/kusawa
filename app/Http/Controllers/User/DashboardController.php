@@ -55,37 +55,31 @@ class DashboardController extends Controller
         return $this->DashboardService->alarms();
     }
 
-    public function status(Request $request)
-    {
-        // return $this->DashboardService->status();
-
-        $forklift = Forklift::where('company_id', Auth::user()->company_id)->where('device_id', '!=', "Not Assigned")->where('device_id', '!=', null)->where('status', '!=', "Maintenance")->with('device')->get();
-        // $forklift = Forklift::all();
-        $maintenance = Forklift::where('company_id', Auth::user()->company_id)->where('status', "Maintenance")->count();
-        // $no_data = Forklift::where('company_id', Auth::user()->company_id)->where('status', '!=', "Maintenance")->where('device_id', "Not Assigned")->orWhere('device_id',null)->get();
-        $no_data = Forklift::where('company_id', Auth::user()->company_id)
-            ->where('status', '!=', "Maintenance")
-            ->where(function ($query) {
-                $query->where('device_id', "Not assigned")
-                    ->orWhere('device_id', null);
-            })
-            ->count();
-
-        // dd(Auth::user()->company_id);
-        // dd($no_data);
+    public function status(Request $request){
+        $forklifts = Forklift::where('company_id',Auth::user()->company_id)->with('device')->get();
+        $status['no_data'] = 0;
+        $status['maintenance'] = 0;
+        $status['transit'] = 0;
         $device_ids = [];
-        foreach ($forklift as $key => $value) {
-            if ($value->device != null) {
+        foreach($forklifts as $value){
+            if($value->status == 'Transit'){
+                $status['transit']++;
+            }elseif($value->status == 'Maintenance'){
+                $status['maintenance']++;
+            }elseif($value->device == null){
+                $status['no_data']++;
+            }else{
                 array_push($device_ids, $value->device->tc_device_id);
             }
         }
         $data = $this->TcDeviceService->deviceStatus($device_ids);
-        // dd($data);
-        $data['moving'] = $data['moving'];
-        // unset($data['in_transit']);
-        $data['maintenance'] = $maintenance;
-        $data['no_data'] = $data['no_data'] + $no_data;
-        return $data;
+        $status['no_data'] += $data['no_data'];
+        $status['idle'] = $data['idle'];
+        $status['moving'] = $data['moving'];
+        $status['shutdown'] = $data['shutdown'];
+
+        // dd($status);
+        return $status;
     }
     public function shifts(Request $request)
     {

@@ -97,22 +97,19 @@ class DashboardService
         $data['acceleration'] = 0;
         $data['impacts'] = 0;
         foreach ($events as $event) {
-            if ($event->type == 'ignitionOn') {
+            if ($event->type == 'alarm' && $event->attributes->alarm == "temperature") {
                 $data['temperature']++;
             }
-            if ($event->type == 'deviceMoving') {
+            if ($event->type == 'alarm' && $event->attributes->alarm == "transmission") {
                 $data['transmission']++;
             }
-            if ($event->type == 'deviceStopped') {
+            if ($event->type == 'alarm' && $event->attributes->alarm == "hardBraking") {
                 $data['braking']++;
             }
-            if ($event->type == 'ignitionOff') {
+            if ($event->type == 'alarm' && $event->attributes->alarm == "hardAcceleration") {
                 $data['acceleration']++;
             }
-            if ($event->type == 'deviceUnknown') {
-                $data['impacts']++;
-            }
-            if ($event->type == 'deviceUnknown' || $event->type == 'deviceMoving') {
+            if ($event->type == 'alarm' && $event->attributes->alarm == "impact") {
                 $data['impacts']++;
             }
         }

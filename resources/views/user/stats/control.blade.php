@@ -97,6 +97,7 @@
                                     <div class="mb-2 col-md-12">
                                         <h4 class="fs-4 bold-20"> {{ __('messages.fleet_status') }}</h4>
                                         <div id="statusChart" height="300" width="300"></div>
+                                        <div id="total-fleet-status"></div>
 
 
                                     </div>
@@ -178,8 +179,8 @@
                                                                 d="M12.9963 32.044C13.0169 28.5622 13.0402 25.0868 13.0629 21.6119C13.1014 15.9335 13.1393 10.255 13.1682 4.55028C13.1717 4.01816 13.1445 3.54007 13.1226 3.16179C13.0746 2.3065 13.0458 1.80803 13.4126 1.26527C13.9679 0.445001 14.662 0.448256 16.3308 0.456082L40.9099 0.571349C41.5246 0.574231 41.3867 0.574121 41.4286 0.574318C42.406 0.567636 42.8614 0.565481 43.3735 1.06569C43.8092 1.49151 43.8594 1.89513 43.954 2.65194C43.9788 2.85268 44.0103 3.10173 44.0808 3.52369L50.0369 39.0598L47.6684 39.4521L41.7128 3.91651C41.6574 3.58796 41.6125 3.22995 41.5773 2.94066C41.5758 2.93153 41.5758 2.92348 41.5758 2.91597C41.551 2.94643 41.5096 2.96823 41.4367 2.96843C41.0837 2.96999 41.1175 2.97498 40.8986 2.97395L16.3196 2.85868C15.5509 2.85508 15.5639 2.36216 15.397 2.6076C15.3079 2.74022 15.4986 2.68049 15.5184 3.03195C15.5391 3.41076 15.5664 3.88938 15.5633 4.56151C15.5333 10.2663 15.4959 15.9447 15.458 21.6231C15.4353 25.098 15.4115 28.5734 15.3903 32.0552L12.9963 32.044ZM41.6934 2.77598C41.5754 2.6601 41.6211 2.7574 41.6035 2.85119C41.6681 2.80644 41.8136 2.89295 41.6934 2.77598Z"
                                                                 fill="white" />
                                                             <mask id="mask0_1_414" style="mask-type:luminance"
-                                                                maskUnits="userSpaceOnUse" x="54" y="0"
-                                                                width="20" height="52">
+                                                                maskUnits="userSpaceOnUse" x="54"
+                                                                y="0" width="20" height="52">
                                                                 <path
                                                                     d="M55.0418 0.940506L73.0788 1.02509L72.8424 51.4351L54.8054 51.3505L55.0418 0.940506Z"
                                                                     fill="white" />
@@ -230,7 +231,8 @@
 
                                                         <div class="col-7 text-end">
                                                             {{-- <span class="greater-90">&#62;90 C</span> --}}
-                                                            <span class="spa-num" style="font-size: 25px;"  id="acceleration">0</span>
+                                                            <span class="spa-num" style="font-size: 25px;"
+                                                                id="acceleration">0</span>
 
                                                         </div>
                                                     </div>
@@ -367,7 +369,8 @@
 
                                                         <div class="col-7 text-end">
                                                             {{-- <span class="greater-90">&#62;90 C</span> --}}
-                                                            <span class="spa-num" style="font-size: 25px;"  id="braking">0</span>
+                                                            <span class="spa-num" style="font-size: 25px;"
+                                                                id="braking">0</span>
 
                                                         </div>
 
@@ -485,7 +488,8 @@
 
                                                         <div class="col-7 text-end">
                                                             {{-- <span class="greater-90">&#62;90 C</span> --}}
-                                                            <span class="spa-num" style="font-size: 25px;"  id="impacts">0</span>
+                                                            <span class="spa-num" style="font-size: 25px;"
+                                                                id="impacts">0</span>
 
                                                         </div>
 
@@ -531,6 +535,7 @@
 
 
     status()
+
     function status() {
         $.ajax({
             url: "{{ url('/stats/control/status') }}",
@@ -570,7 +575,7 @@
                 labels.push("Maintenance");
                 values.push(data.maintenance);
 
-               
+
                 var chart = new ApexCharts(document.querySelector("#statusChart"), {
                     series: values,
                     chart: {
@@ -589,18 +594,18 @@
                         }
                     },
                     labels: [
-                        '<div class="d-inline-block p-2 my-3" style="background-color: #8c6d73;"><span class="fs-5 bold-20 d-inline-block ">' +
+                        '<div class="d-inline-block p-2" style="background-color: #8c6d73;"><span class="fs-5 bold-20 d-inline-block ">' +
                         data.moving + ' </span>&nbsp;{{ __('messages.working') }}</div>',
-                        '<div class="d-inline-block p-2 my-3" style="background-color: #dddbdc;"><span class="fs-5 bold-20 d-inline-block ">' +
+                        '<div class="d-inline-block p-2" style="background-color: #dddbdc;"><span class="fs-5 bold-20 d-inline-block ">' +
                         data.idle + ' </span>&nbsp;{{ __('messages.status_idling') }}</div>',
-                        '<div class="d-inline-block p-2 my-3" style="background-color: #6b869b;"><span class="fs-5 bold-20 d-inline-block ">' +
-                        (data.inActive + data.stopped) + ' </span>&nbsp;{{ __('messages.shutdown') }}</div>',
-                        '<div class="d-inline-block p-2 my-3" style="  background-color: #d70504;"><span class="fs-5 bold-20 d-inline-block ">' +
+                        '<div class="d-inline-block p-2" style="background-color: #6b869b;"><span class="fs-5 bold-20 d-inline-block ">' +
+                        data.shutdown + ' </span>&nbsp;{{ __('messages.shutdown') }}</div>',
+                        '<div class="d-inline-block p-2" style="  background-color: #d70504;"><span class="fs-5 bold-20 d-inline-block ">' +
                         data.maintenance +
                         ' </span>&nbsp;{{ __('messages.in_maintenance') }}</div>',
-                        '<div class="d-inline-block p-2 my-3" style="  background-color: #98b6b0;"><span class="fs-5 bold-20 d-inline-block ">' +
-                        data.in_transit + ' </span>&nbsp;{{ __('messages.in_transit') }}</div>',
-                        '<div class="d-inline-block p-2 my-3" style="  background-color: #d7d29f;"><span class="fs-5 bold-20 d-inline-block ">' +
+                        '<div class="d-inline-block p-2" style="  background-color: #98b6b0;"><span class="fs-5 bold-20 d-inline-block ">' +
+                        data.transit + ' </span>&nbsp;{{ __('messages.in_transit') }}</div>',
+                        '<div class="d-inline-block p-2" style="  background-color: #d7d29f;"><span class="fs-5 bold-20 d-inline-block ">' +
                         data.no_data + ' </span>&nbsp;{{ __('messages.no_data') }}</div>'
                     ],
                     dataLabels: {
@@ -621,6 +626,15 @@
                     }
                 });
                 chart.render();
+                var total_fleet = data.moving + data.idle + data.maintenance + data.transit + data.no_data +
+                    data.shutdown
+                $("#total-fleet-status").html("<h2 class='px-5'>" + (total_fleet) +
+                    "</h2>{{ __('messages.forklifts') }}")
+                chart.updateSeries([data.moving, data.idle, data.shutdown, data.maintenance, data.transit,
+                    data.no_data
+                ]);
+
+
                 // getStatus();
                 // setInterval(getStatus, 5000);
             }
@@ -628,6 +642,7 @@
     }
 
     ignition()
+
     function ignition() {
         $.ajax({
             url: "{{ url('/stats/control/ignition') }}",
@@ -649,16 +664,14 @@
                 }
 
                 var ctx = document.getElementById('ignitionOnChart').getContext('2d');
-
-                // Create the chart
                 var myChart = new Chart(ctx, {
                     type: 'bar',
                     data: {
                         labels: labels,
                         datasets: [{
                             data: values,
-                            label: "{{ __('messages.idling_operators') }}",
-                            backgroundColor: 'blue',
+                            label: "{{ __('messages.switched_on') }}",
+                            backgroundColor: '#f9c95b',
                         }]
                     },
                     options: {
@@ -673,6 +686,12 @@
                                 }
                             }
                         },
+                        layout: {
+                            padding: {
+                                left: 5
+                            }
+                        },
+
                         scales: {
                             y: {
                                 beginAtZero: true,
@@ -680,9 +699,13 @@
                                     display: false
                                 },
                                 title: {
-                                    display: true,
+                                    display: false,
                                     text: "{{ __('messages.status') }}"
                                 },
+                                ticks: {
+                                    crossAlign: "far",
+                                },
+
                             },
                             x: {
                                 grid: {
@@ -699,9 +722,6 @@
                         },
                     }
                 });
-
-
-
                 var labels = [];
                 var values = [];
 
@@ -716,7 +736,7 @@
                     values.push(data[1][property]);
                 }
 
-               
+
                 // Get the canvas element
                 var ctx = document.getElementById('ignitionOffChart').getContext('2d');
 
@@ -728,7 +748,7 @@
                         datasets: [{
                             data: values,
                             label: "{{ __('messages.off') }}",
-                            backgroundColor: 'red',
+                            backgroundColor: '#8c6d73',
                         }]
                     },
                     options: {
@@ -743,6 +763,11 @@
                                 }
                             }
                         },
+                        layout: {
+                            padding: {
+                                left: 5
+                            }
+                        },
                         scales: {
                             y: {
                                 beginAtZero: true,
@@ -750,9 +775,15 @@
                                     display: false
                                 },
                                 title: {
-                                    display: true,
-                                    text: "{{ __('messages.status') }}"
+                                    display: false,
+                                    text: "{{ __('messages.status') }}",
+                                    align: 'left', // Align the title in the center
+
                                 },
+                                ticks: {
+                                    crossAlign: "far",
+                                },
+
                             },
                             x: {
                                 grid: {

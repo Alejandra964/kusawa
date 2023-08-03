@@ -13,16 +13,11 @@
             animation: spinner 1s ease-in-out infinite;
         }
 
-
-
         .spinner::before {
 
             display: none;
 
         }
-
-
-
         @keyframes spinner {
             to {
                 transform: rotate(360deg);

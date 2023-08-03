@@ -1058,7 +1058,7 @@ var leaflet = L.map('map', {
         $("#fork_loc").html(address)
         $("#fork_brand").html(data.forklift.make)
         $("#fork_model").html(data.forklift.model)
-        $("#fork_type").html(data.forklift.electric == 0 ? "{{ __('messages.electric') }}" : "{{ __('messages.internal_combustion') }}");
+        $("#fork_type").html(data.forklift.electric == 1 ? "{{ __('messages.electric') }}" : "{{ __('messages.internal_combustion') }}");
 
         if (data.forklift.operator != null) {
             $("#fork_operator").html(htmlYes)
