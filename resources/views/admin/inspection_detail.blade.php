@@ -155,7 +155,7 @@
                                 <div class="card-body">
                        
                                     <div class="text-inverse-danger font-weight-bolder font-size-h5 mb-2 mt-5">
-                                        Operator Name</div>
+                                        {{ __("messages.operator") }}</div>
                                     <div class="font-weight-bold text-inverse-danger font-size-sm">
                                         {{ $detail['operator']->name }}
                                     </div>
@@ -195,99 +195,99 @@
                         <thead>
                             <tr>
                                 <th>
-                                    Name
+                                    {{ __("messages.name") }}
                                 </th>
                                 <th>
-                                    Condition
+                                    {{ __("messages.condition") }}
                                 </th>
                                 <th>
-                                    Remarks
+                                    {{ __("messages.remarks") }}
                                 </th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td>Radiator Level</td>
-                                <td>{{ $detail['radiator_level'] }}</td>
-                                <td>{{ $detail['radiator_level_remark'] }}</td>
+                                <td>{{ __("messages.radiator_level") }}</td>
+                                <td>{{ $detail['radiator_level'] == "Good" ? __("messages.good") : __("messages.bad") }}</td>
+                                <td>{{ $detail['radiator_level_remark']  }}</td>
                             </tr>
                             <tr>
-                                <td>Engine Oil</td>
-                                <td>{{ $detail['engine_oil'] }}</td>
-                                <td>{{ $detail['engine_oil_remark'] }}</td>
+                                <td>{{ __("messages.engine_oil") }}</td>
+                                <td>{{ $detail['engine_oil'] == "Good" ? __("messages.good") : __("messages.bad") }}</td>
+                                <td>{{ $detail['engine_oil_remark']  }}</td>
                             </tr>
                             <tr>
-                                <td>Hydraulic Oil</td>
-                                <td>{{ $detail['hydraulic_oil'] }}</td>
-                                <td>{{ $detail['hydraulic_oil_remark'] }}</td>
+                                <td>{{ __("messages.hydraulic_oil") }}</td>
+                                <td>{{ $detail['hydraulic_oil'] == "Good" ? __("messages.good") : __("messages.bad") }}</td>
+                                <td>{{ $detail['hydraulic_oil_remark']  }}</td>
                             </tr>
                             <tr>
-                                <td>Brake Fluid</td>
-                                <td>{{ $detail['brake_fluid'] }}</td>
-                                <td>{{ $detail['brake_fluid_remark'] }}</td>
+                                <td>{{ __("messages.brake_fluid") }}</td>
+                                <td>{{ $detail['brake_fluid'] == "Good" ? __("messages.good") : __("messages.bad") }}</td>
+                                <td>{{ $detail['brake_fluid_remark']  }}</td>
                             </tr>
                             <tr>
-                                <td>Battery Electrolyte</td>
-                                <td>{{ $detail['battery_electrolyte'] }}</td>
-                                <td>{{ $detail['battery_electrolyte_remark'] }}</td>
+                                <td>{{ __("messages.battery_electrolyte") }}</td>
+                                <td>{{ $detail['battery_electrolyte'] == "Good" ? __("messages.good") : __("messages.bad") }}</td>
+                                <td>{{ $detail['battery_electrolyte_remark']  }}</td>
                             </tr>
                             <tr>
-                                <td>Fuel</td>
-                                <td>{{ $detail['fuel'] }}</td>
-                                <td>{{ $detail['fuel_remark'] }}</td>
+                                <td>{{ __("messages.fuel") }}</td>
+                                <td>{{ $detail['fuel'] == "Good" ? __("messages.good") : __("messages.bad") }}</td>
+                                <td>{{ $detail['fuel_remark']  }}</td>
                             </tr>
                             <tr>
-                                <td>Leaks</td>
-                                <td>{{ $detail['Leaks'] }}</td>
-                                <td>{{ $detail['Leaks_remark'] }}</td>
+                                <td>{{ __("messages.leaks") }}</td>
+                                <td>{{ $detail['Leaks'] == "Good" ? __("messages.good") : __("messages.bad") }}</td>
+                                <td>{{ $detail['Leaks_remark']  }}</td>
                             </tr>
                             <tr>
-                                <td>Mast Chains</td>
-                                <td>{{ $detail['mast_chains'] }}</td>
-                                <td>{{ $detail['mast_chains_remark'] }}</td>
+                                <td>{{ __("messages.mast_chains") }}</td>
+                                <td>{{ $detail['mast_chains'] == "Good" ? __("messages.good") : __("messages.bad") }}</td>
+                                <td>{{ $detail['mast_chains_remark']  }}</td>
                             </tr>
                             <tr>
-                                <td>Hydraulic Drive</td>
-                                <td>{{ $detail['hydraulic_drive'] }}</td>
-                                <td>{{ $detail['hydraulic_drive_remark'] }}</td>
+                                <td>{{ __("messages.hydraulic_drive") }}</td>
+                                <td>{{ $detail['hydraulic_drive'] == "Good" ? __("messages.good") : __("messages.bad") }}</td>
+                                <td>{{ $detail['hydraulic_drive_remark']  }}</td>
                             </tr>
                             <tr>
-                                <td>Hydraulic Hoses</td>
-                                <td>{{ $detail['hydraulic_hoses'] }}</td>
-                                <td>{{ $detail['hydraulic_hoses_remark'] }}</td>
+                                <td>{{ __("messages.hydraulic_hoses") }}</td>
+                                <td>{{ $detail['hydraulic_hoses'] == "Good" ? __("messages.good") : __("messages.bad") }}</td>
+                                <td>{{ $detail['hydraulic_hoses_remark']  }}</td>
                             </tr>
                             <tr>
-                                <td>Mirrors</td>
-                                <td>{{ $detail['mirrors'] }}</td>
-                                <td>{{ $detail['mirrors_remark'] }}</td>
+                                <td>{{ __("messages.mirrors") }}</td>
+                                <td>{{ $detail['mirrors'] == "Good" ? __("messages.good") : __("messages.bad") }}</td>
+                                <td>{{ $detail['mirrors_remark']  }}</td>
                             </tr>
                             <tr>
-                                <td>Pedals</td>
-                                <td>{{ $detail['pedals'] }}</td>
-                                <td>{{ $detail['pedals_remark'] }}</td>
+                                <td>{{ __("messages.pedals") }}</td>
+                                <td>{{ $detail['pedals'] == "Good" ? __("messages.good") : __("messages.bad") }}</td>
+                                <td>{{ $detail['pedals_remark']  }}</td>
                             </tr>
                             <tr>
-                                <td>Tires</td>
-                                <td>{{ $detail['tires'] }}</td>
-                                <td>{{ $detail['tires_remark'] }}</td>
+                                <td>{{ __("messages.tires") }}</td>
+                                <td>{{ $detail['tires'] == "Good" ? __("messages.good") : __("messages.bad") }}</td>
+                                <td>{{ $detail['tires_remark']  }}</td>
                             </tr>
-
+                            
                             <tr>
-                                <td>Forks</td>
-                                <td>{{ $detail['forks'] }}</td>
-                                <td>{{ $detail['forks_remark'] }}</td>
+                                <td>{{ __("messages.forks") }}</td>
+                                <td>{{ $detail['forks'] == "Good" ? __("messages.good") : __("messages.bad") }}</td>
+                                <td>{{ $detail['forks_remark']  }}</td>
                             </tr>
-
+                            
                             <tr>
-                                <td>Retro Horn</td>
-                                <td>{{ $detail['retro_horn'] }}</td>
-                                <td>{{ $detail['retro_horn_remark'] }}</td>
+                                <td>{{ __("messages.retro_horn") }}</td>
+                                <td>{{ $detail['retro_horn'] == "Good" ? __("messages.good") : __("messages.bad") }}</td>
+                                <td>{{ $detail['retro_horn_remark']  }}</td>
                             </tr>
-
+                            
                             <tr>
-                                <td>Flasher Beacon</td>
-                                <td>{{ $detail['flasher_beacon'] }}</td>
-                                <td>{{ $detail['flasher_beacon_remark'] }}</td>
+                                <td>{{ __("messages.flasher_beacon") }}</td>
+                                <td>{{ $detail['flasher_beacon'] == "Good" ? __("messages.good") : __("messages.bad") }}</td>
+                                <td>{{ $detail['flasher_beacon_remark']  }}</td>
                             </tr>
 
  
