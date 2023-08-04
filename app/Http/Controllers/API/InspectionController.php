@@ -69,7 +69,7 @@ class InspectionController extends Controller
             return $this->apiJsonResponse(200, "You can create an inspection", "", "");
             }
             $data = new stdClass();
-            $data->created_at = date('Y-m-d H:i:s',strtotime($inspection->created_at . ' -5 hours'));
+            $data->created_at = date('Y-m-d H:i:s',strtotime($inspection->created_at . ' -4 hours'));
             return $this->apiJsonResponse(200, "Success", $data, "");
         } catch (\Throwable $e) {
             return $this->apiJsonResponse(400, "Something went wrong", '', $e->getMessage());
