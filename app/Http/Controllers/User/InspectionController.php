@@ -70,12 +70,16 @@ class InspectionController extends Controller
     {
         foreach ($request->operators as $operator) {
             // $forklift = Forklift::where('operator_id',$operator)->with('warehouse','operator')->first();
+            // $forklift = Forklift::where(function ($query) use ($operator) {
+            //     $query->whereRaw("FIND_IN_SET('$operator', operator_id) = 0")
+            //         ->orWhereNull('operator_id');
+            // })
+            //     ->with('warehouse')
+            //     ->first();
             $forklift = Forklift::where(function ($query) use ($operator) {
-                $query->whereRaw("FIND_IN_SET('$operator', operator_id) = 0")
-                    ->orWhereNull('operator_id');
-            })
-                ->with('warehouse')
-                ->first();
+                $query->whereRaw("FIND_IN_SET('$operator', operator_id) > 0");
+            })->with('warehouse')->first();
+            // dd($forklift);
             $forkliftInspection = new ForkliftInspection;
             $forkliftInspection->operator_id = $operator;
             $forkliftInspection->forklift_id = $forklift->id;
