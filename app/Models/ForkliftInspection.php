@@ -16,7 +16,12 @@ class ForkliftInspection extends Model
 
     public function operator()
     {
-        return $this->belongsTo(User::class, 'operator_id');
+        $operatorIds = explode(',', $this->operator_id);
+
+        // Remove any empty or null values from the array
+        $operatorIds = array_filter($operatorIds);
+
+        return User::whereIn('id', $operatorIds)->get();
     }
 
 

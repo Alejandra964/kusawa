@@ -39,6 +39,8 @@ return [
     'Copy'=>'Copy',
     'logo'=>'Logo',
     'name'=>'Name',
+    'remarks'=>'Remarks',
+    'condition'=>'Condition',
     'email'=>'Email',
     'contact'=>'Contact',
     'address'=>'Address',
@@ -287,6 +289,7 @@ return [
     'seat_belt'=>'Seat belt',
     'checklist_configured'=>'Checklist configured',
     'inspection_configured'=>'Checklist configured',
+    'inspection_details'=>'Inspections Details',
     'checklist_registration'=>'Checklist Registration',
     'inspection_registration'=>'Checklist Registration',
 
@@ -379,6 +382,9 @@ return [
 
     'good_items' => 'Items with problems',
     'bad_items' => 'Items withh problems',
+    'bad' => 'Bad',
+    'good' => 'Good',
+
 
     'trends' => 'Trends',
     'number_of_events' => 'Number of events',

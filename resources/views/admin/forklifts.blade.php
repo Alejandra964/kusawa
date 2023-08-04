@@ -334,6 +334,11 @@
                             </div>
                         </div>
                         <div class="form-group">
+                            <label>{{ __("messages.date_of_issue") }}:</label>
+                            <input type="date" name="gas_issue" id="gas_issue_create" class="form-control form-control-solid"
+                                value="{{ old('gas_issue') }}" />
+                        </div>
+                        <div class="form-group">
                             <label>{{ __('messages.expiry') }}</label>
                             <input type="date" name="gas_expiry" readonly id="gas_expiry_create"
                                 class="form-control form-control-solid" />
@@ -358,16 +363,19 @@
                             </div>
                         </div>
                         <div class="form-group">
+                            <label>{{ __("messages.date_of_issue") }}:</label>
+                            <input type="date" name="ability_issue" id="ability_issue_create" class="form-control form-control-solid"
+                                value="{{ old('ability_issue') }}" />
+                        </div>
+                        <div class="form-group">
                             <label>{{ __('messages.expiry') }}</label> 
                             <input type="date" name="ability_expiry" readonly id="ability_expiry_create"
                                 class="form-control form-control-solid" />
                         </div>
-                        <div class="form-group row">
+                        {{-- <div class="form-group row">
                             <label
                                 class="col-xl-3 col-lg-3 col-form-label">{!! __('messages.equipment_certificate') !!}</label>
                             <div class="form-group row">
-                                {{-- <input class="form-control" type="file" style="height: auto;"
-                                    name="equipment_certificate"> --}}
                                 <label class="custom-file-upload"
                                     style="border: 1px solid #ccc; padding: 6px 12px; cursor: pointer;">
                                     <input class="form-control" type="file" name="equipment_certificate"
@@ -383,7 +391,7 @@
                             <label>{{ __('messages.expiry') }}</label>
                             <input type="date" name="equipment_expiry" readonly id="equipment_expiry_create"
                                 class="form-control form-control-solid" />
-                        </div>
+                        </div> --}}
                     </div>
 
                     <div class="card-footer">
@@ -526,6 +534,11 @@
 
                         </div>
                         <div class="form-group">
+                            <label>{{ __("messages.date_of_issue") }}:</label>
+                            <input type="date" name="gas_issue" id="gas_issue" class="form-control form-control-solid"
+                                value="{{ old('gas_issue') }}" />
+                        </div>
+                        <div class="form-group">
                             <label>{{ __('messages.expiry') }}:</label>
                             <input type="date" name="gas_expiry" id="gas_expiry" readonly
                                 class="form-control form-control-solid" />
@@ -545,14 +558,18 @@
 
                         </div>
                         <div class="form-group">
+                            <label>{{ __("messages.date_of_issue") }}:</label>
+                            <input type="date" name="ability_issue" id="ability_issue" class="form-control form-control-solid"
+                                value="{{ old('ability_issue') }}" />
+                        </div>
+                        <div class="form-group">
                             <label>{{ __('messages.expiry') }}:</label>
                             <input type="date" name="ability_expiry" id="ability_expiry" readonly
                                 class="form-control form-control-solid" />
                         </div>
-                        <div class="form-group row">
+                        {{-- <div class="form-group row">
                             <label
                                 class="col-xl-3 col-lg-3 col-form-label">{!! __('messages.equipment_certificate') !!}</label>
-                            {{-- <input class="form-control" type="file" name="equipment_certificate"> --}}
                             <label class="custom-file-upload"
                                 style="border: 1px solid #ccc; padding: 6px 12px; cursor: pointer;">
                                 <input class="form-control" type="file" name="equipment_certificate"
@@ -568,7 +585,7 @@
                             <label>{{ __('messages.expiry') }}:</label>
                             <input type="date" name="equipment_expiry" id="equipment_expiry" readonly
                                 class="form-control form-control-solid" />
-                        </div>
+                        </div> --}}
                     </div>
 
                     <div class="card-footer">
@@ -691,7 +708,14 @@
         // Add any additional configuration options for flatpickr as needed
     });
 
-    flatpickr('#equipment_expiry', {
+    flatpickr('#gas_issue', {
+        disableMobile: true, // Disable mobile input to prevent the native date picker from showing
+        allowInput: false, // Disable manual input
+        dateFormat: 'd/m/Y',
+
+        // Add any additional configuration options for flatpickr as needed
+    });
+    flatpickr('#gas_issue_create', {
         disableMobile: true, // Disable mobile input to prevent the native date picker from showing
         allowInput: false, // Disable manual input
         dateFormat: 'd/m/Y',
@@ -715,7 +739,15 @@
         // Add any additional configuration options for flatpickr as needed
     });
 
-    flatpickr('#equipment_expiry_create', {
+    flatpickr('#ability_issue_create', {
+        disableMobile: true, // Disable mobile input to prevent the native date picker from showing
+        allowInput: false, // Disable manual input
+        dateFormat: 'd/m/Y',
+
+        // Add any additional configuration options for flatpickr as needed
+    });
+
+    flatpickr('#ability_issue', {
         disableMobile: true, // Disable mobile input to prevent the native date picker from showing
         allowInput: false, // Disable manual input
         dateFormat: 'd/m/Y',
@@ -1088,9 +1120,15 @@
                     console.log(time);
 
                 }
-                if (data.forklift.equipment_certificate_expiry != null) {
-                    let time = data.forklift.equipment_certificate_expiry.split(' ')[0]
-                    $("#equipment_expiry").val(time)
+                if (data.forklift.gas_certificate_renew != null) {
+                    let time = data.forklift.gas_certificate_renew.split(' ')[0]
+                    $("#gas_issue").val(time)
+                    console.log(time);
+
+                }
+                if (data.forklift.ability_certificate_renew != null) {
+                    let time = data.forklift.ability_certificate_renew.split(' ')[0]
+                    $("#ability_issue").val(time)
                     console.log(time);
 
                 }
@@ -1359,30 +1397,6 @@
                     return "Not Found"
                 }
 
-            }, {
-
-                data: 'equipment_certificate',
-                title: '{!! __('messages.equipment_certificate') !!}',
-                render: function(data, type, row) {
-                    if (data != null) {
-                        let url = "{{ asset('assets/media/forklift-document-images') }}" +
-                            "/" +
-                            data;
-                        let html = "<a class='btn btn-primary' href='" + url +
-                            "' download target='_blank'>{{ __('messages.download') }}</a>"
-                        
-                        if (row.equipment_certificate_renew != null) {
-                            let date = row.equipment_certificate_renew.split(' ')[0]
-                            html += "<br><br>{{ __('messages.issue') }}: " + date.split('-')[2] + "/" + date.split('-')[1] + "/" + date.split('-')[0];;
-                        }
-                        if (row.equipment_certificate_expiry != null) {
-                            let date = row.equipment_certificate_expiry.split(' ')[0];
-                            html += "<br><br>{{ __('messages.expiry') }}: " + date.split('-')[2] + "/" + date.split('-')[1] + "/" + date.split('-')[0];
-                        }
-                        return html
-                    }
-                    return "Not Found"
-                }
             }, {
                 data: "id",
                 title: '{{ __('messages.action') }}',

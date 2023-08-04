@@ -39,6 +39,8 @@ return [
     'Copy'=>'Copiar',
     'logo'=>'Logo',
     'name'=>'Registro',
+    'remarks'=>'Observaciones',
+    'condition'=>'Condición',
     'email'=>'Correo&nbsp;Electrónico',
     'contact'=>'Contacto',
     'address'=>'Dirección',
@@ -273,6 +275,7 @@ return [
     'seat_belt'=>'Cinturón de seguridad',
     'checklist_configured'=>'Lista de verificación configurada',
     'inspection_configured'=>'Inspección Diaria Configurada',
+    'inspection_details'=>'Detalles de inspección',
     'checklist_registration'=>'Registro de lista de verificación',
     'inspection_registration'=>'Registro de Inspección Diaria',
 
@@ -380,7 +383,8 @@ return [
 
     'good_items' => 'Items sin problemas',
     'bad_items' => 'Items con problemas',
-
+    'bad' => 'Malo',
+    'good' => 'Bueno',
     
     'trends' => 'Tendencia',
     'number_of_events' => 'Número de eventos',

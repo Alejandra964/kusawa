@@ -103,23 +103,23 @@ class ForkliftController extends Controller
             $image = time() . '' . rand(10, 10000) . '.' . $request->file('gas_certificate')->getClientOriginalExtension();
             $request->gas_certificate->move(public_path('assets/media/forklift-document-images'), $image);
             $forklift->gas_certificate = $image;
-            $forklift->gas_certificate_renew = Carbon::now();
+            $forklift->gas_certificate_renew = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->gas_issue)));
             $forklift->gas_certificate_expiry = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->gas_expiry)));
         }
         if ($request->file('ability_certificate')) {
             $image = time() . '' . rand(10, 10000) . '.' . $request->file('ability_certificate')->getClientOriginalExtension();
             $request->ability_certificate->move(public_path('assets/media/forklift-document-images'), $image);
             $forklift->ability_certificate = $image;
-            $forklift->ability_certificate_renew = Carbon::now();
+            $forklift->ability_certificate_renew = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->ability_issue)));
             $forklift->ability_certificate_expiry = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->ability_expiry)));
         }
-        if ($request->file('equipment_certificate')) {
-            $image = time() . '' . rand(10, 10000) . '.' . $request->file('equipment_certificate')->getClientOriginalExtension();
-            $request->equipment_certificate->move(public_path('assets/media/forklift-document-images'), $image);
-            $forklift->equipment_certificate = $image;
-            $forklift->equipment_certificate_renew = Carbon::now();
-            $forklift->equipment_certificate_expiry = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->equipment_expiry)));       
-        }
+        // if ($request->file('equipment_certificate')) {
+        //     $image = time() . '' . rand(10, 10000) . '.' . $request->file('equipment_certificate')->getClientOriginalExtension();
+        //     $request->equipment_certificate->move(public_path('assets/media/forklift-document-images'), $image);
+        //     $forklift->equipment_certificate = $image;
+        //     $forklift->equipment_certificate_renew = Carbon::now();
+        //     $forklift->equipment_certificate_expiry = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->equipment_expiry)));       
+        // }
         if ($forklift->save()) {
             return redirect()->back()->with('success', 'Forklift added successfully.');
         }
@@ -185,6 +185,7 @@ class ForkliftController extends Controller
 
     public function update(Request $request)
     {
+        // dd($request->all());
         $forklift = Forklift::find($request->hidden_id);
 
         // $oldOperator = User::find($forklift->operator_id);
@@ -248,15 +249,11 @@ class ForkliftController extends Controller
 
         // dd($request->all());
 
-        if ($forklift->gas_certificate_expiry < $request->gas_expiry) {
-            $forklift->gas_certificate_renew = Carbon::now();
-        }
-        if ($forklift->ability_certificate_expiry < $request->ability_expiry) {
-            $forklift->ability_certificate_renew = Carbon::now();
-        }
-        if ($forklift->equipment_certificate_expiry < $request->equipment_expiry) {
-            $forklift->equipment_certificate_renew = Carbon::now();
-        }
+        $forklift->ability_certificate_renew = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->ability_issue)));
+        $forklift->gas_certificate_renew = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->gas_issue)));
+        // if ($forklift->equipment_certificate_expiry < $request->equipment_expiry) {
+        //     $forklift->equipment_certificate_renew = Carbon::now();
+        // }
         // $forklift->gas_certificate_expiry = $request->gas_expiry;
         // $forklift->ability_certificate_expiry = $request->ability_expiry;
         // $forklift->equipment_certificate_expiry = $request->equipment_expiry;
@@ -267,10 +264,6 @@ class ForkliftController extends Controller
         if($request->ability_expiry != null){
             $forklift->ability_certificate_expiry = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->ability_expiry)));
         }
-        if($request->equipment_expiry != null){
-            $forklift->equipment_certificate_expiry = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->equipment_expiry)));
-        }
-       
 
         if ($request->file('gas_certificate')) {
             $image = time() . '' . rand(10, 10000) . '.' . $request->file('gas_certificate')->getClientOriginalExtension();
@@ -282,11 +275,11 @@ class ForkliftController extends Controller
             $request->ability_certificate->move(public_path('assets/media/forklift-document-images'), $image);
             $forklift->ability_certificate = $image;
         }
-        if ($request->file('equipment_certificate')) {
-            $image = time() . '' . rand(10, 10000) . '.' . $request->file('equipment_certificate')->getClientOriginalExtension();
-            $request->equipment_certificate->move(public_path('assets/media/forklift-document-images'), $image);
-            $forklift->equipment_certificate = $image;
-        }
+        // if ($request->file('equipment_certificate')) {
+        //     $image = time() . '' . rand(10, 10000) . '.' . $request->file('equipment_certificate')->getClientOriginalExtension();
+        //     $request->equipment_certificate->move(public_path('assets/media/forklift-document-images'), $image);
+        //     $forklift->equipment_certificate = $image;
+        // }
 
         // dd($forklift);
         if ($forklift->save()) {

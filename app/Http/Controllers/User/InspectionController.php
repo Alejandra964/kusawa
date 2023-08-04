@@ -116,7 +116,6 @@ class InspectionController extends Controller
         }
         return false;
     }
-
     public function messageToOperator($fcm_token)
     {
         //dd(env('FIREBASE_SERVER_API_KEY')); 
