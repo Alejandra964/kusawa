@@ -70,7 +70,7 @@ class DashboardService
         return response()->json(['idle_time' => $idle_time]);
     }
 
-    public function alarms()
+    public function alarms($device_ids)
     {
         $sessionId = session('cookie');
         $current_date = date('Y-m-d');
@@ -79,13 +79,13 @@ class DashboardService
         $device = static::curl('/api/devices?all=true', 'GET', $sessionId, '', array());
         // dd($device);
         $device = json_decode($device->response);
-        $device_ids = '';
-        foreach ($device as $key => $value) {
-            $device_ids .= 'deviceId=' . $value->id;
-            if ($key < (count($device) - 1)) {
-                $device_ids .= "&";
-            }
-        }
+        // $device_ids = '';
+        // foreach ($device as $key => $value) {
+        //     $device_ids .= 'deviceId=' . $value->id;
+        //     if ($key < (count($device) - 1)) {
+        //         $device_ids .= "&";
+        //     }
+        // }
         $data = $device_ids . '&from=' . $from . '&to=' . $to;
         $events = static::curl('/api/reports/events?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
         $events = json_decode($events->response);
