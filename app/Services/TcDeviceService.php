@@ -331,10 +331,10 @@ class TcDeviceService
             if ($event->type == 'deviceMoving') {
                 $data[$i]['transmission']++;
             }
-            if ($event->type == 'deviceStopped') {
+            if ($event->type == 'hardBraking') {
                 $data[$i]['braking']++;
             }
-            if ($event->type == 'ignitionOff') {
+            if ($event->type == 'hardAcceleration') {
                 $data[$i]['acceleration']++;
             }
             if ($event->type == 'deviceUnknown') {
@@ -388,10 +388,10 @@ class TcDeviceService
             if ($event->type == 'deviceMoving') {
                 $data['transmission'][] = $event;
             }
-            if ($event->type == 'deviceStopped') {
+            if ($event->type == 'hardBraking') {
                 $data['braking'][] = $event;
             }
-            if ($event->type == 'ignitionOff') {
+            if ($event->type == 'hardAcceleration') {
                 $data['acceleration'][] = $event;
             }
             if ($event->type == 'deviceUnknown') {

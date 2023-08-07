@@ -1328,7 +1328,7 @@ $("#dashboard_menu").addClass("menu-item-active");
         }
 
         getAlarms();
-        // setInterval(getAlarms, 5000);
+        setInterval(getAlarms, 5000);
 
         function getAlarms() {
             $.ajax({

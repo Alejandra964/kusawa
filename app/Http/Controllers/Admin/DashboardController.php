@@ -86,7 +86,14 @@ class DashboardController extends Controller
 
     public function alarms(Request $request)
     {
-        return $this->DashboardService->alarms();
+        $forklifts = Forklift::where('id','>',0)->with('device')->get();
+        $devices = '';
+        foreach($forklifts as $value){
+            if($value->device != null){
+                $devices .= 'deviceId=' . $value->device->tc_device_id . "&";
+            }
+        }
+        return $this->DashboardService->alarms($devices);
        
     }
 
