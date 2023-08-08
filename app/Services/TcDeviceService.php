@@ -268,7 +268,7 @@ class TcDeviceService
             if ($event->type == 'alarm' && $event->attributes->alarm == "impact") {
                 $data[$i]['impacts']++;
             }
-            if ($event->type == 'alarm' && $event->attributes->alarm == "transmission") {
+            if ($event->type == 'alarm' && $event->attributes->alarm == "Transmission") {
                 $data[$i]['transmission']++;
             }
             if ($event->type == 'alarm' && $event->attributes->alarm == "oil") {
@@ -325,10 +325,10 @@ class TcDeviceService
                 $data[$i]['acceleration'] = 0;
                 $data[$i]['impacts'] = 0;
             }
-            if ($event->type == 'ignitionOn') {
+            if ($event->type == 'alarm' && $event->attributes->alarm == "Temperature") {
                 $data[$i]['temperature']++;
             }
-            if ($event->type == 'deviceMoving') {
+            if ($event->type == 'alarm' && $event->attributes->alarm == "Transmission") {
                 $data[$i]['transmission']++;
             }
             if ($event->type == 'hardBraking') {
@@ -337,7 +337,7 @@ class TcDeviceService
             if ($event->type == 'hardAcceleration') {
                 $data[$i]['acceleration']++;
             }
-            if ($event->type == 'deviceUnknown') {
+            if ($event->type == 'alarm' && $event->attributes->alarm == "Impact") {
                 $data[$i]['impacts']++;
             }
             if ($key > 0 && !in_array($event->deviceId, $device_array)) {
@@ -382,10 +382,10 @@ class TcDeviceService
         $data['acceleration'] = [];
         $data['impacts'] = [];
         foreach ($events as $key => $event) {
-            if ($event->type == 'ignitionOn') {
+            if ($event->type == 'alarm' && $event->attributes->alarm == "Temperature") {
                 $data['temperature'][] = $event;
             }
-            if ($event->type == 'deviceMoving') {
+            if ($event->type == 'alarm' && $event->attributes->alarm == "Transmission") {
                 $data['transmission'][] = $event;
             }
             if ($event->type == 'hardBraking') {
@@ -394,7 +394,7 @@ class TcDeviceService
             if ($event->type == 'hardAcceleration') {
                 $data['acceleration'][] = $event;
             }
-            if ($event->type == 'deviceUnknown') {
+            if ($event->type == 'alarm' && $event->attributes->alarm == "Impact") {
                 $data['impacts'][] = $event;
             }
         }
