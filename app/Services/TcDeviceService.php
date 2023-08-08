@@ -231,6 +231,12 @@ class TcDeviceService
             //     array_push($device_array, $event->deviceId);
             // }
         }
+        foreach($data['alarms'] as &$value){
+            $value->eventTime  = date('d-m-Y H:i:s',strtotime($value->eventTime . " -4 hours"));
+        }
+        foreach($data['activities'] as &$value){
+            $value->eventTime  = date('d-m-Y H:i:s',strtotime($value->eventTime . " -4 hours"));
+        }
         // dd($data);
         return $data;
     }
