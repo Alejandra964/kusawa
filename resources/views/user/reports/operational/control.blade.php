@@ -1584,7 +1584,7 @@
                     var formattedDate = (new Date(alarms[i].eventTime)).toISOString().replace(/T|Z/g, ' ')
                         .trim();
 
-                    addTableRow([formattedDate, alarms[i].attributes.alarm])
+                    addTableRow([alarms[i].eventTime, alarms[i].attributes.alarm])
                 }
             }
 
@@ -1606,7 +1606,7 @@
                     var formattedDate = (new Date(activities[i].eventTime)).toISOString().replace(/T|Z/g, ' ')
                         .trim();
 
-                    addTableRow([formattedDate, activities[i].type])
+                    addTableRow([alarms[i].eventTime, activities[i].type])
                 }
             }
 
