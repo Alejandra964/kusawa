@@ -1628,6 +1628,57 @@
     }
 
 
+    setInterval(() => {
+        let device = $("#tc_device_id").val()
+        if (device != 0) {
+            $.ajax({
+                url: "{{ url('/device/position') }}" + "/" + device,
+                method: "GET",
+                success: function(data) {
+                    data = data[0]
+
+                    let serverTime = new Date(data.serverTime);
+
+                    let last_time =
+                        `${serverTime.getDate()}-${serverTime.getMonth()+1}-${serverTime.getFullYear()} ${serverTime.getHours()}:${serverTime.getMinutes()}:${serverTime.getSeconds()}`;
+                    let speed = (data.speed * 1.852).toFixed(2)
+
+
+                    if (typeof data.attributes.motion !== "undefined" && data
+                        .attributes.motion ==
+                        true) {
+                        $("#fork_state").html('{{ __('messages.machine_in_motion') }}');
+                    } else if (typeof data.attributes.motion !== "undefined" && data
+                        .attributes
+                        .motion == false) {
+                        $("#fork_state").html('{{ __('messages.machine_stop') }}');
+                    } else {
+                        $("#fork_state").html('{{ __('messages.machine_stop') }}');
+                    }
+
+
+                    if (typeof data.attributes.ignition !== "undefined" && data
+                        .attributes.ignition ==
+                        true) {
+                        $("#contact").html('{{ __('messages.on') }}');
+                    } else if (typeof data.attributes.ignition !== "undefined" && data
+                        .attributes
+                        .ignition == false) {
+                        $("#contact").html('{{ __('messages.off') }}');
+                    } else {
+                        $("#contact").html('{{ __('messages.off') }}');
+                    }
+
+                    $("#fork_last_time").html(last_time)
+                    $("#fork_speed").html(speed + "  kph");
+
+                }
+
+            })
+
+        }
+    }, 5000);
+
     var selected = null
     $(".forklifts").on('click', function() {
         $(".forklifts").css("background-color", "");
@@ -1674,6 +1725,8 @@
         }
         if (data.forklift.device != null) {
             $("#tc_device_id").val(data.forklift.device.tc_device_id)
+        } else {
+            $("#tc_device_id").val(0)
         }
         if (data.forklift.warehouse != null) {
             address = data.forklift.warehouse.name

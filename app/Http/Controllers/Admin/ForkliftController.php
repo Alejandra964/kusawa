@@ -149,6 +149,11 @@ class ForkliftController extends Controller
         return $data;
     }
 
+    public function getPosiiton($id){
+        $position = $this->TcDeviceService->devicePosition( "deviceId=" . $id);
+        return $position;
+    }
+
     public function changeStatus($id)
     {
         $forklift = Forklift::find($id);

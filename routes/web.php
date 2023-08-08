@@ -110,6 +110,7 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::get('/get/company/operators/{id}', [AdminCompaniesController::class, 'companyOperators']);
   Route::put('/forklift-status/{id}', [AdminForkliftsController::class, 'changeStatus']);
   Route::get('/forklifts/positions', [AdminForkliftsController::class, 'positions']);
+  Route::get('/device/position/{id}', [AdminForkliftsController::class, 'getPosiiton']);
   // Route::get('/checklist/disable/{forklift}', [UserInspectionController::class, 'disableChecklist']);
   Route::post('/update/forklift/status', [AdminForkliftsController::class, 'changeAvailability']);
 
@@ -238,6 +239,7 @@ Route::group(['middleware' => ['userauth']], function () {
   Route::get('/forklift/delete/{id}', [UserForkliftsController::class, 'delete']);
   Route::put('/forklift-status/{id}', [UserForkliftsController::class, 'changeStatus']);
   Route::get('/forklifts/positions', [UserForkliftsController::class, 'positions']);
+  Route::get('/device/position/{id}', [UserForkliftsController::class, 'getPosiiton']);
 
   Route::get('/inspections', [UserInspectionController::class, 'index']);
   Route::get('/inspection/details/{id}', [UserInspectionController::class, 'details']);
