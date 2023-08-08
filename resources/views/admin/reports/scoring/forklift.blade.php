@@ -461,7 +461,7 @@
                                                     </g>
                                                 </svg>
 
-                                                <span>{{ __('messages.general_maintenance') }} </span>
+                                                <span>{{ __('messages.proper_maintenance') }} </span>
                                             </div>
                                         </th>
                                         <th class="th-lg" scope="col">
@@ -491,7 +491,7 @@
                                                     </g>
                                                 </svg>
 
-                                                <span>{{ __('messages.proper_maintenance') }} </span>
+                                                <span>{{ __('messages.total_corrective') }} </span>
                                             </div>
                                         </th>
                                         <th class="th-lg" scope="col">

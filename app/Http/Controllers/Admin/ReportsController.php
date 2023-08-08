@@ -46,15 +46,15 @@ class ReportsController extends Controller
                         $object = new stdClass();
                         $object->forklift = $value;
                         $object->position = $val;
-                        if (strtotime($val->serverTime) <= strtotime('-1 hour')) {
-                            $object->position->status = "in_active";
-                        } elseif ($val->attributes->motion == 1) {
+                       if ($val->attributes->motion == 1 && (strtotime($val->serverTime) >= strtotime('-1 hour'))) {
                             $object->position->status = "moving";
                         } else if (isset($val->attributes->ignition) && $val->attributes->ignition == 1 && $val->attributes->motion == 0  && (strtotime($val->serverTime) >= strtotime('-1 hour'))) {
                             $object->position->status = "idle";
                         } else if ((!isset($val->attributes->motion) || (isset($val->attributes->motion) && $val->attributes->motion == 0)) && (!isset($val->attributes->ignition) || (isset($val->attributes->ignition) && $val->attributes->ignition == 0)) && (strtotime($val->serverTime) >= strtotime('-1 hour'))) {
                             $object->position->status = "stopped";
-                        }
+                        } elseif (strtotime($val->serverTime) <= strtotime('-1 hour')) {
+                            $object->position->status = "in_active";
+                        } 
                         array_push($device_array, $object->position->deviceId);
                         array_push($response, $object);
                         break;
