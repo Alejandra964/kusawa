@@ -1195,7 +1195,7 @@
                                                     {{ __('messages.off') }}
                                                 @endif
                                             </td>
-                                            <td>{{ isset($value->braking) ? $value->braking : 0 }}</td>
+                                            <td>{{ isset($value->impact) ? $value->impact : 0 }}</td>
                                             <td>{{ isset($value->braking) ? $value->braking : 0 }}</td>
                                             <td>{{ isset($value->accelerations) ? $value->accelerations : 0 }}</td>
                                             <td>{{ isset($value->impacts) ? $value->impacts : 0 }}</td>
