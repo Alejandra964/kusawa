@@ -113,6 +113,7 @@ class DashboardService
                 $data['impacts']++;
             }
         }
+        // dd($data);
         return $data;
     }
 
