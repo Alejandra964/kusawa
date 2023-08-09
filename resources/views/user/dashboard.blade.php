@@ -1079,7 +1079,12 @@
                 method: "GET",
                 dataType: "json",
                 success: function(data) {
-                   
+                    $("#temperature").html(data.temperature)
+                    $("#oil").html(data.oil)
+                    $("#acceleration").html(data.acceleration)
+                    $("#braking").html(data.braking)
+                    $("#impacts").html(data.impacts)
+                    $("#transmission").html(data.transmission)
                 }
             });
         }

@@ -1337,12 +1337,12 @@ $("#dashboard_menu").addClass("menu-item-active");
                 dataType: "json",
                 success: function(data) {
                     console.log(data);
-                    // $("#temperature").html(data.temperature)
-                    // $("#oil").html(data.oil)
-                    // $("#acceleration").html(data.acceleration)
-                    // $("#braking").html(data.braking)
-                    // $("#impacts").html(data.impacts)
-                    // $("#transmission").html(data.transmission)
+                    $("#temperature").html(data.temperature)
+                    $("#oil").html(data.oil)
+                    $("#acceleration").html(data.acceleration)
+                    $("#braking").html(data.braking)
+                    $("#impacts").html(data.impacts)
+                    $("#transmission").html(data.transmission)
                 }
             });
         }
