@@ -255,8 +255,7 @@
                                 </div>
                             </div>
                         </div>
-
-                    </div>
+                        </div>
                     <div class="col-md-4">
                         <div class="card p-5" style="margin-top: 50px;">
                             <div class="row">
@@ -737,6 +736,8 @@
                 }
 
 
+                console.log(labels);
+                console.log(values);
                 // Get the canvas element
                 var ctx = document.getElementById('ignitionOffChart').getContext('2d');
 
@@ -858,6 +859,23 @@
         });
 
     }
+
+    getAlarms();
+        // setInterval(getAlarms, 5000);
+
+        function getAlarms() {
+            $.ajax({
+                url: "{{ url('/devices/alarms') }}",
+                method: "GET",
+                dataType: "json",
+                success: function(data) {
+                  
+                    $("#acceleration").html(data.acceleration)
+                    $("#braking").html(data.braking)
+                    $("#impacts").html(data.impacts)
+                }
+            });
+        }
 </script>
 
 @include('user.include.footer')

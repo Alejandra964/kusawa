@@ -85,7 +85,7 @@ class DashboardController extends Controller
         $status['no_data'] += $data['no_data'];
         $status['idle'] = $data['idle'];
         $status['moving'] = $data['moving'];
-        $status['shutdown'] = $data['shutdown'];
+        $status['shutdown'] = $data['shutdown'] + $data['moving_engine_off'];
 
         // dd($status);
         return $status;

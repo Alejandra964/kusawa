@@ -831,5 +831,22 @@
             }
         });
     }
+
+    getAlarms();
+        // setInterval(getAlarms, 5000);
+
+        function getAlarms() {
+            $.ajax({
+                url: "{{ url('admin/devices/alarms') }}",
+                method: "GET",
+                dataType: "json",
+                success: function(data) {
+                  
+                    $("#acceleration").html(data.acceleration)
+                    $("#braking").html(data.braking)
+                    $("#impacts").html(data.impacts)
+                }
+            });
+        }
 </script>
 @include('admin.includes.footer')
