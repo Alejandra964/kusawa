@@ -140,7 +140,7 @@ class StatsController extends Controller
         $status['no_data'] += $data['no_data'];
         $status['idle'] = $data['idle'];
         $status['moving'] = $data['moving'];
-        $status['shutdown'] = $data['shutdown'];
+        $status['shutdown'] = $data['shutdown'] + $data['moving_engine_off'];
 
         // dd($status);
         return $status;
@@ -149,10 +149,10 @@ class StatsController extends Controller
 
     public function ignition(Request $request)
     {
-        $forklift = Forklift::where('status', '!=', "Maintenance")->where('status', '!=', "Transit")->with('device')->get();
+        $forklift = Forklift::where('status', '!=', "Maintenance")->with('device')->get();
         // $transit = Forklift::where('status', "Transit")->count();
         $maintenance = Forklift::where('status', "Maintenance")->with('device')->get();
-        $transit = Forklift::where('status', "Transit")->with('device')->count();
+        // $transit = Forklift::where('status', "Transit")->with('device')->count();
         $device_ids = [];
         $maintenance_device_ids = [];
         foreach ($maintenance as $key => $value) {
@@ -168,12 +168,12 @@ class StatsController extends Controller
         $data = $this->TcDeviceService->deviceStatus($device_ids);
         $data2 = $this->TcDeviceService->deviceStatus($maintenance_device_ids);
 
-        $response[0]['moving'] = $data['moving'];
+        $response[0]['moving'] =  $data['moving'];
         $response[0]['idle'] = $data['idle'];
         $response[0]['maintenance_on'] = $data2['idle'] + $data2['moving'];
-        $response[1]['stopped'] = $data['stopped'];
-        $response[1]['maintenance_off'] = $data2['stopped'] + $transit;
-        $response[1]['moving_off'] = $transit;
+        $response[1]['stopped'] = $data['shutdown'];
+        $response[1]['maintenance_off'] = $data2['shutdown'];
+        $response[1]['moving_off'] = $data['moving_engine_off'] + $data2['moving_engine_off'];
         // dd($data);
         return $response;
     }

@@ -420,6 +420,7 @@ class TcDeviceService
         $count['idle'] = 0;
         $count['shutdown'] = 0;
         $count['no_data'] = 0;
+        $count['moving_engine_off'] = 0;
         $count['stopped'] = 0;
         foreach ($position_response as $key => $value) {
             foreach($devices as $device){
@@ -432,11 +433,11 @@ class TcDeviceService
                     } else {
                         if ($value->attributes->motion == 1 && isset($value->attributes->ignition) && $value->attributes->ignition == 1) {
                             $count['moving']++;
-                        }
-                        if (isset($value->attributes->ignition) && $value->attributes->ignition == 1 && $value->attributes->motion == 0 ) {
+                        }else if (isset($value->attributes->ignition) && $value->attributes->ignition == 0 && $value->attributes->motion == 1 ) {
+                            $count['moving_engine_off']++;
+                        }elseif (isset($value->attributes->ignition) && $value->attributes->ignition == 1 && $value->attributes->motion == 0 ) {
                             $count['idle']++;
-                        }
-                        else {
+                        }else {
                             $count['shutdown']++;
                         }
                         if ((!isset($value->attributes->motion) || (isset($value->attributes->motion) && $value->attributes->motion == 0)) && (!isset($value->attributes->ignition) || (isset($value->attributes->ignition) && $value->attributes->ignition == 0))) {
