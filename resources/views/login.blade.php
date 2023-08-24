@@ -9,7 +9,7 @@
     <!-- End Google Tag Manager -->
     <meta charset="utf-8" />
     <title>{{ __('messages.page_title') }}</title>
-    <meta name="description" content="Login page example" />
+    <meta name="description" content="Geoliftect Login" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
     <link rel="canonical" href="https://keenthemes.com/metronic" />
     <meta name="csrf-token" content="{{ csrf_token() }}">
