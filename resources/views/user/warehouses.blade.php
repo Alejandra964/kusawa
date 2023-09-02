@@ -48,7 +48,7 @@
                             <a class="nav-link " href="{{ url('/shifts') }}" role="button" aria-haspopup="true">
                                 Shifts
                             </a>
-                            <span class="mx-2 text-muted"></span>
+                            {{-- <span class="mx-2 text-muted"></span> --}}
 
                         </li>
                         <li class="nav-item ">
