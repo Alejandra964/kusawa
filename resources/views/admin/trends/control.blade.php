@@ -130,7 +130,7 @@
                         <div class="p-1 col-md-4">
                             <div class="card p-2" style="background-color: rgba(249, 201, 91, 0.2);">
 
-                                <h4 class="fs-4 bold-20">{{ __('messages.distribution_by_engine') }}</h4>
+                                <h4 class="fs-4 bold-20">{{ __('messages.excessive_acceleration') }}</h4>
 
                                 <div class="py-10 text-center">
                                     <canvas id="acceleration-chart" height="280"></canvas>

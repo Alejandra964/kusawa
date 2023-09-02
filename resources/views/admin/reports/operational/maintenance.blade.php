@@ -108,7 +108,7 @@
                         <div class="dropdown-menu">
                             <a class="dropdown-item " href="{{ url('admin/operational/control') }}">
                                 {{ __('messages.control') }}</a>
-                            <a class="dropdown-item active" href="{{ url('admin/operational/maintainence') }}">
+                            <a class="dropdown-item active" href="{{ url('admin/operational/maintenance') }}">
                                 {{ __('messages.maintainance') }}</a>
 
                             <a class="dropdown-item"
@@ -168,8 +168,8 @@
                         </li>
                     @else
                         <li class="page-item">
-                            <a class="page-link" href="{{ $forklift->previousPageUrl() }}" rel="prev"
-                                aria-label="@lang('pagination.previous')">&lsaquo;</a>
+                            <a class="page-link" href="{{ $forklift->previousPageUrl() . "&from=$from&to=$to" }}"
+                                rel="prev" aria-label="@lang('pagination.previous')">&lsaquo;</a>
                         </li>
                     @endif
 
@@ -180,15 +180,15 @@
                                     class="page-link">{{ $page }}</span></li>
                         @else
                             <li class="page-item"><a class="page-link"
-                                    href="{{ $url }}">{{ $page }}</a></li>
+                                    href="{{ $url . "&from=$from&to=$to" }}">{{ $page }}</a></li>
                         @endif
                     @endforeach
 
                     {{-- Next Page Link --}}
                     @if ($forklift->hasMorePages())
                         <li class="page-item">
-                            <a class="page-link" href="{{ $forklift->nextPageUrl() }}" rel="next"
-                                aria-label="@lang('pagination.next')">&rsaquo;</a>
+                            <a class="page-link" href="{{ $forklift->nextPageUrl() . "&from=$from&to=$to" }}"
+                                rel="next" aria-label="@lang('pagination.next')">&rsaquo;</a>
                         </li>
                     @else
                         <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.next')">
@@ -214,6 +214,29 @@
     <!--begin::Content container-->
     <div id="kt_app_content_container" class="app-container  mx-5 ">
 
+        <div class="row mb-2">
+            <div class="col-md-4">
+            </div>
+            <div class="col-md-8">
+                <form action="{{ url('admin/operational/maintenance') }}" method="GET">
+                    <div class="row">
+                        @csrf
+                        <label class="col-md-1" style="    margin-top: 10px;" for="">From:</label>
+                        <input class="col-md-4 form-control " name="from" type="date"
+                            value="{{ $from }}">
+                        {{-- </div> 
+                    <div class="row"> --}}
+                        <label class="col-md-1" style="    margin-top: 10px;" for="">To:</label>
+                        <input class="col-md-4 form-control" name="to" value="{{ $to }}"
+                            type="date">
+                        <div class="col-md-1">
+                            <button type="submit" class="btn btn-sm btn-primary">Search</button>
+                        </div>
+
+                    </div>
+                </form>
+            </div>
+        </div>
         {{-- <div class="container-fluid"> --}}
         <div class="row" id="table-responsive">
             <div class="col-lg-4 mb-5">
@@ -254,14 +277,19 @@
                                             scope="col">{{ __('messages.yesterday') }}</th>
                                         <th class="info-table-header  cursor-pointer" time="Week" scope="col">
                                             {{ __('messages.week') }}</th>
-                                        <th class="info-table-header  cursor-pointer" time="Month" scope="col">
-                                            {{ __('messages.month') }}</th>
+                                        <th class="info-table-header  cursor-pointer" time="Custom" scope="col">
+                                            {{ __('messages.custom') }}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr>
-                                        <td colspan="4" width="40%" class="text-center" id="date_report">
-                                            {{ date('Y-m-d') }}</td>
+                                        <td colspan="5" width="40%" class="text-center" id="date_report">
+                                            @if ($from != date('Y-m-d'))
+                                                {{ $from . ' - ' . $to }}
+                                            @else
+                                                {{ date('Y-m-d') }}
+                                            @endif
+                                        </td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -325,15 +353,20 @@
                                 <p class="fw-600">{{ __('messages.register_maintenance') }}</p>
                                 <div class="row">
 
-                                    <div class="col-lg-6 three-tabs spanflx p-0 ">
-                                        <p class="fw-600">{{ __('messages.no_corrective_maintenance') }}</p>
+                                    <div class="col-lg-4 three-tabs spanflx p-0 ">
+                                        <p class="fw-600">{{ __('messages.no_general_maintenance') }}</p>
                                         <span class="text-muted justify-content-center">
-                                            <span id="corective_maintenance"> 0</span></span>
+                                            <span id="general_maintenance"> 0</span></span>
                                     </div>
-                                    <div class="col-lg-6 three-tabs spanflx p-0 ">
+                                    <div class="col-lg-4 three-tabs spanflx p-0 ">
                                         <p class="fw-600">{{ __('messages.no_preventive_maintenance') }}</p>
                                         <span class="text-muted justify-content-center">
                                             <span id="preventive_maintenance"> 0</span></span>
+                                    </div>
+                                    <div class="col-lg-4 three-tabs spanflx p-0 ">
+                                        <p class="fw-600">{{ __('messages.no_preventive_maintenance') }}</p>
+                                        <span class="text-muted justify-content-center">
+                                            <span id="corrective_maintenance"> 0</span></span>
                                     </div>
                                     <div class="col-lg-12 three-tabs spanflx p-0 ">
                                         <p class="fw-600">{{ __('messages.odometer') }}</p>
@@ -554,7 +587,7 @@
                                                     </g>
                                                 </svg>
 
-                                                <span>{{ __('messages.hr_prev_main') }}</span>
+                                                <span>{{ __('messages.accumulated_hours_preventive') }}</span>
                                             </div>
                                         </th>
                                         <th class="th-lg" scope="col">
@@ -580,12 +613,12 @@
                                                     </mask>
                                                     <g mask="url(#mask0_24_129)">
                                                         <path
-                                                            d="M2.66593 22.986C1.97184 22.986 1.3097 22.7114 0.817346 22.2185L0.792877 22.1946C0.30052 21.7017 0.0258789 21.0471 0.0258789 20.3525C0.0258789 19.6579 0.30052 19.0032 0.792877 18.5104L6.72713 12.5891C6.83199 12.4843 7.00976 12.4843 7.11462 12.5891L10.4328 15.9093C10.4812 15.9577 10.5137 16.0306 10.5137 16.103C10.5137 16.1759 10.4812 16.2488 10.4328 16.2973L4.49854 22.2185C4.01417 22.7114 3.36052 22.986 2.66593 22.986ZM6.92887 13.1788L1.18836 18.9064C0.800867 19.2944 0.583151 19.8112 0.583151 20.3605C0.583151 20.9098 0.792877 21.4271 1.18836 21.8146L1.21283 21.839C1.60032 22.2265 2.11715 22.4368 2.66593 22.4368C3.21521 22.4368 3.73154 22.2265 4.11953 21.839L9.85954 16.1115L6.92887 13.1788Z"
+                                                            d="M2.66593 22.986C1.97184 22.986 1.3097 22.7114 0. 817346 22.2185L0.792877 22.1946C0.30052 21.7017 0.0258789 21.0471 0.0258789 20.3525C0.0258789 19.6579 0.30052 19.0032 0.792877 18.5104L6.72713 12.5891C6.83199 12.4843 7.00976 12.4843 7.11462 12.5891L10.4328 15.9093C10.4812 15.9577 10.5137 16.0306 10.5137 16.103C10.5137 16.1759 10.4812 16.2488 10.4328 16.2973L4.49854 22.2185C4.01417 22.7114 3.36052 22.986 2.66593 22.986ZM6.92887 13.1788L1.18836 18.9064C0.800867 19.2944 0.583151 19.8112 0.583151 20.3605C0.583151 20.9098 0.792877 21.4271 1.18836 21.8146L1.21283 21.839C1.60032 22.2265 2.11715 22.4368 2.66593 22.4368C3.21521 22.4368 3.73154 22.2265 4.11953 21.839L9.85954 16.1115L6.92887 13.1788Z"
                                                             fill="white" />
                                                     </g>
                                                 </svg>
 
-                                                <span>{{ __('messages.hr_corr_main') }}</span>
+                                                <span>{{ __('messages.accumulated_hours_general') }}</span>
                                             </div>
                                         </th>
                                         <th class="th-lg" scope="col">
@@ -833,17 +866,12 @@
                                             style="cursor:pointer">
 
                                             <td>
-                                                @if ($value->forklift->status == 'Transit')
-                                                    {{ __('messages.in_transit') }}
-                                                    <div
-                                                        style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#98b6b0;">
-                                                    </div>
-                                                @elseif ($value->forklift->status == 'Maintenance')
+                                                @if ($value->forklift->status == 'Maintenance')
                                                     {{ __('messages.status_maintenance') }}
                                                     <div
                                                         style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#d70504;">
                                                     </div>
-                                                @elseif ($value->position != null)
+                                                    {{-- @elseif ($value->position != null)
                                                     @if ($value->position->status == 'in_active' || $value->position->status == 'stopped')
                                                         {{ __('messages.shutdown') }}
                                                         <div
@@ -864,7 +892,7 @@
                                                     {{ __('messages.no_data') }}
                                                     <div
                                                         style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#d7d29f;">
-                                                    </div>
+                                                    </div> --}}
                                                 @endif
                                             </td>
                                             <td>{{ $value->forklift->reg_no }}</td>
@@ -893,20 +921,20 @@
                                                 {!! $preventive !!}
                                             </td>
                                             @php
-                                                $corrective = '-';
-                                                $corrective_count = '0';
-                                                if ($value->forklift->corrective_hours != null) {
-                                                    $corrective_count = now()->diffInHours($value->forklift->corrective_hours->maintenance_at);
-                                                    if ($value->forklift->corrective_hours->maintenance_at < now()) {
-                                                        $corrective = '<span class="badge badge-danger">- ' . $corrective_count . '</span>';
+                                                $general = '-';
+                                                $general_count = '0';
+                                                if ($value->forklift->general_hours != null) {
+                                                    $general_count = now()->diffInHours($value->forklift->general_hours->maintenance_at);
+                                                    if ($value->forklift->general_hours->maintenance_at < now()) {
+                                                        $general = '<span class="badge badge-danger">- ' . $general_count . '</span>';
                                                     } else {
-                                                        $corrective = '<span class=""> ' . $corrective_count . '</span>';
+                                                        $general = '<span class=""> ' . $general_count . '</span>';
                                                     }
                                                 }
                                             @endphp
-                                            <td id="{{ 'remaining-hours-corrective-' . $value->forklift->id }}"
-                                                data-corrective="{{ $corrective_count }}">
-                                                {!! $corrective !!}
+                                            <td id="{{ 'remaining-hours-general-' . $value->forklift->id }}"
+                                                data-general="{{ $general_count }}">
+                                                {!! $general !!}
                                             </td>
                                             <td>{{ $value->temperature }}</td>
                                             <td>{{ $value->oil }}</td>
@@ -978,8 +1006,12 @@
 <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 
-
+@php($today = date('Y-m-d', strtotime('now')))
 <script>
+    var today_navigate = {!! json_encode($today) !!}
+    var from_navigate = {!! json_encode($from) !!}
+    var to_navigate = {!! json_encode($to) !!}
+
     var leaflet = L.map('map', {
         center: [45.521743896993634, -74.18518066406251],
         zoom: 9,
@@ -1091,6 +1123,13 @@
                 month_ago.setDate(today.getDate() - 30);
                 var starting_date = month_ago.toLocaleDateString();
                 var ending_date = today.toLocaleDateString();
+                break;
+            case "Custom":
+                type = 'Custom';
+                var starting_date = from_navigate;
+                var ending_date = to_navigate;
+                // $("#start-date").val(starting_date)
+                // $("#end-date").val(ending_date)
                 break;
         }
         var date_range = starting_date + ' - ' + ending_date;
@@ -1212,6 +1251,7 @@
             },
             success: function(response) {
                 $("#preventive_maintenance").html(response.preventive);
+                $("#general_maintenance").html(response.general);
                 $("#corrective_maintenance").html(response.corrective);
             },
             error: function() {
@@ -1315,9 +1355,23 @@
         $("#checklists_forklift").html(data.forklift.observed_inspections_count);
         $("#hrs_to_next_maintenance").html($("#remaining-hours-" + data.forklift.id).attr('data-preventive') +
             " hrs");
-        $("#corrective_hours").html($("#remaining-hours-corrective-" + data.forklift.id).attr(
-            'data-corrective') + " hrs");
-        $(".info-table-header:first").trigger("click");
+        $("#corrective_hours").html($("#remaining-hours-general-" + data.forklift.id).attr(
+            'data-general') + " hrs");
+
+        if (data.position && data.position.attributes.hours) {
+
+            $("#odometer").html(((data.position.attributes.hours) / 3600000).toFixed(2) + " hrs")
+        } else {
+            $("#odometer").html("0 hrs")
+
+        }
+
+
+        if (today_navigate != from_navigate) {
+            $(".info-table-header:last").trigger("click");
+        } else {
+            $(".info-table-header:first").trigger("click");
+        }
     });
 
     $("#fork_loc").on('click', function() {

@@ -82,7 +82,29 @@
     </div>
     <!--end::Container-->
 </div>
-<div id="kt_app_content " class="app-content  flex-column-fluid pt-12">
+
+<div class="row mb-2">
+    <div class="col-md-2">
+    </div>
+    <div class="col-md-8">
+        <div class="card py-2 px-5">
+            <div class="row">
+                <label class="col-md-1" style="  font-weight: bold;  margin-top: 10px;" for="">From:</label>
+                <input class="col-md-4 form-control " id="from" type="date" value="{{ date('Y-m-d') }}">
+
+                <label class="col-md-1" style="font-weight: bold;margin-left: 80px;margin-top: 10px;"
+                    for="">To:</label>
+                <input class="col-md-4 form-control" id="to" value="{{ date('Y-m-d') }}" type="date">
+                <div class="col-md-1">
+                    <button id="search" class="btn btn-sm btn-primary mt-1">Search</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+    </div>
+</div>
+<div id="kt_app_content " class="app-content  flex-column-fluid pt-4">
     <div id="kt_app_content_container" class="app-container  container-xxl ">
         <div class="row gy-5 g-xl-10">
             {{-- <div class="col-xl-7 mb-5 mb-xl-10">
@@ -185,7 +207,7 @@
                                 <div class="row">
                                     <div class="mb-2 col-md-6">
                                         {{-- <p class="fs-4 bold-20">Location of Impacts</p> --}}
-                                        <h2 class="p-5 " style="color: #d70504;"> 0</h2>
+                                        <h2 class="p-5 " style="color: #d70504;" id="impacts_count"> 0</h2>
 
                                     </div>
                                     <div class="mb-2 col-md-6">
@@ -238,11 +260,17 @@
     $("#stats_sub_menu").attr('style', "");
     $("#stats_security_menu").addClass("menu-item-active");
 
+    $("#search").on('click', function() {
+        geofence()
+        countChecklists()
+        impacts()
+    });
+
     operator()
 
     function operator() {
         $.ajax({
-            url: "{{ url('admin/stats/security/operator') }}",
+            url: "{{ url('admin/stats/security/operator') }}" ,
             method: "GET",
             dataType: "json",
             success: function(data) {
@@ -261,7 +289,7 @@
 
     function countChecklists() {
         $.ajax({
-            url: "{{ url('admin/stats/checklists/count') }}",
+            url: "{{ url('admin/stats/checklists/count') }}"  + "/" + $("#from").val() + "/" + $("#to").val(),
             method: "GET",
             dataType: "json",
             success: function(data) {
@@ -280,7 +308,7 @@
 
     function geofence() {
         $.ajax({
-            url: "{{ url('admin/stats/security/geofence') }}",
+            url: "{{ url('admin/stats/security/geofence') }}"   + "/" + $("#from").val() + "/" + $("#to").val(),
             method: "GET",
             dataType: "json",
             success: function(data) {
@@ -295,7 +323,7 @@
 
     function impacts() {
         $.ajax({
-            url: "{{ url('admin/stats/security/impacts') }}",
+            url: "{{ url('admin/stats/security/impacts') }}"   + "/" + $("#from").val() + "/" + $("#to").val(),
             method: "GET",
             dataType: "json",
             success: function(data) {

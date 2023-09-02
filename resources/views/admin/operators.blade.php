@@ -59,6 +59,13 @@
                                     href="{{ url('admin/operational/security') }}">{{ __('messages.security') }}</a> --}}
                             </div>
                         </li>
+                        <li class="nav-item  ">
+                            <a class="nav-link" href="{{ url('admin/shifts') }}" role="button" aria-haspopup="true">
+                                Shifts
+                            </a>
+                            <span class="mx-2 text-muted"></span>
+
+                        </li>
                         <li class="nav-item ">
                             <a class="nav-link" href="{{ url('admin/companies') }}" role="button" aria-haspopup="true">
                                 {!! __('messages.companies') !!}
@@ -75,7 +82,8 @@
 
                         </li>
                         <li class="nav-item ">
-                            <a class="nav-link" href="{{ url('admin/forklifts') }}" role="button" aria-haspopup="true">
+                            <a class="nav-link" href="{{ url('admin/forklifts') }}" role="button"
+                                aria-haspopup="true">
                                 {{ __('messages.forklifts') }}
                             </a>
                             <span class="mx-2 text-muted"></span>
@@ -684,6 +692,41 @@
         </div>
     </div>
 </div>
+
+<div class="modal fade" id="shiftModal" tabindex="-1" role="dialog" aria-labelledby="shiftModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="shiftModalLabel">{{ __('messages.change_password') }}</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <i aria-hidden="true" class="ki ki-close"></i>
+                </button>
+            </div>
+            <form action="{{ url('admin/change/user/shift') }}" method="post">
+                <div class="modal-body">
+                    @csrf
+                    <input type="hidden" name="user_id" id="changeShiftUser" />
+                    <div class="form-group">
+                        <div class="form-group">
+                            <label>Assign Shift:</label>
+                            <select class="form-control form-control-solid" name="shift_id" id="shift_id">
+                            </select>
+                        </div>
+
+                    </div>
+                  
+                </div>
+                <div class="card-footer">
+                    <input type="submit" 
+                        class="btn btn-primary mr-2" value="Assign" />
+                    <button type="reset" class="btn btn-secondary"
+                        data-dismiss="modal">{{ __('messages.cancel') }}</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
 <!--end::Content-->
 @include('admin.includes.footer')
 
@@ -965,6 +1008,41 @@
         $("#changePassUser").val(user);
         $("#passChangeModal").modal('show');
     });
+    $(document).on('click', '.assign-shift', function() {
+        let user = $(this).attr('user_id');
+        let company = $(this).attr('company_id');
+        let shift_id = $(this).attr('shift_id');
+        $("#changeShiftUser").val(user);
+
+        $("#shift_id").html('<option value="">Loading data...</option>')
+        $("#shiftModal").modal('show');
+
+        $.ajax({
+            url: "{{ url('admin/get/company/shifts') }}" + "/" + company,
+            method: "GET",
+            beforeSend: function() {
+                $("#shiftModal").modal('show');
+            },
+            success: function(data) {
+                let html = ''
+                if(data.length == 0){
+                    html += '<option value="">No shifts for this company</option>'
+                }else{
+                    html += '<option value="" selected hidden>-- Select Here --</option>'
+                    for(let i=0; i < data.length; i++){shift_id
+                        html += '<option value="' + data[i].id 
+                        if(data[i].id == shift_id){
+                            html += " selected "
+                        }
+                        html += '">' + data[i].name + '</option>'
+                    }
+                }
+
+                $("#shift_id").html(html)
+            }
+        });
+
+    });
     $(document).ready(function() {
         var table = $('#users_datatable').DataTable({
             paging: true,
@@ -1079,7 +1157,9 @@
                         }
                         if (row.id_renew != null) {
                             let date = row.id_renew.split(' ')[0];
-                            html += "<br><br>{{ __('messages.issue') }}: " + date.split('-')[2] + "/" + date.split('-')[1] + "/" + date.split('-')[0];
+                            html += "<br><br>{{ __('messages.issue') }}: " + date.split(
+                                '-')[2] + "/" + date.split('-')[1] + "/" + date.split(
+                                '-')[0];
                         }
                         return html
                     }
@@ -1103,7 +1183,9 @@
                         }
                         if (row.license_renew != null) {
                             let date = row.license_renew.split(' ')[0];
-                            html += "<br><br>{{ __('messages.issue') }}: " + date.split('-')[2] + "/" + date.split('-')[1] + "/" + date.split('-')[0];
+                            html += "<br><br>{{ __('messages.issue') }}: " + date.split(
+                                '-')[2] + "/" + date.split('-')[1] + "/" + date.split(
+                                '-')[0];
                         }
                         return html
                     }
@@ -1126,9 +1208,11 @@
                                 '-')[0];
                         }
                         if (row.training_renew != null) {
-                                let date = row.training_renew.split(' ')[0];
-                                html += "<br><br>{{ __('messages.issue') }}: " + date.split('-')[2] + "/" + date.split('-')[1] + "/" + date.split('-')[0];
-                            }
+                            let date = row.training_renew.split(' ')[0];
+                            html += "<br><br>{{ __('messages.issue') }}: " + date.split(
+                                '-')[2] + "/" + date.split('-')[1] + "/" + date.split(
+                                '-')[0];
+                        }
                         return html
                     }
                     return "Not Found"
@@ -1160,6 +1244,9 @@
                         '&nbsp;<a class="btn btn-sm btn-clean btn-icon mr-2" href="javascript:void(0);"><span class="svg-icon svg-icon-md"><img title="Change Password" user_id=' +
                         data +
                         ' class="change-pass cursor-pointer" src="{{ asset('/assets/media/svg/icons/Code/Lock-overturning.svg') }}"/></span></a>'
+
+                    html += '&nbsp;<a href="javascript:;" user_id=' + data +  ' company_id=' + row.company_id +  ' shift_id=' + row.shift_id +
+                        ' class="assign-shift btn btn-sm btn-clean btn-icon" title="Assign Shift">	<span class="svg-icon svg-icon-primary svg-icon-2x"><!--begin::Svg Icon | path:C:\wamp64\www\keenthemes\themes\metronic\theme\html\demo1\dist/../src/media/svg/icons\Layout\Layout-3d.svg--><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><rect x="0" y="0" width="24" height="24"/><path d="M1.5,5 L4.5,5 C5.32842712,5 6,5.67157288 6,6.5 L6,17.5 C6,18.3284271 5.32842712,19 4.5,19 L1.5,19 C0.671572875,19 1.01453063e-16,18.3284271 0,17.5 L0,6.5 C-1.01453063e-16,5.67157288 0.671572875,5 1.5,5 Z M18.5,5 L22.5,5 C23.3284271,5 24,5.67157288 24,6.5 L24,17.5 C24,18.3284271 23.3284271,19 22.5,19 L18.5,19 C17.6715729,19 17,18.3284271 17,17.5 L17,6.5 C17,5.67157288 17.6715729,5 18.5,5 Z" fill="#000000"/><rect fill="#000000" opacity="0.3" x="8" y="5" width="7" height="14" rx="1.5"/></g></svg><!--end::Svg Icon--></span></a>'
 
                     html += '</div>'
                     return html;

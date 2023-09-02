@@ -3,11 +3,14 @@
 namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
+use App\Models\Device;
 use App\Models\Forklift;
+use App\Models\ForkliftInspection;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Services\TcDeviceService;
+use DateTime;
 use Illuminate\Support\Facades\DB;
 
 class StatsController extends Controller
@@ -25,72 +28,178 @@ class StatsController extends Controller
         return view('user.stats.checklists');
     }
 
-    public function countChecklists()
+    public function countChecklists($from, $to)
     {
-        $forklift  = Forklift::where('company_id', Auth::user()->company_id)->where('device_id', '!=', null)->withCount('daily_observed', 'daily_no_comments')->get();
-        // dd($forklift);
-        $data['observed'] = 0;
-        $data['no_comments'] = 0;
-        foreach ($forklift as $value) {
-            if ($value->daily_observed_count > 0) {
-                $data['observed']++;
-            }
-            if ($value->daily_no_comments_count > 0) {
-                $data['no_comments']++;
-            }
-        }
+        // $forklift  = Forklift::where('device_id', '!=', null)->withCount('daily_observed', 'daily_no_comments')->get();
+        // dd($from);
+
+        $forklift  = Forklift::where('company_id', Auth::user()->company_id)->pluck('id');
+
+        $data['observed']   = ForkliftInspection::whereIn('forklift_id', $forklift)->where(function ($query) use ($from, $to) {
+            $query->whereNull('custom')
+                ->whereDate('forklift_inspections.created_at', '>=', $from)
+                ->whereDate('forklift_inspections.created_at', '<=', $to)
+                ->where(function ($innerQuery) {
+                    $innerQuery->where('radiator_level', 'Bad')
+                        ->orWhere('engine_oil', 'Bad')
+                        ->orWhere('hydraulic_oil', 'Bad')
+                        ->orWhere('brake_fluid', 'Bad')
+                        ->orWhere('battery_electrolyte', 'Bad')
+                        ->orWhere('fuel', 'Bad')
+                        ->orWhere('Leaks', 'Bad')
+                        ->orWhere('mast_chains', 'Bad')
+                        ->orWhere('hydraulic_drive', 'Bad')
+                        ->orWhere('hydraulic_hoses', 'Bad')
+                        ->orWhere('mirrors', 'Bad')
+                        ->orWhere('pedals', 'Bad')
+                        ->orWhere('tires', 'Bad')
+                        ->orWhere('forks', 'Bad')
+                        ->orWhere('retro_horn', 'Bad')
+                        ->orWhere('flasher_beacon', 'Bad');
+                });
+        })->count();
+
+        $data['no_comments']   = ForkliftInspection::whereIn('forklift_id', $forklift)->where(function ($query) use ($from, $to) {
+            $query->whereNull('custom')
+                ->whereDate('forklift_inspections.created_at', '>=', $from)
+                ->whereDate('forklift_inspections.created_at', '<=', $to)
+                ->where(function ($innerQuery) {
+                    $innerQuery->where('radiator_level', 'Good')
+                        ->where('engine_oil', 'Good')
+                        ->where('hydraulic_oil', 'Good')
+                        ->where('brake_fluid', 'Good')
+                        ->where('battery_electrolyte', 'Good')
+                        ->where('fuel', 'Good')
+                        ->where('Leaks', 'Good')
+                        ->where('mast_chains', 'Good')
+                        ->where('hydraulic_drive', 'Good')
+                        ->where('hydraulic_hoses', 'Good')
+                        ->where('mirrors', 'Good')
+                        ->where('pedals', 'Good')
+                        ->where('tires', 'Good')
+                        ->where('forks', 'Good')
+                        ->where('retro_horn', 'Good')
+                        ->where('flasher_beacon', 'Good');
+                });
+        })->count();
+        // dd($data['observed']);
+        // $data['observed'] = 0;
+        // $data['no_comments'] = 0;
+        // foreach ($forklift as $value) {
+        //     if ($value->daily_observed_count > 0) {
+        //         $data['observed']++;
+        //     }
+        //     if ($value->daily_no_comments_count > 0) {
+        //         $data['no_comments']++;
+        //     }
+        // }
         return $data;
     }
 
-    public function distribution()
+
+    public function distribution($from, $to)
     {
         $columns = ['radiator_level', 'engine_oil', 'hydraulic_oil', 'brake_fluid', 'battery_electrolyte', 'fuel', 'Leaks', 'mast_chains', 'hydraulic_drive', 'hydraulic_hoses', 'mirrors', 'pedals', 'tires', 'forks', 'retro_horn', 'flasher_beacon'];
 
-        $forklift  = Forklift::where('company_id', Auth::user()->company_id)->where('device_id', '!=', null)->with('daily_observed')->get();
+        $forklift  = Forklift::where('company_id', Auth::user()->company_id)->pluck('id');
         // dd($forklift);
-        $data= [];
-        $i =0;
-        foreach ($forklift as $value) {
-            foreach ($value->daily_observed as  $val) {
-                $data[$i]['observations'] = $val;
-                $data[$i]['total_cases'] = 0;
-                $data[$i]['cases'] = 0;
-                foreach ($columns as $column) {
-                    $data[$i]['total_cases']++;
-                    if ($val[$column] == "Bad") {
-                        $data[$i]['cases']++;
-                    }
+
+        $data = [];
+        $data['observations']   = ForkliftInspection::whereIn('forklift_id', $forklift)->where(function ($query) use ($from, $to) {
+            $query->whereNull('custom')
+                ->whereDate('forklift_inspections.created_at', '>=', $from)
+                ->whereDate('forklift_inspections.created_at', '<=', $to)
+                ->where(function ($innerQuery) {
+                    $innerQuery->where('radiator_level', 'Bad')
+                        ->orWhere('engine_oil', 'Bad')
+                        ->orWhere('hydraulic_oil', 'Bad')
+                        ->orWhere('brake_fluid', 'Bad')
+                        ->orWhere('battery_electrolyte', 'Bad')
+                        ->orWhere('fuel', 'Bad')
+                        ->orWhere('Leaks', 'Bad')
+                        ->orWhere('mast_chains', 'Bad')
+                        ->orWhere('hydraulic_drive', 'Bad')
+                        ->orWhere('hydraulic_hoses', 'Bad')
+                        ->orWhere('mirrors', 'Bad')
+                        ->orWhere('pedals', 'Bad')
+                        ->orWhere('tires', 'Bad')
+                        ->orWhere('forks', 'Bad')
+                        ->orWhere('retro_horn', 'Bad')
+                        ->orWhere('flasher_beacon', 'Bad');
+                });
+        })->get();
+        $i = 0;
+        $data['details'] = [];
+        // foreach ($forklift as $value) {
+        foreach ($data['observations'] as  $val) {
+            $data['details'][$i]['total_cases'] = 0;
+            $data['details'][$i]['cases'] = 0;
+            foreach ($columns as $column) {
+                $data['details'][$i]['total_cases']++;
+                if ($val[$column] == "Bad") {
+                    $data['details'][$i]['cases']++;
                 }
-                $i++;
             }
+            $i++;
         }
+        // }
         return $data;
     }
 
-    public function remark()
+    public function remark($from, $to)
     {
         $columns = ['radiator_level', 'engine_oil', 'hydraulic_oil', 'brake_fluid', 'battery_electrolyte', 'fuel', 'leaks', 'mast_chains', 'hydraulic_drive', 'hydraulic_hoses', 'mirrors', 'pedals', 'tires', 'forks', 'retro_horn', 'flasher_beacon'];
 
-        $forklift  = Forklift::where('company_id', Auth::user()->company_id)->where('device_id', '!=', null)->with('daily_observed')->get();
-        // dd($forklift);
         $data = [];
+
+        $forklift  = Forklift::where('company_id', Auth::user()->company_id)->pluck('id');
+
+
+        $data['observations']   = ForkliftInspection::whereIn('forklift_id', $forklift)->where(function ($query) use ($from, $to) {
+            $query->whereNull('custom')
+                ->whereDate('forklift_inspections.created_at', '>=', $from)
+                ->whereDate('forklift_inspections.created_at', '<=', $to)
+                ->where(function ($innerQuery) {
+                    $innerQuery->where('radiator_level', 'Bad')
+                        ->orWhere('engine_oil', 'Bad')
+                        ->orWhere('hydraulic_oil', 'Bad')
+                        ->orWhere('brake_fluid', 'Bad')
+                        ->orWhere('battery_electrolyte', 'Bad')
+                        ->orWhere('fuel', 'Bad')
+                        ->orWhere('Leaks', 'Bad')
+                        ->orWhere('mast_chains', 'Bad')
+                        ->orWhere('hydraulic_drive', 'Bad')
+                        ->orWhere('hydraulic_hoses', 'Bad')
+                        ->orWhere('mirrors', 'Bad')
+                        ->orWhere('pedals', 'Bad')
+                        ->orWhere('tires', 'Bad')
+                        ->orWhere('forks', 'Bad')
+                        ->orWhere('retro_horn', 'Bad')
+                        ->orWhere('flasher_beacon', 'Bad');
+                });
+        })->get();
+        // dd($forklift);
         // $data['cases'] = 0;
         // $data['total_cases'] = 0;
-        foreach ($forklift as $value) {
-            foreach ($value->daily_observed as  $val) {
-                // $data['observations']++;
-                foreach ($columns as $column) {
-                    // $data['total_cases']++;
-                    if (!isset($data[$column])) {
-                        $data[$column] = 0;
-                    }
-                    if ($val[$column] == "Bad") {
-                        $data[$column]++;
-                    }
+        // foreach ($forklift as $value) {
+        // dd($data);
+        $response = [];
+        // foreach ($columns as $column) {
+        //     $response[$column] = 0;
+        // }
+        foreach ($data['observations'] as  &$val) {
+
+            foreach ($columns as $column) {
+                if (!isset($response[$column])) {
+                    $response[$column] = 0;
+                }
+                if ($val[$column] == "Bad") {
+                    $response[$column]++;
                 }
             }
         }
-        return $data;
+        // }
+        return $response;
     }
     public function control()
     {
@@ -126,21 +235,22 @@ class StatsController extends Controller
     //     return $data;
     // }
 
-    
-    public function status(Request $request){
-        $forklifts = Forklift::where('company_id',Auth::user()->company_id)->with('device')->get();
+
+    public function status(Request $request)
+    {
+        $forklifts = Forklift::where('company_id', Auth::user()->company_id)->with('device')->get();
         $status['no_data'] = 0;
         $status['maintenance'] = 0;
         $status['transit'] = 0;
         $device_ids = [];
-        foreach($forklifts as $value){
-            if($value->status == 'Transit'){
+        foreach ($forklifts as $value) {
+            if ($value->status == 'Transit') {
                 $status['transit']++;
-            }elseif($value->status == 'Maintenance'){
+            } elseif ($value->status == 'Maintenance') {
                 $status['maintenance']++;
-            }elseif($value->device == null){
+            } elseif ($value->device == null) {
                 $status['no_data']++;
-            }else{
+            } else {
                 array_push($device_ids, $value->device->tc_device_id);
             }
         }
@@ -186,6 +296,22 @@ class StatsController extends Controller
     }
 
 
+    public function eventsLocations($from, $to)
+    {
+        $forklifts = Forklift::where('company_id', Auth::user()->company_id)->where('id', '>', 0)->with('device')->get();
+        $devices = '';
+        foreach ($forklifts as $value) {
+            if ($value->device != null) {
+                $devices .= 'deviceId=' . $value->device->tc_device_id . "&";
+            }
+        }
+
+        $from = $from . 'T00:00:00Z';
+        $to = $to . 'T23:59:59Z';
+        return $this->TcDeviceService->eventsLocations($devices, $from, $to);
+    }
+
+
     public function maintenance()
     {
         return view('user.stats.maintenance');
@@ -212,7 +338,7 @@ class StatsController extends Controller
 
         return $maintenances;
     }
-    public function nextCorrectiveHours()
+    public function nextGeneralHours()
     {
         $currentDateTime = date('Y-m-d H:i:s');
 
@@ -229,22 +355,50 @@ class StatsController extends Controller
     }
     public function odometerMaintenance()
     {
-        $currentDateTime = date('Y-m-d H:i:s');
-
-        $maintenances = DB::table('maintenances AS m1')
-            ->select('m1.odometer')
-            ->where('m1.type', "Distance")
-            // ->where('m1.maintenance_at', '>', $currentDateTime)
-            ->where('m1.preventive', 0)
+        $forklift = Forklift::where('company_id', Auth::user()->company_id)
+            ->join('maintenances', 'forklifts.id', '=', 'maintenances.forklift_id')
+            ->select('maintenances.*', 'forklifts.device_id')
+            ->where('maintenances.status', 0)
+            ->where('preventive', 0)
             ->get();
 
 
+        $devices = [];
+        foreach ($forklift as $value) {
+            if (isset($value->device_id)) {
+                array_push($devices, $value->device_id);
+            }
+        }
 
-        return $maintenances;
+        $devices = Device::whereIn('id', $devices)->select('tc_device_id', 'id')->get();
+
+        foreach ($forklift as &$value) {
+            foreach ($devices as $val) {
+                if ($val->id == $value->device_id) {
+                    $value->tc_device_id = $val->tc_device_id;
+                }
+            }
+        }
+        $positions = $this->TcDeviceService->positions();
+        $maintenance = [];
+        foreach ($forklift as &$value) {
+            foreach ($positions as $val) {
+                if ($val->deviceId == $value->tc_device_id) {
+                    $position_hours = isset($val->attributes->hours) ? round($val->attributes->hours / 3600000) : 0;
+                    $value->position_engine_hours = $position_hours;
+
+                    $odometer  = $value->hours - ($position_hours - ($value->engine_hours == null ? 0 :  $value->engine_hours));
+                    array_push($maintenance, ["odometer" => $odometer]);
+                }
+            }
+        }
+
+        return $maintenance;
     }
-    public function alarms()
+    public function alarms($from, $to)
     {
-
+        $from = $from . 'T00:00:00Z';
+        $to = $to . 'T23:59:59Z';
         $forklift = Forklift::where('company_id', Auth::user()->company_id)->where('device_id', '!=', null)->with('device')->get();
         $device_ids = '';
         foreach ($forklift as $key => $value) {
@@ -254,7 +408,7 @@ class StatsController extends Controller
             }
         }
 
-        $data = $this->TcDeviceService->maintenanceAlarmsCount(substr($device_ids, 0, -1));
+        $data = $this->TcDeviceService->maintenanceAlarmsCount(substr($device_ids, 0, -1), $from, $to);
         $response['temperature'] = 0;
         $response['oil'] = 0;
         $response['transmission'] = 0;
@@ -285,8 +439,90 @@ class StatsController extends Controller
     }
     public function utilization()
     {
-        $forklift = Forklift::where('company_id', Auth::user()->company_id)->with('last_no_comments')->get();
-        return $forklift;
+        $data['maintenance'] = Forklift::where('company_id',Auth::user()->company_id)->where('status', 'Maintenance')->count();
+        $data['fit'] = Forklift::where('company_id',Auth::user()->company_id)->where('status', '!=', 'Maintenance')->count();
+        return $data;
+    }
+    public function inactivity($from, $to)
+    {
+        $startDate = new DateTime($from);
+        $endDate = new DateTime($to);
+        $interval = $startDate->diff($endDate);
+        $interval = $interval->format('%a');
+
+        // dd($interval);
+        $forklift = Forklift::where('company_id',Auth::user()->company_id)->where('id', '>', 0)->with('device')->get();
+        // $data['maintenance'] = Forklift::where('status','Maintenance')->count();
+        // $data['fit'] = Forklift::where('status','!=','Maintenance')->count();
+        $device_ids = '';
+        foreach ($forklift as $value) {
+            if ($value->device != null) {
+                // array_push($device_ids,$value->device->tc_device_id);
+                $device_ids .= 'deviceId=' . $value->device->tc_device_id . "&";
+            }
+        }
+        $from = $from . 'T00:00:00Z';
+        $to = $to . 'T23:59:59Z';
+
+        // dd($device_ids);
+        $summary  = $this->TcDeviceService->summary(substr($device_ids, 0, -1), $from, $to);
+        // dd($summary);
+        $time = 0;
+
+        if($summary != null){
+            foreach ($summary as $value) {
+                $time += ($value->engineHours / 3600000);
+            }
+            // dd($time);
+            $data['total'] = ($interval * 8);
+            $data['inactive'] = $data['total'] - $time;
+        }else{
+            $data['total'] = ($interval * 8);
+            $data['inactive'] = $data['total'] ;
+        }
+        // dd($data);
+        return $data;
+    }
+    public function grossUtilization($from, $to)
+    {
+        $startDate = new DateTime($from);
+        $endDate = new DateTime($to);
+        $interval = $startDate->diff($endDate);
+        $interval = $interval->format('%a');
+
+        // dd($interval);
+        $forklift = Forklift::where('company_id',Auth::user()->company_id)->where('id', '>', 0)->with('device')->get();
+        // $data['maintenance'] = Forklift::where('status','Maintenance')->count();
+        // $data['fit'] = Forklift::where('status','!=','Maintenance')->count();
+        $device_ids = '';
+        foreach ($forklift as $value) {
+            if ($value->device != null) {
+                // array_push($device_ids,$value->device->tc_device_id);
+                $device_ids .= 'deviceId=' . $value->device->tc_device_id . "&";
+            }
+        }
+        $from = $from . 'T00:00:00Z';
+        $to = $to . 'T23:59:59Z';
+
+        // dd($device_ids);
+        $summary  = $this->TcDeviceService->summary(substr($device_ids, 0, -1), $from, $to);
+        // dd($summary);
+        $time = 0;
+
+        if($summary != null){
+            foreach ($summary as $value) {
+                $time += ($value->engineHours / 3600000);
+            }
+            // dd($time);
+            $data['engineHours'] = $time;
+            $data['total'] = ($interval * 8);
+        }else{
+            $data['engineHours'] = 0;
+            $data['total'] = ($interval * 8);
+
+        }
+        // dd($data);
+        return $data;
     }
     public function security()
     {
@@ -320,27 +556,48 @@ class StatsController extends Controller
         return $users;
     }
 
-    public function geofence()
+    public function geofence($from, $to)
     {
-        $now = date('Y-m-d', strtotime('now'));
 
+        $from = $from . 'T00:00:00Z';
+        $to = $to . 'T23:59:59Z';
+        $devices = [];
+        $forklifts = Forklift::where('company_id', Auth::user()->company_id)->with('device')->get();
+        foreach ($forklifts as $value) {
+            if ($value->device != null) {
+                $devices[] = $value->device->tc_device_id;
+            }
+        }
+        // dd($devices);
         $results =  DB::connection('server_db')->table('tc_events')
             ->select('tc_events.*', 'tc_positions.*')
-            ->where('tc_events.eventtime', '>', $now)
-            ->where('tc_events.type', 'driverChanged')
+            ->whereDate('tc_events.eventtime', '>=', $from)
+            ->whereDate('tc_events.eventtime', '<=', $to)
+            ->whereIn('tc_events.deviceid', $devices)
+            ->whereIn('tc_events.type', ['geofenceEnter', 'geofenceExit'])
             ->join('tc_positions', 'tc_events.positionid', '=', 'tc_positions.id')
             ->get();
         return $results;
     }
 
-    public function impacts()
+    public function impacts($from, $to)
     {
-        $now = date('Y-m-d', strtotime('now'));
 
+        $from = $from . 'T00:00:00Z';
+        $to = $to . 'T23:59:59Z';
+        $devices = [];
+        $forklifts = Forklift::where('company_id', Auth::user()->company_id)->with('device')->get();
+        foreach ($forklifts as $value) {
+            if ($value->device != null) {
+                $devices[] = $value->device->tc_device_id;
+            }
+        }
         $results =  DB::connection('server_db')->table('tc_events')
             ->select('tc_events.*', 'tc_positions.*')
-            ->where('tc_events.eventtime', '>', $now)
-            ->where('tc_events.type', 'ignitionOn')
+            ->whereDate('tc_events.eventtime', '>=', $from)
+            ->whereDate('tc_events.eventtime', '<=', $to)
+            ->whereIn('tc_events.deviceid', $devices)
+            ->where('tc_events.type', 'impacts')
             ->join('tc_positions', 'tc_events.positionid', '=', 'tc_positions.id')
             ->get();
         return $results;

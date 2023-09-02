@@ -89,7 +89,7 @@ class UsersController extends Controller
     {
         return User::find($id);
     }
-
+  
     public function create(Request $request)
     {
         $user = User::where('email', $request->email)->first();
@@ -412,4 +412,15 @@ class UsersController extends Controller
         }
         return redirect()->back()->with('error', 'Something went wrong.');
     }
+
+    public function changeShift(Request $request)
+    {
+        // dd($request->all());    
+        $user = User::find($request->user_id);
+        $user->shift_id = $request->shift_id;
+        $user->save();
+        return redirect('admin/operators')->with('success', $user->name . '\'s shift updated successfully successfully.');
+        
+    }
+
 }

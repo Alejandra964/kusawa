@@ -144,6 +144,7 @@ return [
     'inspections'=>'Inspecciones',
     'routine_inspections'=>'Inspecciones de rutina',
     'custom_inspections'=>'Inspecciones personalizadas',
+    'custom'=>'Personalizadas',
     'view'=>'Vista',
     'question'=>'Pregunta',
     'new'=>'Nueva',
@@ -192,6 +193,10 @@ return [
     'impact'=>'Impactos',
     'impacts'=>'Impactos',
     'maintenance_reminder'=>'Recordatorio de mantenimiento',
+    'maintenance_parameters'=>'Parámetros de Mantenimiento',
+    'maintenance_performed'=>'Mantenimientos Realizados',
+    'general_hours'=>'Horas de mantenimiento general',
+    'preventive_hours'=>'Horas de mantenimiento preventivo',
     'up_to_date'=>'Vigente',
     'expire'=>'Vencido',
     'expire_doc'=>'Vencida',
@@ -239,6 +244,7 @@ return [
     'add_maintenance'=>'Agregar Mantenimiento',
     'general_maintenance'=>'Mantenimiento General',
     'no_preventive_maintenance'=>'Nro. Mant. Preventivo',
+    'no_general_maintenance'=>'Nro. Mant. General',
     'no_corrective_maintenance'=>'Nro. Mant. Correctivo',
     'corrective'=>'Correctivo',
     'preventive_maintenance'=>'Mantenimiento Preventivo',
@@ -259,6 +265,10 @@ return [
     'observed_checklist'=>'Inspección con Observaciones',
     'commulative_hours'=>'Horas Acumuladas Mant. Preventivo',
     'accumulated_hours'=>'Horas Acumuladas',
+
+
+    'accumulated_hours_preventive'=>'Hrs Acumuladas Mant. Preventivo>',
+    'accumulated_hours_general'=>'Hrs Acumuladas Mant. General>',
 
     'march'=>'Marcha',
     'usage'=>'Utilización',
@@ -444,7 +454,7 @@ return [
     'checklist_remark'  => 'Observaciones de Inspecciones', 
     'remark'  => 'Observación', 
     'number_of_cases'  => 'Número de Casos', 
-    'more_than_100'  => 'Más de 1000', 
+    'more_than_100'  => 'Más de 100', 
 
     'cases'  => 'Casos', 
     'transfer'  => 'Translado', 

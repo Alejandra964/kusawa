@@ -80,7 +80,28 @@
     </div>
     <!--end::Container-->
 </div>
-<div id="kt_app_content " class="app-content  flex-column-fluid pt-12">
+<div class="row mb-2">
+    <div class="col-md-2">
+    </div>
+    <div class="col-md-8">
+        <div class="card py-2 px-5">
+            <div class="row">
+                <label class="col-md-1" style="  font-weight: bold;  margin-top: 10px;" for="">From:</label>
+                <input class="col-md-4 form-control " id="from" type="date" value="{{ date('Y-m-d') }}">
+
+                <label class="col-md-1" style="font-weight: bold;margin-left: 80px;margin-top: 10px;"
+                    for="">To:</label>
+                <input class="col-md-4 form-control" id="to" value="{{ date('Y-m-d') }}" type="date">
+                <div class="col-md-1">
+                    <button id="search" class="btn btn-sm btn-primary mt-1">Search</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+    </div>
+</div>
+<div id="kt_app_content " class="app-content  flex-column-fluid pt-4">
     <div id="kt_app_content_container" class="app-container  container-xxl ">
         <div class="row gy-5 g-xl-10">
             {{-- <div class="col-xl-7 mb-5 mb-xl-10">
@@ -268,89 +289,125 @@
     $("#stats_productivity_menu").addClass("menu-item-active");
 
 
-    fleet()
+    
+    $("#search").on('click', function() {
+        inactivity()
+        grossUtilization()
+    });
 
-    function fleet() {
-        $("#fleet-utilization").html('');
+    utilization()
 
-
-        $.ajax({
-            url: "{{ url('/stats/productivity/utilization') }}",
-            method: "GET",
-            dataType: "json",
-            success: function(data) {
-                var fit = 0
-                for (let i = 0; i < data.length; i++) {
-                    if (data[i].last_no_comments.length != 0) {
-                        fit++
-                    }
-                }
-                var percentage = 100 * fit / data.length
+function utilization() {
 
 
-                // Example usage
-                var value = fit.toFixed(0);
-                var minValue = 0;
-                var maxValue = data.length;
-                var progressData = [{
-                        containerId: "progress_one",
-                        headingId: "heading_one"
-                    },
-                    {
-                        containerId: "progress_two",
-                        headingId: "heading_two"
-                    },
-                    {
-                        containerId: "progress_three",
-                        headingId: "heading_three"
-                    },
-                    {
-                        containerId: "progress_four",
-                        headingId: "heading_four"
-                    },
-                    {
-                        containerId: "progress_five",
-                        headingId: "heading_five"
-                    },
-                    {
-                        containerId: "progress_six",
-                        headingId: "heading_six"
-                    }
-                ];
-
-                $.each(progressData, function(index, data) {
-                    var $container = $("#" + data.containerId);
-                    var $bar = $container.find(".bar");
-                    var $val = $container.find("#" + data.headingId);
-                    var perc = percentage
-
-                    console.log();
-                    $({
-                        p: 0
-                    }).animate({
-                        p: perc
-                    }, {
-                        duration: 3000,
-                        easing: "swing",
-                        step: function(p) {
-                            $bar.css({
-                                transform: "rotate(" + (45 + p * 1.8) + "deg)",
-                            });
-                            $val.text(Math.round(p));
-                        }
+    $.ajax({
+        url: "{{ url('/stats/productivity/utilization') }}",
+        method: "GET",
+        dataType: "json",
+        success: function(data) {
+            var percentage = 100 * data.fit / (data.fit + data.maintenance)
+            var value = data.fit.toFixed(0);
+            var minValue = 0;
+            var maxValue = data.fit + data.maintenance
+            var $container = $("#progress_one");
+            var $bar = $container.find(".bar");
+            var $val = $container.find("#heading_one");
+            var perc = percentage
+            $({
+                p: 0
+            }).animate({
+                p: perc
+            }, {
+                duration: 3000,
+                easing: "swing",
+                step: function(p) {
+                    $bar.css({
+                        transform: "rotate(" + (45 + p * 1.8) + "deg)",
                     });
+                    $val.text(Math.round(p));
+                }
+            });
+        }
+
+    });
+
+
+}
+
+inactivity()
+function inactivity() {
+
+
+    $.ajax({
+        url: "{{ url('/stats/productivity/inactivity') }}"  + "/" + $("#from").val() + "/" + $("#to").val(),
+        method: "GET",
+        dataType: "json",
+        success: function(data) {
+            if(data.total != 0){
+                var percentage = 100 * data.inactive / (data.total)
+                var value = data.inactive.toFixed(0);
+                var minValue = 0;
+                var maxValue = data.total
+                var $container = $("#progress_two");
+                var $bar = $container.find(".bar");
+                var $val = $container.find("#heading_two");
+                var perc = percentage
+                $({
+                    p: 0
+                }).animate({
+                    p: perc
+                }, {
+                    duration: 3000,
+                    easing: "swing",
+                    step: function(p) {
+                        $bar.css({
+                            transform: "rotate(" + (45 + p * 1.8) + "deg)",
+                        });
+                        $val.text(Math.round(p));
+                    }
                 });
-                
-
-
-                // });
             }
+        }
 
-        });
+    });
+}
+grossUtilization()
+function grossUtilization() {
 
 
-    }
+    $.ajax({
+        url: "{{ url('/stats/productivity/gross/utilization') }}"  + "/" + $("#from").val() + "/" + $("#to").val(),
+        method: "GET",
+        dataType: "json",
+        success: function(data) {
+            if(data.total != 0){
+                var percentage = 100 * data.engineHours / (data.total)
+                var value = data.engineHours.toFixed(0);
+                var minValue = 0;
+                var maxValue = data.total
+                var $container = $("#progress_three");
+                var $bar = $container.find(".bar");
+                var $val = $container.find("#heading_three");
+                var perc = percentage
+                $({
+                    p: 0
+                }).animate({
+                    p: perc
+                }, {
+                    duration: 3000,
+                    easing: "swing",
+                    step: function(p) {
+                        $bar.css({
+                            transform: "rotate(" + (45 + p * 1.8) + "deg)",
+                        });
+                        $val.text(Math.round(p));
+                    }
+                });
+            }
+        }
 
+    });
+}
 
 </script>
 

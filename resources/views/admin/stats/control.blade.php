@@ -83,7 +83,28 @@
     </div>
     <!--end::Container-->
 </div>
-<div id="kt_app_content " class="app-content  flex-column-fluid pt-12">
+<div class="row mb-2">
+    <div class="col-md-2">
+    </div>
+    <div class="col-md-8">
+        <div class="card py-2 px-5">
+            <div class="row">
+                <label class="col-md-1" style="  font-weight: bold;  margin-top: 10px;" for="">From:</label>
+                <input class="col-md-4 form-control " id="from" type="date" value="{{ date('Y-m-d') }}">
+
+                <label class="col-md-1" style="font-weight: bold;margin-left: 80px;margin-top: 10px;"
+                    for="">To:</label>
+                <input class="col-md-4 form-control" id="to" value="{{ date('Y-m-d') }}" type="date">
+                <div class="col-md-1">
+                    <button id="search" class="btn btn-sm btn-primary mt-1">Search</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+    </div>
+</div>
+<div id="kt_app_content " class="app-content  flex-column-fluid pt-4">
     <div id="kt_app_content_container" class="app-container  container-xxl ">
         <div class="row gy-5 g-xl-10">
             {{-- <div class="col-xl-7 mb-5 mb-xl-10">
@@ -111,23 +132,28 @@
                     </div>
 
                     <div class=" col-md-3">
-                        <div class="card p-2">
-                            <h4>{{ __('messages.distribution_by_engine') }}</h4>
-                            <div class=" row">
+                        <div class="row">
+                            <div class="card p-2  col-md-12">
+                                <h4>{{ __('messages.distribution_by_engine') }}</h4>
+                                <div class=" row">
 
-                                <div class="mb-2 col-md-12">
-                                    {{-- <p style="font-weight:bold"> On</p> --}}
-                                    <canvas id="ignitionOnChart" height="180" width="210"></canvas>
+                                    <div class="mb-2 col-md-12">
+                                        {{-- <p style="font-weight:bold"> On</p> --}}
+                                        <canvas id="ignitionOnChart" height="180" width="210"></canvas>
 
-                                </div>
-                                <div class="mb-2 col-md-12">
-                                    {{-- <p style="font-weight:bold"> Off</p> --}}
-                                    <canvas id="ignitionOffChart" height="180" width="210"></canvas>
-
+                                    </div>
                                 </div>
                             </div>
+                            <div class="card p-2 mt-3 col-md-12">
+                                <h4>{{ __('messages.distribution_by_engine') }}</h4>
+                                <div class=" row">
+                                    <div class=" col-md-12">
+                                        {{-- <p style="font-weight:bold"> Off</p> --}}
+                                        <canvas id="ignitionOffChart" height="180" width="210"></canvas>
 
-
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -180,8 +206,8 @@
                                                                 d="M12.9963 32.044C13.0169 28.5622 13.0402 25.0868 13.0629 21.6119C13.1014 15.9335 13.1393 10.255 13.1682 4.55028C13.1717 4.01816 13.1445 3.54007 13.1226 3.16179C13.0746 2.3065 13.0458 1.80803 13.4126 1.26527C13.9679 0.445001 14.662 0.448256 16.3308 0.456082L40.9099 0.571349C41.5246 0.574231 41.3867 0.574121 41.4286 0.574318C42.406 0.567636 42.8614 0.565481 43.3735 1.06569C43.8092 1.49151 43.8594 1.89513 43.954 2.65194C43.9788 2.85268 44.0103 3.10173 44.0808 3.52369L50.0369 39.0598L47.6684 39.4521L41.7128 3.91651C41.6574 3.58796 41.6125 3.22995 41.5773 2.94066C41.5758 2.93153 41.5758 2.92348 41.5758 2.91597C41.551 2.94643 41.5096 2.96823 41.4367 2.96843C41.0837 2.96999 41.1175 2.97498 40.8986 2.97395L16.3196 2.85868C15.5509 2.85508 15.5639 2.36216 15.397 2.6076C15.3079 2.74022 15.4986 2.68049 15.5184 3.03195C15.5391 3.41076 15.5664 3.88938 15.5633 4.56151C15.5333 10.2663 15.4959 15.9447 15.458 21.6231C15.4353 25.098 15.4115 28.5734 15.3903 32.0552L12.9963 32.044ZM41.6934 2.77598C41.5754 2.6601 41.6211 2.7574 41.6035 2.85119C41.6681 2.80644 41.8136 2.89295 41.6934 2.77598Z"
                                                                 fill="white" />
                                                             <mask id="mask0_1_414" style="mask-type:luminance"
-                                                                maskUnits="userSpaceOnUse" x="54" y="0"
-                                                                width="20" height="52">
+                                                                maskUnits="userSpaceOnUse" x="54"
+                                                                y="0" width="20" height="52">
                                                                 <path
                                                                     d="M55.0418 0.940506L73.0788 1.02509L72.8424 51.4351L54.8054 51.3505L55.0418 0.940506Z"
                                                                     fill="white" />
@@ -230,7 +256,8 @@
                                                         </svg>
                                                         <div class="col-7 text-end">
                                                             {{-- <span class="greater-90">&#62;90 C</span> --}}
-                                                            <span class="spa-num" style="font-size: 25px;" id="acceleration">0</span>
+                                                            <span class="spa-num" style="font-size: 25px;"
+                                                                id="acceleration">0</span>
 
                                                         </div>
                                                     </div>
@@ -367,7 +394,8 @@
 
                                                         <div class="col-7 text-end">
                                                             {{-- <span class="greater-90">&#62;90 C</span> --}}
-                                                            <span class="spa-num" style="font-size: 25px;" id="braking">0</span>
+                                                            <span class="spa-num" style="font-size: 25px;"
+                                                                id="braking">0</span>
 
                                                         </div>
                                                     </div>
@@ -409,7 +437,7 @@
                                                     <div class="row d-flex justify-content-around align-items-center">
 
                                                         <svg class="col-5 p-0" width="112" height="109"
-                                                        viewBox="20 0 82 140" fill="none"
+                                                            viewBox="20 0 82 140" fill="none"
                                                             xmlns="http://www.w3.org/2000/svg">
                                                             <path
                                                                 d="M31.9155 52.6175C31.9361 49.1356 31.9594 45.6602 31.9821 42.1854C32.0205 36.507 32.0584 30.8285 32.0873 25.1238C32.0909 24.5916 32.0636 24.1136 32.0418 23.7353C31.9938 22.88 31.965 22.3815 32.3318 21.8388C32.8871 21.0185 33.5812 21.0217 35.25 21.0296L59.829 21.1448C60.4438 21.1477 60.3059 21.1476 60.3477 21.1478C61.3251 21.1411 61.7806 21.139 62.2927 21.6392C62.7284 22.065 62.7785 22.4686 62.8731 23.2254C62.898 23.4262 62.9295 23.6752 62.9999 24.0972L68.9561 59.6333L66.5875 60.0256L60.6319 24.49C60.5766 24.1614 60.5316 23.8034 60.4965 23.5141C60.4949 23.505 60.495 23.497 60.495 23.4895C60.4702 23.5199 60.4288 23.5417 60.3558 23.5419C60.0028 23.5435 60.0366 23.5485 59.8178 23.5474L35.2387 23.4322C34.47 23.4286 34.4831 22.9356 34.3162 23.1811C34.227 23.3137 34.4177 23.254 34.4376 23.6054C34.4583 23.9842 34.4856 24.4629 34.4824 25.135C34.4524 30.8397 34.4151 36.5182 34.3772 42.1966C34.3545 45.6715 34.3306 49.1469 34.3095 52.6287L31.9155 52.6175ZM60.6126 23.3495C60.4946 23.2336 60.5403 23.3309 60.5227 23.4247C60.5872 23.3799 60.7327 23.4664 60.6126 23.3495Z"
@@ -481,7 +509,8 @@
 
                                                         <div class="col-7 text-end">
                                                             {{-- <span class="greater-90">&#62;90 C</span> --}}
-                                                            <span class="spa-num" style="font-size: 25px; " id="impacts">0</span>
+                                                            <span class="spa-num" style="font-size: 25px; "
+                                                                id="impacts">0</span>
 
                                                         </div>
                                                     </div>
@@ -522,6 +551,11 @@
     $("#stats_sub_menu").attr('style', "");
     $("#stats_control_menu").addClass("menu-item-active");
 
+
+    $("#search").on('click', function() {
+        getAlarms()
+    });
+    
     status()
 
     function status() {
@@ -614,10 +648,13 @@
                     }
                 });
                 chart.render();
-                var total_fleet = data.moving + data.idle + data.maintenance + data.transit + data.no_data + data.shutdown
+                var total_fleet = data.moving + data.idle + data.maintenance + data.transit + data.no_data +
+                    data.shutdown
                 $("#total-fleet-status").html("<h2 class='px-5'>" + (total_fleet) +
                     "</h2>{{ __('messages.forklifts') }}")
-                chart.updateSeries([data.moving, data.idle, data.shutdown, data.maintenance, data.transit, data.no_data ]);
+                chart.updateSeries([data.moving, data.idle, data.shutdown, data.maintenance, data.transit,
+                    data.no_data
+                ]);
 
                 // getStatus();
                 // setInterval(getStatus, 5000);
@@ -833,20 +870,20 @@
     }
 
     getAlarms();
-        // setInterval(getAlarms, 5000);
+    // setInterval(getAlarms, 5000);
 
-        function getAlarms() {
-            $.ajax({
-                url: "{{ url('admin/devices/alarms') }}",
-                method: "GET",
-                dataType: "json",
-                success: function(data) {
-                  
-                    $("#acceleration").html(data.acceleration)
-                    $("#braking").html(data.braking)
-                    $("#impacts").html(data.impacts)
-                }
-            });
-        }
+    function getAlarms() {
+        $.ajax({
+            url: "{{ url('admin/stats/events/locations') }}"  + "/" + $("#from").val() + "/" + $("#to").val(),
+            method: "GET",
+            dataType: "json",
+            success: function(data) {
+
+                $("#acceleration").html(data.harshAcceleration.length)
+                $("#braking").html(data.hardBreaking.length)
+                $("#impacts").html(data.impacts.length)
+            }
+        });
+    }
 </script>
 @include('admin.includes.footer')

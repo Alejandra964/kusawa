@@ -79,7 +79,28 @@
     </div>
     <!--end::Container-->
 </div>
-<div id="kt_app_content " class="app-content  flex-column-fluid pt-12">
+<div class="row mb-2">
+    <div class="col-md-2">
+    </div>
+    <div class="col-md-8">
+        <div class="card py-2 px-5">
+            <div class="row">
+                <label class="col-md-1" style="  font-weight: bold;  margin-top: 10px;" for="">From:</label>
+                <input class="col-md-4 form-control " id="from" type="date" value="{{ date('Y-m-d') }}">
+
+                <label class="col-md-1" style="font-weight: bold;margin-left: 80px;margin-top: 10px;"
+                    for="">To:</label>
+                <input class="col-md-4 form-control" id="to" value="{{ date('Y-m-d') }}" type="date">
+                <div class="col-md-1">
+                    <button id="search" class="btn btn-sm btn-primary mt-1">Search</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+    </div>
+</div>
+<div id="kt_app_content " class="app-content  flex-column-fluid pt-4">
     <div id="kt_app_content_container" class="app-container  container-xxl ">
         <div class="row gy-5 g-xl-10">
             {{-- <div class="col-xl-7 mb-5 mb-xl-10">
@@ -110,23 +131,28 @@
                     </div>
 
                     <div class=" col-md-3">
-                        <div class="card p-2">
-                            <h4>{{ __('messages.distribution_by_engine') }}</h4>
-                            <div class=" row">
+                        <div class="row">
+                            <div class="card p-2 col-md-12">
+                                <h4>{{ __('messages.distribution_by_engine') }}</h4>
+                                <div class=" row">
 
-                                <div class="mb-2 col-md-12">
-                                    {{-- <p style="font-weight:bold"> On</p> --}}
-                                    <canvas id="ignitionOnChart" height="180" width="210"></canvas>
+                                    <div class=" col-md-12">
+                                        {{-- <p style="font-weight:bold"> On</p> --}}
+                                        <canvas id="ignitionOnChart" height="180" width="210"></canvas>
 
-                                </div>
-                                <div class="mb-2 col-md-12">
-                                    {{-- <p style="font-weight:bold"> Off</p> --}}
-                                    <canvas id="ignitionOffChart" height="180" width="210"></canvas>
-
+                                    </div>
                                 </div>
                             </div>
+                            <div class="card p-2 mt-3 col-md-12">
+                                <h4>{{ __('messages.distribution_by_engine') }}</h4>
+                                <div class=" row">
+                                    <div class=" col-md-12">
+                                        {{-- <p style="font-weight:bold"> Off</p> --}}
+                                        <canvas id="ignitionOffChart" height="180" width="210"></canvas>
 
-
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -255,7 +281,7 @@
                                 </div>
                             </div>
                         </div>
-                        </div>
+                    </div>
                     <div class="col-md-4">
                         <div class="card p-5" style="margin-top: 50px;">
                             <div class="row">
@@ -533,6 +559,11 @@
     $("#stats_control_menu").addClass("menu-item-active");
 
 
+    
+    $("#search").on('click', function() {
+        getAlarms()
+    });
+    
     status()
 
     function status() {
@@ -861,21 +892,21 @@
     }
 
     getAlarms();
-        // setInterval(getAlarms, 5000);
+    // setInterval(getAlarms, 5000);
 
-        function getAlarms() {
-            $.ajax({
-                url: "{{ url('/devices/alarms') }}",
-                method: "GET",
-                dataType: "json",
-                success: function(data) {
-                  
-                    $("#acceleration").html(data.acceleration)
-                    $("#braking").html(data.braking)
-                    $("#impacts").html(data.impacts)
-                }
-            });
-        }
+    function getAlarms() {
+        $.ajax({
+            url: "{{ url('/stats/events/locations') }}"  + "/" + $("#from").val() + "/" + $("#to").val(),
+            method: "GET",
+            dataType: "json",
+            success: function(data) {
+
+                $("#acceleration").html(data.harshAcceleration.length)
+                $("#braking").html(data.hardBreaking.length)
+                $("#impacts").html(data.impacts.length)
+            }
+        });
+    }
 </script>
 
 @include('user.include.footer')
