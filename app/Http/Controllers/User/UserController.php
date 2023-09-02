@@ -403,4 +403,14 @@ class UserController extends Controller
         }
         return redirect()->back()->with('error', 'Something went wrong.');
     }
+
+    public function changeShift(Request $request)
+    {
+        // dd($request->all());    
+        $user = User::find($request->user_id);
+        $user->shift_id = $request->shift_id;
+        $user->save();
+        return redirect('/operators')->with('success', $user->name . '\'s shift updated successfully successfully.');
+        
+    }
 }

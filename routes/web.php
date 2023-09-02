@@ -25,6 +25,8 @@ use App\Http\Controllers\User\MaintenanceController as UserMaintenanceController
 use App\Http\Controllers\User\ReportsController as UserReportsController;
 use App\Http\Controllers\User\TrendsController as UserTrendsController;
 use App\Http\Controllers\User\StatsController as UserStatsController;
+use App\Http\Controllers\User\ShiftsController as UserShiftsController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -241,6 +243,8 @@ Route::group(['middleware' => ['userauth']], function () {
   Route::get('operators', [UserController::class, 'operators']);
   Route::post('/create/operator', [UserController::class, 'createOperator']);
   Route::post('/update/operator', [UserController::class, 'updateOperator']);
+  Route::get('/get/company/shifts', [UserShiftsController::class, 'companyShifts']);
+  Route::post('/change/user/shift', [UserController::class, 'changeShift']);
 
   Route::get('/warehouses', [UserWarehouseController::class, 'index']);
   Route::post('/create/warehouse', [UserWarehouseController::class, 'create']);
@@ -345,5 +349,12 @@ Route::group(['middleware' => ['userauth']], function () {
   Route::get('/stats/productivity/utilization', [UserStatsController::class, 'utilization']);
   Route::get('/stats/productivity/inactivity/{from}/{to}', [UserStatsController::class, 'inactivity']);
   Route::get('/stats/productivity/gross/utilization/{from}/{to}', [UserStatsController::class, 'grossUtilization']);
+
+  //Shifts
+  Route::get('/shifts', [UserShiftsController::class, 'index']);
+  Route::post('create/shift', [UserShiftsController::class, 'create']);
+  Route::get('/get/shift/{id}', [UserShiftsController::class, 'get']);
+  Route::post('/update/shift', [UserShiftsController::class, 'update']);
+  Route::get('/delete/shift/{id}', [UserShiftsController::class, 'delete']);
 
 });
