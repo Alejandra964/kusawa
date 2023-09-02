@@ -1029,10 +1029,10 @@
                     html += '<option value="">No shifts for this company</option>'
                 }else{
                     html += '<option value="" selected hidden>-- Select Here --</option>'
-                    for(let i=0; i < data.length; i++){shift_id
+                    for(let i=0; i < data.length; i++){
                         html += '<option value="' + data[i].id 
                         if(data[i].id == shift_id){
-                            html += " selected "
+                            html += '" selected '
                         }
                         html += '">' + data[i].name + '</option>'
                     }

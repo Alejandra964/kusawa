@@ -55,7 +55,8 @@
                             </div>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-white mx-2 bg-primary rounded-0" href="{{ url('admin/shifts') }}" role="button" aria-haspopup="true">
+                            <a class="nav-link text-white mx-2 bg-primary rounded-0" href="{{ url('admin/shifts') }}"
+                                role="button" aria-haspopup="true">
                                 Shifts
                             </a>
                             <span class="mx-2 text-muted"></span>
@@ -210,7 +211,7 @@
                                     <div class="text-inverse-danger font-weight-bolder font-size-h5 mb-2 mt-5">
                                         {{ $data['totalShifts'] }}</div>
                                     <div class="font-weight-bold text-inverse-danger font-size-sm">
-                                       Total Shifts
+                                        Total Shifts
                                     </div>
                                 </div>
                             </a>
@@ -268,66 +269,15 @@
                         <div class="form-group row">
                             <div class="col-md-6 pr-1">
                                 <label for="hour1">Start Time</label>
-                                <select id="hour1" name="start" class="form-control" required
-                                    onchange="calculateHours()">
-                                    {{-- <option value="" hidden selected>-- Select hour</option> --}}
-                                    <option value="0">0</option>
-                                    <option value="1">1</option>
-                                    <option value="2">2</option>
-                                    <option value="3">3</option>
-                                    <option value="4">4</option>
-                                    <option value="5">5</option>
-                                    <option value="6">6</option>
-                                    <option value="7">7</option>
-                                    <option value="8">8</option>
-                                    <option value="9">9</option>
-                                    <option value="10">10</option>
-                                    <option value="11">11</option>
-                                    <option value="12">12</option>
-                                    <option value="13">13</option>
-                                    <option value="14">14</option>
-                                    <option value="15">15</option>
-                                    <option value="16">16</option>
-                                    <option value="17">17</option>
-                                    <option value="18">18</option>
-                                    <option value="19">19</option>
-                                    <option value="20">20</option>
-                                    <option value="21">21</option>
-                                    <option value="22">22</option>
-                                    <option value="23">23</option>
-                                </select>
+                                <input type="time" class="form-control" onchange="calculateHours()"
+                                    name="start" id="hour1">
 
                             </div>
                             <div class="col-md-6 pl-1">
                                 <label for="hour2">End Time</label>
-                                <select id="hour2" class="form-control" name="end" required
-                                    onchange="calculateHours()">
-                                    {{-- <option value="" hidden selected>-- Select hour</option> --}}
-                                    <option value="0">0</option>
-                                    <option value="1">1</option>
-                                    <option value="2">2</option>
-                                    <option value="3">3</option>
-                                    <option value="4">4</option>
-                                    <option value="5">5</option>
-                                    <option value="6">6</option>
-                                    <option value="7">7</option>
-                                    <option value="8">8</option>
-                                    <option value="9">9</option>
-                                    <option value="10">10</option>
-                                    <option value="11">11</option>
-                                    <option value="12">12</option>
-                                    <option value="13">13</option>
-                                    <option value="14">14</option>
-                                    <option value="15">15</option>
-                                    <option value="16">16</option>
-                                    <option value="17">17</option>
-                                    <option value="18">18</option>
-                                    <option value="19">19</option>
-                                    <option value="20">20</option>
-                                    <option value="21">21</option>
-                                    <option value="22">22</option>
-                                    <option value="23">23</option>
-                                </select>
+                                <input type="time" class="form-control" onchange="calculateHours()"
+                                    name="end" id="hour2">
+
                             </div>
 
                         </div>
@@ -384,66 +334,16 @@
                         <div class="form-group row">
                             <div class="col-md-6 pr-1">
                                 <label for="hour1edit">Start Time</label>
-                                <select id="hour1edit" name="start" class="form-control" required
-                                    onchange="calculateHoursEdit()">
-                                    {{-- <option value="" hidden selected>-- Select hour</option> --}}
-                                    <option value="0">0</option>
-                                    <option value="1">1</option>
-                                    <option value="2">2</option>
-                                    <option value="3">3</option>
-                                    <option value="4">4</option>
-                                    <option value="5">5</option>
-                                    <option value="6">6</option>
-                                    <option value="7">7</option>
-                                    <option value="8">8</option>
-                                    <option value="9">9</option>
-                                    <option value="10">10</option>
-                                    <option value="11">11</option>
-                                    <option value="12">12</option>
-                                    <option value="13">13</option>
-                                    <option value="14">14</option>
-                                    <option value="15">15</option>
-                                    <option value="16">16</option>
-                                    <option value="17">17</option>
-                                    <option value="18">18</option>
-                                    <option value="19">19</option>
-                                    <option value="20">20</option>
-                                    <option value="21">21</option>
-                                    <option value="22">22</option>
-                                    <option value="23">23</option>
-                                </select>
+                                <input type="time" class="form-control" onchange="calculateHoursEdit()"
+                                    name="start" id="hour1edit">
+
 
                             </div>
                             <div class="col-md-6 pl-1">
                                 <label for="hour2edit">End Time</label>
-                                <select id="hour2edit" class="form-control" name="end" required
-                                    onchange="calculateHoursEdit()">
-                                    {{-- <option value="" hidden selected>-- Select hour</option> --}}
-                                    <option value="0">0</option>
-                                    <option value="1">1</option>
-                                    <option value="2">2</option>
-                                    <option value="3">3</option>
-                                    <option value="4">4</option>
-                                    <option value="5">5</option>
-                                    <option value="6">6</option>
-                                    <option value="7">7</option>
-                                    <option value="8">8</option>
-                                    <option value="9">9</option>
-                                    <option value="10">10</option>
-                                    <option value="11">11</option>
-                                    <option value="12">12</option>
-                                    <option value="13">13</option>
-                                    <option value="14">14</option>
-                                    <option value="15">15</option>
-                                    <option value="16">16</option>
-                                    <option value="17">17</option>
-                                    <option value="18">18</option>
-                                    <option value="19">19</option>
-                                    <option value="20">20</option>
-                                    <option value="21">21</option>
-                                    <option value="22">22</option>
-                                    <option value="23">23</option>
-                                </select>
+                                <input type="time" class="form-control" onchange="calculateHoursEdit()"
+                                    name="end" id="hour2edit">
+
                             </div>
 
                         </div>
@@ -500,14 +400,61 @@
 
 
 
+    // function calculateHours() {
+    //     document.getElementById("result").value = (parseInt(document.getElementById("hour2").value) - parseInt(document
+    //         .getElementById("hour1").value) + 24) % 24;
+    // }
+
     function calculateHours() {
-        document.getElementById("result").value = (parseInt(document.getElementById("hour2").value) - parseInt(document
-            .getElementById("hour1").value) + 24) % 24;
+        const startTimeInput = document.getElementById("hour1");
+        const endTimeInput = document.getElementById("hour2");
+        const resultElement = document.getElementById("result");
+
+        // Get the values from the input fields
+        const startTimeValue = startTimeInput.value;
+        const endTimeValue = endTimeInput.value;
+
+        // Parse the time strings to create Date objects
+        const startTime = new Date(`1970-01-01T${startTimeValue}`);
+        const endTime = new Date(`1970-01-01T${endTimeValue}`);
+
+        // Calculate the time difference in milliseconds
+        const timeDifference = endTime - startTime;
+
+        // Convert the time difference to hours
+        const hoursDifference = timeDifference / (1000 * 60 * 60);
+
+        // Display the result
+        resultElement.value = ((hoursDifference + 24.0) % 24).toFixed(1)
+
     }
+
+
+
     function calculateHoursEdit() {
-        document.getElementById("hours").value = (parseInt(document.getElementById("hour2edit").value) - parseInt(document
-            .getElementById("hour1edit").value) + 24) % 24;
+        const startTimeInput = document.getElementById("hour1edit");
+        const endTimeInput = document.getElementById("hour2edit");
+        const resultElement = document.getElementById("hours");
+
+        // Get the values from the input fields
+        const startTimeValue = startTimeInput.value;
+        const endTimeValue = endTimeInput.value;
+
+        // Parse the time strings to create Date objects
+        const startTime = new Date(`1970-01-01T${startTimeValue}`);
+        const endTime = new Date(`1970-01-01T${endTimeValue}`);
+
+        // Calculate the time difference in milliseconds
+        const timeDifference = endTime - startTime;
+
+        // Convert the time difference to hours
+        const hoursDifference = timeDifference / (1000 * 60 * 60);
+
+        // Display the result
+        resultElement.value = ((hoursDifference + 24.0) % 24).toFixed(1)
+
     }
+
 
     $("#users_main_menu").addClass("menu-item-active");
 
@@ -528,7 +475,7 @@
                 $("#hour1edit").val(data.start)
                 $("#hour2edit").val(data.end)
                 $("#hours").val(data.hours)
-             
+
             }
         });
 
@@ -571,16 +518,16 @@
                     }
                 }
 
-            },{
+            }, {
                 data: 'hours',
                 title: 'Hours'
-            },{
+            }, {
                 data: 'start',
                 title: 'Start Hour'
-            },{
+            }, {
                 data: 'end',
                 title: 'End Hours'
-            },{
+            }, {
                 data: "id",
                 title: '{{ __('messages.action') }}',
                 width: 150,
@@ -591,9 +538,9 @@
                         ' class="edit-shift btn btn-sm btn-clean btn-icon mr-2" title="Edit details">	                            <span class="svg-icon svg-icon-md">	                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">	                                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">	                                        <rect x="0" y="0" width="24" height="24"></rect>	                                        <path d="M8,17.9148182 L8,5.96685884 C8,5.56391781 8.16211443,5.17792052 8.44982609,4.89581508 L10.965708,2.42895648 C11.5426798,1.86322723 12.4640974,1.85620921 13.0496196,2.41308426 L15.5337377,4.77566479 C15.8314604,5.0588212 16,5.45170806 16,5.86258077 L16,17.9148182 C16,18.7432453 15.3284271,19.4148182 14.5,19.4148182 L9.5,19.4148182 C8.67157288,19.4148182 8,18.7432453 8,17.9148182 Z" fill="#000000" fill-rule="nonzero" transform="translate(12.000000, 10.707409) rotate(-135.000000) translate(-12.000000, -10.707409) "></path>	                                        <rect fill="#000000" opacity="0.3" x="5" y="20" width="15" height="2" rx="1"></rect>	                                    </g>	                                </svg>	                            </span>	                        </a>'
                     html += '&nbsp;<a href="javascript:;" shift_id=' + data +
                         ' class="delete-shift btn btn-sm btn-clean btn-icon" title="Delete">	                            <span class="svg-icon svg-icon-md">	                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">	                                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">	                                        <rect x="0" y="0" width="24" height="24"></rect>	                                        <path d="M6,8 L6,20.5 C6,21.3284271 6.67157288,22 7.5,22 L16.5,22 C17.3284271,22 18,21.3284271 18,20.5 L18,8 L6,8 Z" fill="#000000" fill-rule="nonzero"></path>	                                        <path d="M14,4.5 L14,4 C14,3.44771525 13.5522847,3 13,3 L11,3 C10.4477153,3 10,3.44771525 10,4 L10,4.5 L5.5,4.5 C5.22385763,4.5 5,4.72385763 5,5 L5,5.5 C5,5.77614237 5.22385763,6 5.5,6 L18.5,6 C18.7761424,6 19,5.77614237 19,5.5 L19,5 C19,4.72385763 18.7761424,4.5 18.5,4.5 L14,4.5 Z" fill="#000000" opacity="0.3"></path>	                                    </g>	                                </svg>	                            </span>	                        </a>'
-                  
-               
-                    
+
+
+
                     html += '</div>'
                     return html;
                 }

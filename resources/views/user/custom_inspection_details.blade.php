@@ -45,6 +45,13 @@
                             </div>
                         </li>
                         {{-- text-white mx-2 bg-primary rounded-0 --}}
+                        <li class="nav-item">
+                            <a class="nav-link " href="{{ url('/shifts') }}" role="button" aria-haspopup="true">
+                                Shifts
+                            </a>
+                            <span class="mx-2 text-muted"></span>
+
+                        </li>
                         <li class="nav-item ">
                             <a class="nav-link" href="{{ url('warehouses') }}" role="button" aria-haspopup="true">
                                 {!! __('messages.warehouse') !!}
