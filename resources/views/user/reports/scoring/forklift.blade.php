@@ -60,7 +60,7 @@
                         <div class="dropdown-menu">
                             <a class="dropdown-item " href="{{ url('operational/control') }}">
                                 {{ __('messages.control') }}</a>
-                            <a class="dropdown-item " href="{{ url('operational/maintainence') }}">
+                            <a class="dropdown-item " href="{{ url('operational/maintenance') }}">
                                 {{ __('messages.maintainance') }}</a>
                             <a class="dropdown-item"
                                 href="{{ url('operational/productivity') }}">{{ __('messages.productivity') }}</a>
@@ -125,7 +125,7 @@
                         </li>
                     @else
                         <li class="page-item">
-                            <a class="page-link" href="{{ $forklift->previousPageUrl() }}" rel="prev"
+                            <a class="page-link" href="{{ $forklift->previousPageUrl()  . "&from=$from&to=$to" }}" rel="prev"
                                 aria-label="@lang('pagination.previous')">&lsaquo;</a>
                         </li>
                     @endif
@@ -137,14 +137,14 @@
                                     class="page-link">{{ $page }}</span></li>
                         @else
                             <li class="page-item"><a class="page-link"
-                                    href="{{ $url }}">{{ $page }}</a></li>
+                                    href="{{ $url   . "&from=$from&to=$to"  }}">{{ $page }}</a></li>
                         @endif
                     @endforeach
 
                     {{-- Next Page Link --}}
                     @if ($forklift->hasMorePages())
                         <li class="page-item">
-                            <a class="page-link" href="{{ $forklift->nextPageUrl() }}" rel="next"
+                            <a class="page-link" href="{{ $forklift->nextPageUrl()  . "&from=$from&to=$to"  }}" rel="next"
                                 aria-label="@lang('pagination.next')">&rsaquo;</a>
                         </li>
                     @else
@@ -172,6 +172,30 @@
     <!--begin::Content container-->
     <div id="kt_app_content_container" class="app-container  mx-5 ">
 
+        
+        <div class="row mb-2">
+            <div class="col-md-4">
+            </div>
+            <div class="col-md-8">
+                <form action="{{ url('scoring/forklifts') }}" method="GET">
+                    <div class="row">
+                        @csrf
+                        <label class="col-md-1" style="    margin-top: 10px;" for="">From:</label>
+                        <input class="col-md-4 form-control " name="from" type="date"
+                            value="{{ $from }}">
+                        {{-- </div> 
+                    <div class="row"> --}}
+                        <label class="col-md-1" style="    margin-top: 10px;" for="">To:</label>
+                        <input class="col-md-4 form-control" name="to" value="{{ $to }}"
+                            type="date">
+                        <div class="col-md-1">
+                            <button type="submit" class="btn btn-sm btn-primary">Search</button>
+                        </div>
+
+                    </div>
+                </form>
+            </div>
+        </div>
         {{-- <div class="container-fluid"> --}}
         <div class="row" id="table-responsive">
             <div class="col-lg-4 mb-5">

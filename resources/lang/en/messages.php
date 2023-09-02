@@ -147,6 +147,7 @@ return [
     'inspections'=>'Inspections',
     'routine_inspections'=>'Routine Inspections',
     'custom_inspections'=>'Custom Inspections',
+    'custom'=>'Custom',
     'question'=>'Question',
     'new'=>'New',
     'other'=>'Other',
@@ -163,8 +164,8 @@ return [
     'documents'=>' Documents',
     'scoring'=>' Scoring',
     'control'=>'Control',
-    'maintainance'=>'Maintainence',
-    'add_maintenance'=>'Add Maintainence',
+    'maintainance'=>'Maintenance',
+    'add_maintenance'=>'Add Maintenance',
     'security'=>'Security',
     'location'=>'Location',
     'brand'=>'Brand',
@@ -214,6 +215,8 @@ return [
     'excessive_acceleration'=>'Excessive Acceleration',
     'impact'=>'Impacts',
     'maintenance_reminder'=>'Maintenance Reminder',
+    'maintenance_parameters'=>'Maintenance Parameters',
+    'maintenance_performed'=>'Maintenance Performed',
     'up_to_date'=>'Valid',
     'expire'=>'Expired',
     'expire_doc'=>'Expired',
@@ -246,7 +249,10 @@ return [
     'general_maintenance'=>'Maintenance General',
     'no_preventive_maintenance'=>'Preventive Maintenance',
     'no_corrective_maintenance'=>'Corrective Maintenance',
+    'no_general_maintenance'=>'General Maintenance',
     'corrective'=>'Corrective',
+    'general_hours'=>'Hours for general maintenance',
+    'preventive_hours'=>'Hours for preventive maintenance',
     'preventive_maintenance'=>'Preventive Maintenance',
     'preventive'=>'Preventive',
     'general'=>'General',
@@ -269,6 +275,9 @@ return [
     'remaining_hours'=>'Remaining Hours',
     'accumulated_hours'=>'Accumulated Hours',
 
+
+    'accumulated_hours_preventive'=>'Hrs Accumulated Maint. Preventive ',
+    'accumulated_hours_general'=>'Hrs Accumulated Maint. General',
 
     
     'status_maintenance' => 'In Maintenance',
@@ -444,7 +453,7 @@ return [
     'checklist_remark'  => 'Checklist Remarks',
     'remark'  => 'Remarks', 
     'number_of_cases'  => 'Number of cases', 
-    'more_than_100'  => 'More than 1000', 
+    'more_than_100'  => 'More than 100', 
 
     'cases'  => 'Cases', 
     'transfer'  => 'Transfer', 

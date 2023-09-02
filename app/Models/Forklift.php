@@ -12,6 +12,10 @@ class Forklift extends Model
 {
     use HasFactory, SoftDeletes;
 
+    public function parameter()
+    {
+        return $this->hasOne(MaintenanceParameter::class,'forklift_id','id');
+    }
     public function device()
     {
         return $this->belongsTo(Device::class);
@@ -233,7 +237,7 @@ class Forklift extends Model
             ->limit(1);
     }
 
-    public function corrective_hours()
+    public function general_hours()
     {
         return $this->hasOne(Maintenance::class, 'forklift_id')
             ->where('preventive', 0)
@@ -260,6 +264,29 @@ class Forklift extends Model
                                 ->whereColumn('forklift_id', '=', 'maintenances.forklift_id')
                                 ->where('maintenance_at', '>', now())
                                 ->where('preventive', 1);
+                        });
+                });
+        })
+        ->orderBy('maintenance_at', 'asc')
+        ->orderBy('id', 'desc')
+        ->limit(1);
+    }
+    public function next_general()
+    {
+        return $this->hasOne(Maintenance::class, 'forklift_id')
+        ->where('preventive', 0)
+        ->where('status', 0)
+        ->where('type', 'Time')
+        ->where(function ($query) {
+            $query->where('maintenance_at', '>=', now())
+                ->orWhere(function ($query) {
+                    $query->where('maintenance_at', '<', now())
+                        ->whereNotExists(function ($query) {
+                            $query->select(DB::raw(1))
+                                ->from('maintenances')
+                                ->whereColumn('forklift_id', '=', 'maintenances.forklift_id')
+                                ->where('maintenance_at', '>', now())
+                                ->where('preventive', 0);
                         });
                 });
         })

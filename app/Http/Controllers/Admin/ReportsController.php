@@ -25,6 +25,7 @@ class ReportsController extends Controller
 
     public function control(Request $request)
     {
+        // dd($request->all());
         $forklift = Forklift::
             // where('device_id', '!=', null)
             // ->where('device_id', '!=', 'Not assigned')
@@ -46,7 +47,7 @@ class ReportsController extends Controller
                         $object = new stdClass();
                         $object->forklift = $value;
                         $object->position = $val;
-                       if ($val->attributes->motion == 1 && (strtotime($val->serverTime) >= strtotime('-1 hour'))) {
+                        if ($val->attributes->motion == 1 && (strtotime($val->serverTime) >= strtotime('-1 hour'))) {
                             $object->position->status = "moving";
                         } else if (isset($val->attributes->ignition) && $val->attributes->ignition == 1 && $val->attributes->motion == 0  && (strtotime($val->serverTime) >= strtotime('-1 hour'))) {
                             $object->position->status = "idle";
@@ -54,7 +55,7 @@ class ReportsController extends Controller
                             $object->position->status = "stopped";
                         } elseif (strtotime($val->serverTime) <= strtotime('-1 hour')) {
                             $object->position->status = "in_active";
-                        } 
+                        }
                         array_push($device_array, $object->position->deviceId);
                         array_push($response, $object);
                         break;
@@ -69,17 +70,23 @@ class ReportsController extends Controller
                 } else {
                     $found_position = 0;
                 }
-            }else{  
+            } else {
                 $object = new stdClass();
                 $object->forklift = $value;
                 $object->position = null;
                 // dd($object);
-                array_push($response, $object);}
+                array_push($response, $object);
+            }
         }
         $device_ids = substr($device_ids, 0, -1);
-        $current_date = date('Y-m-d', strtotime('now'));
-        $from = $current_date . 'T00:00:00Z';
-        $to = $current_date . 'T23:59:59Z';
+        if (isset($request->from)) {
+            $from = $request->from . 'T00:00:00Z';
+            $to = $request->to . 'T23:59:59Z';
+        } else {
+            $current_date = date('Y-m-d', strtotime('now'));
+            $from = $current_date . 'T00:00:00Z';
+            $to = $current_date . 'T23:59:59Z';
+        }
         $data =  $this->TcDeviceService->alarms($device_ids, $from, $to);
 
         foreach ($response as $key => $value) {
@@ -97,7 +104,9 @@ class ReportsController extends Controller
                 }
             }
         }
-        return view('admin.reports.operational.control', compact('response', 'forklift'));
+        $from = explode("T", $from)[0];
+        $to = explode("T", $to)[0];
+        return view('admin.reports.operational.control', compact('response', 'forklift', 'from', 'to'));
     }
 
     public function getAlarms(Request $request)
@@ -140,11 +149,8 @@ class ReportsController extends Controller
     public function maintenance(Request $request)
     {
         // $forklift  = Forklift::where('device_id', '!=', null)->with('device', 'pending_maintenance', 'company', 'warehouse', 'operator')->withCount('total_inspections', 'observed_inspections', 'preventive')->paginate(10);
-        $forklift = Forklift::
-            // where('device_id', '!=', null)
-            // ->where('device_id', '!=', 'Not assigned')
-            leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names FROM forklifts LEFT JOIN users ON FIND_IN_SET(users.id, forklifts.operator_id) > 0 GROUP BY forklifts.id) as operator_names'), 'forklifts.id', '=', 'operator_names.id')
-            ->with('device', 'pending_maintenance', 'daily_checklist', 'corrective_hours', 'company', 'warehouse')
+        $forklift = Forklift::leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names FROM forklifts LEFT JOIN users ON FIND_IN_SET(users.id, forklifts.operator_id) > 0 GROUP BY forklifts.id) as operator_names'), 'forklifts.id', '=', 'operator_names.id')
+            ->with('device', 'pending_maintenance', 'daily_checklist', 'general_hours', 'company', 'warehouse')
             ->withCount('total_inspections', 'observed_inspections', 'preventive')
             ->paginate(10);
 
@@ -173,8 +179,8 @@ class ReportsController extends Controller
                         } else if ((!isset($val->attributes->motion) || (isset($val->attributes->motion) && $val->attributes->motion == 0)) && (!isset($val->attributes->ignition) || (isset($val->attributes->ignition) && $val->attributes->ignition == 0)) && (strtotime($val->serverTime) >= strtotime('-1 hour'))) {
                             $object->position->status = "stopped";
                         }
-                        foreach($tc_devices as $tc_device){
-                            if($tc_device->id == $value->device->tc_device_id){
+                        foreach ($tc_devices as $tc_device) {
+                            if ($tc_device->id == $value->device->tc_device_id) {
                                 $object->engineKill =  !isset($tc_device->attributes->engineKill) ? 0 : ($tc_device->attributes->engineKill == 0 ? 0 : 1);
                             }
                         }
@@ -192,7 +198,7 @@ class ReportsController extends Controller
                 } else {
                     $found_position = 0;
                 }
-            }else{
+            } else {
                 $object = new stdClass();
                 $object->forklift = $value;
                 $object->position = null;
@@ -201,10 +207,15 @@ class ReportsController extends Controller
             }
         }
         $device_ids = substr($device_ids, 0, -1);
-        // $current_date = date('Y-m-d', strtotime('now'));
-        // $from = $current_date . 'T00:00:00Z';
-        // $to = $current_date . 'T23:59:59Z';
-        $data =  $this->TcDeviceService->maintenanceAlarmsCount($device_ids);
+        if (isset($request->from)) {
+            $from = $request->from . 'T00:00:00Z';
+            $to = $request->to . 'T23:59:59Z';
+        } else {
+            $current_date = date('Y-m-d', strtotime('now'));
+            $from = $current_date . 'T00:00:00Z';
+            $to = $current_date . 'T23:59:59Z';
+        }
+        $data =  $this->TcDeviceService->maintenanceAlarmsCount($device_ids, $from, $to);
 
         // dd($data);
         foreach ($response as $key => $value) {
@@ -227,7 +238,9 @@ class ReportsController extends Controller
             }
         }
         // dd($response);
-        return view('admin.reports.operational.maintenance', compact('response', 'forklift'));
+        $from = explode("T", $from)[0];
+        $to = explode("T", $to)[0];
+        return view('admin.reports.operational.maintenance', compact('response', 'forklift', 'from', 'to'));
     }
 
     public function maintenanceAlarms(Request $request)
@@ -262,13 +275,21 @@ class ReportsController extends Controller
             ->where('completed_at', '<', $to)
             ->count();
 
-        $data['corrective'] = Maintenance::where('forklift_id', $request->forklift_id)
+        $data['general'] = Maintenance::where('forklift_id', $request->forklift_id)
             ->where('status', 1)
             ->where('preventive', 0)
             ->where('completed_at', '>', $from)
             ->where('completed_at', '<', $to)
             ->count();
 
+        $data['corrective'] = Maintenance::where('forklift_id', $request->forklift_id)
+            ->where('status', 1)
+            ->where('preventive', 2)
+            ->where('completed_at', '>', $from)
+            ->where('completed_at', '<', $to)
+            ->count();
+
+        // dd($data);
         // dd($data);
         // $data['maintenance'] = Maintenance::where('preventive', 1)->where('status', 1)->where('maintenance_at', '>=', $from_date)->where('maintenance_at', '<=', $to_date)->count();
 
@@ -339,7 +360,7 @@ class ReportsController extends Controller
                 } else {
                     $found_position = 0;
                 }
-            }else{
+            } else {
                 $object = new stdClass();
                 $object->forklift = $value;
                 $object->position = null;
@@ -348,9 +369,14 @@ class ReportsController extends Controller
             }
         }
         $device_ids = substr($device_ids, 0, -1);
-        $current_date = date('Y-m-d', strtotime('now'));
-        $from = $current_date . 'T00:00:00Z';
-        $to = $current_date . 'T23:59:59Z';
+        if (isset($request->from)) {
+            $from = $request->from . 'T00:00:00Z';
+            $to = $request->to . 'T23:59:59Z';
+        } else {
+            $current_date = date('Y-m-d', strtotime('now'));
+            $from = $current_date . 'T00:00:00Z';
+            $to = $current_date . 'T23:59:59Z';
+        }
         $data =  $this->TcDeviceService->alarms($device_ids, $from, $to);
 
         foreach ($response as $key => $value) {
@@ -371,7 +397,9 @@ class ReportsController extends Controller
 
         // dd($response);   
         // }
-        return view('admin.reports.operational.productivity', compact('response', 'forklift'));
+        $from = explode("T", $from)[0];
+        $to = explode("T", $to)[0];
+        return view('admin.reports.operational.productivity', compact('response', 'forklift', 'from', 'to'));
     }
 
 
@@ -424,7 +452,7 @@ class ReportsController extends Controller
                 } else {
                     $found_position = 0;
                 }
-            }else{
+            } else {
                 $object = new stdClass();
                 $object->forklift = $value;
                 $object->position = null;
@@ -433,9 +461,14 @@ class ReportsController extends Controller
             }
         }
         $device_ids = substr($device_ids, 0, -1);
-        $current_date = date('Y-m-d', strtotime('now'));
-        $from = $current_date . 'T00:00:00Z';
-        $to = $current_date . 'T23:59:59Z';
+        if (isset($request->from)) {
+            $from = $request->from . 'T00:00:00Z';
+            $to = $request->to . 'T23:59:59Z';
+        } else {
+            $current_date = date('Y-m-d', strtotime('now'));
+            $from = $current_date . 'T00:00:00Z';
+            $to = $current_date . 'T23:59:59Z';
+        }
         $data =  $this->TcDeviceService->alarms($device_ids, $from, $to);
 
         foreach ($response as $key => $value) {
@@ -457,7 +490,9 @@ class ReportsController extends Controller
 
         // dd($response);   
         // }
-        return view('admin.reports.operational.security', compact('response', 'forklift'));
+        $from = explode("T", $from)[0];
+        $to = explode("T", $to)[0];
+        return view('admin.reports.operational.security', compact('response', 'forklift','from','to'));
     }
 
     public function getChecklists(Request $request)
@@ -597,7 +632,7 @@ class ReportsController extends Controller
                 } else {
                     $found_position = 0;
                 }
-            }else{
+            } else {
                 $object = new stdClass();
                 $object->forklift = $value;
                 $object->position = null;
@@ -606,9 +641,14 @@ class ReportsController extends Controller
             }
         }
         $device_ids = substr($device_ids, 0, -1);
-        $current_date = date('Y-m-d', strtotime('now'));
-        $from = $current_date . 'T00:00:00Z';
-        $to = $current_date . 'T23:59:59Z';
+        if (isset($request->from)) {
+            $from = $request->from . 'T00:00:00Z';
+            $to = $request->to . 'T23:59:59Z';
+        } else {
+            $current_date = date('Y-m-d', strtotime('now'));
+            $from = $current_date . 'T00:00:00Z';
+            $to = $current_date . 'T23:59:59Z';
+        }
         $data =  $this->TcDeviceService->alarms($device_ids, $from, $to);
 
         foreach ($response as $key => $value) {
@@ -629,7 +669,9 @@ class ReportsController extends Controller
 
         // dd($response);   
         // }
-        return view('admin.reports.documents.forklift', compact('response', 'forklift'));
+        $from = explode("T", $from)[0];
+        $to = explode("T", $to)[0];
+        return view('admin.reports.documents.forklift', compact('response', 'forklift','from','to'));
     }
     public function operator(Request $request)
     {
@@ -637,7 +679,17 @@ class ReportsController extends Controller
         $operator  = User::where('type', "Forklift Operator")->with('company', 'warehouse')->paginate(10);
         // dd($operator);
 
-        return view('admin.reports.documents.operator', compact('operator', 'operator'));
+            if (isset($request->from)) {
+                $from = $request->from . 'T00:00:00Z';
+                $to = $request->to . 'T23:59:59Z';
+            } else {
+                $current_date = date('Y-m-d', strtotime('now'));
+                $from = $current_date . 'T00:00:00Z';
+                $to = $current_date . 'T23:59:59Z';
+            }
+            $from = explode("T", $from)[0];
+            $to = explode("T", $to)[0];
+        return view('admin.reports.documents.operator', compact('operator', 'operator','from','to'));
     }
     public function operator_scoring(Request $request)
     {
@@ -652,9 +704,14 @@ class ReportsController extends Controller
             array_push($response, $value);
         }
         $device_ids = substr($device_ids, 0, -1);
-        $current_date = date('Y-m-d', strtotime('now'));
-        $from = $current_date . 'T00:00:00Z';
-        $to = $current_date . 'T23:59:59Z';
+        if (isset($request->from)) {
+            $from = $request->from . 'T00:00:00Z';
+            $to = $request->to . 'T23:59:59Z';
+        } else {
+            $current_date = date('Y-m-d', strtotime('now'));
+            $from = $current_date . 'T00:00:00Z';
+            $to = $current_date . 'T23:59:59Z';
+        }
         $data =  $this->TcDeviceService->alarms($device_ids, $from, $to);
 
         foreach ($response as $key => $value) {
@@ -672,16 +729,17 @@ class ReportsController extends Controller
             }
         }
         // dd($response);  
-
-        return view('admin.reports.scoring.operator', compact('response', 'operator'));
+        $from = explode("T", $from)[0];
+        $to = explode("T", $to)[0];
+        return view('admin.reports.scoring.operator', compact('response', 'operator','from','to'));
     }
 
     public function forklift_scoring(Request $request)
     {
         $forklift  = Forklift::where('id', '>', 0)
-        // ->where('device_id', '!=', 'Not assigned')
-        // ->where('device_id', '!=', null)
-        ->with('device', 'company', 'warehouse', 'latest_preventive', 'latest_corrective')->withCount('corrective')->paginate(10);
+            // ->where('device_id', '!=', 'Not assigned')
+            // ->where('device_id', '!=', null)
+            ->with('device', 'company', 'warehouse', 'latest_preventive', 'latest_corrective')->withCount('corrective')->paginate(10);
         $device_ids = '';
         $data =  $this->TcDeviceService->positions();
         $response = [];
@@ -719,7 +777,7 @@ class ReportsController extends Controller
                 } else {
                     $found_position = 0;
                 }
-            }else{
+            } else {
                 $object = new stdClass();
                 $object->forklift = $value;
                 $object->position = null;
@@ -728,6 +786,16 @@ class ReportsController extends Controller
             }
         }
         // dd($response);
-        return view('admin.reports.scoring.forklift', compact('response', 'forklift'));
+        if (isset($request->from)) {
+            $from = $request->from . 'T00:00:00Z';
+            $to = $request->to . 'T23:59:59Z';
+        } else {
+            $current_date = date('Y-m-d', strtotime('now'));
+            $from = $current_date . 'T00:00:00Z';
+            $to = $current_date . 'T23:59:59Z';
+        }
+        $from = explode("T", $from)[0];
+        $to = explode("T", $to)[0];
+        return view('admin.reports.scoring.forklift', compact('response', 'forklift','from','to'));
     }
 }

@@ -69,7 +69,7 @@
                         <div class="dropdown-menu">
                             <a class="dropdown-item " href="{{ url('operational/control') }}">
                                 {{ __('messages.control') }}</a>
-                            <a class="dropdown-item" href="{{ url('operational/maintainence') }}">
+                            <a class="dropdown-item" href="{{ url('operational/maintenance') }}">
                                 {{ __('messages.maintainance') }}</a>
                             <a class="dropdown-item active"
                                 href="{{ url('operational/productivity') }}">{{ __('messages.productivity') }}</a>
@@ -128,8 +128,8 @@
                         </li>
                     @else
                         <li class="page-item">
-                            <a class="page-link" href="{{ $forklift->previousPageUrl() }}" rel="prev"
-                                aria-label="@lang('pagination.previous')">&lsaquo;</a>
+                            <a class="page-link" href="{{ $forklift->previousPageUrl() . "&from=$from&to=$to" }}"
+                                rel="prev" aria-label="@lang('pagination.previous')">&lsaquo;</a>
                         </li>
                     @endif
 
@@ -140,15 +140,15 @@
                                     class="page-link">{{ $page }}</span></li>
                         @else
                             <li class="page-item"><a class="page-link"
-                                    href="{{ $url }}">{{ $page }}</a></li>
+                                    href="{{ $url . "&from=$from&to=$to" }}">{{ $page }}</a></li>
                         @endif
                     @endforeach
 
                     {{-- Next Page Link --}}
                     @if ($forklift->hasMorePages())
                         <li class="page-item">
-                            <a class="page-link" href="{{ $forklift->nextPageUrl() }}" rel="next"
-                                aria-label="@lang('pagination.next')">&rsaquo;</a>
+                            <a class="page-link" href="{{ $forklift->nextPageUrl() . "&from=$from&to=$to" }}"
+                                rel="next" aria-label="@lang('pagination.next')">&rsaquo;</a>
                         </li>
                     @else
                         <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.next')">
@@ -174,6 +174,29 @@
     <!--begin::Content container-->
     <div id="kt_app_content_container" class="app-container  mx-5">
 
+        <div class="row mb-2">
+            <div class="col-md-4">
+            </div>
+            <div class="col-md-8">
+                <form action="{{ url('operational/productivity') }}" method="GET">
+                    <div class="row">
+                        @csrf
+                        <label class="col-md-1" style="    margin-top: 10px;" for="">From:</label>
+                        <input class="col-md-4 form-control " name="from" type="date"
+                            value="{{ $from }}">
+                        {{-- </div> 
+                    <div class="row"> --}}
+                        <label class="col-md-1" style="    margin-top: 10px;" for="">To:</label>
+                        <input class="col-md-4 form-control" name="to" value="{{ $to }}"
+                            type="date">
+                        <div class="col-md-1">
+                            <button type="submit" class="btn btn-sm btn-primary">Search</button>
+                        </div>
+
+                    </div>
+                </form>
+            </div>
+        </div>
         {{-- <div class="container-fluid"> --}}
         <div class="row" id="table-responsive">
             <div class="col-lg-4 mb-5">
@@ -215,12 +238,19 @@
                                             {{ __('messages.week') }}</th>
                                         <th class="info-table-header  cursor-pointer" time="Month" scope="col">
                                             {{ __('messages.month') }}</th>
+                                        <th class="info-table-header  cursor-pointer" time="Custom" scope="col">
+                                            {{ __('messages.custom') }}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr>
-                                        <td colspan="4" width="40%" class="text-center" id="date_report">
-                                            {{ date('Y-m-d') }}</td>
+                                        <td colspan="5" width="40%" class="text-center" id="date_report">
+                                            @if ($from != date('Y-m-d'))
+                                                {{ $from . ' - ' . $to }}
+                                            @else
+                                                {{ date('Y-m-d') }}
+                                            @endif
+                                        </td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -295,7 +325,7 @@
                             </div>
 
                         </div>
-                        <div id="kt_card_widget_13_chart" class="row p-6">
+                        {{-- <div id="kt_card_widget_13_chart" class="row p-6">
                             <div class="form-group">
                                 <label for="week-input">Select Week:</label>
                                 <input type="week" id="week-input" onchange="weekChange()" name="week"
@@ -307,7 +337,7 @@
                                 <input type="month" id="month-input" onchange="monthChange()" name="month"
                                     class="form-control">
                             </div>
-                        </div>
+                        </div> --}}
                     </div>
                 </div>
             </div>
@@ -732,7 +762,12 @@
 <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 
+@php($today = date('Y-m-d', strtotime('now')))
 <script>
+    var today_navigate = {!! json_encode($today) !!}
+    var from_navigate = {!! json_encode($from) !!}
+    var to_navigate = {!! json_encode($to) !!}
+
     var leaflet = L.map('map', {
         center: [45.521743896993634, -74.18518066406251],
         zoom: 9,
@@ -843,6 +878,13 @@
                 month_ago.setDate(today.getDate() - 30);
                 var starting_date = month_ago.toLocaleDateString();
                 var ending_date = today.toLocaleDateString();
+                break;
+            case "Custom":
+                type = 'Custom';
+                var starting_date = from_navigate;
+                var ending_date = to_navigate;
+                // $("#start-date").val(starting_date)
+                // $("#end-date").val(ending_date)
                 break;
         }
         var date_range = starting_date + ' - ' + ending_date;
@@ -982,7 +1024,12 @@
         $("#fork_last_time").html(last_time)
         $("#fork_alarms").html(braking + accelerations);
         $("#contact").html(contact);
-        $(".info-table-header:first").trigger("click");
+
+        if (today_navigate != from_navigate) {
+            $(".info-table-header:last").trigger("click");
+        } else {
+            $(".info-table-header:first").trigger("click");
+        }
     });
     $("#fork_loc").on('click', function() {
         $("#mapModal").modal("show");

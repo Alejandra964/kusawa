@@ -126,8 +126,8 @@
                     <div class="card-toolbar">
                         <!--begin::Button-->
 
-                        <button data-toggle="modal" data-target="#maintenanceAddModal"
-                            class="btn btn-primary font-weight-bolder">
+                        <button data-toggle="modal" data-target="#maintenanceParameter" class="btn font-weight-bolder"
+                            style="background:#f9c95b">
                             <span class="svg-icon svg-icon-md">
                                 <!--begin::Svg Icon | path:assets/media/svg/icons/Design/Flatten.svg-->
                                 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
@@ -141,7 +141,26 @@
                                     </g>
                                 </svg>
                                 <!--end::Svg Icon-->
-                            </span> {{ __('messages.add_maintenance') }}
+                            </span> {{ __('messages.maintenance_parameters') }}
+                        </button>
+                        &nbsp;
+                        <button data-toggle="modal" data-target="#maintenanceAddModal"
+                            class="btn btn-primary font-weight-bolder">
+                            <span class="svg-icon svg-icon-md">
+                                <!--begin::Svg Icon | path:assets/media/svg/icons/Design/Flatten.svg-->
+                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                                    width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
+                                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                        <rect x="0" y="0" width="24" height="24"></rect>
+                                        <circle fill="#000000" cx="9" cy="15" r="6">
+                                        </circle>
+                                        <path
+                                            d="M8.8012943,7.00241953 C9.83837775,5.20768121 11.7781543,4 14,4 C17.3137085,4 20,6.6862915 20,10 C20,12.2218457 18.7923188,14.1616223 16.9975805,15.1987057 C16.9991904,15.1326658 17,15.0664274 17,15 C17,10.581722 13.418278,7 9,7 C8.93357256,7 8.86733422,7.00080962 8.8012943,7.00241953 Z"
+                                            fill="#000000" opacity="0.3"></path>
+                                    </g>
+                                </svg>
+                                <!--end::Svg Icon-->
+                            </span> {{ __('messages.maintenance_performed') }}
                         </button>
 
                         <!--end::Button-->
@@ -254,14 +273,14 @@
                     @csrf
                     <div class="card-body">
 
-
                         <div class="form-group">
                             <label>{{ __('messages.select_forklift') }}:</label>
                             <select class="form-control form-control-solid" name="forklift_id" required>
                                 <option value="" selected hidden>-- {{ __('messages.select_forklift') }} --
                                 </option>
                                 @foreach ($forklifts as $key => $value)
-                                    <option value="{{ $value->id }}">{{ $value->make . ' ' . $value->model . " - " . $value->reg_no}}
+                                    <option value="{{ $value->id }}">
+                                        {{ $value->reg_no . ' -- ' . $value->make . ' ' . $value->model . ' - ' }}
                                     </option>
                                 @endforeach
                             </select>
@@ -271,29 +290,18 @@
                             <select class="form-control form-control-solid" name="preventive" required>
                                 <option value="0" selected>General</option>
                                 <option value="1">Preventive</option>
+                                <option value="2">Corrective</option>
 
                             </select>
                         </div>
-
-                        <div class="form-group" style="display: none">
-                            <label>Select Type:</label>
-                            <select class="form-control form-control-solid type-maintenance" name="type" required>
-                                <option value="Distance">Distance</option>
-                                <option value="Time" selected>Time</option>
-
-                            </select>
+                        <div class="form-group ">
+                            <label>{{ __('messages.duration') }}:</label>
+                            <input type="number" name="duration" placeholder="Enter number of days..."
+                                class="form-control form-control-solid" />
                         </div>
-
-
-                        <div class="form-group odometer" style="display:none;">
-                            <label>Distance (km):</label>
-                            <input type="number" name="odometer" placeholder="Enter distance..."
-                                class=" form-control form-control-solid" />
-                        </div>
-                        <div class="form-group maintenance-duration">
-
-                            <label>{{ __('messages.hours') }}:</label>
-                            <input type="number" name="hours" placeholder="{{ __('messages.insert_hours') }}..."
+                        <div class="form-group ">
+                            <label>{{ __('messages.date') }}:</label>
+                            <input type="date" name="date" required placeholder="Enter maintenance date..."
                                 class="form-control form-control-solid" />
                         </div>
                         <div class="form-group">
@@ -301,7 +309,6 @@
                             <textarea name="description" rows="4" class="form-control form-control-solid" cols="40"></textarea>
 
                         </div>
-                        {{-- </div> --}}
 
                     </div>
 
@@ -332,10 +339,12 @@
 
                     <div class="form-group">
                         <label>{{ __('messages.select_forklift') }}:</label>
-                        <select class="form-control form-control-solid" name="forklift_id" id="forklifts" required>
-                            <option value="" selected hidden>-- {{ __('messages.select_forklift') }} --</option>
+                        <select class="form-control form-control-solid" name="forklift_id" id="forklift_id" required>
+                            <option value="" selected hidden>-- {{ __('messages.select_forklift') }} --
+                            </option>
                             @foreach ($forklifts as $key => $value)
-                                <option value="{{ $value->id }}">{{ $value->make . ' ' . $value->model . " - " . $value->reg_no }}
+                                <option value="{{ $value->id }}">
+                                    {{ $value->reg_no . ' -- ' . $value->make . ' ' . $value->model . ' - ' }}
                                 </option>
                             @endforeach
                         </select>
@@ -345,30 +354,20 @@
                         <select class="form-control form-control-solid" name="preventive" id="preventive" required>
                             <option value="0" selected>General</option>
                             <option value="1">Preventive</option>
+                            <option value="2">Corrective</option>
 
                         </select>
                     </div>
+                    <div class="form-group ">
 
-                    <div class="form-group" style="display:none">
-                        <label>Select Type:</label>
-                        <select class="form-control form-control-solid type-maintenance" name="type"
-                            id="type" required>
-                            <option value="Distance">Distance</option>
-                            <option value="Time" selected>Time</option>
-
-                        </select>
+                        <label>{{ __('messages.duration') }}:</label>
+                        <input type="number" name="duration" id="duration" placeholder="Enter number of days..."
+                            class="form-control form-control-solid" />
                     </div>
-
-
-                    <div class="form-group odometer" style="display:none;">
-                        <label>Distance (km):</label>
-                        <input type="number" name="odometer" placeholder="Enter distance..." id="odometer"
-                            class=" form-control form-control-solid" />
-                    </div>
-                    <div class="form-group maintenance-duration">
-                        <label>{{ __('messages.hours') }}:</label>
-                        <input type="number" name="hours" placeholder="{{ __('messages.insert_hours') }}..."
-                            id="hours" class="form-control form-control-solid" />
+                    <div class="form-group ">
+                        <label>{{ __('messages.date') }}:</label>
+                        <input type="date" name="date" id="date" required
+                            placeholder="Enter maintenance date..." class="form-control form-control-solid" />
                     </div>
                     <div class="form-group">
                         <label>{{ __('messages.description') }}</label>
@@ -378,7 +377,6 @@
                     </div>
                     <div class="card-footer">
                         <input type="hidden" id="hidden_maintenance_id" name="maintenance_id" />
-
                         <button type="submit" class="btn btn-primary mr-2">{{ __('messages.update') }}</button>
                         <button type="reset" class="btn btn-secondary"
                             data-dismiss="modal">{{ __('messages.cancel') }}</button>
@@ -397,7 +395,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="maintenanceStatusModalLabel">Change Status</h5>
+                <h5 class="modal-title" id="maintenanceStatusModalLabel">Complete Maintenance</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <i aria-hidden="true" class="ki ki-close"></i>
                 </button>
@@ -405,18 +403,37 @@
             <form action="{{ url('/update/maintenance/status') }}" method="POST">
                 @csrf
                 <div class="modal-body">
-                    <div class="form-group">
-                        <label> Status:</label>
-                        <select class="form-control form-control-solid" id="status" required name="status">
-                            {{-- <option value="0">Cancelled</option> --}}
-                            <option selected value="0">Pending</option>
-                            <option value="1">Complete</option>
-                        </select>
+
+                    <div class="form-group row">
+                        <label class="col-3 col-form-label">Feedback</label>
+                        <div class="col-9 col-form-label">
+                            <div class="radio-inline">
+
+                                <label class="radio radio-success">
+                                    <input type="radio" name="observation" value="0" checked="checked" />
+                                    <span></span>
+                                    Not Observed
+                                </label>
+                                <label class="radio radio-danger">
+                                    <input type="radio" name="observation" value="1" />
+                                    <span></span>
+                                    Observed
+                                </label>
+
+                            </div>
+                            <span class="form-text text-muted">How was the maintenance?</span>
+                        </div>
                     </div>
+                    <div class="form-group">
+                        <label>{{ __('messages.description') }}</label>
+                        <textarea name="description" rows="4" class="form-control form-control-solid" cols="40"></textarea>
+                    </div>
+
                 </div>
                 <div class="modal-footer">
+                    <input type="hidden" name="status" value="1" />
                     <input type="hidden" id="maintenanceId" name="maintenance_id" />
-                    <input type="submit" class="btn btn-primary font-weight-bold" value="Update" />
+                    <input type="submit" class="btn btn-primary font-weight-bold" value="Complete" />
                     <button type="button" class="btn btn-light-primary font-weight-bold"
                         data-dismiss="modal">Close</button>
                 </div>
@@ -448,8 +465,54 @@
     </div>
 </div>
 
-
-
+<div class="modal fade" id="maintenanceParameter" tabindex="-1" role="dialog"
+    aria-labelledby="maintenanceParameterLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="maintenanceParameterLabel">{{ __('messages.maintenance_parameters') }}
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <i aria-hidden="true" class="ki ki-close"></i>
+                </button>
+            </div>
+            <form action="{{ url('/maintenance/parameters/update') }}" method="POST">
+                @csrf
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>{{ __('messages.select_forklift') }}:</label>
+                        <select class="form-control form-control-solid" name="forklift_id" id="forklift_parameter"
+                            required>
+                            <option value="" selected hidden>-- {{ __('messages.select_forklift') }} --
+                            </option>
+                            @foreach ($forklifts as $key => $value)
+                                <option value="{{ $value->id }}"
+                                    parameter="{{ json_encode($value->parameter) }}">
+                                    {{ $value->reg_no . ' -- ' . $value->make . ' ' . $value->model . ' - ' }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>{{ __('messages.general_hours') }}</label>
+                        <input name="general_hours" id="general_hours" type="number"
+                            class="form-control form-control-solid" />
+                    </div>
+                    <div class="form-group">
+                        <label>{{ __('messages.preventive_hours') }}</label>
+                        <input name="preventive_hours" id="preventive_hours" type="number"
+                            class="form-control form-control-solid" />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-primary font-weight-bold" type="submit">Update</button>
+                    <button type="button" class="btn btn-light-primary font-weight-bold"
+                        data-dismiss="modal">Close</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
 <!--end::Content-->
 @include('user.include.footer')
 
@@ -501,15 +564,7 @@
     $("#users_main_menu").addClass("menu-item-active");
 
 
-    $(".type-maintenance").change(function() {
-        if ($(this).val() == "Distance") {
-            $(".odometer").css("display", "block");
-            $(".maintenance-duration").css("display", "none");
-        } else {
-            $(".odometer").css("display", "none");
-            $(".maintenance-duration").css("display", "block");
-        }
-    });
+
 
     $(document).on('click', '.edit-status', function() {
         let id = $(this).attr('maintenance_id')
@@ -535,21 +590,11 @@
                 $("#editForm")[0].reset();
 
                 $("#hidden_maintenance_id").val(data.id);
-                $("#forklifts").val(data.forklift_id)
-                $("#days").val(data.days)
-                $("#hours").val(data.hours)
-                $("#odometer").val(data.odometer)
+                $("#forklift_id").val(data.forklift_id)
+                $("#duration").val(data.days)
+                $("#date").val(data.maintenance_at.split(' ')[0])
                 $("#description").val(data.description)
                 $("#preventive").val(data.preventive)
-                $("#type").val(data.type)
-
-                if ($("#type").val() == "Distance") {
-                    $(".odometer").css("display", "block");
-                    $(".maintenance-duration").css("display", "none");
-                } else {
-                    $(".odometer").css("display", "none");
-                    $(".maintenance-duration").css("display", "block");
-                }
 
             }
         });
@@ -564,6 +609,20 @@
     });
 
 
+
+    $("#forklift_parameter").on('change', function() {
+        let parameter = $("#forklift_parameter option:selected").attr('parameter')
+        // console.log(parameter);
+        if (parameter == 'null') {
+            $("#preventive_hours").val('')
+            $("#general_hours").val('')
+        } else {
+            parameter = JSON.parse(parameter)
+            console.log(parameter);
+            $("#preventive_hours").val(parameter.preventive_hours)
+            $("#general_hours").val(parameter.general_hours)
+        }
+    });
 
     $(document).ready(function() {
         var table = $('#maintenance_datatable').DataTable({
@@ -591,31 +650,53 @@
                 }
             }, {
                 data: 'maintenance_at',
-                title: 'Time',
+                title: 'Maintenance&nbsp;Date',
                 render: function(data, type, row) {
-                    if (row.type == "Time") {
-                        const dateString = data;
-                        const dateObj = new Date(dateString);
-                        const currentTime = new Date();
-                        const timeDiffMs = dateObj - currentTime;
-                        const remainingHours = Math.round(timeDiffMs / (1000 * 60 * 60));
-                        if (remainingHours < 0 && row.status == 1) {
-                            return "Completed"
+                    if (row.maintenance_at) {
+                        let date = row.maintenance_at != null ? row
+                            .maintenance_at.split(' ')[0] : '';
+
+                        return date;
+                    }
+                    return '-';
+                }
+            }, {
+                data: 'current_engine_hours',
+                title: 'Current&nbsp;Engine&nbsp;Hours',
+                render:function(data,type,row){
+                    if(data != null ){
+                        return data
+                    }
+                    return 0
+                }
+               
+            }, {
+                data: 'hours',
+                title: 'Parameter',
+                render: function(data, type, row) {
+
+                    // if(data.type == "")
+                    if (row.status == 1) {
+                        return "<span class='badge badge-success'>Completed</span>"
+                    } else if (row.type == "Time" && row.preventive != 2) {
+                        if (Date.now() > new Date(row.maintenance_at).getTime()) {
+                            return "<span class='badge badge-danger'>Expired</span>"
                         }
-                        if (remainingHours < 0 && row.status == 0) {
-                            return "Expired"
-                        }
-                        return remainingHours + " Hrs"
+                        return "Hours&nbsp;Left:<span class='badge badge-warning'>" + data +
+                            "</span>"
                     } else {
                         return "-"
                     }
                 }
+
             }, {
                 data: 'preventive',
-                title: 'Severity',
+                title: 'Type',
                 render: function(data, type, row) {
                     if (data == 1) {
                         return "<span class=''>Preventive</span>"
+                    } else if (data == 2) {
+                        return "<span class=''>Corrective</span>"
                     } else {
                         return "<span class=''>General</span>"
                     }
@@ -659,7 +740,7 @@
                             ' class="delete-maintenance btn btn-sm btn-clean btn-icon" title="Delete">	                            <span class="svg-icon svg-icon-md">	                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">	                                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">	                                        <rect x="0" y="0" width="24" height="24"></rect>	                                        <path d="M6,8 L6,20.5 C6,21.3284271 6.67157288,22 7.5,22 L16.5,22 C17.3284271,22 18,21.3284271 18,20.5 L18,8 L6,8 Z" fill="#000000" fill-rule="nonzero"></path>	                                        <path d="M14,4.5 L14,4 C14,3.44771525 13.5522847,3 13,3 L11,3 C10.4477153,3 10,3.44771525 10,4 L10,4.5 L5.5,4.5 C5.22385763,4.5 5,4.72385763 5,5 L5,5.5 C5,5.77614237 5.22385763,6 5.5,6 L18.5,6 C18.7761424,6 19,5.77614237 19,5.5 L19,5 C19,4.72385763 18.7761424,4.5 18.5,4.5 L14,4.5 Z" fill="#000000" opacity="0.3"></path>	                                    </g>	                                </svg>	                            </span>	                        </a>'
                         html += '&nbsp;<a href="javascript:;" maintenance_id=' + data +
                             '  status=' + row.status +
-                            ' class="edit-status btn btn-sm btn-clean btn-icon" title="Update Status">	                           <span class="svg-icon svg-icon-primary svg-icon-2x"><!--begin::Svg Icon | path:C:\wamp64\www\keenthemes\themes\metronic\theme\html\demo1\dist/../src/media/svg/icons\Shopping\Settings.svg--><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">        <rect opacity="0.200000003" x="0" y="0" width="24" height="24"/>        <path d="M4.5,7 L9.5,7 C10.3284271,7 11,7.67157288 11,8.5 C11,9.32842712 10.3284271,10 9.5,10 L4.5,10 C3.67157288,10 3,9.32842712 3,8.5 C3,7.67157288 3.67157288,7 4.5,7 Z M13.5,15 L18.5,15 C19.3284271,15 20,15.6715729 20,16.5 C20,17.3284271 19.3284271,18 18.5,18 L13.5,18 C12.6715729,18 12,17.3284271 12,16.5 C12,15.6715729 12.6715729,15 13.5,15 Z" fill="#000000" opacity="0.3"/>        <path d="M17,11 C15.3431458,11 14,9.65685425 14,8 C14,6.34314575 15.3431458,5 17,5 C18.6568542,5 20,6.34314575 20,8 C20,9.65685425 18.6568542,11 17,11 Z M6,19 C4.34314575,19 3,17.6568542 3,16 C3,14.3431458 4.34314575,13 6,13 C7.65685425,13 9,14.3431458 9,16 C9,17.6568542 7.65685425,19 6,19 Z" fill="#000000"/>    </g></svg><!--end::Svg Icon--></span>	                        </a'
+                            ' class="edit-status btn btn-sm btn-clean btn-icon" title="Complete">	                           <span class="svg-icon svg-icon-primary svg-icon-2x"><!--begin::Svg Icon | path:C:\wamp64\www\keenthemes\themes\metronic\theme\html\demo1\dist/../src/media/svg/icons\Shopping\Settings.svg--><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">        <rect opacity="0.200000003" x="0" y="0" width="24" height="24"/>        <path d="M4.5,7 L9.5,7 C10.3284271,7 11,7.67157288 11,8.5 C11,9.32842712 10.3284271,10 9.5,10 L4.5,10 C3.67157288,10 3,9.32842712 3,8.5 C3,7.67157288 3.67157288,7 4.5,7 Z M13.5,15 L18.5,15 C19.3284271,15 20,15.6715729 20,16.5 C20,17.3284271 19.3284271,18 18.5,18 L13.5,18 C12.6715729,18 12,17.3284271 12,16.5 C12,15.6715729 12.6715729,15 13.5,15 Z" fill="#000000" opacity="0.3"/>        <path d="M17,11 C15.3431458,11 14,9.65685425 14,8 C14,6.34314575 15.3431458,5 17,5 C18.6568542,5 20,6.34314575 20,8 C20,9.65685425 18.6568542,11 17,11 Z M6,19 C4.34314575,19 3,17.6568542 3,16 C3,14.3431458 4.34314575,13 6,13 C7.65685425,13 9,14.3431458 9,16 C9,17.6568542 7.65685425,19 6,19 Z" fill="#000000"/>    </g></svg><!--end::Svg Icon--></span>	                        </a'
 
 
                         html += '</div>'

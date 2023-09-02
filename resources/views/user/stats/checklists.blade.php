@@ -77,7 +77,28 @@
     </div>
     <!--end::Container-->
 </div>
-<div id="kt_app_content " class="app-content  flex-column-fluid pt-12">
+<div class="row mb-2">
+    <div class="col-md-2">
+    </div>
+    <div class="col-md-8">
+        <div class="card py-2 px-5">
+            <div class="row">
+                <label class="col-md-1" style="  font-weight: bold;  margin-top: 10px;" for="">From:</label>
+                <input class="col-md-4 form-control " id="from" type="date" value="{{ date('Y-m-d') }}">
+
+                <label class="col-md-1" style="font-weight: bold;margin-left: 80px;margin-top: 10px;"
+                    for="">To:</label>
+                <input class="col-md-4 form-control" id="to" value="{{ date('Y-m-d') }}" type="date">
+                <div class="col-md-1">
+                    <button id="search" class="btn btn-sm btn-primary mt-1">Search</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+    </div>
+</div>
+<div id="kt_app_content " class="app-content  flex-column-fluid pt-4">
     <div id="kt_app_content_container" class="app-container  container-xxl ">
         <div class="row gy-5 g-xl-10">
             {{-- <div class="col-xl-7 mb-5 mb-xl-10">
@@ -162,8 +183,8 @@
 </div>
 </div>
 
-<div class="modal fade p-5" id="observationModal" tabindex="-1" role="dialog" aria-labelledby="activitiesModalLabel"
-    aria-hidden="true">
+<div class="modal fade p-5" id="observationModal" tabindex="-1" role="dialog"
+    aria-labelledby="activitiesModalLabel" aria-hidden="true">
     <div class="modal-dialog " role="document">
         <div class="modal-content">
             <button type="button" class="close" data-dismiss="modal" aria-label="Close">
@@ -193,11 +214,19 @@
     $("#stats_sub_menu").attr('style', "");
     $("#stats_checklists_menu").addClass("menu-item-active");
 
+
+
+    $("#search").on('click', function() {
+        countChecklists()
+        distribution()
+        remark()
+    });
+    
     countChecklists()
 
     function countChecklists() {
         $.ajax({
-            url: "{{ url('/stats/checklists/count') }}",
+            url: "{{ url('/stats/checklists/count') }}"  + "/" + $("#from").val() + "/" + $("#to").val(),
             method: "GET",
             dataType: "json",
             success: function(data) {
@@ -213,15 +242,14 @@
 
     function distribution() {
         $.ajax({
-            url: "{{ url('/stats/checklists/distribution') }}",
+            url: "{{ url('/stats/checklists/distribution') }}"  + "/" + $("#from").val() + "/" + $("#to").val(),
             method: "GET",
             dataType: "json",
             success: function(data) {
 
 
-
                 // Sort the data based on the `cases` property in descending order
-                data.sort(function(a, b) {
+                data.details.sort(function(a, b) {
                     if (b.cases !== a.cases) {
                         return b.cases - a.cases; // Sort by cases in descending order
                     } else {
@@ -235,17 +263,18 @@
                 var all_cases = 0;
                 var remaining_cases = 0;
                 var remaining_total = 0;
-                for (let i = 0; i < data.length; i++) {
-                    all_cases += data[i].cases
+                for (let i = 0; i < data.details.length; i++) {
+                    all_cases += data.details[i].cases
                     if (i < 3) {
                         html += '<tr>'
                         html += '<td>{{ __('messages.observations') }} &nbsp;' + (i + 1) + '</td>'
-                        html += '<td>' + data[i].cases + '</td>'
-                        html += '<td>' + ((data[i].cases / data[i].total_cases) * 100).toFixed(0) + '%</td>'
+                        html += '<td>' + data.details[i].cases + '</td>'
+                        html += '<td>' + ((data.details[i].cases / data.details[i].total_cases) * 100)
+                            .toFixed(0) + '%</td>'
                         html += '</tr>'
                     } else {
-                        remaining_cases += data[i].cases
-                        remaining_total += data[i].total_cases
+                        remaining_cases += data.details[i].cases
+                        remaining_total += data.details[i].total_cases
                     }
                 }
                 html += '<tr>'
@@ -283,8 +312,8 @@
                     };
 
                     // Iterate over the array
-                    for (var i = 0; i < data.length; i++) {
-                        var observation = data[i].observations;
+                    for (var i = 0; i < data.observations.length; i++) {
+                        var observation = data.observations[i];
 
                         // Iterate over the columns and check for "Bad" value
                         for (var column in columnCounts) {
@@ -334,7 +363,9 @@
                         html += '<tr>'
                         html += '<th>' + label + '</th>'
                         html += '<td>' + columnCounts[column] + '</td>'
-                        html += '<td>' + ((columnCounts[column] / data.length) * 100).toFixed(0) +'%</td>'
+                        html += '<td>' + ((columnCounts[column] / data.details.length) * 100)
+                            .toFixed(0) +
+                            '%</td>'
                         html += '</tr>'
 
                         sum_cases += columnCounts[column]
@@ -364,10 +395,12 @@
     }
 
     remark()
+    var radarChart = false
+    var myChart = false
 
     function remark() {
         $.ajax({
-            url: "{{ url('/stats/checklists/remark') }}",
+            url: "{{ url('/stats/checklists/remark') }}"  + "/" + $("#from").val() + "/" + $("#to").val(),
             method: "GET",
             dataType: "json",
             success: function(data) {
@@ -423,55 +456,61 @@
                 var ctx = document.getElementById('myChart').getContext('2d');
 
                 // Create the chart
-                var myChart = new Chart(ctx, {
-                    type: 'bar',
-                    data: {
-                        labels: labels,
-                        datasets: [{
-                            data: values,
-                            label: "{{ __('messages.number_of_cases') }}",
-                            backgroundColor: '#f9c95b',
-                        }]
-                    },
-                    options: {
-                        indexAxis: 'y',
-                        responsive: false,
-                        plugins: {
-                            tooltip: {
-                                callbacks: {
-                                    label: function(context) {
-                                        return context.label + ": " + context.parsed.x;
+                if(!myChart){
+                    myChart = new Chart(ctx, {
+                        type: 'bar',
+                        data: {
+                            labels: labels,
+                            datasets: [{
+                                data: values,
+                                label: "{{ __('messages.number_of_cases') }}",
+                                backgroundColor: '#f9c95b',
+                            }]
+                        },
+                        options: {
+                            indexAxis: 'y',
+                            responsive: false,
+                            plugins: {
+                                tooltip: {
+                                    callbacks: {
+                                        label: function(context) {
+                                            return context.label + ": " + context.parsed.x;
+                                        }
                                     }
                                 }
-                            }
-                        },
-                        scales: {
-                            y: {
-                                beginAtZero: true,
-                                grid: {
-                                    display: false
-                                },
-                                title: {
-                                    display: true,
-                                    text: "{{ __('messages.observations') }}"
-                                }
                             },
-                            x: {
-                                grid: {
-                                    display: false
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    grid: {
+                                        display: false
+                                    },
+                                    title: {
+                                        display: true,
+                                        text: "{{ __('messages.observations') }}"
+                                    }
                                 },
-                                title: {
-                                    display: true,
-                                    text: "{{ __('messages.number_of_cases') }}"
+                                x: {
+                                    grid: {
+                                        display: false
+                                    },
+                                    title: {
+                                        display: true,
+                                        text: "{{ __('messages.number_of_cases') }}"
+                                    },
+                                    ticks: {
+                                        precision: 0 // Display integer values on the x-axis
+                                    }
                                 },
-                                ticks: {
-                                    precision: 0 // Display integer values on the x-axis
-                                }
                             },
-                        },
-
-                    }
-                });
+    
+                        }
+                    });
+                }else{
+                    myChart.data.datasets[0].data = values; // Replace with your updated data
+                    myChart.data.labels = labels; // Replace with your updated data
+                    myChart.update();
+                }
 
 
                 var radarCanvas = document.getElementById("radarChart");
@@ -503,12 +542,20 @@
                     },
                 };
 
-                // Create the radar chart
-                var radarChart = new Chart(radarCanvas, {
-                    type: "radar",
-                    data: data,
-                    options: options,
-                });
+              
+                if (radarChart) {
+                    // Chart already exists, update data
+                    radarChart.data.datasets[0].data = values; // Replace with your updated data
+                    radarChart.data.labels = labels; // Replace with your updated labels
+                    radarChart.update();
+                } else {
+                    // Create the radar chart
+                    radarChart = new Chart(radarCanvas, {
+                        type: "radar",
+                        data: data,
+                        options: options,
+                    });
+                }
             }
         });
 

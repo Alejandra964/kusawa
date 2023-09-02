@@ -84,7 +84,29 @@
     </div>
     <!--end::Container-->
 </div>
-<div id="kt_app_content " class="app-content  flex-column-fluid pt-12">
+
+<div class="row mb-2">
+    <div class="col-md-2">
+    </div>
+    <div class="col-md-8">
+        <div class="card py-2 px-5">
+            <div class="row">
+                <label class="col-md-1" style="  font-weight: bold;  margin-top: 10px;" for="">From:</label>
+                <input class="col-md-4 form-control " id="from" type="date" value="{{ date('Y-m-d') }}">
+
+                <label class="col-md-1" style="font-weight: bold;margin-left: 80px;margin-top: 10px;"
+                    for="">To:</label>
+                <input class="col-md-4 form-control" id="to" value="{{ date('Y-m-d') }}" type="date">
+                <div class="col-md-1">
+                    <button id="search" class="btn btn-sm btn-primary mt-1">Search</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+    </div>
+</div>
+<div id="kt_app_content " class="app-content  flex-column-fluid pt-4">
     <div id="kt_app_content_container" class="app-container  container-xxl ">
         <div class="row gy-5 g-xl-10">
 
@@ -118,7 +140,7 @@
                                         </div>
                                         <div class="mb-2 col-md-4">
                                             <p class="fs-4 bold-20">{{ __('messages.general') }}</p>
-                                            <h2 class="p-5" style="color:#d70504" id="corrective_count"> 0</h2>
+                                            <h2 class="p-5" style="color:#d70504" id="general_count"> 0</h2>
 
                                         </div>
 
@@ -217,6 +239,10 @@
     $("#stats_sub_menu").attr('style', "");
     $("#stats_maintenance_menu").addClass("menu-item-active");
 
+
+    $("#search").on('click', function() {
+        alarms()
+    });
     maintenance()
 
     function maintenance() {
@@ -230,13 +256,16 @@
                 $("#fleet_percentage").html(percentage.toFixed(0) + "%")
 
                 let preventive = 0,
-                    corrective = 0;
+                    corrective = 0,
+                     general = 0;
                 for (let i = 0; i < data.maintenance.length; i++) {
                     // console.log(data.maintenance[i].closest_maintenance);
                     if (data.maintenance[i].closest_maintenance != null) {
                         if (data.maintenance[i].closest_maintenance.preventive == 1) {
                             preventive++;
-                        } else {
+                        } else if (data.maintenance[i].closest_maintenance.preventive == 0) {
+                            general++;
+                        } else if (data.maintenance[i].closest_maintenance.preventive == 2) {
                             corrective++;
                         }
                     }
@@ -244,6 +273,7 @@
 
                 $("#preventive_count").html(preventive)
                 $("#corrective_count").html(corrective)
+                $("#general_count").html(general)
             }
 
         });
@@ -338,7 +368,7 @@
 
     function nextCorrective() {
         $.ajax({
-            url: "{{ url('/admin/stats/maintenance/next/corrective') }}",
+            url: "{{ url('/admin/stats/maintenance/next/general') }}",
             method: "GET",
             dataType: "json",
             success: function(data) {
@@ -574,7 +604,7 @@
 
     function alarms() {
         $.ajax({
-            url: "{{ url('admin/stats/maintenance/alarms') }}",
+            url: "{{ url('admin/stats/maintenance/alarms') }}"  + "/" + $("#from").val() + "/" + $("#to").val(),
             method: "GET",
             dataType: "json",
             success: function(data) {

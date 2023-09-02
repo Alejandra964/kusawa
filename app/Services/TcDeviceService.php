@@ -10,10 +10,17 @@ use DateTime;
 use stdClass;
 use Config;
 use Dflydev\DotAccessData\Data;
+use Illuminate\Support\Facades\DB;
+use PhpParser\JsonDecoder;
 
 class TcDeviceService
 {
     use Curl;
+
+    public function __construct()
+    {
+        $this->adminLogin();
+    }
 
     public function adminLogin()
     {
@@ -231,16 +238,59 @@ class TcDeviceService
             //     array_push($device_array, $event->deviceId);
             // }
         }
-        foreach($data['alarms'] as &$value){
-            $value->eventTime  = date('d-m-Y H:i:s',strtotime($value->eventTime . " -4 hours"));
+        foreach ($data['alarms'] as &$value) {
+            $value->eventTime  = date('d-m-Y H:i:s', strtotime($value->eventTime . " -4 hours"));
         }
-        foreach($data['activities'] as &$value){
-            $value->eventTime  = date('d-m-Y H:i:s',strtotime($value->eventTime . " -4 hours"));
+        foreach ($data['activities'] as &$value) {
+            $value->eventTime  = date('d-m-Y H:i:s', strtotime($value->eventTime . " -4 hours"));
         }
         // dd($data);
         return $data;
     }
 
+    public function eventsLocations($device_ids,$from,$to)
+    {
+        $sessionId = session('cookie');
+        $events = [];
+        // $current_date = date('Y-m-d',strtotime('-5 days'));
+        // $from = $current_date . 'T00:00:00Z';
+        // $to = $current_date . 'T23:59:59Z';
+        $data = $device_ids . '&from=' . $from . '&to=' . $to . '&type=alarm';
+        $events = static::curl('/api/reports/events?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
+        $events = json_decode($events->response);
+        $device_array = [];
+        // dd($events[0]->attributes);
+        // $data['harshAcceleration'] = 0;
+        $i = 0;
+        $data = [];
+        $data['hardBreaking'] = [];
+        $data['harshAcceleration'] = [];
+        $data['impacts'] = [];
+        foreach ($events as $key => $event) {
+            // $position = null;
+            // if ($event->positionId != 0) {
+            //     $position = DB::connection('server_db')->table('tc_positions')
+            //         // ->select('tc_events.*', 'tc_positions.*')
+            //         ->where('id', $event->positionId)
+            //         // ->where('tc_events.type', 'ignitionOn')
+            //         // ->join('tc_positions', 'tc_events.positionid', '=', 'tc_positions.id')
+            //         ->first();
+            //     // dd($position);
+            //     $event->latitude = $position->latitude;
+            //     $event->longitude = $position->longitude;
+            // }
+            if ($event->type == 'alarm' && $event->attributes->alarm == "hardBraking") {
+                $data['hardBreaking'][] = $event;
+            }
+            if ($event->type == 'alarm' && $event->attributes->alarm == "hardAcceleration") {
+                $data['harshAcceleration'][] = $event;
+            }
+            if ($event->type == 'alarm' && $event->attributes->alarm == "impact") {
+                $data['impacts'][] = $event;
+            }
+        }
+        return $data;
+    }
     public function alarms($device_ids, $from, $to)
     {
         $sessionId = session('cookie');
@@ -297,12 +347,12 @@ class TcDeviceService
         }
         return $data;
     }
-    public function maintenanceAlarmsCount($device_ids)
+    public function maintenanceAlarmsCount($device_ids, $from, $to)
     {
         $sessionId = session('cookie');
         $current_date = date('Y-m-d', strtotime('now'));
-        $from = $current_date . 'T00:00:00Z';
-        $to = $current_date . 'T23:59:59Z';
+        // $from = $current_date . 'T00:00:00Z';
+        // $to = $current_date . 'T23:59:59Z';
         // $device = static::curl('/api/devices?all=true', 'GET', $sessionId, '', array());
         // $device = json_decode($device->response);
         // $device_ids = '';
@@ -337,14 +387,17 @@ class TcDeviceService
             if ($event->type == 'alarm' && $event->attributes->alarm == "Transmission") {
                 $data[$i]['transmission']++;
             }
-            if ($event->type == 'hardBraking') {
+            if ($event->type == 'alarm' && $event->attributes->alarm == 'hardBraking') {
                 $data[$i]['braking']++;
             }
-            if ($event->type == 'hardAcceleration') {
+            if ($event->type == 'alarm' && $event->attributes->alarm == 'hardAcceleration') {
                 $data[$i]['acceleration']++;
             }
-            if ($event->type == 'alarm' && $event->attributes->alarm == "Impact") {
+            if ($event->type == 'alarm' && $event->attributes->alarm == 'alarm' && $event->attributes->alarm == "impact") {
                 $data[$i]['impacts']++;
+            }
+            if ($event->type == 'alarm' && $event->attributes->alarm == 'alarm' && $event->attributes->alarm == "Oil") {
+                $data[$i]['oil']++;
             }
             if ($key > 0 && !in_array($event->deviceId, $device_array)) {
                 $i++;
@@ -423,7 +476,7 @@ class TcDeviceService
         $count['moving_engine_off'] = 0;
         $count['stopped'] = 0;
         foreach ($position_response as $key => $value) {
-            foreach($devices as $device){
+            foreach ($devices as $device) {
                 if ($device == $value->deviceId) {
                     $id_found = array_search($value->deviceId, $devices);
                     unset($devices[$id_found]);
@@ -433,11 +486,11 @@ class TcDeviceService
                     } else {
                         if ($value->attributes->motion == 1 && isset($value->attributes->ignition) && $value->attributes->ignition == 1) {
                             $count['moving']++;
-                        }else if (isset($value->attributes->ignition) && $value->attributes->ignition == 0 && $value->attributes->motion == 1 ) {
+                        } else if (isset($value->attributes->ignition) && $value->attributes->ignition == 0 && $value->attributes->motion == 1) {
                             $count['moving_engine_off']++;
-                        }elseif (isset($value->attributes->ignition) && $value->attributes->ignition == 1 && $value->attributes->motion == 0 ) {
+                        } elseif (isset($value->attributes->ignition) && $value->attributes->ignition == 1 && $value->attributes->motion == 0) {
                             $count['idle']++;
-                        }else {
+                        } else {
                             $count['shutdown']++;
                         }
                         if ((!isset($value->attributes->motion) || (isset($value->attributes->motion) && $value->attributes->motion == 0)) && (!isset($value->attributes->ignition) || (isset($value->attributes->ignition) && $value->attributes->ignition == 0))) {
@@ -446,7 +499,6 @@ class TcDeviceService
                     }
                 }
             }
-           
         }
         // dd($devices);
         // dd($count);
@@ -499,5 +551,16 @@ class TcDeviceService
             return response()->json(['result' => true]);
         }
         return response()->json(['result' => false]);
+    }
+
+    public function summary($devices,$from,$to){
+
+        $data = $devices . "&from=" . $from . "&to=" . $to;
+        $sessionId = Session('cookie');
+        // dd($data);
+        $summary = static::curl('/api/reports/summary?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
+        $summary = json_decode($summary->response);
+        // dd($summary);
+        return $summary;
     }
 }
