@@ -487,7 +487,7 @@
                                                 <span>{{ __('messages.proper_maintenance') }} </span>
                                             </div>
                                         </th>
-                                        <th class="th-lg" scope="col">
+                                        {{-- <th class="th-lg" scope="col">
                                             <div>
                                                 <svg width="20" height="25" viewBox="0 0 20 25"
                                                     fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -516,7 +516,7 @@
 
                                                 <span>{{ __('messages.total_corrective') }} </span>
                                             </div>
-                                        </th>
+                                        </th> --}}
                                         <th class="th-lg" scope="col">
                                             <div>
                                                 <svg width="17" height="27" viewBox="0 0 17 27"
@@ -590,7 +590,7 @@
                                     @foreach ($response as $value)
                                         <tr class="forklifts" data="{{ json_encode($value) }}"
                                             style="cursor:pointer">
-                                            @php
+                                            {{-- @php
                                                 $latest_preventive = 0;
                                                 if ($value->forklift->latest_preventive != null && isset($value->forklift->latest_preventive[0]) && $value->forklift->latest_preventive[0]->completed_at != null && isset($value->forklift->latest_preventive[0]) && $value->forklift->latest_preventive[0]->maintenance_at < date('Y-m-d', strtotime('now'))) {
                                                     $latest_preventive = 1;
@@ -602,17 +602,17 @@
                                                 if ($value->forklift->latest_corrective != null && isset($value->forklift->latest_corrective[0]) && $value->forklift->latest_corrective[0]->completed_at != null && isset($value->forklift->latest_corrective[0]) && $value->forklift->latest_corrective[0]->maintenance_at < date('Y-m-d', strtotime('now'))) {
                                                     $latest_corrective = 1;
                                                 }
-                                            @endphp
+                                            @endphp --}}
                                             <td>
-                                                @if ($latest_preventive + $latest_corrective == 0)
+                                                @if ($value->forklift->expired_general_count + $value->forklift->expired_preventive_count == 0)
                                                     <div 
                                                         style="border-radius:50%;width:20px;margin-left:10px;  height:20px; background: #6f8e84">
                                                     </div>
-                                                @elseif($latest_preventive + $latest_corrective < 3)                    
+                                                @elseif($value->forklift->expired_general_count + $value->forklift->expired_preventive_count < 3)                    
                                                     <div
                                                         style="border-radius:50%;width:20px;margin-left:10px;   height:20px; background: #f9c95b">
                                                     </div>
-                                                @elseif($latest_preventive + $latest_corrective > 2)
+                                                @elseif($value->forklift->expired_general_count + $value->forklift->expired_preventive_count > 2)
                                                     <div
                                                         style="border-radius:50%;width:20px;margin-left:10px;   height:20px; background: #d70504">
                                                     </div>              
@@ -621,14 +621,14 @@
                                             <td>{{ $value->forklift->reg_no }}</td>
                                             <td>{{ $value->forklift->make }}</td>
                                             <td>{{ $value->forklift->model }}</td>
-                                            <td id="latest_preventive_{{ $value->forklift->id }}" data="{{ $latest_preventive }}">
-                                                {{ $latest_preventive }}
+                                            <td id="latest_preventive_{{ $value->forklift->id }}" data="{{ $value->forklift->expired_preventive_count }}">
+                                                {{ $value->forklift->expired_preventive_count }}
                                             </td>
                                                 
-                                            <td id="latest_corrective_{{ $value->forklift->id }}" data="{{ $latest_corrective }}">
-                                                {{ $latest_corrective }}
+                                            <td id="latest_corrective_{{ $value->forklift->id }}" data="{{ $value->forklift->expired_general_count }}">
+                                                {{ $value->forklift->expired_general_count }}
                                             </td>
-                                            <td>{{ $value->forklift->corrective_count }}</td>
+                                            {{-- <td>{{ $value->forklift->corrective_count }}</td> --}}
                                             <td>
                                                 @php
                                                     if ($value->forklift->gas_certificate_expiry != null && $value->forklift->gas_certificate_expiry < date('Y-m-d', strtotime('now'))) {

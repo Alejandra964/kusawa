@@ -6,6 +6,7 @@
         font-size: 14px;
         font-family: Arial, sans-serif;
     }
+
     ul.trial {
         display: inline;
         padding: 0;
@@ -49,21 +50,24 @@
     table.summary td {
         padding: 3px 8px;
     }
-    .hours-font{
+
+    .hours-font {
         font-size: 2rem;
         font-weight: 600;
     }
-    .card-header{
-    text-align: center; 
-    font-weight: 600; 
-    background:none; 
-    padding:1rem 0; 
-    border-bottom:0px;
-    min-height: 62px;
-}
-.text-end{
-    text-align: end;
-}
+
+    .card-header {
+        text-align: center;
+        font-weight: 600;
+        background: none;
+        padding: 1rem 0;
+        border-bottom: 0px;
+        min-height: 62px;
+    }
+
+    .text-end {
+        text-align: end;
+    }
 </style>
 <div id="kt_app_content " class="app-content  flex-column-fluid pt-12">
     <!--begin::Content container-->
@@ -80,7 +84,8 @@
                         <!--begin::Heading-->
                         <div class="mb-2">
                             <!--begin::Title-->
-                            <p class=" m-5"  style="font-weight: bold;font-size: 17px;">{{ __('messages.fleet_status') }}</p>
+                            <p class=" m-5" style="font-weight: bold;font-size: 17px;">
+                                {{ __('messages.fleet_status') }}</p>
 
                             <!--end::Title-->
 
@@ -260,7 +265,8 @@
                                             d="M51.2736 34.8605C49.4979 34.8605 48.0536 33.4754 48.0536 31.7723C48.0536 30.07 49.4979 28.6849 51.2736 28.6849C53.0493 28.6849 54.4929 30.0708 54.4929 31.7723C54.4929 33.4754 53.0485 34.8605 51.2736 34.8605Z"
                                             fill="#4A5254" />
                                     </svg> --}}
-                                    <img src="{{ asset('assets/media/icons/Forklift icon.png') }}" style="width: 100px; max-width: 100%;" alt="Forklift icon">
+                                    <img src="{{ asset('assets/media/icons/Forklift icon.png') }}"
+                                        style="width: 100px; max-width: 100%;" alt="Forklift icon">
 
                                     <p class="bold-20" id="idle_time"></p>
                                 </div>
@@ -274,7 +280,7 @@
 
 
                         <!--begin::Card widget 7-->
-                        <div class="card card-flush h-md-50 mb-lg-10" style="height:223px;" >
+                        <div class="card card-flush h-md-50 mb-lg-10" style="height:223px;">
                             <!--begin::Header-->
                             <!--begin::Title-->
                             <div class="card-title p-3 m-0">
@@ -448,7 +454,7 @@
                                                 {{ __('messages.vehicle') }}</span>
                                         </div>
                                     </div>
-                                    <div class="text-white"  style="float: right;margin-right:15px;">
+                                    <div class="text-white" style="float: right;margin-right:15px;">
                                         <span class="spa-num" id="temperature">0</span>
                                         <span class="spa-third">{{ __('messages.alert') }}</span>
 
@@ -504,14 +510,14 @@
                                         <div class="col-7 text-end">
                                             {{-- <span class="greater-90">&#62;90 C</span> --}}
                                             <span class="text-center"
-                                            style="color: white;background:#d70504;border-radius: 8px;height: 50px;background:#d70504;width: 90px;border-radius: 8px;display: inline-block;padding: 0.25rem;font-weight: bold;">0%
+                                                style="color: white;background:#d70504;border-radius: 8px;height: 50px;background:#d70504;width: 90px;border-radius: 8px;display: inline-block;padding: 0.25rem;font-weight: bold;">0%
                                                 {{ __('messages.vehicle') }}</span>
                                         </div>
                                     </div>
-                                        <div class="text-white"  style="float: right;margin-right:15px;">
-                                            <span class="spa-num" id="oil">0</span>
-                                            <span class="spa-third">{{ __('messages.alert') }}</span>
-                                        </div>
+                                    <div class="text-white" style="float: right;margin-right:15px;">
+                                        <span class="spa-num" id="oil">0</span>
+                                        <span class="spa-third">{{ __('messages.alert') }}</span>
+                                    </div>
 
 
                                 </div>
@@ -614,15 +620,15 @@
                                         <div class="col-7 text-end">
                                             {{-- <span class="greater-90">&#62;90 C</span> --}}
                                             <span class="text-center"
-                                            style="color: white;background:#d70504;border-radius: 8px;height: 50px;background:#d70504;width: 90px;border-radius: 8px;display: inline-block;padding: 0.25rem;font-weight: bold;">0%
+                                                style="color: white;background:#d70504;border-radius: 8px;height: 50px;background:#d70504;width: 90px;border-radius: 8px;display: inline-block;padding: 0.25rem;font-weight: bold;">0%
                                                 {{ __('messages.vehicle') }}</span>
                                         </div>
                                     </div>
-                                        <div class="text-white"  style="float: right;margin-right:15px;">
-                                            <span class="spa-num" id="transmission">0</span>
-                                            <span class="spa-third">{{ __('messages.alert') }}</span>
+                                    <div class="text-white" style="float: right;margin-right:15px;">
+                                        <span class="spa-num" id="transmission">0</span>
+                                        <span class="spa-third">{{ __('messages.alert') }}</span>
 
-                                        </div>
+                                    </div>
 
 
                                 </div>
@@ -738,16 +744,16 @@
 
                                         <div class="col-7 text-end">
                                             {{-- <span class="greater-90">&#62;90 C</span> --}}
-                                           
+
                                             <span class="text-center"
-                                            style="color: white;background:#d70504;border-radius: 8px;height: 50px;background:#d70504;width: 90px;border-radius: 8px;display: inline-block;padding: 0.25rem;font-weight: bold;">0%
+                                                style="color: white;background:#d70504;border-radius: 8px;height: 50px;background:#d70504;width: 90px;border-radius: 8px;display: inline-block;padding: 0.25rem;font-weight: bold;">0%
                                                 {{ __('messages.vehicle') }}</span>
                                         </div>
                                     </div>
-                                        <div class="text-white"  style="float: right;margin-right:15px;margin-top:-5px;">
-                                            <span class="spa-num" id="braking">0</span>
-                                            <span class="spa-third">{{ __('messages.alert') }}</span>    
-                                        </div>
+                                    <div class="text-white" style="float: right;margin-right:15px;margin-top:-5px;">
+                                        <span class="spa-num" id="braking">0</span>
+                                        <span class="spa-third">{{ __('messages.alert') }}</span>
+                                    </div>
 
 
                                 </div>
@@ -841,14 +847,14 @@
                                         <div class="col-7 text-end">
                                             {{-- <span class="greater-90">&#62;90 C</span> --}}
                                             <span class="text-center"
-                                            style="color: white;background:#d70504;border-radius: 8px;height: 50px;background:#d70504;width: 90px;border-radius: 8px;display: inline-block;padding: 0.25rem;font-weight: bold;">0%
-                                            {{ __('messages.vehicle') }}</span>
+                                                style="color: white;background:#d70504;border-radius: 8px;height: 50px;background:#d70504;width: 90px;border-radius: 8px;display: inline-block;padding: 0.25rem;font-weight: bold;">0%
+                                                {{ __('messages.vehicle') }}</span>
                                         </div>
                                     </div>
-                                        <div class="text-white"  style="float: right;margin-right:15px;">
-                                            <span class="spa-num" id="acceleration">0</span>
-                                            <span class="spa-third">{{ __('messages.alert') }}</span>
-                                        </div>
+                                    <div class="text-white" style="float: right;margin-right:15px;">
+                                        <span class="spa-num" id="acceleration">0</span>
+                                        <span class="spa-third">{{ __('messages.alert') }}</span>
+                                    </div>
 
 
 
@@ -945,15 +951,16 @@
                                         <div class="col-7 text-end">
                                             {{-- <span class="greater-90">&#62;90 C</span> --}}
                                             <span class="text-center"
-                                            style="color: white;background:#d70504;border-radius: 8px;height: 50px;background:#d70504;width: 90px;border-radius: 8px;display: inline-block;padding: 0.25rem;font-weight: bold;">0%
-                                            {{ __('messages.vehicle') }}</span>
+                                                style="color: white;background:#d70504;border-radius: 8px;height: 50px;background:#d70504;width: 90px;border-radius: 8px;display: inline-block;padding: 0.25rem;font-weight: bold;">0%
+                                                {{ __('messages.vehicle') }}</span>
                                         </div>
                                     </div>
-                                        <div class="text-white"  style="float: right;margin-right:15px;    margin-top: -20px;">
-                                            <span class="spa-num" id="impacts">0</span>
-                                            <span class="spa-third">{{ __('messages.alert') }}</span>
-                                            
-                                        </div>
+                                    <div class="text-white"
+                                        style="float: right;margin-right:15px;    margin-top: -20px;">
+                                        <span class="spa-num" id="impacts">0</span>
+                                        <span class="spa-third">{{ __('messages.alert') }}</span>
+
+                                    </div>
 
                                 </div>
                                 <!--end::Heading-->
@@ -981,26 +988,31 @@
                             <div class="card-body p-5 d-flex flex-column flex-center">
                                 <!--begin::Heading-->
                                 <div class="mb-2 card-ins">
-                                    <p style="font-weight: bold;font-size: 15px;">{{ __('messages.maintenance_reminder') }}</p>
+                                    <p style="font-weight: bold;font-size: 15px;">
+                                        {{ __('messages.maintenance_reminder') }}</p>
                                     <div class="row d-flex justify-content-center align-items-center">
                                         <div class="col-6">
                                             <div class="row p-0 text-center">
-                                                <div class="col-12 spa-num-blue"><span id="up_to_date" style="color: #2d6e66;font-size: 40px;font-weight: 700;">0</span></div>
+                                                <div class="col-12 spa-num-blue"><span id="up_to_date"
+                                                        style="color: #2d6e66;font-size: 40px;font-weight: 700;">0</span>
+                                                </div>
                                                 <div class="col-12 p-0"><span>{{ __('messages.up_to_date') }}</span>
                                                 </div>
                                             </div>
                                         </div>
-    
+
                                         <div class="col-6 expire-20">
                                             <div class="row text-center">
-                                                <div class="col-12  spa-num"><span id="expired"  style="color: #d70504;font-size: 40px;font-weight: 700;" >0</span></div>
+                                                <div class="col-12  spa-num"><span id="expired"
+                                                        style="color: #d70504;font-size: 40px;font-weight: 700;">0</span>
+                                                </div>
                                                 <div class="col-12"><span>{{ __('messages.expire') }}</span></div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                                 <!--end::Heading-->
-    
+
                             </div>
                             <!--end::Body-->
                         </div>
@@ -1014,44 +1026,48 @@
                             <div class="card-body p-5 d-flex flex-column flex-center">
                                 <!--begin::Heading-->
                                 <div class="mb-2 card-ins">
-                                    <p style="font-weight: bold;font-size: 15px;">{{ __('messages.operator_documentation') }}</p>
-    
+                                    <p style="font-weight: bold;font-size: 15px;">
+                                        {{ __('messages.operator_documentation') }}</p>
+
                                     <div class="row d-flex justify-content-center align-items-center">
                                         <div class="col-6">
                                             <div class="row p-0 text-center">
-                                                <div class="col-12 spa-num-blue"><span id="operator_up_to_date"  style="color: #2d6e66;font-size: 40px;font-weight: 700;">0</span>
+                                                <div class="col-12 spa-num-blue"><span id="operator_up_to_date"
+                                                        style="color: #2d6e66;font-size: 40px;font-weight: 700;">0</span>
                                                 </div>
                                                 <div class="col-12 p-0"><span>{{ __('messages.up_to_date') }}</span>
                                                 </div>
                                             </div>
                                         </div>
-    
+
                                         <div class="col-6 expire-20">
                                             <div class="row text-center">
-                                                <div class="col-12 spa-num"><span id="operator_expired"  style="color: #d70504;font-size: 40px;font-weight: 700;">0</span></div>
+                                                <div class="col-12 spa-num"><span id="operator_expired"
+                                                        style="color: #d70504;font-size: 40px;font-weight: 700;">0</span>
+                                                </div>
                                                 <div class="col-12"><span>{{ __('messages.expire_doc') }}</span></div>
                                             </div>
                                         </div>
-    
-    
+
+
                                     </div>
                                 </div>
                                 <!--end::Heading-->
-    
+
                             </div>
                             <!--end::Body-->
                         </div>
                         <!--end::Engage widget 1-->
                     </div>
                 </div>
-    
-    
+
+
             </div>
             <!--end::Col-->
-    
+
             <!--begin::Col-->
             <div class="col-xl-3 mb-xl-10">
-    
+
                 <!--begin::Engage widget 1-->
                 <div class="row">
                     <div class="col-md-12">
@@ -1062,32 +1078,33 @@
                             <div class="card-body p-5 d-flex flex-column">
                                 <!--begin::Heading-->
                                 <div class="mb-2 card-ins">
-                                    <p style="font-weight: bold;font-size: 15px;">{{ __('messages.fleet_utilization') }}</p>
-    
+                                    <p style="font-weight: bold;font-size: 15px;">
+                                        {{ __('messages.fleet_utilization') }}</p>
+
                                     <div class="row d-flex text-center align-items-center">
                                         <div class="col-12">
-                                            <p id="fleet_utilization"
-                                                class="m-auto  bold-20" style="color:#6b869b;font-size:40px;font-weight: 700;">0%</p>
+                                            <p id="fleet_utilization" class="m-auto  bold-20"
+                                                style="color:#6b869b;font-size:40px;font-weight: 700;">0%</p>
                                         </div>
                                     </div>
                                 </div>
                                 <!--end::Heading-->
-    
+
                             </div>
                             <!--end::Body-->
                         </div>
                         <!--end::Engage widget 1-->
                     </div>
-    
+
                 </div>
                 <!--end::Engage widget 1-->
-    
+
             </div>
             <!--end::Col-->
-    
+
             <!--begin::Col-->
             <div class="col-xl-3 mb-xl-10">
-    
+
                 <!--begin::Engage widget 1-->
                 <div class="row">
                     <div class="col-md-12">
@@ -1098,26 +1115,27 @@
                             <div class="card-body p-5 d-flex flex-column ">
                                 <!--begin::Heading-->
                                 <div class="mb-2 card-ins">
-                                    <p style="font-weight: bold;font-size: 15px;">{{ __('messages.fleet_inactivity') }}</p>
-    
+                                    <p style="font-weight: bold;font-size: 15px;">
+                                        {{ __('messages.fleet_inactivity') }}</p>
+
                                     <div class="row d-flex text-center align-items-center">
                                         <div class="col-12">
-                                            <p
-                                                class="m-auto bold-20" style="color:#6b869b;font-size:40px;font-weight: 700;">0%</p>
+                                            <p class="m-auto bold-20" id="fleet_inactivity"
+                                                style="color:#6b869b;font-size:40px;font-weight: 700;">0%</p>
                                         </div>
                                     </div>
                                 </div>
                                 <!--end::Heading-->
-    
+
                             </div>
                             <!--end::Body-->
                         </div>
                         <!--end::Engage widget 1-->
                     </div>
-    
+
                 </div>
                 <!--end::Engage widget 1-->
-    
+
             </div>
             <!--end::Col-->
         </div>
@@ -1131,15 +1149,13 @@
 
 <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
 <script type="text/javascript">
-
-
-$("#dashboard_menu").addClass("menu-item-active");
+    $("#dashboard_menu").addClass("menu-item-active");
 
     var chart;
 
     $(document).ready(function() {
         chart = new ApexCharts(document.querySelector("#chart"), {
-            series: [0, 0, 0, 0,0,0],
+            series: [0, 0, 0, 0, 0, 0],
             chart: {
                 width: 380,
                 height: 240,
@@ -1181,8 +1197,11 @@ $("#dashboard_menu").addClass("menu-item-active");
             method: "GET",
             dataType: "json",
             success: function(data) {
-                var total_fleet = data.moving + data.idle  + data.maintenance + data.transit + data.no_data + data.shutdown
-                chart.updateSeries([data.moving, data.idle, data.shutdown, data.maintenance, data.transit, data.no_data ]); // update the chart data values
+                var total_fleet = data.moving + data.idle + data.maintenance + data.transit + data.no_data +
+                    data.shutdown
+                chart.updateSeries([data.moving, data.idle, data.shutdown, data.maintenance, data.transit,
+                    data.no_data
+                ]); // update the chart data values
                 chart.updateOptions({ // update the chart options (labels and tooltip)
                     labels: [
                         '<div class="d-inline-block p-2" style="background-color: #8c6d73;"><span class="fs-5 bold-20 d-inline-block ">' +
@@ -1192,9 +1211,10 @@ $("#dashboard_menu").addClass("menu-item-active");
                         '<div class="d-inline-block p-2" style="background-color: #6b869b;"><span class="fs-5 bold-20 d-inline-block ">' +
                         data.shutdown + ' </span>&nbsp;{{ __('messages.shutdown') }}</div>',
                         '<div class="d-inline-block p-2" style="  background-color: #d70504;"><span class="fs-5 bold-20 d-inline-block ">' +
-                        data.maintenance + ' </span>&nbsp;{{ __('messages.in_maintenance') }}</div>' ,
+                        data.maintenance +
+                        ' </span>&nbsp;{{ __('messages.in_maintenance') }}</div>',
                         '<div class="d-inline-block p-2" style="  background-color: #98b6b0;"><span class="fs-5 bold-20 d-inline-block ">' +
-                        data.transit + ' </span>&nbsp;{{ __('messages.in_transit') }}</div>' ,
+                        data.transit + ' </span>&nbsp;{{ __('messages.in_transit') }}</div>',
                         '<div class="d-inline-block p-2" style="  background-color: #d7d29f;"><span class="fs-5 bold-20 d-inline-block ">' +
                         data.no_data + ' </span>&nbsp;{{ __('messages.no_data') }}</div>'
                     ],
@@ -1212,7 +1232,7 @@ $("#dashboard_menu").addClass("menu-item-active");
                 $("#total-fleet-status").html("<h2 class='px-5'>" + (total_fleet) +
                     "</h2>{{ __('messages.forklifts') }}")
 
-                $("#fleet_utilization").html( (((data.moving + data.idle) / total_fleet) * 100 ).toFixed(0) + "%")
+                // $("#fleet_utilization").html( (((data.moving + data.idle) / total_fleet) * 100 ).toFixed(0) + "%")
 
             }
         });
@@ -1257,7 +1277,7 @@ $("#dashboard_menu").addClass("menu-item-active");
                     },
                     xaxis: {
                         title: {
-                            text: '{{ __("messages.shift_hours") }}'
+                            text: '{{ __('messages.shift_hours') }}'
                         },
                         categories: [
                             "00",
@@ -1273,10 +1293,10 @@ $("#dashboard_menu").addClass("menu-item-active");
                     },
                     yaxis: {
                         title: {
-                            text: '{{ __("messages.number_of_forklifts") }}'
+                            text: '{{ __('messages.number_of_forklifts') }}'
                         },
                         labels: {
-                            formatter: function (value) {
+                            formatter: function(value) {
                                 return Math.round(value);
                             }
                         }
@@ -1310,15 +1330,16 @@ $("#dashboard_menu").addClass("menu-item-active");
                     // // console.log(data);
                     // $("#idle_time").html(data.idle_time)
                     console.log(data);
-                    
+
                     const timeParts = data.idle_time.split(":");
                     var hours = parseInt(timeParts[0]);
                     var minutes = parseInt(timeParts[1]);
                     if (minutes >= 30) {
-                    // Round up to the next hour
-                    hours += 1;
+                        // Round up to the next hour
+                        hours += 1;
                     }
-                    const idleTimeHtml = '<span class="hours-font">' + hours + '</span><span class="min-font"> hrs</span>';
+                    const idleTimeHtml = '<span class="hours-font">' + hours +
+                        '</span><span class="min-font"> hrs</span>';
                     $("#idle_time").html(idleTimeHtml)
                     console.log(hours);
                 }
@@ -1361,8 +1382,9 @@ $("#dashboard_menu").addClass("menu-item-active");
                     // console.log(notObserved);
                     observed = (observed * 100) / (observed + data.notObserved)
                     // console.log(observed);
-                    $('.not-observed').attr('style', "width: " + notObserved + "%;background:#9e9d9e");
-                    $('.observed').attr('style',  "width: " + observed + "%;background:#d70504");
+                    $('.not-observed').attr('style', "width: " + notObserved +
+                        "%;background:#9e9d9e");
+                    $('.observed').attr('style', "width: " + observed + "%;background:#d70504");
 
                     $("#observed").html(data.observed)
                     $("#notObserved").html(data.notObserved)
@@ -1400,4 +1422,36 @@ $("#dashboard_menu").addClass("menu-item-active");
             });
         }
     });
+
+    utilization()
+    function utilization() {
+        $.ajax({
+            url: "{{ url('admin/stats/productivity/utilization') }}",
+            method: "GET",
+            dataType: "json",
+            success: function(data) {
+                var percentage = 100 * data.fit / (data.fit + data.maintenance)
+                var value = percentage.toFixed(0);
+                $("#fleet_utilization").html(value + "%")
+            }
+        });
+    }
+
+    inactivity()
+    function inactivity() {
+
+
+        $.ajax({
+            url: "{{ url('admin/stats/productivity/inactivity') }}"  + "/" + new Date().toJSON().slice(0, 10) + "/" + new Date().toJSON().slice(0, 10),
+            method: "GET",
+            dataType: "json",
+            success: function(data) {
+                if(data.total != 0){
+                    var percentage = 100 * data.inactive / (data.total)
+                    var value = percentage.toFixed(0);
+                    $("#fleet_inactivity").html(value + "%")
+                }
+            }
+        });
+    }
 </script>

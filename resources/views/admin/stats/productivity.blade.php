@@ -345,7 +345,7 @@
                 }).animate({
                     p: perc
                 }, {
-                    duration: 3000,
+                    duration: 1500,
                     easing: "swing",
                     step: function(p) {
                         $bar.css({
@@ -384,7 +384,7 @@
                     }).animate({
                         p: perc
                     }, {
-                        duration: 3000,
+                        duration: 1500,
                         easing: "swing",
                         step: function(p) {
                             $bar.css({
@@ -421,7 +421,7 @@
                     }).animate({
                         p: perc
                     }, {
-                        duration: 3000,
+                        duration: 1500,
                         easing: "swing",
                         step: function(p) {
                             $bar.css({
@@ -497,7 +497,7 @@
                     }).animate({
                         p: perc
                     }, {
-                        duration: 3000,
+                        duration: 1500,
                         easing: "swing",
                         step: function(p) {
                             $bar.css({

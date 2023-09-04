@@ -605,6 +605,7 @@
                                                 <span>{{ __('messages.accumulated_hours_general') }}</span>
                                             </div>
                                         </th>
+                                        
                                         <th class="th-lg" scope="col">
                                             <div>
                                                 <svg width="10" height="23" viewBox="0 0 10 23"
@@ -915,6 +916,7 @@
                                                 data-general="{{ $general_count }}">
                                                 {!! $general !!}
                                             </td>
+                                            <td>{{ (count($value->forklift->latest_corrective) != 0 && $value->forklift->latest_corrective != null ) ? explode(' ',$value->forklift->latest_corrective[count($value->forklift->latest_corrective) -1]->maintenance_at)[0] : '-' }}</td>
                                             <td>{{ $value->temperature }}</td>
                                             <td>{{ $value->oil }}</td>
                                             <td>{{ $value->transmission }}</td>

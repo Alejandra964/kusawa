@@ -1624,7 +1624,7 @@
             } else {
                 for (let i = 0; i < alarms.length; i++) {
                     console.log(alarms[i].eventTime);
-                    var formattedDate = (new Date(alarms[i].eventTime)).toISOString().replace(/T|Z/g, ' ')
+                    var formattedDate = (alarms[i].eventTime.slice(' ')[0])
                         .trim();
 
                     addTableRow([alarms[i].eventTime, alarms[i].attributes.alarm])
@@ -1646,7 +1646,7 @@
             } else {
                 for (let i = 0; i < activities.length; i++) {
                     console.log(activities[i].eventTime);
-                    var formattedDate = (new Date(activities[i].eventTime)).toISOString().replace(/T|Z/g, ' ')
+                    var formattedDate = (activities[i].eventTime.slice(' ')[0])
                         .trim();
 
                     addTableRow([alarms[i].eventTime, activities[i].type])

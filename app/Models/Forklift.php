@@ -214,6 +214,11 @@ class Forklift extends Model
 
     public function corrective()
     {
+        return $this->hasMany(Maintenance::class)->where('preventive', 2);
+    }
+
+    public function general()
+    {
         return $this->hasMany(Maintenance::class)->where('preventive', 0);
     }
     public function latest_preventive()
@@ -223,7 +228,17 @@ class Forklift extends Model
 
     public function latest_corrective()
     {
-        return $this->corrective()->latest();
+        return $this->corrective()->where('status',0);
+    }
+
+    public function expired_preventive()
+    {
+        return $this->preventive()->where('status',0)->where('maintenance_at','<',now()->format('Y-m-d H:i:s'));
+    }
+
+    public function expired_general()
+    {
+        return $this->general()->where('status',0)->where('maintenance_at','<',now()->format('Y-m-d H:i:s'));
     }
 
     public function pending_maintenance()
