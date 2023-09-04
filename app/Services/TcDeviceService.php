@@ -365,7 +365,7 @@ class TcDeviceService
         $data = $device_ids . '&from=' . $from . '&to=' . $to;
         $events = static::curl('/api/reports/events?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
         $events = json_decode($events->response);
-        // dd($events);
+        // dd($events); 
         $data = [];
         $device_array = [];
         $i = 0;

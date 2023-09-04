@@ -852,7 +852,7 @@
 
                                     <div class="row d-flex text-center align-items-center">
                                         <div class="col-12">
-                                            <p class="m-auto bold-20"
+                                            <p class="m-auto bold-20" id="fleet_inactivity"
                                                 style="color:#6b869b;font-size:40px;font-weight: 700;">0%</p>
                                         </div>
                                     </div>
@@ -960,7 +960,7 @@
                 $("#total-fleet-status").html("<h2 class='px-5'>" + (total_fleet) +
                     "</h2>{{ __('messages.forklifts') }}")
 
-                $("#fleet_utilization").html((((data.moving + data.idle) / total_fleet) * 100).toFixed(0) + "%")
+                // $("#fleet_utilization").html((((data.moving + data.idle) / total_fleet) * 100).toFixed(0) + "%")
             }
         });
     }
@@ -1145,5 +1145,37 @@
         }
 
     });
+
+    utilization()
+    function utilization() {
+        $.ajax({
+            url: "{{ url('stats/productivity/utilization') }}",
+            method: "GET",
+            dataType: "json",
+            success: function(data) {
+                var percentage = 100 * data.fit / (data.fit + data.maintenance)
+                var value = percentage.toFixed(0);
+                $("#fleet_utilization").html(value+ "%")
+            }
+        });
+    }
+
+    inactivity()
+    function inactivity() {
+
+
+        $.ajax({
+            url: "{{ url('stats/productivity/inactivity') }}"  + "/" + new Date().toJSON().slice(0, 10) + "/" + new Date().toJSON().slice(0, 10),
+            method: "GET",
+            dataType: "json",
+            success: function(data) {
+                if(data.total != 0){
+                    var percentage = 100 * data.inactive / (data.total)
+                    var value = percentage.toFixed(0);
+                    $("#fleet_inactivity").html(value + "%")
+                }
+            }
+        });
+    }
 </script>
 @include('user.include.footer')

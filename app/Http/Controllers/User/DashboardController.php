@@ -52,10 +52,10 @@ class DashboardController extends Controller
 
     public function alarms(Request $request)
     {
-        $forklifts = Forklift::where('company_id',Auth::user()->company_id)->with('device')->get();
+        $forklifts = Forklift::where('company_id', Auth::user()->company_id)->with('device')->get();
         $devices = '';
-        foreach($forklifts as $value){
-            if($value->device != null){
+        foreach ($forklifts as $value) {
+            if ($value->device != null) {
                 $devices .= 'deviceId=' . $value->device->tc_device_id . "&";
             }
         }
@@ -64,20 +64,21 @@ class DashboardController extends Controller
         return $this->DashboardService->alarms($devices);
     }
 
-    public function status(Request $request){
-        $forklifts = Forklift::where('company_id',Auth::user()->company_id)->with('device')->get();
+    public function status(Request $request)
+    {
+        $forklifts = Forklift::where('company_id', Auth::user()->company_id)->with('device')->get();
         $status['no_data'] = 0;
         $status['maintenance'] = 0;
         $status['transit'] = 0;
         $device_ids = [];
-        foreach($forklifts as $value){
-            if($value->status == 'Transit'){
+        foreach ($forklifts as $value) {
+            if ($value->status == 'Transit') {
                 $status['transit']++;
-            }elseif($value->status == 'Maintenance'){
+            } elseif ($value->status == 'Maintenance') {
                 $status['maintenance']++;
-            }elseif($value->device == null){
+            } elseif ($value->device == null) {
                 $status['no_data']++;
-            }else{
+            } else {
                 array_push($device_ids, $value->device->tc_device_id);
             }
         }
@@ -92,12 +93,23 @@ class DashboardController extends Controller
     }
     public function shifts(Request $request)
     {
-        return $this->DashboardService->shifts();
+        $forklift = Forklift::where('company_id', Auth::user()->company_id)->where('device_id', '!=', null)->with('device')->get();
+        $device_ids = '';
+        foreach ($forklift as $key => $value) {
+            if ($value->device != null) {
+                $device_ids .= "deviceId=" . $value->device->tc_device_id . "&";
+            }
+        }
+        return $this->DashboardService->shifts(substr($device_ids, 0, -1));
     }
 
     public function checklists(Request $request)
     {
-        $observed = ForkliftInspection::where(function ($query) {
+        $observed = ForkliftInspection::whereIn('forklift_id',function ($query) {
+            $query->select('id')
+                ->from('forklifts')
+                ->where('company_id', Auth::user()->company_id)->pluck('id');
+        })->where(function ($query) {
             $query->where('radiator_level', 'Bad')
                 ->orWhere('engine_oil', 'Bad')
                 ->orWhere('hydraulic_oil', 'Bad')
@@ -113,17 +125,22 @@ class DashboardController extends Controller
                 ->orWhere('tires', 'Bad')
                 ->orWhere('forks', 'Bad')
                 ->orWhere('retro_horn', 'Bad')
-                ->orWhere('flasher_beacon', 'Bad');
-        })
-            ->orWhere(function ($query) {
-                $query->where('custom', 1)
-                    ->whereIn('id', function ($subquery) {
-                        $subquery->select('inspection_id')
-                            ->from('custom_inspection_questions')
-                            ->where('condition', 'Bad');
-                    });
-            })->count();
-        $notObserved = ForkliftInspection::where(function ($query) {
+                ->orWhere('flasher_beacon', 'Bad')
+                ->whereDate('created_at', '>=', now()->format('Y-m-d'));
+        })->orWhere(function ($query) {
+            $query->where('custom', 1)
+                ->whereDate('created_at', '>=', now()->format('Y-m-d'))
+                ->whereIn('id', function ($subquery) {
+                    $subquery->select('inspection_id')
+                        ->from('custom_inspection_questions')
+                        ->where('condition', 'Bad');
+                });
+        })->count();
+        $notObserved = ForkliftInspection::whereIn('forklift_id',function ($query) {
+            $query->select('id')
+                ->from('forklifts')
+                ->where('company_id', Auth::user()->company_id)->pluck('id');
+        })->where(function ($query) {
             $query->where('radiator_level', 'Good')
                 ->where('engine_oil', 'Good')
                 ->where('hydraulic_oil', 'Good')
@@ -139,16 +156,17 @@ class DashboardController extends Controller
                 ->where('tires', 'Good')
                 ->where('forks', 'Good')
                 ->where('retro_horn', 'Good')
-                ->where('flasher_beacon', 'Good');
-        })
-            ->orWhere(function ($query) {
-                $query->where('custom', 1)
-                    ->whereIn('id', function ($subquery) {
-                        $subquery->select('inspection_id')
-                            ->from('custom_inspection_questions')
-                            ->where('condition', 'Good');
-                    });
-            })->count();
+                ->where('flasher_beacon', 'Good')
+                ->whereDate('created_at', '>=', now()->format('Y-m-d'));
+        })->orWhere(function ($query) {
+            $query->where('custom', 1)
+                ->whereDate('created_at', '>=', now()->format('Y-m-d'))
+                ->whereIn('id', function ($subquery) {
+                    $subquery->select('inspection_id')
+                        ->from('custom_inspection_questions')
+                        ->where('condition', 'Good');
+                });
+        })->count();
         // dd($notObserved);
 
         $data = [];

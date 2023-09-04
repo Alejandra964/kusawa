@@ -751,7 +751,7 @@ class ReportsController extends Controller
         $forklift  = Forklift::where('company_id', Auth::user()->company_id)
             // ->where('device_id', '!=', null)
             // ->where('device_id', '!=', 'Not assigned')
-            ->with('device', 'company', 'warehouse', 'latest_preventive', 'latest_corrective')->withCount('corrective')->paginate(10);
+            ->with('device', 'company', 'warehouse')->withCount('corrective', 'expired_general', 'expired_preventive')->paginate(10);
         $device_ids = '';
         $data =  $this->TcDeviceService->positions();
         $response = [];

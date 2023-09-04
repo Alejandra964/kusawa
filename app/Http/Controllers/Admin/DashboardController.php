@@ -25,9 +25,10 @@ class DashboardController extends Controller
         $this->TcDeviceService = $TcDeviceService;
     }
 
-    public function index(){
+    public function index()
+    {
         if (Auth::check()) {
-            if(!(session()->get('locale'))){
+            if (!(session()->get('locale'))) {
                 App::setLocale('sp');
                 session()->put('locale', 'sp');
             }
@@ -36,28 +37,29 @@ class DashboardController extends Controller
     }
     public function lang_change(Request $request)
     {
-        
+
         App::setLocale($request->lang);
-        session()->put('locale', $request->lang);  
+        session()->put('locale', $request->lang);
         return redirect()->back();
     }
 
-  
 
-    public function status(Request $request){
+
+    public function status(Request $request)
+    {
         $forklifts = Forklift::with('device')->get();
         $status['no_data'] = 0;
         $status['maintenance'] = 0;
         $status['transit'] = 0;
         $device_ids = [];
-        foreach($forklifts as $value){
-            if($value->status == 'Transit'){
+        foreach ($forklifts as $value) {
+            if ($value->status == 'Transit') {
                 $status['transit']++;
-            }elseif($value->status == 'Maintenance'){
+            } elseif ($value->status == 'Maintenance') {
                 $status['maintenance']++;
-            }elseif($value->device == null){
+            } elseif ($value->device == null) {
                 $status['no_data']++;
-            }else{
+            } else {
                 array_push($device_ids, $value->device->tc_device_id);
             }
         }
@@ -73,28 +75,32 @@ class DashboardController extends Controller
 
     public function shifts(Request $request)
     {
-        return $this->DashboardService->shifts();
-       
+        $forklift = Forklift::where('device_id', '!=', null)->with('device')->get();
+        $device_ids = '';
+        foreach ($forklift as $key => $value) {
+            if ($value->device != null) {
+                $device_ids .= "deviceId=" . $value->device->tc_device_id . "&";
+            }
+        }
+        return $this->DashboardService->shifts(substr($device_ids, 0, -1));
     }
 
-    
+
     public function idle_time(Request $request)
     {
         return $this->DashboardService->idle_time();
-       
     }
 
     public function alarms(Request $request)
     {
-        $forklifts = Forklift::where('id','>',0)->with('device')->get();
+        $forklifts = Forklift::where('id', '>', 0)->with('device')->get();
         $devices = '';
-        foreach($forklifts as $value){
-            if($value->device != null){
+        foreach ($forklifts as $value) {
+            if ($value->device != null) {
                 $devices .= 'deviceId=' . $value->device->tc_device_id . "&";
             }
         }
         return $this->DashboardService->alarms($devices);
-       
     }
 
     public function checklists(Request $request)
@@ -115,16 +121,18 @@ class DashboardController extends Controller
                 ->orWhere('tires', 'Bad')
                 ->orWhere('forks', 'Bad')
                 ->orWhere('retro_horn', 'Bad')
-                ->orWhere('flasher_beacon', 'Bad');
+                ->orWhere('flasher_beacon', 'Bad')
+                ->whereDate('created_at', '>=', now()->format('Y-m-d'));
         })
-        ->orWhere(function ($query) {
-            $query->where('custom', 1)
-                ->whereIn('id', function ($subquery) {
-                    $subquery->select('inspection_id')
-                        ->from('custom_inspection_questions')
-                        ->where('condition', 'Bad');
-                });
-        })->count();
+            ->orWhere(function ($query) {
+                $query->where('custom', 1)
+                    ->whereDate('created_at', '>=', now()->format('Y-m-d'))
+                    ->whereIn('id', function ($subquery) {
+                        $subquery->select('inspection_id')
+                            ->from('custom_inspection_questions')
+                            ->where('condition', 'Bad');
+                    });
+            })->count();
         $notObserved = ForkliftInspection::where(function ($query) {
             $query->where('radiator_level', 'Good')
                 ->where('engine_oil', 'Good')
@@ -141,60 +149,59 @@ class DashboardController extends Controller
                 ->where('tires', 'Good')
                 ->where('forks', 'Good')
                 ->where('retro_horn', 'Good')
-                ->where('flasher_beacon', 'Good');
+                ->where('flasher_beacon', 'Good')
+                ->whereDate('created_at', '>=', now()->format('Y-m-d'));
         })
-        ->orWhere(function ($query) {
-            $query->where('custom', 1)
-                ->whereIn('id', function ($subquery) {
-                    $subquery->select('inspection_id')
-                        ->from('custom_inspection_questions')
-                        ->where('condition', 'Good');
-                });
-        })->count();
+            ->orWhere(function ($query) {
+                $query->where('custom', 1)
+                    ->whereDate('created_at', '>=', now()->format('Y-m-d'))
+                    ->whereIn('id', function ($subquery) {
+                        $subquery->select('inspection_id')
+                            ->from('custom_inspection_questions')
+                            ->where('condition', 'Good');
+                    });
+            })->count();
         // dd($notObserved);
-        
+
         $data = [];
         $data['observed'] = $observed;
         $data['notObserved'] = $notObserved;
 
         return $data;
-
-        
     }
 
-    public function maintenance(Request $request){
-        $expired = Maintenance::where('completed_at','!=',null)->where('maintenance_at','<', date('Y-m-d H:i:s',strtotime('now')))->groupBy('forklift_id')->count();
-        $upToDate = Maintenance::where('completed_at','!=',null)->groupBy('forklift_id')->count();
-           
+    public function maintenance(Request $request)
+    {
+        $expired = Maintenance::where('completed_at', '!=', null)->where('maintenance_at', '<', date('Y-m-d H:i:s', strtotime('now')))->groupBy('forklift_id')->count();
+        $upToDate = Maintenance::where('completed_at', '!=', null)->groupBy('forklift_id')->count();
+
         $data = [];
         $data['expired'] = $expired;
         $data['upToDate'] = $upToDate;
 
         return $data;
-
     }
-    public function operator(Request $request){
+    public function operator(Request $request)
+    {
         $upToDate = User::where('type', 'Forklift Operator')
-        ->where(function ($query) {
-            $now = now();
-            $query->where('training_expiry', '<', $now)
-                  ->orWhere('id_expiry', '<', $now)
-                  ->orWhere('license_expiry', '<', $now);
-        })
-        ->count();
+            ->where(function ($query) {
+                $now = now();
+                $query->where('training_expiry', '<', $now)
+                    ->orWhere('id_expiry', '<', $now)
+                    ->orWhere('license_expiry', '<', $now);
+            })
+            ->count();
         $expired = User::where('type', 'Forklift Operator')
-        ->where(function ($query) {
-            $now = now();
-            $query->where('training_expiry', '>', $now)
-                  ->orWhere('id_expiry', '>', $now)
-                  ->orWhere('license_expiry', '>', $now);
-        })
-        ->count();
+            ->where(function ($query) {
+                $now = now();
+                $query->where('training_expiry', '>', $now)
+                    ->orWhere('id_expiry', '>', $now)
+                    ->orWhere('license_expiry', '>', $now);
+            })
+            ->count();
         $data = [];
         $data['expired'] = $expired;
         $data['upToDate'] = $upToDate;
         return $data;
-
     }
 }
-

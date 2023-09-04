@@ -150,7 +150,7 @@ class ReportsController extends Controller
     {
         // $forklift  = Forklift::where('device_id', '!=', null)->with('device', 'pending_maintenance', 'company', 'warehouse', 'operator')->withCount('total_inspections', 'observed_inspections', 'preventive')->paginate(10);
         $forklift = Forklift::leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names FROM forklifts LEFT JOIN users ON FIND_IN_SET(users.id, forklifts.operator_id) > 0 GROUP BY forklifts.id) as operator_names'), 'forklifts.id', '=', 'operator_names.id')
-            ->with('device', 'pending_maintenance', 'daily_checklist', 'general_hours', 'company', 'warehouse')
+            ->with('device', 'pending_maintenance', 'daily_checklist', 'general_hours', 'company', 'warehouse','latest_corrective')
             ->withCount('total_inspections', 'observed_inspections', 'preventive')
             ->paginate(10);
 
@@ -237,7 +237,7 @@ class ReportsController extends Controller
                 }
             }
         }
-        // dd($response);
+        // dd(explode(' ',$response[0]->forklift->latest_corrective[count($response[0]->forklift->latest_corrective) -1]->maintenance_at)[0]);
         $from = explode("T", $from)[0];
         $to = explode("T", $to)[0];
         return view('admin.reports.operational.maintenance', compact('response', 'forklift', 'from', 'to'));
@@ -739,7 +739,7 @@ class ReportsController extends Controller
         $forklift  = Forklift::where('id', '>', 0)
             // ->where('device_id', '!=', 'Not assigned')
             // ->where('device_id', '!=', null)
-            ->with('device', 'company', 'warehouse', 'latest_preventive', 'latest_corrective')->withCount('corrective')->paginate(10);
+            ->with('device', 'company', 'warehouse')->withCount('corrective', 'expired_general', 'expired_preventive')->paginate(10);
         $device_ids = '';
         $data =  $this->TcDeviceService->positions();
         $response = [];
@@ -796,6 +796,7 @@ class ReportsController extends Controller
         }
         $from = explode("T", $from)[0];
         $to = explode("T", $to)[0];
+        // dd($response);
         return view('admin.reports.scoring.forklift', compact('response', 'forklift','from','to'));
     }
 }

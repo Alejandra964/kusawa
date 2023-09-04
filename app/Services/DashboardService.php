@@ -144,21 +144,21 @@ class DashboardService
         return $count;
     }
 
-    public function shifts()
+    public function shifts($device_ids)
     {
         $sessionId = Session('cookie');
 
 
-        $device = static::curl('/api/devices?all=true', 'GET', $sessionId, '', array());
-        $devices = json_decode($device->response);
+        // $device = static::curl('/api/devices?all=true', 'GET', $sessionId, '', array());
+        // $devices = json_decode($device->response);
 
-        $device_ids = '';
-        foreach ($devices as $key => $value) {
-            $device_ids .= 'deviceId=' . $value->id;
-            if ($key < (count($devices) - 1)) {
-                $device_ids .= "&";
-            }
-        }
+        // $device_ids = '';
+        // foreach ($devices as $key => $value) {
+        //     $device_ids .= 'deviceId=' . $value->id;
+        //     if ($key < (count($devices) - 1)) {
+        //         $device_ids .= "&";
+        //     }
+        // }
         $from = date('Y-m-d', strtotime('now'));
         $from = date('Y-m-d H:i:s', strtotime('-3 hours' . $from));
         $current_time = time();
