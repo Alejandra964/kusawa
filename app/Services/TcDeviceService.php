@@ -248,7 +248,7 @@ class TcDeviceService
         return $data;
     }
 
-    public function eventsLocations($device_ids,$from,$to)
+    public function eventsLocations($device_ids, $from, $to)
     {
         $sessionId = session('cookie');
         $events = [];
@@ -484,16 +484,16 @@ class TcDeviceService
                     if (strtotime($value->serverTime) <= strtotime('-1 hour')) {
                         $count['shutdown']++;
                     } else {
-                        if ($value->attributes->motion == 1 && isset($value->attributes->ignition) && $value->attributes->ignition == 1) {
+                        if ($value->speed > 0 && isset($value->attributes->ignition) && $value->attributes->ignition == 1) {
                             $count['moving']++;
-                        } else if (isset($value->attributes->ignition) && $value->attributes->ignition == 0 && $value->attributes->motion == 1) {
+                        } else if (isset($value->attributes->ignition) && $value->attributes->ignition == 0 && $value->speed > 0) {
                             $count['moving_engine_off']++;
-                        } elseif (isset($value->attributes->ignition) && $value->attributes->ignition == 1 && $value->attributes->motion == 0) {
+                        } elseif (isset($value->attributes->ignition) && $value->attributes->ignition == 1 && $value->speed == 0) {
                             $count['idle']++;
                         } else {
                             $count['shutdown']++;
                         }
-                        if ((!isset($value->attributes->motion) || (isset($value->attributes->motion) && $value->attributes->motion == 0)) && (!isset($value->attributes->ignition) || (isset($value->attributes->ignition) && $value->attributes->ignition == 0))) {
+                        if (((isset($value->speed) && $value->speed == 0)) && (!isset($value->attributes->ignition) || (isset($value->attributes->ignition) && $value->attributes->ignition == 0))) {
                             $count['stopped']++;
                         }
                     }
@@ -553,7 +553,8 @@ class TcDeviceService
         return response()->json(['result' => false]);
     }
 
-    public function summary($devices,$from,$to){
+    public function summary($devices, $from, $to)
+    {
 
         $data = $devices . "&from=" . $from . "&to=" . $to;
         $sessionId = Session('cookie');
