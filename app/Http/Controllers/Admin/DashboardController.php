@@ -43,7 +43,7 @@ class DashboardController extends Controller
         return redirect()->back();
     }
 
-
+ 
 
     public function status(Request $request)
     {
