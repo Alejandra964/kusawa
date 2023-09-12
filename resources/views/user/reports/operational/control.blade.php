@@ -1189,14 +1189,14 @@
                                                 @endif
                                             </td>
                                             <td>{{ $value->forklift->reg_no }}</td>
-                                            <td>{{ $value->forklift->operator_names != '' ? $value->forklift->operator_names : 'Not Assigned' }}
+                                            <td>{{ $value->forklift->current_operator != '' ? $value->forklift->current_operator : 'Not Assigned' }}
                                             </td>
                                             <td>
                                                 {{ $value->forklift->warehouse != null ? $value->forklift->warehouse->name : '-' }}
                                             </td>
                                             <td>
                                                 @if ($value->position != null)
-                                                    {{ date('d-m-Y H:i:s', strtotime($value->position->serverTime)) }}
+                                                    {{ date('d-m-Y H:i:s', strtotime($value->position->serverTimeLocal)) }}
                                                 @else
                                                     -
                                                 @endif

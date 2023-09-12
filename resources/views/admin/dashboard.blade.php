@@ -1188,7 +1188,7 @@
         });
         chart.render();
         getStatus();
-        setInterval(getStatus, 5000);
+        setInterval(getStatus, 10000);
     });
 
     function getStatus() {
@@ -1347,7 +1347,7 @@
         }
 
         getAlarms();
-        setInterval(getAlarms, 5000);
+        // setInterval(getAlarms, 5000);
 
         function getAlarms() {
             $.ajax({

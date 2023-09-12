@@ -763,6 +763,8 @@ class ReportsController extends Controller
                 $query->whereBetween('created_at', [$from, $to]);
             }])
             ->with('device', 'company', 'warehouse')->withCount( 'expired_general', 'expired_preventive')->paginate(10);
+
+        $operators = User::where('company_id',Auth::user()->company_id)->where('type','Forklift Operator')->get();
         $device_ids = '';
         $data =  $this->TcDeviceService->positions();
         $response = [];
@@ -775,6 +777,13 @@ class ReportsController extends Controller
                         $found_position = 1;
                         $device_ids .= "deviceId=" . $val->deviceId . "&";
                         $object = new stdClass();
+                        $object->forklift = $value;
+                        $object->forklift->current_operator = '-';
+                        foreach($operators as $operator){
+                            if(isset($val->attributes->driverUniqueId) && $operator->ibutton_key == $val->attributes->driverUniqueId){
+                                $object->forklift->current_operator = $operator->name;
+                            }
+                        }
                         $object->forklift = $value;
                         $object->position = $val;
                         if (strtotime($val->serverTime) <= strtotime('-1 hour')) {
