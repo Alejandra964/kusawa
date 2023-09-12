@@ -715,23 +715,25 @@ class StatsController extends Controller
         // dd($response);
         foreach ($forklift as &$value) {
 
-            if ($value->ability_certificate_expiry == null || now()->format('Y-m-d') < explode(' ', $value->ability_certificate_expiry)[0]) {
+            if ($value->ability_certificate_expiry == null || $value->gas_certificate_expiry == null || now()->format('Y-m-d') > explode(' ', $value->ability_certificate_expiry)[0] || now()->format('Y-m-d') > explode(' ', $value->gas_certificate_expiry)[0]) {
+                $data['expired']++;
+            }else{
+                $data['valid']++;
+            }
+
+            if ($value->ability_certificate_expiry == null || now()->format('Y-m-d') > explode(' ', $value->ability_certificate_expiry)[0]) {
                 $value->ability_certificate_expiry = __("messages.expired");
             }else{
                 $value->ability_certificate_expiry = __("messages.valid");
             }
             
-            if($value->gas_certificate_expiry == null || now()->format('Y-m-d') < explode(' ', $value->gas_certificate_expiry)[0]){
+            if($value->gas_certificate_expiry == null || now()->format('Y-m-d') > explode(' ', $value->gas_certificate_expiry)[0]){
                 $value->gas_certificate_expiry = __("messages.expired");
             }else{
                 $value->gas_certificate_expiry = __("messages.valid");
             }
 
-            if ($value->ability_certificate_expiry == null || $value->gas_certificate_expiry == null || now()->format('Y-m-d') < explode(' ', $value->ability_certificate_expiry)[0] || now()->format('Y-m-d') < explode(' ', $value->gas_certificate_expiry)[0]) {
-                $data['expired']++;
-            }else{
-                $data['valid']++;
-            }
+          
 
             $data['response'][] = $value;
         }
@@ -743,42 +745,38 @@ class StatsController extends Controller
     {
         $operators = User::where('type', 'Forklift Operator')->get();
 
-        // dd($forklift[1]->ability_certificate_expiry);
-        // dd(explode(' ',$forklift[1]->ability_certificate_expiry));
-
-        // dd($operators);
         $data = [];
         $data['response'] = [];
         $data['expired'] = 0;
         $data['valid'] = 0;
 
-        // dd($response);
         foreach ($operators as &$value) {
 
-            if ($value->id_expiry == null || now()->format('Y-m-d') < explode(' ', $value->id_expiry)[0]) {
-                $value->id_expiry = __("messages.expired");
-            }else{
-                $value->id_expiry = __("messages.valid");
-            }
-            
-            if($value->license_expiry == null || now()->format('Y-m-d') < explode(' ', $value->license_expiry)[0]){
-                $value->license_expiry = __("messages.expired");
-            }else{
-                $value->license_expiry = __("messages.valid");
-            }
-
-            if($value->training_expiry == null || now()->format('Y-m-d') < explode(' ', $value->training_expiry)[0]){
-                $value->training_expiry = __("messages.expired");
-            }else{
-                $value->training_expiry = __("messages.valid");
-            }
-
-            if ($value->id_expiry == null || $value->license_expiry == null || now()->format('Y-m-d') < explode(' ', $value->id_expiry)[0] || now()->format('Y-m-d') < explode(' ', $value->license_expiry)[0] || $value->training_expiry == null || now()->format('Y-m-d') < explode(' ', $value->training_expiry)[0]) {
+            if ($value->id_expiry == null || $value->license_expiry == null || now()->format('Y-m-d') > explode(' ', $value->id_expiry)[0] || now()->format('Y-m-d') > explode(' ', $value->license_expiry)[0] || $value->training_expiry == null || now()->format('Y-m-d') > explode(' ', $value->training_expiry)[0]) {
                 $data['expired']++;
             }else{
                 $data['valid']++;
             }
 
+            if ($value->id_expiry == null || now()->format('Y-m-d') > explode(' ', $value->id_expiry)[0]) {
+                $value->id_expiry = __("messages.expired");
+            }else{
+                $value->id_expiry = __("messages.valid");
+            }
+            
+            if($value->license_expiry == null || now()->format('Y-m-d') > explode(' ', $value->license_expiry)[0]){
+                $value->license_expiry = __("messages.expired");
+            }else{
+                $value->license_expiry = __("messages.valid");
+            }
+
+            if($value->training_expiry == null || now()->format('Y-m-d') > explode(' ', $value->training_expiry)[0]){
+                $value->training_expiry = __("messages.expired");
+            }else{
+                $value->training_expiry = __("messages.valid");
+            }
+
+         
             $data['response'][] = $value;
         }
 

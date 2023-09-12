@@ -34,8 +34,10 @@ class ReportsController extends Controller
             ->with('device', 'company', 'warehouse')
             ->paginate(10);
         // dd($forklift);
+        $operators = User::where('type','Forklift Operator')->get();
         $device_ids = '';
         $data =  $this->TcDeviceService->positions();
+        // dd($data);
         $response = [];
         $device_array  = [];
         $found_position = 0;
@@ -47,6 +49,12 @@ class ReportsController extends Controller
                         $device_ids .= "deviceId=" . $val->deviceId . "&";
                         $object = new stdClass();
                         $object->forklift = $value;
+                        $object->forklift->current_operator = '-';
+                        foreach($operators as $operator){
+                            if(isset($val->attributes->driverUniqueId) && $operator->ibutton_key == $val->attributes->driverUniqueId){
+                                $object->forklift->current_operator = $operator->name;
+                            }
+                        }
                         $object->position = $val;
                         // dd((now()->format("Y-m-d H:i:s")));
                         if (strtotime($val->serverTime) <= strtotime('-1 hour')) {

@@ -191,28 +191,24 @@ class DashboardController extends Controller
     }
     public function operator(Request $request)
     {
-        $upToDate = User::where('company_id', Auth::user()->company_id)
-            ->where('type', 'Forklift Operator')
-            ->where(function ($query) {
-                $now = now();
-                $query->where('training_expiry', '<', $now)
-                    ->orWhere('id_expiry', '<', $now)
-                    ->orWhere('license_expiry', '<', $now);
-            })
-            ->count();
-        $expired = User::where('company_id', Auth::user()->company_id)
-            ->where('type', 'Forklift Operator')
-            ->where(function ($query) {
-                $now = now();
-                $query->where('training_expiry', '>', $now)
-                    ->orWhere('id_expiry', '>', $now)
-                    ->orWhere('license_expiry', '>', $now);
-            })
-            ->count();
-        $data = [];
-        $data['expired'] = $expired;
-        $data['upToDate'] = $upToDate;
+       
+        $operators = User::where('company_id',Auth::user()->company_id)->where('type', 'Forklift Operator')->get();
 
+            
+        $data = [];
+        // $data['response'] = [];
+        $data['expired'] = 0;
+        $data['upToDate'] = 0;
+
+        foreach ($operators as &$value) {
+
+            if ($value->id_expiry == null || $value->license_expiry == null || now()->format('Y-m-d') > explode(' ', $value->id_expiry)[0] || now()->format('Y-m-d') > explode(' ', $value->license_expiry)[0] || $value->training_expiry == null || now()->format('Y-m-d') > explode(' ', $value->training_expiry)[0]) {
+                $data['expired']++;
+            }else{
+                $data['upToDate']++;
+            }
+
+        }
         return $data;
     }
 }
