@@ -1165,6 +1165,9 @@
                                                         style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#d70504;">
                                                     </div>
                                                 @elseif ($value->position != null)
+                                                @if(!isset($value->position->status))
+                                                 {{ dd($value) }}
+                                                 @endif
                                                     @if ($value->position->status == 'in_active' || $value->position->status == 'stopped')
                                                         {{ __('messages.shutdown') }}
                                                         <div
