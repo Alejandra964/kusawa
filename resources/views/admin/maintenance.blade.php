@@ -47,7 +47,7 @@
                         </li>
                         <li class="nav-item  ">
                             <a class="nav-link" href="{{ url('admin/shifts') }}" role="button" aria-haspopup="true">
-                                Shifts
+                                {{ __('messages.shifts') }}
                             </a>
                             {{-- <span class="mx-2 text-muted"></span> --}}
 
@@ -425,7 +425,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="maintenanceStatusModalLabel">Change Status</h5>
+                <h5 class="modal-title" id="maintenanceStatusModalLabel">Complete</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <i aria-hidden="true" class="ki ki-close"></i>
                 </button>
@@ -434,7 +434,7 @@
                 @csrf
                 <div class="modal-body">
 
-                    <div class="form-group row">
+                    {{-- <div class="form-group row">
                         <label class="col-3 col-form-label">Feedback</label>
                         <div class="col-9 col-form-label">
                             <div class="radio-inline">
@@ -457,15 +457,17 @@
                     <div class="form-group">
                         <label>{{ __('messages.description') }}</label>
                         <textarea name="description" rows="4" class="form-control form-control-solid" cols="40"></textarea>
-                    </div>
+                    </div> --}}
+
+                    <p>{{ __('messages.sure_complete_maintenance') }}</p>
 
                 </div>
                 <div class="modal-footer">
                     <input type="hidden" name="status" value="1" />
                     <input type="hidden" id="maintenanceId" name="maintenance_id" />
-                    <input type="submit" class="btn btn-primary font-weight-bold" value="Complete" />
+                    <input type="submit" class="btn btn-primary font-weight-bold" value="{{ __('messages.complete') }}" />
                     <button type="button" class="btn btn-light-primary font-weight-bold"
-                        data-dismiss="modal">Close</button>
+                        data-dismiss="modal">{{ __('messages.no') }}</button>
                 </div>
             </form>
 
@@ -723,7 +725,7 @@
                     if (row.status == 1) {
                         return "<span class='badge badge-success'>Completed</span>"
                     } else if (row.type == "Time" && row.preventive != 2) {
-                        if (Date.now() > new Date(row.maintenance_at).getTime()) {
+                        if (row.expiry_status =='expired') {
                             return "<span class='badge badge-danger'>Expired</span>"
                         }
                         return "Hours&nbsp;Left:<span class='badge badge-warning'>" + data +
@@ -755,7 +757,7 @@
 
                     if (data == 1) {
                         return "<span class='badge badge-success'>Completed</span>"
-                    } else if (Date.now() > new Date(row.maintenance_at).getTime()) {
+                    } else if (row.expiry_status == 'expired') {
                         return "<span class='badge badge-danger'>Expired</span>"
                     } else {
                         return "<span class='badge badge-warning'>Pending</span>"

@@ -79,8 +79,8 @@
                         </div>
                     </li>
                     <li class="nav-item dropdown">
-                        <a class="nav-link h-100 dropdown-toggle active bg-primary text-white" data-toggle="dropdown" href="#"
-                            role="button" aria-haspopup="true" aria-expanded="false">
+                        <a class="nav-link h-100 dropdown-toggle active bg-primary text-white" data-toggle="dropdown"
+                            href="#" role="button" aria-haspopup="true" aria-expanded="false">
                             {{ __('messages.scoring') }}
                         </a>
                         <span class=" position-absolute text-muted my-1" style="top:90%; "><svg
@@ -122,8 +122,8 @@
                         </li>
                     @else
                         <li class="page-item">
-                            <a class="page-link" href="{{ $forklift->previousPageUrl() . "&from=$from&to=$to"  }}" rel="prev"
-                                aria-label="@lang('pagination.previous')">&lsaquo;</a>
+                            <a class="page-link" href="{{ $forklift->previousPageUrl() . "&from=$from&to=$to" }}"
+                                rel="prev" aria-label="@lang('pagination.previous')">&lsaquo;</a>
                         </li>
                     @endif
 
@@ -134,15 +134,15 @@
                                     class="page-link">{{ $page }}</span></li>
                         @else
                             <li class="page-item"><a class="page-link"
-                                    href="{{ $url . "&from=$from&to=$to"  }}">{{ $page }}</a></li>
+                                    href="{{ $url . "&from=$from&to=$to" }}">{{ $page }}</a></li>
                         @endif
                     @endforeach
 
                     {{-- Next Page Link --}}
                     @if ($forklift->hasMorePages())
                         <li class="page-item">
-                            <a class="page-link" href="{{ $forklift->nextPageUrl() . "&from=$from&to=$to"  }}" rel="next"
-                                aria-label="@lang('pagination.next')">&rsaquo;</a>
+                            <a class="page-link" href="{{ $forklift->nextPageUrl() . "&from=$from&to=$to" }}"
+                                rel="next" aria-label="@lang('pagination.next')">&rsaquo;</a>
                         </li>
                     @else
                         <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.next')">
@@ -174,7 +174,7 @@
             <div class="col-md-4">
             </div>
             <div class="col-md-8">
-                <form action="{{ url('admin/scoring/forklift') }}" method="GET">
+                <form action="{{ url('admin/scoring/forklifts') }}" method="GET">
                     <div class="row">
                         @csrf
                         <label class="col-md-1" style="    margin-top: 10px;" for="">From:</label>
@@ -484,10 +484,10 @@
                                                     </g>
                                                 </svg>
 
-                                                <span>{{ __('messages.proper_maintenance') }} </span>
+                                                <span>{{ __('messages.general_maintenance') }} </span>
                                             </div>
                                         </th>
-                                        {{-- <th class="th-lg" scope="col">
+                                        <th class="th-lg" scope="col">
                                             <div>
                                                 <svg width="20" height="25" viewBox="0 0 20 25"
                                                     fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -516,7 +516,7 @@
 
                                                 <span>{{ __('messages.total_corrective') }} </span>
                                             </div>
-                                        </th> --}}
+                                        </th>
                                         <th class="th-lg" scope="col">
                                             <div>
                                                 <svg width="17" height="27" viewBox="0 0 17 27"
@@ -588,8 +588,19 @@
                                 </thead>
                                 <tbody class="text-left">
                                     @foreach ($response as $value)
+                                        @php
+                                            $gas = 0;
+                                            $ability = 0;
+                                            if ($value->forklift->gas_certificate_expiry != null && $value->forklift->gas_certificate_expiry < date('Y-m-d', strtotime('now'))) {
+                                                $gas = 1;
+                                            }
+                                            if ($value->forklift->ability_certificate_expiry != null && $value->forklift->ability_certificate_expiry < date('Y-m-d', strtotime('now'))) {
+                                                $ability = 1;
+                                            }
+                                            $score = $value->forklift->expired_general_count + $value->forklift->expired_preventive_count + $value->forklift->corrective_count + $gas + $ability;
+                                        @endphp
                                         <tr class="forklifts" data="{{ json_encode($value) }}"
-                                            style="cursor:pointer">
+                                            score={{ $score }} style="cursor:pointer">
                                             {{-- @php
                                                 $latest_preventive = 0;
                                                 if ($value->forklift->latest_preventive != null && isset($value->forklift->latest_preventive[0]) && $value->forklift->latest_preventive[0]->completed_at != null && isset($value->forklift->latest_preventive[0]) && $value->forklift->latest_preventive[0]->maintenance_at < date('Y-m-d', strtotime('now'))) {
@@ -604,47 +615,41 @@
                                                 }
                                             @endphp --}}
                                             <td>
-                                                @if ($value->forklift->expired_general_count + $value->forklift->expired_preventive_count == 0)
-                                                    <div 
+                                                @if ($score == 0)
+                                                    <div
                                                         style="border-radius:50%;width:20px;margin-left:10px;  height:20px; background: #6f8e84">
                                                     </div>
-                                                @elseif($value->forklift->expired_general_count + $value->forklift->expired_preventive_count < 3)                    
+                                                @elseif($score < 3)
                                                     <div
                                                         style="border-radius:50%;width:20px;margin-left:10px;   height:20px; background: #f9c95b">
                                                     </div>
-                                                @elseif($value->forklift->expired_general_count + $value->forklift->expired_preventive_count > 2)
+                                                @elseif($score > 2)
                                                     <div
                                                         style="border-radius:50%;width:20px;margin-left:10px;   height:20px; background: #d70504">
-                                                    </div>              
+                                                    </div>
                                                 @endif
                                             </td>
                                             <td>{{ $value->forklift->reg_no }}</td>
                                             <td>{{ $value->forklift->make }}</td>
                                             <td>{{ $value->forklift->model }}</td>
-                                            <td id="latest_preventive_{{ $value->forklift->id }}" data="{{ $value->forklift->expired_preventive_count }}">
+                                            <td id="latest_preventive_{{ $value->forklift->id }}"
+                                                data="{{ $value->forklift->expired_preventive_count }}">
                                                 {{ $value->forklift->expired_preventive_count }}
                                             </td>
-                                                
-                                            <td id="latest_corrective_{{ $value->forklift->id }}" data="{{ $value->forklift->expired_general_count }}">
+
+                                            <td id="latest_corrective_{{ $value->forklift->id }}"
+                                                data="{{ $value->forklift->expired_general_count }}">
                                                 {{ $value->forklift->expired_general_count }}
                                             </td>
-                                            {{-- <td>{{ $value->forklift->corrective_count }}</td> --}}
+                                            <td>{{ $value->forklift->corrective_count }}</td>
                                             <td>
                                                 @php
-                                                    if ($value->forklift->gas_certificate_expiry != null && $value->forklift->gas_certificate_expiry < date('Y-m-d', strtotime('now'))) {
-                                                        echo 1;
-                                                    } else {
-                                                        echo 0;
-                                                    }
+                                                    echo $gas;
                                                 @endphp
                                             </td>
                                             <td>
                                                 @php
-                                                    if ($value->forklift->ability_certificate_expiry != null && $value->forklift->ability_certificate_expiry < date('Y-m-d', strtotime('now'))) {
-                                                        echo 1;
-                                                    } else {
-                                                        echo 0;
-                                                    }
+                                                    echo $ability;
                                                 @endphp
                                             </td>
                                         </tr>
@@ -787,17 +792,20 @@
             $("#fork_model").html(data.forklift.model)
             $("#fork_serie").html(data.forklift.serie)
 
-              
-            let preventive = parseInt($("#latest_preventive_" + data.forklift.id).attr('data'))
-            let corrective = parseInt($("#latest_corrective_" + data.forklift.id).attr('data'))
-            $("#fork_faults").html(preventive + corrective)
-            if(preventive + corrective == 0){
-                $("#fork_score").html('<div style="border-radius:50%;width:20px;  height:20px; background: #6f8e84"></div>')
-            }else if( preventive + corrective < 3){
-                $("#fork_score").html('<div style="border-radius:50%;width:20px;  height:20px; background: #f9c95b"></div>')
-                
-            }else if(preventive + corrective > 2){
-                $("#fork_score").html('<div style="border-radius:50%;width:20px;  height:20px; background: #d70504"></div>')
+
+            let score = $(this).attr('score')
+
+            $("#fork_faults").html(score)
+            if (score == 0) {
+                $("#fork_score").html(
+                    '<div style="border-radius:50%;width:20px;  height:20px; background: #6f8e84"></div>')
+            } else if (score < 3) {
+                $("#fork_score").html(
+                    '<div style="border-radius:50%;width:20px;  height:20px; background: #f9c95b"></div>')
+
+            } else if (score > 2) {
+                $("#fork_score").html(
+                    '<div style="border-radius:50%;width:20px;  height:20px; background: #d70504"></div>')
 
             }
         });

@@ -8,6 +8,7 @@ use App\Models\Company;
 use App\Models\User;
 use App\Models\Device;
 use App\Models\Forklift;
+use App\Models\Maintenance;
 use App\Models\Warehouse;
 use Yajra\DataTables\DataTables;
 use URL;
@@ -254,5 +255,15 @@ class ForkliftController extends Controller
         }
         // var_dump($data);
         return $data;
+    }
+
+    
+    public function allMaintenance(Request $request,$id){
+        if($request->ajax()){
+            $maintenances = Maintenance::where('forklift_id',$id)->with('forklift','forklift.device')->orderBy('created_at', 'DESC')->get();
+            return DataTables::of($maintenances)->make(true);
+        }
+        $total = Maintenance::where('forklift_id',$id)->with('forklift','forklift.device')->orderBy('created_at', 'DESC')->count();
+        return view('user.forklift_maintenance',compact('id','total'));
     }
 }

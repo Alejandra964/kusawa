@@ -459,6 +459,34 @@ return [
     'transfer'  => 'Transfer', 
     'idling_operators'  => 'Idling in Operators', 
 
+    "shifts" => 'Shifts',
+    "edit_shift" => 'Edit Shift',
+    "add_shift" => 'Add new shift',
+    "delete_shift" => 'Delete Shift',
+    "shift_name" => 'Shift name',
+    "start_time" => 'Start Time',
+    "end_time" => 'End Time',
+    "work_hours" => 'Work Hours',
+    "start_hour" => 'Start Hour',
+    "end_hour" => 'End Hour',
+    "assign_shift" => 'Assign Shift',
+    "sure_delete_shift" => 'Are you sure you want to delete this shift',
+    "assign" => 'Assign',
 
+    "sure_complete_maintenance" => 'Are you sure to complete this maintenance?',
+    "complete" => 'Complete',
+    
+   "fleet_score" => "Fleet Score",
+
+   "optimum" => "Optimum",
+   "medium" => "Medium",
+   "defficient" => "Defficient",
+
+
+   "valid_documentation" => "Valid Documentation",
+   "expired_documentation" => "Expired Documentation",
+
+
+    
 ];
 ?>

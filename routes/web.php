@@ -108,6 +108,7 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::post('/update/device', [AdminDeviceController::class, 'update']);
   Route::get('/device/delete/{id}', [AdminDeviceController::class, 'delete']);
 
+  //Forklift
   Route::get('/forklifts', [AdminForkliftsController::class, 'index']);
   Route::post('/create/forklift', [AdminForkliftsController::class, 'create']);
   Route::get('/get/forklift/{id}', [AdminForkliftsController::class, 'get']);
@@ -120,6 +121,7 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::get('/device/position/{id}', [AdminForkliftsController::class, 'getPosiiton']);
   // Route::get('/checklist/disable/{forklift}', [UserInspectionController::class, 'disableChecklist']);
   Route::post('/update/forklift/status', [AdminForkliftsController::class, 'changeAvailability']);
+  Route::get('/forklift/maintenances/{id}', [AdminForkliftsController::class, 'allMaintenance']);
 
 
   //Inspections
@@ -208,6 +210,14 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::get('/stats/productivity/utilization', [AdminStatsController::class, 'utilization']);
   Route::get('/stats/productivity/inactivity/{from}/{to}', [AdminStatsController::class, 'inactivity']);
   Route::get('/stats/productivity/gross/utilization/{from}/{to}', [AdminStatsController::class, 'grossUtilization']);
+  
+  Route::get('/stats/scoring', [AdminStatsController::class, 'scoring']);
+  Route::get('/stats/scoring/forklift', [AdminStatsController::class, 'forklift_scoring']);
+  Route::get('/stats/scoring/operator', [AdminStatsController::class, 'operator_scoring']);
+
+  Route::get('/stats/documents', [AdminStatsController::class, 'documents']);
+  Route::get('/stats/documents/forklift', [AdminStatsController::class, 'forklift_documents']);
+  Route::get('/stats/documents/operator', [AdminStatsController::class, 'operator_documents']);
 
 
   //Shifts
@@ -263,6 +273,7 @@ Route::group(['middleware' => ['userauth']], function () {
   Route::put('/forklift-status/{id}', [UserForkliftsController::class, 'changeStatus']);
   Route::get('/forklifts/positions', [UserForkliftsController::class, 'positions']);
   Route::get('/device/position/{id}', [UserForkliftsController::class, 'getPosiiton']);
+  Route::get('/forklift/maintenances/{id}', [UserForkliftsController::class, 'allMaintenance']);
 
   Route::get('/inspections', [UserInspectionController::class, 'index']);
   Route::get('/inspection/details/{id}', [UserInspectionController::class, 'details']);
@@ -349,6 +360,15 @@ Route::group(['middleware' => ['userauth']], function () {
   Route::get('/stats/productivity/utilization', [UserStatsController::class, 'utilization']);
   Route::get('/stats/productivity/inactivity/{from}/{to}', [UserStatsController::class, 'inactivity']);
   Route::get('/stats/productivity/gross/utilization/{from}/{to}', [UserStatsController::class, 'grossUtilization']);
+    
+  Route::get('/stats/scoring', [UserStatsController::class, 'scoring']);
+  Route::get('/stats/scoring/forklift', [UserStatsController::class, 'forklift_scoring']);
+  Route::get('/stats/scoring/operator', [UserStatsController::class, 'operator_scoring']);
+
+  Route::get('/stats/documents', [UserStatsController::class, 'documents']);
+  Route::get('/stats/documents/forklift', [UserStatsController::class, 'forklift_documents']);
+  Route::get('/stats/documents/operator', [UserStatsController::class, 'operator_documents']);
+
 
   //Shifts
   Route::get('/shifts', [UserShiftsController::class, 'index']);

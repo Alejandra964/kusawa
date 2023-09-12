@@ -1193,7 +1193,6 @@
                                     @foreach ($response as $value)
                                         <tr class="forklifts" data="{{ json_encode($value) }}"
                                             style="cursor:pointer">
-
                                             <td>
                                                 @if ($value->forklift->status == 'Transit')
                                                     {{ __('messages.in_transit') }}
@@ -1701,7 +1700,7 @@
                         .trim();
 
 
-                    addTableRow([alarms[i].eventTime, activities[i].type])
+                    addTableRow([activities[i].eventTime, activities[i].type])
                 }
             }
         });
@@ -1730,7 +1729,7 @@
                 method: "GET",
                 success: function(data) {
                     data = data[0]
-                    console.log(data);
+                    // console.log(data);
 
                     let serverTime = new Date(data.serverTime);
 

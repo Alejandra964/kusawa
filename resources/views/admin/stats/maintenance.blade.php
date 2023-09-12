@@ -21,7 +21,7 @@
 
         }
 
-        .bold-20{
+        .bold-20 {
             font-weight: 600;
         }
 
@@ -43,20 +43,20 @@
                 <ul class="nav align-items-center">
                     {{-- text-white mx-2 bg-primary rounded-0 --}}
                     <li class="nav-item ">
-                        <a class="nav-link " href="{{ url('admin/stats/checklists') }}" role="button" aria-haspopup="true">
+                        <a class="nav-link " href="{{ url('admin/stats/checklists') }}" role="button"
+                            aria-haspopup="true">
                             {{ __('messages.checklist') }}
                         </a>
-                        
+
                     </li>
                     <li class="nav-item ">
-                        <a class="nav-link" href="{{ url('admin/stats/control') }}" role="button"
-                            aria-haspopup="true">
+                        <a class="nav-link" href="{{ url('admin/stats/control') }}" role="button" aria-haspopup="true">
                             {{ __('messages.control') }}
                         </a>
                     </li>
                     <li class="nav-item ">
-                        <a class="nav-link text-white mx-2 bg-primary rounded-0" href="{{ url('admin/stats/maintenance') }}" role="button"
-                            aria-haspopup="true">
+                        <a class="nav-link text-white mx-2 bg-primary rounded-0"
+                            href="{{ url('admin/stats/maintenance') }}" role="button" aria-haspopup="true">
                             {{ __('messages.maintainance') }}
                         </a>
                     </li>
@@ -72,6 +72,18 @@
                             {{ __('messages.security') }}
                         </a>
                     </li>
+                    <li class="nav-item ">
+                        <a class="nav-link" href="{{ url('admin/stats/scoring') }}" role="button"
+                            aria-haspopup="true">
+                            {{ __('messages.scoring') }}
+                        </a>
+                    </li>
+                    <li class="nav-item ">
+                        <a class="nav-link" href="{{ url('admin/stats/documents') }}" role="button"
+                            aria-haspopup="true">
+                            {{ __('messages.documents') }}
+                        </a>
+                    </li>
                 </ul>
                 <!--end::Header Nav-->
             </div>
@@ -79,7 +91,7 @@
         </div>
         <!--end::Header Menu Wrapper-->
         <!--begin::Topbar-->
-        
+
         <!--end::Topbar-->
     </div>
     <!--end::Container-->
@@ -152,7 +164,7 @@
                     </div>
                     <div class="mb-4 col-md-4" style="min-height: 400px;">
                         <div class="card h-md-100 p-1" dir="ltr">
-                            <div class="card-body row align-items-center" style="min-height:400px">        
+                            <div class="card-body row align-items-center" style="min-height:400px">
                                 <div class="mb-2">
                                     <h4 class="mb-2">{{ __('messages.hours_remaining_for_preventive') }}</h4>
                                     <canvas id="preventiveChart" height="250" width="250"></canvas>
@@ -163,67 +175,68 @@
                     <div class="mb-4 col-md-4" style="min-height: 400px;">
                         <div class="card h-md-100 p-1" dir="ltr">
 
-                        <div class="card-body row align-items-center" style="min-height:400px">  
-                            <div class="mb-2">
-                                <h4>{{ __('messages.hours_remaining_for_general') }}</h4>
-                                <canvas id="correctiveChart" height="250" width="250"></canvas>
+                            <div class="card-body row align-items-center" style="min-height:400px">
+                                <div class="mb-2">
+                                    <h4>{{ __('messages.hours_remaining_for_general') }}</h4>
+                                    <canvas id="correctiveChart" height="250" width="250"></canvas>
+                                </div>
                             </div>
                         </div>
-                    </div>
                     </div>
                     <div class="mb-4 col-md-4" style="min-height: 400px;">
                         <div class="card h-md-100 p-1" dir="ltr">
 
-                        <div class="card-body row align-items-center" style="min-height:400px">  
-                            <div class="col-md-12 mb-2">
-                                <h3 class="mb-3">{{ __('messages.alarms') }}</h3>
-                                <div class=" row">
-                                    <div class="col-md-12">
-                                        <p class="fs-4 bold-20"> {{ __('messages.temperature') }}</p>
-                                        <h2 class="p-2 " style="color:#2d6e66" id="temperature_count"> 0</h2>
+                            <div class="card-body row align-items-center" style="min-height:400px">
+                                <div class="col-md-12 mb-2">
+                                    <h3 class="mb-3">{{ __('messages.alarms') }}</h3>
+                                    <div class=" row">
+                                        <div class="col-md-12">
+                                            <p class="fs-4 bold-20"> {{ __('messages.temperature') }}</p>
+                                            <h2 class="p-2 " style="color:#2d6e66" id="temperature_count"> 0</h2>
 
-                                    </div>
+                                        </div>
 
-                                    <div class="col-md-12">
-                                        <p class="fs-4 bold-20">{{ __('messages.oil_pressure') }}</p>
-                                        <h2 class="p-2 " style="color:#d7d29f" id="oil_count"> 0</h2>
-                                    </div>
-                                    <div class="col-md-12">
-                                        <p class="fs-4 bold-20">{{ __('messages.transmission') }} </p>
-                                        <h2 class="p-2 " style="    color: #d70504;" id="transmission_count"> 0</h2>
+                                        <div class="col-md-12">
+                                            <p class="fs-4 bold-20">{{ __('messages.oil_pressure') }}</p>
+                                            <h2 class="p-2 " style="color:#d7d29f" id="oil_count"> 0</h2>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <p class="fs-4 bold-20">{{ __('messages.transmission') }} </p>
+                                            <h2 class="p-2 " style="    color: #d70504;" id="transmission_count"> 0
+                                            </h2>
+
+                                        </div>
 
                                     </div>
 
                                 </div>
-
                             </div>
                         </div>
-                    </div>
                     </div>
                     <div class="mb-4 col-md-4" style="min-height: 400px;">
                         <div class="card h-md-100 p-1" dir="ltr">
 
-                        <div class="card-body row align-items-center" style="min-height:400px">  
-                            <div class="mb-2">
-                                <h4>{{ __('messages.odometer_general_forklift') }} </h4>
-                                <canvas id="odometerChart" height="250" width="250"></canvas>
+                            <div class="card-body row align-items-center" style="min-height:400px">
+                                <div class="mb-2">
+                                    <h4>{{ __('messages.odometer_general_forklift') }} </h4>
+                                    <canvas id="odometerChart" height="250" width="250"></canvas>
+                                </div>
                             </div>
                         </div>
-                    </div>
                     </div>
                     <div class="mb-4 col-md-4" style="min-height: 400px;">
                         <div class="card h-md-100 p-1" dir="ltr">
 
-                        <div class="card-body row align-items-center" style="min-height:400px">  
-                            <div class="col-md-12 mb-2">
-                                <h4>{{ __('messages.accumulated_hours') }}</h4>
-                                <canvas id="accumulatedChart" height="250" width="250"></canvas>
+                            <div class="card-body row align-items-center" style="min-height:400px">
+                                <div class="col-md-12 mb-2">
+                                    <h4>{{ __('messages.accumulated_hours') }}</h4>
+                                    <canvas id="accumulatedChart" height="250" width="250"></canvas>
+                                </div>
                             </div>
                         </div>
-                    </div>
                     </div>
                 </div>
-                    {{-- </div>
+                {{-- </div>
                 </div> --}}
 
             </div>
@@ -257,7 +270,7 @@
 
                 let preventive = 0,
                     corrective = 0,
-                     general = 0;
+                    general = 0;
                 for (let i = 0; i < data.maintenance.length; i++) {
                     // console.log(data.maintenance[i].closest_maintenance);
                     if (data.maintenance[i].closest_maintenance != null) {
@@ -394,7 +407,9 @@
                 }
 
                 // Example range values
-                var range = ['{{ __('messages.more_than_100') }}', "501-1000", "251-500", "101-250", "0-100"];
+                var range = ['{{ __('messages.more_than_100') }}', "501-1000", "251-500", "101-250",
+                    "0-100"
+                ];
 
                 // Get the canvas element
                 var ctx = document.getElementById('correctiveChart').getContext('2d');
@@ -479,7 +494,9 @@
                 }
 
                 // Example range values
-                var range = ['{{ __('messages.more_than_100') }}', "501-1000", "251-500", "101-250", "0-100"];
+                var range = ['{{ __('messages.more_than_100') }}', "501-1000", "251-500", "101-250",
+                    "0-100"
+                ];
 
                 // Get the canvas element
                 var ctx = document.getElementById('odometerChart').getContext('2d');
@@ -604,7 +621,7 @@
 
     function alarms() {
         $.ajax({
-            url: "{{ url('admin/stats/maintenance/alarms') }}"  + "/" + $("#from").val() + "/" + $("#to").val(),
+            url: "{{ url('admin/stats/maintenance/alarms') }}" + "/" + $("#from").val() + "/" + $("#to").val(),
             method: "GET",
             dataType: "json",
             success: function(data) {

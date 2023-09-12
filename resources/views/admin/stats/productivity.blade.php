@@ -101,6 +101,18 @@
                             {{ __('messages.security') }}
                         </a>
                     </li>
+                    <li class="nav-item ">
+                        <a class="nav-link" href="{{ url('admin/stats/scoring') }}" role="button"
+                            aria-haspopup="true">
+                            {{ __('messages.scoring') }}
+                        </a>
+                    </li>
+                    <li class="nav-item ">
+                        <a class="nav-link" href="{{ url('admin/stats/documents') }}" role="button"
+                            aria-haspopup="true">
+                            {{ __('messages.documents') }}
+                        </a>
+                    </li>
                 </ul>
                 <!--end::Header Nav-->
             </div>
@@ -362,15 +374,17 @@
     }
 
     inactivity()
+
     function inactivity() {
 
 
         $.ajax({
-            url: "{{ url('admin/stats/productivity/inactivity') }}"  + "/" + $("#from").val() + "/" + $("#to").val(),
+            url: "{{ url('admin/stats/productivity/inactivity') }}" + "/" + $("#from").val() + "/" + $("#to")
+                .val(),
             method: "GET",
             dataType: "json",
             success: function(data) {
-                if(data.total != 0){
+                if (data.total != 0) {
                     var percentage = 100 * data.inactive / (data.total)
                     var value = data.inactive.toFixed(0);
                     var minValue = 0;
@@ -399,15 +413,17 @@
         });
     }
     grossUtilization()
+
     function grossUtilization() {
 
 
         $.ajax({
-            url: "{{ url('admin/stats/productivity/gross/utilization') }}"  + "/" + $("#from").val() + "/" + $("#to").val(),
+            url: "{{ url('admin/stats/productivity/gross/utilization') }}" + "/" + $("#from").val() + "/" + $(
+                "#to").val(),
             method: "GET",
             dataType: "json",
             success: function(data) {
-                if(data.total != 0){
+                if (data.total != 0) {
                     var percentage = 100 * data.engineHours / (data.total)
                     var value = data.engineHours.toFixed(0);
                     var minValue = 0;
