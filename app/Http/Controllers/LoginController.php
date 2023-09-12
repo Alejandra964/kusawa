@@ -49,8 +49,8 @@ class LoginController extends Controller
         $response = static::curl('/api/session', 'POST', '', $data, array(Config::get('constants.Constants.urlEncoded')));
         $res = json_decode($response->response);
         // dd(!isset($res->id));
-        // if(!isset($res->id))
-        //     return redirect()->back()->with('error','Internet Connection error login.');
+        if(!isset($res->id))
+            return redirect()->back()->with('error','Internet Connection error login.');
         session(['tc_id' => $res->id]);
     }
 
