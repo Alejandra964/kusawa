@@ -8,7 +8,7 @@ class ValidationRules
     public function driverLoginAuthenticationValidationRules(): array
     {
         return [
-            'email' => 'required|email|exists:users,email,type,Forklift Operator',
+            'email' => 'required|exists:users,email,type,Forklift Operator',
             'password' => 'required',
         ];
     }

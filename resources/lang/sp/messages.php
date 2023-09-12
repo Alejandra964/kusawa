@@ -487,4 +487,6 @@ return [
    "expired_documentation" => "Documentos Vencidos",
    "valid_documentation" => "Documentos Vigentes",
     
+   "or_username" => "o usuario",
+
 ];
