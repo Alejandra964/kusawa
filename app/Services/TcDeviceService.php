@@ -30,8 +30,8 @@ class TcDeviceService
         $response = static::curl('/api/session', 'POST', '', $data, array(Config::get('constants.Constants.urlEncoded')));
         $res = json_decode($response->response);
         // dd(!isset($res->id));
-        // if (!isset($res->id))
-        //     return redirect()->back()->with('error', 'Internet Connection error.');
+        if (!isset($res->id))
+            return redirect()->back()->with('error', 'Internet Connection error not found.');
         session(['tc_id' => $res->id]);
     }
     public function getDeviceByID($device_id)
