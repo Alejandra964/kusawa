@@ -110,7 +110,7 @@ class ReportsController extends Controller
                 }
             }
         }
-        dd($response);   
+        // dd($response);   
         $from = explode("T", $from)[0];
         $to = explode("T", $to)[0];
         return view('user.reports.operational.control', compact('response', 'forklift', 'from', 'to'));
