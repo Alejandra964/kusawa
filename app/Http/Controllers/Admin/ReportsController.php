@@ -60,13 +60,14 @@ class ReportsController extends Controller
                         if (strtotime($val->serverTime) <= strtotime('-1 hour')) {
                             $object->position->status = "in_active";
                         } else {
-                            if ($val->speed > 0 && isset($val->attributes->ignition) && $val->attributes->ignition == true  && (strtotime($val->serverTime) >= strtotime('-1 hour'))) {
+                            if ($val->speed > 0 && isset($val->attributes->ignition) && $val->attributes->ignition == true ) {
                                 $object->position->status = "moving";
-                            } else if (isset($val->attributes->ignition) && $val->attributes->ignition == 1 && $val->speed == 0  && (strtotime($val->serverTime) >= strtotime('-1 hour'))) {
+                            } else if (isset($val->attributes->ignition) && $val->attributes->ignition == 1 && $val->speed == 0 ) {
                                 $object->position->status = "idle";
-                            } else if ((!isset($val->attributes->motion) || (isset($val->attributes->motion) && $val->attributes->motion == 0)) && (!isset($val->attributes->ignition) || (isset($val->attributes->ignition) && $val->attributes->ignition == 0)) && (strtotime($val->serverTime) >= strtotime('-1 hour'))) {
-                                $object->position->status = "stopped";
+                            // } else if (((isset($value->speed) && $value->speed == 0)) && (!isset($value->attributes->ignition) || (isset($value->attributes->ignition) && $value->attributes->ignition == 0))) {
+                            //     $object->position->status = "stopped";
                             } else {
+                                $object->position->status = "stopped";
                             }
                         }
                         array_push($device_array, $object->position->deviceId);
