@@ -255,8 +255,6 @@ class ForkliftController extends Controller
 
         // dd($request->all());
 
-        $forklift->ability_certificate_renew = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->ability_issue)));
-        $forklift->gas_certificate_renew = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->gas_issue)));
         // if ($forklift->equipment_certificate_expiry < $request->equipment_expiry) {
         //     $forklift->equipment_certificate_renew = Carbon::now();
         // }
@@ -264,6 +262,12 @@ class ForkliftController extends Controller
         // $forklift->ability_certificate_expiry = $request->ability_expiry;
         // $forklift->equipment_certificate_expiry = $request->equipment_expiry;
 
+        if($request->gas_issue != null){
+            $forklift->gas_certificate_renew = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->gas_issue)));
+        }
+        if($request->ability_issue != null){
+            $forklift->ability_certificate_renew = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->ability_issue)));
+        }
         if($request->gas_expiry != null){
             $forklift->gas_certificate_expiry = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->gas_expiry)));
         }
