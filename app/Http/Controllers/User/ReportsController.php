@@ -49,14 +49,18 @@ class ReportsController extends Controller
                         $object = new stdClass();
                         $object->forklift = $value;
                         $object->position = $val;
-                        if ($val->speed > 0 && isset($val->attributes->ignition) && $val->attributes->ignition == 1  && (strtotime($val->serverTime) >= strtotime('-1 hour'))) {
-                            $object->position->status = "moving";
-                        } else if (isset($val->attributes->ignition) && $val->attributes->ignition == 1 && $val->speed == 0  && (strtotime($val->serverTime) >= strtotime('-1 hour'))) {
-                            $object->position->status = "idle";
-                        } else if ((!isset($val->attributes->motion) || (isset($val->attributes->motion) && $val->attributes->motion == 0)) && (!isset($val->attributes->ignition) || (isset($val->attributes->ignition) && $val->attributes->ignition == 0)) && (strtotime($val->serverTime) >= strtotime('-1 hour'))) {
-                            $object->position->status = "stopped";
-                        } elseif (strtotime($val->serverTime) <= strtotime('-1 hour')) {
+                        if (strtotime($val->serverTime) <= strtotime('-1 hour')) {
                             $object->position->status = "in_active";
+                        } else {
+                            if ($val->speed > 0 && isset($val->attributes->ignition) && $val->attributes->ignition == true) {
+                                $object->position->status = "moving";
+                            } else if (isset($val->attributes->ignition) && $val->attributes->ignition == 1 && $val->speed == 0) {
+                                $object->position->status = "idle";
+                                // } else if (((isset($value->speed) && $value->speed == 0)) && (!isset($value->attributes->ignition) || (isset($value->attributes->ignition) && $value->attributes->ignition == 0))) {
+                                //     $object->position->status = "stopped";
+                            } else {
+                                $object->position->status = "stopped";
+                            }
                         }
                         array_push($device_array, $object->position->deviceId);
                         array_push($response, $object);
@@ -106,7 +110,7 @@ class ReportsController extends Controller
                 }
             }
         }
-        // dd($response);   
+        dd($response);   
         $from = explode("T", $from)[0];
         $to = explode("T", $to)[0];
         return view('user.reports.operational.control', compact('response', 'forklift', 'from', 'to'));
@@ -786,19 +790,14 @@ class ReportsController extends Controller
                         }
                         $object->forklift = $value;
                         $object->position = $val;
-                        // dd((now()->format("Y-m-d H:i:s")));
                         if (strtotime($val->serverTime) <= strtotime('-1 hour')) {
                             $object->position->status = "in_active";
-                        } else {
-                            if ($val->speed > 0 && isset($val->attributes->ignition) && $val->attributes->ignition == true) {
-                                $object->position->status = "moving";
-                            } else if (isset($val->attributes->ignition) && $val->attributes->ignition == 1 && $val->speed == 0) {
-                                $object->position->status = "idle";
-                                // } else if (((isset($value->speed) && $value->speed == 0)) && (!isset($value->attributes->ignition) || (isset($value->attributes->ignition) && $value->attributes->ignition == 0))) {
-                                //     $object->position->status = "stopped";
-                            } else {
-                                $object->position->status = "stopped";
-                            }
+                        } elseif ($val->attributes->motion == 1) {
+                            $object->position->status = "moving";
+                        } else if (isset($val->attributes->ignition) && $val->attributes->ignition == 1 && $val->attributes->motion == 0  && (strtotime($val->serverTime) >= strtotime('-1 hour'))) {
+                            $object->position->status = "idle";
+                        } else if ((!isset($val->attributes->motion) || (isset($val->attributes->motion) && $val->attributes->motion == 0)) && (!isset($val->attributes->ignition) || (isset($val->attributes->ignition) && $val->attributes->ignition == 0)) && (strtotime($val->serverTime) >= strtotime('-1 hour'))) {
+                            $object->position->status = "stopped";
                         }
                         array_push($device_array, $object->position->deviceId);
                         array_push($response, $object);
