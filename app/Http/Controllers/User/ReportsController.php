@@ -748,10 +748,21 @@ class ReportsController extends Controller
 
     public function forklift_scoring(Request $request)
     {
+        if (isset($request->from)) {
+            $from = $request->from . 'T00:00:00Z';
+            $to = $request->to . 'T23:59:59Z';
+        } else {
+            $current_date = date('Y-m-d', strtotime('now'));
+            $from = $current_date . 'T00:00:00Z';
+            $to = $current_date . 'T23:59:59Z';
+        }
         $forklift  = Forklift::where('company_id', Auth::user()->company_id)
             // ->where('device_id', '!=', null)
             // ->where('device_id', '!=', 'Not assigned')
-            ->with('device', 'company', 'warehouse')->withCount('corrective', 'expired_general', 'expired_preventive')->paginate(10);
+            ->withCount(['corrective' => function ($query) use ($from, $to) {
+                $query->whereBetween('created_at', [$from, $to]);
+            }])
+            ->with('device', 'company', 'warehouse')->withCount( 'expired_general', 'expired_preventive')->paginate(10);
         $device_ids = '';
         $data =  $this->TcDeviceService->positions();
         $response = [];
@@ -799,14 +810,7 @@ class ReportsController extends Controller
         }
         // dd($response)   ;
         $device_ids = substr($device_ids, 0, -1);
-        if (isset($request->from)) {
-            $from = $request->from . 'T00:00:00Z';
-            $to = $request->to . 'T23:59:59Z';
-        } else {
-            $current_date = date('Y-m-d', strtotime('now'));
-            $from = $current_date . 'T00:00:00Z';
-            $to = $current_date . 'T23:59:59Z';
-        }
+       
         $from = explode("T", $from)[0];
         $to = explode("T", $to)[0];
 

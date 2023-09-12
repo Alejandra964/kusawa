@@ -460,7 +460,31 @@ return [
     'transfer'  => 'Translado', 
     'idling_operators'  => 'Ralenti en Operadores', 
 
+    "shifts" => 'Turnos',
+    "edit_shift" => 'Editar turno',
+    "add_shift" => 'Registrar turno',
+    "delete_shift" => 'Eliminar turno',
+    "shift_name" => 'Nombre del Turno',
+    "start_time" => 'Inicio Turno',
+    "end_time" => 'Fin Turno',
+    "work_hours" => 'Horas de trabajo',
+    "start_hour" => 'Hora Inicial',
+    "end_hour" => 'Hora Final',
+    "assign_shift" => 'Asignar Turno',
+    "sure_delete_shift" => '¿Estás seguro de que quieres eliminar este cambio?',
+    "assign" => 'Asignar',
 
-     
+    "sure_complete_maintenance" => '¿Estás seguro de completar este mantenimiento?',
+    "complete" => 'Completo',
+    
+   "fleet_score" => "Nota Flota",
+    
+   "optimum" => "Óptimo",
+   "medium" => "Medio",
+   "defficient" => "Deficiente",
+
+   
+   "expired_documentation" => "Documentos Vencidos",
+   "valid_documentation" => "Documentos Vigentes",
+    
 ];
-?>

@@ -15,7 +15,7 @@
             <!--begin::Info-->
             <div class="d-flex align-items-center flex-wrap mr-2">
                 <!--begin::Page Title-->
-                <h5 class="text-dark font-weight-bold mt-2 mb-2 mr-5">Shifts</h5>
+                <h5 class="text-dark font-weight-bold mt-2 mb-2 mr-5"> {{ __('messages.shifts') }}</h5>
                 <!--end::Page Title-->
                 <!--begin::Actions-->
                 <div class="subheader-separator subheader-separator-ver mt-2 mb-2 mr-4 bg-gray-200"></div>
@@ -56,7 +56,7 @@
                         </li>
                         <li class="nav-item">
                             <a class="nav-link text-white mx-2 bg-primary rounded-0" href="{{ url('/shifts') }}" role="button" aria-haspopup="true">
-                                Shifts
+                                {{ __('messages.shifts') }}
                             </a>
                             <span class="mx-2 text-muted"></span>
 
@@ -126,7 +126,6 @@
                         </button>
                     </div>
                 @endif
-
                 @if (session('error'))
                     <div class="alert alert-danger m-2">
                         {{ session('error') }}
@@ -137,7 +136,7 @@
                 @endif
                 <div class="card-header flex-wrap border-0 pt-6 pb-0">
                     <div class="card-title">
-                        <h3 class="card-label">Manage Shifts</h3>
+                        <h3 class="card-label">{{ __('messages.shifts') }}</h3>
                         {{-- <span class="d-block text-muted pt-2 font-size-sm">User management made easy</span></h3> --}}
                     </div>
                     <div class="card-toolbar">
@@ -197,7 +196,7 @@
                                     <div class="text-inverse-danger font-weight-bolder font-size-h5 mb-2 mt-5">
                                         {{ $data['totalShifts'] }}</div>
                                     <div class="font-weight-bold text-inverse-danger font-size-sm">
-                                       Total Shifts
+                                       Total {{ __('messages.shifts') }}
                                     </div>
                                 </div>
                             </a>
@@ -226,7 +225,7 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="shiftAddModalLabel">Add new shift</h5>
+                <h5 class="modal-title" id="shiftAddModalLabel">{{ __('messages.add_shift') }}</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <i aria-hidden="true" class="ki ki-close"></i>
                 </button>
@@ -239,19 +238,19 @@
 
                      
                         <div class="form-group">
-                            <label>Shift Name:</label>
+                            <label>{{ __('messages.shift_name') }}:</label>
                             <input type="text" name="name" class="form-control " value="{{ old('name') }}"
                                 required />
                         </div>
                         <div class="form-group row">
                             <div class="col-md-6 pr-1">
-                                <label for="hour1">Start Time</label>
+                                <label for="hour1">{{ __('messages.start_time') }}</label>
                                 <input type="time" class="form-control" onchange="calculateHours()"
                                     name="start" id="hour1">
 
                             </div>
                             <div class="col-md-6 pl-1">
-                                <label for="hour2">End Time</label>
+                                <label for="hour2">{{ __('messages.end_time') }}</label>
                                 <input type="time" class="form-control" onchange="calculateHours()"
                                     name="end" id="hour2">
 
@@ -259,7 +258,7 @@
 
                         </div>
                         <div class="form-group">
-                            <label for="hours">Work Hours</label>
+                            <label for="hours">{{ __('messages.work_hours') }}</label>
                             <input type="text" readonly class="form-control form-control-solid" name="hours"
                                 id="result" />
                         </div>
@@ -279,7 +278,7 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="shiftEditModalLabel">Edit shift</h5>
+                <h5 class="modal-title" id="shiftEditModalLabel">{{ __("messages.edit_shift") }}</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <i aria-hidden="true" class="ki ki-close"></i>
                 </button>
@@ -291,7 +290,7 @@
                     <div class="card-body">
 
                         <div class="form-group">
-                            <label>Shift Name:</label>
+                            <label>{{ __("messages.shift_name") }}:</label>
                             <input type="text" name="name" id="name"
                                 class="form-control form-control-solid" value="Loading..." required
                                 placeholder="Loading..." />
@@ -299,14 +298,14 @@
 
                         <div class="form-group row">
                             <div class="col-md-6 pr-1">
-                                <label for="hour1edit">Start Time</label>
+                                <label for="hour1edit">{{ __("messages.start_time") }}</label>
                                 <input type="time" class="form-control" onchange="calculateHoursEdit()"
                                     name="start" id="hour1edit">
 
 
                             </div>
                             <div class="col-md-6 pl-1">
-                                <label for="hour2edit">End Time</label>
+                                <label for="hour2edit">{{ __("messages.end_time") }}</label>
                                 <input type="time" class="form-control" onchange="calculateHoursEdit()"
                                     name="end" id="hour2edit">
 
@@ -314,7 +313,7 @@
 
                         </div>
                         <div class="form-group">
-                            <label for="hours">Work Hours</label>
+                            <label for="hours">{{ __("messages.work_hours") }}</label>
                             <input type="text" readonly class="form-control form-control-solid" name="hours"
                                 id="hours" />
                         </div>
@@ -341,18 +340,18 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="shiftDeleteModalLabel">Delete Shift</h5>
+                <h5 class="modal-title" id="shiftDeleteModalLabel">{{ __('messages.delete_shift') }}</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <i aria-hidden="true" class="ki ki-close"></i>
                 </button>
             </div>
             <div class="modal-body">
-                <p>Are you sure you want to delete this shift?</p>
+                <p>{{ __('messages.sure_delete_shift') }}</p>
             </div>
             <div class="modal-footer">
                 <a id="deleteUrl" class="btn btn-primary font-weight-bold">{{ __('messages.yes') }}</a>
                 <button type="button" class="btn btn-light-primary font-weight-bold"
-                    data-dismiss="modal">CLose</button>
+                    data-dismiss="modal">{{ __('messages.no') }}</button>
             </div>
         </div>
     </div>
@@ -482,13 +481,13 @@
 
             },{
                 data: 'hours',
-                title: 'Hours'
+                title: '{{ __("messages.hours") }}'
             },{
                 data: 'start',
-                title: 'Start Hour'
+                title: '{{ __("messages.start_hour") }}'
             },{
                 data: 'end',
-                title: 'End Hours'
+                title: '{{ __("messages.end_hour") }}'
             },{
                 data: "id",
                 title: '{{ __('messages.action') }}',

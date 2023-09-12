@@ -67,6 +67,18 @@
                             {{ __('messages.security') }}
                         </a>
                     </li>
+                    <li class="nav-item ">
+                        <a class="nav-link" href="{{ url('/stats/scoring') }}" role="button"
+                            aria-haspopup="true">
+                            {{ __('messages.scoring') }}
+                        </a>
+                    </li>
+                    <li class="nav-item ">
+                        <a class="nav-link"
+                            href="{{ url('/stats/documents') }}" role="button" aria-haspopup="true">
+                            {{ __('messages.documents') }}
+                        </a>
+                    </li>
                 </ul>
                 <!--end::Header Nav-->
             </div>

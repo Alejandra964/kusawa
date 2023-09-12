@@ -41,6 +41,19 @@ class MaintenanceController extends Controller
             // dd($device_ids);
             $response  = $this->TcDeviceService->devicePosition($device_ids);
             foreach($data as &$value){
+                // if($value->status == 1){
+                //     $value->expiry_status = "<span class='badge badge-success'>Completed</span>";
+                // }elseif($value->maintenance_at > now()->format('Y-m-d')){
+                //     $value->expiry_status = "<span class='badge badge-danger'>Expired</span>";
+                // }else{
+                //     $value->expiry_status = "<span class='badge badge-warning'>Pending</span>";
+
+                // }
+                $maintenance = date('Y-m-d',strtotime($value->maintenance_at));
+                $now = date('Y-m-d',strtotime('now'));
+                if($maintenance < $now){
+                    $value->expiry_status = 'expired';
+                }
                 foreach($response as $val){
                     if($value->forklift->device != null){
                         if($value->forklift->device->tc_device_id == $val->deviceId){

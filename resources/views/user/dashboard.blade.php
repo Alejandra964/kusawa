@@ -89,7 +89,7 @@
                                         style="width: 100px; max-width: 100%;" alt="Forklift icon">
                                     <p class="bold-20" id="idle_time"></p>
                                 </div>
-                            </div>
+                              </div>
                         </div>
                         <div class="card card-flush h-md-50 mb-lg-10" style="height:225px;">
                             <div class="card-title p-3 m-0">

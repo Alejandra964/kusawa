@@ -61,7 +61,7 @@
                         </li>
                         <li class="nav-item  ">
                             <a class="nav-link" href="{{ url('admin/shifts') }}" role="button" aria-haspopup="true">
-                                Shifts
+                                {{ __('messages.shifts') }}
                             </a>
                             <span class="mx-2 text-muted"></span>
 
@@ -698,7 +698,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="shiftModalLabel">{{ __('messages.change_password') }}</h5>
+                <h5 class="modal-title" id="shiftModalLabel">{{ __('messages.shifts') }}</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <i aria-hidden="true" class="ki ki-close"></i>
                 </button>
@@ -709,7 +709,7 @@
                     <input type="hidden" name="user_id" id="changeShiftUser" />
                     <div class="form-group">
                         <div class="form-group">
-                            <label>Assign Shift:</label>
+                            <label>{{ __('messages.assign_shift') }}:</label>
                             <select class="form-control form-control-solid" name="shift_id" id="shift_id">
                             </select>
                         </div>
@@ -719,7 +719,7 @@
                 </div>
                 <div class="card-footer">
                     <input type="submit" 
-                        class="btn btn-primary mr-2" value="Assign" />
+                    class="btn btn-primary mr-2" value="{{ __('messages.assign') }}" />
                     <button type="reset" class="btn btn-secondary"
                         data-dismiss="modal">{{ __('messages.cancel') }}</button>
                 </div>

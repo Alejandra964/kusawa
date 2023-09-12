@@ -1623,7 +1623,7 @@
 
             } else {
                 for (let i = 0; i < alarms.length; i++) {
-                    console.log(alarms[i].eventTime);
+                    // console.log(alarms[i].eventTime);
                     var formattedDate = (alarms[i].eventTime.slice(' ')[0])
                         .trim();
 
@@ -1645,11 +1645,11 @@
 
             } else {
                 for (let i = 0; i < activities.length; i++) {
-                    console.log(activities[i].eventTime);
+                    // console.log(activities[i].eventTime);
                     var formattedDate = (activities[i].eventTime.slice(' ')[0])
                         .trim();
 
-                    addTableRow([alarms[i].eventTime, activities[i].type])
+                    addTableRow([activities[i].eventTime, activities[i].type])
                 }
             }
 
@@ -1800,7 +1800,7 @@
         setTimeout(function() {
             if (selected != null && selected.position != null) {
 
-                console.log(selected.position.latitude);
+                // console.log(selected.position.latitude);
                 var startLatLng = [selected.position.latitude, selected.position.longitude];
                 var startMarker = L.marker(startLatLng).addTo(leaflet);
                 startMarker.bindPopup('Last Location').openPopup();

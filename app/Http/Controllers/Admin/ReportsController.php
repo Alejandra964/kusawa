@@ -26,6 +26,7 @@ class ReportsController extends Controller
     public function control(Request $request)
     {
         // dd($request->all());
+        // date_default_timezone_set('UTC');
         $forklift = Forklift::
             // where('device_id', '!=', null)
             // ->where('device_id', '!=', 'Not assigned')
@@ -47,14 +48,18 @@ class ReportsController extends Controller
                         $object = new stdClass();
                         $object->forklift = $value;
                         $object->position = $val;
-                        if ($val->speed > 0 && isset($val->attributes->ignition) && $val->attributes->ignition == 1  && (strtotime($val->serverTime) >= strtotime('-1 hour'))) {
-                            $object->position->status = "moving";
-                        } else if (isset($val->attributes->ignition) && $val->attributes->ignition == 1 && $val->speed == 0  && (strtotime($val->serverTime) >= strtotime('-1 hour'))) {
-                            $object->position->status = "idle";
-                        } else if ((!isset($val->attributes->motion) || (isset($val->attributes->motion) && $val->attributes->motion == 0)) && (!isset($val->attributes->ignition) || (isset($val->attributes->ignition) && $val->attributes->ignition == 0)) && (strtotime($val->serverTime) >= strtotime('-1 hour'))) {
-                            $object->position->status = "stopped";
-                        } elseif (strtotime($val->serverTime) <= strtotime('-1 hour')) {
+                        // dd((now()->format("Y-m-d H:i:s")));
+                        if (strtotime($val->serverTime) <= strtotime('-1 hour')) {
                             $object->position->status = "in_active";
+                        } else {
+                            if ($val->speed > 0 && isset($val->attributes->ignition) && $val->attributes->ignition == true  && (strtotime($val->serverTime) >= strtotime('-1 hour'))) {
+                                $object->position->status = "moving";
+                            } else if (isset($val->attributes->ignition) && $val->attributes->ignition == 1 && $val->speed == 0  && (strtotime($val->serverTime) >= strtotime('-1 hour'))) {
+                                $object->position->status = "idle";
+                            } else if ((!isset($val->attributes->motion) || (isset($val->attributes->motion) && $val->attributes->motion == 0)) && (!isset($val->attributes->ignition) || (isset($val->attributes->ignition) && $val->attributes->ignition == 0)) && (strtotime($val->serverTime) >= strtotime('-1 hour'))) {
+                                $object->position->status = "stopped";
+                            } else {
+                            }
                         }
                         array_push($device_array, $object->position->deviceId);
                         array_push($response, $object);
@@ -150,7 +155,7 @@ class ReportsController extends Controller
     {
         // $forklift  = Forklift::where('device_id', '!=', null)->with('device', 'pending_maintenance', 'company', 'warehouse', 'operator')->withCount('total_inspections', 'observed_inspections', 'preventive')->paginate(10);
         $forklift = Forklift::leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names FROM forklifts LEFT JOIN users ON FIND_IN_SET(users.id, forklifts.operator_id) > 0 GROUP BY forklifts.id) as operator_names'), 'forklifts.id', '=', 'operator_names.id')
-            ->with('device', 'pending_maintenance', 'daily_checklist', 'general_hours', 'company', 'warehouse','latest_corrective')
+            ->with('device', 'pending_maintenance', 'daily_checklist', 'general_hours', 'company', 'warehouse', 'latest_corrective')
             ->withCount('total_inspections', 'observed_inspections', 'preventive')
             ->paginate(10);
 
@@ -492,7 +497,7 @@ class ReportsController extends Controller
         // }
         $from = explode("T", $from)[0];
         $to = explode("T", $to)[0];
-        return view('admin.reports.operational.security', compact('response', 'forklift','from','to'));
+        return view('admin.reports.operational.security', compact('response', 'forklift', 'from', 'to'));
     }
 
     public function getChecklists(Request $request)
@@ -671,7 +676,7 @@ class ReportsController extends Controller
         // }
         $from = explode("T", $from)[0];
         $to = explode("T", $to)[0];
-        return view('admin.reports.documents.forklift', compact('response', 'forklift','from','to'));
+        return view('admin.reports.documents.forklift', compact('response', 'forklift', 'from', 'to'));
     }
     public function operator(Request $request)
     {
@@ -679,17 +684,17 @@ class ReportsController extends Controller
         $operator  = User::where('type', "Forklift Operator")->with('company', 'warehouse')->paginate(10);
         // dd($operator);
 
-            if (isset($request->from)) {
-                $from = $request->from . 'T00:00:00Z';
-                $to = $request->to . 'T23:59:59Z';
-            } else {
-                $current_date = date('Y-m-d', strtotime('now'));
-                $from = $current_date . 'T00:00:00Z';
-                $to = $current_date . 'T23:59:59Z';
-            }
-            $from = explode("T", $from)[0];
-            $to = explode("T", $to)[0];
-        return view('admin.reports.documents.operator', compact('operator', 'operator','from','to'));
+        if (isset($request->from)) {
+            $from = $request->from . 'T00:00:00Z';
+            $to = $request->to . 'T23:59:59Z';
+        } else {
+            $current_date = date('Y-m-d', strtotime('now'));
+            $from = $current_date . 'T00:00:00Z';
+            $to = $current_date . 'T23:59:59Z';
+        }
+        $from = explode("T", $from)[0];
+        $to = explode("T", $to)[0];
+        return view('admin.reports.documents.operator', compact('operator', 'operator', 'from', 'to'));
     }
     public function operator_scoring(Request $request)
     {
@@ -731,15 +736,34 @@ class ReportsController extends Controller
         // dd($response);  
         $from = explode("T", $from)[0];
         $to = explode("T", $to)[0];
-        return view('admin.reports.scoring.operator', compact('response', 'operator','from','to'));
+        return view('admin.reports.scoring.operator', compact('response', 'operator', 'from', 'to'));
     }
 
     public function forklift_scoring(Request $request)
     {
+        if (isset($request->from)) {
+            $from = $request->from . 'T00:00:00Z';
+            $to = $request->to . 'T23:59:59Z';
+        } else {
+            $current_date = date('Y-m-d', strtotime('now'));
+            $from = $current_date . 'T00:00:00Z';
+            $to = $current_date . 'T23:59:59Z';
+        }
+        // $forklift  = Forklift::where('id', '>', 0)
+        //     ->join('forklift_inspections', 'forklift_inspections.forkligt_id', '=', 'forklifts.id')
+        //     ->where('')
+        //     ->with('device', 'company', 'warehouse')
+        //     ->withCount('expired_general', 'expired_preventive')
+        //     ->paginate(10);
+
+
         $forklift  = Forklift::where('id', '>', 0)
-            // ->where('device_id', '!=', 'Not assigned')
-            // ->where('device_id', '!=', null)
-            ->with('device', 'company', 'warehouse')->withCount('corrective', 'expired_general', 'expired_preventive')->paginate(10);
+            ->with('device', 'company', 'warehouse')
+            ->withCount(['corrective' => function ($query) use ($from, $to) {
+                $query->whereBetween('created_at', [$from, $to]);
+            }])
+            ->withCount('expired_general', 'expired_preventive')
+            ->paginate(10);
         $device_ids = '';
         $data =  $this->TcDeviceService->positions();
         $response = [];
@@ -786,17 +810,10 @@ class ReportsController extends Controller
             }
         }
         // dd($response);
-        if (isset($request->from)) {
-            $from = $request->from . 'T00:00:00Z';
-            $to = $request->to . 'T23:59:59Z';
-        } else {
-            $current_date = date('Y-m-d', strtotime('now'));
-            $from = $current_date . 'T00:00:00Z';
-            $to = $current_date . 'T23:59:59Z';
-        }
+
         $from = explode("T", $from)[0];
         $to = explode("T", $to)[0];
         // dd($response);
-        return view('admin.reports.scoring.forklift', compact('response', 'forklift','from','to'));
+        return view('admin.reports.scoring.forklift', compact('response', 'forklift', 'from', 'to'));
     }
 }

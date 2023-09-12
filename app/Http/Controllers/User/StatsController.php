@@ -602,4 +602,226 @@ class StatsController extends Controller
             ->get();
         return $results;
     }
+
+    
+    public function scoring()
+    {
+        return view('user.stats.scoring');
+    }
+
+    public function forklift_scoring(Request $request)
+    {
+
+        if (isset($request->from)) {
+            $from = $request->from . 'T00:00:00Z';
+            $to = $request->to . 'T23:59:59Z';
+        } else {
+            $current_date = date('Y-m-d', strtotime('now'));
+            $from = $current_date . 'T00:00:00Z';
+            $to = $current_date . 'T23:59:59Z';
+        }
+        $forklift  = Forklift::where('company_id', Auth::user()->company_id)
+            // ->where('device_id', '!=', null)
+            // ->where('device_id', '!=', 'Not assigned')
+            ->withCount(['corrective' => function ($query) use ($from, $to) {
+                $query->whereBetween('created_at', [$from, $to]);
+            }])
+            ->with('device', 'company', 'warehouse')->withCount('expired_general', 'expired_preventive')->get();
+        // dd($forklift);
+
+
+        $data['optimum'] = 0;
+        $data['medium'] = 0;
+        $data['defficient'] = 0;
+        $data['list'] = [];
+
+        $total = 0;
+
+        foreach ($forklift as $value) {
+            $gas = 0;
+            $ability = 0;
+            if ($value->gas_certificate_expiry != null && $value->gas_certificate_expiry < date('Y-m-d', strtotime('now'))) {
+                $gas = 1;
+            }
+            if ($value->ability_certificate_expiry != null && $value->ability_certificate_expiry < date('Y-m-d', strtotime('now'))) {
+                $ability = 1;
+            }
+            $score = $value->expired_general_count + $value->expired_preventive_count + $value->corrective_count + $gas + $ability;
+
+            if ($score == 0) {
+                $data['optimum']++;
+            } elseif ($score < 3) {
+                $data['medium']++;
+            } else {
+                $data['defficient']++;
+            }
+            $data['list'][] = ['id' => $value->reg_no, "score" => $score];
+
+            $total += $score;
+        }
+        $data['avg'] = number_format(($total / count($forklift)), 1);
+        return $data;
+    }
+    public function operator_scoring(Request $request)
+    {
+
+        $operator  = User::where('company_id', Auth::user()->company_id)->where('type', "Forklift Operator")->with('company', 'forklift.device')->get();
+        // dd($operator);
+        $device_ids = '';
+        $response = [];
+        foreach ($operator as $value) {
+            if (isset($value->forklift->device)) {
+                $device_ids .= "deviceId=" . $value->forklift->device->tc_device_id . "&";
+            }
+            array_push($response, $value);
+        }
+        $device_ids = substr($device_ids, 0, -1);
+        if (isset($request->from)) {
+            $from = $request->from . 'T00:00:00Z';
+            $to = $request->to . 'T23:59:59Z';
+        } else {
+            $current_date = date('Y-m-d', strtotime('now'));
+            $from = $current_date . 'T00:00:00Z';
+            $to = $current_date . 'T23:59:59Z';
+        }
+        $data =  $this->TcDeviceService->alarms($device_ids, $from, $to);
+
+        foreach ($response as $key => $value) {
+            $response[$key]->braking  = 0;
+            $response[$key]->impacts  = 0;
+            $response[$key]->accelerations  = 0;
+            foreach ($data as $val) {
+                if (isset($value->forklift->device) && $value->forklift->device->tc_device_id == $val['deviceId']) {
+                    $response[$key]->braking  = $val['hardBreaking'];
+                    $response[$key]->impacts  = $val['impacts'];
+                    $response[$key]->accelerations  = $val['harshAcceleration'];
+                    // dd($response);
+                } else {
+                }
+            }
+        }
+
+
+        $data = [];
+        $data['response'] = $response;
+        $data['optimum'] = 0;
+        $data['medium'] = 0;
+        $data['defficient'] = 0;
+        $data['total'] = 0;
+
+        $total = 0;
+
+        // dd($response);
+        foreach ($response as $value) {
+            $score = $value->accelerations + $value->braking + $value->impacts;
+            if ($score == 0) {
+                $data['optimum']++;
+            } elseif ($score < 3) {
+                $data['medium']++;
+            } else {
+                $data['defficient']++;
+            }
+            $total += $score;
+        }
+        // dd($response);  
+        // $from = explode("T", $from)[0];
+        // $to = explode("T", $to)[0];
+
+
+        // $data['response'] = $response;
+        // $data['operator'] = $operator;
+        // dd($data);
+        return $data;
+    }
+
+    public function documents()
+    {
+        return view('user.stats.documents');
+    }
+
+    public function forklift_documents()
+    {
+        $forklift = Forklift::where('company_id', Auth::user()->company_id)->where('forklifts.id', '>', 0)->get();
+
+        // dd($forklift[1]->ability_certificate_expiry);
+        // dd(explode(' ',$forklift[1]->ability_certificate_expiry));
+
+        $data = [];
+        $data['response'] = [];
+        $data['expired'] = 0;
+        $data['valid'] = 0;
+
+        // dd($response);
+        foreach ($forklift as &$value) {
+
+            if ($value->ability_certificate_expiry == null || now()->format('Y-m-d') < explode(' ', $value->ability_certificate_expiry)[0]) {
+                $value->ability_certificate_expiry = __("messages.expired");
+            }else{
+                $value->ability_certificate_expiry = __("messages.valid");
+            }
+            
+            if($value->gas_certificate_expiry == null || now()->format('Y-m-d') < explode(' ', $value->gas_certificate_expiry)[0]){
+                $value->gas_certificate_expiry = __("messages.expired");
+            }else{
+                $value->gas_certificate_expiry = __("messages.valid");
+            }
+
+            if ($value->ability_certificate_expiry == null || $value->gas_certificate_expiry == null || now()->format('Y-m-d') < explode(' ', $value->ability_certificate_expiry)[0] || now()->format('Y-m-d') < explode(' ', $value->gas_certificate_expiry)[0]) {
+                $data['expired']++;
+            }else{
+                $data['valid']++;
+            }
+
+            $data['response'][] = $value;
+        }
+
+        return $data;
+    }
+
+    public function operator_documents()
+    {
+        $operators = User::where('company_id', Auth::user()->company_id)->where('type', 'Forklift Operator')->get();
+
+        // dd($forklift[1]->ability_certificate_expiry);
+        // dd(explode(' ',$forklift[1]->ability_certificate_expiry));
+
+        // dd($operators);
+        $data = [];
+        $data['response'] = [];
+        $data['expired'] = 0;
+        $data['valid'] = 0;
+
+        // dd($response);
+        foreach ($operators as &$value) {
+
+            if ($value->id_expiry == null || now()->format('Y-m-d') < explode(' ', $value->id_expiry)[0]) {
+                $value->id_expiry = __("messages.expired");
+            }else{
+                $value->id_expiry = __("messages.valid");
+            }
+            
+            if($value->license_expiry == null || now()->format('Y-m-d') < explode(' ', $value->license_expiry)[0]){
+                $value->license_expiry = __("messages.expired");
+            }else{
+                $value->license_expiry = __("messages.valid");
+            }
+
+            if($value->training_expiry == null || now()->format('Y-m-d') < explode(' ', $value->training_expiry)[0]){
+                $value->training_expiry = __("messages.expired");
+            }else{
+                $value->training_expiry = __("messages.valid");
+            }
+
+            if ($value->id_expiry == null || $value->license_expiry == null || now()->format('Y-m-d') < explode(' ', $value->id_expiry)[0] || now()->format('Y-m-d') < explode(' ', $value->license_expiry)[0] || $value->training_expiry == null || now()->format('Y-m-d') < explode(' ', $value->training_expiry)[0]) {
+                $data['expired']++;
+            }else{
+                $data['valid']++;
+            }
+
+            $data['response'][] = $value;
+        }
+
+        return $data;
+    }
+
 }

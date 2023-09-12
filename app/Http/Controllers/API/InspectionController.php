@@ -42,19 +42,6 @@ class InspectionController extends Controller
         return response()->json($response, $response->status_code);
     }
 
-    // public function adminLogin()
-    // {
-    //     $adminEmail =  Config::get('constants.Constants.adminEmail');
-    //     $adminPassword = Config::get('constants.Constants.adminPassword');
-    //     $data = 'email=' . $adminEmail . '&password=' . $adminPassword;
-    //     $response = static::curl('/api/session', 'POST', '', $data, array(Config::get('constants.Constants.urlEncoded')));
-    //     dd($response);
-    //     $res = json_decode($response->response);
-    //     if(!isset($res->id))
-    //         return redirect()->back()->with('error','Internet Connection error.');
-    //     session(['tc_id' => $res->id]);
-    // }
-
 
     public function get(Request $request, Validate $validate)
     {
