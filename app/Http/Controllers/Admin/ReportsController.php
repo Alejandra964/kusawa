@@ -34,7 +34,7 @@ class ReportsController extends Controller
             ->with('device', 'company', 'warehouse')
             ->paginate(10);
         // dd($forklift);
-        $operators = User::where('type','Forklift Operator')->get();
+        $operators = User::where('type', 'Forklift Operator')->get();
         $device_ids = '';
         $data =  $this->TcDeviceService->positions();
         // dd($data);
@@ -50,8 +50,8 @@ class ReportsController extends Controller
                         $object = new stdClass();
                         $object->forklift = $value;
                         $object->forklift->current_operator = '-';
-                        foreach($operators as $operator){
-                            if(isset($val->attributes->driverUniqueId) && $operator->ibutton_key == $val->attributes->driverUniqueId){
+                        foreach ($operators as $operator) {
+                            if (isset($val->attributes->driverUniqueId) && $operator->ibutton_key == $val->attributes->driverUniqueId) {
                                 $object->forklift->current_operator = $operator->name;
                             }
                         }
@@ -60,12 +60,12 @@ class ReportsController extends Controller
                         if (strtotime($val->serverTime) <= strtotime('-1 hour')) {
                             $object->position->status = "in_active";
                         } else {
-                            if ($val->speed > 0 && isset($val->attributes->ignition) && $val->attributes->ignition == true ) {
+                            if ($val->speed > 0 && isset($val->attributes->ignition) && $val->attributes->ignition == true) {
                                 $object->position->status = "moving";
-                            } else if (isset($val->attributes->ignition) && $val->attributes->ignition == 1 && $val->speed == 0 ) {
+                            } else if (isset($val->attributes->ignition) && $val->attributes->ignition == 1 && $val->speed == 0) {
                                 $object->position->status = "idle";
-                            // } else if (((isset($value->speed) && $value->speed == 0)) && (!isset($value->attributes->ignition) || (isset($value->attributes->ignition) && $value->attributes->ignition == 0))) {
-                            //     $object->position->status = "stopped";
+                                // } else if (((isset($value->speed) && $value->speed == 0)) && (!isset($value->attributes->ignition) || (isset($value->attributes->ignition) && $value->attributes->ignition == 0))) {
+                                //     $object->position->status = "stopped";
                             } else {
                                 $object->position->status = "stopped";
                             }
