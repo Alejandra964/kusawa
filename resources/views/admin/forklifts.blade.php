@@ -542,7 +542,7 @@
                         </div>
                         <div class="form-group">
                             <label>{{ __("messages.date_of_issue") }}:</label>
-                            <input type="date" name="gas_issue" id="gas_issue" class="form-control form-control-solid"
+                            <input type="date" name="gas_issue" id="gas_issue" required class="form-control form-control-solid"
                                 value="{{ old('gas_issue') ? old('gas_issue') : now()->format('Y-m-d') }}" />
                         </div>
                         <div class="form-group">
@@ -566,12 +566,12 @@
                         </div>
                         <div class="form-group">
                             <label>{{ __("messages.date_of_issue") }}:</label>
-                            <input type="date" name="ability_issue" id="ability_issue" class="form-control form-control-solid"
+                            <input type="date" name="ability_issue" required id="ability_issue" class="form-control form-control-solid"
                                 value="{{ old('ability_issue') }}" />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.expiry') }}:</label>
-                            <input type="date" name="ability_expiry" id="ability_expiry" readonly
+                            <input type="date" name="ability_expiry" id="ability_expiry" readonly required
                                 class="form-control form-control-solid" />
                         </div>
                         {{-- <div class="form-group row">

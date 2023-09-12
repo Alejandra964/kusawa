@@ -403,7 +403,7 @@ class ReportsController extends Controller
         // }
         $from = explode("T", $from)[0];
         $to = explode("T", $to)[0];
-        return view('user.reports.operational.productivity', compact('response', 'forklift','from','to'));
+        return view('user.reports.operational.productivity', compact('response', 'forklift', 'from', 'to'));
     }
 
 
@@ -493,10 +493,10 @@ class ReportsController extends Controller
         }
 
         // dd($response);   
-        
+
         $from = explode("T", $from)[0];
         $to = explode("T", $to)[0];
-        return view('user.reports.operational.security', compact('response', 'forklift','from','to'));
+        return view('user.reports.operational.security', compact('response', 'forklift', 'from', 'to'));
     }
 
     public function getChecklists(Request $request)
@@ -678,10 +678,10 @@ class ReportsController extends Controller
 
         // dd($response);   
         // }
-        
+
         $from = explode("T", $from)[0];
         $to = explode("T", $to)[0];
-        return view('user.reports.documents.forklift', compact('response', 'forklift','from','to'));
+        return view('user.reports.documents.forklift', compact('response', 'forklift', 'from', 'to'));
     }
     public function operator(Request $request)
     {
@@ -700,7 +700,7 @@ class ReportsController extends Controller
         $from = explode("T", $from)[0];
         $to = explode("T", $to)[0];
 
-        return view('user.reports.documents.operator', compact('operator','from','to'));
+        return view('user.reports.documents.operator', compact('operator', 'from', 'to'));
     }
     public function operator_scoring(Request $request)
     {
@@ -743,7 +743,7 @@ class ReportsController extends Controller
 
         $from = explode("T", $from)[0];
         $to = explode("T", $to)[0];
-        return view('user.reports.scoring.operator', compact('response', 'operator','from','to'));
+        return view('user.reports.scoring.operator', compact('response', 'operator', 'from', 'to'));
     }
 
     public function forklift_scoring(Request $request)
@@ -762,9 +762,9 @@ class ReportsController extends Controller
             ->withCount(['corrective' => function ($query) use ($from, $to) {
                 $query->whereBetween('created_at', [$from, $to]);
             }])
-            ->with('device', 'company', 'warehouse')->withCount( 'expired_general', 'expired_preventive')->paginate(10);
+            ->with('device', 'company', 'warehouse')->withCount('expired_general', 'expired_preventive')->paginate(10);
 
-        $operators = User::where('company_id',Auth::user()->company_id)->where('type','Forklift Operator')->get();
+        $operators = User::where('company_id', Auth::user()->company_id)->where('type', 'Forklift Operator')->get();
         $device_ids = '';
         $data =  $this->TcDeviceService->positions();
         $response = [];
@@ -779,8 +779,8 @@ class ReportsController extends Controller
                         $object = new stdClass();
                         $object->forklift = $value;
                         $object->forklift->current_operator = '-';
-                        foreach($operators as $operator){
-                            if(isset($val->attributes->driverUniqueId) && $operator->ibutton_key == $val->attributes->driverUniqueId){
+                        foreach ($operators as $operator) {
+                            if (isset($val->attributes->driverUniqueId) && $operator->ibutton_key == $val->attributes->driverUniqueId) {
                                 $object->forklift->current_operator = $operator->name;
                             }
                         }
@@ -790,10 +790,12 @@ class ReportsController extends Controller
                             $object->position->status = "in_active";
                         } elseif ($val->attributes->motion == 1) {
                             $object->position->status = "moving";
-                        } else if (isset($val->attributes->ignition) && $val->attributes->ignition == 1 && $val->attributes->motion == 0  && (strtotime($val->serverTime) >= strtotime('-1 hour'))) {
+                        } else if (isset($val->attributes->ignition) && $val->attributes->ignition == 1 && $val->attributes->motion == 0) {
                             $object->position->status = "idle";
-                        } else if ((!isset($val->attributes->motion) || (isset($val->attributes->motion) && $val->attributes->motion == 0)) && (!isset($val->attributes->ignition) || (isset($val->attributes->ignition) && $val->attributes->ignition == 0)) && (strtotime($val->serverTime) >= strtotime('-1 hour'))) {
-                            $object->position->status = "stopped";
+                            // } else if ((!isset($val->attributes->motion) || (isset($val->attributes->motion) && $val->attributes->motion == 0)) && (!isset($val->attributes->ignition) || (isset($val->attributes->ignition) && $val->attributes->ignition == 0)) && (strtotime($val->serverTime) >= strtotime('-1 hour'))) {
+                            //     $object->position->status = "stopped";
+                        } else {
+                                $object->position->status = "stopped";
                         }
                         array_push($device_array, $object->position->deviceId);
                         array_push($response, $object);
@@ -819,10 +821,10 @@ class ReportsController extends Controller
         }
         // dd($response)   ;
         $device_ids = substr($device_ids, 0, -1);
-       
+
         $from = explode("T", $from)[0];
         $to = explode("T", $to)[0];
 
-        return view('user.reports.scoring.forklift', compact('response', 'forklift','from','to'));
+        return view('user.reports.scoring.forklift', compact('response', 'forklift', 'from', 'to'));
     }
 }
