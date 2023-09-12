@@ -255,8 +255,8 @@
                                 value="{{ old('date_of_joining') }}" required />
                         </div>
                         <div class="form-group">
-                            <label>{{ __('messages.email_address') }}:</label>
-                            <input type="email" name="email" class="form-control form-control-solid" required
+                            <label>{{ __('messages.email_address') }} {{ __('messages.or_username') }}:</label>
+                            <input type="text" name="email" class="form-control form-control-solid" required
                                 value="{{ old('email') }}" />
                         </div>
                         <div class="form-group">
@@ -453,8 +453,8 @@
                                 required />
                         </div>
                         <div class="form-group">
-                            <label>{{ __('messages.email_address') }}:</label>
-                            <input type="email" name="email" id="email"
+                            <label>{{ __('messages.email_address') }} {{ __('messages.or_username') }}:</label>
+                            <input type="text" name="email" id="email"
                                 class="form-control form-control-solid" value="Loading..." required
                                 placeholder="Loading..." />
                         </div>
