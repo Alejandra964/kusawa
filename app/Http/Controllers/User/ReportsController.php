@@ -34,6 +34,8 @@ class ReportsController extends Controller
             ->leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names FROM forklifts LEFT JOIN users ON FIND_IN_SET(users.id, forklifts.operator_id) > 0 GROUP BY forklifts.id) as operator_names'), 'forklifts.id', '=', 'operator_names.id')
             ->with('device', 'company', 'warehouse')
             ->paginate(10);
+        $operators = User::where('company_id',Auth::user()->company_id)->where('type', 'Forklift Operator')->get();
+
         $device_ids = '';
         $data =  $this->TcDeviceService->positions();
         $response = [];
@@ -48,6 +50,15 @@ class ReportsController extends Controller
                         $device_ids .= "deviceId=" . $val->deviceId . "&";
                         $object = new stdClass();
                         $object->forklift = $value;
+                        $object->forklift->current_operator = '-';
+                        foreach ($operators as $operator) {
+                            if(isset($val->attributes->driverUniqueId)){
+                                $result = $this->convertStringToPattern($val->attributes->driverUniqueId);
+                                if ( $operator->ibutton_key == $result) {
+                                    $object->forklift->current_operator = $operator->name;
+                                }
+                            }
+                        }
                         $object->position = $val;
                         if (strtotime($val->serverTime) <= strtotime('-1 hour')) {
                             $object->position->status = "in_active";
@@ -768,7 +779,6 @@ class ReportsController extends Controller
             }])
             ->with('device', 'company', 'warehouse')->withCount('expired_general', 'expired_preventive')->paginate(10);
 
-        $operators = User::where('company_id', Auth::user()->company_id)->where('type', 'Forklift Operator')->get();
         $device_ids = '';
         $data =  $this->TcDeviceService->positions();
         $response = [];
@@ -782,12 +792,6 @@ class ReportsController extends Controller
                         $device_ids .= "deviceId=" . $val->deviceId . "&";
                         $object = new stdClass();
                         $object->forklift = $value;
-                        $object->forklift->current_operator = '-';
-                        foreach ($operators as $operator) {
-                            if (isset($val->attributes->driverUniqueId) && $operator->ibutton_key == $val->attributes->driverUniqueId) {
-                                $object->forklift->current_operator = $operator->name;
-                            }
-                        }
                         $object->forklift = $value;
                         $object->position = $val;
                         if (strtotime($val->serverTime) <= strtotime('-1 hour')) {

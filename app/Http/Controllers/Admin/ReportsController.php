@@ -22,6 +22,25 @@ class ReportsController extends Controller
         $this->TcDeviceService =  $TcDeviceService;
     }
 
+    function convertStringToPattern($input) {
+        // Check if the input string has an even length
+        if (strlen($input) % 2 !== 0) {
+            return "Input string must have an even number of characters.";
+        }
+    
+        // Split the input string into an array of characters
+        $characters = str_split($input, 2);
+    
+        // Reverse the order of the array
+        $reversed = array_reverse($characters);
+    
+        // Join the reversed characters to form the output string
+        $output = implode('', $reversed);
+    
+        return $output;
+    }
+    
+
 
     public function control(Request $request)
     {
@@ -51,8 +70,11 @@ class ReportsController extends Controller
                         $object->forklift = $value;
                         $object->forklift->current_operator = '-';
                         foreach ($operators as $operator) {
-                            if (isset($val->attributes->driverUniqueId) && $operator->ibutton_key == $val->attributes->driverUniqueId) {
-                                $object->forklift->current_operator = $operator->name;
+                            if(isset($val->attributes->driverUniqueId)){
+                                $result = $this->convertStringToPattern($val->attributes->driverUniqueId);
+                                if ( $operator->ibutton_key == $result) {
+                                    $object->forklift->current_operator = $operator->name;
+                                }
                             }
                         }
                         $object->position = $val;
@@ -120,6 +142,7 @@ class ReportsController extends Controller
         }
         $from = explode("T", $from)[0];
         $to = explode("T", $to)[0];
+        // dd($response);
         return view('admin.reports.operational.control', compact('response', 'forklift', 'from', 'to'));
     }
 
