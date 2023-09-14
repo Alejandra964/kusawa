@@ -147,12 +147,12 @@ class TcDeviceService
         foreach ($routes as $i => $value) {
 
             $dateTime = new DateTime($value->deviceTime);
-            // $dateTime->modify('+3 hour');
+            $dateTime->modify('-4 hour');
             $latlongs[$i]['latitude'] = $value->latitude;
             $latlongs[$i]['longitude'] = $value->longitude;
             $latlongs[$i]['speed'] = $value->speed * 1.852;
             $latlongs[$i]['address'] = $value->address;
-            $latlongs[$i]['updatedTime'] = $dateTime->format('M d, Y H:i ');;
+            $latlongs[$i]['updatedTime'] = $dateTime->format('M d, Y H:i ');
             $latlongs[$i]['course'] = $value->course;
         }
         // dd($latlongs);
