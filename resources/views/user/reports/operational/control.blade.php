@@ -1318,7 +1318,7 @@
                 <thead>
                     <tr>
                         <th>Time</th>
-                        <th>Alarm Type</th>
+                        <th>{{ __('messages.alarms') }} Type</th>
                     </tr>
                 </thead>
                 <tbody id="activities_table_body">
