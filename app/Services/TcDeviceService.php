@@ -19,7 +19,7 @@ class TcDeviceService
 
     public function __construct()
     {
-        $this->adminLogin();
+        // $this->adminLogin();
     }
 
     public function adminLogin()
@@ -29,9 +29,9 @@ class TcDeviceService
         $data = 'email=' . $adminEmail . '&password=' . $adminPassword;
         $response = static::curl('/api/session', 'POST', '', $data, array(Config::get('constants.Constants.urlEncoded')));
         $res = json_decode($response->response);
-        // dd(!isset($res->id));
-        if (!isset($res->id))
-            return redirect()->back()->with('error', 'Internet Connection error not found.');
+        // dd(isset($res->id));
+        // if (!isset($res->id))
+            // return redirect()->back()->with('error', 'Internet Connection error not found.');
         session(['tc_id' => $res->id]);
     }
     public function getDeviceByID($device_id)

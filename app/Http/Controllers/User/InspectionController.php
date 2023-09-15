@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\ForkliftInspection;
 use App\Models\CustomInspectionQuestions;
 use App\Models\Forklift;
+use App\Models\InspectionQuestion;
 use Illuminate\Http\Request;
 use Yajra\DataTables\DataTables;
 use Illuminate\Support\Facades\Auth;
@@ -34,7 +35,8 @@ class InspectionController extends Controller
             $users = ForkliftInspection::whereIn('forklift_id',$forklift_ids)->with('forklift', 'operator')->orderBy('created_at','desc')->get();
             return DataTables::of($users)->make(true);
         }
-        return view('user/inspections');
+        $questions = InspectionQuestion::where('company_id',Auth::user()->company_id)->get();
+        return view('user/inspections',compact('questions'));
     }
 
     public function details($id)
@@ -154,5 +156,17 @@ class InspectionController extends Controller
         }
 
         $responseData = json_decode($response, true);
+    }
+
+    public function inspectionQuestions(Request $request){
+        dd($request->all());
+        InspectionQuestion::where('company_id',Auth::user()->compny_id)->delete();
+        foreach($request->question as $value){
+            $question = new InspectionQuestion();
+            $question->question = $value;
+            $question->company_id = Auth::user()->company_id;
+            $question->save();
+        }
+        return redirect()
     }
 }
