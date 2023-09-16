@@ -100,7 +100,9 @@ class DashboardController extends Controller
                 $devices .= 'deviceId=' . $value->device->tc_device_id . "&";
             }
         }
-        return $this->DashboardService->alarms($devices);
+        $data =  $this->DashboardService->alarms($devices);
+        $data['total'] = Forklift::count();
+        return $data;
     }
 
     public function checklists(Request $request)

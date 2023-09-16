@@ -61,8 +61,9 @@ class DashboardController extends Controller
         }
         // dd($devices);
         $devices = substr($devices, 0, -1);
-        return $this->DashboardService->alarms($devices);
-    }
+        $data =  $this->DashboardService->alarms($devices);
+        $data['total'] = Forklift::where('company_id', Auth::user()->company_id)->count();
+        return $data;    }
 
     public function status(Request $request)
     {

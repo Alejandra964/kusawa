@@ -205,7 +205,7 @@
                                         <div class="col-8 text-end">
                                             {{-- <span class="greater-90">&#62;90 C</span> --}}
                                             <span class="text-center"
-                                                style="color: white;background:#d70504;border-radius: 8px;height: 50px;background:#d70504;width: 90px;border-radius: 8px;display: inline-block;padding: 0.25rem;font-weight: bold;">0%
+                                                style="color: white;background:#d70504;border-radius: 8px;height: 50px;background:#d70504;width: 90px;border-radius: 8px;display: inline-block;padding: 0.25rem;font-weight: bold;"><span id="temperature_vehicles">0</span> %
                                                 {{ __('messages.vehicle') }}</span>
                                         </div>
                                     </div>
@@ -264,7 +264,7 @@
                                         <div class="col-7 text-end">
                                             {{-- <span class="greater-90">&#62;90 C</span> --}}
                                             <span class="text-center"
-                                                style="color: white;background:#d70504;border-radius: 8px;height: 50px;background:#d70504;width: 90px;border-radius: 8px;display: inline-block;padding: 0.25rem;font-weight: bold;">0%
+                                                style="color: white;background:#d70504;border-radius: 8px;height: 50px;background:#d70504;width: 90px;border-radius: 8px;display: inline-block;padding: 0.25rem;font-weight: bold;"><span id="oil_vehicles">0</span> %
                                                 {{ __('messages.vehicle') }}</span>
                                         </div>
                                     </div>
@@ -369,7 +369,7 @@
                                         <div class="col-7 text-end">
                                             {{-- <span class="greater-90">&#62;90 C</span> --}}
                                             <span class="text-center"
-                                                style="color: white;background:#d70504;border-radius: 8px;height: 50px;background:#d70504;width: 90px;border-radius: 8px;display: inline-block;padding: 0.25rem;font-weight: bold;">0%
+                                                style="color: white;background:#d70504;border-radius: 8px;height: 50px;background:#d70504;width: 90px;border-radius: 8px;display: inline-block;padding: 0.25rem;font-weight: bold;"><span id="transmission_vehicles">0</span> %
                                                 {{ __('messages.vehicle') }}</span>
                                         </div>
                                     </div>
@@ -484,7 +484,7 @@
                                             {{-- <span class="greater-90">&#62;90 C</span> --}}
 
                                             <span class="text-center"
-                                                style="color: white;background:#d70504;border-radius: 8px;height: 50px;background:#d70504;width: 90px;border-radius: 8px;display: inline-block;padding: 0.25rem;font-weight: bold;">0%
+                                                style="color: white;background:#d70504;border-radius: 8px;height: 50px;background:#d70504;width: 90px;border-radius: 8px;display: inline-block;padding: 0.25rem;font-weight: bold;"><span id="braking_vehicles">0</span> %
                                                 {{ __('messages.vehicle') }}</span>
                                         </div>
                                     </div>
@@ -583,7 +583,7 @@
                                         <div class="col-7 text-end">
                                             {{-- <span class="greater-90">&#62;90 C</span> --}}
                                             <span class="text-center"
-                                                style="color: white;background:#d70504;border-radius: 8px;height: 50px;background:#d70504;width: 90px;border-radius: 8px;display: inline-block;padding: 0.25rem;font-weight: bold;">0%
+                                                style="color: white;background:#d70504;border-radius: 8px;height: 50px;background:#d70504;width: 90px;border-radius: 8px;display: inline-block;padding: 0.25rem;font-weight: bold;"><span id="acceleration_vehicles">0</span> %
                                                 {{ __('messages.vehicle') }}</span>
                                         </div>
                                     </div>
@@ -687,7 +687,7 @@
                                         <div class="col-7 text-end">
                                             {{-- <span class="greater-90">&#62;90 C</span> --}}
                                             <span class="text-center"
-                                                style="color: white;background:#d70504;border-radius: 8px;height: 50px;background:#d70504;width: 90px;border-radius: 8px;display: inline-block;padding: 0.25rem;font-weight: bold;">0%
+                                                style="color: white;background:#d70504;border-radius: 8px;height: 50px;background:#d70504;width: 90px;border-radius: 8px;display: inline-block;padding: 0.25rem;font-weight: bold;"><span id="impacts_vehicles">0</span> %
                                                 {{ __('messages.vehicle') }}</span>
                                         </div>
                                     </div>
@@ -1025,7 +1025,9 @@
                             formatter: function(value) {
                                 return Math.round(value);
                             }
-                        }
+                        },
+                        tickAmount: 2, 
+
                     },
                     colors: ['#6b869b']
 
@@ -1079,12 +1081,24 @@
                 method: "GET",
                 dataType: "json",
                 success: function(data) {
+                   
                     $("#temperature").html(data.temperature)
+                    $("#temperature_vehicles").html((data.temperature_vehicles * 100 / data.total ).toFixed(0))
+
                     $("#oil").html(data.oil)
+                    $("#oil_vehicles").html((data.oil_vehicles * 100 / data.total ).toFixed(0))
+
                     $("#acceleration").html(data.acceleration)
+                    $("#acceleration_vehicles").html((data.acceleration_vehicles * 100 / data.total ).toFixed(0))
+
                     $("#braking").html(data.braking)
+                    $("#braking_vehicles").html((data.braking_vehicles * 100 / data.total ).toFixed(0))
+
                     $("#impacts").html(data.impacts)
+                    $("#impacts_vehicles").html((data.impacts_vehicles * 100 / data.total ).toFixed(0))
+
                     $("#transmission").html(data.transmission)
+                    $("#transmission_vehicles").html((data.transmission_vehicles * 100 / data.total ).toFixed(0))
                 }
             });
         }
