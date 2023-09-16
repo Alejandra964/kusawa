@@ -388,6 +388,8 @@ return [
     'select_type' => 'Seleccione tipo',
     'edit_maintenance' => 'Editar mantenimiento',
 
+    'diesel' => 'Diesel',
+    'CNG' => 'CNV',
     'electric' => 'Eléctrico',
     'internal_combustion' => 'Gasolina',
 

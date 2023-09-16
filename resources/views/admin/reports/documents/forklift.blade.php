@@ -429,7 +429,7 @@
                                                         fill="white" />
                                                 </svg>
 
-                                                <span>{{ __('messages.status') }}</span>
+                                                <span>{{ __('messages.certification') }}&nbsp;{{ __('messages.status') }}</span>
                                             </div>
                                         </th>
                                         <th class="th-lg" scope="col">
@@ -836,12 +836,19 @@
         }
 
         $("#fork_loc").html(address)
-        $("#fork_type").html(data.forklift.electric == 1 ? "{{ __('messages.electric') }}" :
-            "{{ __('messages.internal_combustion') }}");
+        if(data.forklift.electric == 0){
+            $("#fork_type").html("{{ __('messages.internal_combustion') }}")
+        }else if(data.forklift.electric == 1){
+            $("#fork_type").html("{{ __('messages.electric') }}")
+        }else if(data.forklift.electric == 2){
+            $("#fork_type").html("{{ __('messages.diesel') }}")
+        }else if(data.forklift.electric == 3){
+            $("#fork_type").html("{{ __('messages.CNG') }}")
+        }
         $("#fork_id").html(data.forklift.reg_no)
         $("#fork_brand").html(data.forklift.make)
         $("#fork_model").html(data.forklift.model)
-        $("#fork_status").html(data.forklift.rented == 0 ? "{{ __('messages.rented') }}" : "{{ __('messages.owned') }}")
+        $("#fork_status").html(data.forklift.rented == 0 ? "{{ __('messages.owned') }}" : "{{ __('messages.rented') }}")
 
         const now = new Date();
                 

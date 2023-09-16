@@ -631,8 +631,12 @@
             $("#operator_warehouse").html("-")
         }
 
-        var date = new Date(data.date_of_joining);
-        var formattedDate = date.toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' });
+        // var formattedDate = data.date_of_joining;
+        let date = data.date_of_joining.split(' ')[0]
+                        let formattedDate = date.split('-')[2] + "/" + date.split('-')[1] + "/" +
+                            date.split('-')[0];
+        // var formattedDate = date.toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' });
+        // var  formattedDate = data.date_of_joining.replace(/(\d{2})\/(\d{2})\/(\d{4})/, "$2-$1-$3");
 
         $("#operator_company_join").html(formattedDate)
         const now = new Date();

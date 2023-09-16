@@ -566,4 +566,53 @@ class TcDeviceService
         // dd($summary);
         return $summary;
     }
+    public function movingTime($devices, $from, $to)
+    {
+
+        $data = $devices . "&from=" . $from . "&to=" . $to . "&type=deviceMoving&type=deviceStopped&type=ignitionOn&type=ignitionOff";
+        $sessionId = Session('cookie');
+        $events = static::curl('/api/reports/events?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
+        $events = json_decode($events->response);
+        $result = [];
+        $currentDeviceId = null;
+        $currentMovingStartTime = null;
+        foreach ($events as $item) {
+            $deviceId = $item->deviceId;
+            $eventType = $item->type;
+            $eventTime = strtotime($item->eventTime);
+
+            if ($eventType === 'deviceMoving') {
+                // If a device is moving, record its start time
+                if ($currentDeviceId === null || $currentDeviceId !== $deviceId) {
+                    // Start tracking a new device
+                    $currentDeviceId = $deviceId;
+                    $currentMovingStartTime = $eventTime;
+                }
+            } elseif ($eventType === 'deviceStopped' && $currentDeviceId === $deviceId) {
+                // If the device has stopped and we are tracking this device, calculate the duration
+                $movingTime = $eventTime - $currentMovingStartTime;
+
+                // Add or update the device's moving time in the result array
+                if (!isset($result[$deviceId])) {
+                    $result[$deviceId] = $movingTime;
+                } else {
+                    $result[$deviceId] += $movingTime;
+                }
+
+                // Reset tracking variables
+                $currentDeviceId = null;
+                $currentMovingStartTime = null;
+            }
+        }
+
+        // Convert the result array to the desired format (deviceID and moving time in seconds)
+        $resultArray = [];
+        foreach ($result as $deviceId => $movingTime) {
+            $resultArray[] = [
+                'deviceId' => $deviceId,
+                'movingTime' => $movingTime,
+            ];
+        }
+        return $resultArray;
+    }
 }

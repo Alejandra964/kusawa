@@ -61,10 +61,10 @@ class User extends Authenticatable
     {
         return $this->hasOne("App\Models\Company", "id", "company_id");
     }
-    // public function shift()
-    // {
-    //     return $this->hasOne("App\Models\Shift", "id", "shift_id");
-    // }
+    public function shift()
+    {
+        return $this->hasOne("App\Models\Shift", "id", "shift_id");
+    }
 
     public function warehouse()
     {

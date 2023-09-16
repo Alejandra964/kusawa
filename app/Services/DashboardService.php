@@ -90,27 +90,67 @@ class DashboardService
         $events = static::curl('/api/reports/events?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
         $events = json_decode($events->response);
         $data = [];
+        $data['temperature_vehicles'] = 0;
         $data['temperature'] = 0;
+        $data['oil_vehicles'] = 0;
         $data['oil'] = 0;
+        $data['transmission_vehicles'] = 0;
         $data['transmission'] = 0;
+        $data['braking_vehicles'] = 0;
         $data['braking'] = 0;
+        $data['acceleration_vehicles'] = 0;
         $data['acceleration'] = 0;
+        $data['impacts_vehicles'] = 0;
         $data['impacts'] = 0;
+        
+        $temperature_vehicles = [];
+        $oil_vehicles = [];
+        $transmission_vehicles = [];
+        $acceleration_vehicles = [];
+        $braking_vehicles = [];
+        $impacts_vehicles = [];
         foreach ($events as $event) {
             if ($event->type == 'alarm' && $event->attributes->alarm == "temperature") {
                 $data['temperature']++;
+                if(!in_array($event->deviceId,$temperature_vehicles)){
+                    $data['temperature_vehicles']++;
+                    array_push($temperature_vehicles,$event->deviceId);
+                }
             }
             if ($event->type == 'alarm' && $event->attributes->alarm == "transmission") {
                 $data['transmission']++;
+                if(!in_array($event->deviceId,$transmission_vehicles)){
+                    $data['transmission_vehicles']++;
+                    array_push($transmission_vehicles,$event->deviceId);
+                }
+            }
+            if ($event->type == 'alarm' && $event->attributes->alarm == "oil") {
+                $data['braking']++;
+                if(!in_array($event->deviceId,$oil_vehicles)){
+                    $data['oil_vehicles']++;
+                    array_push($oil_vehicles,$event->deviceId);
+                }
             }
             if ($event->type == 'alarm' && $event->attributes->alarm == "hardBraking") {
                 $data['braking']++;
+                if(!in_array($event->deviceId,$braking_vehicles)){
+                    $data['braking_vehicles']++;
+                    array_push($braking_vehicles,$event->deviceId);
+                }
             }
             if ($event->type == 'alarm' && $event->attributes->alarm == "hardAcceleration") {
                 $data['acceleration']++;
+                if(!in_array($event->deviceId,$acceleration_vehicles)){
+                    $data['acceleration_vehicles']++;
+                    array_push($acceleration_vehicles,$event->deviceId);
+                }
             }
             if ($event->type == 'alarm' && $event->attributes->alarm == "impact") {
                 $data['impacts']++;
+                if(!in_array($event->deviceId,$impacts_vehicles)){
+                    $data['impacts_vehicles']++;
+                    array_push($impacts_vehicles,$event->deviceId);
+                }
             }
         }
         // dd($data);

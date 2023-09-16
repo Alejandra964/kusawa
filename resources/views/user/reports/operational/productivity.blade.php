@@ -711,8 +711,6 @@
                                             <td>
                                                 {{ $value->forklift->warehouse != null ? $value->forklift->warehouse->name : '-' }}
                                             </td>
-                                            <td>{{ $value->forklift->operator_names != '' ? $value->forklift->operator_names : 'Not Assigned' }}
-                                            </td>
                                             <td>
                                                 @if ($value->position != null)
                                                     {{ date('d-m-Y H:i:s', strtotime($value->position->serverTime)) }}
@@ -720,10 +718,12 @@
                                                     -
                                                 @endif
                                             </td>
+                                            <td>{{ $value->forklift->current_operator != '' ? $value->forklift->current_operator : 'Not Assigned' }}
+                                            </td>
+                                            <td>{{ $value->utilization }}%</td>
                                             <td>0%</td>
-                                            <td>0%</td>
-                                            <td>0%</td>
-                                            <td>0%</td>
+                                            <td>{{ $value->utilization }}%</td>
+                                            <td>{{ $value->drivingProductivity }}%</td>
                                             <td>0</td>
 
                                         </tr>
@@ -972,7 +972,7 @@
         let speed = 0
         let braking = 0
         let accelerations = 0
-        let contact = "Off"
+        // let contact = "Off"
         let motion = "Machine Stopped"
         if (data.position != null) {
             let serverTime = new Date(data.position.serverTime);
@@ -980,8 +980,8 @@
                 `${serverTime.getDate()}-${serverTime.getMonth()+1}-${serverTime.getFullYear()} ${serverTime.getHours()}:${serverTime.getMinutes()}:${serverTime.getSeconds()}`;
             braking = typeof data.braking !== 'undefined' ? data.braking : 0;
             accelerations = typeof data.accelerations !== 'undefined' ? data.accelerations : 0;
-            contact = typeof data.position.attributes.ignition !== 'undefined' ? data.position.attributes
-                .ignition : "Off";
+            // contact = typeof data.position.attributes.ignition !== 'undefined' ? data.position.attributes
+            //     .ignition : "Off";
             speed = (data.position.speed * 1.852).toFixed(2)
             motion = data.position.attributes.motion ? "Machine in Motion" : "Machine Stopped"
         }
@@ -998,8 +998,15 @@
 
         $("#fork_speed").html(speed);
         $("#fork_state").html(motion);
-        $("#fork_type").html(data.forklift.electric == 1 ? "{{ __('messages.electric') }}" :
-            "{{ __('messages.internal_combustion') }}");
+        if (data.forklift.electric == 0) {
+            $("#fork_type").html("{{ __('messages.internal_combustion') }}")
+        } else if (data.forklift.electric == 1) {
+            $("#fork_type").html("{{ __('messages.electric') }}")
+        } else if (data.forklift.electric == 2) {
+            $("#fork_type").html("{{ __('messages.diesel') }}")
+        } else if (data.forklift.electric == 3) {
+            $("#fork_type").html("{{ __('messages.CNG') }}")
+        }
         $("#fork_id").html(data.forklift.reg_no)
 
         if (data.forklift.status == "Maintenance") {
@@ -1023,8 +1030,8 @@
         $("#fork_model").html(data.forklift.model)
         $("#fork_last_time").html(last_time)
         $("#fork_alarms").html(braking + accelerations);
-        $("#contact").html(contact);
-
+        $("#engine_on").html((data.ignitionTime).toFixed(1));
+        $("#odometer").html(parseInt(data.movingTime));
         if (today_navigate != from_navigate) {
             $(".info-table-header:last").trigger("click");
         } else {
@@ -1056,10 +1063,12 @@
     var progressData = [{
             containerId: "progress_one",
             headingId: "heading_one"
+            value: parseInt(data.utilization)
         },
         {
             containerId: "progress_two",
             headingId: "heading_two"
+            value: parseInt(data.drivingProductivity)
         }
     ];
 
@@ -1068,7 +1077,7 @@
         var $bar = $container.find(".bar");
         var $val = $container.find("#" + data.headingId);
         // var perc = parseInt($val.text(), 10);
-        var perc = 0
+        var perc = data.value
 
         console.log();
         $({

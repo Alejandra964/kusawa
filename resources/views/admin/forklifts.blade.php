@@ -238,10 +238,16 @@
                             <input type="text" name="model" class="form-control form-control-solid" required />
                         </div>
                         <div class="form-group">
+                            <label>Serie:</label>
+                            <input type="Text" name="serie" class="form-control form-control-solid" required />
+                        </div>
+                        <div class="form-group">
                             <label>{{ __('messages.type') }}:</label>
                             <select name="electric" class="form-control form-control-solid" >
                                 <option value="0">{{ __('messages.internal_combustion') }}</option>
                                 <option value="1" selected>{{ __('messages.electric') }}</option>
+                                <option value="2" >{{ __('messages.diesel') }}</option>
+                                <option value="3" >{{ __('messages.CNG') }}</option>
                             </select>
                         </div>
 
@@ -253,11 +259,6 @@
                         <div class="form-group">
                             <label>{{ __('messages.registration') }}#:</label>
                             <input type="Text" name="reg_no" class="form-control form-control-solid" required />
-                        </div>
-
-                        <div class="form-group">
-                            <label>Serie:</label>
-                            <input type="Text" name="serie" class="form-control form-control-solid" required />
                         </div>
                         <div class="form-group">
                             <label>B-SISA:</label>
@@ -437,12 +438,19 @@
                             <input type="model" name="model" id="model"
                                 class="form-control form-control-solid" required />
                         </div>
+                        <div class="form-group">
+                            <label>Serie:</label>
+                            <input type="Text" name="serie" id="serie"
+                                class="form-control form-control-solid" required />
+                        </div>
 
                         <div class="form-group">
                             <label>{{ __('messages.type') }}:</label>
                             <select name="electric" id="forklift_type" class="form-control form-control-solid">
                                 <option value="0">{{ __('messages.internal_combustion') }}</option>
                                 <option value="1" selected>{{ __('messages.electric') }}</option>
+                                <option value="2" >{{ __('messages.diesel') }}</option>
+                                <option value="3" >{{ __('messages.CNG') }}</option>
                             </select>
                         </div>
 
@@ -455,11 +463,6 @@
                         <div class="form-group">
                             <label>{{ __('messages.registration') }}#</label>
                             <input type="Text" name="reg_no" id="reg_no"
-                                class="form-control form-control-solid" required />
-                        </div>
-                        <div class="form-group">
-                            <label>Serie:</label>
-                            <input type="Text" name="serie" id="serie"
                                 class="form-control form-control-solid" required />
                         </div>
                         <div class="form-group">
