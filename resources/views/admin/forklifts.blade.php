@@ -1265,12 +1265,16 @@
             }, {
                 data: 'electric',
                 title: '{{ __('messages.type') }}',
-                render:function(data,type,row){
-                    if(data == 1){
+                render: function(data, type, row) {
+                    if (data == 0) {
+                        return "{!! __('messages.internal_combustions') !!}"
+                    } else if (data == 1) {
                         return "{!! __('messages.electric') !!}"
-                    }else{
-                        return "{!! __('messages.internal_combustion') !!}"
-                    }
+                    } else if (data == 2) {
+                        return "{!! __('messages.diesel') !!}"
+                    } else if (data == 3) {
+                        return "{!! __('messages.CNG') !!}"
+                    }   }
                 }
             }, {
                 data: 'serie',
