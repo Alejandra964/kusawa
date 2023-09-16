@@ -1062,12 +1062,12 @@
 
     var progressData = [{
             containerId: "progress_one",
-            headingId: "heading_one"
+            headingId: "heading_one",
             value: parseInt(data.utilization)
         },
         {
             containerId: "progress_two",
-            headingId: "heading_two"
+            headingId: "heading_two",
             value: parseInt(data.drivingProductivity)
         }
     ];
