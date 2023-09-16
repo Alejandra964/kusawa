@@ -947,6 +947,10 @@
         }, 500);
     }
     var selected = null
+
+    let utilization = 0
+    let drivingProductivity = 0
+
     $(".forklifts").on('click', function() {
         $(".forklifts").css("background-color", "");
         $(this).css("background-color", "#cfe4fd");
@@ -959,6 +963,51 @@
         let accelerations = 0
         // let contact = "Off"
         let motion = "Machine Stopped"
+
+
+        utilization = data.utilization
+        drivingProductivity = data.drivingProductivity
+
+
+
+        var progressData = [{
+                containerId: "progress_one",
+                headingId: "heading_one",
+                value: parseInt(utilization)
+            },
+            {
+                containerId: "progress_two",
+                headingId: "heading_two",
+                value: parseInt(drivingProductivity)
+            }
+        ];
+
+        $.each(progressData, function(index, data) {
+            var $container = $("#" + data.containerId);
+            var $bar = $container.find(".bar");
+            var $val = $container.find("#" + data.headingId);
+            // var perc = parseInt($val.text(), 10);
+            var perc = data.value
+
+            console.log();
+            $({
+                p: 0
+            }).animate({
+                p: perc
+            }, {
+                duration: 3000,
+                easing: "swing",
+                step: function(p) {
+                    $bar.css({
+                        transform: "rotate(" + (45 + p * 1.8) + "deg)",
+                        // 100% = 180°, so: ° = % * 1.8
+                        // 45 is to add the needed rotation to have the green borders at the bottom
+                    });
+                    $val.text(Math.round(p));
+                }
+            });
+        });
+
         if (data.position != null) {
             let serverTime = new Date(data.position.serverTime);
             last_time =
@@ -1042,43 +1091,6 @@
             }
         }, 2000);
 
-    });
-    var progressData = [{
-            containerId: "progress_one",
-            headingId: "heading_one",
-            value: parseInt(data.utilization)
-        },
-        {
-            containerId: "progress_two",
-            headingId: "heading_two",
-            value: parseInt(data.drivingProductivity)
-        }
-    ];
-
-    $.each(progressData, function(index, data) {
-        var $container = $("#" + data.containerId);
-        var $bar = $container.find(".bar");
-        var $val = $container.find("#" + data.headingId);
-        // var perc = parseInt($val.text(), 10);
-        var perc = data.value
-
-        console.log();
-        $({
-            p: 0
-        }).animate({
-            p: perc
-        }, {
-            duration: 3000,
-            easing: "swing",
-            step: function(p) {
-                $bar.css({
-                    transform: "rotate(" + (45 + p * 1.8) + "deg)",
-                    // 100% = 180°, so: ° = % * 1.8
-                    // 45 is to add the needed rotation to have the green borders at the bottom
-                });
-                $val.text(Math.round(p));
-            }
-        });
     });
 </script>
 
