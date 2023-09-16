@@ -36,10 +36,10 @@
                 <div id="kt_header_menu" class="d-flex h-100 align-items-center">
                     <!--begin::Header Nav-->
                     <ul class="nav align-items-center">
-    
+
                         <li class="nav-item dropdown">
-                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#" role="button"
-                                aria-haspopup="true" aria-expanded="false">
+                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#"
+                                role="button" aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.users') }}
                             </a>
 
@@ -68,32 +68,33 @@
                         </li>
                         {{-- text-white mx-2 bg-primary rounded-0 --}}
                         <li class="nav-item ">
-                            <a class="nav-link" href="{{ url('admin/warehouses') }}" role="button" aria-haspopup="true">
+                            <a class="nav-link" href="{{ url('admin/warehouses') }}" role="button"
+                                aria-haspopup="true">
                                 {!! __('messages.warehouse') !!}
                             </a>
-                            
+
                         </li>
                         <li class="nav-item ">
-                            <a class="nav-link text-white mx-2 bg-primary rounded-0" href="{{ url('admin/forklifts') }}" role="button"
-                                aria-haspopup="true">
+                            <a class="nav-link text-white mx-2 bg-primary rounded-0"
+                                href="{{ url('admin/forklifts') }}" role="button" aria-haspopup="true">
                                 {{ __('messages.forklifts') }}
                             </a>
                         </li>
                         <li class="nav-item ">
-                            <a class="nav-link" href="{{ url('admin/devices') }}" role="button"
-                                aria-haspopup="true">
+                            <a class="nav-link" href="{{ url('admin/devices') }}" role="button" aria-haspopup="true">
                                 {{ __('messages.devices') }}
                             </a>
                             {{-- <span class="mx-2 text-muted"></span> --}}
-                    </li>
+                        </li>
                         <li class="nav-item ">
-                            <a class="nav-link" href="{{ url('admin/maintenance') }}" role="button" aria-haspopup="true">
+                            <a class="nav-link" href="{{ url('admin/maintenance') }}" role="button"
+                                aria-haspopup="true">
                                 {{ __('messages.maintenance') }}
                             </a>
                         </li>
                         <li class="nav-item dropdown">
-                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#" role="button"
-                                aria-haspopup="true" aria-expanded="false">
+                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#"
+                                role="button" aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.inspections') }}
                             </a>
                             {{-- <span class="mx-2 text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>{{ __('messages.routine_inspections') }}</span> --}}
@@ -115,7 +116,7 @@
             </div>
             <!--end::Header Menu Wrapper-->
             <!--begin::Topbar-->
-            
+
             <!--end::Topbar-->
         </div>
         <!--end::Container-->
@@ -180,7 +181,8 @@
                                     width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
                                     <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
                                         <rect x="0" y="0" width="24" height="24"></rect>
-                                        <circle fill="#000000" cx="9" cy="15" r="6"></circle>
+                                        <circle fill="#000000" cx="9" cy="15" r="6">
+                                        </circle>
                                         <path
                                             d="M8.8012943,7.00241953 C9.83837775,5.20768121 11.7781543,4 14,4 C17.3137085,4 20,6.6862915 20,10 C20,12.2218457 18.7923188,14.1616223 16.9975805,15.1987057 C16.9991904,15.1326658 17,15.0664274 17,15 C17,10.581722 13.418278,7 9,7 C8.93357256,7 8.86733422,7.00080962 8.8012943,7.00241953 Z"
                                             fill="#000000" opacity="0.3"></path>
@@ -243,11 +245,11 @@
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.type') }}:</label>
-                            <select name="electric" class="form-control form-control-solid" >
+                            <select name="electric" class="form-control form-control-solid">
                                 <option value="0">{{ __('messages.internal_combustion') }}</option>
                                 <option value="1" selected>{{ __('messages.electric') }}</option>
-                                <option value="2" >{{ __('messages.diesel') }}</option>
-                                <option value="3" >{{ __('messages.CNG') }}</option>
+                                <option value="2">{{ __('messages.diesel') }}</option>
+                                <option value="3">{{ __('messages.CNG') }}</option>
                             </select>
                         </div>
 
@@ -324,8 +326,7 @@
                         </div>
 
                         <div class="form-group row">
-                            <label
-                                class="col-xl-3 col-lg-3 col-form-label">{!! __('messages.gas_certificate') !!}</label>
+                            <label class="col-xl-3 col-lg-3 col-form-label">{!! __('messages.gas_certificate') !!}</label>
                             <div class="form-group row">
                                 {{-- <input class="form-control" type="file" style="height: auto;"
                                     name="gas_certificate"> --}}
@@ -342,8 +343,9 @@
                             </div>
                         </div>
                         <div class="form-group">
-                            <label>{{ __("messages.date_of_issue") }}:</label>
-                            <input type="date" name="gas_issue" id="gas_issue_create" class="form-control form-control-solid"
+                            <label>{{ __('messages.date_of_issue') }}:</label>
+                            <input type="date" name="gas_issue" id="gas_issue_create"
+                                class="form-control form-control-solid"
                                 value="{{ old('gas_issue') ? old('gas_issue') : now()->format('Y-m-d') }}" />
                         </div>
                         <div class="form-group">
@@ -352,8 +354,7 @@
                                 class="form-control form-control-solid" />
                         </div>
                         <div class="form-group row">
-                            <label
-                                class="col-xl-3 col-lg-3 col-form-label">{!! __('messages.ability_certificate') !!}</label>
+                            <label class="col-xl-3 col-lg-3 col-form-label">{!! __('messages.ability_certificate') !!}</label>
                             <div class="form-group row">
                                 {{-- <input class="form-control" type="file" style="height: auto;"
                                     name="ability_certificate"> --}}
@@ -371,12 +372,13 @@
                             </div>
                         </div>
                         <div class="form-group">
-                            <label>{{ __("messages.date_of_issue") }}:</label>
-                            <input type="date" name="ability_issue" id="ability_issue_create" class="form-control form-control-solid"
+                            <label>{{ __('messages.date_of_issue') }}:</label>
+                            <input type="date" name="ability_issue" id="ability_issue_create"
+                                class="form-control form-control-solid"
                                 value="{{ old('ability_issue') ? old('ability_issue') : now()->format('Y-m-d') }}" />
                         </div>
                         <div class="form-group">
-                            <label>{{ __('messages.expiry') }}</label> 
+                            <label>{{ __('messages.expiry') }}</label>
                             <input type="date" name="ability_expiry" readonly id="ability_expiry_create"
                                 class="form-control form-control-solid" />
                         </div>
@@ -449,8 +451,8 @@
                             <select name="electric" id="forklift_type" class="form-control form-control-solid">
                                 <option value="0">{{ __('messages.internal_combustion') }}</option>
                                 <option value="1" selected>{{ __('messages.electric') }}</option>
-                                <option value="2" >{{ __('messages.diesel') }}</option>
-                                <option value="3" >{{ __('messages.CNG') }}</option>
+                                <option value="2">{{ __('messages.diesel') }}</option>
+                                <option value="3">{{ __('messages.CNG') }}</option>
                             </select>
                         </div>
 
@@ -529,8 +531,7 @@
                         </div>
 
                         <div class="form-group row">
-                            <label
-                                class="col-xl-3 col-lg-3 col-form-label">{!! __('messages.gas_certificate') !!}</label>
+                            <label class="col-xl-3 col-lg-3 col-form-label">{!! __('messages.gas_certificate') !!}</label>
                             {{-- <input class="form-control" type="file" name="gas_certificate"> --}}
                             <label class="custom-file-upload"
                                 style="border: 1px solid #ccc; padding: 6px 12px; cursor: pointer;    margin-left: 50px;">
@@ -544,8 +545,9 @@
 
                         </div>
                         <div class="form-group">
-                            <label>{{ __("messages.date_of_issue") }}:</label>
-                            <input type="date" name="gas_issue" id="gas_issue" required class="form-control form-control-solid"
+                            <label>{{ __('messages.date_of_issue') }}:</label>
+                            <input type="date" name="gas_issue" id="gas_issue" required
+                                class="form-control form-control-solid"
                                 value="{{ old('gas_issue') ? old('gas_issue') : now()->format('Y-m-d') }}" />
                         </div>
                         <div class="form-group">
@@ -554,8 +556,7 @@
                                 class="form-control form-control-solid" />
                         </div>
                         <div class="form-group row">
-                            <label
-                                class="col-xl-3 col-lg-3 col-form-label">{!! __('messages.ability_certificate') !!}</label>
+                            <label class="col-xl-3 col-lg-3 col-form-label">{!! __('messages.ability_certificate') !!}</label>
                             {{-- <input class="form-control" type="file" name="ability_certificate"> --}}
                             <label class="custom-file-upload"
                                 style="border: 1px solid #ccc; padding: 6px 12px; cursor: pointer;">
@@ -568,9 +569,9 @@
 
                         </div>
                         <div class="form-group">
-                            <label>{{ __("messages.date_of_issue") }}:</label>
-                            <input type="date" name="ability_issue" required id="ability_issue" class="form-control form-control-solid"
-                                value="{{ old('ability_issue') }}" />
+                            <label>{{ __('messages.date_of_issue') }}:</label>
+                            <input type="date" name="ability_issue" required id="ability_issue"
+                                class="form-control form-control-solid" value="{{ old('ability_issue') }}" />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.expiry') }}:</label>
@@ -637,7 +638,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="forkliftStatusModalLabel">{{ __("messages.change_status") }}</h5>
+                <h5 class="modal-title" id="forkliftStatusModalLabel">{{ __('messages.change_status') }}</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <i aria-hidden="true" class="ki ki-close"></i>
                 </button>
@@ -646,12 +647,12 @@
                 @csrf
                 <div class="modal-body">
                     <div class="form-group">
-                        <label> {{ __("messages.status") }}:</label>
+                        <label> {{ __('messages.status') }}:</label>
                         <select class="form-control form-control-solid" id="status" required name="status">
                             {{-- <option value="0">Cancelled</option> --}}
-                            <option selected value="Available">{{ __("messages.available") }} </option>
-                            <option value="Maintenance">{{ __("messages.status_maintenance") }}</option>
-                            <option value="Transit">{{ __("messages.transit") }}</option>
+                            <option selected value="Available">{{ __('messages.available') }} </option>
+                            <option value="Maintenance">{{ __('messages.status_maintenance') }}</option>
+                            <option value="Transit">{{ __('messages.transit') }}</option>
                             {{-- <option value="Overdue">{{ __("messages.overdue") }}</option> --}}
                             {{-- <option value="Deposit">{{ __("messages.deposit") }}</option> --}}
                         </select>
@@ -661,7 +662,7 @@
                     <input type="hidden" id="forkliftId" name="forklift_id" />
                     <input type="submit" class="btn btn-primary font-weight-bold" value="Update" />
                     <button type="button" class="btn btn-light-primary font-weight-bold"
-                        data-dismiss="modal">{{ __("messages.Close") }}</button>
+                        data-dismiss="modal">{{ __('messages.Close') }}</button>
                 </div>
             </form>
 
@@ -890,9 +891,9 @@
                     bounds.extend(coordinates);
                     i++
                 });
-                
-                
-                if(fitbounds){
+
+
+                if (fitbounds) {
                     leaflet.fitBounds(bounds);
                     fitbounds = false
                 }
@@ -1076,17 +1077,17 @@
                     options += '<option value="' + data['operator'][j]['id'] + '">' +
                         data['operator'][j]['name'] +
                         '</option>';
-                    }
-                    console.log(options)
+                }
+                console.log(options)
 
-              
+
                 $("#operator_id").html(options);
                 $('#operator_id').multiselect('rebuild');
 
 
 
                 var selectedIdsArray = [];
-                if(data['forklift'].operator_id != null)
+                if (data['forklift'].operator_id != null)
                     selectedIdsArray = data['forklift'].operator_id.split(",");
 
                 // console.log(selectedIdsArray);
@@ -1252,14 +1253,14 @@
             }, {
                 data: 'make',
                 title: '{{ __('messages.make') }}',
-                render:function(data,type,row){
+                render: function(data, type, row) {
                     return data.replace(/ /g, '\u00A0');
                 }
 
             }, {
                 data: 'model',
                 title: '{{ __('messages.model') }}',
-                render: function(data,type,row){
+                render: function(data, type, row) {
                     return data.replace(/ /g, '\u00A0');
                 }
             }, {
@@ -1274,7 +1275,7 @@
                         return "{!! __('messages.diesel') !!}"
                     } else if (data == 3) {
                         return "{!! __('messages.CNG') !!}"
-                    }   }
+                    }
                 }
             }, {
                 data: 'serie',
@@ -1294,7 +1295,8 @@
                 title: '{!! __('messages.reg_date') !!}',
                 render: function(data, type, row) {
                     let date = data.split(' ')[0]
-                    let html =  date.split('-')[2] + "/" + date.split('-')[1] + "/" + date.split('-')[0];
+                    let html = date.split('-')[2] + "/" + date.split('-')[1] + "/" + date
+                        .split('-')[0];
                     return html
                 }
 
@@ -1343,20 +1345,20 @@
             }, {
                 data: 'status',
                 title: '{{ __('messages.availability') }}',
-                render: function (data,type,row){
-                    if(data == "Available"){
+                render: function(data, type, row) {
+                    if (data == "Available") {
                         return "{{ __('messages.available') }}"
                     }
-                    if(data == "Maintenance"){
+                    if (data == "Maintenance") {
                         return "{{ __('messages.status_maintenance') }}"
                     }
-                    if(data == "Overdue"){
+                    if (data == "Overdue") {
                         return "{{ __('messages.overdue') }}"
                     }
-                    if(data == "Deposit"){
+                    if (data == "Deposit") {
                         return "{{ __('messages.deposit') }}"
                     }
-                    if(data == "Transit"){
+                    if (data == "Transit") {
                         return "{{ __('messages.transit') }}"
                     }
                     return "-"
@@ -1375,11 +1377,15 @@
 
                         if (row.gas_certificate_renew != null) {
                             let date = row.gas_certificate_renew.split(' ')[0];
-                            html += "<br><br>{{ __('messages.issue') }}: " + date.split('-')[2] + "/" + date.split('-')[1] + "/" + date.split('-')[0];
+                            html += "<br><br>{{ __('messages.issue') }}: " + date.split(
+                                '-')[2] + "/" + date.split('-')[1] + "/" + date.split(
+                                '-')[0];
                         }
                         if (row.gas_certificate_expiry != null) {
                             let date = row.gas_certificate_expiry.split(' ')[0];
-                            html += "<br><br>{{ __('messages.expiry') }}: " + date.split('-')[2] + "/" + date.split('-')[1] + "/" + date.split('-')[0];
+                            html += "<br><br>{{ __('messages.expiry') }}: " + date.split(
+                                '-')[2] + "/" + date.split('-')[1] + "/" + date.split(
+                                '-')[0];
                         }
                         return html
                     }
@@ -1400,11 +1406,15 @@
 
                         if (row.ability_certificate_renew != null) {
                             let date = row.ability_certificate_renew.split(' ')[0]
-                            html += "<br><br>{{ __('messages.issue') }}: " + date.split('-')[2] + "/" + date.split('-')[1] + "/" + date.split('-')[0];;
+                            html += "<br><br>{{ __('messages.issue') }}: " + date.split(
+                                '-')[2] + "/" + date.split('-')[1] + "/" + date.split(
+                                '-')[0];;
                         }
                         if (row.ability_certificate_expiry != null) {
                             let date = row.ability_certificate_expiry.split(' ')[0];
-                            html += "<br><br>{{ __('messages.expiry') }}: " + date.split('-')[2] + "/" + date.split('-')[1] + "/" + date.split('-')[0];
+                            html += "<br><br>{{ __('messages.expiry') }}: " + date.split(
+                                '-')[2] + "/" + date.split('-')[1] + "/" + date.split(
+                                '-')[0];
                         }
                         return html
                     }
@@ -1439,7 +1449,8 @@
 
 
                     let url = "{{ url('admin/forklift/maintenances') }}" + "/" + data
-                    html += '&nbsp;<a href="' + url + '" class="all-maintenance btn btn-sm btn-clean btn-icon" title="Update Status"> <span class="svg-icon svg-icon-primary svg-icon-2x"><!--begin::Svg Icon | path:C:\wamp64\www\keenthemes\themes\metronic\theme\html\demo1\dist/../src/media/svg/icons\General\Settings-2.svg--><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1"> <g stroke="#ffffff" stroke-width="1" fill="none" fill-rule="evenodd"> <rect x="0" y="0" width="24" height="24" /> <path d="M5,8.6862915 L5,5 L8.6862915,5 L11.5857864,2.10050506 L14.4852814,5 L19,5 L19,9.51471863 L21.4852814,12 L19,14.4852814 L19,19 L14.4852814,19 L11.5857864,21.8994949 L8.6862915,19 L5,19 L5,15.3137085 L1.6862915,12 L5,8.6862915 Z M12,15 C13.6568542,15 15,13.6568542 15,12 C15,10.3431458 13.6568542,9 12,9 C10.3431458,9 9,10.3431458 9,12 C9,13.6568542 10.3431458,15 12,15 Z" fill="#000000" /></g> </svg><!--end::Svg Icon--></span></a>'
+                    html += '&nbsp;<a href="' + url +
+                        '" class="all-maintenance btn btn-sm btn-clean btn-icon" title="Update Status"> <span class="svg-icon svg-icon-primary svg-icon-2x"><!--begin::Svg Icon | path:C:\wamp64\www\keenthemes\themes\metronic\theme\html\demo1\dist/../src/media/svg/icons\General\Settings-2.svg--><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1"> <g stroke="#ffffff" stroke-width="1" fill="none" fill-rule="evenodd"> <rect x="0" y="0" width="24" height="24" /> <path d="M5,8.6862915 L5,5 L8.6862915,5 L11.5857864,2.10050506 L14.4852814,5 L19,5 L19,9.51471863 L21.4852814,12 L19,14.4852814 L19,19 L14.4852814,19 L11.5857864,21.8994949 L8.6862915,19 L5,19 L5,15.3137085 L1.6862915,12 L5,8.6862915 Z M12,15 C13.6568542,15 15,13.6568542 15,12 C15,10.3431458 13.6568542,9 12,9 C10.3431458,9 9,10.3431458 9,12 C9,13.6568542 10.3431458,15 12,15 Z" fill="#000000" /></g> </svg><!--end::Svg Icon--></span></a>'
 
 
                     html += '</div>'
@@ -1476,7 +1487,7 @@
                 //     },
 
                 // },
-                 {
+                {
                     extend: 'print',
                     text: '{{ __('messages.print_pdf') }}',
                     title: $('h3').text(),
