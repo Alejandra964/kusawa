@@ -250,6 +250,88 @@ class TcDeviceService
         return $data;
     }
 
+    public function geofences($geofences)
+    {
+        $response =[];
+        foreach ($geofences as $key => $value) {
+            $arr1 = str_split($value->area);
+            $type = true;
+            $long = false;
+            $lat = false;
+            $rad = false;
+            $round_bracket = 0;
+            $latlng = "";
+            $latlngArrayIndex = 0;
+            $response[$key]['type'] = "";
+            $response[$key]['radius'] = "";
+            $response[$key]['latitude'] = "";
+            $response[$key]['longitude'] = "";
+            $response[$key]['latLongs'] = [];
+
+            foreach ($arr1 as $i => $innerValue) {
+
+                if ($arr1[0] == 'P') {
+                    if ($innerValue >= 'A' && $innerValue <= 'Z') {
+                        $response[$key]['type'] = $response[$key]['type'] . $innerValue;
+                    } else {
+                        if ($innerValue != '(' && $innerValue != ')') {
+
+                            if ($lat == true && $round_bracket == 2) {
+
+                                if ($innerValue == ' ' && $arr1[$i - 1] != ',') {
+                                    $lat = false;
+                                    $long = true;
+                                    $response[$key]['latitude'] = $latlng;
+                                    $response[$key]['latLongs'][$latlngArrayIndex][0] = $latlng;
+                                    $response[$key]['latLongs'][$latlngArrayIndex][0] = (float)$response[$key]['latLongs'][$latlngArrayIndex][0];
+                                    $latlng = '';
+                                } else {
+                                    $latlng = $latlng . $innerValue;
+                                }
+                            } elseif ($long == true && $round_bracket == 2) {
+
+                                if ($innerValue == ',') {
+                                    $lat = true;
+                                    $long = false;
+                                    $response[$key]['longitude'] = $latlng;
+                                    $response[$key]['latLongs'][$latlngArrayIndex][1] = $latlng;
+                                    $response[$key]['latLongs'][$latlngArrayIndex][1] = (float)$response[$key]['latLongs'][$latlngArrayIndex][1];
+                                    $latlng = '';
+                                    $latlngArrayIndex++;
+                                } else {
+                                    $latlng = $latlng . $innerValue;
+                                }
+                            }
+                        } else if ($innerValue == '(' ||  $innerValue == ')') {
+                            $round_bracket++;
+                            if ($innerValue == ')') {
+                                $response[$key]['longitude'] = $latlng;
+                                $response[$key]['latLongs'][$latlngArrayIndex][1] = $latlng;
+                                $response[$key]['latLongs'][$latlngArrayIndex][1] = (float)$response[$key]['latLongs'][$latlngArrayIndex][1];
+                            }
+                            if ($round_bracket == 2) {
+                                $lat = true;
+                            }
+                        }
+                    }
+                }
+            }
+
+            $response[$key]['radius'] = (float)$response[$key]['radius'];
+            $response[$key]['longitude'] = (float)$response[$key]['longitude'];
+            $response[$key]['latitude'] = (float)$response[$key]['latitude'];
+            $response[$key]['name'] = $value->name;
+            // $response[$key]['geofence'] = $value->geofence;
+            // $response[$key]['company_id'] = $value->company_id;
+            // $response[$key]['id'] = $value->id;
+            // $response[$key]['geofence_id'] = $value->geofence_id;
+            // $response[$key]['address'] = $value->address;
+            // $response[$key]['city'] = $value->city;
+            unset($response[$key]['latLongs'][count($response[$key]['latLongs']) - 1]);
+        }
+        return $response;
+    }
+
     public function eventsLocations($device_ids, $from, $to)
     {
         $sessionId = session('cookie');
@@ -257,16 +339,39 @@ class TcDeviceService
         // $current_date = date('Y-m-d',strtotime('-5 days'));
         // $from = $current_date . 'T00:00:00Z';
         // $to = $current_date . 'T23:59:59Z';
-        $data = $device_ids . '&from=' . $from . '&to=' . $to . '&type=alarm';
-        $events = static::curl('/api/reports/events?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
-        $events = json_decode($events->response);
+        // $data = $device_ids . '&from=' . $from . '&to=' . $to . '&type=alarm';
+        // $events = static::curl('/api/reports/events?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
+
+        $events =  DB::connection('server_db')->table('tc_events')
+            ->select('tc_events.*', 'tc_positions.latitude', 'tc_positions.longitude', 'tc_positions.attributes as p_attributes')
+            ->whereDate('tc_events.eventtime', '>=', $from)
+            ->whereDate('tc_events.eventtime', '<=', $to)
+            ->whereIn('tc_events.deviceid', $device_ids)
+            ->join('tc_positions', 'tc_events.positionid', '=', 'tc_positions.id')
+            ->get();
+
+        // dd($events);
+        // $events = json_decode($events->response);
+
+        $geofences = static::curl('/api/geofences?', 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
+        $geofences = json_decode($geofences->response);
+        $geofences = $this->geofences($geofences);
+        // dd($geofences);
+
         $device_array = [];
         // dd($events[0]->attributes);
         // $data['harshAcceleration'] = 0;
         $i = 0;
+        $harshAcceleration_operators =[];
+        $impacts_operators =[];
+        $hardBreaking_operators =[];
         $data = [];
+        $data['geofences'] = $geofences;
         $data['hardBreaking'] = [];
+        $data['hardBreaking_operators'] = 0;
         $data['harshAcceleration'] = [];
+        $data['harshAcceleration_operators'] = 0;
+        $data['impacts_operators'] = 0;
         $data['impacts'] = [];
         foreach ($events as $key => $event) {
             // $position = null;
@@ -281,16 +386,33 @@ class TcDeviceService
             //     $event->latitude = $position->latitude;
             //     $event->longitude = $position->longitude;
             // }
+            $event->attributes = json_decode($event->attributes);
+            $event->p_attributes = json_decode($event->p_attributes);
             if ($event->type == 'alarm' && $event->attributes->alarm == "hardBraking") {
                 $data['hardBreaking'][] = $event;
+
+                if(!in_array($event->p_attributes->driverUniqueId,$hardBreaking_operators)){
+                    $data['hardBreaking_operators']++;
+                    array_push($hardBreaking_operators,$event->p_attributes->driverUniqueId);
+                }
             }
             if ($event->type == 'alarm' && $event->attributes->alarm == "hardAcceleration") {
                 $data['harshAcceleration'][] = $event;
+
+                if(!in_array($event->p_attributes->driverUniqueId,$harshAcceleration_operators)){
+                    $data['harshAcceleration_operators']++;
+                    array_push($harshAcceleration_operators,$event->p_attributes->driverUniqueId);
+                }
             }
             if ($event->type == 'alarm' && $event->attributes->alarm == "impact") {
                 $data['impacts'][] = $event;
+                if(!in_array($event->p_attributes->driverUniqueId,$impacts_operators)){
+                    $data['impacts_operators']++;
+                    array_push($impacts_operators,$event->p_attributes->driverUniqueId);
+                }
             }
         }
+        // dd($data);
         return $data;
     }
     public function alarms($device_ids, $from, $to)
