@@ -68,14 +68,12 @@
                         </a>
                     </li>
                     <li class="nav-item ">
-                        <a class="nav-link" href="{{ url('/stats/scoring') }}" role="button"
-                            aria-haspopup="true">
+                        <a class="nav-link" href="{{ url('/stats/scoring') }}" role="button" aria-haspopup="true">
                             {{ __('messages.scoring') }}
                         </a>
                     </li>
                     <li class="nav-item ">
-                        <a class="nav-link"
-                            href="{{ url('/stats/documents') }}" role="button" aria-haspopup="true">
+                        <a class="nav-link" href="{{ url('/stats/documents') }}" role="button" aria-haspopup="true">
                             {{ __('messages.documents') }}
                         </a>
                     </li>
@@ -175,7 +173,8 @@
                                 <div class="mb-2 col-md-12 h-50">
                                     <h4>{{ __('messages.hours_at_idle') }}</h4>
                                     <h2 class="p-5 text-primary"
-                                        style="color: #6b869b;font-size: 40px;font-weight: 700;" id="license_count"> 0%
+                                        style="color: #6b869b;font-size: 40px;font-weight: 700;" id="license_count">
+                                        0%
                                     </h2>
                                 </div>
                                 <div class="mb-2 col-md-12">
@@ -288,8 +287,10 @@
                                 </div>
                                 <div class="text-center mb-2 col-md-4">
                                     <h6>Operators</h6>
-                                    <h2 class="p-2" style="color: red;"> 0</h2>
-                                    <span class="p-2 btn btn-warning">{{ __('messages.location') }}</span>
+                                    <h2 class="p-2" style="color: red;" id="harshAcceleration_operators"> 0</h2>
+                                    <span data-toggle="modal" data-target="#eventsLocationModal"
+                                        onclick="accelerationLocations()"
+                                        class="p-2 btn btn-warning">{{ __('messages.location') }}</span>
                                 </div>
                             </div>
                         </div>
@@ -428,8 +429,10 @@
                                 </div>
                                 <div class="text-center  mb-2 col-md-4">
                                     <h6>Operators</h6>
-                                    <h2 class="p-2" style="color: red;"> 0</h2>
-                                    <span class="p-2 btn btn-warning">{{ __('messages.location') }}</span>
+                                    <h2 class="p-2" style="color: red;" id="hardBreaking_operators"> 0</h2>
+                                    <span data-toggle="modal" data-target="#eventsLocationModal"
+                                        onclick="brakingLocations()"
+                                        class="p-2 btn btn-warning">{{ __('messages.location') }}</span>
                                 </div>
                             </div>
                         </div>
@@ -546,8 +549,10 @@
                                 </div>
                                 <div class="text-center  mb-2 col-md-4">
                                     <h6>Operators</h6>
-                                    <h2 class="p-2" style="color: red;"> 0</h2>
-                                    <span class="p-2 btn btn-warning">{{ __('messages.location') }}</span>
+                                    <h2 class="p-2" style="color: red;" id="impacts_operators"> 0</h2>
+                                    <span data-toggle="modal" data-target="#eventsLocationModal"
+                                        onclick="impactLocations()"
+                                        class="p-2 btn btn-warning">{{ __('messages.location') }}</span>
                                 </div>
                             </div>
                         </div>
@@ -560,8 +565,40 @@
         </div>
     </div>
 </div>
+
+
+<div class="modal fade" id="eventsLocationModal" tabindex="-1" role="dialog"
+    aria-labelledby="eventsLocationModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="eventsLocationModalLabel">{{ __('messages.location') }}</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <i aria-hidden="true" class="ki ki-close"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="map" style="height: 470px;cursor: crosshair;"></div>
+
+            </div>
+            {{-- <div class="modal-footer">
+                <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary font-weight-bold">Save changes</button>
+            </div> --}}
+        </div>
+    </div>
+</div>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.8.0/dist/leaflet.css"
+    integrity="sha512-hoalWLoI8r4UszCkZ5kL8vayOGVae1oxXe/2A4AO6J9+580uKHDO3JdHb7NzwwzK5xr/Fs0W40kiNHxM9vyTtQ=="
+    crossorigin="" />
+<script src="https://unpkg.com/leaflet@1.8.0/dist/leaflet.js"
+    integrity="sha512-BB3hKbKWOc9Ez/TAwyWxNXeoV9c1v6FIeYiBieIWkpLjauysF18NzgR1MBNBXf8/KABdlkX68nAhlwcDFLGPCQ=="
+    crossorigin=""></script>
+
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.37.1/apexcharts.min.js"></script>
 
@@ -571,11 +608,59 @@
     $("#stats_control_menu").addClass("menu-item-active");
 
 
-    
+
+    var leaflet = L.map('map', {
+        center: [-16.887074, -64.709964],
+        zoom: 9,
+        fullscreenControl: true,
+    })
+
+    var leafletTitleLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    }).addTo(leaflet);
+    var Stadia_AlidadeSmoothDark = L.tileLayer(
+        'https://tiles.stadiamaps.com/tiles/alidade_smooth_dark/{z}/{x}/{y}{r}.png?api_key=d289f31a-a71d-4025-9b8d-c4716090f011', {
+            // 'Stadia-Auth':'d289f31a-a71d-4025-9b8d-c4716090f011',
+            attribution: '© <a href="https://stadiamaps.com/">Stadia Maps</a>, © <a href="https://openmaptiles.org/">OpenMapTiles</a> © <a href="http://openstreetmap.org">OpenStreetMap</a> contributors'
+        });
+    var osm = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"),
+        mqi = L.tileLayer("https://{s}.mqcdn.com/tiles/1.0.0/sat/{z}/{x}/{y}.png", {
+            subdomains: ['otile1', 'otile2', 'otile3', 'otile4']
+        });
+
+
+
+    // var googleStreets = L.tileLayer('https://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+    //     maxZoom: 20,
+    //     subdomains: ['mt0', 'mt1', 'mt2', 'mt3']
+    // });
+    // // set custom SVG icon marker
+    // var googleHybrid = L.tileLayer('https://{s}.google.com/vt/lyrs=s,h&x={x}&y={y}&z={z}', {
+    //     maxZoom: 20,
+    //     subdomains: ['mt0', 'mt1', 'mt2', 'mt3']
+    // });
+    // var googleSat = L.tileLayer('https://{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', {
+    //     maxZoom: 20,
+    //     subdomains: ['mt0', 'mt1', 'mt2', 'mt3']
+    // });
+    // var googleTerrain = L.tileLayer('https://{s}.google.com/vt/lyrs=p&x={x}&y={y}&z={z}', {
+    //     maxZoom: 20,
+    //     subdomains: ['mt0', 'mt1', 'mt2', 'mt3']
+    // });
+    // var baseMaps = {
+    //     "Street View": googleStreets,
+    //     "Open Hybrid View": googleHybrid,
+    //     "Google View": googleSat,
+    //     "Terrain View": googleTerrain,
+    //     "Dark Mode": Stadia_AlidadeSmoothDark
+    // };
+    // L.control.layers(baseMaps).addTo(leaflet);
+
+
     $("#search").on('click', function() {
         getAlarms()
     });
-    
+
     status()
 
     function status() {
@@ -906,9 +991,11 @@
     getAlarms();
     // setInterval(getAlarms, 5000);
 
+    var allAlarms = [];
+
     function getAlarms() {
         $.ajax({
-            url: "{{ url('/stats/events/locations') }}"  + "/" + $("#from").val() + "/" + $("#to").val(),
+            url: "{{ url('/stats/events/locations') }}" + "/" + $("#from").val() + "/" + $("#to").val(),
             method: "GET",
             dataType: "json",
             success: function(data) {
@@ -916,8 +1003,180 @@
                 $("#acceleration").html(data.harshAcceleration.length)
                 $("#braking").html(data.hardBreaking.length)
                 $("#impacts").html(data.impacts.length)
+
+                $("#hardBreaking_operators").html(data.hardBreaking_operators)
+                $("#harshAcceleration_operators").html(data.harshAcceleration_operators)
+                $("#impacts_operators").html(data.impacts_operators)
+
+                leaflet.eachLayer(function(layer) {
+                    leaflet.removeLayer(layer);
+                    if (layer !== leafletTitleLayer) {}
+                });
+
+                leafletTitleLayer.addTo(leaflet)
+                // L.control.layers(baseMaps).addTo(leaflet);
+
+                addGeofences(data.geofences)
+
             }
         });
+    }
+
+
+    function addGeofences(geofences) {
+
+        geofences.forEach(element => {
+
+            // Sample geofence data
+            var geofenceData = element
+
+            // Check if the geofence is a polygon and has defined coordinates
+            if (geofenceData.type === "POLYGON" && Array.isArray(geofenceData.latLongs) &&
+                geofenceData.latLongs.length >= 3) {
+                // Initialize Leaflet map
+
+
+                // Create a polygon using the latLongs coordinates
+                const polygon = L.polygon(geofenceData.latLongs).addTo(leaflet);
+
+                // You can customize the polygon style if needed
+                polygon.setStyle({
+                    color: 'blue',
+                    fillColor: 'lightblue',
+                    fillOpacity: 0.4
+                });
+
+                // Add a popup with the geofence name
+                polygon.bindPopup(geofenceData.name).openPopup();
+            } else {
+                console.log(
+                    'Geofence is not a valid polygon or does not have defined coordinates.'
+                );
+            }
+
+
+        });
+    }
+
+
+    // Define a custom red marker icon
+    const redIcon = L.divIcon({
+        className: 'custom-icon',
+        html: '<div style="background-color: red; width: 3px; height: 3px; border-radius: 50%;"></div>',
+        iconSize: [20, 20],
+        iconAnchor: [10, 10],
+    });
+
+    function brakingLocations() {
+
+
+        leaflet.eachLayer(function(layer) {
+            // Check if the layer is a polygon
+            // if (layer instanceof L.Polygon && layer !== leafletTitleLayer) {
+            //     // Do nothing or handle polygons differently if needed
+            // } else {
+            //     // Remove the layer if it's not a polygon
+            // }
+            leaflet.removeLayer(layer);
+        });
+        leafletTitleLayer.addTo(leaflet)
+        addGeofences(allAlarms.geofences)
+
+
+
+        // Iterate through the array and add red markers to the map
+        allAlarms.hardBreaking.forEach((item) => {
+            if (item.latitude !== null && item.longitude !== null) {
+                const marker = L.marker([item.latitude, item.longitude], {
+                    icon: redIcon
+                }).addTo(leaflet);
+
+                // You can customize the marker icon and popup content as needed
+                // marker.bindPopup(`Type: ${item.type}<br>Event Time: ${item.eventtime}`);
+            }
+        });
+
+        leaflet.setView([allAlarms.hardBreaking[0].latitude, allAlarms.hardBreaking[0].longitude], 17);
+
+        setTimeout(() => {
+            leaflet.invalidateSize();
+        }, 1500);
+
+
+    }
+
+    function accelerationLocations() {
+
+        leaflet.eachLayer(function(layer) {
+            // Check if the layer is a polygon
+            if (layer instanceof L.Polygon && layer !== leafletTitleLayer) {
+                // Do nothing or handle polygons differently if needed
+            } else {
+                // Remove the layer if it's not a polygon
+                leaflet.removeLayer(layer);
+            }
+        });
+        leafletTitleLayer.addTo(leaflet)
+        addGeofences(allAlarms.geofences)
+
+
+
+        // Iterate through the array and add red markers to the map
+        allAlarms.harshAcceleration.forEach((item) => {
+            if (item.latitude !== null && item.longitude !== null) {
+                const marker = L.marker([item.latitude, item.longitude], {
+                    icon: redIcon
+                }).addTo(leaflet);
+
+                // You can customize the marker icon and popup content as needed
+                // marker.bindPopup(`Type: ${item.type}<br>Event Time: ${item.eventtime}`);
+            }
+        });
+
+        leaflet.setView([allAlarms.harshAcceleration[0].latitude, allAlarms.harshAcceleration[0].longitude], 17);
+
+        setTimeout(() => {
+            leaflet.invalidateSize();
+        }, 1500);
+
+
+    }
+
+    function impactLocations() {
+
+        leaflet.eachLayer(function(layer) {
+            // Check if the layer is a polygon
+            if (layer instanceof L.Polygon && layer !== leafletTitleLayer) {
+                // Do nothing or handle polygons differently if needed
+            } else {
+                // Remove the layer if it's not a polygon
+                leaflet.removeLayer(layer);
+            }
+        });
+
+        leafletTitleLayer.addTo(leaflet)
+        addGeofences(allAlarms.geofences)
+
+
+        // Iterate through the array and add red markers to the map
+        allAlarms.impacts.forEach((item) => {
+            if (item.latitude !== null && item.longitude !== null) {
+                const marker = L.marker([item.latitude, item.longitude], {
+                    icon: redIcon
+                }).addTo(leaflet);
+
+                // You can customize the marker icon and popup content as needed
+                // marker.bindPopup(`Type: ${item.type}<br>Event Time: ${item.eventtime}`);
+            }
+        });
+
+        leaflet.setView([allAlarms.impacts[0].latitude, allAlarms.impacts[0].longitude], 17);
+
+        setTimeout(() => {
+            leaflet.invalidateSize();
+        }, 1500);
+
+
     }
 </script>
 
