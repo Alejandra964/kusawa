@@ -167,6 +167,6 @@ class InspectionController extends Controller
             $question->company_id = Auth::user()->company_id;
             $question->save();
         }
-        return redirect()
+        return redirect('inspections')->with('success','Inspections created successfully');
     }
 }
