@@ -450,7 +450,9 @@ class ReportsController extends Controller
                 }
             }
 
-
+            $response[$key]->drivingProductivity = 0;
+            $response[$key]->movingTime = 0;
+            $response[$key]->utilization = 0;
             foreach ($summary as $util) {
 
                 if ($value->position != null) {
@@ -464,8 +466,6 @@ class ReportsController extends Controller
                             $response[$key]->utilization = $utilization * 100 / $value->forklift->shift->hours;
                         }
 
-                        $response[$key]->drivingProductivity = 0;
-                        $response[$key]->movingTime = 0;
                         foreach ($movingTime as $moving) {
                             if ($moving['deviceId'] = $value->position->deviceId && $utilizationSeconds != 0) {
                                 // if ($value->forklift->shift == null) {
