@@ -299,10 +299,11 @@ class StatsController extends Controller
     public function eventsLocations($from, $to)
     {
         $forklifts = Forklift::where('company_id', Auth::user()->company_id)->where('id', '>', 0)->with('device')->get();
-        $devices = '';
+        $devices = [];
         foreach ($forklifts as $value) {
             if ($value->device != null) {
-                $devices .= 'deviceId=' . $value->device->tc_device_id . "&";
+                // $devices .= 'deviceId=' . $value->device->tc_device_id . "&";
+                array_push($devices,$value->device->tc_device_id);
             }
         }
 

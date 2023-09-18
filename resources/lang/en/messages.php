@@ -385,6 +385,9 @@ return [
     'description' => 'Description',
     'select_type' => 'Select Type',
     'edit_maintenance' => 'Edit Maintenance',
+    'diesel' => 'Diesel',
+    
+    'CNG' => 'CNG',
     'electric' => 'Electric',
     'internal_combustion' => 'Fuel',
    

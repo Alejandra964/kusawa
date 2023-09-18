@@ -24,28 +24,29 @@ class ReportsController extends Controller
     }
 
 
-    function convertStringToPattern($input) {
+    function convertStringToPattern($input)
+    {
         // Check if the input string has an even length
         if (strlen($input) % 2 !== 0) {
             return "Input string must have an even number of characters.";
         }
-    
+
         // Split the input string into an array of characters
         $characters = str_split($input, 2);
-    
+
         // Reverse the order of the array
         $reversed = array_reverse($characters);
-    
+
         // Join the reversed characters to form the output string
         $output = implode('', $reversed);
-    
+
         return $output;
     }
-    
 
 
 
-    
+
+
     public function control(Request $request)
     {
         // dd($request->all());    
@@ -56,7 +57,7 @@ class ReportsController extends Controller
             ->leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names FROM forklifts LEFT JOIN users ON FIND_IN_SET(users.id, forklifts.operator_id) > 0 GROUP BY forklifts.id) as operator_names'), 'forklifts.id', '=', 'operator_names.id')
             ->with('device', 'company', 'warehouse')
             ->paginate(10);
-        $operators = User::where('company_id',Auth::user()->company_id)->where('type', 'Forklift Operator')->get();
+        $operators = User::where('company_id', Auth::user()->company_id)->where('type', 'Forklift Operator')->get();
 
         $device_ids = '';
         $data =  $this->TcDeviceService->positions();
@@ -74,9 +75,9 @@ class ReportsController extends Controller
                         $object->forklift = $value;
                         $object->forklift->current_operator = '-';
                         foreach ($operators as $operator) {
-                            if(isset($val->attributes->driverUniqueId)){
+                            if (isset($val->attributes->driverUniqueId)) {
                                 $result = $this->convertStringToPattern($val->attributes->driverUniqueId);
-                                if ( $operator->ibutton_key == $result) {
+                                if ($operator->ibutton_key == $result) {
                                     $object->forklift->current_operator = $operator->name;
                                 }
                             }
@@ -364,6 +365,7 @@ class ReportsController extends Controller
             ->with('device', 'company', 'warehouse')
             ->paginate(10);
         $device_ids = '';
+        $operators = User::where('company_id', Auth::user()->company_id)->where('type', 'Forklift Operator')->with('shift')->get();
         $data =  $this->TcDeviceService->positions();
         $response = [];
         $found_position = 0;
@@ -377,6 +379,17 @@ class ReportsController extends Controller
                         $object = new stdClass();
                         $object->forklift = $value;
                         $object->position = $val;
+                        $object->forklift->current_operator = '-';
+                        $object->forklift->shift = null;
+                        foreach ($operators as $operator) {
+                            if (isset($val->attributes->driverUniqueId)) {
+                                $result = $this->convertStringToPattern($val->attributes->driverUniqueId);
+                                if ($operator->ibutton_key == $result) {
+                                    $object->forklift->current_operator = $operator->name;
+                                    $object->forklift->shift = $operator->shift;
+                                }
+                            }
+                        }
                         if (strtotime($val->serverTime) <= strtotime('-1 hour')) {
                             $object->position->status = "in_active";
                         } elseif ($val->attributes->motion == 1) {
@@ -418,6 +431,8 @@ class ReportsController extends Controller
             $to = $current_date . 'T23:59:59Z';
         }
         $data =  $this->TcDeviceService->alarms($device_ids, $from, $to);
+        $summary = $this->TcDeviceService->summary($device_ids, $from, $to);
+        $movingTime = $this->TcDeviceService->movingTime($device_ids, $from, $to);
 
         foreach ($response as $key => $value) {
             foreach ($data as $val) {
@@ -432,6 +447,43 @@ class ReportsController extends Controller
                     $response[$key]->braking  = 0;
                     $response[$key]->impacts  = 0;
                     $response[$key]->accelerations  = 0;
+                }
+            }
+
+
+            foreach ($summary as $util) {
+
+                if ($value->position != null) {
+                    if ($value->position->deviceId == $util->deviceId) {
+                        // ($value->forklift->shift);
+                        $utilizationSeconds = ($util->engineHours / 1000);
+                        $utilization = $utilizationSeconds / 3600;
+                        if ($value->forklift->shift == null) {
+                            $response[$key]->utilization = $utilization * 100 / 8;
+                        } else {
+                            $response[$key]->utilization = $utilization * 100 / $value->forklift->shift->hours;
+                        }
+
+                        $response[$key]->drivingProductivity = 0;
+                        $response[$key]->movingTime = 0;
+                        foreach ($movingTime as $moving) {
+                            if ($moving['deviceId'] = $value->position->deviceId && $utilizationSeconds != 0) {
+                                // if ($value->forklift->shift == null) {
+                                $response[$key]->drivingProductivity = ($moving['movingTime'] / 3600) * 100 / 24;
+                                $response[$key]->movingTime = number_format($moving['movingTime'] / 3600, 1);
+                                // } else {
+                                // $response[$key]->drivingProductivity = ($moving['movingTime'] / 3600 ) * 100 / $value->forklift->shift->hours;
+                                // }
+                            }
+                        }
+
+                        $response[$key]->drivingProductivity = number_format($response[$key]->drivingProductivity, 0);
+                        $response[$key]->utilization = number_format($response[$key]->utilization, 0);
+                        $response[$key]->ignitionTime = $utilization;
+                    }
+                } else {
+                    $response[$key]->utilization = 0;
+                    $response[$key]->ignitionTime = 0;
                 }
             }
         }

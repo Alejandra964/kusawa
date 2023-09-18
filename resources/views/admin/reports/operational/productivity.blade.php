@@ -254,7 +254,7 @@
                                         style="position: relative; margin: 4px; height: 80px; background: none; width: 160px; background: none; float: left; text-align: center;">
                                         <div class="barOverflow"
                                             style="position: relative; width: 80px; height: 40px; margin-bottom: -14px; overflow: hidden;">
-                                            <div class="bar"
+                                            <div class="bar" id="utilization_percent"
                                                 style="position: absolute; top: 0; left: 0; width: 80px; height: 80px; border-radius: 50%; box-sizing: border-box; border: 10px solid #ccc; border-bottom-color: rgb(0, 255, 115); border-right-color: rgb(0, 255, 89); transform: rotate(45deg);">
                                             </div>
                                         </div>
@@ -272,7 +272,7 @@
                                         style="position: relative; margin: 4px; height: 80px; background: none; width: 160px; background: none; float: left; text-align: center;">
                                         <div class="barOverflow"
                                             style="position: relative; width: 80px; height: 40px; margin-bottom: -14px; overflow: hidden;">
-                                            <div class="bar"
+                                            <div class="bar" id="driving_percent"
                                                 style="position: absolute; top: 0; left: 0; width: 80px; height: 80px; border-radius: 50%; box-sizing: border-box; border: 10px solid #ccc; border-bottom-color: rgb(170, 125, 11); border-right-color: rgb(205, 171, 22); transform: rotate(45deg);">
                                             </div>
                                         </div>
@@ -310,7 +310,7 @@
                             <div class="col-lg-4 three-tabs spanflx p-0 ">
                                 <p class="fw-600">{{ __('messages.loadcontrol') }} </p>
                                 <span class="text-muted justify-content-start">
-                                    <i class="fa fa-clock"></i> &nbsp; <span id="odometer"> 0</span>&nbsp; Hs</span>
+                                    <i class="fa fa-clock"></i> &nbsp; <span id="loadState"> 0</span>&nbsp; Hs</span>
 
                             </div>
 
@@ -696,8 +696,6 @@
                                             <td>
                                                 {{ $value->forklift->warehouse != null ? $value->forklift->warehouse->name : '-' }}
                                             </td>
-                                            <td>{{ $value->forklift->operator_names != '' ? $value->forklift->operator_names : 'Not Assigned' }}
-                                            </td>
                                             <td>
                                                 @if ($value->position != null)
                                                     {{ date('d-m-Y H:i:s', strtotime($value->position->serverTime)) }}
@@ -705,10 +703,12 @@
                                                     -
                                                 @endif
                                             </td>
+                                            <td>{{ $value->forklift->current_operator != '' ? $value->forklift->current_operator : 'Not Assigned' }}
+                                            </td>
+                                            <td>{{ $value->utilization }}%</td>
                                             <td>0%</td>
-                                            <td>0%</td>
-                                            <td>0%</td>
-                                            <td>0%</td>
+                                            <td>{{ $value->utilization }}%</td>
+                                            <td>{{ $value->drivingProductivity }}%</td>
                                             <td>0</td>
 
                                         </tr>
@@ -947,6 +947,10 @@
         }, 500);
     }
     var selected = null
+
+    let utilization = 0
+    let drivingProductivity = 0
+
     $(".forklifts").on('click', function() {
         $(".forklifts").css("background-color", "");
         $(this).css("background-color", "#cfe4fd");
@@ -957,16 +961,61 @@
         let speed = 0
         let braking = 0
         let accelerations = 0
-        let contact = "Off"
+        // let contact = "Off"
         let motion = "Machine Stopped"
+
+
+        utilization = data.utilization
+        drivingProductivity = data.drivingProductivity
+
+
+
+        var progressData = [{
+                containerId: "progress_one",
+                headingId: "heading_one",
+                value: parseInt(utilization)
+            },
+            {
+                containerId: "progress_two",
+                headingId: "heading_two",
+                value: parseInt(drivingProductivity)
+            }
+        ];
+
+        $.each(progressData, function(index, data) {
+            var $container = $("#" + data.containerId);
+            var $bar = $container.find(".bar");
+            var $val = $container.find("#" + data.headingId);
+            // var perc = parseInt($val.text(), 10);
+            var perc = data.value
+
+            console.log();
+            $({
+                p: 0
+            }).animate({
+                p: perc
+            }, {
+                duration: 3000,
+                easing: "swing",
+                step: function(p) {
+                    $bar.css({
+                        transform: "rotate(" + (45 + p * 1.8) + "deg)",
+                        // 100% = 180°, so: ° = % * 1.8
+                        // 45 is to add the needed rotation to have the green borders at the bottom
+                    });
+                    $val.text(Math.round(p));
+                }
+            });
+        });
+
         if (data.position != null) {
             let serverTime = new Date(data.position.serverTime);
             last_time =
                 `${serverTime.getDate()}-${serverTime.getMonth()+1}-${serverTime.getFullYear()} ${serverTime.getHours()}:${serverTime.getMinutes()}:${serverTime.getSeconds()}`;
             braking = typeof data.braking !== 'undefined' ? data.braking : 0;
             accelerations = typeof data.accelerations !== 'undefined' ? data.accelerations : 0;
-            contact = typeof data.position.attributes.ignition !== 'undefined' ? data.position.attributes
-                .ignition : "Off";
+            // contact = typeof data.position.attributes.ignition !== 'undefined' ? data.position.attributes
+            //     .ignition : "Off";
             speed = (data.position.speed * 1.852).toFixed(2)
             motion = data.position.attributes.motion ? "Machine in Motion" : "Machine Stopped"
         }
@@ -998,15 +1047,23 @@
 
         $("#fork_speed").html(speed);
         $("#fork_state").html(motion);
-        $("#fork_type").html(data.forklift.electric == 1 ? "{{ __('messages.electric') }}" :
-            "{{ __('messages.internal_combustion') }}");
+        if (data.forklift.electric == 0) {
+            $("#fork_type").html("{{ __('messages.internal_combustion') }}")
+        } else if (data.forklift.electric == 1) {
+            $("#fork_type").html("{{ __('messages.electric') }}")
+        } else if (data.forklift.electric == 2) {
+            $("#fork_type").html("{{ __('messages.diesel') }}")
+        } else if (data.forklift.electric == 3) {
+            $("#fork_type").html("{{ __('messages.CNG') }}")
+        }
         $("#fork_id").html(data.forklift.reg_no)
         $("#fork_loc").html(address)
         $("#fork_brand").html(data.forklift.make)
         $("#fork_model").html(data.forklift.model)
         $("#fork_last_time").html(last_time)
         $("#fork_alarms").html(braking + accelerations);
-        $("#contact").html(contact);
+        $("#engine_on").html((data.ignitionTime).toFixed(1));
+        $("#odometer").html(parseInt(data.movingTime));
 
         if (today_navigate != from_navigate) {
             $(".info-table-header:last").trigger("click");
@@ -1034,41 +1091,6 @@
             }
         }, 2000);
 
-    });
-    var progressData = [{
-            containerId: "progress_one",
-            headingId: "heading_one"
-        },
-        {
-            containerId: "progress_two",
-            headingId: "heading_two"
-        }
-    ];
-
-    $.each(progressData, function(index, data) {
-        var $container = $("#" + data.containerId);
-        var $bar = $container.find(".bar");
-        var $val = $container.find("#" + data.headingId);
-        // var perc = parseInt($val.text(), 10);
-        var perc = 0
-
-        console.log();
-        $({
-            p: 0
-        }).animate({
-            p: perc
-        }, {
-            duration: 3000,
-            easing: "swing",
-            step: function(p) {
-                $bar.css({
-                    transform: "rotate(" + (45 + p * 1.8) + "deg)",
-                    // 100% = 180°, so: ° = % * 1.8
-                    // 45 is to add the needed rotation to have the green borders at the bottom
-                });
-                $val.text(Math.round(p));
-            }
-        });
     });
 </script>
 

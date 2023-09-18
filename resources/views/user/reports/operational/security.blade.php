@@ -52,18 +52,24 @@
                 <ul class="nav">
 
                     <li class="nav-item dropdown">
-                        <a class="nav-link h-100 dropdown-toggle active bg-primary text-white " data-toggle="dropdown" href="#"
-                            role="button" aria-haspopup="true" aria-expanded="false">
+                        <a class="nav-link h-100 dropdown-toggle active bg-primary text-white " data-toggle="dropdown"
+                            href="#" role="button" aria-haspopup="true" aria-expanded="false">
                             {{ __('messages.operational') }}
                         </a>
-                        <span class="text-muted position-absolute my-1" style="top:90%; "><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>{{ __('messages.security') }}</span>
+                        <span class="text-muted position-absolute my-1" style="top:90%; "><svg
+                                xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                fill="none" stroke="#000000" stroke-width="0" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M5 12h13M12 5l7 7-7 7" />
+                            </svg>{{ __('messages.security') }}</span>
 
                         <div class="dropdown-menu">
                             <a class="dropdown-item " href="{{ url('operational/control') }}">
                                 {{ __('messages.control') }}</a>
                             <a class="dropdown-item" href="{{ url('operational/maintenance') }}">
                                 {{ __('messages.maintainance') }}</a>
-                            <a class="dropdown-item" href="{{ url('operational/productivity') }}">{{ __('messages.productivity') }}</a>
+                            <a class="dropdown-item"
+                                href="{{ url('operational/productivity') }}">{{ __('messages.productivity') }}</a>
                             <a class="dropdown-item active"
                                 href="{{ url('operational/security') }}">{{ __('messages.security') }}</a>
                         </div>
@@ -101,48 +107,48 @@
         <!--begin::Topbar-->
         <div class="nav col-md-3 align-items-center">
             <!-- Right navbar links -->
-                <div class="pagination-links text-center">
-                    <span>
-                        {{ __('messages.showing_entries', ['from' => $forklift->firstItem(), 'to' => $forklift->lastItem(), 'total' => $forklift->total()]) }}
+            <div class="pagination-links text-center">
+                <span>
+                    {{ __('messages.showing_entries', ['from' => $forklift->firstItem(), 'to' => $forklift->lastItem(), 'total' => $forklift->total()]) }}
 
-                    </span>
-                    <ul class="pagination justify-content-center mt-3">
-                        @if ($forklift->onFirstPage())
-                            <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.previous')">
-                                <span class="page-link" aria-hidden="true">&lsaquo;</span>
-                            </li>
+                </span>
+                <ul class="pagination justify-content-center mt-3">
+                    @if ($forklift->onFirstPage())
+                        <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.previous')">
+                            <span class="page-link" aria-hidden="true">&lsaquo;</span>
+                        </li>
+                    @else
+                        <li class="page-item">
+                            <a class="page-link" href="{{ $forklift->previousPageUrl() . "&from=$from&to=$to" }}}"
+                                rel="prev" aria-label="@lang('pagination.previous')">&lsaquo;</a>
+                        </li>
+                    @endif
+
+                    @foreach ($forklift->getUrlRange(1, $forklift->lastPage()) as $page => $url)
+                        @if ($page == $forklift->currentPage())
+                            <li class="page-item active" aria-current="page"><span
+                                    class="page-link">{{ $page }}</span></li>
                         @else
-                            <li class="page-item">
-                                <a class="page-link" href="{{ $forklift->previousPageUrl() . "&from=$from&to=$to" }}}" rel="prev"
-                                    aria-label="@lang('pagination.previous')">&lsaquo;</a>
-                            </li>
+                            <li class="page-item"><a class="page-link"
+                                    href="{{ $url . "&from=$from&to=$to" }}}">{{ $page }}</a></li>
                         @endif
-    
-                        @foreach ($forklift->getUrlRange(1, $forklift->lastPage()) as $page => $url)
-                            @if ($page == $forklift->currentPage())
-                                <li class="page-item active" aria-current="page"><span
-                                        class="page-link">{{ $page }}</span></li>
-                            @else
-                                <li class="page-item"><a class="page-link"
-                                        href="{{ $url . "&from=$from&to=$to" }}}">{{ $page }}</a></li>
-                            @endif
-                        @endforeach
-    
-                        @if ($forklift->hasMorePages())
-                            <li class="page-item">
-                                <a class="page-link" href="{{ $forklift->nextPageUrl() . "&from=$from&to=$to" }}}" rel="next"
-                                    aria-label="@lang('pagination.next')">&rsaquo;</a>
-                            </li>
-                        @else
-                            <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.next')">
-                                <span class="page-link" aria-hidden="true">&rsaquo;</span>
-                            </li>
-                        @endif
-                    </ul>
-                    <span>
-                        {{ __('messages.page_no', ['current' =>  $forklift->currentPage(), 'total' => $forklift->lastPage()]) }}
-                    </span>
-                </div>
+                    @endforeach
+
+                    @if ($forklift->hasMorePages())
+                        <li class="page-item">
+                            <a class="page-link" href="{{ $forklift->nextPageUrl() . "&from=$from&to=$to" }}}"
+                                rel="next" aria-label="@lang('pagination.next')">&rsaquo;</a>
+                        </li>
+                    @else
+                        <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.next')">
+                            <span class="page-link" aria-hidden="true">&rsaquo;</span>
+                        </li>
+                    @endif
+                </ul>
+                <span>
+                    {{ __('messages.page_no', ['current' => $forklift->currentPage(), 'total' => $forklift->lastPage()]) }}
+                </span>
+            </div>
 
 
         </div>
@@ -192,17 +198,18 @@
                             class="row d-flex justify-content-center align-items-center min-h-auto p-6 mb-3"
                             style="">
                             <div class="col-md-9 p-0">
-                                <span><b>{{ __('messages.location') }}: </b> <span id="fork_loc"   style="cursor: pointer;">-</span> </span><br>
+                                <span><b>{{ __('messages.location') }}: </b> <span id="fork_loc"
+                                        style="cursor: pointer;">-</span> </span><br>
                                 <span><b>{{ __('messages.brand') }}: </b> <span id="fork_brand">-</span>
                                 </span><br>
                                 <span><b>{{ __('messages.model') }}: </b> <span id="fork_model">-</span>
                                 </span><br>
                                 <span><b>Serie: </b> <span id="fork_serie">-</span> </span><br>
-                                <span><b>{{ __("messages.type") }}: </b> <span id="fork_type">-</span> </span><br>
+                                <span><b>{{ __('messages.type') }}: </b> <span id="fork_type">-</span> </span><br>
                             </div>
                             <div class="col-md-3 p-0 d-flex">
                                 <img src="{{ asset('assets/media/icons/Forklift icon.png') }}"
-                                style="width: 100px; max-width: 100%;" alt="Forklift icon">
+                                    style="width: 100px; max-width: 100%;" alt="Forklift icon">
 
                             </div>
                         </div>
@@ -220,8 +227,8 @@
                                             {{ __('messages.week') }}</th>
                                         <th class="info-table-header  cursor-pointer" time="Month" scope="col">
                                             {{ __('messages.month') }}</th>
-                                            <th class="info-table-header  cursor-pointer" time="Custom" scope="col">
-                                                {{ __('messages.custom') }}</th>
+                                        <th class="info-table-header  cursor-pointer" time="Custom" scope="col">
+                                            {{ __('messages.custom') }}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -839,11 +846,11 @@
 @php($today = date('Y-m-d', strtotime('now')))
 
 <script>
-      var today_navigate = {!! json_encode($today) !!}
+    var today_navigate = {!! json_encode($today) !!}
     var from_navigate = {!! json_encode($from) !!}
     var to_navigate = {!! json_encode($to) !!}
 
-var leaflet = L.map('map', {
+    var leaflet = L.map('map', {
         center: [45.521743896993634, -74.18518066406251],
         zoom: 9,
         fullscreenControl: true,
@@ -983,7 +990,7 @@ var leaflet = L.map('map', {
                 var starting_date = month_ago.toLocaleDateString();
                 var ending_date = today.toLocaleDateString();
                 break;
-                case "Custom":
+            case "Custom":
                 type = 'Custom';
                 var starting_date = from_navigate;
                 var ending_date = to_navigate;
@@ -1024,9 +1031,9 @@ var leaflet = L.map('map', {
                 $("#bad_items").html(response.bad);
 
                 let total = response.bad + response.good
-                if( total!= 0){
+                if (total != 0) {
                     percent = (response.good * 100 / total).toFixed(0)
-                }else{
+                } else {
                     percent = 0
                 }
                 $("#good_percentage").html(percent + "%");
@@ -1044,9 +1051,9 @@ var leaflet = L.map('map', {
             type: "GET",
             url: "{{ url('/checklist/disable') }}" + "/" + $("#forklift_id").val(),
             success: function(response) {
-                if(response == false){
+                if (response == false) {
                     toastr.error("Checklist not found")
-                }else{
+                } else {
                     toastr.success('Disabled successfully!');
                 }
 
@@ -1066,7 +1073,7 @@ var leaflet = L.map('map', {
         updateRestriction(0);
     });
 
-    
+
     function updateRestriction(status) {
         $.ajax({
             type: "GET",
@@ -1092,6 +1099,7 @@ var leaflet = L.map('map', {
         });
 
     }
+
     function refreshMap() {
         setTimeout(function() {
             leaflet.eachLayer(function(layer) {
@@ -1115,21 +1123,22 @@ var leaflet = L.map('map', {
         let acceleration = 0
         let contact = "Off"
         let motion = "Machine Stopped"
-        if(data.position != null){
+        if (data.position != null) {
             let serverTime = new Date(data.position.serverTime);
             last_time =
                 `${serverTime.getDate()}-${serverTime.getMonth()+1}-${serverTime.getFullYear()} ${serverTime.getHours()}:${serverTime.getMinutes()}:${serverTime.getSeconds()}`;
             braking = typeof data.braking !== 'undefined' ? data.braking : 0;
             accelerations = typeof data.accelerations !== 'undefined' ? data.accelerations : 0;
-            contact = typeof data.position.attributes.ignition !== 'undefined' ? data.position.attributes.ignition : "Off";
+            contact = typeof data.position.attributes.ignition !== 'undefined' ? data.position.attributes
+                .ignition : "Off";
             speed = (data.position.speed * 1.852).toFixed(2)
             motion = data.position.attributes.motion ? "Machine in Motion" : "Machine Stopped"
         }
 
-        if(data.forklift.device != null){
+        if (data.forklift.device != null) {
             $("#tc_device_id").val(data.forklift.device.tc_device_id)
         }
-        if(data.forklift.warehouse != null){
+        if (data.forklift.warehouse != null) {
             address = data.forklift.warehouse.name
         }
         $("#fork_serie").html(data.forklift.serie)
@@ -1140,7 +1149,15 @@ var leaflet = L.map('map', {
         $("#fork_loc").html(address)
         $("#fork_brand").html(data.forklift.make)
         $("#fork_model").html(data.forklift.model)
-        $("#fork_type").html(data.forklift.electric == 1 ? "{{ __('messages.electric') }}" : "{{ __('messages.internal_combustion') }}");
+        if (data.forklift.electric == 0) {
+            $("#fork_type").html("{{ __('messages.internal_combustion') }}")
+        } else if (data.forklift.electric == 1) {
+            $("#fork_type").html("{{ __('messages.electric') }}")
+        } else if (data.forklift.electric == 2) {
+            $("#fork_type").html("{{ __('messages.diesel') }}")
+        } else if (data.forklift.electric == 3) {
+            $("#fork_type").html("{{ __('messages.CNG') }}")
+        }
 
         if (data.forklift.operator != null) {
             $("#fork_operator").html(htmlYes)
@@ -1148,7 +1165,7 @@ var leaflet = L.map('map', {
             $("#fork_operator").html(htmlNo)
         }
 
-        
+
         if (today_navigate != from_navigate) {
             $(".info-table-header:last").trigger("click");
         } else {

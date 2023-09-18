@@ -358,7 +358,6 @@ Route::group(['middleware' => ['userauth']], function () {
 
   Route::get('/stats/productivity', [UserStatsController::class, 'productivity']);
   Route::get('/stats/productivity/utilization', [UserStatsController::class, 'utilization']);
-  Route::get('/stats/productivity/utilization', [UserStatsController::class, 'utilization']);
   Route::get('/stats/productivity/inactivity/{from}/{to}', [UserStatsController::class, 'inactivity']);
   Route::get('/stats/productivity/gross/utilization/{from}/{to}', [UserStatsController::class, 'grossUtilization']);
     
