@@ -492,7 +492,15 @@ return [
 
    "or_username" => "or username",
 
+   "hardCornering" => "Hard Cornering",
+   "hardAcceleration" => "Hard Acceleration",
+   "hardBraking" => "Hard Braking",
+   "ignitionOff" => "Ignition Off",
+   "ignitionOn" => "Ignition On",
+   "geofenceEnter" => "Geofence Enter",
+   "geofenceExit" => "Geofence Exit",
+   "driverChanged" => "Driver Changed",
 
-    
+   
 ];
 ?>

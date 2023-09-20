@@ -491,4 +491,17 @@ return [
     
    "or_username" => "o usuario",
 
+   "hardBraking" => "Frenado duro",
+   "hardAcceleration" => "Aceleraciones duras",
+   "hardCornering" => "Curvas duras",
+
+   "ignitionOff" => "Encendido apagado",
+   "ignitionOn" => "Encendido conectado",
+   "geofenceExit" => "Salida de geocerca",
+   "geofenceEnter" => "Geocerca Entrar",
+   "driverChanged" => "Conductor cambiado",
+
+
+
+
 ];
