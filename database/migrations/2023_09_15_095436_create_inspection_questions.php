@@ -17,6 +17,9 @@ return new class extends Migration
             $table->string('question');     
             $table->timestamps();
         });
+        Schema::table('forklift_inspections', function (Blueprint $table) {
+            $table->integer('rotuine')->default(1);
+        });
     }
 
     /**

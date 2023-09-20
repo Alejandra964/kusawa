@@ -23,6 +23,7 @@ class ValidationMessages
         return ([
             'required' => 'The :attribute field is required.',
             'string' => 'The :attribute field must be a string.',
+            'array' => 'The :attribute field must be an array.',
             'max' => 'The :attribute field must not exceed :max characters.',
         ]);
     }

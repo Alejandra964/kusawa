@@ -1629,7 +1629,7 @@
 
         ajaxCall(starting_date, ending_date)
         // Set the date range in the time cell
-        $('td[colspan="4"]').text(date_range);
+        $('td[colspan="5"]').text(date_range);
     });
 
     $("#date_navigate").on('click', function() {

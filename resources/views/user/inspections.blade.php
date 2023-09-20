@@ -236,7 +236,7 @@
                 </button>
             </div>
             <div class="modal-body">
-                <form class="form" id="addForm" action="{{ url('/update/inspection/questions') }}"
+                {{-- <form class="form" id="addForm" action="{{ url('/update/inspection/questions') }}"
                     method="POST">
                     @csrf
                     <div class="card-body">
@@ -252,20 +252,25 @@
                                     type="text">
                             </div>
                         @else
+                        <div id="req_input" class="datainputs">
+
                             @foreach ($questions as $value)
                                 <div class="required_inp"><label>
                                         <h4>{{ __('messages.add_question') }}</h4>
                                     </label><input class="form-control form-control" required
                                         placeholder=" {{ __('messages.enter') }} {{ __('messages.question') }}"
-                                        name="question[]" type="text">
+                                        name="question[]" type="text" value="{{ $value->question }}">
                                     <input type="button" class="inputRemove btn btn-primary"
                                         style="height:40px; width: fit-content;"
                                         value="{{ __('messages.remove') }}" />
                                 </div>
+                                <br>
                             @endforeach
+                        </div>
+
                         @endif
 
-                        <a href="#" id="addmore"
+                        <a href="javascript:void(0);" id="addmore"
                             class="add_input border border-primary">{{ __('messages.add') }}
                             {{ __('messages.question') }}</a>
 
@@ -273,7 +278,46 @@
                     <div class="card-footer">
                         <input type="submit" class="btn btn-primary mr-2" value="{{ __('messages.submit') }}" />
                     </div>
+                </form> --}}
+                <form class="form" id="addForm" action="{{ url('/update/inspection/questions') }}" method="POST">
+                    @csrf
+                    <div class="card-body">
+                        @if (count($questions) == 0)
+                            <div id="req_input" class="datainputs">
+                                <label>
+                                    <h4> {{ __('messages.write') }} {{ __('messages.question') }} </h4>
+                                </label>
+                                <input class="form-control form-control" name="questions[0][question]" required
+                                    placeholder="{{ __('messages.enter') }} {{ __('messages.question') }}" type="text">
+                            </div>
+                        @else
+                        <div id="req_input" class="datainputs">
+                            @foreach ($questions as $index => $value)
+                                <div class="required_inp">
+                                    <label>
+                                        <h4>{{ __('messages.add_question') }}</h4>
+                                    </label>
+                                    <input class="form-control form-control" required
+                                        placeholder="{{ __('messages.enter') }} {{ __('messages.question') }}"
+                                        name="questions[{{ $index }}][question]" type="text" value="{{ $value->question }}">
+                                    <input type="hidden" name="questions[{{ $index }}][id]" value="{{ $value->id }}">
+                                    <input type="button" class="inputRemove btn btn-primary"
+                                        style="height:40px; width: fit-content;" value="{{ __('messages.remove') }}" />
+                                </div>
+                                <br>
+                            @endforeach
+                        </div>
+                        @endif
+                
+                        <a href="javascript:void(0);" id="addmore" class="add_input border border-primary">
+                            {{ __('messages.add') }} {{ __('messages.question') }}
+                        </a>
+                    </div>
+                    <div class="card-footer">
+                        <input type="submit" class="btn btn-primary mr-2" value="{{ __('messages.submit') }}" />
+                    </div>
                 </form>
+                
             </div>
 
         </div>
@@ -304,17 +348,38 @@
 
     $(document).ready(function() {
 
-        var questionNo = 1;
-        $("#addmore").click(function() {
-            questionNo++;
-            $("#req_input").append(
-                '<div class="required_inp"><label><h4>{{ __('messages.add_question') }}</h4></label><input class="form-control form-control" required placeholder=" {{ __('messages.enter') }} {{ __('messages.question') }}" name="question[]" type="text">' +
-                '<input type="button" class="inputRemove btn btn-primary" style="height:40px; width: fit-content;" value="{{ __('messages.remove') }}"/></div>'
-            );
-        });
-        $('body').on('click', '.inputRemove', function() {
-            $(this).parent('div.required_inp').remove()
-        });
+        var questionNo = {{ json_decode(count($questions) - 1 ) }};
+        // $("#addmore").click(function() {
+        // $(document).on('click','#addmore',function(){
+        //     questionNo++;
+        //     $("#req_input").append(
+        //         '<div class="required_inp"><label><h4>{{ __('messages.add_question') }}</h4></label><input class="form-control form-control" required placeholder=" {{ __('messages.enter') }} {{ __('messages.question') }}" name="question[]" type="text">' +
+        //         '<input type="button" class="inputRemove btn btn-primary" style="height:40px; width: fit-content;" value="{{ __('messages.remove') }}"/></div>'
+        //     );
+        // });
+        // $('body').on('click', '.inputRemove', function() {
+        //     $(this).parent('div.required_inp').remove()
+        // });
+
+        $(document).on('click', '#addmore', function () {
+    questionNo++;
+    $("#req_input").append(
+        `<div class="required_inp">
+            <label>
+                <h4>{{ __('messages.add_question') }}</h4>
+            </label>
+            <input class="form-control form-control" required placeholder="{{ __('messages.enter') }} {{ __('messages.question') }}"
+                name="questions[${questionNo}][question]" type="text">
+            <input type="hidden" name="questions[${questionNo}][id]" value="">
+            <input type="button" class="inputRemove btn btn-primary" style="height:40px; width: fit-content;"
+                value="{{ __('messages.remove') }}" />
+        </div>`
+    );
+});
+
+$('body').on('click', '.inputRemove', function () {
+    $(this).parent('div.required_inp').remove()
+});
         var table = $('#inspections_datatable').DataTable({
             paging: true,
             responsive: false,
