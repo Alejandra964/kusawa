@@ -127,8 +127,8 @@
                         </li>
                     @else
                         <li class="page-item">
-                            <a class="page-link" href="{{ $forklift->previousPageUrl() . "&from=$from&to=$to" }}" rel="prev"
-                                aria-label="@lang('pagination.previous')">&lsaquo;</a>
+                            <a class="page-link" href="{{ $forklift->previousPageUrl() . "&from=$from&to=$to" }}"
+                                rel="prev" aria-label="@lang('pagination.previous')">&lsaquo;</a>
                         </li>
                     @endif
 
@@ -146,8 +146,8 @@
                     {{-- Next Page Link --}}
                     @if ($forklift->hasMorePages())
                         <li class="page-item">
-                            <a class="page-link" href="{{ $forklift->nextPageUrl() . "&from=$from&to=$to" }}" rel="next"
-                                aria-label="@lang('pagination.next')">&rsaquo;</a>
+                            <a class="page-link" href="{{ $forklift->nextPageUrl() . "&from=$from&to=$to" }}"
+                                rel="next" aria-label="@lang('pagination.next')">&rsaquo;</a>
                         </li>
                     @else
                         <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.next')">
@@ -179,22 +179,24 @@
             <div class="col-md-4">
             </div>
             <div class="col-md-8">
-                    <form action="{{ url('admin/operational/control') }}" method="GET">
+                <form action="{{ url('admin/operational/control') }}" method="GET">
                     <div class="row">
                         @csrf
                         <label class="col-md-1" style="    margin-top: 10px;" for="">From:</label>
-                        <input class="col-md-4 form-control " name="from" type="date" value="{{ $from }}">
+                        <input class="col-md-4 form-control " name="from" type="date"
+                            value="{{ $from }}">
                         {{-- </div> 
                     <div class="row"> --}}
                         <label class="col-md-1" style="    margin-top: 10px;" for="">To:</label>
-                        <input class="col-md-4 form-control" name="to" value="{{ $to }}" type="date">
+                        <input class="col-md-4 form-control" name="to" value="{{ $to }}"
+                            type="date">
                         <div class="col-md-1">
                             <button type="submit" class="btn btn-sm btn-primary">Search</button>
                         </div>
 
                     </div>
                 </form>
-                </div>
+            </div>
         </div>
         {{-- <div class="container-fluid"> --}}
         <div class="row" id="table-responsive">
@@ -244,10 +246,10 @@
                                 <tbody>
                                     <tr>
                                         <td colspan="5" width="40%" class="text-center" id="date_report">
-                                        @if($from != date('Y-m-d'))
-                                        {{ $from . " - " . $to }}
-                                        @else
-                                            {{ date('Y-m-d') }}
+                                            @if ($from != date('Y-m-d'))
+                                                {{ $from . ' - ' . $to }}
+                                            @else
+                                                {{ date('Y-m-d') }}
                                             @endif
                                         </td>
                                     </tr>
@@ -1388,7 +1390,7 @@
 <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 
-@php($today=date('Y-m-d',strtotime('now')))
+@php($today = date('Y-m-d', strtotime('now')))
 <script>
     var current_device,
         animatedMarker,
@@ -1400,9 +1402,9 @@
         speed_address_time_course = [],
         myTimeout;
 
-        var today_navigate = {!! json_encode($today) !!}
-        var from_navigate = {!! json_encode($from) !!}
-        var to_navigate = {!! json_encode($to) !!}
+    var today_navigate = {!! json_encode($today) !!}
+    var from_navigate = {!! json_encode($from) !!}
+    var to_navigate = {!! json_encode($to) !!}
 
     var leaflet = L.map('map', {
         center: [45.521743896993634, -74.18518066406251],
@@ -1629,7 +1631,7 @@
 
         ajaxCall(starting_date, ending_date)
         // Set the date range in the time cell
-        $('td[colspan="4"]').text(date_range);
+        $('td[colspan="5"]').text(date_range);
     });
 
     $("#date_navigate").on('click', function() {
@@ -1638,7 +1640,7 @@
     });
 
     function ajaxCall(from, to) {
-        // Send the AJAX request
+
         var alarms = []
         var activities = []
         $.ajax({
@@ -1679,7 +1681,18 @@
                     var formattedDate = (alarms[i].eventTime.slice(' ')[0])
                         .trim();
 
-                    addTableRow([alarms[i].eventTime, alarms[i].attributes.alarm])
+                    let type = ''
+                    if (alarms[i].attributes.alarm == "hardBraking") {
+                        type = "{{ __('messages.hardBraking') }}"
+                    } else if (alarms[i].attributes.alarm == "hardAcceleration") {
+                        type = "{{ __('messages.hardAcceleration') }}"
+                    } else if (alarms[i].attributes.alarm == "hardCornering") {
+                        type = "{{ __('messages.hardCornering') }}"
+                    }else{
+                        type = alarms[i].attributes.alarm
+                    }
+                    addTableRow([alarms[i].eventTime, type])
+
                 }
             }
         });
@@ -1699,8 +1712,22 @@
                     var formattedDate = (activities[i].eventTime.slice(' ')[0])
                         .trim();
 
+                    let type = ''
+                    if (activities[i].type == "ignitionOn") {
+                        type = "{{ __('messages.ignitionOn') }}"
+                    } else if (activities[i].type == "ignitionOff") {
+                        type = "{{ __('messages.ignitionOff') }}"
+                    } else if (activities[i].type == "geofenceEnter") {
+                        type = "{{ __('messages.geofenceEnter') }}"
+                    } else if (activities[i].type == "geofenceExit") {
+                        type = "{{ __('messages.geofenceExit') }}"
+                    } else if (activities[i].type == "driverChanged") {
+                        type = "{{ __('messages.driverChanged') }}"
+                    }else{
+                        type = activities[i].type
+                    }
+                    addTableRow([activities[i].eventTime, type])
 
-                    addTableRow([activities[i].eventTime, activities[i].type])
                 }
             }
         });
@@ -1720,7 +1747,7 @@
     }
 
 
-    
+
     setInterval(() => {
         let device = $("#tc_device_id").val()
         if (device != 0) {
@@ -1824,7 +1851,7 @@
         }
         if (data.forklift.device != null) {
             $("#tc_device_id").val(data.forklift.device.tc_device_id)
-        }else {
+        } else {
             $("#tc_device_id").val(0)
         }
         if (data.forklift.warehouse != null) {
@@ -1837,20 +1864,20 @@
         $("#fork_id").html(data.forklift.reg_no)
         $("#fork_brand").html(data.forklift.make)
         $("#fork_model").html(data.forklift.model)
-         if(data.forklift.electric == 0){
+        if (data.forklift.electric == 0) {
             $("#fork_type").html("{{ __('messages.internal_combustion') }}")
-        }else if(data.forklift.electric == 1){
+        } else if (data.forklift.electric == 1) {
             $("#fork_type").html("{{ __('messages.electric') }}")
-        }else if(data.forklift.electric == 2){
+        } else if (data.forklift.electric == 2) {
             $("#fork_type").html("{{ __('messages.diesel') }}")
-        }else if(data.forklift.electric == 3){
+        } else if (data.forklift.electric == 3) {
             $("#fork_type").html("{{ __('messages.CNG') }}")
         }
         $("#fork_last_time").html(last_time)
         $("#fork_alarms").html(braking + accelerations);
-        if(today_navigate != from_navigate){
+        if (today_navigate != from_navigate) {
             $(".info-table-header:last").trigger("click");
-        }else{
+        } else {
             $(".info-table-header:first").trigger("click");
         }
     });

@@ -1577,7 +1577,7 @@
 
         ajaxCall(starting_date, ending_date)
         // Set the date range in the time cell
-        $('td[colspan="4"]').text(date_range);
+        $('td[colspan="5"]').text(date_range);
     });
 
     $("#date_navigate").on('click', function() {
@@ -1627,8 +1627,17 @@
                     var formattedDate = (alarms[i].eventTime.slice(' ')[0])
                         .trim();
 
-                    addTableRow([alarms[i].eventTime, alarms[i].attributes.alarm])
-                }
+                        let type = ''
+                    if (alarms[i].attributes.alarm == "hardBraking") {
+                        type = "{{ __('messages.hardBraking') }}"
+                    } else if (alarms[i].attributes.alarm == "hardAcceleration") {
+                        type = "{{ __('messages.hardAcceleration') }}"
+                    } else if (alarms[i].attributes.alarm == "hardCornering") {
+                        type = "{{ __('messages.hardCornering') }}"
+                    }else{
+                        type = alarms[i].attributes.alarm
+                    }
+                    addTableRow([alarms[i].eventTime, type])                }
             }
 
 
@@ -1649,8 +1658,21 @@
                     var formattedDate = (activities[i].eventTime.slice(' ')[0])
                         .trim();
 
-                    addTableRow([activities[i].eventTime, activities[i].type])
-                }
+                        let type = ''
+                    if (activities[i].type == "ignitionOn") {
+                        type = "{{ __('messages.ignitionOn') }}"
+                    } else if (activities[i].type == "ignitionOff") {
+                        type = "{{ __('messages.ignitionOff') }}"
+                    } else if (activities[i].type == "geofenceEnter") {
+                        type = "{{ __('messages.geofenceEnter') }}"
+                    } else if (activities[i].type == "geofenceExit") {
+                        type = "{{ __('messages.geofenceExit') }}"
+                    } else if (activities[i].type == "driverChanged") {
+                        type = "{{ __('messages.driverChanged') }}"
+                    }else{
+                        type = activities[i].type
+                    }
+                    addTableRow([activities[i].eventTime, type])                }
             }
 
 
