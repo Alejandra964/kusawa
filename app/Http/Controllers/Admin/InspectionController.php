@@ -29,7 +29,7 @@ class InspectionController extends Controller
     public function index(Request $request)
     {
         if ($request->ajax()) {
-            $users = ForkliftInspection::with('forklift', 'operator')->orderBy('created_at','desc')->get();
+            $users = ForkliftInspection::where('custom', 1)->where('rotuine', 1)->with('forklift', 'operator')->orderBy('created_at','desc')->get();
             return DataTables::of($users)->make(true);
         }
         return view('admin/inspections');
@@ -38,13 +38,14 @@ class InspectionController extends Controller
     public function details($id)
     {
         $detail = ForkliftInspection::where('id', $id)->with('forklift', 'operator')->first();
-        return view('admin/inspection_detail', compact('detail'));
+        $questions = CustomInspectionQuestions::where('inspection_id', $id)->get();
+        return view('admin/inspection_detail', compact('detail','questions'));
     }
 
     public function customInspections(Request $request)
     {
         if ($request->ajax()) {
-            $users = ForkliftInspection::where('custom', 1)->with('forklift', 'operator')->orderBy('created_at','desc')->get();
+            $users = ForkliftInspection::where('custom', 1)->where('rotuine', 0)->with('forklift', 'operator')->orderBy('created_at','desc')->get();
             return DataTables::of($users)->make(true);
         }
         $operatorIds = Forklift::pluck('operator_id');
@@ -76,6 +77,7 @@ class InspectionController extends Controller
             $forkliftInspection->operator_id = $operator;
             $forkliftInspection->forklift_id = $forklift->id;
             $forkliftInspection->custom = 1;
+            $forkliftInspection->rotuine = 0;
             $forkliftInspection->submitted = 0;
             $forkliftInspection->save();
             $id = $forkliftInspection->id;
