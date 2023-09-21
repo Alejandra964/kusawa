@@ -464,15 +464,13 @@ class ReportsController extends Controller
                             $response[$key]->utilization = $utilization * 100 / $value->forklift->shift->hours;
                         }
 
-                        $response[$key]->drivingProductivity = 0;
-                        $response[$key]->movingTime = 0;
                         foreach ($movingTime as $moving) {
                             if ($moving['deviceId'] = $value->position->deviceId && $utilizationSeconds != 0) {
                                 // if ($value->forklift->shift == null) {
-                                    $response[$key]->drivingProductivity = ($moving['movingTime'] / 3600 ) * 100 / 24;
-                                    $response[$key]->movingTime = number_format($moving['movingTime'] / 3600,1) ;
+                                $response[$key]->drivingProductivity = ($moving['movingTime'] / 3600) * 100 / 24;
+                                $response[$key]->movingTime = number_format($moving['movingTime'] / 3600, 1);
                                 // } else {
-                                    // $response[$key]->drivingProductivity = ($moving['movingTime'] / 3600 ) * 100 / $value->forklift->shift->hours;
+                                // $response[$key]->drivingProductivity = ($moving['movingTime'] / 3600 ) * 100 / $value->forklift->shift->hours;
                                 // }
                             }
                         }

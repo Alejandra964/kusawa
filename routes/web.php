@@ -281,6 +281,7 @@ Route::group(['middleware' => ['userauth']], function () {
   Route::post('/create/custom/inspection/questions', [UserInspectionController::class, 'storeCustomQuestions']);
   Route::get('custom/inspection/details/{id}', [UserInspectionController::class, 'customInspectionDetails']);
   Route::get('/checklist/disable/{forklift}', [UserInspectionController::class, 'disableChecklist']);
+  Route::post('/update/inspection/questions', [UserInspectionController::class, 'inspectionQuestions']);
 
   //Reports
 

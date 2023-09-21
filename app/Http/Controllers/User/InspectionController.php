@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\ForkliftInspection;
 use App\Models\CustomInspectionQuestions;
 use App\Models\Forklift;
+use App\Models\InspectionQuestion;
 use Illuminate\Http\Request;
 use Yajra\DataTables\DataTables;
 use Illuminate\Support\Facades\Auth;
@@ -31,23 +32,27 @@ class InspectionController extends Controller
         if ($request->ajax()) {
             $forklift_ids = Forklift::where('company_id',Auth::user()->company_id)->pluck('id');
             // dd($forklift_ids);
-            $users = ForkliftInspection::whereIn('forklift_id',$forklift_ids)->with('forklift', 'operator')->orderBy('created_at','desc')->get();
+            $users = ForkliftInspection::whereIn('forklift_id',$forklift_ids)->where('custom', 1)->where('rotuine', 1)->with('forklift', 'operator')->orderBy('created_at','desc')->get();
             return DataTables::of($users)->make(true);
         }
-        return view('user/inspections');
+        $questions = InspectionQuestion::where('company_id',Auth::user()->company_id)->get();
+        // dd($questions);
+        return view('user/inspections',compact('questions'));
     }
 
     public function details($id)
     {
         $detail = ForkliftInspection::where('id', $id)->with('forklift', 'operator')->first();
-        return view('user/inspection_detail', compact('detail'));
+        $questions = CustomInspectionQuestions::where('inspection_id', $id)->get();
+        // dd($questions);
+        return view('user/inspection_detail', compact('detail','questions'));
     }
 
     public function customInspections(Request $request)
     {
         if ($request->ajax()) {
             $forklift_ids = Forklift::where('company_id',Auth::user()->company_id)->pluck('id');
-            $users = ForkliftInspection::whereIn('forklift_id',$forklift_ids)->where('custom', 1)->with('forklift', 'operator')->orderBy('created_at','desc')->get();
+            $users = ForkliftInspection::whereIn('forklift_id',$forklift_ids)->where('custom', 1)->where('rotuine', 0)->with('forklift', 'operator')->orderBy('created_at','desc')->get();
             return DataTables::of($users)->make(true);
         }
         $operatorIds = Forklift::where('company_id',Auth::user()->company_id)->pluck('operator_id');
@@ -84,6 +89,7 @@ class InspectionController extends Controller
             $forkliftInspection->operator_id = $operator;
             $forkliftInspection->forklift_id = $forklift->id;
             $forkliftInspection->custom = 1;
+            $forkliftInspection->rotuine = 0;
             $forkliftInspection->submitted = 0;
             $forkliftInspection->save();
             $id = $forkliftInspection->id;
@@ -154,5 +160,27 @@ class InspectionController extends Controller
         }
 
         $responseData = json_decode($response, true);
+    }
+
+    public function inspectionQuestions(Request $request){
+        // dd($request->all());
+        // $delete = InspectionQuestion::where('company_id',Auth::user()->company_id)->delete();
+        // dd($delete);
+        $ids = [];
+        if(count($request->questions) > 0)
+        foreach($request->questions as $value){
+            if($value['id'] != null){
+                $question = InspectionQuestion::find($value['id']);
+            }else{
+                $question = new InspectionQuestion();
+            }
+            $question->question = $value['question'];
+            $question->company_id = Auth::user()->company_id;
+            $question->save();
+            array_push($ids,$question->id);
+        }
+        InspectionQuestion::whereNotIn('id',$ids)->delete();
+        // dd($ids);
+        return redirect('inspections')->with('success','Questions udpated successfully');
     }
 }
