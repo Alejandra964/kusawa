@@ -450,6 +450,7 @@ class ReportsController extends Controller
             $response[$key]->drivingProductivity = 0;
             $response[$key]->movingTime = 0;
             $response[$key]->utilization = 0;
+
             foreach ($summary as $util) {
 
                 if ($value->position != null) {

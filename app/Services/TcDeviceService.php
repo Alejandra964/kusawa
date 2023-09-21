@@ -135,15 +135,18 @@ class TcDeviceService
     {
         $this->adminLogin();
         $sessionId = Session('cookie');
-        $from = date('Y-m-d\TH:i', strtotime(($fromTime)));
-        $to = date('Y-m-d\TH:i', strtotime(($toTime)));
+        $from = date('Y-m-d\TH:i', strtotime(($fromTime) . " +4 hours"));
+        $to = date('Y-m-d\TH:i', strtotime(($toTime) . " +4 hours"));
         $from = $from . ":00Z";
         $to = $to . ":00Z";
         $latlongs = array();
         $routes = $id . '&from=' . $from . '&to=' . $to;
         $routes = self::curl('/api/reports/route?' . $routes, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
         $routes = json_decode($routes->response);
-        // print_r($routes);
+        // dd($routes);
+        if( $routes == null){
+            return [];
+        }
         foreach ($routes as $i => $value) {
 
             $dateTime = new DateTime($value->deviceTime);
