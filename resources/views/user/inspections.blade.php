@@ -179,7 +179,7 @@
                     </div>
                     <div class="card-toolbar">
                         <!--begin::Button-->
-
+{{-- 
                         <button id="addUser" data-toggle="modal" data-target="#questionsModal"
                             class="btn font-weight-bolder text-white" style="background: #6b869b">
                             <span class="svg-icon svg-icon-md">
@@ -197,7 +197,7 @@
                                 </svg>
                                 <!--end::Svg Icon-->
                             </span> {{ __('messages.question') }}
-                        </button>
+                        </button> --}}
 
                         <!--end::Button-->
                     </div>
