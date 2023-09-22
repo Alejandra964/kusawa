@@ -126,8 +126,8 @@ class AuthenticationController extends Controller
             $data->reg_date = $forklift->reg_date;
             $data->reg_no = $forklift->reg_no;
             $data->serie = $forklift->serie;
-            $data->warehouse = $forklift->warehouse->name;
-            $data->company = $forklift->company->name;
+            $data->warehouse = $forklift->warehouse !=- null ? $forklift->warehouse->name : '-';
+            $data->company = $forklift->company != null ? $forklift->company->name : '-';
             return $this->apiJsonResponse(200, "Success", $data, "");
         } catch (\Throwable $e) {
             return $this->apiJsonResponse(400, "Something went wrong", '', $e->getMessage());
