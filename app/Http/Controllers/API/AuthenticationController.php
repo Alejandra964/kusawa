@@ -75,7 +75,7 @@ class AuthenticationController extends Controller
                 }else{
                     $data->forklift_id = $forklift->id;
                 }
-                $inspection = ForkliftInspection::where('operator_id',$driver->id)->where('forklift_id',$data->forklift_id)->first();
+                $inspection = ForkliftInspection::where('operator_id',$driver->id)->where('forklift_id',$data->forklift_id)->whereDate('created_at',now()->format('Y-m-d'))->first();
                 if($inspection == null){
                     $data->inspection = 0;
                 }else{
