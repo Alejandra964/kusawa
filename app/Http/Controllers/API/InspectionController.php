@@ -124,9 +124,9 @@ class InspectionController extends Controller
             // $question = CustomInspectionQuestions::find($item['id']);
             $question =  new CustomInspectionQuestions();
             $question->inspection_id = $forkliftInspection->id;
-            $question->question = $item[0];
-            $question->remark = $item[1];
-            $question->condition = $item[2];
+            $question->question = $item['question'];
+            $question->remark = $item['remark'];
+            $question->condition = $item['condition'];
             $question->save();
         }
         // $inspection = ForkliftInspection::find($question->inspection_id);
