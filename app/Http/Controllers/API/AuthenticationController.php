@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Config;
 use App\Helpers\Curl;
 use App\Models\Forklift;
+use App\Models\ForkliftInspection;
 use Illuminate\Support\Facades\URL;
 use PHPUnit\Framework\Constraint\Operator;
 use stdClass;
@@ -73,6 +74,12 @@ class AuthenticationController extends Controller
                     $data->forklift_id = 0;
                 }else{
                     $data->forklift_id = $forklift->id;
+                }
+                $inspection = ForkliftInspection::where('operator_id',$driver->id)->where('forklift_id',$data->forklift_id)->first();
+                if($inspection == null){
+                    $data->inspection = 0;
+                }else{
+                    $data->inspection = 1;
                 }
                 return $this->apiJsonResponse(200, "Login Success", $data, "");
             } else {
