@@ -275,24 +275,25 @@
                 var all_cases = 0;
                 var remaining_cases = 0;
                 var remaining_total = 0;
-                for (let i = 0; i < data.details.length; i++) {
-                    all_cases += data.details[i].cases
+                for (let i = 0; i < data.observations.length; i++) {
+                    all_cases += data.observations[i].length
                     if (i < 3) {
                         html += '<tr>'
-                        html += '<td>{{ __('messages.observations') }} &nbsp;' + (i + 1) + '</td>'
-                        html += '<td>' + data.details[i].cases + '</td>'
-                        html += '<td>' + ((data.details[i].cases / data.details[i].total_cases) * 100)
+                        html += '<td>' + data.observations[i].question +  '</td>'
+                        html += '<td>' + data.observations[i].condition + '</td>'
+                        html += '<td>' + ((1 / data.observations.length) * 100)
                             .toFixed(0) + '%</td>'
                         html += '</tr>'
                     } else {
-                        remaining_cases += data.details[i].cases
-                        remaining_total += data.details[i].total_cases
+                        remaining_cases += data.observations.length -3
+                        remaining_total += data.observations.length -3
+                        break;
                     }
                 }
                 html += '<tr>'
                 html += '<td>{{ __('messages.other') }}</td>'
                 html += '<td>' + remaining_cases + '</td>'
-                html += '<td>' + ((remaining_cases / remaining_total) * 100).toFixed(0) + '%</td>'
+                html += '<td>' + (remaining_total != 0 ? ((remaining_cases / remaining_total) * 100).toFixed(0) : 0) + '%</td>'
                 html += '</tr>'
 
                 html += '<tr>'
@@ -328,65 +329,65 @@
                         var observation = data.observations[i];
 
                         // Iterate over the columns and check for "Bad" value
-                        for (var column in columnCounts) {
-                            if (observation[column] === 'Bad') {
-                                columnCounts[column]++;
-                            }
-                        }
+                        // for (var column in columnCounts) {
+                        //     if (observation[column] === 'Bad') {
+                        //         columnCounts[column]++;
+                        //     }
+                        // }
                     }
 
                     // Display the counts for each column
                     let html = ''
-                    let label, sum_cases = 0;
-                    for (var column in columnCounts) {
-                        if (column == 'radiator_level')
-                            label = "{{ __('messages.radiator_level') }}";
-                        if (column == 'engine_oil')
-                            label = "{{ __('messages.engine_oil') }}";
-                        if (column == 'hydraulic_oil')
-                            label = "{{ __('messages.hydraulic_oil') }}";
-                        if (column == 'brake_fluid')
-                            label = "{{ __('messages.brake_fluid') }}";
-                        if (column == 'battery_electrolyte')
-                            label = "{{ __('messages.battery_electrolyte') }}";
-                        if (column == 'fuel')
-                            label = "{{ __('messages.fuel') }}";
-                        if (column == 'leaks')
-                            label = "{{ __('messages.leaks') }}";
-                        if (column == 'mast_chains')
-                            label = "{{ __('messages.mast_chains') }}";
-                        if (column == 'hydraulic_drive')
-                            label = "{{ __('messages.hydraulic_drive') }}";
-                        if (column == 'hydraulic_hoses')
-                            label = "{{ __('messages.hydraulic_hoses') }}";
-                        if (column == 'mirrors')
-                            label = "{{ __('messages.mirrors') }}";
-                        if (column == 'pedals')
-                            label = "{{ __('messages.pedals') }}";
-                        if (column == 'tires')
-                            label = "{{ __('messages.tires') }}";
-                        if (column == 'forks')
-                            label = "{{ __('messages.forks') }}";
-                        if (column == 'retro_horn')
-                            label = "{{ __('messages.retro_horns') }}";
-                        if (column == 'flasher_beacon')
-                            label = "{{ __('messages.flasher_beacon') }}";
+                    // let label, sum_cases = 0;
+                    // for (var column in columnCounts) {
+                    //     if (column == 'radiator_level')
+                    //         label = "{{ __('messages.radiator_level') }}";
+                    //     if (column == 'engine_oil')
+                    //         label = "{{ __('messages.engine_oil') }}";
+                    //     if (column == 'hydraulic_oil')
+                    //         label = "{{ __('messages.hydraulic_oil') }}";
+                    //     if (column == 'brake_fluid')
+                    //         label = "{{ __('messages.brake_fluid') }}";
+                    //     if (column == 'battery_electrolyte')
+                    //         label = "{{ __('messages.battery_electrolyte') }}";
+                    //     if (column == 'fuel')
+                    //         label = "{{ __('messages.fuel') }}";
+                    //     if (column == 'leaks')
+                    //         label = "{{ __('messages.leaks') }}";
+                    //     if (column == 'mast_chains')
+                    //         label = "{{ __('messages.mast_chains') }}";
+                    //     if (column == 'hydraulic_drive')
+                    //         label = "{{ __('messages.hydraulic_drive') }}";
+                    //     if (column == 'hydraulic_hoses')
+                    //         label = "{{ __('messages.hydraulic_hoses') }}";
+                    //     if (column == 'mirrors')
+                    //         label = "{{ __('messages.mirrors') }}";
+                    //     if (column == 'pedals')
+                    //         label = "{{ __('messages.pedals') }}";
+                    //     if (column == 'tires')
+                    //         label = "{{ __('messages.tires') }}";
+                    //     if (column == 'forks')
+                    //         label = "{{ __('messages.forks') }}";
+                    //     if (column == 'retro_horn')
+                    //         label = "{{ __('messages.retro_horns') }}";
+                    //     if (column == 'flasher_beacon')
+                    //         label = "{{ __('messages.flasher_beacon') }}";
 
                         html += '<tr>'
-                        html += '<th>' + label + '</th>'
-                        html += '<td>' + columnCounts[column] + '</td>'
-                        html += '<td>' + ((columnCounts[column] / data.details.length) * 100)
+                        html += '<th>' + observation.question + '</th>'
+                        html += '<td>' + observation.condition + '</td>'
+                        html += '<td>' + ((1 / data.details.length) * 100)
                             .toFixed(0) +
                             '%</td>'
                         html += '</tr>'
 
-                        sum_cases += columnCounts[column]
-                        // console.log(column + " Count:", columnCounts[column]);
-                    }
+                    //     sum_cases += columnCounts[column]
+                    //     // console.log(column + " Count:", columnCounts[column]);
+                    // }
 
                     html += '<tr>'
                     html += '<th>TOTAL</th>'
-                    html += '<th>' + sum_cases + '</th>'
+                    html += '<th>' + data.details.length + '</th>'
                     html += '<th>100%</th>'
                     html += '</tr>'
 
@@ -424,38 +425,38 @@
 
 
                 for (let property in data) {
-                    if (property == 'radiator_level')
-                        labels.push("{{ __('messages.radiator_level') }}");
-                    if (property == 'engine_oil')
-                        labels.push("{{ __('messages.engine_oil') }}");
-                    if (property == 'hydraulic_oil')
-                        labels.push("{{ __('messages.hydraulic_oil') }}");
-                    if (property == 'brake_fluid')
-                        labels.push("{{ __('messages.brake_fluid') }}");
-                    if (property == 'battery_electrolyte')
-                        labels.push("{{ __('messages.battery_electrolyte') }}");
-                    if (property == 'fuel')
-                        labels.push("{{ __('messages.fuel') }}");
-                    if (property == 'leaks')
-                        labels.push("{{ __('messages.leaks') }}");
-                    if (property == 'mast_chains')
-                        labels.push("{{ __('messages.mast_chains') }}");
-                    if (property == 'hydraulic_drive')
-                        labels.push("{{ __('messages.hydraulic_drive') }}");
-                    if (property == 'hydraulic_hoses')
-                        labels.push("{{ __('messages.hydraulic_hoses') }}");
-                    if (property == 'mirrors')
-                        labels.push("{{ __('messages.mirrors') }}");
-                    if (property == 'pedals')
-                        labels.push("{{ __('messages.pedals') }}");
-                    if (property == 'tires')
-                        labels.push("{{ __('messages.tires') }}");
-                    if (property == 'forks')
-                        labels.push("{{ __('messages.forks') }}");
-                    if (property == 'retro_horn')
-                        labels.push("{{ __('messages.retro_horns') }}");
-                    if (property == 'flasher_beacon')
-                        labels.push("{{ __('messages.flasher_beacon') }}");
+                    // if (property == 'radiator_level')
+                    //     labels.push("{{ __('messages.radiator_level') }}");
+                    // if (property == 'engine_oil')
+                    //     labels.push("{{ __('messages.engine_oil') }}");
+                    // if (property == 'hydraulic_oil')
+                    //     labels.push("{{ __('messages.hydraulic_oil') }}");
+                    // if (property == 'brake_fluid')
+                    //     labels.push("{{ __('messages.brake_fluid') }}");
+                    // if (property == 'battery_electrolyte')
+                    //     labels.push("{{ __('messages.battery_electrolyte') }}");
+                    // if (property == 'fuel')
+                    //     labels.push("{{ __('messages.fuel') }}");
+                    // if (property == 'leaks')
+                    //     labels.push("{{ __('messages.leaks') }}");
+                    // if (property == 'mast_chains')
+                    //     labels.push("{{ __('messages.mast_chains') }}");
+                    // if (property == 'hydraulic_drive')
+                    //     labels.push("{{ __('messages.hydraulic_drive') }}");
+                    // if (property == 'hydraulic_hoses')
+                    //     labels.push("{{ __('messages.hydraulic_hoses') }}");
+                    // if (property == 'mirrors')
+                    //     labels.push("{{ __('messages.mirrors') }}");
+                    // if (property == 'pedals')
+                    //     labels.push("{{ __('messages.pedals') }}");
+                    // if (property == 'tires')
+                    //     labels.push("{{ __('messages.tires') }}");
+                    // if (property == 'forks')
+                    //     labels.push("{{ __('messages.forks') }}");
+                    // if (property == 'retro_horn')
+                    //     labels.push("{{ __('messages.retro_horns') }}");
+                    // if (property == 'flasher_beacon')
+                        labels.push(property);
                     values.push(data[property]);
                 }
 
