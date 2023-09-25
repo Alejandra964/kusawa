@@ -149,63 +149,63 @@ class Forklift extends Model
     public function observed_inspections()
     {
         return $this->hasMany(ForkliftInspection::class, 'forklift_id')
-            ->where(function ($query) {
-                $query->where('radiator_level', 'Bad')
-                    ->orWhere('engine_oil', 'Bad')
-                    ->orWhere('hydraulic_oil', 'Bad')
-                    ->orWhere('brake_fluid', 'Bad')
-                    ->orWhere('battery_electrolyte', 'Bad')
-                    ->orWhere('fuel', 'Bad')
-                    ->orWhere('Leaks', 'Bad')
-                    ->orWhere('mast_chains', 'Bad')
-                    ->orWhere('hydraulic_drive', 'Bad')
-                    ->orWhere('hydraulic_hoses', 'Bad')
-                    ->orWhere('mirrors', 'Bad')
-                    ->orWhere('pedals', 'Bad')
-                    ->orWhere('tires', 'Bad')
-                    ->orWhere('forks', 'Bad')
-                    ->orWhere('retro_horn', 'Bad')
-                    ->orWhere('flasher_beacon', 'Bad');
-            });
-        // ->orWhere(function ($query) {
-        //     $query->where('custom', 1)
-        //         ->whereIn('id', function ($subquery) {
-        //             $subquery->select('inspection_id')
-        //                 ->from('custom_inspection_questions')
-        //                 ->where('condition', 'Bad');
-        //         });
-        // });
+            // ->where(function ($query) {
+            //     $query->where('radiator_level', 'Bad')
+            //         ->orWhere('engine_oil', 'Bad')
+            //         ->orWhere('hydraulic_oil', 'Bad')
+            //         ->orWhere('brake_fluid', 'Bad')
+            //         ->orWhere('battery_electrolyte', 'Bad')
+            //         ->orWhere('fuel', 'Bad')
+            //         ->orWhere('Leaks', 'Bad')
+            //         ->orWhere('mast_chains', 'Bad')
+            //         ->orWhere('hydraulic_drive', 'Bad')
+            //         ->orWhere('hydraulic_hoses', 'Bad')
+            //         ->orWhere('mirrors', 'Bad')
+            //         ->orWhere('pedals', 'Bad')
+            //         ->orWhere('tires', 'Bad')
+            //         ->orWhere('forks', 'Bad')
+            //         ->orWhere('retro_horn', 'Bad')
+            //         ->orWhere('flasher_beacon', 'Bad');
+            // });
+        ->where(function ($query) {
+            $query->where('custom', 1)
+                ->whereIn('id', function ($subquery) {
+                    $subquery->select('inspection_id')
+                        ->from('custom_inspection_questions')
+                        ->where('condition', 'Bad');
+                });
+        });
     }
 
     public function not_observed_inspections()
     {
         return $this->hasMany(ForkliftInspection::class, 'forklift_id')
-            ->where(function ($query) {
-                $query->where('radiator_level', 'Good')
-                    ->where('engine_oil', 'Good')
-                    ->where('hydraulic_oil', 'Good')
-                    ->where('brake_fluid', 'Good')
-                    ->where('battery_electrolyte', 'Good')
-                    ->where('fuel', 'Good')
-                    ->where('Leaks', 'Good')
-                    ->where('mast_chains', 'Good')
-                    ->where('hydraulic_drive', 'Good')
-                    ->where('hydraulic_hoses', 'Good')
-                    ->where('mirrors', 'Good')
-                    ->where('pedals', 'Good')
-                    ->where('tires', 'Good')
-                    ->where('forks', 'Good')
-                    ->where('retro_horn', 'Good')
-                    ->where('flasher_beacon', 'Good');
-            });
-        // ->orWhere(function ($query) {
-        //     $query->where('custom', 1)
-        //         ->whereIn('id', function ($subquery) {
-        //             $subquery->select('inspection_id')
-        //                 ->from('custom_inspection_questions')
-        //                 ->where('condition', 'Good');
-        //         });
-        // });
+            // ->where(function ($query) {
+            //     $query->where('radiator_level', 'Good')
+            //         ->where('engine_oil', 'Good')
+            //         ->where('hydraulic_oil', 'Good')
+            //         ->where('brake_fluid', 'Good')
+            //         ->where('battery_electrolyte', 'Good')
+            //         ->where('fuel', 'Good')
+            //         ->where('Leaks', 'Good')
+            //         ->where('mast_chains', 'Good')
+            //         ->where('hydraulic_drive', 'Good')
+            //         ->where('hydraulic_hoses', 'Good')
+            //         ->where('mirrors', 'Good')
+            //         ->where('pedals', 'Good')
+            //         ->where('tires', 'Good')
+            //         ->where('forks', 'Good')
+            //         ->where('retro_horn', 'Good')
+            //         ->where('flasher_beacon', 'Good');
+            // });
+        ->where(function ($query) {
+            $query->where('custom', 1)
+                ->whereIn('id', function ($subquery) {
+                    $subquery->select('inspection_id')
+                        ->from('custom_inspection_questions')
+                        ->where('condition', 'Good');
+                });
+        });
     }
     public function preventive()
     {

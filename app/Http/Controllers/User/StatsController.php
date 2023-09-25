@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Device;
 use App\Models\Forklift;
 use App\Models\ForkliftInspection;
+use App\Models\InspectionQuestion;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -30,176 +31,119 @@ class StatsController extends Controller
 
     public function countChecklists($from, $to)
     {
-        // $forklift  = Forklift::where('device_id', '!=', null)->withCount('daily_observed', 'daily_no_comments')->get();
-        // dd($from);
 
-        $forklift  = Forklift::where('company_id', Auth::user()->company_id)->pluck('id');
+        $response  = ForkliftInspection::whereIn('forklift_id', function ($query) {
+            $query->select('id')
+                ->from('forklifts')
+                ->where('company_id', Auth::user()->company_id)->pluck('id');
+        })
+            ->whereDate('forklift_inspections.created_at', '>=', $from)
+            ->whereDate('forklift_inspections.created_at', '<=', $to)
 
-        $data['observed']   = ForkliftInspection::whereIn('forklift_id', $forklift)->where(function ($query) use ($from, $to) {
-            $query->whereNull('custom')
-                ->whereDate('forklift_inspections.created_at', '>=', $from)
-                ->whereDate('forklift_inspections.created_at', '<=', $to)
-                ->where(function ($innerQuery) {
-                    $innerQuery->where('radiator_level', 'Bad')
-                        ->orWhere('engine_oil', 'Bad')
-                        ->orWhere('hydraulic_oil', 'Bad')
-                        ->orWhere('brake_fluid', 'Bad')
-                        ->orWhere('battery_electrolyte', 'Bad')
-                        ->orWhere('fuel', 'Bad')
-                        ->orWhere('Leaks', 'Bad')
-                        ->orWhere('mast_chains', 'Bad')
-                        ->orWhere('hydraulic_drive', 'Bad')
-                        ->orWhere('hydraulic_hoses', 'Bad')
-                        ->orWhere('mirrors', 'Bad')
-                        ->orWhere('pedals', 'Bad')
-                        ->orWhere('tires', 'Bad')
-                        ->orWhere('forks', 'Bad')
-                        ->orWhere('retro_horn', 'Bad')
-                        ->orWhere('flasher_beacon', 'Bad');
-                });
-        })->count();
+            ->with('bad')
+            ->get();
 
-        $data['no_comments']   = ForkliftInspection::whereIn('forklift_id', $forklift)->where(function ($query) use ($from, $to) {
-            $query->whereNull('custom')
-                ->whereDate('forklift_inspections.created_at', '>=', $from)
-                ->whereDate('forklift_inspections.created_at', '<=', $to)
-                ->where(function ($innerQuery) {
-                    $innerQuery->where('radiator_level', 'Good')
-                        ->where('engine_oil', 'Good')
-                        ->where('hydraulic_oil', 'Good')
-                        ->where('brake_fluid', 'Good')
-                        ->where('battery_electrolyte', 'Good')
-                        ->where('fuel', 'Good')
-                        ->where('Leaks', 'Good')
-                        ->where('mast_chains', 'Good')
-                        ->where('hydraulic_drive', 'Good')
-                        ->where('hydraulic_hoses', 'Good')
-                        ->where('mirrors', 'Good')
-                        ->where('pedals', 'Good')
-                        ->where('tires', 'Good')
-                        ->where('forks', 'Good')
-                        ->where('retro_horn', 'Good')
-                        ->where('flasher_beacon', 'Good');
-                });
-        })->count();
-        // dd($data['observed']);
-        // $data['observed'] = 0;
-        // $data['no_comments'] = 0;
-        // foreach ($forklift as $value) {
-        //     if ($value->daily_observed_count > 0) {
-        //         $data['observed']++;
-        //     }
-        //     if ($value->daily_no_comments_count > 0) {
-        //         $data['no_comments']++;
-        //     }
-        // }
+        $data['observed'] = 0;
+        $data['no_comments'] = 0;
+
+
+        foreach ($response as $value) {
+            // dd($value->bad);
+            if ($value->bad == null) {
+                $data['no_comments']++;
+            } else {
+                $data['observed']++;
+            }
+        }
         return $data;
     }
 
 
     public function distribution($from, $to)
     {
-        $columns = ['radiator_level', 'engine_oil', 'hydraulic_oil', 'brake_fluid', 'battery_electrolyte', 'fuel', 'Leaks', 'mast_chains', 'hydraulic_drive', 'hydraulic_hoses', 'mirrors', 'pedals', 'tires', 'forks', 'retro_horn', 'flasher_beacon'];
+        // $columns = ['radiator_level', 'engine_oil', 'hydraulic_oil', 'brake_fluid', 'battery_electrolyte', 'fuel', 'Leaks', 'mast_chains', 'hydraulic_drive', 'hydraulic_hoses', 'mirrors', 'pedals', 'tires', 'forks', 'retro_horn', 'flasher_beacon'];
 
         $forklift  = Forklift::where('company_id', Auth::user()->company_id)->pluck('id');
         // dd($forklift);
 
         $data = [];
-        $data['observations']   = ForkliftInspection::whereIn('forklift_id', $forklift)->where(function ($query) use ($from, $to) {
-            $query->whereNull('custom')
-                ->whereDate('forklift_inspections.created_at', '>=', $from)
-                ->whereDate('forklift_inspections.created_at', '<=', $to)
-                ->where(function ($innerQuery) {
-                    $innerQuery->where('radiator_level', 'Bad')
-                        ->orWhere('engine_oil', 'Bad')
-                        ->orWhere('hydraulic_oil', 'Bad')
-                        ->orWhere('brake_fluid', 'Bad')
-                        ->orWhere('battery_electrolyte', 'Bad')
-                        ->orWhere('fuel', 'Bad')
-                        ->orWhere('Leaks', 'Bad')
-                        ->orWhere('mast_chains', 'Bad')
-                        ->orWhere('hydraulic_drive', 'Bad')
-                        ->orWhere('hydraulic_hoses', 'Bad')
-                        ->orWhere('mirrors', 'Bad')
-                        ->orWhere('pedals', 'Bad')
-                        ->orWhere('tires', 'Bad')
-                        ->orWhere('forks', 'Bad')
-                        ->orWhere('retro_horn', 'Bad')
-                        ->orWhere('flasher_beacon', 'Bad');
-                });
-        })->get();
+        $response  = ForkliftInspection::whereIn('forklift_id', function ($query) {
+            $query->select('id')
+                ->from('forklifts')
+                ->where('company_id', Auth::user()->company_id)->pluck('id');
+        })
+            ->whereDate('forklift_inspections.created_at', '>=', $from)
+            ->whereDate('forklift_inspections.created_at', '<=', $to)
+
+            ->with('bad', 'good')
+            ->get();
         $i = 0;
         $data['details'] = [];
-        // foreach ($forklift as $value) {
-        foreach ($data['observations'] as  $val) {
-            $data['details'][$i]['total_cases'] = 0;
-            $data['details'][$i]['cases'] = 0;
-            foreach ($columns as $column) {
-                $data['details'][$i]['total_cases']++;
-                if ($val[$column] == "Bad") {
-                    $data['details'][$i]['cases']++;
-                }
+
+
+        foreach ($response as $value) {
+            if ($value->bad == null) {
+                $bad = 0;
+            } else {
+                $bad = count($value->bad);
             }
-            $i++;
+            if ($value->good == null) {
+                $good = 0;
+            } else {
+                $good = count($value->good);
+            }
+            $data['details'][$i]['total_cases'] = $good + $bad;
+            $data['details'][$i]['cases'] = $bad;
+            $data['observations'] = $value->bad;
         }
+        $data['questions'] = InspectionQuestion::where('company_id', Auth::user()->company_id)->get();
         // }
         return $data;
     }
 
     public function remark($from, $to)
     {
-        $columns = ['radiator_level', 'engine_oil', 'hydraulic_oil', 'brake_fluid', 'battery_electrolyte', 'fuel', 'leaks', 'mast_chains', 'hydraulic_drive', 'hydraulic_hoses', 'mirrors', 'pedals', 'tires', 'forks', 'retro_horn', 'flasher_beacon'];
+        $columns = [];
 
         $data = [];
 
         $forklift  = Forklift::where('company_id', Auth::user()->company_id)->pluck('id');
+       
+        $response  = ForkliftInspection::whereIn('forklift_id', function ($query) {
+            $query->select('id')
+                ->from('forklifts')
+                ->where('company_id', Auth::user()->company_id)->pluck('id');
+        })
+            ->whereDate('forklift_inspections.created_at', '>=', $from)
+            ->whereDate('forklift_inspections.created_at', '<=', $to)
 
+            ->with('bad')
+            ->get();
 
-        $data['observations']   = ForkliftInspection::whereIn('forklift_id', $forklift)->where(function ($query) use ($from, $to) {
-            $query->whereNull('custom')
-                ->whereDate('forklift_inspections.created_at', '>=', $from)
-                ->whereDate('forklift_inspections.created_at', '<=', $to)
-                ->where(function ($innerQuery) {
-                    $innerQuery->where('radiator_level', 'Bad')
-                        ->orWhere('engine_oil', 'Bad')
-                        ->orWhere('hydraulic_oil', 'Bad')
-                        ->orWhere('brake_fluid', 'Bad')
-                        ->orWhere('battery_electrolyte', 'Bad')
-                        ->orWhere('fuel', 'Bad')
-                        ->orWhere('Leaks', 'Bad')
-                        ->orWhere('mast_chains', 'Bad')
-                        ->orWhere('hydraulic_drive', 'Bad')
-                        ->orWhere('hydraulic_hoses', 'Bad')
-                        ->orWhere('mirrors', 'Bad')
-                        ->orWhere('pedals', 'Bad')
-                        ->orWhere('tires', 'Bad')
-                        ->orWhere('forks', 'Bad')
-                        ->orWhere('retro_horn', 'Bad')
-                        ->orWhere('flasher_beacon', 'Bad');
-                });
-        })->get();
-        // dd($forklift);
-        // $data['cases'] = 0;
-        // $data['total_cases'] = 0;
-        // foreach ($forklift as $value) {
-        // dd($data);
-        $response = [];
-        // foreach ($columns as $column) {
-        //     $response[$column] = 0;
-        // }
-        foreach ($data['observations'] as  &$val) {
+        $questions = InspectionQuestion::where('company_id', Auth::user()->company_id)->get();
+        foreach ($questions as $value) {
+            $columns[$value->question] = 0;
+        }
+        
+        foreach ($response as $value) {
+            if ($value->bad == null) {
+                // $bad = 0;
+            } else {
+                // $bad = count($value->bad);
 
-            foreach ($columns as $column) {
-                if (!isset($response[$column])) {
-                    $response[$column] = 0;
-                }
-                if ($val[$column] == "Bad") {
-                    $response[$column]++;
+                foreach ($value->bad as $bad) {
+                    foreach($columns as $colum => $c){
+                        if($colum == $bad->question){
+                            $columns[$colum]++;
+                        }
+                    }
                 }
             }
+          
         }
+
         // }
-        return $response;
+        return $columns;
     }
     public function control()
     {
@@ -303,7 +247,7 @@ class StatsController extends Controller
         foreach ($forklifts as $value) {
             if ($value->device != null) {
                 // $devices .= 'deviceId=' . $value->device->tc_device_id . "&";
-                array_push($devices,$value->device->tc_device_id);
+                array_push($devices, $value->device->tc_device_id);
             }
         }
 
@@ -440,8 +384,8 @@ class StatsController extends Controller
     }
     public function utilization()
     {
-        $data['maintenance'] = Forklift::where('company_id',Auth::user()->company_id)->where('status', 'Maintenance')->count();
-        $data['fit'] = Forklift::where('company_id',Auth::user()->company_id)->where('status', '!=', 'Maintenance')->count();
+        $data['maintenance'] = Forklift::where('company_id', Auth::user()->company_id)->where('status', 'Maintenance')->count();
+        $data['fit'] = Forklift::where('company_id', Auth::user()->company_id)->where('status', '!=', 'Maintenance')->count();
         return $data;
     }
     public function inactivity($from, $to)
@@ -452,7 +396,7 @@ class StatsController extends Controller
         $interval = $interval->format('%a');
 
         // dd($interval);
-        $forklift = Forklift::where('company_id',Auth::user()->company_id)->where('id', '>', 0)->with('device')->get();
+        $forklift = Forklift::where('company_id', Auth::user()->company_id)->where('id', '>', 0)->with('device')->get();
         // $data['maintenance'] = Forklift::where('status','Maintenance')->count();
         // $data['fit'] = Forklift::where('status','!=','Maintenance')->count();
         $device_ids = '';
@@ -470,16 +414,16 @@ class StatsController extends Controller
         // dd($summary);
         $time = 0;
 
-        if($summary != null){
+        if ($summary != null) {
             foreach ($summary as $value) {
                 $time += ($value->engineHours / 3600000);
             }
             // dd($time);
             $data['total'] = ($interval * 8);
             $data['inactive'] = $data['total'] - $time;
-        }else{
+        } else {
             $data['total'] = ($interval * 8);
-            $data['inactive'] = $data['total'] ;
+            $data['inactive'] = $data['total'];
         }
         // dd($data);
         return $data;
@@ -492,7 +436,7 @@ class StatsController extends Controller
         $interval = $interval->format('%a');
 
         // dd($interval);
-        $forklift = Forklift::where('company_id',Auth::user()->company_id)->where('id', '>', 0)->with('device')->get();
+        $forklift = Forklift::where('company_id', Auth::user()->company_id)->where('id', '>', 0)->with('device')->get();
         // $data['maintenance'] = Forklift::where('status','Maintenance')->count();
         // $data['fit'] = Forklift::where('status','!=','Maintenance')->count();
         $device_ids = '';
@@ -510,17 +454,16 @@ class StatsController extends Controller
         // dd($summary);
         $time = 0;
 
-        if($summary != null){
+        if ($summary != null) {
             foreach ($summary as $value) {
                 $time += ($value->engineHours / 3600000);
             }
             // dd($time);
             $data['engineHours'] = $time;
             $data['total'] = ($interval * 8);
-        }else{
+        } else {
             $data['engineHours'] = 0;
             $data['total'] = ($interval * 8);
-
         }
         // dd($data);
         return $data;
@@ -604,7 +547,7 @@ class StatsController extends Controller
         return $results;
     }
 
-    
+
     public function scoring()
     {
         return view('user.stats.scoring');
@@ -757,7 +700,7 @@ class StatsController extends Controller
 
             if ($value->ability_certificate_expiry == null || $value->gas_certificate_expiry == null || now()->format('Y-m-d') > explode(' ', $value->ability_certificate_expiry)[0] || now()->format('Y-m-d') > explode(' ', $value->gas_certificate_expiry)[0]) {
                 $data['expired']++;
-            }else{
+            } else {
                 $data['valid']++;
             }
 
@@ -765,17 +708,17 @@ class StatsController extends Controller
 
             if ($value->ability_certificate_expiry == null || now()->format('Y-m-d') > explode(' ', $value->ability_certificate_expiry)[0]) {
                 $value->ability_certificate_expiry = __("messages.expired");
-            }else{
+            } else {
                 $value->ability_certificate_expiry = __("messages.valid");
             }
-            
-            if($value->gas_certificate_expiry == null || now()->format('Y-m-d') > explode(' ', $value->gas_certificate_expiry)[0]){
+
+            if ($value->gas_certificate_expiry == null || now()->format('Y-m-d') > explode(' ', $value->gas_certificate_expiry)[0]) {
                 $value->gas_certificate_expiry = __("messages.expired");
-            }else{
+            } else {
                 $value->gas_certificate_expiry = __("messages.valid");
             }
 
-         
+
             $data['response'][] = $value;
         }
 
@@ -798,28 +741,28 @@ class StatsController extends Controller
         // dd($response);
         foreach ($operators as &$value) {
 
-            
+
             if ($value->id_expiry == null || $value->license_expiry == null || now()->format('Y-m-d') > explode(' ', $value->id_expiry)[0] || now()->format('Y-m-d') > explode(' ', $value->license_expiry)[0] || $value->training_expiry == null || now()->format('Y-m-d') > explode(' ', $value->training_expiry)[0]) {
                 $data['expired']++;
-            }else{
+            } else {
                 $data['valid']++;
             }
 
             if ($value->id_expiry == null || now()->format('Y-m-d') > explode(' ', $value->id_expiry)[0]) {
                 $value->id_expiry = __("messages.expired");
-            }else{
+            } else {
                 $value->id_expiry = __("messages.valid");
             }
-            
-            if($value->license_expiry == null || now()->format('Y-m-d') > explode(' ', $value->license_expiry)[0]){
+
+            if ($value->license_expiry == null || now()->format('Y-m-d') > explode(' ', $value->license_expiry)[0]) {
                 $value->license_expiry = __("messages.expired");
-            }else{
+            } else {
                 $value->license_expiry = __("messages.valid");
             }
 
-            if($value->training_expiry == null || now()->format('Y-m-d') > explode(' ', $value->training_expiry)[0]){
+            if ($value->training_expiry == null || now()->format('Y-m-d') > explode(' ', $value->training_expiry)[0]) {
                 $value->training_expiry = __("messages.expired");
-            }else{
+            } else {
                 $value->training_expiry = __("messages.valid");
             }
 
@@ -829,5 +772,4 @@ class StatsController extends Controller
 
         return $data;
     }
-
 }

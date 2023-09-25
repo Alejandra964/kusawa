@@ -130,17 +130,27 @@ class TrendsController extends Controller
 
     public function evolution()
     {
-        $columns = ['engine_oil', 'hydraulic_oil', 'brake_fluid', 'battery_electrolyte', 'fuel', 'Leaks', 'mast_chains', 'hydraulic_drive', 'hydraulic_hoses', 'mirrors', 'pedals', 'tires', 'forks', 'retro_horn', 'flasher_beacon'];
-
+        $questions = InspectionQuestion::where('company_id', Auth::user()->company_id)->get();
+        foreach ($questions as $value) {
+            $columns[$value->question] = 0;
+        }
         $countArray = [];
 
         foreach ($columns as $key => $column) {
             $partCount = [];
             for ($i = 0; $i < 6; $i++) {
                 $query = DB::table('forklift_inspections')
-                    ->where($column, 'Bad')
-                    ->whereMonth('created_at', '=', date('m', strtotime("-$i month")))
-                    ->whereYear('created_at', '=', date('Y', strtotime("-$i month")))
+                ->join('forklifts', 'forklifts.id', '=', 'forklift_inspections.forklift_id')
+                // ->where('forklifts.company_id', '=', Auth::user()->company_id)
+                ->join('custom_inspection_questions', 'forklift_inspections.id', '=', 'custom_inspection_questions.inspection_id')
+                
+                ->where(function ($query) use ($key) {
+                    $query->where('custom_inspection_questions.question', $key)
+                        ->where('custom_inspection_questions.condition', 'Bad');
+
+                })
+                    ->whereMonth('forklift_inspections.created_at', '=', date('m', strtotime("-$i month")))
+                    ->whereYear('forklift_inspections.created_at', '=', date('Y', strtotime("-$i month")))
                     ->count();
                 $partCount[] = $query;
             }

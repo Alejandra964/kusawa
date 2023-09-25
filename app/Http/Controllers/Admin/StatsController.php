@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Device;
 use App\Models\Forklift;
 use App\Models\ForkliftInspection;
+use App\Models\InspectionQuestion;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -31,67 +32,25 @@ class StatsController extends Controller
 
     public function countChecklists($from, $to)
     {
-        // $forklift  = Forklift::where('device_id', '!=', null)->withCount('daily_observed', 'daily_no_comments')->get();
-        // dd($from);
+        $response  = ForkliftInspection::where('custom',1)->whereDate('forklift_inspections.created_at', '>=', $from)
+        ->whereDate('forklift_inspections.created_at', '<=', $to)
+       
+        ->with('bad')
+        ->get();
 
-        $data['observed']   = ForkliftInspection::where(function ($query) use ($from, $to) {
-            $query->whereNull('custom')
-                ->whereDate('forklift_inspections.created_at', '>=', $from)
-                ->whereDate('forklift_inspections.created_at', '<=', $to)
-                ->where(function ($innerQuery) {
-                    $innerQuery->where('radiator_level', 'Bad')
-                        ->orWhere('engine_oil', 'Bad')
-                        ->orWhere('hydraulic_oil', 'Bad')
-                        ->orWhere('brake_fluid', 'Bad')
-                        ->orWhere('battery_electrolyte', 'Bad')
-                        ->orWhere('fuel', 'Bad')
-                        ->orWhere('Leaks', 'Bad')
-                        ->orWhere('mast_chains', 'Bad')
-                        ->orWhere('hydraulic_drive', 'Bad')
-                        ->orWhere('hydraulic_hoses', 'Bad')
-                        ->orWhere('mirrors', 'Bad')
-                        ->orWhere('pedals', 'Bad')
-                        ->orWhere('tires', 'Bad')
-                        ->orWhere('forks', 'Bad')
-                        ->orWhere('retro_horn', 'Bad')
-                        ->orWhere('flasher_beacon', 'Bad');
-                });
-        })->count();
+        $data['observed'] = 0;
+        $data['no_comments'] = 0;
 
-        $data['no_comments']   = ForkliftInspection::where(function ($query) use ($from, $to) {
-            $query->whereNull('custom')
-                ->whereDate('forklift_inspections.created_at', '>=', $from)
-                ->whereDate('forklift_inspections.created_at', '<=', $to)
-                ->where(function ($innerQuery) {
-                    $innerQuery->where('radiator_level', 'Good')
-                        ->where('engine_oil', 'Good')
-                        ->where('hydraulic_oil', 'Good')
-                        ->where('brake_fluid', 'Good')
-                        ->where('battery_electrolyte', 'Good')
-                        ->where('fuel', 'Good')
-                        ->where('Leaks', 'Good')
-                        ->where('mast_chains', 'Good')
-                        ->where('hydraulic_drive', 'Good')
-                        ->where('hydraulic_hoses', 'Good')
-                        ->where('mirrors', 'Good')
-                        ->where('pedals', 'Good')
-                        ->where('tires', 'Good')
-                        ->where('forks', 'Good')
-                        ->where('retro_horn', 'Good')
-                        ->where('flasher_beacon', 'Good');
-                });
-        })->count();
-        // dd($data['observed']);
-        // $data['observed'] = 0;
-        // $data['no_comments'] = 0;
-        // foreach ($forklift as $value) {
-        //     if ($value->daily_observed_count > 0) {
-        //         $data['observed']++;
-        //     }
-        //     if ($value->daily_no_comments_count > 0) {
-        //         $data['no_comments']++;
-        //     }
-        // }
+        
+        foreach($response as $value ){
+            // dd($value->bad);
+            if($value->bad == null){
+                $data['no_comments']++;
+            }else{
+                $data['observed']++;
+
+            }
+        }
         return $data;
     }
 
@@ -102,101 +61,86 @@ class StatsController extends Controller
         // $forklift  = Forklift::where('device_id', '!=', null)->with('daily_observed')->get();
         // dd($forklift);
 
+      
         $data = [];
-        $data['observations']   = ForkliftInspection::where(function ($query) use ($from, $to) {
-            $query->whereNull('custom')
-                ->whereDate('forklift_inspections.created_at', '>=', $from)
-                ->whereDate('forklift_inspections.created_at', '<=', $to)
-                ->where(function ($innerQuery) {
-                    $innerQuery->where('radiator_level', 'Bad')
-                        ->orWhere('engine_oil', 'Bad')
-                        ->orWhere('hydraulic_oil', 'Bad')
-                        ->orWhere('brake_fluid', 'Bad')
-                        ->orWhere('battery_electrolyte', 'Bad')
-                        ->orWhere('fuel', 'Bad')
-                        ->orWhere('Leaks', 'Bad')
-                        ->orWhere('mast_chains', 'Bad')
-                        ->orWhere('hydraulic_drive', 'Bad')
-                        ->orWhere('hydraulic_hoses', 'Bad')
-                        ->orWhere('mirrors', 'Bad')
-                        ->orWhere('pedals', 'Bad')
-                        ->orWhere('tires', 'Bad')
-                        ->orWhere('forks', 'Bad')
-                        ->orWhere('retro_horn', 'Bad')
-                        ->orWhere('flasher_beacon', 'Bad');
-                });
-        })->get();
+        $response  = ForkliftInspection::whereIn('forklift_id',function ($query) {
+            $query->select('id')
+                ->from('forklifts')
+                ->where('id', '>',0)->pluck('id');
+        })
+        ->whereDate('forklift_inspections.created_at', '>=', $from)
+        ->whereDate('forklift_inspections.created_at', '<=', $to)
+       
+        ->with('bad','good')
+        ->get();
         $i = 0;
         $data['details'] = [];
+      
 
-        // foreach ($forklift as $value) {
-        foreach ($data['observations'] as  $val) {
-            $data['details'][$i]['total_cases'] = 0;
-            $data['details'][$i]['cases'] = 0;
-            foreach ($columns as $column) {
-                $data['details'][$i]['total_cases']++;
-                if ($val[$column] == "Bad") {
-                    $data['details'][$i]['cases']++;
-                }
+        foreach($response as $value){
+            if($value->bad == null){
+                $bad = 0;
+            }else{
+                $bad = count($value->bad);
             }
-            $i++;
+            if($value->good == null){
+                $good = 0;
+            }else{
+                $good = count($value->good);
+            }
+            $data['details'][$i]['total_cases'] = $good + $bad;
+            $data['details'][$i]['cases'] = $bad;
+            $data['observations'] = $value->bad;
+
+
         }
+        $data['questions'] = InspectionQuestion::where('company_id',Auth::user()->company_id)->get();
         // }
         return $data;
     }
 
     public function remark($from, $to)
     {
-        $columns = ['radiator_level', 'engine_oil', 'hydraulic_oil', 'brake_fluid', 'battery_electrolyte', 'fuel', 'leaks', 'mast_chains', 'hydraulic_drive', 'hydraulic_hoses', 'mirrors', 'pedals', 'tires', 'forks', 'retro_horn', 'flasher_beacon'];
+        $columns = [];
 
-        // $forklift  = Forklift::where('device_id', '!=', null)->with('daily_observed')->get();
         $data = [];
 
-        $data['observations']   = ForkliftInspection::where(function ($query) use ($from, $to) {
-            $query->whereNull('custom')
-                ->whereDate('forklift_inspections.created_at', '>=', $from)
-                ->whereDate('forklift_inspections.created_at', '<=', $to)
-                ->where(function ($innerQuery) {
-                    $innerQuery->where('radiator_level', 'Bad')
-                        ->orWhere('engine_oil', 'Bad')
-                        ->orWhere('hydraulic_oil', 'Bad')
-                        ->orWhere('brake_fluid', 'Bad')
-                        ->orWhere('battery_electrolyte', 'Bad')
-                        ->orWhere('fuel', 'Bad')
-                        ->orWhere('Leaks', 'Bad')
-                        ->orWhere('mast_chains', 'Bad')
-                        ->orWhere('hydraulic_drive', 'Bad')
-                        ->orWhere('hydraulic_hoses', 'Bad')
-                        ->orWhere('mirrors', 'Bad')
-                        ->orWhere('pedals', 'Bad')
-                        ->orWhere('tires', 'Bad')
-                        ->orWhere('forks', 'Bad')
-                        ->orWhere('retro_horn', 'Bad')
-                        ->orWhere('flasher_beacon', 'Bad');
-                });
-        })->get();
-        // dd($forklift);
-        // $data['cases'] = 0;
-        // $data['total_cases'] = 0;
-        // foreach ($forklift as $value) {
-        // dd($data);
-        $response = [];
-        // foreach ($columns as $column) {
-        //     $response[$column] = 0;
-        // }
-        foreach ($data['observations'] as  &$val) {
+       
+        $response  = ForkliftInspection::whereIn('forklift_id', function ($query) {
+            $query->select('id')
+                ->from('forklifts')
+                ->where('id', '>',0)->pluck('id');
+        })
+            ->whereDate('forklift_inspections.created_at', '>=', $from)
+            ->whereDate('forklift_inspections.created_at', '<=', $to)
 
-            foreach ($columns as $column) {
-                if (!isset($response[$column])) {
-                    $response[$column] = 0;
-                }
-                if ($val[$column] == "Bad") {
-                    $response[$column]++;
+            ->with('bad')
+            ->get();
+
+        $questions = InspectionQuestion::where('id','>',0)->get();
+        foreach ($questions as $value) {
+            $columns[$value->question] = 0;
+        }
+        
+        foreach ($response as $value) {
+            if ($value->bad == null) {
+                // $bad = 0;
+            } else {
+                // $bad = count($value->bad);
+
+                foreach ($value->bad as $bad) {
+                    foreach($columns as $colum => $c){
+                        if($colum == $bad->question){
+                            $columns[$colum]++;
+                        }
+                    }
                 }
             }
+          
         }
+
         // }
-        return $response;
+        return $columns;
     }
     public function control()
     {
