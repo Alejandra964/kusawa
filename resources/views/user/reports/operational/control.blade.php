@@ -1499,7 +1499,7 @@
                     $(".track-replay").hide()
                     document.getElementById("plabackControls").style.display = "block"
                     myTimeout = setTimeout(playback(data_response), 2000);
-                    toastr.success('{{ __('messages.no_data_found') }}');
+                    toastr.success('{{ __('messages.data_found') }}');
                     playback(response);
                 }
             },

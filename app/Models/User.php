@@ -54,6 +54,9 @@ class User extends Authenticatable
 
     public function forklift()
     {
+        return Forklift::whereRaw('FIND_IN_SET(?, operator_id) > 0', [$this->id])
+            ->first();
+        // return $this->hasOne(Forklift::class, 'operator_id')->whereRaw('FIND_IN_SET(?, forklifts.operator_id)', [$this->id]);
         return $this->hasOne(Forklift::class, 'operator_id');
     }
 

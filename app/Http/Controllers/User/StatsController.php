@@ -108,7 +108,7 @@ class StatsController extends Controller
         $data = [];
 
         $forklift  = Forklift::where('company_id', Auth::user()->company_id)->pluck('id');
-       
+
         $response  = ForkliftInspection::whereIn('forklift_id', function ($query) {
             $query->select('id')
                 ->from('forklifts')
@@ -124,7 +124,7 @@ class StatsController extends Controller
         foreach ($questions as $value) {
             $columns[$value->question] = 0;
         }
-        
+
         foreach ($response as $value) {
             if ($value->bad == null) {
                 // $bad = 0;
@@ -132,14 +132,13 @@ class StatsController extends Controller
                 // $bad = count($value->bad);
 
                 foreach ($value->bad as $bad) {
-                    foreach($columns as $colum => $c){
-                        if($colum == $bad->question){
+                    foreach ($columns as $colum => $c) {
+                        if ($colum == $bad->question) {
                             $columns[$colum]++;
                         }
                     }
                 }
             }
-          
         }
 
         // }
@@ -382,10 +381,42 @@ class StatsController extends Controller
     {
         return view('user.stats.productivity');
     }
-    public function utilization()
+    public function utilization($from,$to)
     {
-        $data['maintenance'] = Forklift::where('company_id', Auth::user()->company_id)->where('status', 'Maintenance')->count();
-        $data['fit'] = Forklift::where('company_id', Auth::user()->company_id)->where('status', '!=', 'Maintenance')->count();
+        // $data['maintenance'] = Forklift::where('company_id', Auth::user()->company_id)->where('status', 'Maintenance')->count();
+        // $data['fit'] = Forklift::where('company_id', Auth::user()->company_id)->where('status', '!=', 'Maintenance')->count();
+        $forklift = Forklift::where('company_id', Auth::user()->company_id)
+            ->with('device')
+            ->get();
+
+        $device_ids  = '';
+        foreach ($forklift as $value) {
+            if ($value->device != null) {
+                $device_ids .= "deviceId=" . $value->device->tc_device_id . "&";
+            }
+        }
+        $device_ids = substr($device_ids, 0, -1);
+        if (isset($from)) {
+            $from = $from . 'T00:00:00Z';
+            $to = $to . 'T23:59:59Z';
+        } else {
+            $current_date = date('Y-m-d', strtotime('now'));
+            $from = $current_date . 'T00:00:00Z';
+            $to = $current_date . 'T23:59:59Z';
+        }
+        // dd($device_ids);
+        $summary = $this->TcDeviceService->summary($device_ids, $from, $to);
+
+        $percent_utilization = 0;
+        foreach ($summary as $key => $util) {
+            $utilizationSeconds = ($util->engineHours / 1000);
+            $utilization = $utilizationSeconds / 3600;
+            $pc = $utilization * 100 / 8;
+            $percent_utilization += number_format($pc, 0);
+        }
+        // $percent_utilization = $percent_utilization / (( isset($key) && $key != 0 ? $key + 1 : 1) * 8 );
+        $data['fit'] = $percent_utilization;
+        $data['not'] = ((isset($key) && $key != 0 ? $key + 1 : 1) * 8);
         return $data;
     }
     public function inactivity($from, $to)

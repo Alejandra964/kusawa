@@ -10,6 +10,7 @@ use DateTime;
 use stdClass;
 use Config;
 use Dflydev\DotAccessData\Data;
+use Illuminate\Database\Eloquent\Casts\Json;
 use Illuminate\Support\Facades\DB;
 use PhpParser\JsonDecoder;
 
@@ -439,6 +440,7 @@ class TcDeviceService
                 $data[$i]['transmission'] = 0;
                 $data[$i]['oil'] = 0;
                 $data[$i]['temperature'] = 0;
+                $data[$i]['OverSpeed'] = 0;
                 $data[$i]['impacts'] = 0;
             }
 
@@ -460,6 +462,9 @@ class TcDeviceService
             if ($event->type == 'alarm' && $event->attributes->alarm == "temperature") {
                 $data[$i]['temperature']++;
             }
+            if ($event->type == 'alarm' && $event->attributes->alarm == "OverSpeed") {
+                $data[$i]['OverSpeed']++;
+            }
             if ($key > 0 && !in_array($event->deviceId, $device_array)) {
                 $i++;
                 $data[$i]['deviceId']  = $event->deviceId;
@@ -467,11 +472,79 @@ class TcDeviceService
                 $data[$i]['harshAcceleration'] = 0;
                 $data[$i]['transmission'] = 0;
                 $data[$i]['oil'] = 0;
+                $data[$i]['OverSpeed'] = 0;
                 $data[$i]['temperature'] = 0;
                 $data[$i]['impacts'] = 0;
                 array_push($device_array, $event->deviceId);
             }
         }
+        return $data;
+    }
+    public function operatorAlarms($device_ids, $from, $to)
+    {
+        $sessionId = session('cookie');
+        $events = [];
+        $events =  DB::connection('server_db')->table('tc_events')
+        ->select('tc_events.*','tc_positions.attributes as p_attributes')
+        ->where('tc_events.type','alarm')
+        ->whereDate('tc_events.eventtime', '>=', $from)
+        ->whereDate('tc_events.eventtime', '<=', $to)
+        ->whereIn('tc_events.deviceid', $device_ids)
+        ->join('tc_positions', 'tc_events.positionid', '=', 'tc_positions.id')
+        ->get();
+        $device_array = [];
+        // dd($events);
+        // $data['harshAcceleration'] = 0;
+        $i = 0;
+        $data = [];
+        foreach ($events as $key => $event) {
+            if ($key == 0) {
+                $data[$i]['deviceId']  = $event->deviceid;
+                array_push($device_array, $event->deviceid);
+                $data[$i]['hardBreaking'] = [];
+                $data[$i]['harshAcceleration'] = [];
+                $data[$i]['transmission'] = [];
+                $data[$i]['oil'] = [];
+                $data[$i]['temperature'] = [];
+                $data[$i]['OverSpeed'] = [];
+                $data[$i]['impacts'] = [];
+            }
+
+            if ($event->type == 'alarm' && json_decode($event->attributes)->alarm == "hardBraking") {
+                $data[$i]['hardBreaking'][] = $event;
+            }
+            if ($event->type == 'alarm' && json_decode($event->attributes)->alarm == "hardAcceleration") {
+                $data[$i]['harshAcceleration'][] = $event;
+            }
+            if ($event->type == 'alarm' && json_decode($event->attributes)->alarm == "impact") {
+                $data[$i]['impacts'][] = $event;
+            }
+            if ($event->type == 'alarm' && json_decode($event->attributes)->alarm == "Transmission") {
+                $data[$i]['transmission'][] = $event;
+            }
+            if ($event->type == 'alarm' && json_decode($event->attributes)->alarm == "oil") {
+                $data[$i]['oil'][] = $event;
+            }
+            if ($event->type == 'alarm' && json_decode($event->attributes)->alarm == "temperature") {
+                $data[$i]['temperature'][] = $event;
+            }
+            if ($event->type == 'alarm' && json_decode($event->attributes)->alarm == "OverSpeed") {
+                $data[$i]['OverSpeed'][] = $event;
+            }
+            if ($key > 0 && !in_array($event->deviceid, $device_array)) {
+                $i++;
+                $data[$i]['deviceId']  = $event->deviceid;
+                $data[$i]['hardBreaking'] = [];
+                $data[$i]['harshAcceleration'] = [];
+                $data[$i]['transmission'] = [];
+                $data[$i]['oil'] = [];
+                $data[$i]['OverSpeed'] = [];
+                $data[$i]['temperature'] = [];
+                $data[$i]['impacts'] = [];
+                array_push($device_array, $event->deviceid);
+            }
+        }
+        // dd($data);
         return $data;
     }
     public function maintenanceAlarmsCount($device_ids, $from, $to)

@@ -1016,7 +1016,7 @@
                 leafletTitleLayer.addTo(leaflet)
                 // L.control.layers(baseMaps).addTo(leaflet);
 
-                addGeofences(data.geofences)
+                addGeofences(data.geofences);
 
             }
         });
@@ -1025,37 +1025,40 @@
 
     function addGeofences(geofences) {
 
-        geofences.forEach(element => {
+        if (geofences !== undefined) {
+            // alert()
+            geofences.forEach(element => {
 
-            // Sample geofence data
-            var geofenceData = element
+                // Sample geofence data
+                var geofenceData = element
 
-            // Check if the geofence is a polygon and has defined coordinates
-            if (geofenceData.type === "POLYGON" && Array.isArray(geofenceData.latLongs) &&
-                geofenceData.latLongs.length >= 3) {
-                // Initialize Leaflet map
-
-
-                // Create a polygon using the latLongs coordinates
-                const polygon = L.polygon(geofenceData.latLongs).addTo(leaflet);
-
-                // You can customize the polygon style if needed
-                polygon.setStyle({
-                    color: 'blue',
-                    fillColor: 'lightblue',
-                    fillOpacity: 0.4
-                });
-
-                // Add a popup with the geofence name
-                polygon.bindPopup(geofenceData.name).openPopup();
-            } else {
-                console.log(
-                    'Geofence is not a valid polygon or does not have defined coordinates.'
-                );
-            }
+                // Check if the geofence is a polygon and has defined coordinates
+                if (geofenceData.type === "POLYGON" && Array.isArray(geofenceData.latLongs) &&
+                    geofenceData.latLongs.length >= 3) {
+                    // Initialize Leaflet map
 
 
-        });
+                    // Create a polygon using the latLongs coordinates
+                    const polygon = L.polygon(geofenceData.latLongs).addTo(leaflet);
+
+                    // You can customize the polygon style if needed
+                    polygon.setStyle({
+                        color: 'blue',
+                        fillColor: 'lightblue',
+                        fillOpacity: 0.4
+                    });
+
+                    // Add a popup with the geofence name
+                    polygon.bindPopup(geofenceData.name).openPopup();
+                } else {
+                    console.log(
+                        'Geofence is not a valid polygon or does not have defined coordinates.'
+                    );
+                }
+
+
+            });
+        }
     }
 
 
@@ -1083,26 +1086,29 @@
         addGeofences(allAlarms.geofences)
 
 
+        if (allAlarms.hardBreaking !== undefined && allAlarms.hardBreaking.length != 0) {
 
-        // Iterate through the array and add red markers to the map
-        allAlarms.hardBreaking.forEach((item) => {
-            if (item.latitude !== null && item.longitude !== null) {
-                const marker = L.marker([item.latitude, item.longitude], {
-                    icon: redIcon
-                }).addTo(leaflet);
+            // Iterate through the array and add red markers to the map
+            allAlarms.hardBreaking.forEach((item) => {
+                if (item.latitude !== null && item.longitude !== null) {
+                    const marker = L.marker([item.latitude, item.longitude], {
+                        icon: redIcon
+                    }).addTo(leaflet);
 
-                // You can customize the marker icon and popup content as needed
-                // marker.bindPopup(`Type: ${item.type}<br>Event Time: ${item.eventtime}`);
-            }
-        });
+                    // You can customize the marker icon and popup content as needed
+                    // marker.bindPopup(`Type: ${item.type}<br>Event Time: ${item.eventtime}`);
+                }
+            });
 
-        leaflet.setView([allAlarms.hardBreaking[0].latitude, allAlarms.hardBreaking[0].longitude], 17);
+            leaflet.setView([allAlarms.hardBreaking[0].latitude, allAlarms.hardBreaking[0].longitude], 17);
 
+
+        } else {
+            toastr.error('{{ __('messages.no_data_found') }}');
+        }
         setTimeout(() => {
             leaflet.invalidateSize();
-        }, 1500);
-
-
+        }, 1000);
     }
 
     function accelerationLocations() {
@@ -1121,19 +1127,24 @@
 
 
 
-        // Iterate through the array and add red markers to the map
-        allAlarms.harshAcceleration.forEach((item) => {
-            if (item.latitude !== null && item.longitude !== null) {
-                const marker = L.marker([item.latitude, item.longitude], {
-                    icon: redIcon
-                }).addTo(leaflet);
+        if (allAlarms.harshAcceleration !== undefined && allAlarms.harshAcceleration.length != 0) {
+            // Iterate through the array and add red markers to the map
+            allAlarms.harshAcceleration.forEach((item) => {
+                if (item.latitude !== null && item.longitude !== null) {
+                    const marker = L.marker([item.latitude, item.longitude], {
+                        icon: redIcon
+                    }).addTo(leaflet);
 
-                // You can customize the marker icon and popup content as needed
-                // marker.bindPopup(`Type: ${item.type}<br>Event Time: ${item.eventtime}`);
-            }
-        });
+                    // You can customize the marker icon and popup content as needed
+                    // marker.bindPopup(`Type: ${item.type}<br>Event Time: ${item.eventtime}`);
+                }
+            });
 
-        leaflet.setView([allAlarms.harshAcceleration[0].latitude, allAlarms.harshAcceleration[0].longitude], 17);
+            leaflet.setView([allAlarms.harshAcceleration[0].latitude, allAlarms.harshAcceleration[0].longitude], 17);
+
+        } else {
+            toastr.error('{{ __('messages.no_data_found') }}');
+        }
 
         setTimeout(() => {
             leaflet.invalidateSize();
@@ -1157,26 +1168,29 @@
         leafletTitleLayer.addTo(leaflet)
         addGeofences(allAlarms.geofences)
 
+        if (allAlarms.impacts !== undefined && allAlarms.impacts.length != 0) {
 
-        // Iterate through the array and add red markers to the map
-        allAlarms.impacts.forEach((item) => {
-            if (item.latitude !== null && item.longitude !== null) {
-                const marker = L.marker([item.latitude, item.longitude], {
-                    icon: redIcon
-                }).addTo(leaflet);
+            // Iterate through the array and add red markers to the map
+            allAlarms.impacts.forEach((item) => {
+                if (item.latitude !== null && item.longitude !== null) {
+                    const marker = L.marker([item.latitude, item.longitude], {
+                        icon: redIcon
+                    }).addTo(leaflet);
 
-                // You can customize the marker icon and popup content as needed
-                // marker.bindPopup(`Type: ${item.type}<br>Event Time: ${item.eventtime}`);
-            }
-        });
+                    // You can customize the marker icon and popup content as needed
+                    // marker.bindPopup(`Type: ${item.type}<br>Event Time: ${item.eventtime}`);
+                }
+            });
 
-        leaflet.setView([allAlarms.impacts[0].latitude, allAlarms.impacts[0].longitude], 17);
+            leaflet.setView([allAlarms.impacts[0].latitude, allAlarms.impacts[0].longitude], 17);
 
+
+        } else {
+            toastr.error('{{ __('messages.no_data_found') }}');
+        }
         setTimeout(() => {
             leaflet.invalidateSize();
         }, 1500);
-
-
     }
 </script>
 

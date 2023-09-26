@@ -660,9 +660,9 @@
                 </div>
                 <div class="modal-footer">
                     <input type="hidden" id="forkliftId" name="forklift_id" />
-                    <input type="submit" class="btn btn-primary font-weight-bold" value="Update" />
+                    <input type="submit" class="btn btn-primary font-weight-bold" value="{{ __('messages.submit') }}" />
                     <button type="button" class="btn btn-light-primary font-weight-bold"
-                        data-dismiss="modal">{{ __('messages.Close') }}</button>
+                        data-dismiss="modal">{{ __('messages.cancel') }}</button>
                 </div>
             </form>
 

@@ -888,7 +888,7 @@
         chart = new ApexCharts(document.querySelector("#chart"), {
             series: [0, 0, 0, 0, 0, 0],
             chart: {
-                width: 380,
+                width: 510,
                 height: 240,
                 type: "donut",
             },

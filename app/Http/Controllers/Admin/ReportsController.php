@@ -133,11 +133,13 @@ class ReportsController extends Controller
                         $response[$key]->braking  = $val['hardBreaking'];
                         $response[$key]->impacts  = $val['impacts'];
                         $response[$key]->accelerations  = $val['harshAcceleration'];
+                        $response[$key]->speed  = $val['OverSpeed'];
                     }
                 } else {
                     $response[$key]->braking  = 0;
                     $response[$key]->impacts  = 0;
                     $response[$key]->accelerations  = 0;
+                    $response[$key]->speed  = 0;
                 }
             }
         }
@@ -278,6 +280,7 @@ class ReportsController extends Controller
         // dd(explode(' ',$response[0]->forklift->latest_corrective[count($response[0]->forklift->latest_corrective) -1]->maintenance_at)[0]);
         $from = explode("T", $from)[0];
         $to = explode("T", $to)[0];
+        // dd($response);
         return view('admin.reports.operational.maintenance', compact('response', 'forklift', 'from', 'to'));
     }
 
@@ -785,16 +788,18 @@ class ReportsController extends Controller
     public function operator_scoring(Request $request)
     {
         // if ($request->ajax()) {
-        $operator  = User::where('type', "Forklift Operator")->with('company', 'forklift.device')->paginate(10);
-        $device_ids = '';
+        $operator  = User::where('type', "Forklift Operator")->with('company')->paginate(10);
+        $forklift = Forklift::where('id', '>', 0)->with('device')->get();
+        $device_ids = [];
         $response = [];
-        foreach ($operator as $value) {
-            if (isset($value->forklift->device)) {
-                $device_ids .= "deviceId=" . $value->forklift->device->tc_device_id . "&";
+        foreach ($forklift as $value) {
+            if (isset($value->device)) {
+                // $device_ids .= "deviceId=" . $value->device->tc_device_id . "&";
+                array_push($device_ids, $value->device->tc_device_id);
             }
-            array_push($response, $value);
         }
-        $device_ids = substr($device_ids, 0, -1);
+        // dd($device_ids);
+        // $device_ids = substr($device_ids, 0, -1);
         if (isset($request->from)) {
             $from = $request->from . 'T00:00:00Z';
             $to = $request->to . 'T23:59:59Z';
@@ -803,25 +808,64 @@ class ReportsController extends Controller
             $from = $current_date . 'T00:00:00Z';
             $to = $current_date . 'T23:59:59Z';
         }
-        $data =  $this->TcDeviceService->alarms($device_ids, $from, $to);
+        $data =  $this->TcDeviceService->operatorAlarms($device_ids, $from, $to);
+        // dd($data);
 
-        foreach ($response as $key => $value) {
-            foreach ($data as $val) {
-                if (isset($value->forklift->device) && $value->forklift->device->tc_device_id == $val['deviceId']) {
-                    $response[$key]->braking  = $val['hardBreaking'];
-                    $response[$key]->impacts  = $val['impacts'];
-                    $response[$key]->accelerations  = $val['harshAcceleration'];
-                    // dd($response);
-                } else {
-                    $response[$key]->braking  = 0;
-                    $response[$key]->impacts  = 0;
-                    $response[$key]->accelerations  = 0;
+        // foreach ($response as $key => $value) {
+        //     foreach ($data as $val) {
+        //         if (isset($value->forklift->device) && $value->forklift->device->tc_device_id == $val['deviceId']) {
+        //             $response[$key]->braking  = $val['hardBreaking'];
+        //             $response[$key]->impacts  = $val['impacts'];
+        //             $response[$key]->accelerations  = $val['harshAcceleration'];
+        //             $response[$key]->speed  = $val['OverSpeed'];
+        //             // dd($response);
+        //         } else {
+        //             $response[$key]->braking  = 0;
+        //             $response[$key]->impacts  = 0;
+        //             $response[$key]->accelerations  = 0;
+        //             $response[$key]->speed  = 0;
+        //         }
+        //     }
+        // }
+
+        foreach ($operator as $key => $value) {
+            $response[$key] = $value;
+            $response[$key]->braking  = 0;
+            $response[$key]->impacts  = 0;
+            $response[$key]->accelerations  = 0;
+            $response[$key]->speed  = 0;
+            foreach ($data as $d) {
+                foreach ($d['hardBreaking'] as $val) {
+                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
+                    if ($value->ibutton_key == $result) {
+                        $response[$key]->braking++;
+                    }
+                }
+                foreach ($d['impacts'] as $val) {
+                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
+                    if ($value->ibutton_key == $result) {
+                        $response[$key]->impacts++;
+                    }
+                }
+                foreach ($d['harshAcceleration'] as $val) {
+                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
+                    if ($value->ibutton_key == $result) {
+                        $response[$key]->accelerations++;
+                    }
+                }
+                foreach ($d['OverSpeed'] as $val) {
+                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
+                    if ($value->ibutton_key == $result) {
+                        $response[$key]->speed++;
+                    }
                 }
             }
         }
+
         // dd($response);  
         $from = explode("T", $from)[0];
         $to = explode("T", $to)[0];
+        // dd($response);
         return view('admin.reports.scoring.operator', compact('response', 'operator', 'from', 'to'));
     }
 

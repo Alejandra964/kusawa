@@ -372,7 +372,7 @@
                             class="form-control form-control-solid" />
                     </div>
                     <div class="form-group ">
-                        <label>{{ __('messages.date') }}:</label>
+                        <label>{{ __('messages.maintenance_date') }}:</label>
                         <input type="date" name="date" id="date" required
                             placeholder="Enter maintenance date..." class="form-control form-control-solid" />
                     </div>
@@ -654,13 +654,13 @@
                 }
             }, {
                 data: 'forklift',
-                title: 'Forklift',
+                title: '{{ __("messages.forklifts") }}',
                 render: function(data, type, row) {
                     return data.make + " " + data.model + " - " + data.reg_no
                 }
             }, {
                 data: 'maintenance_at',
-                title: 'Maintenance&nbsp;Date',
+                title: '{{ __("messages.maintenance_date") }}',
                 render: function(data, type, row) {
                     if (row.maintenance_at) {
                         let date = row.maintenance_at != null ? row
@@ -672,7 +672,7 @@
                 }
             }, {
                 data: 'current_engine_hours',
-                title: 'Current&nbsp;Engine&nbsp;Hours',
+                title: '{{ __("messages.current_hours") }}',
                 render:function(data,type,row){
                     if(data != null ){
                         return data
@@ -682,7 +682,7 @@
                
             }, {
                 data: 'hours',
-                title: 'Parameter',
+                title: '{{ __("messages.parameter") }}',
                 render: function(data, type, row) {
 
                     // if(data.type == "")
@@ -701,7 +701,7 @@
 
             }, {
                 data: 'preventive',
-                title: 'Type',
+                title: '{{ __("messages.type") }}',
                 render: function(data, type, row) {
                     if (data == 1) {
                         return "<span class=''>Preventive</span>"
@@ -713,21 +713,18 @@
                 }
             }, {
                 data: 'description',
-                title: 'Description'
+                title: '{{ __("messages.description") }}'
 
 
             }, {
                 data: 'status',
-                title: 'Status',
+                title: '{{ __("messages.status") }}',
                 render: function(data, type, row) {
 
                     if (data == 1) {
                         return "<span class='badge badge-success'>Completed</span>"
-                    } else if (row.type == "Time") {
-                        if (row.expiry_status == 'expired') {
-                            return "<span class='badge badge-danger'>Expired</span>"
-                        }
-                        return "<span class='badge badge-warning'>Pending</span>"
+                    } else if (row.expiry_status == 'expired') {
+                        return "<span class='badge badge-danger'>Expired</span>"
                     } else {
                         return "<span class='badge badge-warning'>Pending</span>"
                     }

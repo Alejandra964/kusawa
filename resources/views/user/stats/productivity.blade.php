@@ -313,7 +313,8 @@ function utilization() {
 
 
     $.ajax({
-        url: "{{ url('/stats/productivity/utilization') }}",
+        url: "{{ url('/stats/productivity/utilization') }}"  + "/" + $("#from").val() + "/" + $("#to")
+                .val(),
         method: "GET",
         dataType: "json",
         success: function(data) {
@@ -324,6 +325,45 @@ function utilization() {
             var $container = $("#progress_one");
             var $bar = $container.find(".bar");
             var $val = $container.find("#heading_one");
+            var perc = percentage
+            $({
+                p: 0
+            }).animate({
+                p: perc
+            }, {
+                duration: 3000,
+                easing: "swing",
+                step: function(p) {
+                    $bar.css({
+                        transform: "rotate(" + (45 + p * 1.8) + "deg)",
+                    });
+                    $val.text(Math.round(p));
+                }
+            });
+        }
+
+    });
+
+
+}
+    ignitionProductivity()
+
+function ignitionProductivity() {
+
+
+    $.ajax({
+        url: "{{ url('/stats/productivity/utilization') }}"  + "/" + $("#from").val() + "/" + $("#to")
+                .val(),
+        method: "GET",
+        dataType: "json",
+        success: function(data) {
+            var percentage = 100 * data.fit / (data.fit + data.maintenance)
+            var value = data.fit.toFixed(0);
+            var minValue = 0;
+            var maxValue = data.fit + data.maintenance
+            var $container = $("#progress_four");
+            var $bar = $container.find(".bar");
+            var $val = $container.find("#heading_four");
             var perc = percentage
             $({
                 p: 0
