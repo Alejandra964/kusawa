@@ -340,17 +340,57 @@
 
 
         $.ajax({
-            url: "{{ url('admin/stats/productivity/utilization') }}",
+            url: "{{ url('admin/stats/productivity/utilization') }}" + "/" + $("#from").val() + "/" + $("#to")
+                .val(),
             method: "GET",
             dataType: "json",
             success: function(data) {
-                var percentage = 100 * data.fit / (data.fit + data.maintenance)
+                var percentage = 100 * data.fit / (data.fit + data.not)
                 var value = data.fit.toFixed(0);
                 var minValue = 0;
-                var maxValue = data.fit + data.maintenance
+                var maxValue = data.fit + data.not
                 var $container = $("#progress_one");
                 var $bar = $container.find(".bar");
                 var $val = $container.find("#heading_one");
+                var perc = percentage
+                $({
+                    p: 0
+                }).animate({
+                    p: perc
+                }, {
+                    duration: 1500,
+                    easing: "swing",
+                    step: function(p) {
+                        $bar.css({
+                            transform: "rotate(" + (45 + p * 1.8) + "deg)",
+                        });
+                        $val.text(Math.round(p));
+                    }
+                });
+            }
+
+        });
+
+
+    }
+
+    ignitionProductivity()
+    function ignitionProductivity() {
+
+
+        $.ajax({
+            url: "{{ url('admin/stats/productivity/utilization') }}" + "/" + $("#from").val() + "/" + $("#to")
+                .val(),
+            method: "GET",
+            dataType: "json",
+            success: function(data) {
+                var percentage = 100 * data.fit / (data.fit + data.not)
+                var value = data.fit.toFixed(0);
+                var minValue = 0;
+                var maxValue = data.fit + data.not
+                var $container = $("#progress_four");
+                var $bar = $container.find(".bar");
+                var $val = $container.find("#heading_four");
                 var perc = percentage
                 $({
                     p: 0

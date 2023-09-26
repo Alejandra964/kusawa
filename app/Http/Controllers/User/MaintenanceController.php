@@ -117,8 +117,15 @@ class MaintenanceController extends Controller
         }
 
         $position = $this->TcDeviceService->devicePosition("deviceId=" . $device);
-        $engineHours = $position[0]->attributes->hours;
-        $engineHours = floor($engineHours / 3600000);
+        if(!isset($position[0])){
+            return redirect()->back()->with('error', 'No data found from the tracking device. Try again later');
+        }
+        if(!isset($position[0]->attributes->hours)){
+            $engineHours = $position[0]->attributes->hours;
+            $engineHours = floor($engineHours / 3600000);
+        }else{
+            $engineHours = 0;            
+        }
         // dd(floor($engineHours));
 
         $data = new Maintenance();

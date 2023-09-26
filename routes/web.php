@@ -207,7 +207,7 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::get('/stats/security/impacts/{from}/{to}', [AdminStatsController::class, 'impacts']);
 
   Route::get('/stats/productivity', [AdminStatsController::class, 'productivity']);
-  Route::get('/stats/productivity/utilization', [AdminStatsController::class, 'utilization']);
+  Route::get('/stats/productivity/utilization/{from}/{to}', [AdminStatsController::class, 'utilization']);
   Route::get('/stats/productivity/inactivity/{from}/{to}', [AdminStatsController::class, 'inactivity']);
   Route::get('/stats/productivity/gross/utilization/{from}/{to}', [AdminStatsController::class, 'grossUtilization']);
   
@@ -357,7 +357,7 @@ Route::group(['middleware' => ['userauth']], function () {
   Route::get('/stats/security/impacts/{from}/{to}', [UserStatsController::class, 'impacts']);
 
   Route::get('/stats/productivity', [UserStatsController::class, 'productivity']);
-  Route::get('/stats/productivity/utilization', [UserStatsController::class, 'utilization']);
+  Route::get('/stats/productivity/utilization/{from}/{to}', [UserStatsController::class, 'utilization']);
   Route::get('/stats/productivity/inactivity/{from}/{to}', [UserStatsController::class, 'inactivity']);
   Route::get('/stats/productivity/gross/utilization/{from}/{to}', [UserStatsController::class, 'grossUtilization']);
     

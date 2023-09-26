@@ -1495,6 +1495,11 @@
     function buttonFunction(event, id) {
         event.stopPropagation();
         clearTimeout(myTimeout);
+        animatedMarker.stop();
+        document.getElementById('plabackControls').style.display = 'none';
+        if (typeof animatedMarker !== 'undefined' && map.hasLayer(animatedMarker)) {
+            map.removeLayer(animatedMarker);
+        }
         $("#mapModal").modal("show");
         refreshMap()
         getPathSinceIgnition(id)
@@ -1520,7 +1525,7 @@
                 } else {
                     $(".track-replay").hide()
                     document.getElementById("plabackControls").style.display = "block"
-                    myTimeout = setTimeout(playback(response), 2000);
+                    myTimeout = setTimeout(playback(response), 500);
                     toastr.success('{{ __('messages.data_found') }}');
                     playback(response);
 
@@ -1552,8 +1557,8 @@
                 } else {
                     $(".track-replay").hide()
                     document.getElementById("plabackControls").style.display = "block"
-                    myTimeout = setTimeout(playback(data_response), 2000);
-                    toastr.success('{{ __('messages.no_data_found') }}');
+                    myTimeout = setTimeout(playback(data_response), 500);
+                    toastr.success('{{ __('messages.data_found') }}');
                     playback(response);
                 }
             },
@@ -1688,7 +1693,7 @@
                         type = "{{ __('messages.hardAcceleration') }}"
                     } else if (alarms[i].attributes.alarm == "hardCornering") {
                         type = "{{ __('messages.hardCornering') }}"
-                    }else{
+                    } else {
                         type = alarms[i].attributes.alarm
                     }
                     addTableRow([alarms[i].eventTime, type])
@@ -1723,7 +1728,7 @@
                         type = "{{ __('messages.geofenceExit') }}"
                     } else if (activities[i].type == "driverChanged") {
                         type = "{{ __('messages.driverChanged') }}"
-                    }else{
+                    } else {
                         type = activities[i].type
                     }
                     addTableRow([activities[i].eventTime, type])
@@ -1798,7 +1803,7 @@
             })
 
         }
-    }, 5000);
+    }, 15000);
 
 
     var selected = null
@@ -1905,7 +1910,7 @@
     $(".track-replay").on('click', function() {
         // document.getElementByClassName("track-play").style.visibility = ""
         $(this).hide()
-        myTimeout = setTimeout(playback(data_response), 2000);
+        myTimeout = setTimeout(playback(data_response), 500);
     });
 
 
@@ -1918,7 +1923,9 @@
 
         $(".track-pause").hide();
         $(".track-play").show();
-        document.getElementById("plabackControls").style.visibility = "visible"
+        // document.getElementById("plabackControls").style.visibility = "visible"
+        document.getElementById('plabackControls').style.display = 'block';
+
         var chunkedLatLngs = [];
         speed_address_time_course = [];
         latlng = [];
@@ -1965,7 +1972,8 @@
         $("#lastUpdate").html(speed_address_time_course[0][2]);
         $("#address").html(speed_address_time_course[0][1] == null ? "N/A" :
             speed_address_time_course[0][1]);
-        var animatedMarker = L.AnimatedMarker = L.Marker.extend({
+
+        animatedMarker = L.AnimatedMarker = L.Marker.extend({
             options: {
                 // meters
                 distance: $("#play-speed").children('option:selected').val(),
@@ -2136,7 +2144,7 @@
         L.animatedMarker = function(latlngs, options) {
             return new L.AnimatedMarker(latlngs, options);
         };
-        var animatedMarker = L.animatedMarker(line.getLatLngs(), {});
+        animatedMarker = L.animatedMarker(line.getLatLngs(), {});
         leaflet.addLayer(animatedMarker);
     }
 </script>

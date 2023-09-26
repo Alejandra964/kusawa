@@ -185,39 +185,50 @@
                 </button>
             </div>
             <div class="modal-body">
-                <form class="form" id="editForm" action="{{ url('update/forklift') }}" method="POST"
+                <form class="form" id="editForm" action="{{ url('/update/forklift') }}" method="POST"
                     enctype="multipart/form-data">
                     @csrf
                     <input type="hidden" name="hidden_id" id="hidden_forklift_id" />
+                    <input type="hidden" name="device_id" id="device_id" />
+                    <input type="hidden" name="company_id" value="{{ Auth::user()->company_id }}" />
                     <div class="card-body">
+                        <div class="form-group">
+                            <label>{{ __('messages.make') }}</label>
+                            <input type="text" name="make" id="make"
+                                class="form-control form-control-solid" required />
+                        </div>
+                        <div class="form-group">
+                            <label>{{ __('messages.model') }}</label>
+                            <input type="model" name="model" id="model"
+                                class="form-control form-control-solid" required />
+                        </div>
+                        <div class="form-group">
+                            <label>Serie:</label>
+                            <input type="Text" name="serie" id="serie"
+                                class="form-control form-control-solid" required />
+                        </div>
 
                         <div class="form-group">
-                            <label>{{ __('messages.assign_warehouse') }}:</label>
-                            <select class="form-control form-control-solid" name="warehouse_id" id="ware_house_id">
-                            </select>
-                        </div>
-
-                        <div class="form-group" style="display:none">
-                            <label>{{ __('messages.assign_device') }}:</label>
-                            <select class="form-control form-control-solid" id="device_id" name="device_id">
-                                <option value="">Not Assigned</option>
-                                @foreach ($devices as $key => $value)
-                                    <option value="{{ $value->id }}">{{ $value->name }}</option>
-                                @endforeach
+                            <label>{{ __('messages.type') }}:</label>
+                            <select name="electric" id="forklift_type" class="form-control form-control-solid">
+                                <option value="0">{{ __('messages.internal_combustion') }}</option>
+                                <option value="1" selected>{{ __('messages.electric') }}</option>
+                                <option value="2">{{ __('messages.diesel') }}</option>
+                                <option value="3">{{ __('messages.CNG') }}</option>
                             </select>
                         </div>
 
                         <div class="form-group">
-                            <label
-                                style="display: block;display: inline-block;width: 150px; vertical-align: top;margin-top: 5px;">{{ __('messages.operator') }}:</label>
-                            <select class="form-control form-control-solid" id="operator_id" multiple
-                                name="operator_id[]" style=" ">
-                                @foreach ($operators as $key => $value)
-                                    <option value="{{ $value->id }}">{{ $value->name }}</option>
-                                @endforeach
-                            </select>
+                            <label>{{ __('messages.registration_date') }}</label>
+                            <input type="date" name="reg_date" id="reg_date"
+                                class="form-control form-control-solid" required />
                         </div>
 
+                        <div class="form-group">
+                            <label>{{ __('messages.registration') }}#</label>
+                            <input type="Text" name="reg_no" id="reg_no"
+                                class="form-control form-control-solid" required />
+                        </div>
                         <div class="form-group">
                             <label>B-SISA:</label>
                             <input type="Text" name="b_sisa" id="b_sisa"
@@ -233,6 +244,34 @@
                             <input type="Text" name="frm" id="frm"
                                 class="form-control form-control-solid" required />
                         </div>
+
+                        <div class="form-group">
+                            <label>{{ __('messages.assign_warehouse') }}:</label>
+                            <select class="form-control form-control-solid" name="warehouse_id" id="ware_house_id">
+                            </select>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label>{{ __('messages.operator') }}:</label>
+                            <select class="form-control form-control-solid" id="operator_id" name="operator_id[]"
+                                multiple>
+                                <option value="" disabled>{{ __('messages.not_assigned') }}</option>
+                                {{-- @foreach ($drivers as $key => $value)
+                                    <option value="{{ $value->id }}">{{ $value->name }}</option>
+                                @endforeach --}}
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>{!! __('messages.select_status_asset') !!}:</label>
+
+                            <select class="form-control form-control-solid" name="asset_status" id="asset_status">
+                                <option value="0">{{ __('messages.owned') }}</option>
+                                <option value="1">{{ __('messages.rented') }}</option>
+                            </select>
+                        </div>
+
                         <div class="form-group row">
                             <label class="col-xl-3 col-lg-3 col-form-label">{!! __('messages.gas_certificate') !!}</label>
                             {{-- <input class="form-control" type="file" name="gas_certificate"> --}}
@@ -249,8 +288,9 @@
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.date_of_issue') }}:</label>
-                            <input type="date" name="gas_issue" id="gas_issue"
-                                class="form-control form-control-solid" value="{{ old('gas_issue') }}" />
+                            <input type="date" name="gas_issue" id="gas_issue" required
+                                class="form-control form-control-solid"
+                                value="{{ old('gas_issue') ? old('gas_issue') : now()->format('Y-m-d') }}" />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.expiry') }}:</label>
@@ -272,15 +312,16 @@
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.date_of_issue') }}:</label>
-                            <input type="date" name="ability_issue" id="ability_issue"
+                            <input type="date" name="ability_issue" required id="ability_issue"
                                 class="form-control form-control-solid" value="{{ old('ability_issue') }}" />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.expiry') }}:</label>
-                            <input type="date" name="ability_expiry" id="ability_expiry" readonly
+                            <input type="date" name="ability_expiry" id="ability_expiry" readonly required
                                 class="form-control form-control-solid" />
                         </div>
                     </div>
+
                     <div class="card-footer">
                         <button type="submit" class="btn btn-primary mr-2">{{ __('messages.update') }}</button>
                         <button type="reset" class="btn btn-secondary"
@@ -291,7 +332,6 @@
         </div>
     </div>
 </div>
-
 
 
 <div class="modal fade" id="forkliftStatusModal" tabindex="-1" role="dialog"
@@ -321,9 +361,10 @@
                 </div>
                 <div class="modal-footer">
                     <input type="hidden" id="forkliftId" name="forklift_id" />
-                    <input type="submit" class="btn btn-primary font-weight-bold" value="Update" />
+                    <input type="submit" class="btn btn-primary font-weight-bold"
+                        value="{{ __('messages.submit') }}" />
                     <button type="button" class="btn btn-light-primary font-weight-bold"
-                        data-dismiss="modal">{{ __('messages.Close') }}</button>
+                        data-dismiss="modal">{{ __('messages.cancel') }}</button>
                 </div>
             </form>
 
@@ -445,10 +486,10 @@
     L.control.layers(baseMaps).addTo(leaflet);
 
     setInterval(function() {
-        allPositions();
+        // allPositions();
     }, 5000);
     var markers = [];
-    var fitbounds = true;
+    var fitbounds = false;
     allPositions()
     var caricon = "{{ asset('/assets/media/icons/forklift.png') }}";
 
@@ -471,6 +512,7 @@
                 var bounds = L.latLngBounds();
                 console.log(typeof data)
                 Object.entries(data).forEach(([key, data]) => {
+                    fitbounds = true
                     var coordinates = [data.latitude, data.longitude];
                     markerCoords.push(coordinates);
 
@@ -507,6 +549,7 @@
                     i++
                 });
 
+                // console.log(data != [])
                 if (fitbounds) {
                     leaflet.fitBounds(bounds);
                     fitbounds = false
@@ -575,51 +618,56 @@
                         '</option>';
                 }
 
+                $("#device_id").val(data['forklift'].device_id)
                 $("#ware_house_id").html(options);
+
                 $("#ware_house_id").val(data['forklift'].warehouse_id)
+
                 $("#make").val(data['forklift'].make)
                 $("#model").val(data['forklift'].model)
+                $("#forklift_type").val(data['forklift'].electric)
                 $("#city").val(data['forklift'].city)
+                $("#serie").val(data['forklift'].serie)
                 $("#b_sisa").val(data['forklift'].b_sisa)
                 $("#dui").val(data['forklift'].dui)
                 $("#frm").val(data['forklift'].frm)
-                $("#company_id").val(data['forklift'].company_id)
-                if (data['device'] != null) {
-                    $('#device_id').append('<option value="' + data['device'].id +
-                        '" selected="selected">' + data['device'].name + '</option>');
-                }
-                $("#device_id").val(data['forklift'].device_id)
-                $("#company_id").val(data['forklift'].company_id)
 
-                if (data.forklift.gas_certificate_expiry != null) {
-                    let time = data.forklift.gas_certificate_expiry.split(' ')[0]
-                    $("#gas_expiry").val(time)
-                    // console.log(time);
-                }
+                // console.log("HELLO");
 
-                if (data.forklift.ability_certificate_expiry != null) {
-                    let time = data.forklift.ability_certificate_expiry.split(' ')[0]
-                    $("#ability_expiry").val(time)
-                    // console.log(time)
-                }
 
-                if (data.forklift.ability_certificate_renew != null) {
-                    let time = data.forklift.ability_certificate_expiry.split(' ')[0]
-                    $("#ability_issue").val(time)
-                    // console.log(time);
-                }
-
-                if (data.forklift.gas_certificate_renew != null) {
-                    let time = data.forklift.gas_certificate_expiry.split(' ')[0]
-                    $("#gas_issue").val(time)
-                    console.log(time);
-                }
 
                 options = '';
+
+
+                if (data['availableOperators'].length == 0 && data['operator'] == undefined) {
+                    options += '<option value=""> No Operator Available </option>';
+                } else {
+                    options += '<option value=""> ---Select Operator--- </option>';
+                }
+                for (var j = 0, len = data['availableOperators'].length; j < len; ++j) {
+                    options += '<option value="' + data['availableOperators'][j]['id'] + '">' +
+                        data['availableOperators'][j]['name'] +
+                        '</option>';
+                }
+                console.log(options)
+                for (var j = 0, len = data['operator'].length; j < len; ++j) {
+                    options += '<option value="' + data['operator'][j]['id'] + '">' +
+                        data['operator'][j]['name'] +
+                        '</option>';
+                }
+                console.log(options)
+
+
+                $("#operator_id").html(options);
+                $('#operator_id').multiselect('rebuild');
+
+
+
                 var selectedIdsArray = [];
                 if (data['forklift'].operator_id != null)
                     selectedIdsArray = data['forklift'].operator_id.split(",");
-                console.log(selectedIdsArray);
+
+                // console.log(selectedIdsArray);
                 var selectElement = document.getElementById('operator_id');
                 var selectOptions = selectElement.options;
 
@@ -641,8 +689,37 @@
                         // }
                     }
                 }
+
+                // $("#operator_id").val(data['forklift'].operator_id)
                 $("#reg_no").val(data['forklift'].reg_no)
-                $("#reg_date").val(data['forklift'].reg_date)
+                $("#asset_status").val(data['forklift'].rented)
+
+                $("#reg_date").val(data['forklift'].reg_date.split(' ')[0])
+
+                if (data.forklift.gas_certificate_expiry != null) {
+                    let time = data.forklift.gas_certificate_expiry.split(' ')[0]
+                    $("#gas_expiry").val(time)
+                    console.log(time);
+
+                }
+                if (data.forklift.ability_certificate_expiry != null) {
+                    let time = data.forklift.ability_certificate_expiry.split(' ')[0]
+                    $("#ability_expiry").val(time)
+                    console.log(time);
+
+                }
+                if (data.forklift.gas_certificate_renew != null) {
+                    let time = data.forklift.gas_certificate_renew.split(' ')[0]
+                    $("#gas_issue").val(time)
+                    console.log(time);
+
+                }
+                if (data.forklift.ability_certificate_renew != null) {
+                    let time = data.forklift.ability_certificate_renew.split(' ')[0]
+                    $("#ability_issue").val(time)
+                    console.log(time);
+
+                }
             }
         });
     });
@@ -745,6 +822,9 @@
                             return "{!! __('messages.CNG') !!}"
                         }
                     }
+                }, {
+                    data: 'serie',
+                    title: 'SERIE'
                 }, {
                     data: 'warehouse_id',
                     title: '{!! __('messages.warehouse') !!}',
@@ -885,8 +965,8 @@
                             "{{ asset('/assets/media/svg/icons/Communication/Shield-user.svg') }}"
                         let html = ''
                         html += '<div class="row">'
-                        // html += '<a href="javascript:;" forklift_id=' + data +
-                        //     ' class="edit-forklift btn btn-sm btn-clean btn-icon mr-2" title="Edit details">	                            <span class="svg-icon svg-icon-md">	                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">	                                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">	                                        <rect x="0" y="0" width="24" height="24"></rect>	                                        <path d="M8,17.9148182 L8,5.96685884 C8,5.56391781 8.16211443,5.17792052 8.44982609,4.89581508 L10.965708,2.42895648 C11.5426798,1.86322723 12.4640974,1.85620921 13.0496196,2.41308426 L15.5337377,4.77566479 C15.8314604,5.0588212 16,5.45170806 16,5.86258077 L16,17.9148182 C16,18.7432453 15.3284271,19.4148182 14.5,19.4148182 L9.5,19.4148182 C8.67157288,19.4148182 8,18.7432453 8,17.9148182 Z" fill="#000000" fill-rule="nonzero" transform="translate(12.000000, 10.707409) rotate(-135.000000) translate(-12.000000, -10.707409) "></path>	                                        <rect fill="#000000" opacity="0.3" x="5" y="20" width="15" height="2" rx="1"></rect>	                                    </g>	                                </svg>	                            </span></a>'
+                        html += '<a href="javascript:;" forklift_id=' + data +
+                            ' class="edit-forklift btn btn-sm btn-clean btn-icon mr-2" title="Edit details">	                            <span class="svg-icon svg-icon-md">	                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">	                                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">	                                        <rect x="0" y="0" width="24" height="24"></rect>	                                        <path d="M8,17.9148182 L8,5.96685884 C8,5.56391781 8.16211443,5.17792052 8.44982609,4.89581508 L10.965708,2.42895648 C11.5426798,1.86322723 12.4640974,1.85620921 13.0496196,2.41308426 L15.5337377,4.77566479 C15.8314604,5.0588212 16,5.45170806 16,5.86258077 L16,17.9148182 C16,18.7432453 15.3284271,19.4148182 14.5,19.4148182 L9.5,19.4148182 C8.67157288,19.4148182 8,18.7432453 8,17.9148182 Z" fill="#000000" fill-rule="nonzero" transform="translate(12.000000, 10.707409) rotate(-135.000000) translate(-12.000000, -10.707409) "></path>	                                        <rect fill="#000000" opacity="0.3" x="5" y="20" width="15" height="2" rx="1"></rect>	                                    </g>	                                </svg>	                            </span></a>'
 
                         if (row.disabled == 1) {
                             html +=

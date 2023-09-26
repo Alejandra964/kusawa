@@ -508,21 +508,43 @@
                                 </thead>
                                 <tbody class="text-left">
                                     @foreach ($response as $value)
-                                        <tr class="operators" data="{{ json_encode($value) }}"
-                                            style="cursor:pointer">
-                                            <td><div
-                                                style="border-radius:50%;width:20px;margin-left:10px; height:20px; background: #6f8e84">
-                                            </div></td>
-                                            <td>{{ $value->name }}</td>
-                                            <td>{{ $value->operator_id }}</td>
-                                            <td>0</td>
-                                            <td>0</td>
-                                            <td>0</td>
-                                            <td>0</td>
-                                            <td>0</td>
-                                            <td>0</td>
+                                    @php
+                                    $score = $value->impacts + $value->speed + $value->braking;
+                                @endphp
+                                <tr class="operators" data="{{ json_encode($value) }}" style="cursor:pointer" score="{{ $score }}">
+                                    <td>
+                                        @if ($value->company != null)
+                                            {{ $value->company->name }}
+                                        @else
+                                            -
+                                        @endif
+                                    </td>
+                                    <td>
 
-                                        </tr>
+                                        @if ($score == 0)
+                                            <div
+                                                style="border-radius:50%;width:20px;margin-left:10px; height:20px; background: #6f8e84">
+                                            </div>
+                                        @elseif($score < 3)
+                                            <div
+                                                style="border-radius:50%;width:20px;margin-left:10px; height:20px; background: #f9c95b">
+                                            </div>
+                                        @else
+                                            <div
+                                                style="border-radius:50%;width:20px;margin-left:10px; height:20px; background: #d70504">
+                                            </div>
+                                        @endif
+                                    </td>
+                                    <td>{{ $value->name }}</td>
+                                    <td>{{ $value->operator_id }}</td>
+                                    <td>{{ $value->impacts }}</td>
+                                    <td>0</td>
+                                    <td>{{ $value->speed }}</td>
+                                    <td>{{ $value->braking }}</td>
+                                    <td>0</td>
+                                    <td>0</td>
+
+                                </tr>
                                     @endforeach
                                 </tbody>
                             </table>
@@ -557,6 +579,14 @@
         $(".operators").css("background-color", "");
         $(this).css("background-color", "#cfe4fd");
         var data = JSON.parse($(this).attr('data'));
+        var score = $(this).attr('score');
+        if(score == 0){
+            $("#score").html('<div style="border-radius:50%;width:20px;  height:20px; background: #6f8e84"></div>"')
+        }else if(score < 3){
+            $("#score").html('<div style="border-radius:50%;width:20px;  height:20px; background: #f9c95b"></div>"')
+        }else{
+            $("#score").html('<div style="border-radius:50%;width:20px;  height:20px; background: #d70504"></div>"')
+        }
         $("#operator_name").html(data.name)
         $("#operator_phone").html(data.phone)
         $("#operator_address").html(data.address)

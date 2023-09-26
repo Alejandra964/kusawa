@@ -32,23 +32,22 @@ class StatsController extends Controller
 
     public function countChecklists($from, $to)
     {
-        $response  = ForkliftInspection::where('custom',1)->whereDate('forklift_inspections.created_at', '>=', $from)
-        ->whereDate('forklift_inspections.created_at', '<=', $to)
-       
-        ->with('bad')
-        ->get();
+        $response  = ForkliftInspection::where('custom', 1)->whereDate('forklift_inspections.created_at', '>=', $from)
+            ->whereDate('forklift_inspections.created_at', '<=', $to)
+
+            ->with('bad')
+            ->get();
 
         $data['observed'] = 0;
         $data['no_comments'] = 0;
 
-        
-        foreach($response as $value ){
-            // dd($value->bad);
-            if($value->bad == null){
-                $data['no_comments']++;
-            }else{
-                $data['observed']++;
 
+        foreach ($response as $value) {
+            // dd($value->bad);
+            if ($value->bad == null) {
+                $data['no_comments']++;
+            } else {
+                $data['observed']++;
             }
         }
         return $data;
@@ -61,40 +60,38 @@ class StatsController extends Controller
         // $forklift  = Forklift::where('device_id', '!=', null)->with('daily_observed')->get();
         // dd($forklift);
 
-      
+
         $data = [];
-        $response  = ForkliftInspection::whereIn('forklift_id',function ($query) {
+        $response  = ForkliftInspection::whereIn('forklift_id', function ($query) {
             $query->select('id')
                 ->from('forklifts')
-                ->where('id', '>',0)->pluck('id');
+                ->where('id', '>', 0)->pluck('id');
         })
-        ->whereDate('forklift_inspections.created_at', '>=', $from)
-        ->whereDate('forklift_inspections.created_at', '<=', $to)
-       
-        ->with('bad','good')
-        ->get();
+            ->whereDate('forklift_inspections.created_at', '>=', $from)
+            ->whereDate('forklift_inspections.created_at', '<=', $to)
+
+            ->with('bad', 'good')
+            ->get();
         $i = 0;
         $data['details'] = [];
-      
 
-        foreach($response as $value){
-            if($value->bad == null){
+
+        foreach ($response as $value) {
+            if ($value->bad == null) {
                 $bad = 0;
-            }else{
+            } else {
                 $bad = count($value->bad);
             }
-            if($value->good == null){
+            if ($value->good == null) {
                 $good = 0;
-            }else{
+            } else {
                 $good = count($value->good);
             }
             $data['details'][$i]['total_cases'] = $good + $bad;
             $data['details'][$i]['cases'] = $bad;
             $data['observations'] = $value->bad;
-
-
         }
-        $data['questions'] = InspectionQuestion::where('company_id',Auth::user()->company_id)->get();
+        $data['questions'] = InspectionQuestion::where('company_id', Auth::user()->company_id)->get();
         // }
         return $data;
     }
@@ -105,11 +102,11 @@ class StatsController extends Controller
 
         $data = [];
 
-       
+
         $response  = ForkliftInspection::whereIn('forklift_id', function ($query) {
             $query->select('id')
                 ->from('forklifts')
-                ->where('id', '>',0)->pluck('id');
+                ->where('id', '>', 0)->pluck('id');
         })
             ->whereDate('forklift_inspections.created_at', '>=', $from)
             ->whereDate('forklift_inspections.created_at', '<=', $to)
@@ -117,11 +114,11 @@ class StatsController extends Controller
             ->with('bad')
             ->get();
 
-        $questions = InspectionQuestion::where('id','>',0)->get();
+        $questions = InspectionQuestion::where('id', '>', 0)->get();
         foreach ($questions as $value) {
             $columns[$value->question] = 0;
         }
-        
+
         foreach ($response as $value) {
             if ($value->bad == null) {
                 // $bad = 0;
@@ -129,14 +126,13 @@ class StatsController extends Controller
                 // $bad = count($value->bad);
 
                 foreach ($value->bad as $bad) {
-                    foreach($columns as $colum => $c){
-                        if($colum == $bad->question){
+                    foreach ($columns as $colum => $c) {
+                        if ($colum == $bad->question) {
                             $columns[$colum]++;
                         }
                     }
                 }
             }
-          
         }
 
         // }
@@ -215,7 +211,7 @@ class StatsController extends Controller
         foreach ($forklifts as $value) {
             if ($value->device != null) {
                 // $devices .= 'deviceId=' . $value->device->tc_device_id . "&";
-                array_push($devices,$value->device->tc_device_id);
+                array_push($devices, $value->device->tc_device_id);
             }
         }
 
@@ -362,10 +358,44 @@ class StatsController extends Controller
     {
         return view('admin.stats.productivity');
     }
-    public function utilization()
+    public function utilization($from,$to)
     {
-        $data['maintenance'] = Forklift::where('status', 'Maintenance')->count();
-        $data['fit'] = Forklift::where('status', '!=', 'Maintenance')->count();
+        // $data['maintenance'] = Forklift::where('status', 'Maintenance')->count();
+        // $data['fit'] = Forklift::where('status', '!=', 'Maintenance')->count();
+
+        $forklift = Forklift::where('id', ">",0)
+            ->with('device')
+            ->get();
+
+        $device_ids  = '';
+        foreach ($forklift as $value) {
+            if ($value->device != null) {
+                $device_ids .= "deviceId=" . $value->device->tc_device_id . "&";
+            }
+        }
+        $device_ids = substr($device_ids, 0, -1);
+        if (isset($from)) {
+            $from = $from . 'T00:00:00Z';
+            $to = $to . 'T23:59:59Z';
+        } else {
+            $current_date = date('Y-m-d', strtotime('now'));
+            $from = $current_date . 'T00:00:00Z';
+            $to = $current_date . 'T23:59:59Z';
+        }
+        // dd($device_ids);
+        $summary = $this->TcDeviceService->summary($device_ids, $from, $to);
+
+        $percent_utilization = 0;
+        foreach ($summary as $key => $util) {
+            $utilizationSeconds = ($util->engineHours / 1000);
+            $utilization = $utilizationSeconds / 3600;
+            $pc = $utilization * 100 / 8;
+            $percent_utilization += number_format($pc, 0);
+        }
+        // $percent_utilization = $percent_utilization / (( isset($key) && $key != 0 ? $key + 1 : 1) * 8 );
+        $data['fit'] = $percent_utilization;
+        $data['not'] = (( isset($key) && $key != 0 ? $key + 1 : 1) * 8 );
+
         return $data;
     }
     public function inactivity($from, $to)
@@ -662,23 +692,23 @@ class StatsController extends Controller
 
             if ($value->ability_certificate_expiry == null || $value->gas_certificate_expiry == null || now()->format('Y-m-d') > explode(' ', $value->ability_certificate_expiry)[0] || now()->format('Y-m-d') > explode(' ', $value->gas_certificate_expiry)[0]) {
                 $data['expired']++;
-            }else{
+            } else {
                 $data['valid']++;
             }
 
             if ($value->ability_certificate_expiry == null || now()->format('Y-m-d') > explode(' ', $value->ability_certificate_expiry)[0]) {
                 $value->ability_certificate_expiry = __("messages.expired");
-            }else{
+            } else {
                 $value->ability_certificate_expiry = __("messages.valid");
             }
-            
-            if($value->gas_certificate_expiry == null || now()->format('Y-m-d') > explode(' ', $value->gas_certificate_expiry)[0]){
+
+            if ($value->gas_certificate_expiry == null || now()->format('Y-m-d') > explode(' ', $value->gas_certificate_expiry)[0]) {
                 $value->gas_certificate_expiry = __("messages.expired");
-            }else{
+            } else {
                 $value->gas_certificate_expiry = __("messages.valid");
             }
 
-          
+
 
             $data['response'][] = $value;
         }
@@ -699,29 +729,29 @@ class StatsController extends Controller
 
             if ($value->id_expiry == null || $value->license_expiry == null || now()->format('Y-m-d') > explode(' ', $value->id_expiry)[0] || now()->format('Y-m-d') > explode(' ', $value->license_expiry)[0] || $value->training_expiry == null || now()->format('Y-m-d') > explode(' ', $value->training_expiry)[0]) {
                 $data['expired']++;
-            }else{
+            } else {
                 $data['valid']++;
             }
 
             if ($value->id_expiry == null || now()->format('Y-m-d') > explode(' ', $value->id_expiry)[0]) {
                 $value->id_expiry = __("messages.expired");
-            }else{
+            } else {
                 $value->id_expiry = __("messages.valid");
             }
-            
-            if($value->license_expiry == null || now()->format('Y-m-d') > explode(' ', $value->license_expiry)[0]){
+
+            if ($value->license_expiry == null || now()->format('Y-m-d') > explode(' ', $value->license_expiry)[0]) {
                 $value->license_expiry = __("messages.expired");
-            }else{
+            } else {
                 $value->license_expiry = __("messages.valid");
             }
 
-            if($value->training_expiry == null || now()->format('Y-m-d') > explode(' ', $value->training_expiry)[0]){
+            if ($value->training_expiry == null || now()->format('Y-m-d') > explode(' ', $value->training_expiry)[0]) {
                 $value->training_expiry = __("messages.expired");
-            }else{
+            } else {
                 $value->training_expiry = __("messages.valid");
             }
 
-         
+
             $data['response'][] = $value;
         }
 

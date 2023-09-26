@@ -1157,8 +1157,8 @@
         chart = new ApexCharts(document.querySelector("#chart"), {
             series: [0, 0, 0, 0, 0, 0],
             chart: {
-                width: 380,
-                height: 240,
+                width: 510,
+                height: 260,
                 type: "donut",
             },
             colors: ["#8c6d73", "#dddbdc", "#6b869b", "#d70504", "#98b6b0", "#d7d29f"],
@@ -1204,7 +1204,7 @@
                 ]); // update the chart data values
                 chart.updateOptions({ // update the chart options (labels and tooltip)
                     labels: [
-                        '<div class="d-inline-block p-2" style="background-color: #8c6d73;"><span class="fs-5 bold-20 d-inline-block ">' +
+                        '<div class="d-inline-block p-2" style="background-color: #8c6d73;right:-40px !important;"><span class="fs-5 bold-20 d-inline-block ">' +
                         data.moving + ' </span>&nbsp;{{ __('messages.working') }}</div>',
                         '<div class="d-inline-block p-2" style="background-color: #dddbdc;"><span class="fs-5 bold-20 d-inline-block ">' +
                         data.idle + ' </span>&nbsp;{{ __('messages.status_idling') }}</div>',
