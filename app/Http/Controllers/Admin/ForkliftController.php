@@ -52,15 +52,15 @@ class ForkliftController extends Controller
         }
         $companies = Company::get();
         $devices = Device::whereDoesntHave('forklift')->get();
+
+        $operatorIds = Forklift::pluck('operator_id')->flatMap(function ($item) {
+            return explode(',', $item);
+        })->filter()->unique();
+
         $drivers = User::where('type', 'Forklift Operator')
-        ->whereDoesntHave('forklift', function ($query) {
-            $query->where(function ($subquery) {
-                $subquery->whereRaw("FIND_IN_SET(users.operator_id, operator_id) = 0")
-                        ->orWhereNull('operator_id');
-            });
-        })
-        ->get();
-    
+            ->whereNotIn('operator_id', $operatorIds)
+                ->get();
+
         return view('admin/forklifts', compact('companies', 'drivers', 'devices'));
     }
 
@@ -69,9 +69,9 @@ class ForkliftController extends Controller
         // dd($request->all());
         $newDevice = Device::find($request->device_id);
         if ($newDevice != null) {
-            if($request->operator_id != null){
+            if ($request->operator_id != null) {
                 $operatorIds = $request->operator_id;
-                foreach($operatorIds as $value){
+                foreach ($operatorIds as $value) {
                     $newOperator = User::find($value);
                     if ($newOperator != null)
                         $this->TcUserService->assginDeviceToTcUser($newOperator->tc_user_id, $newDevice->tc_device_id);
@@ -104,15 +104,15 @@ class ForkliftController extends Controller
             $image = time() . '' . rand(10, 10000) . '.' . $request->file('gas_certificate')->getClientOriginalExtension();
             $request->gas_certificate->move(public_path('assets/media/forklift-document-images'), $image);
             $forklift->gas_certificate = $image;
-            $forklift->gas_certificate_renew = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->gas_issue)));
-            $forklift->gas_certificate_expiry = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->gas_expiry)));
+            $forklift->gas_certificate_renew = date('Y-m-d H:i:s', strtotime(str_replace('/', '-', $request->gas_issue)));
+            $forklift->gas_certificate_expiry = date('Y-m-d H:i:s', strtotime(str_replace('/', '-', $request->gas_expiry)));
         }
         if ($request->file('ability_certificate')) {
             $image = time() . '' . rand(10, 10000) . '.' . $request->file('ability_certificate')->getClientOriginalExtension();
             $request->ability_certificate->move(public_path('assets/media/forklift-document-images'), $image);
             $forklift->ability_certificate = $image;
-            $forklift->ability_certificate_renew = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->ability_issue)));
-            $forklift->ability_certificate_expiry = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->ability_expiry)));
+            $forklift->ability_certificate_renew = date('Y-m-d H:i:s', strtotime(str_replace('/', '-', $request->ability_issue)));
+            $forklift->ability_certificate_expiry = date('Y-m-d H:i:s', strtotime(str_replace('/', '-', $request->ability_expiry)));
         }
         // if ($request->file('equipment_certificate')) {
         //     $image = time() . '' . rand(10, 10000) . '.' . $request->file('equipment_certificate')->getClientOriginalExtension();
@@ -150,8 +150,9 @@ class ForkliftController extends Controller
         return $data;
     }
 
-    public function getPosiiton($id){
-        $position = $this->TcDeviceService->devicePosition( "deviceId=" . $id);
+    public function getPosiiton($id)
+    {
+        $position = $this->TcDeviceService->devicePosition("deviceId=" . $id);
         return $position;
     }
 
@@ -234,10 +235,9 @@ class ForkliftController extends Controller
             }
             $forklift->operator_id = implode(',', $newOperatorIds);
         }
-        
-        if($request->company_id == null || $newOperatorIds == null){
-            $forklift->operator_id = null;
 
+        if ($request->company_id == null || $newOperatorIds == null) {
+            $forklift->operator_id = null;
         }
         $forklift->make = $request->make;
         $forklift->model = $request->model;
@@ -262,17 +262,17 @@ class ForkliftController extends Controller
         // $forklift->ability_certificate_expiry = $request->ability_expiry;
         // $forklift->equipment_certificate_expiry = $request->equipment_expiry;
 
-        if($request->gas_issue != null){
-            $forklift->gas_certificate_renew = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->gas_issue)));
+        if ($request->gas_issue != null) {
+            $forklift->gas_certificate_renew = date('Y-m-d H:i:s', strtotime(str_replace('/', '-', $request->gas_issue)));
         }
-        if($request->ability_issue != null){
-            $forklift->ability_certificate_renew = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->ability_issue)));
+        if ($request->ability_issue != null) {
+            $forklift->ability_certificate_renew = date('Y-m-d H:i:s', strtotime(str_replace('/', '-', $request->ability_issue)));
         }
-        if($request->gas_expiry != null){
-            $forklift->gas_certificate_expiry = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->gas_expiry)));
+        if ($request->gas_expiry != null) {
+            $forklift->gas_certificate_expiry = date('Y-m-d H:i:s', strtotime(str_replace('/', '-', $request->gas_expiry)));
         }
-        if($request->ability_expiry != null){
-            $forklift->ability_certificate_expiry = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->ability_expiry)));
+        if ($request->ability_expiry != null) {
+            $forklift->ability_certificate_expiry = date('Y-m-d H:i:s', strtotime(str_replace('/', '-', $request->ability_expiry)));
         }
 
         if ($request->file('gas_certificate')) {
@@ -310,32 +310,33 @@ class ForkliftController extends Controller
         $positions = $this->TcDeviceService->positions();
         foreach ($forklifts as $key => $value) {
             foreach ($positions as $val) {
-                if($value->device != null)
-                if ($value->device->tc_device_id == $val->deviceId) {
-                    $data[$key]['id'] = $value->device->tc_device_id;
-                    $data[$key]['make'] = $value->make;
-                    $data[$key]['model'] = $value->model;
-                    $data[$key]['reg_date'] = $value->reg_date;
-                    $data[$key]['reg_date'] = $value->reg_date;
-                    $data[$key]['company'] = $value->company == null ? "Not Assigned" : $value->company;
-                    $data[$key]['longitude'] = $val->longitude;
-                    $data[$key]['latitude'] = $val->latitude;
-                    $data[$key]['speed'] = $val->speed;
-                    $data[$key]['time'] = date('Y-m-d h:i A', strtotime($val->serverTime));
-                    // $data[$key]['position']  = $val;
-                }
+                if ($value->device != null)
+                    if ($value->device->tc_device_id == $val->deviceId) {
+                        $data[$key]['id'] = $value->device->tc_device_id;
+                        $data[$key]['make'] = $value->make;
+                        $data[$key]['model'] = $value->model;
+                        $data[$key]['reg_date'] = $value->reg_date;
+                        $data[$key]['reg_date'] = $value->reg_date;
+                        $data[$key]['company'] = $value->company == null ? "Not Assigned" : $value->company;
+                        $data[$key]['longitude'] = $val->longitude;
+                        $data[$key]['latitude'] = $val->latitude;
+                        $data[$key]['speed'] = $val->speed;
+                        $data[$key]['time'] = date('Y-m-d h:i A', strtotime($val->serverTime));
+                        // $data[$key]['position']  = $val;
+                    }
             }
         }
         // dd($data);
         return $data;
     }
 
-    public function allMaintenance(Request $request,$id){
-        if($request->ajax()){
-            $maintenances = Maintenance::where('forklift_id',$id)->with('forklift','forklift.device')->orderBy('created_at', 'DESC')->get();
+    public function allMaintenance(Request $request, $id)
+    {
+        if ($request->ajax()) {
+            $maintenances = Maintenance::where('forklift_id', $id)->with('forklift', 'forklift.device')->orderBy('created_at', 'DESC')->get();
             return DataTables::of($maintenances)->make(true);
         }
-        $total = Maintenance::where('forklift_id',$id)->with('forklift','forklift.device')->orderBy('created_at', 'DESC')->count();
-        return view('admin.forklift_maintenance',compact('id','total'));
+        $total = Maintenance::where('forklift_id', $id)->with('forklift', 'forklift.device')->orderBy('created_at', 'DESC')->count();
+        return view('admin.forklift_maintenance', compact('id', 'total'));
     }
 }
