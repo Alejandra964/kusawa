@@ -813,7 +813,7 @@
                     title: '{{ __('messages.type') }}',
                     render: function(data, type, row) {
                         if (data == 0) {
-                            return "{!! __('messages.internal_combustions') !!}"
+                            return "{!! __('messages.internal_combustion') !!}"
                         } else if (data == 1) {
                             return "{!! __('messages.electric') !!}"
                         } else if (data == 2) {
