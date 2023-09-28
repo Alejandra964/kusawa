@@ -57,7 +57,12 @@ class ForkliftController extends Controller
         $companies = Company::get();
         $devices = Device::whereDoesntHave('forklift')->get();
         $warehouses = Warehouse::where('company_id', Auth::user()->company_id)->get();
+
+        $operatorIds = Forklift::pluck('operator_id')->where('company_id', Auth::user()->company_id)->flatMap(function ($item) {
+            return explode(',', $item);
+        })->filter()->unique();
         $operators = User::where('type', 'Forklift Operator')->where('company_id', Auth::user()->company_id)
+            ->whereNotIn('operator_id', $operatorIds)
             ->get();
         // dd($operators);
         return view('user/forklifts', compact('companies', 'devices', 'warehouses', 'operators'));

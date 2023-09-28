@@ -486,7 +486,7 @@
     L.control.layers(baseMaps).addTo(leaflet);
 
     setInterval(function() {
-        // allPositions();
+        allPositions();
     }, 5000);
     var markers = [];
     var fitbounds = false;
