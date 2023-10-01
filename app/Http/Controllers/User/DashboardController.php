@@ -50,6 +50,27 @@ class DashboardController extends Controller
         return $this->DashboardService->idle_time();
     }
 
+    public function working_hours(Request $request)
+    {
+        $forklifts = Forklift::where('company_id',Auth::user()->company_id)->with('device')->get('id');
+        $device_ids = '';
+        foreach ($forklifts as $key => $value) {
+            if ($value->device != null) {
+                $device_ids .= "deviceId=" . $value->device->tc_device_id . "&";
+            }
+        }
+        $from = date('Y-m-d',strtotime('now'));
+        $to = $from . 'T23:59:59Z';
+        $from = $from . 'T00:00:00Z';
+        $summary =  $this->TcDeviceService->summary($device_ids,$from,$to);
+        $hours = 0;
+        foreach($summary as $value){
+            $hours += $value->engineHours / 3600000;
+        }
+        return $hours;
+    }
+
+
     public function alarms(Request $request)
     {
         $forklifts = Forklift::where('company_id', Auth::user()->company_id)->with('device')->get();

@@ -841,6 +841,7 @@ class ReportsController extends Controller
                 $response[$key]->impacts  = 0;
                 $response[$key]->accelerations  = 0;
                 $response[$key]->speed  = 0;
+                $response[$key]->idle  = 0;
                 foreach ($data as $d) {
                     foreach ($d['hardBreaking'] as $val) {
                         $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
@@ -866,6 +867,12 @@ class ReportsController extends Controller
                             $response[$key]->speed++;
                         }
                     }
+                    foreach ($d['Idle'] as $val) {
+                        $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
+                        if ($value->ibutton_key == $result) {
+                            $response[$key]->idle++;
+                        }
+                    }
                 }
             }
     
@@ -889,11 +896,9 @@ class ReportsController extends Controller
         $forklift  = Forklift::where('company_id', Auth::user()->company_id)
             // ->where('device_id', '!=', null)
             // ->where('device_id', '!=', 'Not assigned')
-            ->withCount(['corrective' => function ($query) use ($from, $to) {
-                $query->whereBetween('created_at', [$from, $to]);
-            }])
-            ->with('device', 'company', 'warehouse')->withCount('expired_general', 'expired_preventive')->paginate(10);
-
+            ->with('pending_maintenance','general_hours')
+            ->withCount('expired_general', 'expired_preventive','expired_corrective')
+            ->paginate(10);
         $device_ids = '';
         $data =  $this->TcDeviceService->positions();
         $response = [];
@@ -907,8 +912,8 @@ class ReportsController extends Controller
                         $device_ids .= "deviceId=" . $val->deviceId . "&";
                         $object = new stdClass();
                         $object->forklift = $value;
-                        $object->forklift = $value;
                         $object->position = $val;
+                        $object->current_engine_hours = isset($val->attributes->hours) ? round($val->attributes->hours / 3600000) : 0;
                         if (strtotime($val->serverTime) <= strtotime('-1 hour')) {
                             $object->position->status = "in_active";
                         } elseif ($val->attributes->motion == 1) {
@@ -940,12 +945,10 @@ class ReportsController extends Controller
                 array_push($response, $object);
             }
         }
-        // dd($response)   ;
-        $device_ids = substr($device_ids, 0, -1);
+        // dd($response);
 
         $from = explode("T", $from)[0];
         $to = explode("T", $to)[0];
-
         return view('user.reports.scoring.forklift', compact('response', 'forklift', 'from', 'to'));
     }
 }

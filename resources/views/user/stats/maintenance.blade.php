@@ -100,11 +100,11 @@
     <div class="col-md-8">
         <div class="card py-2 px-5">
             <div class="row">
-                <label class="col-md-1" style="  font-weight: bold;  margin-top: 10px;" for="">From:</label>
+                <label class="col-md-1" style="  font-weight: bold;  margin-top: 10px;" for="">{{  __('messages.from') }}:</label>
                 <input class="col-md-4 form-control " id="from" type="date" value="{{ date('Y-m-d') }}">
 
                 <label class="col-md-1" style="font-weight: bold;margin-left: 80px;margin-top: 10px;"
-                    for="">To:</label>
+                    for="">{{ __('messages.to') }}:</label>
                 <input class="col-md-4 form-control" id="to" value="{{ date('Y-m-d') }}" type="date">
                 <div class="col-md-1">
                     <button id="search" class="btn btn-sm btn-primary mt-1">Search</button>
@@ -300,24 +300,25 @@
             success: function(data) {
 
                 var values = [0, 0, 0, 0, 0, 0];
-                for (let i = 0; i < data.length; i++) {
-                    if (data[i].remaining_hours < 26) {
+                 Object.keys(data).forEach(key => {
+                    const value = data[key];
+                    if (value.hours < 26) {
                         values[4]++
 
-                    } else if (data[i].remaining_hours < 51) {
+                    } else if (value.hours < 51) {
                         values[3]++
-                    } else if (data[i].remaining_hours < 76) {
+                    } else if (value.hours < 76) {
                         values[2]++
 
-                    } else if (data[i].remaining_hours < 100) {
+                    } else if (value.hours < 100) {
                         values[1]++
 
                     } else {
                         values[0]++
 
                     }
+                });
 
-                }
 
                 // Example range values
                 var range = ["More than 100", "76-100", "51-75", "26-50", "0-25"];
@@ -384,28 +385,29 @@
             success: function(data) {
 
                 var values = [0, 0, 0, 0, 0, 0];
-                for (let i = 0; i < data.length; i++) {
-                    if (data[i].remaining_hours < 100) {
+                Object.keys(data).forEach(key => {
+                    const value = data[key];
+                    if (value.hours < 100) {
                         values[4]++
 
-                    } else if (data[i].remaining_hours < 251) {
+                    } else if (value.hours < 251) {
                         values[3]++
-                    } else if (data[i].remaining_hours < 501) {
+                    } else if (value.hours < 501) {
                         values[2]++
 
-                    } else if (data[i].remaining_hours < 1000) {
+                    } else if (value.hours < 1000) {
                         values[1]++
 
                     } else {
                         values[0]++
 
                     }
-
-                }
-
+                });
                 // Example range values
-                var range = ['{{ __('messages.more_than_100') }}', "501-1000", "251-500", "101-250", "0-100"];
-
+                var range = ['{{ __('messages.more_than_1000') }}', "501-1000", "251-500", "101-250",
+                    "0-1000"
+                ];
+               
                 // Get the canvas element
                 var ctx = document.getElementById('correctiveChart').getContext('2d');
 
@@ -469,28 +471,30 @@
             success: function(data) {
 
                 var values = [0, 0, 0, 0, 0, 0];
-                for (let i = 0; i < data.length; i++) {
-                    if (data[i].odometer < 100) {
+                
+                Object.keys(data).forEach(key => {
+                    const value = data[key];
+                    if (value.hours < 100) {
                         values[4]++
 
-                    } else if (data[i].odometer < 251) {
+                    } else if (value.hours < 251) {
                         values[3]++
-                    } else if (data[i].odometer < 501) {
+                    } else if (value.hours < 501) {
                         values[2]++
 
-                    } else if (data[i].odometer < 1000) {
+                    } else if (value.hours < 1000) {
                         values[1]++
 
                     } else {
                         values[0]++
 
                     }
-
-                }
-
+                });
+               
                 // Example range values
-                var range = ['{{ __('messages.more_than_100') }}', "501-1000", "251-500", "101-250", "0-100"];
-
+                var range = ['{{ __('messages.more_than_1000') }}', "501-1000", "251-500", "101-250",
+                    "0-1000"
+                ];
                 // Get the canvas element
                 var ctx = document.getElementById('odometerChart').getContext('2d');
 
@@ -554,15 +558,12 @@
                 var labels = [];
                 var values = [];
 
-
-                for (let i = 0; i < data.length; i++) {
-
-                    labels.push(data[i]);
-                    values.push(Math.floor(Math.random() * 90) + 10);
-                }
-                console.log(labels);
-                console.log(values);
-                // Example range values
+                Object.keys(data).forEach(key => {
+                    const value = data[key];
+                    labels.push(value.forklift.make);
+                    values.push(value.general_hours);
+                });
+               
 
                 // Get the canvas element
                 var ctx = document.getElementById('accumulatedChart').getContext('2d');

@@ -28,27 +28,8 @@ class MaintenanceController extends Controller
             $data = $data->filter(function ($value) {
                 return $value->forklift->company_id == Auth::user()->company_id;
             });
-            
-            $device_ids = '';
-            foreach ($data as &$value) {
-                // if($value->forklift->company_id != Auth::user()->company_id){
-                //     $value->forget();
-                // }
-                if ($value->forklift->device != null)
-                    $device_ids .= "deviceId=" . $value->forklift->device->tc_device_id . "&";
-            }
-            $device_ids = substr($device_ids, 0, -1);
-            // dd($device_ids);
-            $response  = $this->TcDeviceService->devicePosition($device_ids);
+            $response  = $this->TcDeviceService->positions();
             foreach($data as &$value){
-                // if($value->status == 1){
-                //     $value->expiry_status = "<span class='badge badge-success'>Completed</span>";
-                // }elseif($value->maintenance_at > now()->format('Y-m-d')){
-                //     $value->expiry_status = "<span class='badge badge-danger'>Expired</span>";
-                // }else{
-                //     $value->expiry_status = "<span class='badge badge-warning'>Pending</span>";
-
-                // }
                 $maintenance = date('Y-m-d',strtotime($value->maintenance_at));
                 $now = date('Y-m-d',strtotime('now'));
                 if($maintenance < $now){

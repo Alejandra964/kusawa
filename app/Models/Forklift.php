@@ -135,6 +135,15 @@ class Forklift extends Model
             ->orderByRaw('ABS(TIMESTAMPDIFF(SECOND, maintenance_at, NOW()))')
             ->orderBy('maintenance_at');
     }
+    public function expired_corrective()
+    {
+        return $this->hasOne(Maintenance::class, 'forklift_id')
+            ->where('preventive', 2)
+            ->where('status', 0)
+            ->whereDate('maintenance_at', '<', date('Y-m-d',strtotime('+ ' . $this->duration . ' days')));
+            // ->orderByRaw('ABS(TIMESTAMPDIFF(SECOND, maintenance_at, NOW()))')
+            // ->orderBy('maintenance_at');
+    }
 
     public function inspections()
     {
@@ -245,22 +254,22 @@ class Forklift extends Model
     {
         return $this->hasOne(Maintenance::class, 'forklift_id')
             ->where('preventive', 1)
-            ->where('status', 0)
-            ->where('type', 'Time')
-            ->where('maintenance_at', '>=', now())
-            ->latest('maintenance_at')
-            ->limit(1);
+            ->where('status', 0);
+            // ->where('type', 'Time')
+            // ->where('maintenance_at', '>=', now())
+            // ->latest('created_at')
+            // ->limit(1);
     }
 
     public function general_hours()
     {
         return $this->hasOne(Maintenance::class, 'forklift_id')
             ->where('preventive', 0)
-            ->where('status', 0)
-            ->where('type', 'Time')
-            ->where('maintenance_at', '>=', now())
-            ->latest('maintenance_at')
-            ->limit(1);
+            ->where('status', 0);
+            // ->where('type', 'Time')
+            // ->where('maintenance_at', '>=', now())
+            // ->latest('created_at')
+            // ->limit(1);
     }
 
     public function next_preventive()

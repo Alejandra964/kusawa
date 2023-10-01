@@ -368,10 +368,13 @@ class TcDeviceService
         $i = 0;
         $harshAcceleration_operators =[];
         $impacts_operators =[];
+        $idle_operators =[];
         $hardBreaking_operators =[];
         $data = [];
         $data['geofences'] = $geofences;
+        $data['idle'] = [];
         $data['hardBreaking'] = [];
+        $data['idle_operators'] = 0;
         $data['hardBreaking_operators'] = 0;
         $data['harshAcceleration'] = [];
         $data['harshAcceleration_operators'] = 0;
@@ -392,6 +395,14 @@ class TcDeviceService
             // }
             $event->attributes = json_decode($event->attributes);
             $event->p_attributes = json_decode($event->p_attributes);
+            if ($event->type == 'alarm' && $event->attributes->alarm == "Idle") {
+                $data['idle'][] = $event;
+
+                if(!in_array($event->p_attributes->driverUniqueId,$idle_operators)){
+                    $data['idle_operators']++;
+                    array_push($idle_operators,$event->p_attributes->driverUniqueId);
+                }
+            }
             if ($event->type == 'alarm' && $event->attributes->alarm == "hardBraking") {
                 $data['hardBreaking'][] = $event;
 
@@ -440,6 +451,7 @@ class TcDeviceService
                 $data[$i]['transmission'] = 0;
                 $data[$i]['oil'] = 0;
                 $data[$i]['temperature'] = 0;
+                $data[$i]['idle'] = 0;
                 $data[$i]['OverSpeed'] = 0;
                 $data[$i]['impacts'] = 0;
             }
@@ -465,6 +477,9 @@ class TcDeviceService
             if ($event->type == 'alarm' && $event->attributes->alarm == "OverSpeed") {
                 $data[$i]['OverSpeed']++;
             }
+            if ($event->type == 'alarm' && $event->attributes->alarm == "Idle") {
+                $data[$i]['idle']++;
+            }
             if ($key > 0 && !in_array($event->deviceId, $device_array)) {
                 $i++;
                 $data[$i]['deviceId']  = $event->deviceId;
@@ -472,6 +487,7 @@ class TcDeviceService
                 $data[$i]['harshAcceleration'] = 0;
                 $data[$i]['transmission'] = 0;
                 $data[$i]['oil'] = 0;
+                $data[$i]['idle'] = 0;
                 $data[$i]['OverSpeed'] = 0;
                 $data[$i]['temperature'] = 0;
                 $data[$i]['impacts'] = 0;
@@ -507,6 +523,7 @@ class TcDeviceService
                 $data[$i]['oil'] = [];
                 $data[$i]['temperature'] = [];
                 $data[$i]['OverSpeed'] = [];
+                $data[$i]['idle'] = [];
                 $data[$i]['impacts'] = [];
             }
 
@@ -531,6 +548,9 @@ class TcDeviceService
             if ($event->type == 'alarm' && json_decode($event->attributes)->alarm == "OverSpeed") {
                 $data[$i]['OverSpeed'][] = $event;
             }
+            if ($event->type == 'alarm' && json_decode($event->attributes)->alarm == "Idle") {
+                $data[$i]['idle'][] = $event;
+            }
             if ($key > 0 && !in_array($event->deviceid, $device_array)) {
                 $i++;
                 $data[$i]['deviceId']  = $event->deviceid;
@@ -538,6 +558,7 @@ class TcDeviceService
                 $data[$i]['harshAcceleration'] = [];
                 $data[$i]['transmission'] = [];
                 $data[$i]['oil'] = [];
+                $data[$i]['idle'] = [];
                 $data[$i]['OverSpeed'] = [];
                 $data[$i]['temperature'] = [];
                 $data[$i]['impacts'] = [];
@@ -579,6 +600,7 @@ class TcDeviceService
                 $data[$i]['transmission'] = 0;
                 $data[$i]['braking'] = 0;
                 $data[$i]['acceleration'] = 0;
+                $data[$i]['idle'] = 0;
                 $data[$i]['impacts'] = 0;
             }
             if ($event->type == 'alarm' && $event->attributes->alarm == "Temperature") {
@@ -592,6 +614,9 @@ class TcDeviceService
             }
             if ($event->type == 'alarm' && $event->attributes->alarm == 'hardAcceleration') {
                 $data[$i]['acceleration']++;
+            }
+            if ($event->type == 'alarm' && $event->attributes->alarm == "Idle") {
+                $data[$i]['impacts']++;
             }
             if ($event->type == 'alarm' && $event->attributes->alarm == 'alarm' && $event->attributes->alarm == "impact") {
                 $data[$i]['impacts']++;
@@ -607,6 +632,7 @@ class TcDeviceService
                 $data[$i]['transmission'] = 0;
                 $data[$i]['braking'] = 0;
                 $data[$i]['acceleration'] = 0;
+                $data[$i]['idle'] = 0;
                 $data[$i]['impacts'] = 0;
                 array_push($device_array, $event->deviceId);
             }
@@ -639,6 +665,7 @@ class TcDeviceService
         $data['transmission'] = [];
         $data['braking'] = [];
         $data['acceleration'] = [];
+        $data['idle'] = [];
         $data['impacts'] = [];
         foreach ($events as $key => $event) {
             if ($event->type == 'alarm' && $event->attributes->alarm == "Temperature") {
@@ -646,6 +673,9 @@ class TcDeviceService
             }
             if ($event->type == 'alarm' && $event->attributes->alarm == "Transmission") {
                 $data['transmission'][] = $event;
+            }
+            if ($event->type == 'alarm' && $event->attributes->alarm == "Idle") {
+                $data['idle'][] = $event;
             }
             if ($event->type == 'hardBraking') {
                 $data['braking'][] = $event;

@@ -15,6 +15,7 @@ return [
     'dashboard'=>'Dashboard',
     'working'=>'Work in motion',
     'working_graph'=>'<span style="width:50px;" >Working in Motion</span>',
+    'working_hours'=>'Working Hours',
     'status_idling'=>'Stationary Work',
     'shutdown'=>'Shutdown',
     'off'=>'Off',
@@ -138,6 +139,7 @@ return [
     'identification_n'=>'Identification Number',
     'identity_card'=>'Identity Card',
     'company_overiew'=>'Company Overiew',
+    'overspeed'=>'Overspeed',
     'total_forklifts'=>'Total Forklifts',
     'add_forklifts'=>'Add Forklifts',
     'select_forklift'=>'Select Forklift',
@@ -177,6 +179,7 @@ return [
     'last_reading'=>'Last Reading',
     'activities'=>'Activities',
     'alarms'=>'Alarms',
+    'alarm_type'=>'Alarm Tyoe',
     'on'=>'ON',
     'switched_on'=>'Switched on',
     'speed'=>'Speed',
@@ -198,6 +201,7 @@ return [
     'fleet'=>'Fleet',
     'use_of_fleet'=>'Fleet usage during the last 24 hours',
     'idle'=>'Idle Time',
+    'idle_event'=>'Idle ',
     
     'shift_hours'=>'Shift Hours',
     'summary'=>'Checklist Summary',
@@ -241,7 +245,7 @@ return [
     //user->reports
     'productivity'=>'Productivity', 
     'odometer'=>'Odometer',
-    'odometer_general_forklift'=>'Odometer Forklift with current General Maintenance',
+    'odometer_general_forklift'=>'Hourometer Forklift with current General Maintenance',
     'hr_prev_main'=>'Hrs to next Preventive Maint.',
     'hr_corr_main'=>'Hrs to next Corrective Maint.',
     'march'=>'March',
@@ -272,7 +276,7 @@ return [
     'transmission_oil'=>'Transmission Oil',
     'checklist'=>'GeoLiftCheck',
     'checklists_comments'=>'Checklists no comments',
-    'checklists'=>'Checklists',
+    'checklists'=>'GeoLiftCheck',
     'observed_checklist'=>'Observed Checklist',
     'commulative_hours'=>'Commulative Hours',
     'remaining_hours'=>'Remaining Hours',
@@ -393,7 +397,9 @@ return [
     'CNG' => 'CNG',
     'electric' => 'Electric',
     'internal_combustion' => 'Fuel',
-   
+
+    'from' => 'From',
+    'to' => 'To',
 
     'good_items' => 'Items with problems',
     'bad_items' => 'Items withh problems',
@@ -460,6 +466,7 @@ return [
     'remark'  => 'Remarks', 
     'number_of_cases'  => 'Number of cases', 
     'more_than_100'  => 'More than 100', 
+    'more_than_1000'  => 'More than 1000', 
 
     'cases'  => 'Cases', 
     'transfer'  => 'Transfer', 

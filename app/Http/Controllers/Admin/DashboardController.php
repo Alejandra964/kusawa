@@ -12,6 +12,7 @@ use App\Models\ForkliftInspection;
 use App\Services\TcDeviceService;
 use App\Models\Maintenance;
 use App\Models\User;
+use Dflydev\DotAccessData\Data;
 
 class DashboardController extends Controller
 {
@@ -86,9 +87,26 @@ class DashboardController extends Controller
     }
 
 
-    public function idle_time(Request $request)
+    public function working_hours(Request $request)
     {
-        return $this->DashboardService->idle_time();
+        $forklifts = Forklift::where('id','>',0)->with('device')->get('id');
+        $device_ids = '';
+        foreach ($forklifts as $key => $value) {
+            if ($value->device != null) {
+                $device_ids .= "deviceId=" . $value->device->tc_device_id . "&";
+            }
+        }
+        $device_ids = substr($device_ids, 0, -1);
+        $from = date('Y-m-d',strtotime('now'));
+        $to = $from . 'T23:59:59Z';
+        $from = $from . 'T00:00:00Z';
+        $summary =  $this->TcDeviceService->summary($device_ids,$from,$to);
+        $hours = 0;
+        // dd($summary);
+        foreach($summary as $value){
+            $hours += $value->engineHours / 3600000;
+        }
+        return $hours;
     }
 
     public function alarms(Request $request)
