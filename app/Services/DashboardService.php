@@ -10,6 +10,7 @@ use DateTime;
 use stdClass;
 use Config;
 use Illuminate\Support\Facades\DB;
+use Spatie\LaravelIgnition\Recorders\DumpRecorder\DumpHandler;
 
 class DashboardService
 {
@@ -101,11 +102,16 @@ class DashboardService
         $data['acceleration_vehicles'] = 0;
         $data['acceleration'] = 0;
         $data['impacts_vehicles'] = 0;
+        $data['idle_vehicles'] = 0;
+        $data['speed_vehicles'] = 0;
+        $data['speed'] = 0;
+        $data['idle'] = 0;
         $data['impacts'] = 0;
         
+        $speed_vehicles = [];
         $temperature_vehicles = [];
         $oil_vehicles = [];
-        $transmission_vehicles = [];
+        $idle_vehicles = [];
         $acceleration_vehicles = [];
         $braking_vehicles = [];
         $impacts_vehicles = [];
@@ -117,11 +123,11 @@ class DashboardService
                     array_push($temperature_vehicles,$event->deviceId);
                 }
             }
-            if ($event->type == 'alarm' && $event->attributes->alarm == "transmission") {
-                $data['transmission']++;
-                if(!in_array($event->deviceId,$transmission_vehicles)){
-                    $data['transmission_vehicles']++;
-                    array_push($transmission_vehicles,$event->deviceId);
+            if ($event->type == 'alarm' && $event->attributes->alarm == "Idle") {
+                $data['idle']++;
+                if(!in_array($event->deviceId,$idle_vehicles)){
+                    $data['idle_vehicles']++;
+                    array_push($idle_vehicles,$event->deviceId);
                 }
             }
             if ($event->type == 'alarm' && $event->attributes->alarm == "oil") {
@@ -150,6 +156,13 @@ class DashboardService
                 if(!in_array($event->deviceId,$impacts_vehicles)){
                     $data['impacts_vehicles']++;
                     array_push($impacts_vehicles,$event->deviceId);
+                }
+            }
+            if ($event->type == 'alarm' && $event->attributes->alarm == "OverSpeed") {
+                $data['speed']++;
+                if(!in_array($event->deviceId,$speed_vehicles)){
+                    $data['speed_vehicles']++;
+                    array_push($speed_vehicles,$event->deviceId);
                 }
             }
         }

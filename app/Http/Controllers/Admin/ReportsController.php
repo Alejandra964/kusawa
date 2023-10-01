@@ -210,6 +210,7 @@ class ReportsController extends Controller
                         $object = new stdClass();
                         $object->forklift = $value;
                         $object->position = $val;
+                        $object->current_engine_hours = isset($val->attributes->hours) ? round($val->attributes->hours / 3600000) : 0;
                         if (strtotime($val->serverTime) <= strtotime('-1 hour')) {
                             $object->position->status = "in_active";
                         } elseif ($val->attributes->motion == 1) {
@@ -834,6 +835,7 @@ class ReportsController extends Controller
             $response[$key]->impacts  = 0;
             $response[$key]->accelerations  = 0;
             $response[$key]->speed  = 0;
+            $response[$key]->idle  = 0;
             foreach ($data as $d) {
                 foreach ($d['hardBreaking'] as $val) {
                     $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
@@ -857,6 +859,12 @@ class ReportsController extends Controller
                     $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
                     if ($value->ibutton_key == $result) {
                         $response[$key]->speed++;
+                    }
+                }
+                foreach ($d['Idle'] as $val) {
+                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
+                    if ($value->ibutton_key == $result) {
+                        $response[$key]->idle++;
                     }
                 }
             }
@@ -889,10 +897,8 @@ class ReportsController extends Controller
 
         $forklift  = Forklift::where('id', '>', 0)
             ->with('device', 'company', 'warehouse')
-            ->withCount(['corrective' => function ($query) use ($from, $to) {
-                $query->whereBetween('created_at', [$from, $to]);
-            }])
-            ->withCount('expired_general', 'expired_preventive')
+            ->with('pending_maintenance','general_hours')
+            ->withCount('expired_general', 'expired_preventive','expired_corrective')
             ->paginate(10);
         $device_ids = '';
         $data =  $this->TcDeviceService->positions();
@@ -908,6 +914,7 @@ class ReportsController extends Controller
                         $object = new stdClass();
                         $object->forklift = $value;
                         $object->position = $val;
+                        $object->current_engine_hours = isset($val->attributes->hours) ? round($val->attributes->hours / 3600000) : 0;
                         if (strtotime($val->serverTime) <= strtotime('-1 hour')) {
                             $object->position->status = "in_active";
                         } elseif ($val->attributes->motion == 1) {

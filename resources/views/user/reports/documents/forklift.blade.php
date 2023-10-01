@@ -149,7 +149,6 @@
                         {{ __('messages.page_no', ['current' =>  $forklift->currentPage(), 'total' => $forklift->lastPage()]) }}
                     </span>
                 </div>
-
         </div>
     </div>
     <!--end::Container-->
@@ -165,12 +164,12 @@
                 <form action="{{ url('documents/forklifts') }}" method="GET">
                     <div class="row">
                         @csrf
-                        <label class="col-md-1" style="    margin-top: 10px;" for="">From:</label>
+                        <label class="col-md-1" style="    margin-top: 10px;" for="">{{  __('messages.from') }}:</label>
                         <input class="col-md-4 form-control " name="from" type="date"
                             value="{{ $from }}">
                         {{-- </div> 
                     <div class="row"> --}}
-                        <label class="col-md-1" style="    margin-top: 10px;" for="">To:</label>
+                        <label class="col-md-1" style="    margin-top: 10px;" for="">{{ __('messages.to') }}:</label>
                         <input class="col-md-4 form-control" name="to" value="{{ $to }}"
                             type="date">
                         <div class="col-md-1">

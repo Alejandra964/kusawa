@@ -221,12 +221,12 @@
                 <form action="{{ url('admin/operational/maintenance') }}" method="GET">
                     <div class="row">
                         @csrf
-                        <label class="col-md-1" style="    margin-top: 10px;" for="">From:</label>
+                        <label class="col-md-1" style="    margin-top: 10px;" for="">{{  __('messages.from') }}:</label>
                         <input class="col-md-4 form-control " name="from" type="date"
                             value="{{ $from }}">
                         {{-- </div> 
                     <div class="row"> --}}
-                        <label class="col-md-1" style="    margin-top: 10px;" for="">To:</label>
+                        <label class="col-md-1" style="    margin-top: 10px;" for="">{{ __('messages.to') }}:</label>
                         <input class="col-md-4 form-control" name="to" value="{{ $to }}"
                             type="date">
                         <div class="col-md-1">
@@ -940,11 +940,13 @@
                                                 $preventive = '-';
                                                 $preventive_count = '0';
                                                 if ($value->forklift->pending_maintenance != null) {
-                                                    $preventive_count = now()->diffInHours($value->forklift->pending_maintenance->maintenance_at);
-                                                    if ($value->forklift->pending_maintenance->maintenance_at < now()) {
-                                                        $preventive = '<span class="badge badge-danger">- ' . $preventive_count . '</span>';
-                                                    } else {
-                                                        $preventive = '<span class=""> ' . $preventive_count . '</span>';
+                                                    $preventive_count =  $value->current_engine_hours - $value->forklift->pending_maintenance->engine_hours;
+                                                    $preventive_count =   $value->forklift->pending_maintenance->hours - $preventive_count;
+                                                    if($preventive_count < 0){
+                                                            $preventive = '<span class="badge badge-danger">' . $preventive_count . '</span>';
+
+                                                    }else{
+                                                            $preventive = '<span class=""> ' . $preventive_count . '</span>';
                                                     }
                                                 }
                                             @endphp
@@ -956,11 +958,13 @@
                                                 $general = '-';
                                                 $general_count = '0';
                                                 if ($value->forklift->general_hours != null) {
-                                                    $general_count = now()->diffInHours($value->forklift->general_hours->maintenance_at);
-                                                    if ($value->forklift->general_hours->maintenance_at < now()) {
-                                                        $general = '<span class="badge badge-danger">- ' . $general_count . '</span>';
-                                                    } else {
-                                                        $general = '<span class=""> ' . $general_count . '</span>';
+                                                    $general_count =  $value->current_engine_hours - $value->forklift->general_hours->engine_hours;
+                                                    $general_count =   $value->forklift->general_hours->hours - $general_count;
+                                                    if($general_count < 0){
+                                                            $general = '<span class="badge badge-danger">' . $general_count . '</span>';
+
+                                                    }else{
+                                                            $general = '<span class=""> ' . $general_count . '</span>';
                                                     }
                                                 }
                                             @endphp

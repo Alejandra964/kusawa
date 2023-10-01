@@ -7,6 +7,8 @@ use App\Models\Device;
 use App\Models\Forklift;
 use App\Models\ForkliftInspection;
 use App\Models\InspectionQuestion;
+use App\Models\Maintenance;
+use App\Models\MaintenanceParameter;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -81,6 +83,8 @@ class StatsController extends Controller
         $data['details'] = [];
 
 
+        $data['observations'] = [];
+
         foreach ($response as $value) {
             if ($value->bad == null) {
                 $bad = 0;
@@ -94,7 +98,7 @@ class StatsController extends Controller
             }
             $data['details'][$i]['total_cases'] = $good + $bad;
             $data['details'][$i]['cases'] = $bad;
-            $data['observations'] = $value->bad;
+            $data['observations'][] = $value->bad;
         }
         $data['questions'] = InspectionQuestion::where('company_id', Auth::user()->company_id)->get();
         // }
@@ -269,75 +273,85 @@ class StatsController extends Controller
 
     public function nextPreventiveHours()
     {
-        $currentDateTime = date('Y-m-d H:i:s');
 
-        $maintenances = DB::table('maintenances AS m1')
-            ->select('m1.forklift_id', DB::raw('TIMESTAMPDIFF(HOUR, NOW(), m1.maintenance_at) AS remaining_hours'))
-            ->where('m1.type', "Time")
-            ->where('m1.maintenance_at', '>', $currentDateTime)
-            ->where('m1.preventive', 1)
-            ->get();
+        $forklifts = Forklift::where('company_id', Auth::user()->company_id)->pluck('id');
+        $data = Maintenance::whereIn('id', $forklifts)->where('preventive', 1)->with('forklift', 'forklift.device')->orderBy('created_at', 'DESC')->get();
+        $response  = $this->TcDeviceService->positions();
+        foreach ($data as &$value) {
+            foreach ($response as $val) {
+                if ($value->forklift->device != null) {
+                    if ($value->forklift->device->tc_device_id == $val->deviceId) {
+                        $value->current_engine_hours = isset($val->attributes->hours) ? round($val->attributes->hours / 3600000) : 0;
+                        $remaining = $value->current_engine_hours - $value->engine_hours;
+                        $value->hours = $value->hours - $remaining;
+                    }
+                }
+            }
+        }
 
+        $data = $data->sortBy('hours');
+        $response = [];
+        $prev = 0;
+        foreach ($data as $value) {
+            if ($prev != $value->forklift_id) {
+                array_push($response, $value);
+                $prev = $value->forklift_id;
+            }
+        }
 
-
-        return $maintenances;
+        // dd($data);
+        return $response;
     }
     public function nextGeneralHours()
     {
-        $currentDateTime = date('Y-m-d H:i:s');
+        $forklifts = Forklift::where('company_id', Auth::user()->company_id)->pluck('id');
+        $data = Maintenance::whereIn('id', $forklifts)->where('preventive', 1)->with('forklift', 'forklift.device')->orderBy('created_at', 'DESC')->get();
+        $response  = $this->TcDeviceService->positions();
+        foreach ($data as &$value) {
+            foreach ($response as $val) {
+                if ($value->forklift->device != null) {
+                    if ($value->forklift->device->tc_device_id == $val->deviceId) {
+                        $value->current_engine_hours = isset($val->attributes->hours) ? round($val->attributes->hours / 3600000) : 0;
+                        $remaining = $value->current_engine_hours - $value->engine_hours;
+                        $value->hours = $value->hours - $remaining;
+                    }
+                }
+            }
+        }
 
-        $maintenances = DB::table('maintenances AS m1')
-            ->select('m1.forklift_id', DB::raw('TIMESTAMPDIFF(HOUR, NOW(), m1.maintenance_at) AS remaining_hours'))
-            ->where('m1.type', "Time")
-            ->where('m1.maintenance_at', '>', $currentDateTime)
-            ->where('m1.preventive', 0)
-            ->get();
+        $data = $data->sortBy('hours');
+        $response = [];
+        $prev = 0;
+        foreach ($data as $value) {
+            if ($prev != $value->forklift_id) {
+                array_push($response, $value);
+                $prev = $value->forklift_id;
+            }
+        }
 
-
-
-        return $maintenances;
+        // dd($data);
+        return $response;
     }
     public function odometerMaintenance()
     {
-        $forklift = Forklift::where('company_id', Auth::user()->company_id)
-            ->join('maintenances', 'forklifts.id', '=', 'maintenances.forklift_id')
-            ->select('maintenances.*', 'forklifts.device_id')
-            ->where('maintenances.status', 0)
-            ->where('preventive', 0)
-            ->get();
+        $forklifts = Forklift::where('company_id', Auth::user()->company_id)->pluck('id');
 
-
-        $devices = [];
-        foreach ($forklift as $value) {
-            if (isset($value->device_id)) {
-                array_push($devices, $value->device_id);
-            }
-        }
-
-        $devices = Device::whereIn('id', $devices)->select('tc_device_id', 'id')->get();
-
-        foreach ($forklift as &$value) {
-            foreach ($devices as $val) {
-                if ($val->id == $value->device_id) {
-                    $value->tc_device_id = $val->tc_device_id;
-                }
-            }
-        }
-        $positions = $this->TcDeviceService->positions();
-        $maintenance = [];
-        foreach ($forklift as &$value) {
-            foreach ($positions as $val) {
-                if ($val->deviceId == $value->tc_device_id) {
-                    $position_hours = isset($val->attributes->hours) ? round($val->attributes->hours / 3600000) : 0;
-                    $value->position_engine_hours = $position_hours;
-
-                    $odometer  = $value->hours - ($position_hours - ($value->engine_hours == null ? 0 :  $value->engine_hours));
-                    array_push($maintenance, ["odometer" => $odometer]);
+        $data = Maintenance::whereIn('id', $forklifts)->where('preventive',0)->with('forklift', 'forklift.device')->orderBy('created_at', 'DESC')->get();
+        $response  = $this->TcDeviceService->positions();
+        foreach ($data as &$value) {
+            foreach ($response as $val) {
+                if ($value->forklift->device != null) {
+                    if ($value->forklift->device->tc_device_id == $val->deviceId) {
+                        $value->current_engine_hours = isset($val->attributes->hours) ? round($val->attributes->hours / 3600000) : 0;
+                        $remaining = $value->current_engine_hours - $value->engine_hours;
+                        $value->hours = $value->hours - $remaining;
+                    }
                 }
             }
         }
 
-        return $maintenance;
+        $data = $data->sortBy('hours');
+        return $data;
     }
     public function alarms($from, $to)
     {
@@ -374,14 +388,16 @@ class StatsController extends Controller
     }
     public function accumulatedHours()
     {
-        $brands = Forklift::where('company_id', Auth::user()->company_id)->pluck('make');
+        $forklifts = Forklift::where('company_id', Auth::user()->company_id)->pluck('id');
+        $brands = MaintenanceParameter::whereIn('id', $forklifts)->with('forklift')->get();
+
         return $brands;
     }
     public function productivity()
     {
         return view('user.stats.productivity');
     }
-    public function utilization($from,$to)
+    public function utilization($from, $to)
     {
         // $data['maintenance'] = Forklift::where('company_id', Auth::user()->company_id)->where('status', 'Maintenance')->count();
         // $data['fit'] = Forklift::where('company_id', Auth::user()->company_id)->where('status', '!=', 'Maintenance')->count();

@@ -181,12 +181,12 @@
                 <form action="{{ url('operational/control') }}" method="GET">
                     <div class="row">
                         @csrf
-                        <label class="col-md-1" style="    margin-top: 10px;" for="">From:</label>
+                        <label class="col-md-1" style="    margin-top: 10px;" for="">{{  __('messages.from') }}:</label>
                         <input class="col-md-4 form-control " name="from" type="date"
                             value="{{ $from }}">
                         {{-- </div> 
                     <div class="row"> --}}
-                        <label class="col-md-1" style="    margin-top: 10px;" for="">To:</label>
+                        <label class="col-md-1" style="    margin-top: 10px;" for="">{{ __('messages.to') }}:</label>
                         <input class="col-md-4 form-control" name="to" value="{{ $to }}"
                             type="date">
                         <div class="col-md-1">
@@ -1317,13 +1317,13 @@
             <table id="activities_table" class="table table-striped text-center">
                 <thead>
                     <tr>
-                        <th>Time</th>
-                        <th>{{ __('messages.alarms') }} Type</th>
+                        <th>{{ __("messages.time") }}</th>
+                        <th>{{ __('messages.alarm_type') }} </th>
                     </tr>
                 </thead>
                 <tbody id="activities_table_body">
                     <tr>
-                        <td colspan='2'>No data</td>
+                        <td colspan='2'>{{ __("messages.no_data") }}</td>
                     </tr>
                 </tbody>
             </table>
@@ -1459,9 +1459,9 @@
                 data_response = response
                 if (response.length == 0) {
                     toastr.error('{{ __('messages.no_data_found') }}');
-                    $("#speed").html("No data");
-                    $("#lastUpdate").html("No data");
-                    $("#address").html("No data");
+                    $("#speed").html("{{ __('messages.no_data') }}");
+                    $("#lastUpdate").html("{{ __('messages.no_data') }}");
+                    $("#address").html("{{ __('messages.no_data') }}");
 
                 } else {
                     $(".track-replay").hide()
@@ -1492,9 +1492,9 @@
                 data_response = response
                 if (response.length == 0) {
                     toastr.error('{{ __('messages.no_data_found') }}');
-                    $("#speed").html("No data");
-                    $("#lastUpdate").html("No data");
-                    $("#address").html("No data");
+                    $("#speed").html("{{ __('messages.no_data') }}");
+                    $("#lastUpdate").html("{{ __('messages.no_data') }}");
+                    $("#address").html("{{ __('messages.no_data') }}");
                 } else {
                     $(".track-replay").hide()
                     document.getElementById("plabackControls").style.display = "block"
@@ -1619,7 +1619,7 @@
             $("#activities_table_body").html("")
 
             if (alarms.length == 0) {
-                $("#activities_table_body").html("<tr ><td colspan='2'>No data</td></tr>")
+                $("#activities_table_body").html("<tr ><td colspan='2'>{{ __('messages.no_data') }}</td></tr>")
 
             } else {
                 for (let i = 0; i < alarms.length; i++) {
@@ -1634,6 +1634,8 @@
                         type = "{{ __('messages.hardAcceleration') }}"
                     } else if (alarms[i].attributes.alarm == "hardCornering") {
                         type = "{{ __('messages.hardCornering') }}"
+                    } else if (alarms[i].attributes.alarm == "Idle") {
+                        type = "{{ __('messages.idle') }}"
                     }else{
                         type = alarms[i].attributes.alarm
                     }
@@ -1650,7 +1652,7 @@
             $("#activities_table_body").html("")
 
             if (activities.length == 0) {
-                $("#activities_table_body").html("<tr ><td colspan='2'>No data</td></tr>")
+                $("#activities_table_body").html("<tr ><td colspan='2'>{{ __('messages.no_data') }}</td></tr>")
 
             } else {
                 for (let i = 0; i < activities.length; i++) {

@@ -25,14 +25,7 @@ class MaintenanceController extends Controller
     {
         if ($request->ajax()) {
             $data = Maintenance::where('id', '>', 0)->with('forklift','forklift.device')->orderBy('created_at', 'DESC')->get();
-            $device_ids = '';
-            foreach ($data as &$value) {
-                if ($value->forklift->device != null)
-                    $device_ids .= "deviceId=" . $value->forklift->device->tc_device_id . "&";
-            }
-            $device_ids = substr($device_ids, 0, -1);
-            // dd($device_ids);
-            $response  = $this->TcDeviceService->devicePosition($device_ids);
+            $response  = $this->TcDeviceService->positions();
             foreach($data as &$value){
                 foreach($response as $val){
                     if($value->forklift->device != null){

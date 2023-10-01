@@ -61,7 +61,7 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::get('get/operators/count', [AdminDashboardController::class, 'operator']);
   Route::get('devices/status', [AdminDashboardController::class, 'status']);
   Route::get('devices/shifts', [AdminDashboardController::class, 'shifts']);
-  Route::get('devices/idle', [AdminDashboardController::class, 'idle_time']);
+  Route::get('devices/idle', [AdminDashboardController::class, 'working_hours']);
   Route::get('devices/alarms', [AdminDashboardController::class, 'alarms']);
 
   Route::get('companies', [AdminCompaniesController::class, 'index']);
@@ -237,7 +237,7 @@ Route::group(['middleware' => ['userauth']], function () {
   Route::get('get/maintenances/count', [UserDashboardController::class, 'maintenance']);
   Route::get('get/operators/count', [UserDashboardController::class, 'operator']);
   Route::get('get/forklift/utilization', [UserDashboardController::class, 'utilization']);
-  Route::get('devices/idle', [UserDashboardController::class, 'idle_time']);
+  Route::get('devices/idle', [UserDashboardController::class, 'working_hours']);
   Route::get('devices/alarms', [UserDashboardController::class, 'alarms']);
   Route::get('devices/status', [UserDashboardController::class, 'status']);
   Route::get('devices/shifts', [UserDashboardController::class, 'shifts']);

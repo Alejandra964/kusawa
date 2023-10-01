@@ -175,12 +175,12 @@
                 <form action="{{ url('admin/scoring/operator') }}" method="GET">
                     <div class="row">
                         @csrf
-                        <label class="col-md-1" style="    margin-top: 10px;" for="">From:</label>
+                        <label class="col-md-1" style="    margin-top: 10px;" for="">{{  __('messages.from') }}:</label>
                         <input class="col-md-4 form-control " name="from" type="date"
                             value="{{ $from }}">
                         {{-- </div> 
                     <div class="row"> --}}
-                        <label class="col-md-1" style="    margin-top: 10px;" for="">To:</label>
+                        <label class="col-md-1" style="    margin-top: 10px;" for="">{{ __('messages.to') }}:</label>
                         <input class="col-md-4 form-control" name="to" value="{{ $to }}"
                             type="date">
                         <div class="col-md-1">
@@ -665,7 +665,7 @@
                         <tbody class="text-left">
                             @foreach ($response as $value)
                                 @php
-                                    $score = $value->impacts + $value->speed + $value->braking;
+                                    $score = $value->impacts + $value->speed + $value->braking + $value->idle;
                                 @endphp
                                 <tr class="operators" data="{{ json_encode($value) }}" style="cursor:pointer" score="{{ $score }}">
                                     <td>
@@ -694,7 +694,7 @@
                                     <td>{{ $value->name }}</td>
                                     <td>{{ $value->operator_id }}</td>
                                     <td>{{ $value->impacts }}</td>
-                                    <td>0</td>
+                                    <td>{{ $value->idle }}</td>
                                     <td>{{ $value->speed }}</td>
                                     <td>{{ $value->braking }}</td>
                                     <td>0</td>

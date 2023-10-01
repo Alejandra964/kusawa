@@ -182,12 +182,14 @@
                 <form action="{{ url('admin/operational/control') }}" method="GET">
                     <div class="row">
                         @csrf
-                        <label class="col-md-1" style="    margin-top: 10px;" for="">From:</label>
+                        <label class="col-md-1" style="    margin-top: 10px;"
+                            for="">{{ __('messages.from') }}:</label>
                         <input class="col-md-4 form-control " name="from" type="date"
                             value="{{ $from }}">
                         {{-- </div> 
                     <div class="row"> --}}
-                        <label class="col-md-1" style="    margin-top: 10px;" for="">To:</label>
+                        <label class="col-md-1" style="    margin-top: 10px;"
+                            for="">{{ __('messages.to') }}:</label>
                         <input class="col-md-4 form-control" name="to" value="{{ $to }}"
                             type="date">
                         <div class="col-md-1">
@@ -1372,13 +1374,13 @@
             <table id="activities_table" class="table table-striped text-center">
                 <thead>
                     <tr>
-                        <th>Time</th>
-                        <th>Alarm Type</th>
+                        <th>{{ __('messages.time') }}</th>
+                        <th>{{ __('messages.alarm_type') }}</th>
                     </tr>
                 </thead>
                 <tbody id="activities_table_body">
                     <tr>
-                        <td colspan='2'>No data</td>
+                        <td colspan='2'>{{ __('messages.no_data') }}</td>
                     </tr>
                 </tbody>
             </table>
@@ -1518,9 +1520,9 @@
                 data_response = response
                 if (response.length == 0) {
                     toastr.error('{{ __('messages.no_data_found') }}');
-                    $("#speed").html("No data");
-                    $("#lastUpdate").html("No data");
-                    $("#address").html("No data");
+                    $("#speed").html("{{ __('messages.no_data') }}");
+                    $("#lastUpdate").html("{{ __('messages.no_data') }}");
+                    $("#address").html("{{ __('messages.no_data') }}");
 
                 } else {
                     $(".track-replay").hide()
@@ -1551,9 +1553,9 @@
                 data_response = response
                 if (response.length == 0) {
                     toastr.error('{{ __('messages.no_data_found') }}');
-                    $("#speed").html("No data");
-                    $("#lastUpdate").html("No data");
-                    $("#address").html("No data");
+                    $("#speed").html("{{ __('messages.no_data') }}");
+                    $("#lastUpdate").html("{{ __('messages.no_data') }}");
+                    $("#address").html("{{ __('messages.no_data') }}");
                 } else {
                     $(".track-replay").hide()
                     document.getElementById("plabackControls").style.display = "block"
@@ -1674,478 +1676,483 @@
 
         $("#alarms_div").on('click', function() {
 
-            $("#activitiesModal").modal("show");
+                $("#activitiesModal").modal("show");
 
-            $("#activities_table_body").html("")
+                $("#activities_table_body").html("")
 
-            if (alarms.length == 0) {
-                $("#activities_table_body").html("<tr ><td colspan='2'>No data</td></tr>")
+                if (alarms.length == 0) {
+                    $("#activities_table_body").html(
+                        "<tr ><td colspan='2'>{{ __('messages.no_data') }}</td></tr>")
 
-            } else {
-                for (let i = 0; i < alarms.length; i++) {
-                    var formattedDate = (alarms[i].eventTime.slice(' ')[0])
-                        .trim();
+                } else {
+                    for (let i = 0; i < alarms.length; i++) {
+                        var formattedDate = (alarms[i].eventTime.slice(' ')[0])
+                            .trim();
 
-                    let type = ''
-                    if (alarms[i].attributes.alarm == "hardBraking") {
-                        type = "{{ __('messages.hardBraking') }}"
-                    } else if (alarms[i].attributes.alarm == "hardAcceleration") {
-                        type = "{{ __('messages.hardAcceleration') }}"
-                    } else if (alarms[i].attributes.alarm == "hardCornering") {
-                        type = "{{ __('messages.hardCornering') }}"
-                    } else {
-                        type = alarms[i].attributes.alarm
+                        let type = ''
+                        if (alarms[i].attributes.alarm == "hardBraking") {
+                            type = "{{ __('messages.hardBraking') }}"
+                        } else if (alarms[i].attributes.alarm == "hardAcceleration") {
+                            type = "{{ __('messages.hardAcceleration') }}"
+                        } else if (alarms[i].attributes.alarm == "hardCornering") {
+                            type = "{{ __('messages.hardCornering') }}"
+                            else if (alarms[i].attributes.alarm == "Idle") {
+                                type = "{{ __('messages.idle') }}"
+                            } else {
+                                type = alarms[i].attributes.alarm
+                            }
+                            addTableRow([alarms[i].eventTime, type])
+
+                        }
                     }
-                    addTableRow([alarms[i].eventTime, type])
-
-                }
-            }
-        });
-
-
-        $("#activities_div").on('click', function() {
-
-            $("#activitiesModal").modal("show");
-
-            $("#activities_table_body").html("")
-
-            if (activities.length == 0) {
-                $("#activities_table_body").html("<tr ><td colspan='2'>No data</td></tr>")
-
-            } else {
-                for (let i = 0; i < activities.length; i++) {
-                    var formattedDate = (activities[i].eventTime.slice(' ')[0])
-                        .trim();
-
-                    let type = ''
-                    if (activities[i].type == "ignitionOn") {
-                        type = "{{ __('messages.ignitionOn') }}"
-                    } else if (activities[i].type == "ignitionOff") {
-                        type = "{{ __('messages.ignitionOff') }}"
-                    } else if (activities[i].type == "geofenceEnter") {
-                        type = "{{ __('messages.geofenceEnter') }}"
-                    } else if (activities[i].type == "geofenceExit") {
-                        type = "{{ __('messages.geofenceExit') }}"
-                    } else if (activities[i].type == "driverChanged") {
-                        type = "{{ __('messages.driverChanged') }}"
-                    } else {
-                        type = activities[i].type
-                    }
-                    addTableRow([activities[i].eventTime, type])
-
-                }
-            }
-        });
-
-    }
-
-    function addTableRow(data) {
-        var table = document.getElementById("activities_table");
-        var tbody = table.getElementsByTagName('tbody')[0];
-
-        var row = tbody.insertRow();
-
-        for (var i = 0; i < data.length; i++) {
-            var cell = row.insertCell(i);
-            cell.innerHTML = data[i];
-        }
-    }
-
-
-
-    setInterval(() => {
-        let device = $("#tc_device_id").val()
-        if (device != 0) {
-            $.ajax({
-                url: "{{ url('admin/device/position') }}" + "/" + device,
-                method: "GET",
-                success: function(data) {
-                    data = data[0]
-                    // console.log(data);
-
-                    let serverTime = new Date(data.serverTime);
-
-                    let last_time =
-                        `${serverTime.getDate()}-${serverTime.getMonth()+1}-${serverTime.getFullYear()} ${serverTime.getHours()}:${serverTime.getMinutes()}:${serverTime.getSeconds()}`;
-                    let speed = (data.speed * 1.852).toFixed(2)
-
-
-                    if (typeof data.attributes.motion !== "undefined" && data
-                        .attributes.motion ==
-                        true) {
-                        $("#fork_state").html('{{ __('messages.machine_in_motion') }}');
-                    } else if (typeof data.attributes.motion !== "undefined" && data
-                        .attributes
-                        .motion == false) {
-                        $("#fork_state").html('{{ __('messages.machine_stop') }}');
-                    } else {
-                        $("#fork_state").html('{{ __('messages.machine_stop') }}');
-                    }
-
-
-                    if (typeof data.attributes.ignition !== "undefined" && data
-                        .attributes.ignition ==
-                        true) {
-                        $("#contact").html('{{ __('messages.on') }}');
-                    } else if (typeof data.attributes.ignition !== "undefined" && data
-                        .attributes
-                        .ignition == false) {
-                        $("#contact").html('{{ __('messages.off') }}');
-                    } else {
-                        $("#contact").html('{{ __('messages.off') }}');
-                    }
-
-                    $("#fork_last_time").html(last_time)
-                    $("#fork_speed").html(speed + "  kph");
-
-                }
-
-            })
-
-        }
-    }, 15000);
-
-
-    var selected = null
-    $(".forklifts").on('click', function() {
-
-        $(".forklifts").css("background-color", "");
-        $(this).css("background-color", "#cfe4fd");
-
-        var data = JSON.parse($(this).attr('data'));
-        // console.log(data);
-        selected = data
-        let address = "-"
-        let last_time = "-"
-        let speed = 0
-        let braking = 0
-        let accelerations = 0
-        let contact = "Off"
-        let motion = "Machine Stopped"
-        if (data.position != null) {
-            let serverTime = new Date(data.position.serverTime);
-            last_time =
-                `${serverTime.getDate()}-${serverTime.getMonth()+1}-${serverTime.getFullYear()} ${serverTime.getHours()}:${serverTime.getMinutes()}:${serverTime.getSeconds()}`;
-            braking = typeof data.braking !== 'undefined' ? data.braking : 0;
-            accelerations = typeof data.accelerations !== 'undefined' ? data.accelerations : 0;
-            contact = typeof data.position.attributes.ignition !== 'undefined' ? data.position.attributes
-                .ignition : "Off";
-            speed = (data.position.speed * 1.852).toFixed(2)
-            // motion = data.position.attributes.motion ? "Machine in Motion" : "Machine Stopped"
-            if (typeof data.position.attributes.ignition !== "undefined" && data.position.attributes.ignition ==
-                true) {
-                $("#contact").html('{{ __('messages.on') }}');
-            } else if (typeof data.position.attributes.ignition !== "undefined" && data.position.attributes
-                .ignition == false) {
-                $("#contact").html('{{ __('messages.off') }}');
-            } else {
-                $("#contact").html('{{ __('messages.off') }}');
-            }
-            if (typeof data.position.attributes.motion !== "undefined" && data.position.attributes.motion ==
-                true) {
-                $("#fork_state").html('{{ __('messages.machine_in_motion') }}');
-            } else if (typeof data.position.attributes.motion !== "undefined" && data.position.attributes
-                .motion == false) {
-                $("#fork_state").html('{{ __('messages.machine_stop') }}');
-            } else {
-                $("#fork_state").html('{{ __('messages.machine_stop') }}');
-            }
-        } else {
-            $("#fork_state").html('{{ __('messages.machine_stop') }}');
-            $("#contact").html('{{ __('messages.off') }}');
-        }
-        if (data.forklift.device != null) {
-            $("#tc_device_id").val(data.forklift.device.tc_device_id)
-        } else {
-            $("#tc_device_id").val(0)
-        }
-        if (data.forklift.warehouse != null) {
-            address = data.forklift.warehouse.name
-        }
-
-        $("#fork_loc").html(address)
-        $("#fork_speed").html(speed + " kph");
-        $("#fork_serie").html(data.forklift.serie)
-        $("#fork_id").html(data.forklift.reg_no)
-        $("#fork_brand").html(data.forklift.make)
-        $("#fork_model").html(data.forklift.model)
-        if (data.forklift.electric == 0) {
-            $("#fork_type").html("{{ __('messages.internal_combustion') }}")
-        } else if (data.forklift.electric == 1) {
-            $("#fork_type").html("{{ __('messages.electric') }}")
-        } else if (data.forklift.electric == 2) {
-            $("#fork_type").html("{{ __('messages.diesel') }}")
-        } else if (data.forklift.electric == 3) {
-            $("#fork_type").html("{{ __('messages.CNG') }}")
-        }
-        $("#fork_last_time").html(last_time)
-        $("#fork_alarms").html(braking + accelerations);
-        if (today_navigate != from_navigate) {
-            $(".info-table-header:last").trigger("click");
-        } else {
-            $(".info-table-header:first").trigger("click");
-        }
-    });
-
-    $("#fork_loc").on('click', function() {
-        document.getElementById("plabackControls").style.display = "none"
-        $("#mapModal").modal("show");
-        refreshMap()
-
-
-        setTimeout(function() {
-            if (selected != null && selected.position != null) {
-                var startLatLng = [selected.position.latitude, selected.position.longitude];
-                var startMarker = L.marker(startLatLng).addTo(leaflet);
-                startMarker.bindPopup('Last Location').openPopup();
-                leaflet.setView([selected.position.latitude, selected.position.longitude], 13);
-                toastr.success('Updated Location!');
-            } else {
-                toastr.error('Location not found!');
-            }
-        }, 2000);
-    });
-
-
-    $(".track-replay").on('click', function() {
-        // document.getElementByClassName("track-play").style.visibility = ""
-        $(this).hide()
-        myTimeout = setTimeout(playback(data_response), 500);
-    });
-
-
-    function playback(response) {
-
-        leaflet.eachLayer(function(layer) {
-            leaflet.removeLayer(layer);
-        });
-        leafletTitleLayer.addTo(leaflet);
-
-        $(".track-pause").hide();
-        $(".track-play").show();
-        // document.getElementById("plabackControls").style.visibility = "visible"
-        document.getElementById('plabackControls').style.display = 'block';
-
-        var chunkedLatLngs = [];
-        speed_address_time_course = [];
-        latlng = [];
-        var leafletIcon1 = "{{ asset('/images/admindriveractive3535.png') }}";
-        for (var i in response) {
-            // check++;
-            var marker1,
-                check = 0;
-            // for (var k in response[i]) {
-            if (check == 0) {
-                marker1 = L.marker([response[i]['latitude'], response[i]['longitude']], {
-                    icon: leafletIcon1
                 });
-                marker1.bindPopup("Trip# " + i + "<br>" + response[
-                    i]['duration'] + response[i][
-                    'stop_time'
-                ] + response[i]['date_time'], {
-                    closeButton: false
-                });
-                check++;
-            }
-            latlng.push([response[i]['latitude'], response[
-                i]['longitude']]);
-            speed_address_time_course.push([response[i]['speed'], response[
-                i]['address'], response[i]['updatedTime'], response[i]['course']]);
-            if (i == 0) {
-                leaflet.setView([response[i]['latitude'], response[
-                    i]['longitude']], 16);
-            }
-            // }
-            var line = L.polyline(latlng, {});
+
+
+            $("#activities_div").on('click', function() {
+
+                $("#activitiesModal").modal("show");
+
+                $("#activities_table_body").html("")
+
+                if (activities.length == 0) {
+                    $("#activities_table_body").html(
+                        "<tr ><td colspan='2'>{{ __('messages.no_data') }}</td></tr>")
+
+                } else {
+                    for (let i = 0; i < activities.length; i++) {
+                        var formattedDate = (activities[i].eventTime.slice(' ')[0])
+                            .trim();
+
+                        let type = ''
+                        if (activities[i].type == "ignitionOn") {
+                            type = "{{ __('messages.ignitionOn') }}"
+                        } else if (activities[i].type == "ignitionOff") {
+                            type = "{{ __('messages.ignitionOff') }}"
+                        } else if (activities[i].type == "geofenceEnter") {
+                            type = "{{ __('messages.geofenceEnter') }}"
+                        } else if (activities[i].type == "geofenceExit") {
+                            type = "{{ __('messages.geofenceExit') }}"
+                        } else if (activities[i].type == "driverChanged") {
+                            type = "{{ __('messages.driverChanged') }}"
+                        } else {
+                            type = activities[i].type
+                        }
+                        addTableRow([activities[i].eventTime, type])
+
+                    }
+                }
+            });
+
         }
-        var car_icon = L.icon({
-            iconUrl: "{{ asset('/images/admindriveractive3535.png') }}",
-            iconSize: [35, 35],
-            shadowSize: [50, 64],
-            iconAnchor: [15, 20],
-            shadowAnchor: [4, 62],
-            popupAnchor: [0, 0],
+
+        function addTableRow(data) {
+            var table = document.getElementById("activities_table");
+            var tbody = table.getElementsByTagName('tbody')[0];
+
+            var row = tbody.insertRow();
+
+            for (var i = 0; i < data.length; i++) {
+                var cell = row.insertCell(i);
+                cell.innerHTML = data[i];
+            }
+        }
 
 
+
+        setInterval(() => {
+            let device = $("#tc_device_id").val()
+            if (device != 0) {
+                $.ajax({
+                    url: "{{ url('admin/device/position') }}" + "/" + device,
+                    method: "GET",
+                    success: function(data) {
+                        data = data[0]
+                        // console.log(data);
+
+                        let serverTime = new Date(data.serverTime);
+
+                        let last_time =
+                            `${serverTime.getDate()}-${serverTime.getMonth()+1}-${serverTime.getFullYear()} ${serverTime.getHours()}:${serverTime.getMinutes()}:${serverTime.getSeconds()}`;
+                        let speed = (data.speed * 1.852).toFixed(2)
+
+
+                        if (typeof data.attributes.motion !== "undefined" && data
+                            .attributes.motion ==
+                            true) {
+                            $("#fork_state").html('{{ __('messages.machine_in_motion') }}');
+                        } else if (typeof data.attributes.motion !== "undefined" && data
+                            .attributes
+                            .motion == false) {
+                            $("#fork_state").html('{{ __('messages.machine_stop') }}');
+                        } else {
+                            $("#fork_state").html('{{ __('messages.machine_stop') }}');
+                        }
+
+
+                        if (typeof data.attributes.ignition !== "undefined" && data
+                            .attributes.ignition ==
+                            true) {
+                            $("#contact").html('{{ __('messages.on') }}');
+                        } else if (typeof data.attributes.ignition !== "undefined" && data
+                            .attributes
+                            .ignition == false) {
+                            $("#contact").html('{{ __('messages.off') }}');
+                        } else {
+                            $("#contact").html('{{ __('messages.off') }}');
+                        }
+
+                        $("#fork_last_time").html(last_time)
+                        $("#fork_speed").html(speed + "  kph");
+
+                    }
+
+                })
+
+            }
+        }, 15000);
+
+
+        var selected = null
+        $(".forklifts").on('click', function() {
+
+            $(".forklifts").css("background-color", "");
+            $(this).css("background-color", "#cfe4fd");
+
+            var data = JSON.parse($(this).attr('data'));
+            // console.log(data);
+            selected = data
+            let address = "-"
+            let last_time = "-"
+            let speed = 0
+            let braking = 0
+            let accelerations = 0
+            let contact = "Off"
+            let motion = "Machine Stopped"
+            if (data.position != null) {
+                let serverTime = new Date(data.position.serverTime);
+                last_time =
+                    `${serverTime.getDate()}-${serverTime.getMonth()+1}-${serverTime.getFullYear()} ${serverTime.getHours()}:${serverTime.getMinutes()}:${serverTime.getSeconds()}`;
+                braking = typeof data.braking !== 'undefined' ? data.braking : 0;
+                accelerations = typeof data.accelerations !== 'undefined' ? data.accelerations : 0;
+                contact = typeof data.position.attributes.ignition !== 'undefined' ? data.position.attributes
+                    .ignition : "Off";
+                speed = (data.position.speed * 1.852).toFixed(2)
+                // motion = data.position.attributes.motion ? "Machine in Motion" : "Machine Stopped"
+                if (typeof data.position.attributes.ignition !== "undefined" && data.position.attributes
+                    .ignition ==
+                    true) {
+                    $("#contact").html('{{ __('messages.on') }}');
+                } else if (typeof data.position.attributes.ignition !== "undefined" && data.position.attributes
+                    .ignition == false) {
+                    $("#contact").html('{{ __('messages.off') }}');
+                } else {
+                    $("#contact").html('{{ __('messages.off') }}');
+                }
+                if (typeof data.position.attributes.motion !== "undefined" && data.position.attributes.motion ==
+                    true) {
+                    $("#fork_state").html('{{ __('messages.machine_in_motion') }}');
+                } else if (typeof data.position.attributes.motion !== "undefined" && data.position.attributes
+                    .motion == false) {
+                    $("#fork_state").html('{{ __('messages.machine_stop') }}');
+                } else {
+                    $("#fork_state").html('{{ __('messages.machine_stop') }}');
+                }
+            } else {
+                $("#fork_state").html('{{ __('messages.machine_stop') }}');
+                $("#contact").html('{{ __('messages.off') }}');
+            }
+            if (data.forklift.device != null) {
+                $("#tc_device_id").val(data.forklift.device.tc_device_id)
+            } else {
+                $("#tc_device_id").val(0)
+            }
+            if (data.forklift.warehouse != null) {
+                address = data.forklift.warehouse.name
+            }
+
+            $("#fork_loc").html(address)
+            $("#fork_speed").html(speed + " kph");
+            $("#fork_serie").html(data.forklift.serie)
+            $("#fork_id").html(data.forklift.reg_no)
+            $("#fork_brand").html(data.forklift.make)
+            $("#fork_model").html(data.forklift.model)
+            if (data.forklift.electric == 0) {
+                $("#fork_type").html("{{ __('messages.internal_combustion') }}")
+            } else if (data.forklift.electric == 1) {
+                $("#fork_type").html("{{ __('messages.electric') }}")
+            } else if (data.forklift.electric == 2) {
+                $("#fork_type").html("{{ __('messages.diesel') }}")
+            } else if (data.forklift.electric == 3) {
+                $("#fork_type").html("{{ __('messages.CNG') }}")
+            }
+            $("#fork_last_time").html(last_time)
+            $("#fork_alarms").html(braking + accelerations);
+            if (today_navigate != from_navigate) {
+                $(".info-table-header:last").trigger("click");
+            } else {
+                $(".info-table-header:first").trigger("click");
+            }
         });
-        $("#speed").html((speed_address_time_course[0][0]).toFixed(2) + " kph");
-        $("#lastUpdate").html(speed_address_time_course[0][2]);
-        $("#address").html(speed_address_time_course[0][1] == null ? "N/A" :
-            speed_address_time_course[0][1]);
 
-        animatedMarker = L.AnimatedMarker = L.Marker.extend({
-            options: {
-                // meters
-                distance: $("#play-speed").children('option:selected').val(),
-                // ms
-                interval: 100,
-                // rotationAngle: 45,
-                // rotationAngle: 30,
-                draggable: false,
-                // animate on add?
-                autoStart: false
-                    // callback onend
-                    ,
-                onEnd: function() {
-                    $(".track-pause").hide();
-                    $(".track-play").hide();
-                    $(".track-replay").show();
-                    this._i = 0;
-                    // leaflet.removeLayer(this);
+        $("#fork_loc").on('click', function() {
+            document.getElementById("plabackControls").style.display = "none"
+            $("#mapModal").modal("show");
+            refreshMap()
+
+
+            setTimeout(function() {
+                if (selected != null && selected.position != null) {
+                    var startLatLng = [selected.position.latitude, selected.position.longitude];
+                    var startMarker = L.marker(startLatLng).addTo(leaflet);
+                    startMarker.bindPopup('Last Location').openPopup();
+                    leaflet.setView([selected.position.latitude, selected.position.longitude], 13);
+                    toastr.success('Updated Location!');
+                } else {
+                    toastr.error('Location not found!');
+                }
+            }, 2000);
+        });
+
+
+        $(".track-replay").on('click', function() {
+            // document.getElementByClassName("track-play").style.visibility = ""
+            $(this).hide()
+            myTimeout = setTimeout(playback(data_response), 500);
+        });
+
+
+        function playback(response) {
+
+            leaflet.eachLayer(function(layer) {
+                leaflet.removeLayer(layer);
+            });
+            leafletTitleLayer.addTo(leaflet);
+
+            $(".track-pause").hide();
+            $(".track-play").show();
+            // document.getElementById("plabackControls").style.visibility = "visible"
+            document.getElementById('plabackControls').style.display = 'block';
+
+            var chunkedLatLngs = [];
+            speed_address_time_course = [];
+            latlng = [];
+            var leafletIcon1 = "{{ asset('/images/admindriveractive3535.png') }}";
+            for (var i in response) {
+                // check++;
+                var marker1,
+                    check = 0;
+                // for (var k in response[i]) {
+                if (check == 0) {
+                    marker1 = L.marker([response[i]['latitude'], response[i]['longitude']], {
+                        icon: leafletIcon1
+                    });
+                    marker1.bindPopup("Trip# " + i + "<br>" + response[
+                        i]['duration'] + response[i][
+                        'stop_time'
+                    ] + response[i]['date_time'], {
+                        closeButton: false
+                    });
+                    check++;
+                }
+                latlng.push([response[i]['latitude'], response[
+                    i]['longitude']]);
+                speed_address_time_course.push([response[i]['speed'], response[
+                    i]['address'], response[i]['updatedTime'], response[i]['course']]);
+                if (i == 0) {
+                    leaflet.setView([response[i]['latitude'], response[
+                        i]['longitude']], 16);
+                }
+                // }
+                var line = L.polyline(latlng, {});
+            }
+            var car_icon = L.icon({
+                iconUrl: "{{ asset('/images/admindriveractive3535.png') }}",
+                iconSize: [35, 35],
+                shadowSize: [50, 64],
+                iconAnchor: [15, 20],
+                shadowAnchor: [4, 62],
+                popupAnchor: [0, 0],
+
+
+            });
+            $("#speed").html((speed_address_time_course[0][0]).toFixed(2) + " kph");
+            $("#lastUpdate").html(speed_address_time_course[0][2]);
+            $("#address").html(speed_address_time_course[0][1] == null ? "N/A" :
+                speed_address_time_course[0][1]);
+
+            animatedMarker = L.AnimatedMarker = L.Marker.extend({
+                options: {
+                    // meters
+                    distance: $("#play-speed").children('option:selected').val(),
+                    // ms
+                    interval: 100,
+                    // rotationAngle: 45,
+                    // rotationAngle: 30,
+                    draggable: false,
+                    // animate on add?
+                    autoStart: false
+                        // callback onend
+                        ,
+                    onEnd: function() {
+                        $(".track-pause").hide();
+                        $(".track-play").hide();
+                        $(".track-replay").show();
+                        this._i = 0;
+                        // leaflet.removeLayer(this);
+                    },
+                    clickable: false
                 },
-                clickable: false
-            },
 
-            initialize: function(latlngs, options) {
-                this.setLine(latlngs);
-                L.Marker.prototype.initialize.call(this, latlngs[0], options);
-            },
+                initialize: function(latlngs, options) {
+                    this.setLine(latlngs);
+                    L.Marker.prototype.initialize.call(this, latlngs[0], options);
+                },
 
-            // Breaks the line up into tiny chunks (see options) ONLY if CSS3 animations
-            // are not supported.
-            _chunk: function(latlngs) {
-                var i,
-                    len = latlngs.length,
-                    chunkedLatLngs = [];
+                // Breaks the line up into tiny chunks (see options) ONLY if CSS3 animations
+                // are not supported.
+                _chunk: function(latlngs) {
+                    var i,
+                        len = latlngs.length,
+                        chunkedLatLngs = [];
 
-                for (i = 1; i < len; i++) {
-                    // console.log('Next Option ' + i);
-                    var cur = latlngs[i - 1],
-                        next = latlngs[i],
-                        dist = cur.distanceTo(next),
-                        factor = this.options.distance / dist,
-                        dLat = factor * (next.lat - cur.lat),
-                        dLng = factor * (next.lng - cur.lng);
+                    for (i = 1; i < len; i++) {
+                        // console.log('Next Option ' + i);
+                        var cur = latlngs[i - 1],
+                            next = latlngs[i],
+                            dist = cur.distanceTo(next),
+                            factor = this.options.distance / dist,
+                            dLat = factor * (next.lat - cur.lat),
+                            dLng = factor * (next.lng - cur.lng);
 
-                    if (dist > this.options.distance) {
-                        while (dist > this.options.distance) {
-                            cur = new L.LatLng(cur.lat + dLat, cur.lng + dLng);
-                            dist = cur.distanceTo(next);
+                        if (dist > this.options.distance) {
+                            while (dist > this.options.distance) {
+                                cur = new L.LatLng(cur.lat + dLat, cur.lng + dLng);
+                                dist = cur.distanceTo(next);
+                                chunkedLatLngs.push(cur);
+                            }
+                        } else {
                             chunkedLatLngs.push(cur);
                         }
-                    } else {
-                        chunkedLatLngs.push(cur);
+
                     }
+                    chunkedLatLngs.push(latlngs[len - 1]);
+                    return chunkedLatLngs;
+                },
 
-                }
-                chunkedLatLngs.push(latlngs[len - 1]);
-                return chunkedLatLngs;
-            },
+                onAdd: function(map) {
+                    this.i = 0;
 
-            onAdd: function(map) {
-                this.i = 0;
-
-                L.Marker.prototype.onAdd.call(this, map);
-                var that = this;
-                $("body").on("click", ".track-play", function() {
-                    that.start();
-                    $(".track-pause").show();
-                    $(".track-play").hide();
-                    // console.log('Has started');
-                });
-                $("body").on("click", ".track-pause", function() {
-                    that.stop();
-                    $(".track-pause").hide();
-                    $(".track-play").show();
-                    // console.log('Has stoped');
-                });
-                // Start animating when added to the map
-                if (this.options.autoStart) {
-                    this.start();
-                }
-            },
-
-            animate: function() {
-                var getDistance = $("#play-speed").children('option:selected').val();
-                this.options.distance = getDistance;
-                var self = this,
-                    len = this._latlngs.length,
-                    speed = this.options.interval;
-
-                // Normalize the transition speed from vertex to vertex
-                if (this._i < len && this._i > 0) {
-                    speed = this._latlngs[this._i - 1].distanceTo(this._latlngs[this._i]) / this.options
-                        .distance * this.options.interval;
-                }
-
-                // Only if CSS3 transitions are supported
-                if (L.DomUtil.TRANSITION) {
-                    if (this._icon) {
-                        this._icon.style[L.DomUtil.TRANSITION] = ('all ' + speed + 'ms linear');
-                    }
-                    if (this._shadow) {
-                        this._shadow.style[L.DomUtil.TRANSITION] = 'all ' + speed + 'ms linear';
-                    }
-                }
-
-                // Move to the next vertex
-                this.setLatLng(this._latlngs[this._i]);
-                this._i++;
-
-                // Queue up the animation to the next next vertex
-                this._tid = setTimeout(function() {
-                    if (self._i === len) {
-                        self.options.onEnd.apply(self, Array.prototype.slice.call(arguments));
-                    } else {
-                        self.animate();
-                    }
-                }, speed);
-                var zoom;
-                if (this.options.distance < 60)
-                    zoom = 17;
-                else if (this.options.distance > 60 && this.options.distance < 260)
-                    zoom = 16;
-                else if (this.options.distance > 260 && this.options.distance < 200)
-                    zoom = 15;
-                else if (this.options.distance > 200 && this.options.distance < 400)
-                    zoom = 14;
-                else
-                    zoom = 13;
-                $("#speed").html((speed_address_time_course[this._i][0]).toFixed(2) + " kph");
-                $("#lastUpdate").html(speed_address_time_course[this._i][2]);
-                $("#address").html(speed_address_time_course[this._i][1] == null ? "N/A" :
-                    speed_address_time_course[this._i][1]);
-                if (this._i > 1) {
-                    polyline = L.polyline([
-                        [latlng[this._i - 2][0], latlng[this._i - 2][1]],
-                        [latlng[this._i - 1][0], latlng[this._i - 1][1]]
-                    ], {
-                        color: 'blue'
+                    L.Marker.prototype.onAdd.call(this, map);
+                    var that = this;
+                    $("body").on("click", ".track-play", function() {
+                        that.start();
+                        $(".track-pause").show();
+                        $(".track-play").hide();
+                        // console.log('Has started');
                     });
-                    leaflet.addLayer(polyline);
-                    leaflet.panTo([latlng[this._i - 1][0], latlng[this._i - 1][1]], {
-                        duration: 0.5, // Panning duration in seconds
-                        easeLinearity: 0.5, // Smoothness of the panning
-                        zoom: 10
+                    $("body").on("click", ".track-pause", function() {
+                        that.stop();
+                        $(".track-pause").hide();
+                        $(".track-play").show();
+                        // console.log('Has stoped');
                     });
+                    // Start animating when added to the map
+                    if (this.options.autoStart) {
+                        this.start();
+                    }
+                },
+
+                animate: function() {
+                    var getDistance = $("#play-speed").children('option:selected').val();
+                    this.options.distance = getDistance;
+                    var self = this,
+                        len = this._latlngs.length,
+                        speed = this.options.interval;
+
+                    // Normalize the transition speed from vertex to vertex
+                    if (this._i < len && this._i > 0) {
+                        speed = this._latlngs[this._i - 1].distanceTo(this._latlngs[this._i]) / this.options
+                            .distance * this.options.interval;
+                    }
+
+                    // Only if CSS3 transitions are supported
+                    if (L.DomUtil.TRANSITION) {
+                        if (this._icon) {
+                            this._icon.style[L.DomUtil.TRANSITION] = ('all ' + speed + 'ms linear');
+                        }
+                        if (this._shadow) {
+                            this._shadow.style[L.DomUtil.TRANSITION] = 'all ' + speed + 'ms linear';
+                        }
+                    }
+
+                    // Move to the next vertex
+                    this.setLatLng(this._latlngs[this._i]);
+                    this._i++;
+
+                    // Queue up the animation to the next next vertex
+                    this._tid = setTimeout(function() {
+                        if (self._i === len) {
+                            self.options.onEnd.apply(self, Array.prototype.slice.call(arguments));
+                        } else {
+                            self.animate();
+                        }
+                    }, speed);
+                    var zoom;
+                    if (this.options.distance < 60)
+                        zoom = 17;
+                    else if (this.options.distance > 60 && this.options.distance < 260)
+                        zoom = 16;
+                    else if (this.options.distance > 260 && this.options.distance < 200)
+                        zoom = 15;
+                    else if (this.options.distance > 200 && this.options.distance < 400)
+                        zoom = 14;
+                    else
+                        zoom = 13;
+                    $("#speed").html((speed_address_time_course[this._i][0]).toFixed(2) + " kph");
+                    $("#lastUpdate").html(speed_address_time_course[this._i][2]);
+                    $("#address").html(speed_address_time_course[this._i][1] == null ? "N/A" :
+                        speed_address_time_course[this._i][1]);
+                    if (this._i > 1) {
+                        polyline = L.polyline([
+                            [latlng[this._i - 2][0], latlng[this._i - 2][1]],
+                            [latlng[this._i - 1][0], latlng[this._i - 1][1]]
+                        ], {
+                            color: 'blue'
+                        });
+                        leaflet.addLayer(polyline);
+                        leaflet.panTo([latlng[this._i - 1][0], latlng[this._i - 1][1]], {
+                            duration: 0.5, // Panning duration in seconds
+                            easeLinearity: 0.5, // Smoothness of the panning
+                            zoom: 10
+                        });
+                    }
+                },
+                start: function() {
+                    this.animate();
+                },
+                stop: function() {
+                    if (this._tid) {
+                        clearTimeout(this._tid);
+                    }
+                },
+                setLine: function(latlngs) {
+                    if (L.DomUtil.TRANSITION) {
+                        // No need to to check up the line if we can animate using CSS3
+                        this._latlngs = latlngs;
+                    } else {
+                        // Chunk up the lines into options.distance bits
+                        this._latlngs = this._chunk(latlngs);
+                        this.options.distance = 5;
+                        this.options.interval = 100;
+                    }
+                    this._i = 0;
                 }
-            },
-            start: function() {
-                this.animate();
-            },
-            stop: function() {
-                if (this._tid) {
-                    clearTimeout(this._tid);
-                }
-            },
-            setLine: function(latlngs) {
-                if (L.DomUtil.TRANSITION) {
-                    // No need to to check up the line if we can animate using CSS3
-                    this._latlngs = latlngs;
-                } else {
-                    // Chunk up the lines into options.distance bits
-                    this._latlngs = this._chunk(latlngs);
-                    this.options.distance = 5;
-                    this.options.interval = 100;
-                }
-                this._i = 0;
-            }
-        });
-        L.animatedMarker = function(latlngs, options) {
-            return new L.AnimatedMarker(latlngs, options);
-        };
-        animatedMarker = L.animatedMarker(line.getLatLngs(), {});
-        leaflet.addLayer(animatedMarker);
-    }
+            });
+            L.animatedMarker = function(latlngs, options) {
+                return new L.AnimatedMarker(latlngs, options);
+            };
+            animatedMarker = L.animatedMarker(line.getLatLngs(), {});
+            leaflet.addLayer(animatedMarker);
+        }
 </script>
 @include('admin.includes.footer')
