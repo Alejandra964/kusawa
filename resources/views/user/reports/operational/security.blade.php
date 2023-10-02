@@ -800,8 +800,23 @@
                                             {{-- <td>{{ isset($value->position->attributes->ignition) && $value->position->attributes->ignition ? 'On' : 'Off' }}
                                             </td> --}}
                                             {{-- <td>{{ isset($value->braking) ? $value->braking : 0 }}</td> --}}
-                                            <td id="{{ 'remaining-hours-' . $value->forklift->id }}">
-                                                {{ $value->forklift->pending_maintenance == null ? '-' : now()->diffInHours($value->forklift->pending_maintenance->maintenance_at) }}
+                                            @php
+                                                $preventive = '-';
+                                                $preventive_count = '0';
+                                                if ($value->forklift->pending_maintenance != null) {
+                                                    $preventive_count =  $value->current_engine_hours - $value->forklift->pending_maintenance->engine_hours;
+                                                    $preventive_count =   $value->forklift->pending_maintenance->hours - $preventive_count;
+                                                    if($preventive_count < 0){
+                                                            $preventive = '<span class="badge badge-danger">' . $preventive_count . '</span>';
+
+                                                    }else{
+                                                            $preventive = '<span class=""> ' . $preventive_count . '</span>';
+                                                    }
+                                                }
+                                            @endphp
+                                            <td id="{{ 'remaining-hours-' . $value->forklift->id }}"
+                                                data-preventive="{{ $preventive_count }}">
+                                                {!! $preventive !!}
                                             </td>
 
                                         </tr>

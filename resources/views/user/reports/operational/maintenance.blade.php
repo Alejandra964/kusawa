@@ -218,12 +218,14 @@
                 <form action="{{ url('operational/maintenance') }}" method="GET">
                     <div class="row">
                         @csrf
-                        <label class="col-md-1" style="    margin-top: 10px;" for="">{{  __('messages.from') }}:</label>
+                        <label class="col-md-1" style="    margin-top: 10px;"
+                            for="">{{ __('messages.from') }}:</label>
                         <input class="col-md-4 form-control " name="from" type="date"
                             value="{{ $from }}">
                         {{-- </div> 
                     <div class="row"> --}}
-                        <label class="col-md-1" style="    margin-top: 10px;" for="">{{ __('messages.to') }}:</label>
+                        <label class="col-md-1" style="    margin-top: 10px;"
+                            for="">{{ __('messages.to') }}:</label>
                         <input class="col-md-4 form-control" name="to" value="{{ $to }}"
                             type="date">
                         <div class="col-md-1">
@@ -321,7 +323,7 @@
                                     <span id="hrs_to_next_maintenance"> 0</span></span>
                             </div>
                             <div class="col-lg-4 three-tabs spanflx p-0 ">
-                                <p class="fw-600">{{ __('messages.hr_corr_main') }}</p>
+                                <p class="fw-600">{{ __('messages.hr_gen_main') }}</p>
                                 <span class="text-muted justify-content-start">
                                     <span id="corrective_hours"> 0</span></span>
                             </div>
@@ -605,7 +607,7 @@
                                                 <span>{{ __('messages.accumulated_hours_general') }}</span>
                                             </div>
                                         </th>
-                                        
+
                                         <th class="th-lg" scope="col">
                                             <div>
                                                 <svg width="10" height="23" viewBox="0 0 10 23"
@@ -888,9 +890,10 @@
                                                 $preventive = '-';
                                                 $preventive_count = '0';
                                                 if ($value->forklift->pending_maintenance != null) {
-                                                    $preventive_count = now()->diffInHours($value->forklift->pending_maintenance->maintenance_at);
-                                                    if ($value->forklift->pending_maintenance->maintenance_at < now()) {
-                                                        $preventive = '<span class="badge badge-danger">- ' . $preventive_count . '</span>';
+                                                    $preventive_count = $value->current_engine_hours - $value->forklift->pending_maintenance->engine_hours;
+                                                    $preventive_count = $value->forklift->pending_maintenance->hours - $preventive_count;
+                                                    if ($preventive_count < 0) {
+                                                        $preventive = '<span class="badge badge-danger">' . $preventive_count . '</span>';
                                                     } else {
                                                         $preventive = '<span class=""> ' . $preventive_count . '</span>';
                                                     }
@@ -904,9 +907,10 @@
                                                 $general = '-';
                                                 $general_count = '0';
                                                 if ($value->forklift->general_hours != null) {
-                                                    $general_count = now()->diffInHours($value->forklift->general_hours->maintenance_at);
-                                                    if ($value->forklift->general_hours->maintenance_at < now()) {
-                                                        $general = '<span class="badge badge-danger">- ' . $general_count . '</span>';
+                                                    $general_count = $value->current_engine_hours - $value->forklift->general_hours->engine_hours;
+                                                    $general_count = $value->forklift->general_hours->hours - $general_count;
+                                                    if ($general_count < 0) {
+                                                        $general = '<span class="badge badge-danger">' . $general_count . '</span>';
                                                     } else {
                                                         $general = '<span class=""> ' . $general_count . '</span>';
                                                     }
@@ -916,7 +920,8 @@
                                                 data-general="{{ $general_count }}">
                                                 {!! $general !!}
                                             </td>
-                                            <td>{{ (count($value->forklift->latest_corrective) != 0 && $value->forklift->latest_corrective != null ) ? explode(' ',$value->forklift->latest_corrective[count($value->forklift->latest_corrective) -1]->maintenance_at)[0] : '-' }}</td>
+                                            {{-- <td>{{ count($value->forklift->latest_corrective) != 0 && $value->forklift->latest_corrective != null ? explode(' ', $value->forklift->latest_corrective[count($value->forklift->latest_corrective) - 1]->maintenance_at)[0] : '-' }}
+                                            </td> --}}
                                             <td>{{ $value->temperature }}</td>
                                             <td>{{ $value->oil }}</td>
                                             <td>{{ $value->transmission }}</td>
@@ -1322,13 +1327,13 @@
         $("#fork_loc").html(address)
         $("#fork_speed").html(speed);
         $("#fork_state").html(motion);
-        if(data.forklift.electric == 0){
+        if (data.forklift.electric == 0) {
             $("#fork_type").html("{{ __('messages.internal_combustion') }}")
-        }else if(data.forklift.electric == 1){
+        } else if (data.forklift.electric == 1) {
             $("#fork_type").html("{{ __('messages.electric') }}")
-        }else if(data.forklift.electric == 2){
+        } else if (data.forklift.electric == 2) {
             $("#fork_type").html("{{ __('messages.diesel') }}")
-        }else if(data.forklift.electric == 3){
+        } else if (data.forklift.electric == 3) {
             $("#fork_type").html("{{ __('messages.CNG') }}")
         }
         $("#fork_id").html(data.forklift.reg_no)

@@ -98,7 +98,10 @@ class StatsController extends Controller
             }
             $data['details'][$i]['total_cases'] = $good + $bad;
             $data['details'][$i]['cases'] = $bad;
-            $data['observations'][] = $value->bad;
+            foreach($value->bad as $case){
+                array_push($data['observations'],$case);
+            }
+
         }
         $data['questions'] = InspectionQuestion::where('company_id', Auth::user()->company_id)->get();
         // }

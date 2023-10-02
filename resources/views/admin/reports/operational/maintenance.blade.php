@@ -337,7 +337,7 @@
                                     <span id="hrs_to_next_maintenance"> 0</span></span>
                             </div>
                             <div class="col-lg-4 three-tabs spanflx p-0 ">
-                                <p class="fw-600">{{ __('messages.hr_corr_main') }}</p>
+                                <p class="fw-600">{{ __('messages.hr_gen_main') }}</p>
                                 <span class="text-muted justify-content-start">
                                     <span id="corrective_hours"> 0</span></span>
                             </div>
@@ -972,7 +972,7 @@
                                                 data-general="{{ $general_count }}">
                                                 {!! $general !!}
                                             </td>
-                                            <td>{{ (count($value->forklift->latest_corrective) != 0 && $value->forklift->latest_corrective != null ) ? explode(' ',$value->forklift->latest_corrective[count($value->forklift->latest_corrective) -1]->maintenance_at)[0] : '-' }}</td>
+                                            {{-- <td>{{ (count($value->forklift->latest_corrective) != 0 && $value->forklift->latest_corrective != null ) ? explode(' ',$value->forklift->latest_corrective[count($value->forklift->latest_corrective) -1]->maintenance_at)[0] : '-' }}</td> --}}
                                             {{-- <td>{{ $value->forklift->latest_corrective != null ?? substr($value->forklift->latest_corrective[count($value->forklift->latest_corrective) -1]->maintenance_at, 0, strpos($value->forklift->latest_corrective[count($value->forklift->latest_corrective) -1]->maintenance_at, ' ') ?: strlen($value->forklift->latest_corrective[count($value->forklift->latest_corrective) -1]->maintenance_at)) }}</td> --}}
                                             <td>{{ $value->temperature }}</td>
                                             <td>{{ $value->oil }}</td>

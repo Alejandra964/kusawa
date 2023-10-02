@@ -243,7 +243,7 @@ return [
     'odometer' => 'Horómetro',
     'odometer_general_forklift' => 'Horómetro Montacargas con Mantenimiento General Vigente',
     'hr_prev_main' => 'Horas Restantes Mant. Preventivo',
-    'hr_corr_main' => 'Horas Restantes Mant. Correctivo',
+    'hr_gen_main' => 'Horas Restantes Mant. General',
     'scheduled_hrs' => 'Horas programadas Mantenimiento',
     'add_maintenance' => 'Agregar Mantenimiento',
     'general_maintenance' => 'Mantenimiento General',

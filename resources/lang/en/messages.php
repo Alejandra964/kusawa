@@ -247,7 +247,7 @@ return [
     'odometer'=>'Odometer',
     'odometer_general_forklift'=>'Hourometer Forklift with current General Maintenance',
     'hr_prev_main'=>'Hrs to next Preventive Maint.',
-    'hr_corr_main'=>'Hrs to next Corrective Maint.',
+    'hr_gen_main'=>'Hrs to next General Maint.',
     'march'=>'March',
     'scheduled_hrs'=>'Scheduled Hrs',
     'general_maintenance'=>'Maintenance General',

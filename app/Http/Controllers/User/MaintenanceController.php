@@ -30,11 +30,6 @@ class MaintenanceController extends Controller
             });
             $response  = $this->TcDeviceService->positions();
             foreach($data as &$value){
-                $maintenance = date('Y-m-d',strtotime($value->maintenance_at));
-                $now = date('Y-m-d',strtotime('now'));
-                if($maintenance < $now){
-                    $value->expiry_status = 'expired';
-                }
                 foreach($response as $val){
                     if($value->forklift->device != null){
                         if($value->forklift->device->tc_device_id == $val->deviceId){
