@@ -100,7 +100,8 @@
     <div class="col-md-8">
         <div class="card py-2 px-5">
             <div class="row">
-                <label class="col-md-1" style="  font-weight: bold;  margin-top: 10px;" for="">{{  __('messages.from') }}:</label>
+                <label class="col-md-1" style="  font-weight: bold;  margin-top: 10px;"
+                    for="">{{ __('messages.from') }}:</label>
                 <input class="col-md-4 form-control " id="from" type="date" value="{{ date('Y-m-d') }}">
 
                 <label class="col-md-1" style="font-weight: bold;margin-left: 80px;margin-top: 10px;"
@@ -290,7 +291,7 @@
                         html += '</tr>'
                     } else {
                         remaining_cases += data.observations.length - 3
-                        remaining_total += data.observations.length - 3
+                        remaining_total += data.observations.length
                         break;
                     }
                 }
@@ -303,88 +304,45 @@
 
                 html += '<tr>'
                 html += '<th>TOTAL</th>'
-                html += '<th>' + all_cases + '</th>'
+                html += '<th>' + remaining_total + '</th>'
                 html += '<th>100%</th>'
                 html += '</tr>'
 
                 $("#observation_body").html(html)
 
                 $("#observation_table").on('click', function() {
-                    var columnCounts = {
-                        radiator_level: 0,
-                        engine_oil: 0,
-                        hydraulic_oil: 0,
-                        brake_fluid: 0,
-                        battery_electrolyte: 0,
-                        fuel: 0,
-                        Leaks: 0,
-                        mast_chains: 0,
-                        hydraulic_drive: 0,
-                        hydraulic_hoses: 0,
-                        mirrors: 0,
-                        pedals: 0,
-                        tires: 0,
-                        forks: 0,
-                        retro_horn: 0,
-                        flasher_beacon: 0
-                    };
+                    var columnCounts = {};
+                    let html = ''
 
                     // Iterate over the array
                     for (var i = 0; i < data.observations.length; i++) {
                         var observation = data.observations[i];
 
-                        // Iterate over the columns and check for "Bad" value
-                        // for (var column in columnCounts) {
-                        //     if (observation[column] === 'Bad') {
-                        //         columnCounts[column]++;
-                        //     }
+                        // if (!columnCounts.some(item => item.question === data.observation[i].question)) {
+                        //     columnCounts.push({
+                        //         "question": data.observation[i].question,
+                        //         "value": data.observation[i].value
+                        //     });
                         // }
+                        // var foundObject = columnCounts.find(item => item.question ===
+                        //     data.observation[i].question);
+
+                        // // Check if the object was found
+                        // if (foundObject) {
+                        //     // Increment the value property
+                        //     foundObject.value += 1;
+                        // }
+
+
+                        html += '<tr>'
+                        html += '<th>' + observation.question + '</th>'
+                        html += '<td>' + observation.condition + '</td>'
+                        html += '<td>' + ((1 / data.observations.length) * 100)
+                            .toFixed(0) +
+                            '%</td>'
+                        html += '</tr>'
                     }
 
-                    // Display the counts for each column
-                    let html = ''
-                    // let label, sum_cases = 0;
-                    // for (var column in columnCounts) {
-                    //     if (column == 'radiator_level')
-                    //         label = "{{ __('messages.radiator_level') }}";
-                    //     if (column == 'engine_oil')
-                    //         label = "{{ __('messages.engine_oil') }}";
-                    //     if (column == 'hydraulic_oil')
-                    //         label = "{{ __('messages.hydraulic_oil') }}";
-                    //     if (column == 'brake_fluid')
-                    //         label = "{{ __('messages.brake_fluid') }}";
-                    //     if (column == 'battery_electrolyte')
-                    //         label = "{{ __('messages.battery_electrolyte') }}";
-                    //     if (column == 'fuel')
-                    //         label = "{{ __('messages.fuel') }}";
-                    //     if (column == 'leaks')
-                    //         label = "{{ __('messages.leaks') }}";
-                    //     if (column == 'mast_chains')
-                    //         label = "{{ __('messages.mast_chains') }}";
-                    //     if (column == 'hydraulic_drive')
-                    //         label = "{{ __('messages.hydraulic_drive') }}";
-                    //     if (column == 'hydraulic_hoses')
-                    //         label = "{{ __('messages.hydraulic_hoses') }}";
-                    //     if (column == 'mirrors')
-                    //         label = "{{ __('messages.mirrors') }}";
-                    //     if (column == 'pedals')
-                    //         label = "{{ __('messages.pedals') }}";
-                    //     if (column == 'tires')
-                    //         label = "{{ __('messages.tires') }}";
-                    //     if (column == 'forks')
-                    //         label = "{{ __('messages.forks') }}";
-                    //     if (column == 'retro_horn')
-                    //         label = "{{ __('messages.retro_horns') }}";
-                    //     if (column == 'flasher_beacon')
-                    //         label = "{{ __('messages.flasher_beacon') }}";
-
-                    html += '<tr>'
-                    html += '<th>' + observation.question + '</th>'
-                    html += '<td>' + observation.condition + '</td>'
-                    html += '<td>' + ((1 / data.details.length) * 100)
-                        .toFixed(0) +
-                        '%</td>'
-                    html += '</tr>'
 
                     //     sum_cases += columnCounts[column]
                     //     // console.log(column + " Count:", columnCounts[column]);
@@ -392,7 +350,7 @@
 
                     html += '<tr>'
                     html += '<th>TOTAL</th>'
-                    html += '<th>' + data.details.length + '</th>'
+                    html += '<th>' + data.observations.length + '</th>'
                     html += '<th>100%</th>'
                     html += '</tr>'
 

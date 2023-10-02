@@ -180,12 +180,14 @@
                 <form action="{{ url('admin/operational/security') }}" method="GET">
                     <div class="row">
                         @csrf
-                        <label class="col-md-1" style="    margin-top: 10px;" for="">{{  __('messages.from') }}:</label>
+                        <label class="col-md-1" style="    margin-top: 10px;"
+                            for="">{{ __('messages.from') }}:</label>
                         <input class="col-md-4 form-control " name="from" type="date"
                             value="{{ $from }}">
                         {{-- </div> 
                     <div class="row"> --}}
-                        <label class="col-md-1" style="    margin-top: 10px;" for="">{{ __('messages.to') }}:</label>
+                        <label class="col-md-1" style="    margin-top: 10px;"
+                            for="">{{ __('messages.to') }}:</label>
                         <input class="col-md-4 form-control" name="to" value="{{ $to }}"
                             type="date">
                         <div class="col-md-1">
@@ -816,8 +818,22 @@
                                             {{-- <td>{{ isset($value->position->attributes->ignition) && $value->position->attributes->ignition ? 'On' : 'Off' }}
                                             </td> --}}
                                             {{-- <td>{{ isset($value->braking) ? $value->braking : 0 }}</td> --}}
-                                            <td id="{{ 'remaining-hours-' . $value->forklift->id }}">
-                                                {{ $value->forklift->pending_maintenance == null ? '-' : now()->diffInHours($value->forklift->pending_maintenance->maintenance_at) }}
+                                            @php
+                                                $preventive = '-';
+                                                $preventive_count = '0';
+                                                if ($value->forklift->pending_maintenance != null) {
+                                                    $preventive_count = $value->current_engine_hours - $value->forklift->pending_maintenance->engine_hours;
+                                                    $preventive_count = $value->forklift->pending_maintenance->hours - $preventive_count;
+                                                    if ($preventive_count < 0) {
+                                                        $preventive = '<span class="badge badge-danger">' . $preventive_count . '</span>';
+                                                    } else {
+                                                        $preventive = '<span class=""> ' . $preventive_count . '</span>';
+                                                    }
+                                                }
+                                            @endphp
+                                            <td id="{{ 'remaining-hours-' . $value->forklift->id }}"
+                                                data-preventive="{{ $preventive_count }}">
+                                                {!! $preventive !!}
                                             </td>
 
                                         </tr>
@@ -1014,12 +1030,11 @@
                 // $("#end-date").val(ending_date)
                 break;
         }
-    }
-    var date_range = starting_date + ' - ' + ending_date;
+        var date_range = starting_date + ' - ' + ending_date;
 
-    ajaxCall(starting_date, ending_date)
-    // Set the date range in the time cell
-    $('td[colspan="5"]').text(date_range);
+        ajaxCall(starting_date, ending_date)
+        // Set the date range in the time cell
+        $('td[colspan="5"]').text(date_range);
     });
 
     $("#date_navigate").on('click', function() {
@@ -1163,13 +1178,13 @@
         $("#fork_loc").html(address)
         $("#fork_brand").html(data.forklift.make)
         $("#fork_model").html(data.forklift.model)
-         if(data.forklift.electric == 0){
+        if (data.forklift.electric == 0) {
             $("#fork_type").html("{{ __('messages.internal_combustion') }}")
-        }else if(data.forklift.electric == 1){
+        } else if (data.forklift.electric == 1) {
             $("#fork_type").html("{{ __('messages.electric') }}")
-        }else if(data.forklift.electric == 2){
+        } else if (data.forklift.electric == 2) {
             $("#fork_type").html("{{ __('messages.diesel') }}")
-        }else if(data.forklift.electric == 3){
+        } else if (data.forklift.electric == 3) {
             $("#fork_type").html("{{ __('messages.CNG') }}")
         }
 
@@ -1186,7 +1201,8 @@
             $(".info-table-header:last").trigger("click");
         } else {
             $(".info-table-header:first").trigger("click");
-        }    });
+        }
+    });
     $("#fork_loc").on('click', function() {
         $("#mapModal").modal("show");
         refreshMap()

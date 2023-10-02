@@ -643,9 +643,7 @@
                 $("#preventive").val(data.preventive)
             }
         });
-
     });
-
 
     $("#forklift_parameter").on('change', function() {
         let parameter = $("#forklift_parameter option:selected").attr('parameter')
