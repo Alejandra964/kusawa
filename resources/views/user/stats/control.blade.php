@@ -1000,6 +1000,8 @@
             dataType: "json",
             success: function(data) {
 
+                allAlarms = data
+
                 $("#acceleration").html(data.harshAcceleration.length)
                 $("#braking").html(data.hardBreaking.length)
                 $("#impacts").html(data.impacts.length)
