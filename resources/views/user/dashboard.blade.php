@@ -1077,20 +1077,12 @@
                 method: "GET",
                 dataType: "json",
                 success: function(data) {
-                    // console.log(data);
-                    // const timeParts = data.idle_time.split(":");
-                    // var hours = parseInt(timeParts[0]);
-                    // var minutes = parseInt(timeParts[1]);
-                    // if (minutes >= 30) {
-                    //     // Round up to the next hour
-                    //     hours += 1;
-                    // }
-                    const idleTimeHtml = '<span class="hours-font">' + data +
-                        '</span><span class="min-font"> hrs</span>';
+                    const timeParts = data.time.toString().split(".");
+                    var hours = parseInt(timeParts[0]);
+                    var minutes = parseInt(timeParts[1] * 60);
+                    const idleTimeHtml = '<span class="hours-font">' + hours +
+                        '</span><span class="min-font"> hrs</span>'
                     $("#idle_time").html(idleTimeHtml)
-                    console.log(hours);
-
-                    // $("#idle_time").html(data.idle_time)
                 }
             });
         }
@@ -1197,7 +1189,7 @@
             method: "GET",
             dataType: "json",
             success: function(data) {
-                var percentage = 100 * data.fit / (data.fit + data.maintenance)
+                var percentage = 100 * data.fit / (data.fit + data.not)
                 var value = percentage.toFixed(0);
                 $("#fleet_utilization").html(value + "%")
             }

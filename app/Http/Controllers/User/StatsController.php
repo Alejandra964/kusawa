@@ -431,7 +431,7 @@ class StatsController extends Controller
             $utilizationSeconds = ($util->engineHours / 1000);
             $utilization = $utilizationSeconds / 3600;
             $pc = $utilization * 100 / 8;
-            $percent_utilization += number_format($pc, 0);
+            $percent_utilization += round($pc, 0);
         }
         // $percent_utilization = $percent_utilization / (( isset($key) && $key != 0 ? $key + 1 : 1) * 8 );
         $data['fit'] = $percent_utilization;

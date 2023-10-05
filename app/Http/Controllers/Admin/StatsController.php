@@ -397,7 +397,6 @@ class StatsController extends Controller
             $from = $current_date . 'T00:00:00Z';
             $to = $current_date . 'T23:59:59Z';
         }
-        // dd($device_ids);
         $summary = $this->TcDeviceService->summary($device_ids, $from, $to);
 
         $percent_utilization = 0;
@@ -405,9 +404,8 @@ class StatsController extends Controller
             $utilizationSeconds = ($util->engineHours / 1000);
             $utilization = $utilizationSeconds / 3600;
             $pc = $utilization * 100 / 8;
-            $percent_utilization += number_format($pc, 0);
+            $percent_utilization += round($pc, 0);
         }
-        // $percent_utilization = $percent_utilization / (( isset($key) && $key != 0 ? $key + 1 : 1) * 8 );
         $data['fit'] = $percent_utilization;
         $data['not'] = ((isset($key) && $key != 0 ? $key + 1 : 1) * 8);
 

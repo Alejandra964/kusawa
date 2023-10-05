@@ -89,7 +89,7 @@ class DashboardController extends Controller
 
     public function working_hours(Request $request)
     {
-        $forklifts = Forklift::where('id','>',0)->with('device')->get('id');
+        $forklifts = Forklift::where('id','>',0)->with('device')->get();
         $device_ids = '';
         foreach ($forklifts as $key => $value) {
             if ($value->device != null) {
@@ -106,7 +106,7 @@ class DashboardController extends Controller
         foreach($summary as $value){
             $hours += $value->engineHours / 3600000;
         }
-        return $hours;
+        return response()->json(['time' => $hours]);
     }
 
     public function alarms(Request $request)
