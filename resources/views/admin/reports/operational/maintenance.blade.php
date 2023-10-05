@@ -939,14 +939,15 @@
                                             @php
                                                 $preventive = '-';
                                                 $preventive_count = '0';
+                                                $preventive_acc = '0';
                                                 if ($value->forklift->pending_maintenance != null) {
-                                                    $preventive_count =  $value->current_engine_hours - $value->forklift->pending_maintenance->engine_hours;
-                                                    $preventive_count =   $value->forklift->pending_maintenance->hours - $preventive_count;
+                                                    $preventive_acc =  $value->current_engine_hours - $value->forklift->pending_maintenance->engine_hours;
+                                                    $preventive_count =   $value->forklift->pending_maintenance->hours - $preventive_acc;
                                                     if($preventive_count < 0){
-                                                            $preventive = '<span class="badge badge-danger">' . $preventive_count . '</span>';
+                                                            $preventive = '<span class="badge badge-danger">' . $preventive_acc . '</span>';
 
                                                     }else{
-                                                            $preventive = '<span class=""> ' . $preventive_count . '</span>';
+                                                            $preventive = '<span class=""> ' . $preventive_acc . '</span>';
                                                     }
                                                 }
                                             @endphp
@@ -957,14 +958,15 @@
                                             @php
                                                 $general = '-';
                                                 $general_count = '0';
+                                                $general_acc = '0';
                                                 if ($value->forklift->general_hours != null) {
-                                                    $general_count =  $value->current_engine_hours - $value->forklift->general_hours->engine_hours;
-                                                    $general_count =   $value->forklift->general_hours->hours - $general_count;
+                                                    $general_acc =  $value->current_engine_hours - $value->forklift->general_hours->engine_hours;
+                                                    $general_count =   $value->forklift->general_hours->hours - $general_acc;
                                                     if($general_count < 0){
-                                                            $general = '<span class="badge badge-danger">' . $general_count . '</span>';
+                                                            $general = '<span class="badge badge-danger">' . $general_acc . '</span>';
 
                                                     }else{
-                                                            $general = '<span class=""> ' . $general_count . '</span>';
+                                                            $general = '<span class=""> ' . $general_acc . '</span>';
                                                     }
                                                 }
                                             @endphp
