@@ -136,11 +136,13 @@ class ReportsController extends Controller
                         $response[$key]->braking  = $val['hardBreaking'];
                         $response[$key]->impacts  = $val['impacts'];
                         $response[$key]->accelerations  = $val['harshAcceleration'];
+                        $response[$key]->idle  = $val['idle'];
                     }
                 } else {
                     $response[$key]->braking  = 0;
                     $response[$key]->impacts  = 0;
                     $response[$key]->accelerations  = 0;
+                    $response[$key]->idle  = 0;
                 }
             }
         }
