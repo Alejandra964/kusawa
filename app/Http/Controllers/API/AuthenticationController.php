@@ -125,7 +125,7 @@ class AuthenticationController extends Controller
     public function dashboard(Request $request)
     {
         try {
-            $forklift = Forklift::where('operator_id', $request->user()->id)->with('warehouse','company')->first();
+            $forklift = Forklift::whereRaw("FIND_IN_SET(?, operator_id)", [$request->user()->id])->with('warehouse','company')->first();
             $data = new stdClass();
             $data->make = $forklift->make;
             $data->model = $forklift->model;
@@ -133,7 +133,7 @@ class AuthenticationController extends Controller
             $data->reg_date = $forklift->reg_date;
             $data->reg_no = $forklift->reg_no;
             $data->serie = $forklift->serie;
-            $data->warehouse = $forklift->warehouse !=- null ? $forklift->warehouse->name : '-';
+            $data->warehouse = $forklift->warehouse != null ? $forklift->warehouse->name : '-';
             $data->company = $forklift->company != null ? $forklift->company->name : '-';
             return $this->apiJsonResponse(200, "Success", $data, "");
         } catch (\Throwable $e) {
