@@ -862,7 +862,7 @@ class ReportsController extends Controller
                         $response[$key]->speed++;
                     }
                 }
-                foreach ($d['Idle'] as $val) {
+                foreach ($d['idle'] as $val) {
                     $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
                     if ($value->ibutton_key == $result) {
                         $response[$key]->idle++;
