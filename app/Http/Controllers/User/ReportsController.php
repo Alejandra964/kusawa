@@ -300,7 +300,8 @@ class ReportsController extends Controller
         $data =  $this->TcDeviceService->maintenanceAlarms("deviceId=" . $request->deviceId, $from, $to);
 
         // dd($data);
-        $data['maintenance'] = Maintenance::where('preventive', 1)->where('status', 1)->where('maintenance_at', '>=', $from_date)->where('maintenance_at', '<=', $to_date)->count();
+        $forklift_ids = Forklift::where('company_id',Auth::user()->company_id)->pluck('id');
+        $data['maintenance'] = Maintenance::whereIn('forklift_id',$forklift_ids)->where('preventive', 1)->where('status', 1)->where('maintenance_at', '>=', $from_date)->where('maintenance_at', '<=', $to_date)->count();
 
         return $data;
     }
@@ -799,8 +800,8 @@ class ReportsController extends Controller
     public function operator_scoring(Request $request)
     {
         // if ($request->ajax()) {
-            $operator  = User::where('type', "Forklift Operator")->with('company')->paginate(10);
-            $forklift = Forklift::where('id', '>', 0)->with('device')->get();
+            $operator  = User::where('company_id', Auth::user()->company_id)->where('type', "Forklift Operator")->with('company')->paginate(10);
+            $forklift = Forklift::where('company_id', Auth::user()->company_id)->where('id', '>', 0)->with('device')->get();
             $device_ids = [];
             $response = [];
             foreach ($forklift as $value) {
