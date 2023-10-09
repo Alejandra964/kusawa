@@ -52,19 +52,19 @@ class DashboardController extends Controller
 
     public function working_hours(Request $request)
     {
-        $forklifts = Forklift::where('company_id',Auth::user()->company_id)->with('device')->get();
+        $forklifts = Forklift::where('company_id', Auth::user()->company_id)->with('device')->get();
         $device_ids = '';
         foreach ($forklifts as $key => $value) {
             if ($value->device != null) {
                 $device_ids .= "deviceId=" . $value->device->tc_device_id . "&";
             }
         }
-        $from = date('Y-m-d',strtotime('now'));
+        $from = date('Y-m-d', strtotime('now'));
         $to = $from . 'T23:59:59Z';
         $from = $from . 'T00:00:00Z';
-        $summary =  $this->TcDeviceService->summary($device_ids,$from,$to);
+        $summary =  $this->TcDeviceService->summary($device_ids, $from, $to);
         $hours = 0;
-        foreach($summary as $value){
+        foreach ($summary as $value) {
             $hours += $value->engineHours / 3600000;
         }
         return response()->json(['time' => $hours]);
@@ -84,7 +84,8 @@ class DashboardController extends Controller
         $devices = substr($devices, 0, -1);
         $data =  $this->DashboardService->alarms($devices);
         $data['total'] = Forklift::where('company_id', Auth::user()->company_id)->count();
-        return $data;    }
+        return $data;
+    }
 
     public function status(Request $request)
     {
@@ -127,7 +128,7 @@ class DashboardController extends Controller
 
     public function checklists(Request $request)
     {
-        $observed = ForkliftInspection::whereIn('forklift_id',function ($query) {
+        $observed = ForkliftInspection::whereIn('forklift_id', function ($query) {
             $query->select('id')
                 ->from('forklifts')
                 ->where('company_id', Auth::user()->company_id)->pluck('id');
@@ -158,7 +159,7 @@ class DashboardController extends Controller
                         ->where('condition', 'Bad');
                 });
         })->count();
-        $notObserved = ForkliftInspection::whereIn('forklift_id',function ($query) {
+        $notObserved = ForkliftInspection::whereIn('forklift_id', function ($query) {
             $query->select('id')
                 ->from('forklifts')
                 ->where('company_id', Auth::user()->company_id)->pluck('id');
@@ -213,10 +214,10 @@ class DashboardController extends Controller
     }
     public function operator(Request $request)
     {
-       
-        $operators = User::where('company_id',Auth::user()->company_id)->where('type', 'Forklift Operator')->get();
 
-            
+        $operators = User::where('company_id', Auth::user()->company_id)->where('type', 'Forklift Operator')->get();
+
+
         $data = [];
         // $data['response'] = [];
         $data['expired'] = 0;
@@ -226,11 +227,22 @@ class DashboardController extends Controller
 
             if ($value->id_expiry == null || $value->license_expiry == null || now()->format('Y-m-d') > explode(' ', $value->id_expiry)[0] || now()->format('Y-m-d') > explode(' ', $value->license_expiry)[0] || $value->training_expiry == null || now()->format('Y-m-d') > explode(' ', $value->training_expiry)[0]) {
                 $data['expired']++;
-            }else{
+            } else {
                 $data['upToDate']++;
             }
-
         }
         return $data;
+    }
+    public function utilization()
+    {
+        $all = Forklift::where('company_id',Auth::user()->company_id)->count();
+        $fit = Forklift::where('company_id',Auth::user()->company_id)->where('status', '!=', 'Maintenance')->orWhereNull('status')->count();
+        if($all > 0){
+            $utilization = $fit * 100 / $all;
+        }else{
+            $utilization = 0;
+        }
+
+        return number_format($utilization,0);
     }
 }

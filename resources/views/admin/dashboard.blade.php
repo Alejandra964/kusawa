@@ -1459,15 +1459,12 @@
     utilization()
 
     function utilization() {
-        var date = new Date().toISOString().slice(0, 10);
         $.ajax({
-            url: "{{ url('admin/stats/productivity/utilization') }}" + "/" + date + "/" + date,
+            url: "{{ url('admin/dashboard/fleet/utilization') }}",
             method: "GET",
             dataType: "json",
             success: function(data) {
-                var percentage = 100 * data.fit / (data.fit + data.not)
-                var value = percentage.toFixed(0);
-                $("#fleet_utilization").html(value + "%")
+                $("#fleet_utilization").html(data+ "%")
             }
         });
     }

@@ -219,4 +219,17 @@ class DashboardController extends Controller
         }
         return $data;
     }
+
+    public function utilization()
+    {
+        $all = Forklift::count();
+        $fit = Forklift::where('status', '!=', 'Maintenance')->orWhereNull('status')->count();
+        if($all > 0){
+            $utilization = $fit * 100 / $all;
+        }else{
+            $utilization = 0;
+        }
+
+        return number_format($utilization,0);
+    }
 }
