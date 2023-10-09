@@ -324,6 +324,7 @@ return [
     'items_without_problem'=>'Items Without Problem',
     'items_with_problem'=>'Items with problem',
     'hrs_remaining_maintenance'=>'Hrs Remaining Maintenance',
+    'hrs_remaining'=>'Hrs Remaining',
 
     'number_of_forklifts'=>'Number of Forklifts',
     'number_of_faults'=>'Number of Faults',

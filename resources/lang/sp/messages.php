@@ -310,6 +310,7 @@ return [
     'items_without_problem' => 'Ítems sin Problemas',
     'items_with_problem' => 'Ítems con Problemas',
     'hrs_remaining_maintenance' => 'Horas Restantes Mantenimiento',
+    'hrs_remaining' => 'Horas Restantes',
 
     'number_of_forklifts' => 'Número de montacargas',
     'number_of_faults' => 'Número de Observaciones',

@@ -312,10 +312,10 @@
                         <div class="form-group">
                             <label>{{ __('messages.select_type') }}:</label>
                             <select class="form-control form-control-solid" name="preventive" required>
-                                <option value="0" selected>General</option>
-                                <option value="1">Preventive</option>
-                                <option value="2">Corrective</option>
-
+                                <option value="0" selected>{{ __('messages.general') }}</option>
+                                <option value="1">{{ __('messages.preventive') }}</option>
+                                <option value="2">{{ __('messages.corrective') }}</option>
+    
                             </select>
                         </div>
                         <div class="form-group ">
@@ -380,10 +380,9 @@
                             <label>{{ __('messages.select_type') }}:</label>
                             <select class="form-control form-control-solid" name="preventive" id="preventive"
                                 required>
-                                <option value="0" selected>General</option>
-                                <option value="1">Preventive</option>
-                                <option value="2">Corrective</option>
-
+                                <option value="0" selected>{{ __('messages.general') }}</option>
+                                <option value="1">{{ __('messages.preventive') }}</option>
+                                <option value="2">{{ __('messages.corrective') }}</option>
                             </select>
                         </div>
                         <div class="form-group ">
@@ -489,9 +488,9 @@
                 <p>Are you sure to delete this maintenance ? </p>
             </div>
             <div class="modal-footer">
-                <a id="deleteUrl" class="btn btn-primary font-weight-bold">Yes</a>
+                <a id="deleteUrl" class="btn btn-primary font-weight-bold">{{ __('messages.yes') }}</a>
                 <button type="button" class="btn btn-light-primary font-weight-bold"
-                    data-dismiss="modal">Close</button>
+                    data-dismiss="modal">{{ __('messages.no') }}</button>
             </div>
         </div>
     </div>
@@ -706,7 +705,7 @@
                 }
             }, {
                 data: 'current_engine_hours',
-                title: '{{ __("messages.current_hours") }}',
+                title: '{{ __("messages.odometer") }}',
                 render:function(data,type,row){
                     if(data != null ){
                         return data
@@ -726,7 +725,7 @@
                         if (row.expiry_status =='expired') {
                             return "<span class='badge badge-danger'>Expired</span>"
                         }
-                        return "Hours&nbsp;Left:<span class='badge badge-warning'>" + data +
+                        return "{{ __('messages.hrs_remaining') }}" + ":<span class='badge badge-warning'>" + data +
                             "</span>"
                     } else {
                         return "-"
@@ -738,11 +737,11 @@
                 title: '{{ __("messages.type") }}',
                 render: function(data, type, row) {
                     if (data == 1) {
-                        return "<span class=''>Preventive</span>"
+                        return "<span class=''>{{ __('messages.preventive') }}</span>"
                     } else if (data == 2) {
-                        return "<span class=''>Corrective</span>"
+                        return "<span class=''>{{ __('messages.corrective') }}</span>"
                     } else {
-                        return "<span class=''>General</span>"
+                        return "<span class=''>{{ __('messages.general') }}</span>"
                     }
                 }
             }, {
