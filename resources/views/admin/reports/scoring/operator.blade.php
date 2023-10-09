@@ -301,7 +301,6 @@
                                                 <span>{{ __('messages.company') }}</span>
                                             </div>
                                         </th>
-                                        {{-- <th class="th-lg" scope="col">#</th> --}}
                                         <th class="th-lg" scope="col">
                                             <div>
                                                 <svg fill="#ffff" height="20px" width="20px" version="1.1"

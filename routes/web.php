@@ -55,6 +55,7 @@ Route::get('change/language', [AdminDashboardController::class, 'lang_change']);
 
 Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::get('dashboard', [AdminDashboardController::class, 'index']);
+  Route::get('/dashboard/fleet/utilization', [AdminDashboardController::class, 'utilization']);
   Route::get('change/lang', [AdminDashboardController::class, 'lang_change'])->name('LangChange');
   Route::get('get/checklists/count', [AdminDashboardController::class, 'checklists']);
   Route::get('get/maintenances/count', [AdminDashboardController::class, 'maintenance']);
@@ -232,6 +233,7 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
 
 Route::group(['middleware' => ['userauth']], function () {
   Route::get('/dashboard', [UserDashboardController::class, 'index']);
+  Route::get('/dashboard/fleet/utilization', [UserDashboardController::class, 'utilization']);
   Route::get('change/lang', [UserDashboardController::class, 'lang_change'])->name('User.LangChange');
   Route::get('get/checklists/count', [UserDashboardController::class, 'checklists']);
   Route::get('get/maintenances/count', [UserDashboardController::class, 'maintenance']);

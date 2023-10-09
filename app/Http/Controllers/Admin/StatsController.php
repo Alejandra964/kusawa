@@ -375,8 +375,6 @@ class StatsController extends Controller
     }
     public function utilization($from, $to)
     {
-        // $data['maintenance'] = Forklift::where('status', 'Maintenance')->count();
-        // $data['fit'] = Forklift::where('status', '!=', 'Maintenance')->count();
 
         $forklift = Forklift::where('id', ">", 0)
             ->with('device')
