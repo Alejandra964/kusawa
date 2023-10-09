@@ -235,14 +235,18 @@ class DashboardController extends Controller
     }
     public function utilization()
     {
-        $all = Forklift::where('company_id',Auth::user()->company_id)->count();
-        $fit = Forklift::where('company_id',Auth::user()->company_id)->where('status', '!=', 'Maintenance')->orWhereNull('status')->count();
-        if($all > 0){
+        $all = Forklift::where('company_id', Auth::user()->company_id)->count();
+        $fit = Forklift::where('company_id', Auth::user()->company_id)
+            ->where(function ($query) {
+                $query->where('status', '!=', 'Maintenance')
+                    ->orWhereNull('status');
+            })->count();
+        if ($all > 0) {
             $utilization = $fit * 100 / $all;
-        }else{
+        } else {
             $utilization = 0;
         }
 
-        return number_format($utilization,0);
+        return number_format($utilization, 0);
     }
 }
