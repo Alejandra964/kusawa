@@ -805,32 +805,43 @@ class TcDeviceService
         $result = [];
         $currentDeviceId = null;
         $currentMovingStartTime = null;
+        $ignition = false;
+        // dd($events);
         foreach ($events as $item) {
             $deviceId = $item->deviceId;
             $eventType = $item->type;
             $eventTime = strtotime($item->eventTime);
 
-            if ($eventType === 'deviceMoving') {
-                // If a device is moving, record its start time
-                if ($currentDeviceId === null || $currentDeviceId !== $deviceId) {
-                    // Start tracking a new device
-                    $currentDeviceId = $deviceId;
-                    $currentMovingStartTime = $eventTime;
+            if ($eventType == 'ignitionOn') {
+                $ignition = true;
+            }
+            
+            if($ignition == true){
+                if ($eventType === 'deviceMoving') {
+                    // If a device is moving, record its start time
+                    if ($currentDeviceId === null || $currentDeviceId !== $deviceId) {
+                        // Start tracking a new device
+                        $currentDeviceId = $deviceId;
+                        $currentMovingStartTime = $eventTime;
+                    }
+                } elseif (($eventType === 'deviceStopped' || $eventType === 'ignitionOff' )&& $currentDeviceId === $deviceId) {
+                    // If the device has stopped and we are tracking this device, calculate the duration
+                    $movingTime = $eventTime - $currentMovingStartTime;
+    
+                    // Add or update the device's moving time in the result array
+                    if (!isset($result[$deviceId])) {
+                        $result[$deviceId] = $movingTime;
+                    } else {
+                        $result[$deviceId] += $movingTime;
+                    }
+    
+                    // Reset tracking variables
+                    $currentDeviceId = null;
+                    $currentMovingStartTime = null;
                 }
-            } elseif ($eventType === 'deviceStopped' && $currentDeviceId === $deviceId) {
-                // If the device has stopped and we are tracking this device, calculate the duration
-                $movingTime = $eventTime - $currentMovingStartTime;
-
-                // Add or update the device's moving time in the result array
-                if (!isset($result[$deviceId])) {
-                    $result[$deviceId] = $movingTime;
-                } else {
-                    $result[$deviceId] += $movingTime;
-                }
-
-                // Reset tracking variables
-                $currentDeviceId = null;
-                $currentMovingStartTime = null;
+            }
+            if ($eventType == 'ignitionOff') {
+                $ignition = false;
             }
         }
 
