@@ -126,7 +126,40 @@ class MaintenanceController extends Controller
         }
         $data->feedback = $request->description;
         $data->observation = $request->observation;
+        // dd($data);
+
         if ($data->save()) {
+            $parameter = MaintenanceParameter::where('forklift_id', $data->forklift_id)->first();
+
+            $device = Forklift::where('id', $data->forklift_id)->with('device')->first();
+            if ($device->device == null) {
+                return redirect('admin/maintenance')->with('success', 'Maintenance completed successfully but no device is attached to the forklift. New maintenance cannot be created');
+            } else {
+                $device = $device->device->tc_device_id;
+            }
+    
+            $position = $this->TcDeviceService->devicePosition("deviceId=" . $device);
+            $engineHours = $position[0]->attributes->hours;
+            $engineHours = floor($engineHours / 3600000);
+            // dd(floor($engineHours));
+    
+            $maintenance = new Maintenance();
+            $maintenance->forklift_id = $data->forklift_id;
+            $maintenance->preventive = $data->preventive;
+            if ($data->preventive == 1) {
+                $maintenance->hours = $parameter->preventive_hours;
+                $maintenance->engine_hours = $engineHours;
+            } elseif ($data->preventive == 0) {
+                $maintenance->hours = $parameter->general_hours;
+                $maintenance->engine_hours = $engineHours;
+            }
+            $maintenance->maintenance_at = date('Y-m-d H:i:s', strtotime('now'));
+            $maintenance->type = "Time";
+            $maintenance->description = $data->description;
+            $maintenance->days = $data->duration;
+            $maintenance->status = 0;
+            $maintenance->save();
+    
             return redirect('admin/maintenance')->with('success', 'Maintenance completed successfully.');
         }
         return redirect()->back()->with('error', 'Something went wrong.');
