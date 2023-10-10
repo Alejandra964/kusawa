@@ -364,7 +364,7 @@
                                             <span id="preventive_maintenance"> 0</span></span>
                                     </div>
                                     <div class="col-lg-4 three-tabs spanflx p-0 ">
-                                        <p class="fw-600">{{ __('messages.no_preventive_maintenance') }}</p>
+                                        <p class="fw-600">{{ __('messages.no_corrective_maintenance') }}</p>
                                         <span class="text-muted justify-content-center">
                                             <span id="corrective_maintenance"> 0</span></span>
                                     </div>

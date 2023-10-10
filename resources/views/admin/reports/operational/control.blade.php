@@ -1246,8 +1246,7 @@
                                                 @endif
                                             </td>
                                             @if ($value->position != null)
-                                                <td deviceId="{{ $value->position->deviceId }}" class="show-path"
-                                                    onclick="buttonFunction(event,{{ $value->position->deviceId }})">
+                                                <td deviceId="{{ $value->position->deviceId }}" class="fork_loc">
                                                     <img src="{{ asset('assets/media/icons/path.png') }}"
                                                         height="30" width="40"
                                                         alt="Black and White Path Icon">
@@ -1894,7 +1893,7 @@
         }
     });
 
-    $("#fork_loc").on('click', function() {
+    $(".fork_loc").on('click', function() {
         document.getElementById("plabackControls").style.display = "none"
         $("#mapModal").modal("show");
         refreshMap()
