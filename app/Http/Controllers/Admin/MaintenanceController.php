@@ -30,11 +30,10 @@ class MaintenanceController extends Controller
                 foreach($response as $val){
                     if($value->forklift->device != null){
                         if($value->forklift->device->tc_device_id == $val->deviceId){
-                            $value->current_engine_hours = isset($val->attributes->hours) ? round($val->attributes->hours / 3600000) : 0;
+                            $value->current_engine_hours = isset($val->attributes->io449) ? round($val->attributes->io449 / 3600) : 0;
                             $remaining = $value->current_engine_hours - $value->engine_hours;
                             $value->hours = $value->hours - $remaining;
                         }
-
                     }
                 }
             }
@@ -68,8 +67,12 @@ class MaintenanceController extends Controller
         }
 
         $position = $this->TcDeviceService->devicePosition("deviceId=" . $device);
-        $engineHours = $position[0]->attributes->hours;
-        $engineHours = floor($engineHours / 3600000);
+        if(!isset($position[0]->attributes->io449)){
+            $engineHours = $position[0]->attributes->io449;
+            $engineHours = floor($engineHours / 3600);
+        }else{
+            $engineHours = 0;            
+        }
         // dd(floor($engineHours));
 
         $data = new Maintenance();
@@ -139,8 +142,8 @@ class MaintenanceController extends Controller
             }
     
             $position = $this->TcDeviceService->devicePosition("deviceId=" . $device);
-            $engineHours = $position[0]->attributes->hours;
-            $engineHours = floor($engineHours / 3600000);
+            $engineHours = $position[0]->attributes->io449;
+            $engineHours = floor($engineHours / 3600);
             // dd(floor($engineHours));
     
             $maintenance = new Maintenance();
@@ -182,8 +185,8 @@ class MaintenanceController extends Controller
         }
 
         $position = $this->TcDeviceService->devicePosition("deviceId=" . $device);
-        $engineHours = isset($position[0]->attributes->hours) ? $position[0]->attributes->hours :  0;
-        $engineHours = floor($engineHours / 3600000);
+        $engineHours = isset($position[0]->attributes->io449) ? $position[0]->attributes->io449 :  0;
+        $engineHours = floor($engineHours / 3600);
         // dd(floor($engineHours));
 
         $data = Maintenance::find($request->maintenance_id);
