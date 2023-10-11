@@ -167,7 +167,7 @@ class ReportsController extends Controller
         // dd($request->all());
         $from_date = date('Y-m-d', strtotime('-10 days'));
         $to_date = date('Y-m-d', strtotime('now'));
-        $from = $from_date . 'T04:00:00Z';
+        $from = $from_date . 'T00:00:00Z';
         $to = $to_date . 'T23:59:59Z';
         $from =  $this->TcDeviceService->getIgnitionTime("deviceId=" . $request->device, $from, $to);
         // dd($from);
@@ -180,7 +180,7 @@ class ReportsController extends Controller
         // dd($request->all());
         $from_date = date('Y-m-d', strtotime($request->from));
         $to_date = date('Y-m-d', strtotime($request->to));
-        $from = $from_date . 'T04:00:00Z';
+        $from = $from_date . 'T00:00:00Z';
         $to = $to_date . 'T23:59:59Z';
         $data =  $this->TcDeviceService->playback("deviceId=" . $request->device, $from, $to);
         // $response = 0;
