@@ -219,7 +219,7 @@ class StatsController extends Controller
             }
         }
 
-        $from = $from . 'T00:00:00Z';
+        $from = $from . 'T04:00:00Z';
         $to = $to . 'T23:59:59Z';
         return $this->TcDeviceService->eventsLocations($devices, $from, $to);
     }
@@ -330,7 +330,7 @@ class StatsController extends Controller
     }
     public function alarms($from, $to)
     {
-        $from = $from . 'T00:00:00Z';
+        $from = $from . 'T04:00:00Z';
         $to = $to . 'T23:59:59Z';
         $forklift = Forklift::where('device_id', '!=', null)->with('device')->get();
         $device_ids = '';
@@ -388,11 +388,11 @@ class StatsController extends Controller
         }
         $device_ids = substr($device_ids, 0, -1);
         if (isset($from)) {
-            $from = $from . 'T00:00:00Z';
+            $from = $from . 'T04:00:00Z';
             $to = $to . 'T23:59:59Z';
         } else {
             $current_date = date('Y-m-d', strtotime('now'));
-            $from = $current_date . 'T00:00:00Z';
+            $from = $current_date . 'T04:00:00Z';
             $to = $current_date . 'T23:59:59Z';
         }
         $summary = $this->TcDeviceService->summary($device_ids, $from, $to);
@@ -427,7 +427,7 @@ class StatsController extends Controller
                 $device_ids .= 'deviceId=' . $value->device->tc_device_id . "&";
             }
         }
-        $from = $from . 'T00:00:00Z';
+        $from = $from . 'T04:00:00Z';
         $to = $to . 'T23:59:59Z';
 
         // dd($device_ids);
@@ -467,7 +467,7 @@ class StatsController extends Controller
                 $device_ids .= 'deviceId=' . $value->device->tc_device_id . "&";
             }
         }
-        $from = $from . 'T00:00:00Z';
+        $from = $from . 'T04:00:00Z';
         $to = $to . 'T23:59:59Z';
 
         // dd($device_ids);
@@ -522,7 +522,7 @@ class StatsController extends Controller
     public function geofence($from, $to)
     {
 
-        $from = $from . 'T00:00:00Z';
+        $from = $from . 'T04:00:00Z';
         $to = $to . 'T23:59:59Z';
 
         $results =  DB::connection('server_db')->table('tc_events')
@@ -538,7 +538,7 @@ class StatsController extends Controller
     public function impacts($from, $to)
     {
 
-        $from = $from . 'T00:00:00Z';
+        $from = $from . 'T04:00:00Z';
         $to = $to . 'T23:59:59Z';
 
         $results =  DB::connection('server_db')->table('tc_events')
@@ -560,11 +560,11 @@ class StatsController extends Controller
     {
 
         if (isset($request->from)) {
-            $from = $request->from . 'T00:00:00Z';
+            $from = $request->from . 'T04:00:00Z';
             $to = $request->to . 'T23:59:59Z';
         } else {
             $current_date = date('Y-m-d', strtotime('now'));
-            $from = $current_date . 'T00:00:00Z';
+            $from = $current_date . 'T04:00:00Z';
             $to = $current_date . 'T23:59:59Z';
         }
         $forklift  = Forklift::where('id', '>', 0)
@@ -624,11 +624,11 @@ class StatsController extends Controller
         }
         $device_ids = substr($device_ids, 0, -1);
         if (isset($request->from)) {
-            $from = $request->from . 'T00:00:00Z';
+            $from = $request->from . 'T04:00:00Z';
             $to = $request->to . 'T23:59:59Z';
         } else {
             $current_date = date('Y-m-d', strtotime('now'));
-            $from = $current_date . 'T00:00:00Z';
+            $from = $current_date . 'T04:00:00Z';
             $to = $current_date . 'T23:59:59Z';
         }
         $data =  $this->TcDeviceService->alarms($device_ids, $from, $to);

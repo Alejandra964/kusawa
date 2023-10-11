@@ -200,7 +200,7 @@ class TcDeviceService
     {
         $sessionId = session('cookie');
         // $current_date = date('Y-m-d', strtotime('now'));
-        // $from = $current_date . 'T00:00:00Z';
+        // $from = $current_date . 'T04:00:00Z';
         // $to = $current_date . 'T23:59:59Z';
         // $device = static::curl('/api/devices?all=true', 'GET', $sessionId, '', array());
         // $device = json_decode($device->response);
@@ -341,7 +341,7 @@ class TcDeviceService
         $sessionId = session('cookie');
         $events = [];
         // $current_date = date('Y-m-d',strtotime('-5 days'));
-        // $from = $current_date . 'T00:00:00Z';
+        // $from = $current_date . 'T04:00:00Z';
         // $to = $current_date . 'T23:59:59Z';
         // $data = $device_ids . '&from=' . $from . '&to=' . $to . '&type=alarm';
         // $events = static::curl('/api/reports/events?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
@@ -572,7 +572,7 @@ class TcDeviceService
     {
         $sessionId = session('cookie');
         $current_date = date('Y-m-d', strtotime('now'));
-        // $from = $current_date . 'T00:00:00Z';
+        // $from = $current_date . 'T04:00:00Z';
         // $to = $current_date . 'T23:59:59Z';
         // $device = static::curl('/api/devices?all=true', 'GET', $sessionId, '', array());
         // $device = json_decode($device->response);
@@ -643,7 +643,7 @@ class TcDeviceService
     {
         $sessionId = session('cookie');
         $from_date = date('Y-m-d', strtotime($from));
-        $from = $from_date . 'T00:00:00Z';
+        $from = $from_date . 'T04:00:00Z';
         $to_date = date('Y-m-d', strtotime($to));
         $to = $to_date . 'T23:59:59Z';
         // $device = static::curl('/api/devices?all=true', 'GET', $sessionId, '', array());

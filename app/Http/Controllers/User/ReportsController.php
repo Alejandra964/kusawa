@@ -121,11 +121,11 @@ class ReportsController extends Controller
         $device_ids = substr($device_ids, 0, -1);
 
         if (isset($request->from)) {
-            $from = $request->from . 'T00:00:00Z';
+            $from = $request->from . 'T04:00:00Z';
             $to = $request->to . 'T23:59:59Z';
         } else {
             $current_date = date('Y-m-d', strtotime('now'));
-            $from = $current_date . 'T00:00:00Z';
+            $from = $current_date . 'T04:00:00Z';
             $to = $current_date . 'T23:59:59Z';
         }
         $data =  $this->TcDeviceService->alarms($device_ids, $from, $to);
@@ -157,7 +157,7 @@ class ReportsController extends Controller
         // dd($request->all());
         $from_date = date('Y-m-d', strtotime($request->from));
         $to_date = date('Y-m-d', strtotime($request->to));
-        $from = $from_date . 'T00:00:00Z';
+        $from = $from_date . 'T04:00:00Z';
         $to = $to_date . 'T23:59:59Z';
         $data =  $this->TcDeviceService->all_alarms("deviceId=" . $request->deviceId, $from, $to);
         return $data;
@@ -167,7 +167,7 @@ class ReportsController extends Controller
         // dd($request->all());
         $from_date = date('Y-m-d', strtotime('-10 days'));
         $to_date = date('Y-m-d', strtotime('now'));
-        $from = $from_date . 'T00:00:00Z';
+        $from = $from_date . 'T04:00:00Z';
         $to = $to_date . 'T23:59:59Z';
         $from =  $this->TcDeviceService->getIgnitionTime("deviceId=" . $request->device, $from, $to);
         // dd($from);
@@ -180,7 +180,7 @@ class ReportsController extends Controller
         // dd($request->all());
         $from_date = date('Y-m-d', strtotime($request->from));
         $to_date = date('Y-m-d', strtotime($request->to));
-        $from = $from_date . 'T00:00:00Z';
+        $from = $from_date . 'T04:00:00Z';
         $to = $to_date . 'T23:59:59Z';
         $data =  $this->TcDeviceService->playback("deviceId=" . $request->device, $from, $to);
         // $response = 0;
@@ -256,11 +256,11 @@ class ReportsController extends Controller
         }
         $device_ids = substr($device_ids, 0, -1);
         if (isset($request->from)) {
-            $from = $request->from . 'T00:00:00Z';
+            $from = $request->from . 'T04:00:00Z';
             $to = $request->to . 'T23:59:59Z';
         } else {
             $current_date = date('Y-m-d', strtotime('now'));
-            $from = $current_date . 'T00:00:00Z';
+            $from = $current_date . 'T04:00:00Z';
             $to = $current_date . 'T23:59:59Z';
         }
         $data =  $this->TcDeviceService->maintenanceAlarmsCount($device_ids, $from, $to);
@@ -295,7 +295,7 @@ class ReportsController extends Controller
 
         $from_date = date('Y-m-d', strtotime($request->from));
         $to_date = date('Y-m-d', strtotime($request->to));
-        $from = $from_date . 'T00:00:00Z';
+        $from = $from_date . 'T04:00:00Z';
         $to = $to_date . 'T23:59:59Z';
         $data =  $this->TcDeviceService->maintenanceAlarms("deviceId=" . $request->deviceId, $from, $to);
 
@@ -309,7 +309,7 @@ class ReportsController extends Controller
     {
         $from_date = date('Y-m-d', strtotime($request->from));
         $to_date = date('Y-m-d', strtotime($request->to));
-        $from = $from_date . 'T00:00:00Z';
+        $from = $from_date . 'T04:00:00Z';
         $to = $to_date . 'T23:59:59Z';
         // $data =  $this->TcDeviceService->maintenanceAlarms("deviceId=" . $request->deviceId, $from, $to);
         $data = [];
@@ -427,11 +427,11 @@ class ReportsController extends Controller
         }
         $device_ids = substr($device_ids, 0, -1);
         if (isset($request->from)) {
-            $from = $request->from . 'T00:00:00Z';
+            $from = $request->from . 'T04:00:00Z';
             $to = $request->to . 'T23:59:59Z';
         } else {
             $current_date = date('Y-m-d', strtotime('now'));
-            $from = $current_date . 'T00:00:00Z';
+            $from = $current_date . 'T04:00:00Z';
             $to = $current_date . 'T23:59:59Z';
         }
         $data =  $this->TcDeviceService->alarms($device_ids, $from, $to);
@@ -561,11 +561,11 @@ class ReportsController extends Controller
         }
         $device_ids = substr($device_ids, 0, -1);
         if (isset($request->from)) {
-            $from = $request->from . 'T00:00:00Z';
+            $from = $request->from . 'T04:00:00Z';
             $to = $request->to . 'T23:59:59Z';
         } else {
             $current_date = date('Y-m-d', strtotime('now'));
-            $from = $current_date . 'T00:00:00Z';
+            $from = $current_date . 'T04:00:00Z';
             $to = $current_date . 'T23:59:59Z';
         }
         $data =  $this->TcDeviceService->alarms($device_ids, $from, $to);
@@ -746,11 +746,11 @@ class ReportsController extends Controller
         }
         $device_ids = substr($device_ids, 0, -1);
         if (isset($request->from)) {
-            $from = $request->from . 'T00:00:00Z';
+            $from = $request->from . 'T04:00:00Z';
             $to = $request->to . 'T23:59:59Z';
         } else {
             $current_date = date('Y-m-d', strtotime('now'));
-            $from = $current_date . 'T00:00:00Z';
+            $from = $current_date . 'T04:00:00Z';
             $to = $current_date . 'T23:59:59Z';
         }
         $data =  $this->TcDeviceService->alarms($device_ids, $from, $to);
@@ -785,11 +785,11 @@ class ReportsController extends Controller
         // dd($operator);
 
         if (isset($request->from)) {
-            $from = $request->from . 'T00:00:00Z';
+            $from = $request->from . 'T04:00:00Z';
             $to = $request->to . 'T23:59:59Z';
         } else {
             $current_date = date('Y-m-d', strtotime('now'));
-            $from = $current_date . 'T00:00:00Z';
+            $from = $current_date . 'T04:00:00Z';
             $to = $current_date . 'T23:59:59Z';
         }
         $from = explode("T", $from)[0];
@@ -813,11 +813,11 @@ class ReportsController extends Controller
             // dd($device_ids);
             // $device_ids = substr($device_ids, 0, -1);
             if (isset($request->from)) {
-                $from = $request->from . 'T00:00:00Z';
+                $from = $request->from . 'T04:00:00Z';
                 $to = $request->to . 'T23:59:59Z';
             } else {
                 $current_date = date('Y-m-d', strtotime('now'));
-                $from = $current_date . 'T00:00:00Z';
+                $from = $current_date . 'T04:00:00Z';
                 $to = $current_date . 'T23:59:59Z';
             }
             $data =  $this->TcDeviceService->operatorAlarms($device_ids, $from, $to);
@@ -891,11 +891,11 @@ class ReportsController extends Controller
     public function forklift_scoring(Request $request)
     {
         if (isset($request->from)) {
-            $from = $request->from . 'T00:00:00Z';
+            $from = $request->from . 'T04:00:00Z';
             $to = $request->to . 'T23:59:59Z';
         } else {
             $current_date = date('Y-m-d', strtotime('now'));
-            $from = $current_date . 'T00:00:00Z';
+            $from = $current_date . 'T04:00:00Z';
             $to = $current_date . 'T23:59:59Z';
         }
         $forklift  = Forklift::where('company_id', Auth::user()->company_id)
