@@ -99,7 +99,7 @@ class DashboardController extends Controller
         $device_ids = substr($device_ids, 0, -1);
         $from = date('Y-m-d',strtotime('now'));
         $to = $from . 'T23:59:59Z';
-        $from = $from . 'T00:00:00Z';
+        $from = $from . 'T04:00:00Z';
         $summary =  $this->TcDeviceService->summary($device_ids,$from,$to);
         $hours = 0;
         // dd($summary);

@@ -75,7 +75,7 @@ class DashboardService
     {
         $sessionId = session('cookie');
         $current_date = date('Y-m-d');
-        $from = $current_date . 'T00:00:00Z';
+        $from = $current_date . 'T04:00:00Z';
         $to = $current_date . 'T23:59:59Z';
         $device = static::curl('/api/devices?all=true', 'GET', $sessionId, '', array());
         // dd($device);
