@@ -503,13 +503,13 @@ class TcDeviceService
         $events =  DB::connection('server_db')->table('tc_events')
         ->select('tc_events.*','tc_positions.attributes as p_attributes')
         ->where('tc_events.type','alarm')
-        ->whereDate('tc_events.eventtime', '>=', $from)
-        ->whereDate('tc_events.eventtime', '<=', $to)
+        ->where('tc_events.eventtime', '>=', $from)
+        ->where('tc_events.eventtime', '<=', $to)
         ->whereIn('tc_events.deviceid', $device_ids)
         ->join('tc_positions', 'tc_events.positionid', '=', 'tc_positions.id')
         ->get();
-        $device_array = [];
         // dd($events);
+        $device_array = [];
         // $data['harshAcceleration'] = 0;
         $i = 0;
         $data = [];

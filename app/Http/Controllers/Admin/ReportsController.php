@@ -164,9 +164,9 @@ class ReportsController extends Controller
     public function getDevicePathIgnition(Request $request)
     {
         // dd($request->all());
-        $from_date = date('Y-m-d', strtotime('-10 days'));
+        $from_date = date('Y-m-d', strtotime('-3 days'));
         $to_date = date('Y-m-d', strtotime('now'));
-        $from = $from_date . 'T04:00:00Z';
+        $from = $from_date . 'T00:00:00Z';
         $to = $to_date . 'T23:59:59Z';
         $from =  $this->TcDeviceService->getIgnitionTime("deviceId=" . $request->device, $from, $to);
         // dd($from);
@@ -179,7 +179,7 @@ class ReportsController extends Controller
         // dd($request->all());
         $from_date = date('Y-m-d', strtotime($request->from));
         $to_date = date('Y-m-d', strtotime($request->to));
-        $from = $from_date . 'T04:00:00Z';
+        $from = $from_date . 'T00:00:00Z';
         $to = $to_date . 'T23:59:59Z';
         $data =  $this->TcDeviceService->playback("deviceId=" . $request->device, $from, $to);
         // $response = 0;
@@ -832,6 +832,7 @@ class ReportsController extends Controller
         //     }
         // }
 
+        $counter = 0;
         foreach ($operator as $key => $value) {
             $response[$key] = $value;
             $response[$key]->braking  = 0;
@@ -844,34 +845,40 @@ class ReportsController extends Controller
                     $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
                     if ($value->ibutton_key == $result) {
                         $response[$key]->braking++;
+                        $counter++;
                     }
                 }
                 foreach ($d['impacts'] as $val) {
                     $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
                     if ($value->ibutton_key == $result) {
                         $response[$key]->impacts++;
+                        $counter++;
                     }
                 }
                 foreach ($d['harshAcceleration'] as $val) {
                     $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
                     if ($value->ibutton_key == $result) {
                         $response[$key]->accelerations++;
+                        $counter++;
                     }
                 }
                 foreach ($d['OverSpeed'] as $val) {
                     $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
                     if ($value->ibutton_key == $result) {
                         $response[$key]->speed++;
+                        $counter++;
                     }
                 }
                 foreach ($d['idle'] as $val) {
                     $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
                     if ($value->ibutton_key == $result) {
                         $response[$key]->idle++;
+                        $counter++;
                     }
                 }
             }
         }
+        // dd($counter);
 
         // dd($response);  
         $from = explode("T", $from)[0];
