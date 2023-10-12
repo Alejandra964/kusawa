@@ -126,6 +126,9 @@ class AuthenticationController extends Controller
     {
         try {
             $forklift = Forklift::whereRaw("FIND_IN_SET(?, operator_id)", [$request->user()->id])->with('warehouse','company')->first();
+            if($forklift == null){
+                return $this->apiJsonResponse(404, "No forklift attached contact your company admin", '', '');
+            }
             $data = new stdClass();
             $data->make = $forklift->make;
             $data->model = $forklift->model;
