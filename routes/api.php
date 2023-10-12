@@ -21,7 +21,7 @@ Route::post('/login', [AuthenticationController::class, 'login']);
 Route::middleware('auth:api')->group(function () {
     Route::get('/logout', [AuthenticationController::class, 'logout']);
     Route::get('/get/inspection/questions', [InspectionController::class, 'rotuineInspectionQuestions']);
-    Route::get('/get/inspection', [InspectionController::class, 'get']);
+    Route::get('/get/forklift', [InspectionController::class, 'getForklift']);
     Route::post('/inspection', [InspectionController::class, 'store']);
     Route::get('/profile', [AuthenticationController::class, 'profile']);
     Route::get('/dashboard', [AuthenticationController::class, 'dashboard']);

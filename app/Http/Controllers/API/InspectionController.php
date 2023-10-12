@@ -44,20 +44,28 @@ class InspectionController extends Controller
     }
 
 
-    public function get(Request $request, Validate $validate)
+    public function getForklift(Request $request, Validate $validate)
     {
-        $validationErrors = $validate->validate($request, $this->rules->inspectionGetValidationRules(), $this->validationMessages->inspectionGetValidationMessages());
-        if ($validationErrors) {
-            return (new ErrorResource($validationErrors))->response()->setStatusCode(400);
-        }
+        // $validationErrors = $validate->validate($request, $this->rules->inspectionGetValidationRules(), $this->validationMessages->inspectionGetValidationMessages());
+        // if ($validationErrors) {
+        //     return (new ErrorResource($validationErrors))->response()->setStatusCode(400);
+        // }
 
         try {
-            $inspection = ForkliftInspection::where('forklift_id', $request->forklift_id)->where('operator_id',  $request->user()->id)->where('routine', 1)->where('created_at',">",now()->format('Y-m-d'))->first();
-            if($inspection == null){
-            return $this->apiJsonResponse(200, "You can create an inspection", "", "");
-            }
             $data = new stdClass();
-            $data->created_at = date('Y-m-d H:i:s',strtotime($inspection->created_at . ' -4 hours'));
+            $forklift = Forklift::whereRaw("FIND_IN_SET(?, operator_id)", [$request->user()->id])->first();
+            if($forklift == null){
+                $data->forklift_id = null;
+                $data->created_at = null;
+            }else{
+                $data->forklift_id = $forklift->id;
+                $inspection = ForkliftInspection::where('forklift_id', $forklift->id)->where('operator_id',  $request->user()->id)->where('routine', 1)->where('created_at',">",now()->format('Y-m-d'))->first();
+                if($inspection != null){
+                    $data->created_at = date('Y-m-d H:i:s',strtotime($inspection->created_at . ' -4 hours'));
+                }else{
+                    $data->created_at = null;
+                }
+            }
             return $this->apiJsonResponse(200, "Success", $data, "");
         } catch (\Throwable $e) {
             return $this->apiJsonResponse(400, "Something went wrong", '', $e->getMessage());
