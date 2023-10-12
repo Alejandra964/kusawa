@@ -59,7 +59,7 @@ class InspectionController extends Controller
                 $data->created_at = null;
             }else{
                 $data->forklift_id = $forklift->id;
-                $inspection = ForkliftInspection::where('forklift_id', $forklift->id)->where('operator_id',  $request->user()->id)->where('routine', 1)->where('created_at',">",now()->format('Y-m-d'))->first();
+                $inspection = ForkliftInspection::where('forklift_id', $forklift->id)->where('operator_id',  $request->user()->id)->where('rotuine', 1)->where('created_at',">",now()->format('Y-m-d'))->first();
                 if($inspection != null){
                     $data->created_at = date('Y-m-d H:i:s',strtotime($inspection->created_at . ' -4 hours'));
                 }else{
