@@ -52,7 +52,7 @@ class InspectionController extends Controller
         }
 
         try {
-            $inspection = ForkliftInspection::where('forklift_id', $request->forklift_id)->where('operator_id',  $request->user()->id)->where('custom', null)->where('created_at',">",now()->format('Y-m-d'))->first();
+            $inspection = ForkliftInspection::where('forklift_id', $request->forklift_id)->where('operator_id',  $request->user()->id)->where('routine', 1)->where('created_at',">",now()->format('Y-m-d'))->first();
             if($inspection == null){
             return $this->apiJsonResponse(200, "You can create an inspection", "", "");
             }
