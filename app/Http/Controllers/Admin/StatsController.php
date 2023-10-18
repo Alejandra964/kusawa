@@ -34,9 +34,8 @@ class StatsController extends Controller
 
     public function countChecklists($from, $to)
     {
-        $response  = ForkliftInspection::where('custom', 1)->whereDate('forklift_inspections.created_at', '>=', $from)
+        $response  = ForkliftInspection::where('rotuine', 1)->whereDate('forklift_inspections.created_at', '>=', $from)
             ->whereDate('forklift_inspections.created_at', '<=', $to)
-
             ->with('bad')
             ->get();
 
@@ -71,7 +70,7 @@ class StatsController extends Controller
         })
             ->whereDate('forklift_inspections.created_at', '>=', $from)
             ->whereDate('forklift_inspections.created_at', '<=', $to)
-
+            ->where('rotuine', 1)
             ->with('bad', 'good')
             ->get();
         $i = 0;

@@ -372,8 +372,8 @@
                                             <div><svg width="46" height="32" viewBox="0 0 46 32"
                                                     fill="none" xmlns="http://www.w3.org/2000/svg">
                                                     <mask id="mask0_2_1272" style="mask-type:luminance"
-                                                        maskUnits="userSpaceOnUse" x="20" y="0"
-                                                        width="26" height="25">
+                                                        maskUnits="userSpaceOnUse" x="20" y="0" width="26"
+                                                        height="25">
                                                         <path
                                                             d="M27.4155 0L45.9498 8.37966L38.5344 24.7812L20.0001 16.4016L27.4155 0Z"
                                                             fill="white" />
@@ -387,8 +387,8 @@
                                                         d="M4.86854 17.574C4.87022 16.2151 4.87294 14.8586 4.87545 13.5024C4.88006 11.2861 4.88445 9.06987 4.88529 6.84334C4.88571 6.63566 4.87419 6.44912 4.86498 6.30152C4.84467 5.96781 4.83253 5.77331 4.97469 5.56081C5.18991 5.23966 5.46082 5.23966 6.11213 5.23966H15.7052C15.9451 5.23966 15.8913 5.23987 15.9076 5.23987C16.2891 5.23547 16.4668 5.23379 16.6676 5.42808C16.8384 5.59347 16.8587 5.75091 16.897 6.04611C16.9071 6.12441 16.9198 6.22155 16.9481 6.3861L19.3377 20.2444L18.414 20.4018L16.0246 6.54375C16.0024 6.41562 15.9842 6.27598 15.97 6.16314C15.9694 6.15958 15.9694 6.15644 15.9694 6.15351C15.9597 6.16544 15.9436 6.17402 15.9151 6.17423C15.7774 6.17549 15.7906 6.17737 15.7052 6.17737H6.11213C5.81212 6.17737 5.81631 5.98497 5.75162 6.08107C5.71707 6.13299 5.79139 6.10933 5.79977 6.24646C5.80856 6.39427 5.82008 6.58102 5.82008 6.84334C5.81882 9.06987 5.81463 11.2861 5.81024 13.5024C5.80772 14.8586 5.80479 16.2151 5.80291 17.574H4.86854ZM16.015 6.09865C15.9687 6.05364 15.9867 6.09154 15.98 6.12817C16.0052 6.11059 16.0621 6.14409 16.015 6.09865Z"
                                                         fill="white" />
                                                     <mask id="mask1_2_1272" style="mask-type:luminance"
-                                                        maskUnits="userSpaceOnUse" x="20" y="5"
-                                                        width="10" height="21">
+                                                        maskUnits="userSpaceOnUse" x="20" y="5" width="10"
+                                                        height="21">
                                                         <path
                                                             d="M20.0386 5.86545L27.0249 5.00001L29.4436 24.5254L22.4573 25.3908L20.0386 5.86545Z"
                                                             fill="white" />
@@ -402,8 +402,8 @@
                                                         d="M19.602 25.6053V20.7922H10.063V19.4068C10.063 19.0325 9.90936 18.6915 9.6619 18.4442C9.41402 18.1968 9.07339 18.0429 8.69885 18.0429H2.30253C1.92777 18.0429 1.58673 18.1968 1.33927 18.4442C1.0918 18.6915 0.938136 19.0325 0.938136 19.4068V27.1288C0.938136 27.4533 1.0715 27.7487 1.28588 27.9631C1.50026 28.1775 1.79546 28.3104 2.11996 28.3104H2.76709V29.2482H2.11996C1.53648 29.2482 1.00618 29.0099 0.622632 28.6262C0.23825 28.2422 0 27.7121 0 27.1288V19.4068C0 18.7733 0.258977 18.198 0.676019 17.7808C1.09306 17.3639 1.6688 17.1049 2.30253 17.1049H8.69885C9.33237 17.1049 9.90768 17.3639 10.3251 17.7812C10.7422 18.198 11.0016 18.7735 11.0016 19.4068V19.8542H20.5402V25.6053H19.602ZM6.7493 28.3104V29.2482H12.7535V28.3104H6.7493Z"
                                                         fill="white" />
                                                     <mask id="mask2_2_1272" style="mask-type:luminance"
-                                                        maskUnits="userSpaceOnUse" x="11" y="22"
-                                                        width="10" height="10">
+                                                        maskUnits="userSpaceOnUse" x="11" y="22" width="10"
+                                                        height="10">
                                                         <path d="M11.7354 22.2457H20.7394V31.2387H11.7354V22.2457Z"
                                                             fill="white" />
                                                     </mask>
@@ -416,8 +416,8 @@
                                                         d="M16.2224 26.2708C16.0889 26.2708 15.9676 26.3252 15.8801 26.4128C15.7926 26.5001 15.7382 26.6213 15.7382 26.7549C15.7382 26.8888 15.7926 27.0096 15.8801 27.0969C15.9676 27.1845 16.0889 27.2389 16.2224 27.2389C16.356 27.2389 16.4772 27.1845 16.5647 27.0969C16.6522 27.0096 16.7065 26.8888 16.7065 26.7549C16.7065 26.6213 16.6522 26.5001 16.5647 26.4128C16.4772 26.3252 16.356 26.2708 16.2224 26.2708ZM15.2167 25.7495C15.4742 25.4924 15.8299 25.3331 16.2224 25.3331C16.615 25.3331 16.9707 25.4924 17.228 25.7495C17.4853 26.0068 17.6448 26.3625 17.6448 26.7549C17.6448 27.1474 17.4853 27.5029 17.228 27.7602C16.9707 28.0175 16.615 28.1768 16.2224 28.1768C15.8295 28.1768 15.4742 28.0175 15.2167 27.7602C14.9594 27.5029 14.8 27.1474 14.8 26.7549C14.8 26.3625 14.9594 26.0068 15.2167 25.7495Z"
                                                         fill="white" />
                                                     <mask id="mask3_2_1272" style="mask-type:luminance"
-                                                        maskUnits="userSpaceOnUse" x="2" y="26"
-                                                        width="6" height="6">
+                                                        maskUnits="userSpaceOnUse" x="2" y="26" width="6"
+                                                        height="6">
                                                         <path d="M2.28003 26.3189H7.23241V31.2387H2.28003V26.3189Z"
                                                             fill="white" />
                                                     </mask>
@@ -443,8 +443,8 @@
                                             <div><svg width="46" height="32" viewBox="0 0 46 32"
                                                     fill="none" xmlns="http://www.w3.org/2000/svg">
                                                     <mask id="mask0_2_1272" style="mask-type:luminance"
-                                                        maskUnits="userSpaceOnUse" x="20" y="0"
-                                                        width="26" height="25">
+                                                        maskUnits="userSpaceOnUse" x="20" y="0" width="26"
+                                                        height="25">
                                                         <path
                                                             d="M27.4155 0L45.9498 8.37966L38.5344 24.7812L20.0001 16.4016L27.4155 0Z"
                                                             fill="white" />
@@ -458,8 +458,8 @@
                                                         d="M4.86854 17.574C4.87022 16.2151 4.87294 14.8586 4.87545 13.5024C4.88006 11.2861 4.88445 9.06987 4.88529 6.84334C4.88571 6.63566 4.87419 6.44912 4.86498 6.30152C4.84467 5.96781 4.83253 5.77331 4.97469 5.56081C5.18991 5.23966 5.46082 5.23966 6.11213 5.23966H15.7052C15.9451 5.23966 15.8913 5.23987 15.9076 5.23987C16.2891 5.23547 16.4668 5.23379 16.6676 5.42808C16.8384 5.59347 16.8587 5.75091 16.897 6.04611C16.9071 6.12441 16.9198 6.22155 16.9481 6.3861L19.3377 20.2444L18.414 20.4018L16.0246 6.54375C16.0024 6.41562 15.9842 6.27598 15.97 6.16314C15.9694 6.15958 15.9694 6.15644 15.9694 6.15351C15.9597 6.16544 15.9436 6.17402 15.9151 6.17423C15.7774 6.17549 15.7906 6.17737 15.7052 6.17737H6.11213C5.81212 6.17737 5.81631 5.98497 5.75162 6.08107C5.71707 6.13299 5.79139 6.10933 5.79977 6.24646C5.80856 6.39427 5.82008 6.58102 5.82008 6.84334C5.81882 9.06987 5.81463 11.2861 5.81024 13.5024C5.80772 14.8586 5.80479 16.2151 5.80291 17.574H4.86854ZM16.015 6.09865C15.9687 6.05364 15.9867 6.09154 15.98 6.12817C16.0052 6.11059 16.0621 6.14409 16.015 6.09865Z"
                                                         fill="white" />
                                                     <mask id="mask1_2_1272" style="mask-type:luminance"
-                                                        maskUnits="userSpaceOnUse" x="20" y="5"
-                                                        width="10" height="21">
+                                                        maskUnits="userSpaceOnUse" x="20" y="5" width="10"
+                                                        height="21">
                                                         <path
                                                             d="M20.0386 5.86545L27.0249 5.00001L29.4436 24.5254L22.4573 25.3908L20.0386 5.86545Z"
                                                             fill="white" />
@@ -473,8 +473,8 @@
                                                         d="M19.602 25.6053V20.7922H10.063V19.4068C10.063 19.0325 9.90936 18.6915 9.6619 18.4442C9.41402 18.1968 9.07339 18.0429 8.69885 18.0429H2.30253C1.92777 18.0429 1.58673 18.1968 1.33927 18.4442C1.0918 18.6915 0.938136 19.0325 0.938136 19.4068V27.1288C0.938136 27.4533 1.0715 27.7487 1.28588 27.9631C1.50026 28.1775 1.79546 28.3104 2.11996 28.3104H2.76709V29.2482H2.11996C1.53648 29.2482 1.00618 29.0099 0.622632 28.6262C0.23825 28.2422 0 27.7121 0 27.1288V19.4068C0 18.7733 0.258977 18.198 0.676019 17.7808C1.09306 17.3639 1.6688 17.1049 2.30253 17.1049H8.69885C9.33237 17.1049 9.90768 17.3639 10.3251 17.7812C10.7422 18.198 11.0016 18.7735 11.0016 19.4068V19.8542H20.5402V25.6053H19.602ZM6.7493 28.3104V29.2482H12.7535V28.3104H6.7493Z"
                                                         fill="white" />
                                                     <mask id="mask2_2_1272" style="mask-type:luminance"
-                                                        maskUnits="userSpaceOnUse" x="11" y="22"
-                                                        width="10" height="10">
+                                                        maskUnits="userSpaceOnUse" x="11" y="22" width="10"
+                                                        height="10">
                                                         <path d="M11.7354 22.2457H20.7394V31.2387H11.7354V22.2457Z"
                                                             fill="white" />
                                                     </mask>
@@ -487,8 +487,8 @@
                                                         d="M16.2224 26.2708C16.0889 26.2708 15.9676 26.3252 15.8801 26.4128C15.7926 26.5001 15.7382 26.6213 15.7382 26.7549C15.7382 26.8888 15.7926 27.0096 15.8801 27.0969C15.9676 27.1845 16.0889 27.2389 16.2224 27.2389C16.356 27.2389 16.4772 27.1845 16.5647 27.0969C16.6522 27.0096 16.7065 26.8888 16.7065 26.7549C16.7065 26.6213 16.6522 26.5001 16.5647 26.4128C16.4772 26.3252 16.356 26.2708 16.2224 26.2708ZM15.2167 25.7495C15.4742 25.4924 15.8299 25.3331 16.2224 25.3331C16.615 25.3331 16.9707 25.4924 17.228 25.7495C17.4853 26.0068 17.6448 26.3625 17.6448 26.7549C17.6448 27.1474 17.4853 27.5029 17.228 27.7602C16.9707 28.0175 16.615 28.1768 16.2224 28.1768C15.8295 28.1768 15.4742 28.0175 15.2167 27.7602C14.9594 27.5029 14.8 27.1474 14.8 26.7549C14.8 26.3625 14.9594 26.0068 15.2167 25.7495Z"
                                                         fill="white" />
                                                     <mask id="mask3_2_1272" style="mask-type:luminance"
-                                                        maskUnits="userSpaceOnUse" x="2" y="26"
-                                                        width="6" height="6">
+                                                        maskUnits="userSpaceOnUse" x="2" y="26" width="6"
+                                                        height="6">
                                                         <path d="M2.28003 26.3189H7.23241V31.2387H2.28003V26.3189Z"
                                                             fill="white" />
                                                     </mask>
@@ -514,8 +514,8 @@
                                             <div><svg width="29" height="18" viewBox="0 0 29 18"
                                                     fill="none" xmlns="http://www.w3.org/2000/svg">
                                                     <mask id="mask0_2_1061" style="mask-type:luminance"
-                                                        maskUnits="userSpaceOnUse" x="0" y="0"
-                                                        width="29" height="18">
+                                                        maskUnits="userSpaceOnUse" x="0" y="0" width="29"
+                                                        height="18">
                                                         <path d="M0 0H29V17.4H0V0Z" fill="white" />
                                                     </mask>
                                                     <g mask="url(#mask0_2_1061)">
@@ -539,8 +539,8 @@
                                             <div><svg width="14" height="24" viewBox="0 0 14 24"
                                                     fill="none" xmlns="http://www.w3.org/2000/svg">
                                                     <mask id="mask0_2_1096" style="mask-type:luminance"
-                                                        maskUnits="userSpaceOnUse" x="1" y="18"
-                                                        width="12" height="6">
+                                                        maskUnits="userSpaceOnUse" x="1" y="18" width="12"
+                                                        height="6">
                                                         <path d="M1.2959 18.0378H12.5775V24H1.2959V18.0378Z"
                                                             fill="white" />
                                                     </mask>
@@ -564,8 +564,8 @@
                                                 <svg width="24" height="23" viewBox="0 0 24 23"
                                                     fill="none" xmlns="http://www.w3.org/2000/svg">
                                                     <mask id="mask0_2_1105" style="mask-type:luminance"
-                                                        maskUnits="userSpaceOnUse" x="12" y="0"
-                                                        width="2" height="1">
+                                                        maskUnits="userSpaceOnUse" x="12" y="0" width="2"
+                                                        height="1">
                                                         <path d="M12.3821 0H13.3468V0.925265H12.3821V0Z"
                                                             fill="white" />
                                                     </mask>
@@ -580,8 +580,8 @@
                                                     <path d="M2.5715 11.587H1.71436V10.7304L2.5715 10.7255V11.587Z"
                                                         fill="white" />
                                                     <mask id="mask1_2_1105" style="mask-type:luminance"
-                                                        maskUnits="userSpaceOnUse" x="1" y="0"
-                                                        width="23" height="23">
+                                                        maskUnits="userSpaceOnUse" x="1" y="0" width="23"
+                                                        height="23">
                                                         <path d="M1.69592 0H24V22.2968H1.69592V0Z" fill="white" />
                                                     </mask>
                                                     <g mask="url(#mask1_2_1105)">
@@ -630,8 +630,8 @@
                                                 <svg width="27" height="31" viewBox="0 0 27 31"
                                                     fill="none" xmlns="http://www.w3.org/2000/svg">
                                                     <mask id="mask0_45_2310" style="mask-type:luminance"
-                                                        maskUnits="userSpaceOnUse" x="3" y="0"
-                                                        width="15" height="15">
+                                                        maskUnits="userSpaceOnUse" x="3" y="0" width="15"
+                                                        height="15">
                                                         <path d="M3.38477 0H17.522V14.0536H3.38477V0Z"
                                                             fill="white" />
                                                     </mask>
@@ -644,8 +644,8 @@
                                                         d="M0.712264 20.8601C0.631552 20.8601 0.549534 20.8461 0.468822 20.817C0.0989225 20.6827 -0.0915825 20.2739 0.0433722 19.9046C1.62884 15.5439 5.81179 12.6145 10.4522 12.6145C13.6996 12.6145 16.7702 14.0333 18.8798 16.5063C19.1341 16.8056 19.0978 17.2549 18.7991 17.5101C18.5014 17.7653 18.0521 17.7297 17.795 17.43C15.9579 15.275 13.2823 14.0388 10.4522 14.0388C6.40813 14.0388 2.76338 16.5919 1.38116 20.3912C1.27626 20.6807 1.00276 20.8601 0.712264 20.8601Z"
                                                         fill="white" />
                                                     <mask id="mask1_45_2310" style="mask-type:luminance"
-                                                        maskUnits="userSpaceOnUse" x="13" y="17"
-                                                        width="14" height="14">
+                                                        maskUnits="userSpaceOnUse" x="13" y="17" width="14"
+                                                        height="14">
                                                         <path d="M13.6738 17.4834H27.0004V30.805H13.6738V17.4834Z"
                                                             fill="white" />
                                                     </mask>
@@ -713,8 +713,8 @@
                                                 <svg width="18" height="26" viewBox="0 0 18 26"
                                                     fill="none" xmlns="http://www.w3.org/2000/svg">
                                                     <mask id="mask0_43_1826" style="mask-type:luminance"
-                                                        maskUnits="userSpaceOnUse" x="0" y="0"
-                                                        width="18" height="26">
+                                                        maskUnits="userSpaceOnUse" x="0" y="0" width="18"
+                                                        height="26">
                                                         <path d="M0 0H18V25.5833H0V0Z" fill="white" />
                                                     </mask>
                                                     <g mask="url(#mask0_43_1826)">
@@ -750,8 +750,8 @@
                                                         d="M10.7171 13.6777C10.6442 13.6777 10.5718 13.6532 10.5233 13.5968L9.53011 12.6031C9.48168 12.5546 9.44922 12.4822 9.44922 12.4093C9.44922 12.3369 9.48168 12.264 9.53011 12.2156L11.6698 10.0749C11.7747 9.96951 11.9525 9.96951 12.0573 10.0749L13.05 11.0686C13.0985 11.117 13.1309 11.1894 13.1309 11.2623C13.1309 11.3347 13.0985 11.4076 13.05 11.4561L10.9108 13.5968C10.8624 13.6532 10.7895 13.6777 10.7171 13.6777ZM10.1193 12.4093L10.7251 13.015L12.4773 11.2703L11.8716 10.6646L10.1193 12.4093Z"
                                                         fill="white" />
                                                     <mask id="mask0_43_1946" style="mask-type:luminance"
-                                                        maskUnits="userSpaceOnUse" x="0" y="12"
-                                                        width="11" height="11">
+                                                        maskUnits="userSpaceOnUse" x="0" y="12" width="11"
+                                                        height="11">
                                                         <path d="M0 12.4707H10.6101V23H0V12.4707Z" fill="white" />
                                                     </mask>
                                                     <g mask="url(#mask0_43_1946)">
@@ -793,28 +793,10 @@
                                             </td>
                                             <td>{{ $value->forklift->daily_checklist != null ? 'Yes' : 'No' }}</td>
 
-                                            @php
-                                                $badCount = 0;
-                                                $goodCount = 0;
-                                            @endphp
-                                            @if ($value->forklift->daily_checklist != null)
-                                                @php
-                                                    $array = json_decode($value->forklift->daily_checklist);
-                                                @endphp
-                                                @foreach ($array as $key => $val)
-                                                    @if (strpos($key, 'remark') === false)
-                                                        @if ($val === 'Bad')
-                                                            @php $badCount++ @endphp
-                                                        @elseif ($val === 'Good')
-                                                            @php $goodCount++ @endphp
-                                                        @endif
-                                                    @endif
-                                                @endforeach
-                                            @endif
-
-
-                                            <td> {{ $goodCount }}</td>
-                                            <td> {{ $badCount }}</td>
+                                            <td>{{ isset($value->forklift->daily_observed) ? count($value->forklift->daily_observed->good) : 0 }}
+                                            </td>
+                                            <td>{{ isset($value->forklift->daily_observed) ? count($value->forklift->daily_observed->bad) : 0 }}
+                                            </td>
                                             {{-- <td>{{ isset($value->position->attributes->ignition) && $value->position->attributes->ignition ? 'On' : 'Off' }}
                                             </td> --}}
                                             {{-- <td>{{ isset($value->braking) ? $value->braking : 0 }}</td> --}}
@@ -1058,16 +1040,7 @@
             },
             success: function(response) {
                 // Do something with the response
-                $("#good_items").html(response.good);
-                $("#bad_items").html(response.bad);
 
-                let total = response.bad + response.good
-                if (total != 0) {
-                    percent = (response.good * 100 / total).toFixed(0)
-                } else {
-                    percent = 0
-                }
-                $("#good_percentage").html(percent + "%");
             },
             error: function() {
                 // Handle errors
@@ -1193,6 +1166,26 @@
         } else {
             $("#fork_operator").html(htmlNo)
         }
+
+        if (data.forklift.daily_observed != null) {
+            let total = data.forklift.daily_observed.bad.length + data.forklift.daily_observed.good.length
+            if (total != 0) {
+                percent = (data.forklift.daily_observed.good.length * 100 / total).toFixed(0)
+            } else {
+                percent = 0
+            }
+            $("#good_percentage").html(percent + "%");
+
+            $("#fork_checklist").html(htmlYes)
+            $("#good_items").html(data.forklift.daily_observed.good.length);
+            $("#bad_items").html(data.forklift.daily_observed.bad.length);
+        } else {
+            $("#fork_checklist").html(htmlNo)
+            $("#good_items").html(0);
+            $("#bad_items").html(0);
+        }
+
+
 
 
         $("#fork_serie").html(data.forklift.serie)

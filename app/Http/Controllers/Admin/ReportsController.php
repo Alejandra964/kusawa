@@ -192,8 +192,8 @@ class ReportsController extends Controller
     {
         // $forklift  = Forklift::where('device_id', '!=', null)->with('device', 'pending_maintenance', 'company', 'warehouse', 'operator')->withCount('total_inspections', 'observed_inspections', 'preventive')->paginate(10);
         $forklift = Forklift::leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names FROM forklifts LEFT JOIN users ON FIND_IN_SET(users.id, forklifts.operator_id) > 0 GROUP BY forklifts.id) as operator_names'), 'forklifts.id', '=', 'operator_names.id')
-            ->with('device', 'pending_maintenance', 'daily_checklist', 'general_hours', 'company', 'warehouse', 'latest_corrective')
-            ->withCount('total_inspections', 'observed_inspections', 'preventive')
+            ->with('device', 'pending_maintenance','daily_observed','daily_observed.bad', 'general_hours', 'company', 'warehouse', 'latest_corrective')
+            ->withCount('total_inspections', 'observed_inspections', 'corrective')
             ->paginate(10);
 
         // dd($forklift);
@@ -511,7 +511,7 @@ class ReportsController extends Controller
             // ->leftJoin('users', function ($join) {
             //     $join->on(DB::raw("FIND_IN_SET(users.id, forklifts.operator_id)"), '>', DB::raw("'0'"));
             // })
-            ->with('device', 'company', 'warehouse', 'daily_checklist', 'pending_maintenance')->paginate(10);
+            ->with('device', 'company', 'warehouse', 'daily_checklist','daily_observed','daily_observed.bad', 'daily_observed.good' , 'pending_maintenance')->paginate(10);
         $device_ids = '';
         $data =  $this->TcDeviceService->positions();
         $response = [];

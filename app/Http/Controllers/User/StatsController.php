@@ -41,7 +41,7 @@ class StatsController extends Controller
         })
             ->whereDate('forklift_inspections.created_at', '>=', $from)
             ->whereDate('forklift_inspections.created_at', '<=', $to)
-
+            ->where('rotuine', 1)
             ->with('bad')
             ->get();
 
@@ -76,7 +76,7 @@ class StatsController extends Controller
         })
             ->whereDate('forklift_inspections.created_at', '>=', $from)
             ->whereDate('forklift_inspections.created_at', '<=', $to)
-
+            ->where('rotuine', 1)
             ->with('bad', 'good')
             ->get();
         $i = 0;
