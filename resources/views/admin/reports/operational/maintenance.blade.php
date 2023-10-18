@@ -650,7 +650,7 @@
                                                     </g>
                                                 </svg>
 
-                                                <span>{{ __('Corrective Mant. At') }}</span>
+                                                <span>{{ __('messages.total_corrective') }}</span>
                                             </div>
                                         </th>
                                         <th class="th-lg" scope="col">
@@ -976,6 +976,7 @@
                                             </td>
                                             {{-- <td>{{ (count($value->forklift->latest_corrective) != 0 && $value->forklift->latest_corrective != null ) ? explode(' ',$value->forklift->latest_corrective[count($value->forklift->latest_corrective) -1]->maintenance_at)[0] : '-' }}</td> --}}
                                             {{-- <td>{{ $value->forklift->latest_corrective != null ?? substr($value->forklift->latest_corrective[count($value->forklift->latest_corrective) -1]->maintenance_at, 0, strpos($value->forklift->latest_corrective[count($value->forklift->latest_corrective) -1]->maintenance_at, ' ') ?: strlen($value->forklift->latest_corrective[count($value->forklift->latest_corrective) -1]->maintenance_at)) }}</td> --}}
+                                            <td>{{ $value->forklift->corrective_count }}</td>
                                             <td>{{ $value->temperature }}</td>
                                             <td>{{ $value->oil }}</td>
                                             <td>{{ $value->transmission }}</td>
@@ -983,7 +984,7 @@
                                             </td>
                                             {{-- <td>{{ $value->forklift->total_inspections_count - $value->forklift->observed_inspections_count }}
                                             </td> --}}
-                                            <td>{{ $value->forklift->observed_inspections_count }}</td>
+                                            <td>{{ isset($value->forklift->daily_observed) ? count($value->forklift->daily_observed->bad) : 0}}</td>
 
                                         </tr>
                                     @endforeach

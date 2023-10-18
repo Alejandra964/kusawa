@@ -775,28 +775,9 @@
                                             </td>
                                             <td>{{ $value->forklift->daily_checklist != null ? 'Yes' : 'No' }}</td>
 
-                                            @php
-                                                $badCount = 0;
-                                                $goodCount = 0;
-                                            @endphp
-                                            @if ($value->forklift->daily_checklist != null)
-                                                @php
-                                                    $array = json_decode($value->forklift->daily_checklist);
-                                                @endphp
-                                                @foreach ($array as $key => $val)
-                                                    @if (strpos($key, 'remark') === false)
-                                                        @if ($val === 'Bad')
-                                                            @php $badCount++ @endphp
-                                                        @elseif ($val === 'Good')
-                                                            @php $goodCount++ @endphp
-                                                        @endif
-                                                    @endif
-                                                @endforeach
-                                            @endif
-
-
-                                            <td> {{ $goodCount }}</td>
-                                            <td> {{ $badCount }}</td>
+                                           
+                                            <td>{{ isset($value->forklift->daily_observed) ? count($value->forklift->daily_observed->good) : 0}}</td>
+                                            <td>{{ isset($value->forklift->daily_observed) ? count($value->forklift->daily_observed->bad) : 0}}</td>
                                             {{-- <td>{{ isset($value->position->attributes->ignition) && $value->position->attributes->ignition ? 'On' : 'Off' }}
                                             </td> --}}
                                             {{-- <td>{{ isset($value->braking) ? $value->braking : 0 }}</td> --}}
@@ -1042,16 +1023,7 @@
             success: function(response) {
                 // Do something with the response
 
-                $("#good_items").html(response.good);
-                $("#bad_items").html(response.bad);
-
-                let total = response.bad + response.good
-                if (total != 0) {
-                    percent = (response.good * 100 / total).toFixed(0)
-                } else {
-                    percent = 0
-                }
-                $("#good_percentage").html(percent + "%");
+              
             },
             error: function() {
                 // Handle errors
@@ -1178,6 +1150,24 @@
             $("#fork_operator").html(htmlYes)
         } else {
             $("#fork_operator").html(htmlNo)
+        }
+
+        if (data.forklift.daily_observed != null) {
+            let total = data.forklift.daily_observed.bad.length + data.forklift.daily_observed.good.length
+            if (total != 0) {
+                percent = (data.forklift.daily_observed.good.length * 100 / total).toFixed(0)
+            } else {
+                percent = 0
+            }
+            $("#good_percentage").html(percent + "%");
+
+            $("#fork_checklist").html(htmlYes)
+            $("#good_items").html(data.forklift.daily_observed.good.length);
+            $("#bad_items").html(data.forklift.daily_observed.bad.length);
+        } else {
+            $("#fork_checklist").html(htmlNo)
+            $("#good_items").html(0);
+            $("#bad_items").html(0);
         }
 
 
