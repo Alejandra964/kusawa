@@ -1400,7 +1400,6 @@
         $("#fork_last_time").html(last_time)
         $("#fork_alarms").html(braking + accelerations);
         $("#contact").html(contact);
-        $("#checklists_forklift").html(data.forklift.observed_inspections_count);
         $("#hrs_to_next_maintenance").html($("#remaining-hours-" + data.forklift.id).attr('data-preventive') +
             " hrs");
         $("#corrective_hours").html($("#remaining-hours-general-" + data.forklift.id).attr(
@@ -1412,6 +1411,14 @@
         } else {
             $("#odometer").html("0 hrs")
 
+        }
+
+        
+        if (data.forklift.daily_observed != null) {
+            let total = data.forklift.daily_observed.bad.length
+            $("#checklists_forklift").html(total);
+        } else {
+            $("#checklists_forklift").html(0);
         }
 
 

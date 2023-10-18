@@ -1309,7 +1309,7 @@
         let last_time = "-"
         let speed = 0
         let braking = 0
-        let acceleration = 0
+        let accelerations = 0
         let contact = "Off"
         let motion = "Machine Stopped"
         if (data.position != null) {
@@ -1387,6 +1387,14 @@
             $("#odometer").html("0 hrs")
 
         }
+
+        if (data.forklift.daily_observed != null) {
+            let total = data.forklift.daily_observed.bad.length
+            $("#checklists_forklift").html(total);
+        } else {
+            $("#checklists_forklift").html(0);
+        }
+
 
 
         if (today_navigate != from_navigate) {
