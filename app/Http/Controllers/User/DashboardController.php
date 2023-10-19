@@ -128,73 +128,21 @@ class DashboardController extends Controller
 
     public function checklists(Request $request)
     {
-        $observed = ForkliftInspection::whereIn('forklift_id', function ($query) {
-            $query->select('id')
-                ->from('forklifts')
-                ->where('company_id', Auth::user()->company_id)->pluck('id');
-        })->where(function ($query) {
-            $query->where('radiator_level', 'Bad')
-                ->orWhere('engine_oil', 'Bad')
-                ->orWhere('hydraulic_oil', 'Bad')
-                ->orWhere('brake_fluid', 'Bad')
-                ->orWhere('battery_electrolyte', 'Bad')
-                ->orWhere('fuel', 'Bad')
-                ->orWhere('Leaks', 'Bad')
-                ->orWhere('mast_chains', 'Bad')
-                ->orWhere('hydraulic_drive', 'Bad')
-                ->orWhere('hydraulic_hoses', 'Bad')
-                ->orWhere('mirrors', 'Bad')
-                ->orWhere('pedals', 'Bad')
-                ->orWhere('tires', 'Bad')
-                ->orWhere('forks', 'Bad')
-                ->orWhere('retro_horn', 'Bad')
-                ->orWhere('flasher_beacon', 'Bad')
-                ->whereDate('created_at', '>=', now()->format('Y-m-d'));
-        })->orWhere(function ($query) {
-            $query->where('custom', 1)
-                ->whereDate('created_at', '>=', now()->format('Y-m-d'))
-                ->whereIn('id', function ($subquery) {
-                    $subquery->select('inspection_id')
-                        ->from('custom_inspection_questions')
-                        ->where('condition', 'Bad');
-                });
-        })->count();
-        $notObserved = ForkliftInspection::whereIn('forklift_id', function ($query) {
-            $query->select('id')
-                ->from('forklifts')
-                ->where('company_id', Auth::user()->company_id)->pluck('id');
-        })->where(function ($query) {
-            $query->where('radiator_level', 'Good')
-                ->where('engine_oil', 'Good')
-                ->where('hydraulic_oil', 'Good')
-                ->where('brake_fluid', 'Good')
-                ->where('battery_electrolyte', 'Good')
-                ->where('fuel', 'Good')
-                ->where('Leaks', 'Good')
-                ->where('mast_chains', 'Good')
-                ->where('hydraulic_drive', 'Good')
-                ->where('hydraulic_hoses', 'Good')
-                ->where('mirrors', 'Good')
-                ->where('pedals', 'Good')
-                ->where('tires', 'Good')
-                ->where('forks', 'Good')
-                ->where('retro_horn', 'Good')
-                ->where('flasher_beacon', 'Good')
-                ->whereDate('created_at', '>=', now()->format('Y-m-d'));
-        })->orWhere(function ($query) {
-            $query->where('custom', 1)
-                ->whereDate('created_at', '>=', now()->format('Y-m-d'))
-                ->whereIn('id', function ($subquery) {
-                    $subquery->select('inspection_id')
-                        ->from('custom_inspection_questions')
-                        ->where('condition', 'Good');
-                });
-        })->count();
+        $forklifts = Forklift::where('company_id',Auth::user()->company_id)->pluck('id');
+        $inspections = ForkliftInspection::whereIn('forklift_id',$forklifts)->with('bad')->whereDate('created_at',now()->format('Y_m-d'))->get();
+        // dd($inspections);
+        $data = [];
+        $data['observed'] = 0;
+        $data['notObserved'] = 0;
+        foreach ($inspections as $value) {
+            if (count($value->bad) > 0) {
+                $data['observed']++;
+            } else {
+                $data['notObserved']++;
+            }
+        }
         // dd($notObserved);
 
-        $data = [];
-        $data['observed'] = $observed;
-        $data['notObserved'] = $notObserved;
 
         return $data;
     }

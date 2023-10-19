@@ -44,7 +44,7 @@ class DashboardController extends Controller
         return redirect()->back();
     }
 
- 
+
 
     public function status(Request $request)
     {
@@ -89,7 +89,7 @@ class DashboardController extends Controller
 
     public function working_hours(Request $request)
     {
-        $forklifts = Forklift::where('id','>',0)->with('device')->get();
+        $forklifts = Forklift::where('id', '>', 0)->with('device')->get();
         $device_ids = '';
         foreach ($forklifts as $key => $value) {
             if ($value->device != null) {
@@ -97,13 +97,13 @@ class DashboardController extends Controller
             }
         }
         $device_ids = substr($device_ids, 0, -1);
-        $from = date('Y-m-d',strtotime('now'));
+        $from = date('Y-m-d', strtotime('now'));
         $to = $from . 'T23:59:59Z';
         $from = $from . 'T04:00:00Z';
-        $summary =  $this->TcDeviceService->summary($device_ids,$from,$to);
+        $summary =  $this->TcDeviceService->summary($device_ids, $from, $to);
         $hours = 0;
         // dd($summary);
-        foreach($summary as $value){
+        foreach ($summary as $value) {
             $hours += $value->engineHours / 3600000;
         }
         return response()->json(['time' => $hours]);
@@ -125,67 +125,20 @@ class DashboardController extends Controller
 
     public function checklists(Request $request)
     {
-        $observed = ForkliftInspection::where(function ($query) {
-            $query->where('radiator_level', 'Bad')
-                ->orWhere('engine_oil', 'Bad')
-                ->orWhere('hydraulic_oil', 'Bad')
-                ->orWhere('brake_fluid', 'Bad')
-                ->orWhere('battery_electrolyte', 'Bad')
-                ->orWhere('fuel', 'Bad')
-                ->orWhere('Leaks', 'Bad')
-                ->orWhere('mast_chains', 'Bad')
-                ->orWhere('hydraulic_drive', 'Bad')
-                ->orWhere('hydraulic_hoses', 'Bad')
-                ->orWhere('mirrors', 'Bad')
-                ->orWhere('pedals', 'Bad')
-                ->orWhere('tires', 'Bad')
-                ->orWhere('forks', 'Bad')
-                ->orWhere('retro_horn', 'Bad')
-                ->orWhere('flasher_beacon', 'Bad')
-                ->whereDate('created_at', '>=', now()->format('Y-m-d'));
-        })
-            ->orWhere(function ($query) {
-                $query->where('custom', 1)
-                    ->whereDate('created_at', '>=', now()->format('Y-m-d'))
-                    ->whereIn('id', function ($subquery) {
-                        $subquery->select('inspection_id')
-                            ->from('custom_inspection_questions')
-                            ->where('condition', 'Bad');
-                    });
-            })->count();
-        $notObserved = ForkliftInspection::where(function ($query) {
-            $query->where('radiator_level', 'Good')
-                ->where('engine_oil', 'Good')
-                ->where('hydraulic_oil', 'Good')
-                ->where('brake_fluid', 'Good')
-                ->where('battery_electrolyte', 'Good')
-                ->where('fuel', 'Good')
-                ->where('Leaks', 'Good')
-                ->where('mast_chains', 'Good')
-                ->where('hydraulic_drive', 'Good')
-                ->where('hydraulic_hoses', 'Good')
-                ->where('mirrors', 'Good')
-                ->where('pedals', 'Good')
-                ->where('tires', 'Good')
-                ->where('forks', 'Good')
-                ->where('retro_horn', 'Good')
-                ->where('flasher_beacon', 'Good')
-                ->whereDate('created_at', '>=', now()->format('Y-m-d'));
-        })
-            ->orWhere(function ($query) {
-                $query->where('custom', 1)
-                    ->whereDate('created_at', '>=', now()->format('Y-m-d'))
-                    ->whereIn('id', function ($subquery) {
-                        $subquery->select('inspection_id')
-                            ->from('custom_inspection_questions')
-                            ->where('condition', 'Good');
-                    });
-            })->count();
+        $inspections = ForkliftInspection::where('id', '>', 0)->with('bad')->whereDate('created_at',now()->format('Y_m-d'))->get();
+        // dd($inspections);
+        $data = [];
+        $data['observed'] = 0;
+        $data['notObserved'] = 0;
+        foreach ($inspections as $value) {
+            if (count($value->bad) > 0) {
+                $data['observed']++;
+            } else {
+                $data['notObserved']++;
+            }
+        }
         // dd($notObserved);
 
-        $data = [];
-        $data['observed'] = $observed;
-        $data['notObserved'] = $notObserved;
 
         return $data;
     }
@@ -202,9 +155,9 @@ class DashboardController extends Controller
         return $data;
     }
     public function operator(Request $request)
-    {  
+    {
         $operators = User::where('type', 'Forklift Operator')->get();
-            
+
         $data = [];
         $data['expired'] = 0;
         $data['upToDate'] = 0;
@@ -213,7 +166,7 @@ class DashboardController extends Controller
 
             if ($value->id_expiry == null || $value->license_expiry == null || now()->format('Y-m-d') > explode(' ', $value->id_expiry)[0] || now()->format('Y-m-d') > explode(' ', $value->license_expiry)[0] || $value->training_expiry == null || now()->format('Y-m-d') > explode(' ', $value->training_expiry)[0]) {
                 $data['expired']++;
-            }else{
+            } else {
                 $data['upToDate']++;
             }
         }
@@ -224,12 +177,12 @@ class DashboardController extends Controller
     {
         $all = Forklift::count();
         $fit = Forklift::where('status', '!=', 'Maintenance')->orWhereNull('status')->count();
-        if($all > 0){
+        if ($all > 0) {
             $utilization = $fit * 100 / $all;
-        }else{
+        } else {
             $utilization = 0;
         }
 
-        return number_format($utilization,0);
+        return number_format($utilization, 0);
     }
 }
