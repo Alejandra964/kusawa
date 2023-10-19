@@ -45,10 +45,10 @@ class StatsController extends Controller
 
         foreach ($response as $value) {
             // dd($value->bad);
-            if ($value->bad == null) {
-                $data['no_comments']++;
-            } else {
+            if (count($value->bad) > 0) {
                 $data['observed']++;
+            } else {
+                $data['no_comments']++;
             }
         }
         return $data;
@@ -78,7 +78,7 @@ class StatsController extends Controller
         $data['observations'] = [];
 
         foreach ($response as $value) {
-            if ($value->bad == null) {
+            if (count($value->bad) == 0) {
                 $bad = 0;
             } else {
                 $bad = count($value->bad);
@@ -123,7 +123,7 @@ class StatsController extends Controller
         }
 
         foreach ($response as $value) {
-            if ($value->bad == null) {
+            if (count($value->bad) == 0) {
                 // $bad = 0;
             } else {
                 // $bad = count($value->bad);
