@@ -345,16 +345,16 @@ class TcDeviceService
         // $to = $current_date . 'T23:59:59Z';
         // $data = $device_ids . '&from=' . $from . '&to=' . $to . '&type=alarm';
         // $events = static::curl('/api/reports/events?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
-
+        
         $events =  DB::connection('server_db')->table('tc_events')
-            ->select('tc_events.*', 'tc_positions.latitude', 'tc_positions.longitude', 'tc_positions.attributes as p_attributes')
-            ->whereDate('tc_events.eventtime', '>=', $from)
-            ->whereDate('tc_events.eventtime', '<=', $to)
+        ->select('tc_events.*', 'tc_positions.latitude', 'tc_positions.longitude', 'tc_positions.attributes as p_attributes')
+        ->where('tc_events.eventtime', '>=', $from)
+        ->where('tc_events.eventtime', '<=', $to)
             ->whereIn('tc_events.deviceid', $device_ids)
             ->join('tc_positions', 'tc_events.positionid', '=', 'tc_positions.id')
             ->get();
 
-        // dd($events);
+            // dd($events);
         // $events = json_decode($events->response);
 
         $geofences = static::curl('/api/geofences?', 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));

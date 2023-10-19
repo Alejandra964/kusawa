@@ -257,8 +257,8 @@ class StatsController extends Controller
             }
         }
 
-        $from = $from . 'T04:00:00Z';
-        $to = $to . 'T23:59:59Z';
+        $from = $from . ' 04:00:00';
+        $to = $to . ' 23:59:59';
         return $this->TcDeviceService->eventsLocations($devices, $from, $to);
     }
 
