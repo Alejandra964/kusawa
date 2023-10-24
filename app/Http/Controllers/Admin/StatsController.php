@@ -243,7 +243,7 @@ class StatsController extends Controller
             foreach ($response as $val) {
                 if ($value->forklift->device != null) {
                     if ($value->forklift->device->tc_device_id == $val->deviceId) {
-                        $value->current_engine_hours = isset($val->attributes->hours) ? round($val->attributes->hours / 3600000) : 0;
+                        $value->current_engine_hours = isset($val->attributes->io449) ? round($val->attributes->io449 / 3600) : 0;
                         $remaining = $value->current_engine_hours - $value->engine_hours;
                         $value->hours = $value->hours - $remaining;
                     }
@@ -281,7 +281,7 @@ class StatsController extends Controller
             foreach ($response as $val) {
                 if ($value->forklift->device != null) {
                     if ($value->forklift->device->tc_device_id == $val->deviceId) {
-                        $value->current_engine_hours = isset($val->attributes->hours) ? round($val->attributes->hours / 3600000) : 0;
+                        $value->current_engine_hours = isset($val->attributes->io449) ? round($val->attributes->io449 / 3600) : 0;
                         $remaining = $value->current_engine_hours - $value->engine_hours;
                         $value->hours = $value->hours - $remaining;
                     }
@@ -315,7 +315,7 @@ class StatsController extends Controller
             foreach ($response as $val) {
                 if ($value->forklift->device != null) {
                     if ($value->forklift->device->tc_device_id == $val->deviceId) {
-                        $value->current_engine_hours = isset($val->attributes->hours) ? round($val->attributes->hours / 3600000) : 0;
+                        $value->current_engine_hours = isset($val->attributes->io449) ? round($val->attributes->io449 / 3600) : 0;
                         $remaining = $value->current_engine_hours - $value->engine_hours;
                         $value->hours = $value->hours - $remaining;
                     }
