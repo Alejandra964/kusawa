@@ -24,7 +24,8 @@ class MaintenanceController extends Controller
     public function index(Request $request)
     {
         if ($request->ajax()) {
-            $data = Maintenance::where('id', '>', 0)->with('forklift')->orderBy('created_at', 'DESC')->get();
+            $forklifts = Forklift::where('company_id',Auth::user()->company_id)->pluck('id');
+            $data = Maintenance::whereIn('forklift_id',$forklifts)->with('forklift')->orderBy('created_at', 'DESC')->get();
             $data = $data->filter(function ($value) {
                 return $value->forklift->company_id == Auth::user()->company_id;
             });
