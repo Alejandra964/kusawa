@@ -248,7 +248,7 @@
                         <div id="kt_card_widget_13_chart" class="row p-6 mb-3">
 
                             <div class="col-lg-4 three-tabs spanflx p-0 ">
-                                <p class="fw-600">{{ __('messages.usage') }}</p>
+                                <p class="fw-600">{{ __('messages.ignition_productivity') }}</p>
                                 <span class="text-muted">
                                     <div class=" py-5" id="progress_one"
                                         style="position: relative; margin: 4px; height: 80px; background: none; width: 160px; background: none; float: left; text-align: center;">
@@ -710,7 +710,6 @@
                                             <td>{{ $value->utilization }}%</td>
                                             <td>{{ $value->drivingProductivity }}%</td>
                                             <td>0</td>
-
                                         </tr>
                                     @endforeach
                                 </tbody>

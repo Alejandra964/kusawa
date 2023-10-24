@@ -284,9 +284,9 @@ return [
     'loadcontrol' => 'Control de Carga',
     'idling' => 'Raleni-Utilización ociosa por Turno',
     'idling' => 'Ralentí',
-    'ignition_productivity' => 'Productividad-Ignición',
-    'productivity_driving' => 'Productividad-Marcha',
-    'productivity_load' => 'Productividad-Carga',
+    'ignition_productivity' => 'Productividad Ignición',
+    'productivity_driving' => 'Productividad Marcha',
+    'productivity_load' => 'Productividad Carga',
 
     'shift_hours' => 'Horas de turno',
     'seat_belt' => 'Cinturón de seguridad',
