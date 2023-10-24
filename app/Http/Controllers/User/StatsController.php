@@ -278,7 +278,8 @@ class StatsController extends Controller
     {
 
         $forklifts = Forklift::where('company_id', Auth::user()->company_id)->pluck('id');
-        $data = Maintenance::whereIn('id', $forklifts)->where('preventive', 1)->with('forklift', 'forklift.device')->orderBy('created_at', 'DESC')->get();
+        // dd($forklifts);
+        $data = Maintenance::whereIn('forklift_id', $forklifts)->where('preventive', 1)->with('forklift', 'forklift.device')->orderBy('created_at', 'DESC')->get();
         $response  = $this->TcDeviceService->positions();
         foreach ($data as &$value) {
             foreach ($response as $val) {
@@ -308,7 +309,7 @@ class StatsController extends Controller
     public function nextGeneralHours()
     {
         $forklifts = Forklift::where('company_id', Auth::user()->company_id)->pluck('id');
-        $data = Maintenance::whereIn('id', $forklifts)->where('preventive', 1)->with('forklift', 'forklift.device')->orderBy('created_at', 'DESC')->get();
+        $data = Maintenance::whereIn('forklift_id', $forklifts)->where('preventive', 1)->with('forklift', 'forklift.device')->orderBy('created_at', 'DESC')->get();
         $response  = $this->TcDeviceService->positions();
         foreach ($data as &$value) {
             foreach ($response as $val) {
@@ -339,7 +340,7 @@ class StatsController extends Controller
     {
         $forklifts = Forklift::where('company_id', Auth::user()->company_id)->pluck('id');
 
-        $data = Maintenance::whereIn('id', $forklifts)->where('preventive',0)->with('forklift', 'forklift.device')->orderBy('created_at', 'DESC')->get();
+        $data = Maintenance::whereIn('forklift_id', $forklifts)->where('preventive',0)->with('forklift', 'forklift.device')->orderBy('created_at', 'DESC')->get();
         $response  = $this->TcDeviceService->positions();
         foreach ($data as &$value) {
             foreach ($response as $val) {
