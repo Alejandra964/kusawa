@@ -942,7 +942,7 @@
                                                 $preventive_acc = '0';
                                                 if ($value->forklift->pending_maintenance != null) {
                                                     $preventive_acc =  $value->current_engine_hours - $value->forklift->pending_maintenance->engine_hours;
-                                                    $preventive_count =   $value->forklift->pending_maintenance->hours - $preventive_acc;
+                                                    $preventive_count =   $preventive_acc;
                                                     if($preventive_count < 0){
                                                             $preventive = '<span class="badge badge-danger">' . $preventive_acc . '</span>';
 
@@ -961,7 +961,7 @@
                                                 $general_acc = '0';
                                                 if ($value->forklift->general_hours != null) {
                                                     $general_acc =  $value->current_engine_hours - $value->forklift->general_hours->engine_hours;
-                                                    $general_count =   $value->forklift->general_hours->hours - $general_acc;
+                                                    $general_count =   $general_acc;
                                                     if($general_count < 0){
                                                             $general = '<span class="badge badge-danger">' . $general_acc . '</span>';
 
