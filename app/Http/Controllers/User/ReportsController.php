@@ -527,7 +527,7 @@ class ReportsController extends Controller
                         $object = new stdClass();
                         $object->forklift = $value;
                         $object->position = $val;
-                        $object->current_engine_hours = isset($val->attributes->hours) ? round($val->attributes->hours / 3600000) : 0;
+                        $object->current_engine_hours = isset($val->attributes->io449) ? round($val->attributes->io449 / 3600) : 0;
                         if (strtotime($val->serverTime) <= strtotime('-1 hour')) {
                             $object->position->status = "in_active";
                         } elseif ($val->attributes->motion == 1) {
@@ -918,7 +918,7 @@ class ReportsController extends Controller
                         $object = new stdClass();
                         $object->forklift = $value;
                         $object->position = $val;
-                        $object->current_engine_hours = isset($val->attributes->hours) ? round($val->attributes->hours / 3600000) : 0;
+                        $object->current_engine_hours = isset($val->attributes->io449) ? round($val->attributes->io449 / 3600) : 0;
                         if (strtotime($val->serverTime) <= strtotime('-1 hour')) {
                             $object->position->status = "in_active";
                         } elseif ($val->attributes->motion == 1) {
