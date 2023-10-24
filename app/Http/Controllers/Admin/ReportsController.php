@@ -205,14 +205,14 @@ class ReportsController extends Controller
         $device_array  = [];
         foreach ($forklift as $key => $value) {
             if ($value->device != null) {
-                foreach ($data as $val) {
+                foreach ($data as$val) {
                     if ($value->device->tc_device_id == $val->deviceId) {
                         $found_position = 1;
                         $device_ids .= "deviceId=" . $val->deviceId . "&";
                         $object = new stdClass();
                         $object->forklift = $value;
                         $object->position = $val;
-                        $object->current_engine_hours = isset($val->attributes->io499) ? round($val->attributes->io499 / 3600) : 0;
+                        $object->current_engine_hours = isset($val->attributes->io449) ? round($val->attributes->io449 / 3600) : 0;
                         if (strtotime($val->serverTime) <= strtotime('-1 hour')) {
                             $object->position->status = "in_active";
                         } elseif ($val->attributes->motion == 1) {
