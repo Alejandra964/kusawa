@@ -26,7 +26,7 @@ use App\Http\Controllers\User\ReportsController as UserReportsController;
 use App\Http\Controllers\User\TrendsController as UserTrendsController;
 use App\Http\Controllers\User\StatsController as UserStatsController;
 use App\Http\Controllers\User\ShiftsController as UserShiftsController;
-
+use App\Models\User;
 
 /*
 |--------------------------------------------------------------------------
@@ -181,6 +181,9 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::get('/trends/security/operator', [AdminTrendsController::class, 'operator']);
 
   Route::get('/trends/productivity', [AdminTrendsController::class, 'productivity']);
+  Route::get('/trends/productivity/ignition', [AdminTrendsController::class, 'ignitionProductivity']);
+  Route::get('/trends/productivity/idle', [AdminTrendsController::class, 'idleProductivity']);
+  Route::get('/trends/productivity/activity', [AdminTrendsController::class, 'activity']);
 
 
   //Stats
@@ -333,6 +336,9 @@ Route::group(['middleware' => ['userauth']], function () {
   Route::get('/trends/security/operator', [UserTrendsController::class, 'operator']);
 
   Route::get('/trends/productivity', [UserTrendsController::class, 'productivity']);
+  Route::get('/trends/productivity/ignition', [UserTrendsController::class, 'ignitionProductivity']);
+  Route::get('/trends/productivity/idle', [UserTrendsController::class, 'idleProductivity']);
+  Route::get('/trends/productivity/activity', [UserTrendsController::class, 'activity']);
 
   //Stats
   Route::get('/stats/checklists', [UserStatsController::class, 'checklists']);

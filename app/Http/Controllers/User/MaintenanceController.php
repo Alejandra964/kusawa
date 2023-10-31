@@ -38,7 +38,6 @@ class MaintenanceController extends Controller
                             $remaining = $value->current_engine_hours - $value->engine_hours;
                             $value->hours = $value->hours - $remaining;
                         }
-
                     }
                 }
             }
@@ -97,7 +96,7 @@ class MaintenanceController extends Controller
         if(!isset($position[0])){
             return redirect()->back()->with('error', 'No data found from the tracking device. Try again later');
         }
-        if(!isset($position[0]->attributes->io449)){
+        if(isset($position[0]->attributes->io449)){
             $engineHours = $position[0]->attributes->io449;
             $engineHours = floor($engineHours / 3600);
         }else{
@@ -150,7 +149,7 @@ class MaintenanceController extends Controller
             }
     
             $position = $this->TcDeviceService->devicePosition("deviceId=" . $device);
-            if(!isset($position[0]->attributes->io449)){
+            if(isset($position[0]->attributes->io449)){
                 $engineHours = $position[0]->attributes->io449;
                 $engineHours = floor($engineHours / 3600);
             }else{
@@ -197,7 +196,7 @@ class MaintenanceController extends Controller
         }
 
         $position = $this->TcDeviceService->devicePosition("deviceId=" . $device);
-        $engineHours = isset($position[0]->attributes->io449) ? $position[0]->attributes->io449 :  0;
+        $engineHours = isset($position[0]->attributes->io449) ? round($position[0]->attributes->io449 / 3600) :  0;
         $engineHours = floor($engineHours / 3600);
         // dd(floor($engineHours));
 

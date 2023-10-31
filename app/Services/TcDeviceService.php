@@ -32,7 +32,7 @@ class TcDeviceService
         $res = json_decode($response->response);
         // dd($res);
         // if (!isset($res->id))
-            // return redirect()->back()->with('error', 'Internet Connection error not found.');
+        // return redirect()->back()->with('error', 'Internet Connection error not found.');
         session(['tc_id' => $res->id]);
     }
     public function getDeviceByID($device_id)
@@ -145,7 +145,7 @@ class TcDeviceService
         $routes = self::curl('/api/reports/route?' . $routes, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
         $routes = json_decode($routes->response);
         // dd($routes);
-        if( $routes == null){
+        if ($routes == null) {
             return [];
         }
         foreach ($routes as $i => $value) {
@@ -256,7 +256,7 @@ class TcDeviceService
 
     public function geofences($geofences)
     {
-        $response =[];
+        $response = [];
         foreach ($geofences as $key => $value) {
             $arr1 = str_split($value->area);
             $type = true;
@@ -345,16 +345,16 @@ class TcDeviceService
         // $to = $current_date . 'T23:59:59Z';
         // $data = $device_ids . '&from=' . $from . '&to=' . $to . '&type=alarm';
         // $events = static::curl('/api/reports/events?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
-        
+
         $events =  DB::connection('server_db')->table('tc_events')
-        ->select('tc_events.*', 'tc_positions.latitude', 'tc_positions.longitude', 'tc_positions.attributes as p_attributes')
-        ->where('tc_events.eventtime', '>=', $from)
-        ->where('tc_events.eventtime', '<=', $to)
+            ->select('tc_events.*', 'tc_positions.latitude', 'tc_positions.longitude', 'tc_positions.attributes as p_attributes')
+            ->where('tc_events.eventtime', '>=', $from)
+            ->where('tc_events.eventtime', '<=', $to)
             ->whereIn('tc_events.deviceid', $device_ids)
             ->join('tc_positions', 'tc_events.positionid', '=', 'tc_positions.id')
             ->get();
 
-            // dd($events);
+        // dd($events);
         // $events = json_decode($events->response);
 
         $geofences = static::curl('/api/geofences?', 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
@@ -366,10 +366,10 @@ class TcDeviceService
         // dd($events[0]->attributes);
         // $data['harshAcceleration'] = 0;
         $i = 0;
-        $harshAcceleration_operators =[];
-        $impacts_operators =[];
-        $idle_operators =[];
-        $hardBreaking_operators =[];
+        $harshAcceleration_operators = [];
+        $impacts_operators = [];
+        $idle_operators = [];
+        $hardBreaking_operators = [];
         $data = [];
         $data['geofences'] = $geofences;
         $data['idle'] = [];
@@ -398,32 +398,32 @@ class TcDeviceService
             if ($event->type == 'alarm' && $event->attributes->alarm == "Idle") {
                 $data['idle'][] = $event;
 
-                if(!in_array($event->p_attributes->driverUniqueId,$idle_operators)){
+                if (!in_array($event->p_attributes->driverUniqueId, $idle_operators)) {
                     $data['idle_operators']++;
-                    array_push($idle_operators,$event->p_attributes->driverUniqueId);
+                    array_push($idle_operators, $event->p_attributes->driverUniqueId);
                 }
             }
             if ($event->type == 'alarm' && $event->attributes->alarm == "hardBraking") {
                 $data['hardBreaking'][] = $event;
 
-                if(!in_array($event->p_attributes->driverUniqueId,$hardBreaking_operators)){
+                if (!in_array($event->p_attributes->driverUniqueId, $hardBreaking_operators)) {
                     $data['hardBreaking_operators']++;
-                    array_push($hardBreaking_operators,$event->p_attributes->driverUniqueId);
+                    array_push($hardBreaking_operators, $event->p_attributes->driverUniqueId);
                 }
             }
             if ($event->type == 'alarm' && $event->attributes->alarm == "hardAcceleration") {
                 $data['harshAcceleration'][] = $event;
 
-                if(!in_array($event->p_attributes->driverUniqueId,$harshAcceleration_operators)){
+                if (!in_array($event->p_attributes->driverUniqueId, $harshAcceleration_operators)) {
                     $data['harshAcceleration_operators']++;
-                    array_push($harshAcceleration_operators,$event->p_attributes->driverUniqueId);
+                    array_push($harshAcceleration_operators, $event->p_attributes->driverUniqueId);
                 }
             }
             if ($event->type == 'alarm' && $event->attributes->alarm == "impact") {
                 $data['impacts'][] = $event;
-                if(!in_array($event->p_attributes->driverUniqueId,$impacts_operators)){
+                if (!in_array($event->p_attributes->driverUniqueId, $impacts_operators)) {
                     $data['impacts_operators']++;
-                    array_push($impacts_operators,$event->p_attributes->driverUniqueId);
+                    array_push($impacts_operators, $event->p_attributes->driverUniqueId);
                 }
             }
         }
@@ -501,13 +501,13 @@ class TcDeviceService
         $sessionId = session('cookie');
         $events = [];
         $events =  DB::connection('server_db')->table('tc_events')
-        ->select('tc_events.*','tc_positions.attributes as p_attributes')
-        ->where('tc_events.type','alarm')
-        ->where('tc_events.eventtime', '>=', $from)
-        ->where('tc_events.eventtime', '<=', $to)
-        ->whereIn('tc_events.deviceid', $device_ids)
-        ->join('tc_positions', 'tc_events.positionid', '=', 'tc_positions.id')
-        ->get();
+            ->select('tc_events.*', 'tc_positions.attributes as p_attributes')
+            ->where('tc_events.type', 'alarm')
+            ->where('tc_events.eventtime', '>=', $from)
+            ->where('tc_events.eventtime', '<=', $to)
+            ->whereIn('tc_events.deviceid', $device_ids)
+            ->join('tc_positions', 'tc_events.positionid', '=', 'tc_positions.id')
+            ->get();
         // dd($events);
         $device_array = [];
         // $data['harshAcceleration'] = 0;
@@ -799,6 +799,7 @@ class TcDeviceService
     {
 
         $data = $devices . "&from=" . $from . "&to=" . $to . "&type=deviceMoving&type=deviceStopped&type=ignitionOn&type=ignitionOff";
+        // dd($from);
         $sessionId = Session('cookie');
         $events = static::curl('/api/reports/events?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
         $events = json_decode($events->response);
@@ -807,52 +808,121 @@ class TcDeviceService
         $currentMovingStartTime = null;
         $ignition = false;
         // dd($events);
-        foreach ($events as $item) {
-            $deviceId = $item->deviceId;
-            $eventType = $item->type;
-            $eventTime = strtotime($item->eventTime);
+        // foreach ($events as $item) {
+        //     $deviceId = $item->deviceId;
+        //     $eventType = $item->type;
+        //     $eventTime = strtotime($item->eventTime);
 
-            if ($eventType == 'ignitionOn') {
-                $ignition = true;
-            }
-            
-            if($ignition == true){
-                if ($eventType === 'deviceMoving') {
-                    // If a device is moving, record its start time
-                    if ($currentDeviceId === null || $currentDeviceId !== $deviceId) {
-                        // Start tracking a new device
-                        $currentDeviceId = $deviceId;
-                        $currentMovingStartTime = $eventTime;
-                    }
-                } elseif (($eventType === 'deviceStopped' || $eventType === 'ignitionOff' )&& $currentDeviceId === $deviceId) {
-                    // If the device has stopped and we are tracking this device, calculate the duration
-                    $movingTime = $eventTime - $currentMovingStartTime;
+        //     if ($eventType == 'ignitionOn') {
+        //         $ignition = true;
+        //     }
+
+        //     // if ($ignition == true) {
+        //         if ($eventType === 'deviceMoving') {
+        //             // If a device is moving, record its start time
+        //             if ($currentDeviceId === null || $currentDeviceId !== $deviceId) {
+        //                 // Start tracking a new device
+        //                 $currentDeviceId = $deviceId;
+        //                 $currentMovingStartTime = $eventTime;
+        //             }
+        //         } elseif (($eventType === 'deviceStopped' || $eventType === 'ignitionOff') && $currentDeviceId === $deviceId) {
+        //             // If the device has stopped and we are tracking this device, calculate the duration
+        //             $movingTime = $eventTime - $currentMovingStartTime;
+
+        //             // Add or update the device's moving time in the result array
+        //             if (!isset($result[$deviceId])) {
+        //                 $result[$deviceId] = $movingTime;
+        //             } else {
+        //                 $result[$deviceId] += $movingTime;
+        //             }
+
+        //             // Reset tracking variables
+        //             $currentDeviceId = null;
+        //             $currentMovingStartTime = null;
+        //         }
+        //     // }
+        //     if ($eventType == 'ignitionOff') {
+        //         $ignition = false;
+        //     }
+        // }
+
+        // // Convert the result array to the desired format (deviceID and moving time in seconds)
+        // $resultArray = [];
+        // foreach ($result as $deviceId => $movingTime) {
+        //     $resultArray[] = [
+        //         'deviceId' => $deviceId,
+        //         'movingTime' => $movingTime,
+        //     ];
+        // }
+        // return $resultArray;
+
+
+        $deviceMovingTimes = [];
+
+        foreach ($events as $event) {
+            $deviceId = $event->deviceId;
     
-                    // Add or update the device's moving time in the result array
-                    if (!isset($result[$deviceId])) {
-                        $result[$deviceId] = $movingTime;
-                    } else {
-                        $result[$deviceId] += $movingTime;
-                    }
-    
-                    // Reset tracking variables
-                    $currentDeviceId = null;
-                    $currentMovingStartTime = null;
-                }
+            if (!isset($deviceMovingTimes[$deviceId])) {
+                $deviceMovingTimes[$deviceId] = [
+                    'isMoving' => false,
+                    'movingStartTime' => null,
+                    'totalMovingTime' => 0,
+                ];
             }
-            if ($eventType == 'ignitionOff') {
-                $ignition = false;
+    
+            $deviceInfo = &$deviceMovingTimes[$deviceId];
+    
+            if ($event->type === 'deviceMoving' && !$deviceInfo['isMoving']) {
+                // If a 'deviceMoving' event is encountered and the device is not already moving, start tracking moving time.
+                $deviceInfo['isMoving'] = true;
+                $deviceInfo['movingStartTime'] = strtotime($event->eventTime);
+            } elseif (
+                ($event->type === 'ignitionOff' || $event->type === 'deviceStopped')
+                && $deviceInfo['isMoving']
+            ) {
+                // If an 'ignitionOff' or 'deviceStopped' event is encountered and the device is moving, calculate and add the moving time.
+                $currentTime = strtotime($event->eventTime);
+                $elapsedTime = $currentTime - $deviceInfo['movingStartTime'];
+                $deviceInfo['totalMovingTime'] += $elapsedTime;
+                $deviceInfo['isMoving'] = false; // Device is no longer moving
             }
         }
-
-        // Convert the result array to the desired format (deviceID and moving time in seconds)
+    
+        // Add time from "2023-10-31T04:00:00Z" for devices that start with 'deviceStopped'
+        foreach ($deviceMovingTimes as &$deviceInfo) {
+            if (!$deviceInfo['isMoving'] && $deviceInfo['movingStartTime'] === null) {
+                $startTime = strtotime("2023-10-31T04:00:00Z");
+                $currentTime = time();
+                $elapsedTime = $currentTime - $startTime;
+                $deviceInfo['totalMovingTime'] += $elapsedTime;
+            }
+        }
+    
         $resultArray = [];
-        foreach ($result as $deviceId => $movingTime) {
+    
+        foreach ($deviceMovingTimes as $deviceId => $deviceInfo) {
             $resultArray[] = [
                 'deviceId' => $deviceId,
-                'movingTime' => $movingTime,
+                'movingTime' => $deviceInfo['totalMovingTime'] / 3600, // Convert to hours
             ];
         }
+
+
+        // dd($resultArray);
         return $resultArray;
+    }
+
+    public function idleTime($device_id, $from, $to)
+    {
+        $events =  DB::connection('server_db')->table('tc_events')
+            // ->select('tc_events.*', 'tc_positions.latitude', 'tc_positions.longitude', 'tc_positions.attributes as p_attributes')
+            ->where('tc_events.eventtime', '>=', $from)
+            ->where('tc_events.eventtime', '<=', $to)
+            ->where('tc_events.attributes', 'LIKE', "%Idle%")
+            ->whereIn('tc_events.deviceid', $device_id)
+            // ->join('tc_positions', 'tc_events.positionid', '=', 'tc_positions.id')
+            ->count();
+
+        return $events;
     }
 }

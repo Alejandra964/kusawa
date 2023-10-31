@@ -158,7 +158,7 @@
     <script type="text/javascript">
         var url = "{{ route('LangChange') }}";
 
-        window.test = function(e) {
+        window.languageChange = function(e) {
             window.location.href = url + "?lang=" + e.value;
         }
     </script>

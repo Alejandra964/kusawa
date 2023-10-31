@@ -90,8 +90,8 @@ class StatsController extends Controller
             }
             $data['details'][$i]['total_cases'] = $good + $bad;
             $data['details'][$i]['cases'] = $bad;
-            foreach($value->bad as $case){
-                array_push($data['observations'],$case);
+            foreach ($value->bad as $case) {
+                array_push($data['observations'], $case);
             }
         }
         $data['questions'] = InspectionQuestion::where('company_id', Auth::user()->company_id)->get();
@@ -237,7 +237,7 @@ class StatsController extends Controller
 
     public function nextPreventiveHours()
     {
-        $data = Maintenance::where('id', '>', 0)->where('preventive',1)->with('forklift', 'forklift.device')->orderBy('created_at', 'DESC')->get();
+        $data = Maintenance::where('id', '>', 0)->where('preventive', 1)->with('forklift', 'forklift.device')->orderBy('created_at', 'DESC')->get();
         $response  = $this->TcDeviceService->positions();
         foreach ($data as &$value) {
             foreach ($response as $val) {
@@ -252,11 +252,11 @@ class StatsController extends Controller
         }
 
         $data = $data->sortBy('hours');
-        $response =[];
-        $prev =0;
-        foreach($data as $value){
-            if($prev != $value->forklift_id){
-                array_push($response,$value);
+        $response = [];
+        $prev = 0;
+        foreach ($data as $value) {
+            if ($prev != $value->forklift_id) {
+                array_push($response, $value);
                 $prev = $value->forklift_id;
             }
         }
@@ -275,7 +275,7 @@ class StatsController extends Controller
         //     ->where('m1.preventive', 0)
         //     ->get();
 
-        $data = Maintenance::where('id', '>', 0)->where('preventive',0)->with('forklift', 'forklift.device')->orderBy('created_at', 'DESC')->get();
+        $data = Maintenance::where('id', '>', 0)->where('preventive', 0)->with('forklift', 'forklift.device')->orderBy('created_at', 'DESC')->get();
         $response  = $this->TcDeviceService->positions();
         foreach ($data as &$value) {
             foreach ($response as $val) {
@@ -290,26 +290,23 @@ class StatsController extends Controller
         }
 
         $data = $data->sortBy('hours');
-        $response =[];
-        $prev =0;
-        foreach($data as $value){
-            if($prev != $value->forklift_id){
-                array_push($response,$value);
+        $response = [];
+        $prev = 0;
+        foreach ($data as $value) {
+            if ($prev != $value->forklift_id) {
+                array_push($response, $value);
                 $prev = $value->forklift_id;
             }
         }
 
         // dd($data);
         return $response;
-
-
-
     }
     public function odometerMaintenance()
     {
-       
 
-        $data = Maintenance::where('id', '>', 0)->where('preventive',0)->with('forklift', 'forklift.device')->orderBy('created_at', 'DESC')->get();
+
+        $data = Maintenance::where('id', '>', 0)->where('preventive', 0)->with('forklift', 'forklift.device')->orderBy('created_at', 'DESC')->get();
         $response  = $this->TcDeviceService->positions();
         foreach ($data as &$value) {
             foreach ($response as $val) {
@@ -325,7 +322,6 @@ class StatsController extends Controller
 
         $data = $data->sortBy('hours');
         return $data;
-
     }
     public function alarms($from, $to)
     {
@@ -374,37 +370,8 @@ class StatsController extends Controller
     }
     public function utilization($from, $to)
     {
-
-        $forklift = Forklift::where('id', ">", 0)
-            ->with('device')
-            ->get();
-
-        $device_ids  = '';
-        foreach ($forklift as $value) {
-            if ($value->device != null) {
-                $device_ids .= "deviceId=" . $value->device->tc_device_id . "&";
-            }
-        }
-        $device_ids = substr($device_ids, 0, -1);
-        if (isset($from)) {
-            $from = $from . 'T04:00:00Z';
-            $to = $to . 'T23:59:59Z';
-        } else {
-            $current_date = date('Y-m-d', strtotime('now'));
-            $from = $current_date . 'T04:00:00Z';
-            $to = $current_date . 'T23:59:59Z';
-        }
-        $summary = $this->TcDeviceService->summary($device_ids, $from, $to);
-
-        $percent_utilization = 0;
-        foreach ($summary as $key => $util) {
-            $utilizationSeconds = ($util->engineHours / 1000);
-            $utilization = $utilizationSeconds / 3600;
-            $pc = $utilization * 100 / 8;
-            $percent_utilization += round($pc, 0);
-        }
-        $data['fit'] = $percent_utilization;
-        $data['not'] = ((isset($key) && $key != 0 ? $key + 1 : 1) * 8);
+        $data['not'] = Forklift::where('status', 'Maintenance')->count();
+        $data['fit'] = Forklift::where('status', '!=', 'Maintenance')->count();
 
         return $data;
     }
@@ -414,6 +381,7 @@ class StatsController extends Controller
         $endDate = new DateTime($to);
         $interval = $startDate->diff($endDate);
         $interval = $interval->format('%a');
+        $interval++;
 
         // dd($interval);
         $forklift = Forklift::where('id', '>', 0)->with('device')->get();
@@ -441,51 +409,67 @@ class StatsController extends Controller
             // dd($time);
             $data['total'] = ($interval * 8);
             $data['inactive'] = $data['total'] - $time;
+            $data['inactive'] = $data['inactive'] < 1 ? 0 : $data['inactive'];
         } else {
             $data['total'] = ($interval * 8);
             $data['inactive'] = $data['total'];
+            $data['inactive'] = $data['inactive'] < 1 ? 0 : $data['inactive'];
         }
         // dd($data);
         return $data;
     }
     public function grossUtilization($from, $to)
     {
-        $startDate = new DateTime($from);
-        $endDate = new DateTime($to);
-        $interval = $startDate->diff($endDate);
-        $interval = $interval->format('%a');
 
-        // dd($interval);
-        $forklift = Forklift::where('id', '>', 0)->with('device')->get();
-        // $data['maintenance'] = Forklift::where('status','Maintenance')->count();
-        // $data['fit'] = Forklift::where('status','!=','Maintenance')->count();
-        $device_ids = '';
+        $forklift = Forklift::where('id', ">", 0)
+            ->with('device')
+            ->get();
+
+        $device_ids  = '';
+        $device_array  = [];
         foreach ($forklift as $value) {
             if ($value->device != null) {
-                // array_push($device_ids,$value->device->tc_device_id);
-                $device_ids .= 'deviceId=' . $value->device->tc_device_id . "&";
+                $device_ids .= "deviceId=" . $value->device->tc_device_id . "&";
+                array_push($device_array, $value->device->tc_device_id);
             }
         }
-        $from = $from . 'T04:00:00Z';
-        $to = $to . 'T23:59:59Z';
-
-        // dd($device_ids);
-        $summary  = $this->TcDeviceService->summary(substr($device_ids, 0, -1), $from, $to);
-        // dd($summary);
-        $time = 0;
-
-        if ($summary != null) {
-            foreach ($summary as $value) {
-                $time += ($value->engineHours / 3600000);
-            }
-            // dd($time);
-            $data['engineHours'] = $time;
-            $data['total'] = ($interval * 8);
+        $device_ids = substr($device_ids, 0, -1);
+        if (isset($from)) {
+            $from = $from . 'T04:00:00Z';
+            $to = $to . 'T23:59:59Z';
         } else {
-            $data['engineHours'] = 0;
-            $data['total'] = ($interval * 8);
+            $current_date = date('Y-m-d', strtotime('now'));
+            $from = $current_date . 'T04:00:00Z';
+            $to = $current_date . 'T23:59:59Z';
         }
-        // dd($data);
+        $summary = $this->TcDeviceService->summary($device_ids, $from, $to);
+        $idle = $this->TcDeviceService->idleTime($device_array, $from, $to);
+
+        $percent_utilization = 0;
+        foreach ($summary as $key => $util) {
+            $utilizationSeconds = ($util->engineHours / 1000);
+            $utilization = $utilizationSeconds / 3600;
+            $pc = $utilization * 100 / 8;
+            $percent_utilization += round($pc, 0);
+        }
+        // $data['total'] = Forklift::count();
+
+        $from = new DateTime($from);
+        $to = new DateTime($to);
+
+        // Set the time portion of $from and $to
+        $from->setTime(4, 0, 0);
+        $to->setTime(23, 59, 59);
+
+        // Calculate the difference in days
+        $interval = $from->diff($to);
+        $daysDifference = $interval->days;
+
+        $data['days'] = $daysDifference + 1;
+        $data['idle'] = ($idle * 5) / 60;
+        $data['fit'] = $percent_utilization;
+        $data['not'] = ((isset($key) && $key != 0 ? $key + 1 : 1) * 8);
+
         return $data;
     }
     public function security()
