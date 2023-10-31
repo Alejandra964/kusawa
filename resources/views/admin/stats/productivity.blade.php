@@ -132,7 +132,8 @@
     <div class="col-md-8">
         <div class="card py-2 px-5">
             <div class="row">
-                <label class="col-md-1" style="  font-weight: bold;  margin-top: 10px;" for="">{{  __('messages.from') }}:</label>
+                <label class="col-md-1" style="  font-weight: bold;  margin-top: 10px;"
+                    for="">{{ __('messages.from') }}:</label>
                 <input class="col-md-4 form-control " id="from" type="date" value="{{ date('Y-m-d') }}">
 
                 <label class="col-md-1" style="font-weight: bold;margin-left: 80px;margin-top: 10px;"
@@ -331,7 +332,7 @@
     $("#stats_productivity_menu").addClass("menu-item-active");
 
     $("#search").on('click', function() {
-        inactivity()
+        // inactivity()
         grossUtilization()
     });
     utilization()
@@ -349,9 +350,9 @@
                 var value = data.fit.toFixed(0);
                 var minValue = 0;
                 var maxValue = data.fit + data.not
-                var $container = $("#progress_one");
-                var $bar = $container.find(".bar");
-                var $val = $container.find("#heading_one");
+                var container = $("#progress_one");
+                var bar = container.find(".bar");
+                var val = container.find("#heading_one");
                 var perc = percentage
                 $({
                     p: 0
@@ -361,97 +362,18 @@
                     duration: 1500,
                     easing: "swing",
                     step: function(p) {
-                        $bar.css({
+                        bar.css({
                             transform: "rotate(" + (45 + p * 1.8) + "deg)",
                         });
-                        $val.text(Math.round(p));
+                        val.text(Math.round(p));
                     }
                 });
             }
-
-        });
-
-
-    }
-
-    ignitionProductivity()
-    function ignitionProductivity() {
-
-
-        $.ajax({
-            url: "{{ url('admin/stats/productivity/utilization') }}" + "/" + $("#from").val() + "/" + $("#to")
-                .val(),
-            method: "GET",
-            dataType: "json",
-            success: function(data) {
-                var percentage = 100 * data.fit / (data.fit + data.not)
-                var value = data.fit.toFixed(0);
-                var minValue = 0;
-                var maxValue = data.fit + data.not
-                var $container = $("#progress_four");
-                var $bar = $container.find(".bar");
-                var $val = $container.find("#heading_four");
-                var perc = percentage
-                $({
-                    p: 0
-                }).animate({
-                    p: perc
-                }, {
-                    duration: 1500,
-                    easing: "swing",
-                    step: function(p) {
-                        $bar.css({
-                            transform: "rotate(" + (45 + p * 1.8) + "deg)",
-                        });
-                        $val.text(Math.round(p));
-                    }
-                });
-            }
-
-        });
-
-
-    }
-
-    inactivity()
-
-    function inactivity() {
-
-
-        $.ajax({
-            url: "{{ url('admin/stats/productivity/inactivity') }}" + "/" + $("#from").val() + "/" + $("#to")
-                .val(),
-            method: "GET",
-            dataType: "json",
-            success: function(data) {
-                if (data.total != 0) {
-                    var percentage = 100 * data.inactive / (data.total)
-                    var value = data.inactive.toFixed(0);
-                    var minValue = 0;
-                    var maxValue = data.total
-                    var $container = $("#progress_two");
-                    var $bar = $container.find(".bar");
-                    var $val = $container.find("#heading_two");
-                    var perc = percentage
-                    $({
-                        p: 0
-                    }).animate({
-                        p: perc
-                    }, {
-                        duration: 1500,
-                        easing: "swing",
-                        step: function(p) {
-                            $bar.css({
-                                transform: "rotate(" + (45 + p * 1.8) + "deg)",
-                            });
-                            $val.text(Math.round(p));
-                        }
-                    });
-                }
-            }
-
         });
     }
+
+
+
     grossUtilization()
 
     function grossUtilization() {
@@ -463,11 +385,33 @@
             method: "GET",
             dataType: "json",
             success: function(data) {
-                if (data.total != 0) {
-                    var percentage = 100 * data.engineHours / (data.total)
-                    var value = data.engineHours.toFixed(0);
+                var value = data.not.toFixed(0);
+                var container1 = $("#progress_two");
+                var bar1 = container1.find(".bar");
+                var val1 = container1.find("#heading_two");
+                var perc2 = 100 - (100 * data.fit / (data.fit + data.not))
+                $({
+                    p: 0
+                }).animate({
+                    p: perc2
+                }, {
+                    duration: 700,
+                    easing: "swing",
+                    step: function(p) {
+                        bar1.css({
+                            transform: "rotate(" + (45 + p * 1.8) +
+                                "deg)",
+                        });
+                        val1.text(Math.round(p));
+                    }
+                });
+
+
+                setTimeout(() => {
+                    var percentage = 100 * data.fit / (data.fit + data.not)
+                    var value = data.fit.toFixed(0);
                     var minValue = 0;
-                    var maxValue = data.total
+                    var maxValue = (data.fit + data.not)
                     var $container = $("#progress_three");
                     var $bar = $container.find(".bar");
                     var $val = $container.find("#heading_three");
@@ -477,99 +421,102 @@
                     }).animate({
                         p: perc
                     }, {
-                        duration: 1500,
+                        duration: 700,
                         easing: "swing",
                         step: function(p) {
                             $bar.css({
-                                transform: "rotate(" + (45 + p * 1.8) + "deg)",
+                                transform: "rotate(" + (45 + p * 1.8) +
+                                    "deg)",
                             });
                             $val.text(Math.round(p));
                         }
                     });
-                }
-            }
-
-        });
-    }
-
-    // test()
-    function test() {
+                }, 700);
 
 
-        $.ajax({
-            url: "{{ url('admin/stats/productivity/utilization') }}",
-            method: "GET",
-            dataType: "json",
-            success: function(data) {
-                var fit = 0
-                for (let i = 0; i < data.length; i++) {
-                    if (data[i].last_no_comments.length != 0) {
-                        fit++
-                    }
-                }
-                var percentage = 100 * fit / data.length
+                var ignitionPerc, idlePerc
+                setTimeout(() => {
 
-
-                // Example usage
-                var value = fit.toFixed(0);
-                var minValue = 0;
-                var maxValue = data.length;
-                var progressData = [{
-                        containerId: "progress_one",
-                        headingId: "heading_one"
-                    },
-                    {
-                        containerId: "progress_two",
-                        headingId: "heading_two"
-                    },
-                    {
-                        containerId: "progress_three",
-                        headingId: "heading_three"
-                    },
-                    {
-                        containerId: "progress_four",
-                        headingId: "heading_four"
-                    },
-                    {
-                        containerId: "progress_five",
-                        headingId: "heading_five"
-                    },
-                    {
-                        containerId: "progress_six",
-                        headingId: "heading_six"
-                    }
-                ];
-
-                $.each(progressData, function(index, data) {
-                    var $container = $("#" + data.containerId);
+                    var percentage = 100 * data.fit / (data.fit + data.not)
+                    var value = data.fit.toFixed(0);
+                    var minValue = 0;
+                    var maxValue = data.fit + data.not
+                    var $container = $("#progress_four");
                     var $bar = $container.find(".bar");
-                    var $val = $container.find("#" + data.headingId);
-                    // var perc = parseInt($val.text(), 10);
-                    var perc = percentage
-
-                    console.log();
+                    var $val = $container.find("#heading_four");
+                    ignitionPerc = percentage
                     $({
                         p: 0
                     }).animate({
-                        p: perc
+                        p: ignitionPerc
+                    }, {
+                        duration: 500,
+                        easing: "swing",
+                        step: function(p) {
+                            $bar.css({
+                                transform: "rotate(" + (45 + p * 1.8) +
+                                    "deg)",
+                            });
+                            $val.text(Math.round(p));
+                        }
+                    });
+
+
+                }, 1400);
+
+                setTimeout(() => {
+
+
+                    var value = data.idle;
+                    var container1 = $("#progress_six");
+                    var bar1 = container1.find(".bar");
+                    var val1 = container1.find("#heading_six");
+                    idlePerc = 100 * data.idle / (data.days * 8)
+                    $({
+                        p: 0
+                    }).animate({
+                        p: idlePerc
                     }, {
                         duration: 1500,
                         easing: "swing",
                         step: function(p) {
+                            bar1.css({
+                                transform: "rotate(" + (45 + p * 1.8) +
+                                    "deg)",
+                            });
+                            val1.text(Math.round(p));
+                        }
+                    });
+                }, 1900);
+
+                setTimeout(() => {
+                    var maxValue = ignitionPerc + idlePerc
+                    var percentage = ignitionPerc - idlePerc * 100 / (maxValue)
+                    var minValue = 0;
+                    var $container = $("#progress_five");
+                    var $bar = $container.find(".bar");
+                    var $val = $container.find("#heading_five");
+                    ignitionPerc = percentage > 0 ? percentage : 0
+                    $({
+                        p: 0
+                    }).animate({
+                        p: ignitionPerc
+                    }, {
+                        duration: 500,
+                        easing: "swing",
+                        step: function(p) {
                             $bar.css({
-                                transform: "rotate(" + (45 + p * 1.8) + "deg)",
+                                transform: "rotate(" + (45 + p * 1.8) +
+                                    "deg)",
                             });
                             $val.text(Math.round(p));
                         }
                     });
-                });
+                }, 2000);
+
             }
 
         });
-
-
     }
 </script>
-
-
 @include('admin.includes.footer')

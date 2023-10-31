@@ -97,7 +97,7 @@
 
                         <div class="p-1 col-md-4">
                             <div class="p-2 card" style=" background-color: rgba(111, 143, 131, 0.2);">
-                                <h4 class="fs-4 bold-20">{{ __("messages.fleet_utilization") }}</h4>
+                                <h4 class="fs-4 bold-20">{{ __('messages.fleet_utilization') }}</h4>
 
                                 <div class="py-5 text-center">
                                     <div id="fleet-utilization">
@@ -109,7 +109,7 @@
                         </div>
                         <div class="p-1 col-md-4">
                             <div class="p-2 card" style="background-color: rgba(215, 5, 4, 0.2);">
-                                <h4 class="fs-4 bold-20">{{ __("messages.fleet_inactivity") }}</h4>
+                                <h4 class="fs-4 bold-20">{{ __('messages.fleet_inactivity') }}</h4>
 
                                 <div class="py-5 text-center">
                                     <div id="fleet-inactivity">
@@ -122,10 +122,10 @@
                         <div class="p-1 col-md-4">
                             <div class="p-2 card" style="background-color: rgba(249, 201, 91, 0.2);">
 
-                                <h4 class="fs-4 bold-20">{{ __("messages.excessive_idling") }}</h4>
+                                <h4 class="fs-4 bold-20">{{ __('messages.excessive_idling') }}</h4>
 
                                 <div class="py-5 text-center">
-                                    <div id="gross-utilization">
+                                    <div id="idling">
                                         <div class="spinner"></div>
 
                                     </div>
@@ -134,7 +134,7 @@
                         </div>
                         <div class="p-1 col-md-4">
                             <div class="p-2 card" style="background-color: rgba(65, 81, 94, 0.2);">
-                                <h4 class="fs-4 bold-20">{{ __("messages.ignition_in_shift") }}</h4>
+                                <h4 class="fs-4 bold-20">{{ __('messages.ignition_in_shift') }}</h4>
 
                                 <div class="py-5 text-center">
                                     <div id="ignition-productivity">
@@ -147,7 +147,7 @@
                         <div class="p-1 col-md-4">
                             <div class="p-2 card" style=" background-color: rgba(140, 109, 115, 0.2);">
 
-                                <h4 class="fs-4 bold-20">{{ __("messages.driving_in_shift") }}</h4>
+                                <h4 class="fs-4 bold-20">{{ __('messages.driving_in_shift') }}</h4>
 
                                 <div class="py-5 text-center">
                                     <div id="driving-productivity">
@@ -159,10 +159,10 @@
                         </div>
                         <div class="p-1 col-md-4">
                             <div class="p-2 card" style="background-color: rgba(158, 157, 158, 0.1);">
-                                <h4 class="fs-4 bold-20">{{ __("messages.activity_in_designated_area") }}</h4>
+                                <h4 class="fs-4 bold-20">{{ __('messages.activity_in_designated_area') }}</h4>
 
                                 <div class="py-5 text-center">
-                                    <div id="idling">
+                                    <div id="fleet-activity">
                                         <div class="spinner"></div>
 
                                     </div>
@@ -195,197 +195,313 @@
         $("#trends_productivity_menu").addClass("menu-item-active");
 
 
-        fleet()
+       
 
         function fleet() {
-            $("#fleet-utilization").html('');
-            var months_try = ["January", "February", "March", "April", "May", "June"];
-            var not_observed_months = [30, 40, 35, 50, 45, 60];
+            return new Promise((resolve, reject) => {
+                $.ajax({
+                        url: "{{ url('admin/trends/productivity/ignition') }}",
+                        method: "GET",
+                        dataType: "json",
+                        success: function(data) {
+                            $("#fleet-utilization").html('');
+                            var labels = []
+                            var values = []
+                            // data.forEach((element, index) => {
+                            //     labels.push(index)
+                            //     values.push(element)
+                            // });
 
-            var options1 = {
-                chart: {
-                    height: 280,
-                    type: "area",
-                    toolbar: {
-                        show: false
-                    },
-                    zoom: {
-                        enabled: false
-                    }
-                },
-                dataLabels: {
-                    enabled: false
-                },
-                series: [{
-                    name: "Forklifts",
-                    data: not_observed_months
-                }],
-                fill: {
-                    type: "gradient",
-                    gradient: {
-                        shadeIntensity: 1,
-                        opacityFrom: 0.7,
-                        opacityTo: 0.9,
-                        stops: months
-                    }
-                },
-                xaxis: {
-                    title: 'Months',
-                    categories: months_try
-                },
+                            for (var month in data) {
+                                if (data.hasOwnProperty(month)) {
+                                    var records = data[month];
+                                    values.push(records)
+                                    labels.push(month)
+                                }
+                            }
 
-                colors: ['#6F8F83']
-            };
+                            var options1 = {
+                                chart: {
+                                    height: 280,
+                                    type: "area",
+                                    toolbar: {
+                                        show: false
+                                    },
+                                    zoom: {
+                                        enabled: false
+                                    }
+                                },
+                                dataLabels: {
+                                    enabled: false
+                                },
+                                series: [{
+                                    name: "{{ __('messages.hours') }}",
+                                    data: values
+                                }],
+                                fill: {
+                                    type: "gradient",
+                                    gradient: {
+                                        shadeIntensity: 1,
+                                        opacityFrom: 0.7,
+                                        opacityTo: 0.9,
+                                        stops: months
+                                    }
+                                },
+                                xaxis: {
+                                    title: 'Months',
+                                    categories: labels
+                                },
 
-            var chart1 = new ApexCharts(document.querySelector("#fleet-utilization"), options1);
-            chart1.render();
+                                colors: ['#6F8F83']
+                            };
+
+                            var chart1 = new ApexCharts(document.querySelector("#fleet-utilization"),
+                                options1);
+                            chart1.render();
+
+                            $("#ignition-productivity").html('');
+
+                            var options1 = {
+                                chart: {
+                                    height: 280,
+                                    type: "area",
+                                    toolbar: {
+                                        show: false
+                                    },
+                                    zoom: {
+                                        enabled: false
+                                    }
+                                },
+                                dataLabels: {
+                                    enabled: false
+                                },
+                                series: [{
+                                    name: "{{ __('messages.hours') }}",
+                                    data: values
+                                }],
+                                fill: {
+                                    type: "gradient",
+                                    gradient: {
+                                        shadeIntensity: 1,
+                                        opacityFrom: 0.7,
+                                        opacityTo: 0.9,
+                                        stops: months
+                                    }
+                                },
+                                xaxis: {
+                                    title: 'Months',
+                                    categories: labels
+                                },
+
+                                colors: ['#41515e']
+                            };
+
+                            var chart1 = new ApexCharts(document.querySelector("#ignition-productivity"),
+                                options1);
+                            chart1.render();
+                        }
+                    })
+                    .done(data => resolve(data))
+                    .fail(error => reject(error));
+            });
         }
 
-        inactivity()
 
-        function inactivity() {
-            $("#fleet-inactivity").html('');
-            var months_try = ["January", "February", "March", "April", "May", "June"];
-            var not_observed_months = [30, 40, 35, 50, 45, 60];
+        activity()
 
-            var options1 = {
-                chart: {
-                    height: 280,
-                    type: "area",
-                    toolbar: {
-                        show: false
-                    },
-                    zoom: {
-                        enabled: false
+        function activity() {
+            $.ajax({
+                url: "{{ url('admin/trends/productivity/activity') }}",
+                method: "GET",
+                dataType: "json",
+                success: function(data) {
+                    $("#fleet-activity").html('');
+                    var labels = [];
+                    var values = [];
+
+                    for (var month in data) {
+                        if (data.hasOwnProperty(month)) {
+                            var records = data[month];
+                            values.push(records)
+                            labels.push(month)
+                        }
                     }
-                },
-                dataLabels: {
-                    enabled: false
-                },
-                series: [{
-                    name: "Forklifts",
-                    data: not_observed_months
-                }],
-                fill: {
-                    type: "gradient",
-                    gradient: {
-                        shadeIntensity: 1,
-                        opacityFrom: 0.7,
-                        opacityTo: 0.9,
-                        stops: months
-                    }
-                },
-                xaxis: {
-                    title: 'Months',
-                    categories: months_try
-                },
 
-                colors: ['#d70504']
-            };
+                    var options1 = {
+                        chart: {
+                            height: 280,
+                            type: "area",
+                            toolbar: {
+                                show: false
+                            },
+                            zoom: {
+                                enabled: false
+                            }
+                        },
+                        dataLabels: {
+                            enabled: false
+                        },
+                        series: [{
+                            name: "{{ __('messages.alarms') }}",
+                            data: values
+                        }],
+                        fill: {
+                            type: "gradient",
+                            gradient: {
+                                shadeIntensity: 1,
+                                opacityFrom: 0.7,
+                                opacityTo: 0.9,
+                                stops: labels
+                            }
+                        },
+                        xaxis: {
+                            title: 'Months',
+                            categories: labels
+                        },
 
-            var chart1 = new ApexCharts(document.querySelector("#fleet-inactivity"), options1);
-            chart1.render();
+                        colors: ['#9e9d9e']
+                    };
+
+                    var chart1 = new ApexCharts(document.querySelector("#fleet-activity"), options1);
+                    chart1.render();
+                }
+            })
+
         }
 
-        grossUtilization()
+        // idling()
 
-        function grossUtilization() {
-            $("#gross-utilization").html('');
-            var months_try = ["January", "February", "March", "April", "May", "June"];
-            var not_observed_months = [30, 40, 35, 50, 45, 60];
+        function idling() {
+            return new Promise((resolve, reject) => {
+                $.ajax({
+                        url: "{{ url('admin/trends/productivity/idle') }}",
+                        method: "GET",
+                        dataType: "json",
+                        success: function(data) {
+                            $("#idling").html('');
+                            var labels = [];
+                            var values = []
+                            var inactivity = []
 
-            var options1 = {
-                chart: {
-                    height: 280,
-                    type: "area",
-                    toolbar: {
-                        show: false
-                    },
-                    zoom: {
-                        enabled: false
-                    }
-                },
-                dataLabels: {
-                    enabled: false
-                },
-                series: [{
-                    name: "Forklifts",
-                    data: not_observed_months
-                }],
-                fill: {
-                    type: "gradient",
-                    gradient: {
-                        shadeIntensity: 1,
-                        opacityFrom: 0.7,
-                        opacityTo: 0.9,
-                        stops: months
-                    }
-                },
-                xaxis: {
-                    title: 'Months',
-                    categories: months_try
-                },
+                            for (var month in data) {
+                                if (data.hasOwnProperty(month)) {
+                                    var records = data[month];
+                                    inactivity.push((records / 60).toFixed(0))
+                                    values.push(records)
+                                    labels.push(month)
+                                }
+                            }
 
-                colors: ['#F9C95B']
-            };
+                            console.log(labels);
 
-            var chart1 = new ApexCharts(document.querySelector("#gross-utilization"), options1);
-            chart1.render();
+                            var options1 = {
+                                chart: {
+                                    height: 280,
+                                    type: "area",
+                                    toolbar: {
+                                        show: false
+                                    },
+                                    zoom: {
+                                        enabled: false
+                                    }
+                                },
+                                dataLabels: {
+                                    enabled: false
+                                },
+                                series: [{
+                                    name: "{{ __('messages.alarms') }}",
+                                    data: values
+                                }],
+                                fill: {
+                                    type: "gradient",
+                                    gradient: {
+                                        shadeIntensity: 1,
+                                        opacityFrom: 0.7,
+                                        opacityTo: 0.9,
+                                        stops: months
+                                    }
+                                },
+                                xaxis: {
+                                    title: 'Months',
+                                    categories: labels
+                                },
+
+                                colors: ['#9e9d9e']
+                            };
+
+                            var chart1 = new ApexCharts(document.querySelector("#idling"), options1);
+                            chart1.render();
+
+                            $("#fleet-inactivity").html('');
+                            var options1 = {
+                                chart: {
+                                    height: 280,
+                                    type: "area",
+                                    toolbar: {
+                                        show: false
+                                    },
+                                    zoom: {
+                                        enabled: false
+                                    }
+                                },
+                                dataLabels: {
+                                    enabled: false
+                                },
+                                series: [{
+                                    name: "{{ __('messages.hours') }}",
+                                    data: inactivity
+                                }],
+                                fill: {
+                                    type: "gradient",
+                                    gradient: {
+                                        shadeIntensity: 1,
+                                        opacityFrom: 0.7,
+                                        opacityTo: 0.9,
+                                        stops: labels
+                                    }
+                                },
+                                xaxis: {
+                                    title: 'Months',
+                                    categories: labels
+                                },
+
+                                colors: ['#d70504']
+                            };
+
+                            var chart1 = new ApexCharts(document.querySelector("#fleet-inactivity"),
+                                options1);
+                            chart1.render();
+                        }
+                    })
+                    .done(data => resolve(data))
+                    .fail(error => reject(error));
+            });
+
         }
 
-        ignitionProductivity()
 
-        function ignitionProductivity() {
-            $("#ignition-productivity").html('');
-            var months_try = ["January", "February", "March", "April", "May", "June"];
-            var not_observed_months = [30, 40, 35, 50, 45, 60];
 
-            var options1 = {
-                chart: {
-                    height: 280,
-                    type: "area",
-                    toolbar: {
-                        show: false
-                    },
-                    zoom: {
-                        enabled: false
-                    }
-                },
-                dataLabels: {
-                    enabled: false
-                },
-                series: [{
-                    name: "Forklifts",
-                    data: not_observed_months
-                }],
-                fill: {
-                    type: "gradient",
-                    gradient: {
-                        shadeIntensity: 1,
-                        opacityFrom: 0.7,
-                        opacityTo: 0.9,
-                        stops: months
-                    }
-                },
-                xaxis: {
-                    title: 'Months',
-                    categories: months_try
-                },
+        // Usage
+        Promise.all([idling(), fleet()]).then(results => {
+            // Both Ajax calls have completed successfully, and you can perform your calculations here
+            const result1 = results[0];
+            const result2 = results[1];
+            console.log(results);
 
-                colors: ['#41515e']
-            };
+            var labels = []
+            var inactivity = []
+            for (var month in result1) {
+                if (result1.hasOwnProperty(month)) {
+                    var records = result1[month];
+                    var driving = result2[month] -  (records / 60).toFixed(0) 
+                    driving = driving >= 0 ? driving : 0
+                    inactivity.push(driving)
+                    labels.push(month)
+                }
+            }
 
-            var chart1 = new ApexCharts(document.querySelector("#ignition-productivity"), options1);
-            chart1.render();
-        }
-
-        drivingProductivity()
-
-        function drivingProductivity() {
             $("#driving-productivity").html('');
-            var months_try = ["January", "February", "March", "April", "May", "June"];
-            var not_observed_months = [30, 40, 35, 50, 45, 60];
-
+        
             var options1 = {
                 chart: {
                     height: 280,
@@ -401,8 +517,8 @@
                     enabled: false
                 },
                 series: [{
-                    name: "Forklifts",
-                    data: not_observed_months
+                    name: "{{ __('messages.hours') }}",
+                    data: inactivity
                 }],
                 fill: {
                     type: "gradient",
@@ -410,12 +526,12 @@
                         shadeIntensity: 1,
                         opacityFrom: 0.7,
                         opacityTo: 0.9,
-                        stops: months
+                        stops: labels
                     }
                 },
                 xaxis: {
                     title: 'Months',
-                    categories: months_try
+                    categories: labels
                 },
 
                 colors: ['#8C6D73']
@@ -423,53 +539,11 @@
 
             var chart1 = new ApexCharts(document.querySelector("#driving-productivity"), options1);
             chart1.render();
-        }
 
-        idling()
-
-        function idling() {
-            $("#idling").html('');
-            var months_try = ["January", "February", "March", "April", "May", "June"];
-            var not_observed_months = [30, 40, 35, 50, 45, 60];
-
-            var options1 = {
-                chart: {
-                    height: 280,
-                    type: "area",
-                    toolbar: {
-                        show: false
-                    },
-                    zoom: {
-                        enabled: false
-                    }
-                },
-                dataLabels: {
-                    enabled: false
-                },
-                series: [{
-                    name: "Forklifts",
-                    data: not_observed_months
-                }],
-                fill: {
-                    type: "gradient",
-                    gradient: {
-                        shadeIntensity: 1,
-                        opacityFrom: 0.7,
-                        opacityTo: 0.9,
-                        stops: months
-                    }
-                },
-                xaxis: {
-                    title: 'Months',
-                    categories: months_try
-                },
-
-                colors: ['#9e9d9e']
-            };
-
-            var chart1 = new ApexCharts(document.querySelector("#idling"), options1);
-            chart1.render();
-        }
+            // Perform calculations on result1 and result2
+        }).catch(error => {
+            // Handle errors from either of the Ajax calls
+        });
     </script>
 
 

@@ -192,7 +192,7 @@ class ReportsController extends Controller
     {
         // $forklift  = Forklift::where('device_id', '!=', null)->with('device', 'pending_maintenance', 'company', 'warehouse', 'operator')->withCount('total_inspections', 'observed_inspections', 'preventive')->paginate(10);
         $forklift = Forklift::leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names FROM forklifts LEFT JOIN users ON FIND_IN_SET(users.id, forklifts.operator_id) > 0 GROUP BY forklifts.id) as operator_names'), 'forklifts.id', '=', 'operator_names.id')
-            ->with('device', 'pending_maintenance','daily_observed','daily_observed.bad', 'general_hours', 'company', 'warehouse', 'latest_corrective')
+            ->with('device', 'pending_maintenance', 'daily_observed', 'daily_observed.bad', 'general_hours', 'company', 'warehouse', 'latest_corrective')
             ->withCount('total_inspections', 'observed_inspections', 'corrective')
             ->paginate(10);
 
@@ -205,7 +205,7 @@ class ReportsController extends Controller
         $device_array  = [];
         foreach ($forklift as $key => $value) {
             if ($value->device != null) {
-                foreach ($data as$val) {
+                foreach ($data as $val) {
                     if ($value->device->tc_device_id == $val->deviceId) {
                         $found_position = 1;
                         $device_ids .= "deviceId=" . $val->deviceId . "&";
@@ -435,8 +435,8 @@ class ReportsController extends Controller
         }
         $data =  $this->TcDeviceService->alarms($device_ids, $from, $to);
         $summary = $this->TcDeviceService->summary($device_ids, $from, $to);
-        // dd($summary);
         $movingTime = $this->TcDeviceService->movingTime($device_ids, $from, $to);
+        // dd($summary);
 
         foreach ($response as $key => $value) {
             foreach ($data as $val) {
@@ -456,25 +456,28 @@ class ReportsController extends Controller
             $response[$key]->drivingProductivity = 0;
             $response[$key]->movingTime = 0;
             $response[$key]->utilization = 0;
+            $response[$key]->ignitionTime = 0;
 
-            foreach ($summary as $util) {
 
-                if ($value->position != null) {
+            if ($value->position != null) {
+                foreach ($summary as $util) {
+
                     if ($value->position->deviceId == $util->deviceId) {
                         // ($value->forklift->shift);
                         $utilizationSeconds = ($util->engineHours / 1000);
                         $utilization = $utilizationSeconds / 3600;
-                        if ($value->forklift->shift == null) {
-                            $response[$key]->utilization = $utilization * 100 / 8;
+
+                        if ($utilization > 8 ) {
+                            $response[$key]->utilization = $utilization * 100 / 16;
                         } else {
-                            $response[$key]->utilization = $utilization * 100 / $value->forklift->shift->hours;
+                            $response[$key]->utilization = $utilization * 100 / $utilization * 100 / 8;
                         }
 
                         foreach ($movingTime as $moving) {
                             if ($moving['deviceId'] = $value->position->deviceId && $utilizationSeconds != 0) {
                                 // if ($value->forklift->shift == null) {
-                                $response[$key]->drivingProductivity = ($moving['movingTime'] / 3600) * 100 / 24;
-                                $response[$key]->movingTime = number_format($moving['movingTime'] / 3600, 1);
+                                $response[$key]->drivingProductivity = ($moving['movingTime']) * 100 / 24;
+                                $response[$key]->movingTime = number_format($moving['movingTime'], 1);
                                 // } else {
                                 // $response[$key]->drivingProductivity = ($moving['movingTime'] / 3600 ) * 100 / $value->forklift->shift->hours;
                                 // }
@@ -485,9 +488,6 @@ class ReportsController extends Controller
                         $response[$key]->utilization = number_format($response[$key]->utilization, 0);
                         $response[$key]->ignitionTime = $utilization;
                     }
-                } else {
-                    $response[$key]->utilization = 0;
-                    $response[$key]->ignitionTime = 0;
                 }
             }
         }
@@ -511,7 +511,7 @@ class ReportsController extends Controller
             // ->leftJoin('users', function ($join) {
             //     $join->on(DB::raw("FIND_IN_SET(users.id, forklifts.operator_id)"), '>', DB::raw("'0'"));
             // })
-            ->with('device', 'company', 'warehouse', 'daily_checklist','daily_observed','daily_observed.bad', 'daily_observed.good' , 'pending_maintenance')->paginate(10);
+            ->with('device', 'company', 'warehouse', 'daily_checklist', 'daily_observed', 'daily_observed.bad', 'daily_observed.good', 'pending_maintenance')->paginate(10);
         $device_ids = '';
         $data =  $this->TcDeviceService->positions();
         $response = [];
@@ -907,8 +907,8 @@ class ReportsController extends Controller
 
         $forklift  = Forklift::where('id', '>', 0)
             ->with('device', 'company', 'warehouse')
-            ->with('pending_maintenance','general_hours')
-            ->withCount('expired_general', 'expired_preventive','expired_corrective')
+            ->with('pending_maintenance', 'general_hours')
+            ->withCount('expired_general', 'expired_preventive', 'expired_corrective')
             ->paginate(10);
         $device_ids = '';
         $data =  $this->TcDeviceService->positions();

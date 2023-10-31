@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Device;
 use App\Models\Forklift;
 use App\Models\Maintenance;
 use App\Models\User;
@@ -140,15 +141,14 @@ class TrendsController extends Controller
             $partCount = [];
             for ($i = 0; $i < 6; $i++) {
                 $query = DB::table('forklift_inspections')
-                ->join('forklifts', 'forklifts.id', '=', 'forklift_inspections.forklift_id')
-                // ->where('forklifts.company_id', '=', Auth::user()->company_id)
-                ->join('custom_inspection_questions', 'forklift_inspections.id', '=', 'custom_inspection_questions.inspection_id')
-                
-                ->where(function ($query) use ($key) {
-                    $query->where('custom_inspection_questions.question', $key)
-                        ->where('custom_inspection_questions.condition', 'Bad');
+                    ->join('forklifts', 'forklifts.id', '=', 'forklift_inspections.forklift_id')
+                    // ->where('forklifts.company_id', '=', Auth::user()->company_id)
+                    ->join('custom_inspection_questions', 'forklift_inspections.id', '=', 'custom_inspection_questions.inspection_id')
 
-                })
+                    ->where(function ($query) use ($key) {
+                        $query->where('custom_inspection_questions.question', $key)
+                            ->where('custom_inspection_questions.condition', 'Bad');
+                    })
                     ->whereMonth('forklift_inspections.created_at', '=', date('m', strtotime("-$i month")))
                     ->whereYear('forklift_inspections.created_at', '=', date('Y', strtotime("-$i month")))
                     ->count();
@@ -375,5 +375,78 @@ class TrendsController extends Controller
     public function productivity()
     {
         return view('admin.trends.productivity');
+    }
+    public function ignitionProductivity()
+    {
+        $forklifts = Forklift::whereNotNull('device_id')->pluck('device_id');
+        $devices = Device::whereIn('id', $forklifts)->pluck('tc_device_id')->toArray();
+        $monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+        $countArray = [];
+        for ($i = 5; $i >= 0; $i--) {
+
+            $monthStart = now()->startOfMonth()->subMonths($i);
+            $results = DB::connection('server_db')->table('traccar.tc_positions')
+                ->select('deviceid', DB::raw('MIN(attributes) as first_attributes'), DB::raw('MAX(attributes) as last_attributes'), DB::raw('MIN(servertime) as first_entry'), DB::raw('MAX(servertime) as last_entry'))
+                ->whereIn('deviceid', $devices)
+                ->whereRaw("DATE_FORMAT(servertime, '%Y-%m') = DATE_FORMAT('$monthStart', '%Y-%m')")
+                ->groupBy('deviceid')
+                ->get();
+            $countArray[$monthNames[$monthStart->month - 1]] = $results;
+        }
+        $response = [];
+        foreach ($countArray as $key => &$value) {
+            $utilization = 0;
+            foreach ($value as $val) {
+                $first_attributes  = json_decode($val->first_attributes);
+                $last_attributes  = json_decode($val->last_attributes);
+
+                $first_io449 = isset($first_attributes->io449) ? ($first_attributes->io449 / 3600) : 0;
+                $last_io449 = isset($last_attributes->io449) ? ($last_attributes->io449 / 3600) : 0;
+                $utilization += number_format($last_io449 - $first_io449, 0);
+            }
+            $response[$key] = $utilization;
+        }
+        return $response;
+    }
+    public function idleProductivity()
+    {
+        $forklifts = Forklift::whereNotNull('device_id')->pluck('device_id');
+        $monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+        $countArray = [];
+
+        for ($i = 5; $i >= 0; $i--) {
+            $month = Carbon::now()->startOfMonth()->subMonths($i);
+            $from = $month->startOfMonth()->toDateTimeString();
+            $to = $month->endOfMonth()->toDateTimeString();
+
+            $position = DB::connection('server_db')->table('traccar.tc_events')
+                ->whereBetween('eventtime', [$from, $to])
+                ->where('attributes', 'like', '%Idle%')
+                ->count();
+
+            $countArray[$monthNames[$month->month - 1]] = $position;
+        }
+        return $countArray;
+    }
+    public function activity()
+    {
+        $forklifts = Forklift::whereNotNull('device_id')->pluck('device_id');
+        $monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+        $countArray = [];
+        for ($i = 5; $i >= 0; $i--) {
+            $month = Carbon::now()->startOfMonth()->subMonths($i);
+            $from = $month->startOfMonth()->toDateTimeString();
+            $to = $month->endOfMonth()->toDateTimeString();
+
+            $position = DB::connection('server_db')->table('traccar.tc_events')
+                ->whereBetween('eventtime', [$from, $to])
+                ->where('type', 'alarm')
+                ->where('attributes', 'not like', '%Idle%')
+                ->count();
+            $countArray[$monthNames[$month->month - 1]] = $position;
+        }
+        return $countArray;
     }
 }

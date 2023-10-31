@@ -42,41 +42,36 @@
                         <a class="nav-link" href="{{ url('stats/checklists') }}" role="button" aria-haspopup="true">
                             {{ __('messages.checklist') }}
                         </a>
-                        
+
                     </li>
                     <li class="nav-item ">
-                        <a class="nav-link" href="{{ url('stats/control') }}" role="button"
-                            aria-haspopup="true">
+                        <a class="nav-link" href="{{ url('stats/control') }}" role="button" aria-haspopup="true">
                             {{ __('messages.control') }}
                         </a>
                     </li>
                     <li class="nav-item ">
-                        <a class="nav-link" href="{{ url('stats/maintenance') }}" role="button"
-                            aria-haspopup="true">
+                        <a class="nav-link" href="{{ url('stats/maintenance') }}" role="button" aria-haspopup="true">
                             {{ __('messages.maintainance') }}
                         </a>
                     </li>
                     <li class="nav-item ">
-                        <a class="nav-link text-white mx-2 bg-primary rounded-0" href="{{ url('stats/productivity') }}" role="button"
-                            aria-haspopup="true">
+                        <a class="nav-link text-white mx-2 bg-primary rounded-0" href="{{ url('stats/productivity') }}"
+                            role="button" aria-haspopup="true">
                             {{ __('messages.productivity') }}
                         </a>
                     </li>
                     <li class="nav-item ">
-                        <a class="nav-link" href="{{ url('stats/security') }}" role="button"
-                            aria-haspopup="true">
+                        <a class="nav-link" href="{{ url('stats/security') }}" role="button" aria-haspopup="true">
                             {{ __('messages.security') }}
                         </a>
                     </li>
                     <li class="nav-item ">
-                        <a class="nav-link" href="{{ url('/stats/scoring') }}" role="button"
-                            aria-haspopup="true">
+                        <a class="nav-link" href="{{ url('/stats/scoring') }}" role="button" aria-haspopup="true">
                             {{ __('messages.scoring') }}
                         </a>
                     </li>
                     <li class="nav-item ">
-                        <a class="nav-link"
-                            href="{{ url('/stats/documents') }}" role="button" aria-haspopup="true">
+                        <a class="nav-link" href="{{ url('/stats/documents') }}" role="button" aria-haspopup="true">
                             {{ __('messages.documents') }}
                         </a>
                     </li>
@@ -87,7 +82,7 @@
         </div>
         <!--end::Header Menu Wrapper-->
         <!--begin::Topbar-->
-        
+
         <!--end::Topbar-->
     </div>
     <!--end::Container-->
@@ -98,7 +93,8 @@
     <div class="col-md-8">
         <div class="card py-2 px-5">
             <div class="row">
-                <label class="col-md-1" style="  font-weight: bold;  margin-top: 10px;" for="">{{  __('messages.from') }}:</label>
+                <label class="col-md-1" style="  font-weight: bold;  margin-top: 10px;"
+                    for="">{{ __('messages.from') }}:</label>
                 <input class="col-md-4 form-control " id="from" type="date" value="{{ date('Y-m-d') }}">
 
                 <label class="col-md-1" style="font-weight: bold;margin-left: 80px;margin-top: 10px;"
@@ -120,164 +116,164 @@
                 <div class="row g-lg-5 g-xl-10"> --}}
 
 
-                    <div class="col-md-12 col-xl-12 mb-5 mb-xl-10">
+            <div class="col-md-12 col-xl-12 mb-5 mb-xl-10">
 
-                        <div class="row">
-                            <div class="col-md-4 mb-4">
-                                <div class="card h-md-100" dir="ltr" style="min-height: 400px;">
-                                    <div class="card-body row">
-                                        <div class="mb-2 col-md-4">
-                                            <p class="fs-4 bold-20">{{ __('messages.fleet_utilization') }}</p>
-                
-                                            <div class="py-5 text-center">
-                                                {{-- <canvas id="fleet_utilization" width="200" height="200"></canvas> --}}
-                                                <div class=" py-5" id="progress_one"
-                                                    style="position: relative; margin: 4px; height: 160px; background: none; width: 320px; background: none; float: left; text-align: center;">
-                                                    <div class="barOverflow"
-                                                        style="position: relative; width: 280px; height: 140px; margin-bottom: -14px; overflow: hidden;">
-                                                        <div class="bar"
-                                                            style="position: absolute; top: 0; left: 0; width: 280px; height: 280px; border-radius: 50%; box-sizing: border-box; border: 10px solid #ccc; border-bottom-color: #41515e; border-right-color: #41515e; transform: rotate(45deg);">
-                                                        </div>
-                                                    </div>
-                                                    <span
-                                                        style="font-size: 25px; position: absolute; top: 80%; left: 45%; transform: translate(-50%, -50%);"><span
-                                                            id="heading_one">0</span><span>%</span></span>
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-md-100" dir="ltr" style="min-height: 400px;">
+                            <div class="card-body row">
+                                <div class="mb-2 col-md-4">
+                                    <p class="fs-4 bold-20">{{ __('messages.fleet_utilization') }}</p>
+
+                                    <div class="py-5 text-center">
+                                        {{-- <canvas id="fleet_utilization" width="200" height="200"></canvas> --}}
+                                        <div class=" py-5" id="progress_one"
+                                            style="position: relative; margin: 4px; height: 160px; background: none; width: 320px; background: none; float: left; text-align: center;">
+                                            <div class="barOverflow"
+                                                style="position: relative; width: 280px; height: 140px; margin-bottom: -14px; overflow: hidden;">
+                                                <div class="bar"
+                                                    style="position: absolute; top: 0; left: 0; width: 280px; height: 280px; border-radius: 50%; box-sizing: border-box; border: 10px solid #ccc; border-bottom-color: #41515e; border-right-color: #41515e; transform: rotate(45deg);">
                                                 </div>
-                
-                
                                             </div>
+                                            <span
+                                                style="font-size: 25px; position: absolute; top: 80%; left: 45%; transform: translate(-50%, -50%);"><span
+                                                    id="heading_one">0</span><span>%</span></span>
                                         </div>
+
+
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-4 mb-4">
-                                <div class="card h-md-100" dir="ltr" style="min-height: 400px;">
-                                    <div class="card-body row">
-                                        <div class="mb-2 col-md-4">
-                                            <p class="fs-4 bold-20">{{ __('messages.inactivity_fleet') }}</p>
-                                            <div class="py-5 text-center">
-                                                {{-- <canvas id="fleet_inactivity" width="200" height="200"></canvas> --}}
-                                                <div class=" py-5" id="progress_two"
-                                                    style="position: relative; margin: 4px; height: 160px; background: none; width: 320px; background: none; float: left; text-align: center;">
-                                                    <div class="barOverflow"
-                                                        style="position: relative; width: 280px; height: 140px; margin-bottom: -14px; overflow: hidden;">
-                                                        <div class="bar"
-                                                            style="position: absolute; top: 0; left: 0; width: 280px; height: 280px; border-radius: 50%; box-sizing: border-box; border: 10px solid #ccc; border-bottom-color: #6b869b; border-right-color: #6b869b; transform: rotate(45deg);">
-                                                        </div>
-                                                    </div>
-                                                    <span
-                                                        style="font-size: 25px; position: absolute; top: 80%; left: 45%; transform: translate(-50%, -50%);"><span
-                                                            id="heading_two">0</span><span>%</span></span>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-md-100" dir="ltr" style="min-height: 400px;">
+                            <div class="card-body row">
+                                <div class="mb-2 col-md-4">
+                                    <p class="fs-4 bold-20">{{ __('messages.inactivity_fleet') }}</p>
+                                    <div class="py-5 text-center">
+                                        {{-- <canvas id="fleet_inactivity" width="200" height="200"></canvas> --}}
+                                        <div class=" py-5" id="progress_two"
+                                            style="position: relative; margin: 4px; height: 160px; background: none; width: 320px; background: none; float: left; text-align: center;">
+                                            <div class="barOverflow"
+                                                style="position: relative; width: 280px; height: 140px; margin-bottom: -14px; overflow: hidden;">
+                                                <div class="bar"
+                                                    style="position: absolute; top: 0; left: 0; width: 280px; height: 280px; border-radius: 50%; box-sizing: border-box; border: 10px solid #ccc; border-bottom-color: #6b869b; border-right-color: #6b869b; transform: rotate(45deg);">
                                                 </div>
                                             </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-4 mb-4">
-                                <div class="card h-md-100" dir="ltr" style="min-height: 400px;">
-                                    <div class="card-body row">
-                                        <div class="mb-2 col-md-4">
-                                            <p class="fs-4 bold-20">{{ __('messages.gross_fleet_utilization') }}</p>
-        
-                                            <div class="py-5 text-center">
-                                                {{-- <canvas id="gross_utilization" width="200" height="200"></canvas> --}}
-                                                <div class=" py-5" id="progress_three"
-                                                    style="position: relative; margin: 4px; height: 160px; background: none; width: 320px; background: none; float: left; text-align: center;">
-                                                    <div class="barOverflow"
-                                                        style="position: relative; width: 280px; height: 140px; margin-bottom: -14px; overflow: hidden;">
-                                                        <div class="bar"
-                                                            style="position: absolute; top: 0; left: 0; width: 280px; height: 280px; border-radius: 50%; box-sizing: border-box; border: 10px solid #ccc; border-bottom-color: #8db1cc; border-right-color: #8db1cc; transform: rotate(45deg);">
-                                                        </div>
-                                                    </div>
-                                                    <span
-                                                        style="font-size: 25px; position: absolute; top: 80%; left: 45%; transform: translate(-50%, -50%);"><span
-                                                            id="heading_three">0</span><span>%</span></span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-4 mb-4">
-                                <div class="card h-md-100" dir="ltr" style="min-height: 400px;">
-                                    <div class="card-body row">
-                                        <div class="mb-2 col-md-4">
-                                            <p class="fs-4 bold-20">{{ __('messages.ignition_productivity') }}</p>
-        
-                                            <div class="py-5 text-center">
-                                                {{-- <canvas id="ignition_productivity" width="200" height="200"></canvas> --}}
-                                                <div class=" py-5" id="progress_four"
-                                                    style="position: relative; margin: 4px; height: 160px; background: none; width: 320px; background: none; float: left; text-align: center;">
-                                                    <div class="barOverflow"
-                                                        style="position: relative; width: 280px; height: 140px; margin-bottom: -14px; overflow: hidden;">
-                                                        <div class="bar"
-                                                            style="position: absolute; top: 0; left: 0; width: 280px; height: 280px; border-radius: 50%; box-sizing: border-box; border: 10px solid #ccc; border-bottom-color: #2d6e66; border-right-color: #2d6e66; transform: rotate(45deg);">
-                                                        </div>
-                                                    </div>
-                                                    <span
-                                                        style="font-size: 25px; position: absolute; top: 80%; left: 45%; transform: translate(-50%, -50%);"><span
-                                                            id="heading_four">0</span><span>%</span></span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-4 mb-4">
-                                <div class="card h-md-100" dir="ltr" style="min-height: 400px;">
-                                    <div class="card-body row">
-                                        <div class="mb-2 col-md-4">
-                                            <p class="fs-4 bold-20">{{ __('messages.productivity_driving') }}</p>
-        
-                                            <div class="py-5 text-center">
-                                                {{-- <canvas id="driving_productivity" width="200" height="200"></canvas> --}}
-                                                <div class=" py-5" id="progress_five"
-                                                    style="position: relative; margin: 4px; height: 160px; background: none; width: 320px; background: none; float: left; text-align: center;">
-                                                    <div class="barOverflow"
-                                                        style="position: relative; width: 280px; height: 140px; margin-bottom: -14px; overflow: hidden;">
-                                                        <div class="bar"
-                                                            style="position: absolute; top: 0; left: 0; width: 280px; height: 280px; border-radius: 50%; box-sizing: border-box; border: 10px solid #ccc; border-bottom-color: #bea19c; border-right-color: #bea19c; transform: rotate(45deg);">
-                                                        </div>
-                                                    </div>
-                                                    <span
-                                                        style="font-size: 25px; position: absolute; top: 80%; left: 45%; transform: translate(-50%, -50%);"><span
-                                                            id="heading_five">0</span><span>%</span></span>
-        
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-4 mb-4">
-                                <div class="card h-md-100" dir="ltr" style="min-height: 400px;">
-                                    <div class="card-body row">
-                                        <div class="mb-2 col-md-4">
-                                            <p class="fs-4 bold-20">{{ __('messages.excessive_idling') }}</p>
-        
-                                            <div class="py-5 text-center">
-                                                {{-- <canvas id="idling" width="200" height="200"></canvas> --}}
-                                                <div class=" py-5" id="progress_six"
-                                                    style="position: relative; margin: 4px; height: 160px; background: none; width: 320px; background: none; float: left; text-align: center;">
-                                                    <div class="barOverflow"
-                                                        style="position: relative; width: 280px; height: 140px; margin-bottom: -14px; overflow: hidden;">
-                                                        <div class="bar"
-                                                            style="position: absolute; top: 0; left: 0; width: 280px; height: 280px; border-radius: 50%; box-sizing: border-box; border: 10px solid #ccc; border-bottom-color: #8c6d73; border-right-color: #8c6d73; transform: rotate(45deg);">
-                                                        </div>
-                                                    </div>
-                                                    <span
-                                                        style="font-size: 25px; position: absolute; top: 80%; left: 45%; transform: translate(-50%, -50%);"><span
-                                                            id="heading_six">0</span><span>%</span></span>
-                                                </div>
-                                            </div>
+                                            <span
+                                                style="font-size: 25px; position: absolute; top: 80%; left: 45%; transform: translate(-50%, -50%);"><span
+                                                    id="heading_two">0</span><span>%</span></span>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-        
                     </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-md-100" dir="ltr" style="min-height: 400px;">
+                            <div class="card-body row">
+                                <div class="mb-2 col-md-4">
+                                    <p class="fs-4 bold-20">{{ __('messages.gross_fleet_utilization') }}</p>
+
+                                    <div class="py-5 text-center">
+                                        {{-- <canvas id="gross_utilization" width="200" height="200"></canvas> --}}
+                                        <div class=" py-5" id="progress_three"
+                                            style="position: relative; margin: 4px; height: 160px; background: none; width: 320px; background: none; float: left; text-align: center;">
+                                            <div class="barOverflow"
+                                                style="position: relative; width: 280px; height: 140px; margin-bottom: -14px; overflow: hidden;">
+                                                <div class="bar"
+                                                    style="position: absolute; top: 0; left: 0; width: 280px; height: 280px; border-radius: 50%; box-sizing: border-box; border: 10px solid #ccc; border-bottom-color: #8db1cc; border-right-color: #8db1cc; transform: rotate(45deg);">
+                                                </div>
+                                            </div>
+                                            <span
+                                                style="font-size: 25px; position: absolute; top: 80%; left: 45%; transform: translate(-50%, -50%);"><span
+                                                    id="heading_three">0</span><span>%</span></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-md-100" dir="ltr" style="min-height: 400px;">
+                            <div class="card-body row">
+                                <div class="mb-2 col-md-4">
+                                    <p class="fs-4 bold-20">{{ __('messages.ignition_productivity') }}</p>
+
+                                    <div class="py-5 text-center">
+                                        {{-- <canvas id="ignition_productivity" width="200" height="200"></canvas> --}}
+                                        <div class=" py-5" id="progress_four"
+                                            style="position: relative; margin: 4px; height: 160px; background: none; width: 320px; background: none; float: left; text-align: center;">
+                                            <div class="barOverflow"
+                                                style="position: relative; width: 280px; height: 140px; margin-bottom: -14px; overflow: hidden;">
+                                                <div class="bar"
+                                                    style="position: absolute; top: 0; left: 0; width: 280px; height: 280px; border-radius: 50%; box-sizing: border-box; border: 10px solid #ccc; border-bottom-color: #2d6e66; border-right-color: #2d6e66; transform: rotate(45deg);">
+                                                </div>
+                                            </div>
+                                            <span
+                                                style="font-size: 25px; position: absolute; top: 80%; left: 45%; transform: translate(-50%, -50%);"><span
+                                                    id="heading_four">0</span><span>%</span></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-md-100" dir="ltr" style="min-height: 400px;">
+                            <div class="card-body row">
+                                <div class="mb-2 col-md-4">
+                                    <p class="fs-4 bold-20">{{ __('messages.productivity_driving') }}</p>
+
+                                    <div class="py-5 text-center">
+                                        {{-- <canvas id="driving_productivity" width="200" height="200"></canvas> --}}
+                                        <div class=" py-5" id="progress_five"
+                                            style="position: relative; margin: 4px; height: 160px; background: none; width: 320px; background: none; float: left; text-align: center;">
+                                            <div class="barOverflow"
+                                                style="position: relative; width: 280px; height: 140px; margin-bottom: -14px; overflow: hidden;">
+                                                <div class="bar"
+                                                    style="position: absolute; top: 0; left: 0; width: 280px; height: 280px; border-radius: 50%; box-sizing: border-box; border: 10px solid #ccc; border-bottom-color: #bea19c; border-right-color: #bea19c; transform: rotate(45deg);">
+                                                </div>
+                                            </div>
+                                            <span
+                                                style="font-size: 25px; position: absolute; top: 80%; left: 45%; transform: translate(-50%, -50%);"><span
+                                                    id="heading_five">0</span><span>%</span></span>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-md-100" dir="ltr" style="min-height: 400px;">
+                            <div class="card-body row">
+                                <div class="mb-2 col-md-4">
+                                    <p class="fs-4 bold-20">{{ __('messages.excessive_idling') }}</p>
+
+                                    <div class="py-5 text-center">
+                                        {{-- <canvas id="idling" width="200" height="200"></canvas> --}}
+                                        <div class=" py-5" id="progress_six"
+                                            style="position: relative; margin: 4px; height: 160px; background: none; width: 320px; background: none; float: left; text-align: center;">
+                                            <div class="barOverflow"
+                                                style="position: relative; width: 280px; height: 140px; margin-bottom: -14px; overflow: hidden;">
+                                                <div class="bar"
+                                                    style="position: absolute; top: 0; left: 0; width: 280px; height: 280px; border-radius: 50%; box-sizing: border-box; border: 10px solid #ccc; border-bottom-color: #8c6d73; border-right-color: #8c6d73; transform: rotate(45deg);">
+                                                </div>
+                                            </div>
+                                            <span
+                                                style="font-size: 25px; position: absolute; top: 80%; left: 45%; transform: translate(-50%, -50%);"><span
+                                                    id="heading_six">0</span><span>%</span></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
 
 
             {{-- </div>
@@ -295,172 +291,200 @@
     var months = [];
 
 
-    
+
     $("#stats_main_menu").addClass("menu-item-active");
-    $("#stats_sub_menu").attr('style',"");
+    $("#stats_sub_menu").attr('style', "");
     $("#stats_productivity_menu").addClass("menu-item-active");
 
 
-    
+
     $("#search").on('click', function() {
-        inactivity()
+        // inactivity()
         grossUtilization()
     });
 
     utilization()
 
-function utilization() {
+    function utilization() {
 
 
-    $.ajax({
-        url: "{{ url('/stats/productivity/utilization') }}"  + "/" + $("#from").val() + "/" + $("#to")
+        $.ajax({
+            url: "{{ url('stats/productivity/utilization') }}" + "/" + $("#from").val() + "/" + $("#to")
                 .val(),
-        method: "GET",
-        dataType: "json",
-        success: function(data) {
-            var percentage = 100 * data.fit / (data.fit + data.maintenance)
-            var value = data.fit.toFixed(0);
-            var minValue = 0;
-            var maxValue = data.fit + data.maintenance
-            var $container = $("#progress_one");
-            var $bar = $container.find(".bar");
-            var $val = $container.find("#heading_one");
-            var perc = percentage
-            $({
-                p: 0
-            }).animate({
-                p: perc
-            }, {
-                duration: 3000,
-                easing: "swing",
-                step: function(p) {
-                    $bar.css({
-                        transform: "rotate(" + (45 + p * 1.8) + "deg)",
-                    });
-                    $val.text(Math.round(p));
-                }
-            });
-        }
-
-    });
-
-
-}
-    ignitionProductivity()
-
-function ignitionProductivity() {
-
-
-    $.ajax({
-        url: "{{ url('/stats/productivity/utilization') }}"  + "/" + $("#from").val() + "/" + $("#to")
-                .val(),
-        method: "GET",
-        dataType: "json",
-        success: function(data) {
-            var percentage = 100 * data.fit / (data.fit + data.maintenance)
-            var value = data.fit.toFixed(0);
-            var minValue = 0;
-            var maxValue = data.fit + data.maintenance
-            var $container = $("#progress_four");
-            var $bar = $container.find(".bar");
-            var $val = $container.find("#heading_four");
-            var perc = percentage
-            $({
-                p: 0
-            }).animate({
-                p: perc
-            }, {
-                duration: 3000,
-                easing: "swing",
-                step: function(p) {
-                    $bar.css({
-                        transform: "rotate(" + (45 + p * 1.8) + "deg)",
-                    });
-                    $val.text(Math.round(p));
-                }
-            });
-        }
-
-    });
-
-
-}
-
-inactivity()
-function inactivity() {
-
-
-    $.ajax({
-        url: "{{ url('/stats/productivity/inactivity') }}"  + "/" + $("#from").val() + "/" + $("#to").val(),
-        method: "GET",
-        dataType: "json",
-        success: function(data) {
-            if(data.total != 0){
-                var percentage = 100 * data.inactive / (data.total)
-                var value = data.inactive.toFixed(0);
+            method: "GET",
+            dataType: "json",
+            success: function(data) {
+                var percentage = 100 * data.fit / (data.fit + data.not)
+                var value = data.fit.toFixed(0);
                 var minValue = 0;
-                var maxValue = data.total
-                var $container = $("#progress_two");
-                var $bar = $container.find(".bar");
-                var $val = $container.find("#heading_two");
+                var maxValue = data.fit + data.not
+                var container = $("#progress_one");
+                var bar = container.find(".bar");
+                var val = container.find("#heading_one");
                 var perc = percentage
                 $({
                     p: 0
                 }).animate({
                     p: perc
                 }, {
-                    duration: 3000,
+                    duration: 1500,
                     easing: "swing",
                     step: function(p) {
-                        $bar.css({
+                        bar.css({
                             transform: "rotate(" + (45 + p * 1.8) + "deg)",
                         });
-                        $val.text(Math.round(p));
+                        val.text(Math.round(p));
                     }
                 });
             }
-        }
+        });
 
-    });
-}
-grossUtilization()
-function grossUtilization() {
+    }
+
+    grossUtilization()
+
+    function grossUtilization() {
 
 
-    $.ajax({
-        url: "{{ url('/stats/productivity/gross/utilization') }}"  + "/" + $("#from").val() + "/" + $("#to").val(),
-        method: "GET",
-        dataType: "json",
-        success: function(data) {
-            if(data.total != 0){
-                var percentage = 100 * data.engineHours / (data.total)
-                var value = data.engineHours.toFixed(0);
-                var minValue = 0;
-                var maxValue = data.total
-                var $container = $("#progress_three");
-                var $bar = $container.find(".bar");
-                var $val = $container.find("#heading_three");
-                var perc = percentage
+        $.ajax({
+            url: "{{ url('/stats/productivity/gross/utilization') }}" + "/" + $("#from").val() + "/" + $(
+                "#to").val(),
+            method: "GET",
+            dataType: "json",
+            success: function(data) {
+                var value = data.not.toFixed(0);
+                var container1 = $("#progress_two");
+                var bar1 = container1.find(".bar");
+                var val1 = container1.find("#heading_two");
+                var perc2 = 100 - (100 * data.fit / (data.fit + data.not))
                 $({
                     p: 0
                 }).animate({
-                    p: perc
+                    p: perc2
                 }, {
-                    duration: 3000,
+                    duration: 700,
                     easing: "swing",
                     step: function(p) {
-                        $bar.css({
-                            transform: "rotate(" + (45 + p * 1.8) + "deg)",
+                        bar1.css({
+                            transform: "rotate(" + (45 + p * 1.8) +
+                                "deg)",
                         });
-                        $val.text(Math.round(p));
+                        val1.text(Math.round(p));
                     }
                 });
+
+
+                setTimeout(() => {
+                    var percentage = 100 * data.fit / (data.fit + data.not)
+                    var value = data.fit.toFixed(0);
+                    var minValue = 0;
+                    var maxValue = (data.fit + data.not)
+                    var $container = $("#progress_three");
+                    var $bar = $container.find(".bar");
+                    var $val = $container.find("#heading_three");
+                    var perc = percentage
+                    $({
+                        p: 0
+                    }).animate({
+                        p: perc
+                    }, {
+                        duration: 700,
+                        easing: "swing",
+                        step: function(p) {
+                            $bar.css({
+                                transform: "rotate(" + (45 + p * 1.8) +
+                                    "deg)",
+                            });
+                            $val.text(Math.round(p));
+                        }
+                    });
+                }, 700);
+
+
+                var ignitionPerc, idlePerc
+                setTimeout(() => {
+
+                    var percentage = 100 * data.fit / (data.fit + data.not)
+                    var value = data.fit.toFixed(0);
+                    var minValue = 0;
+                    var maxValue = data.fit + data.not
+                    var $container = $("#progress_four");
+                    var $bar = $container.find(".bar");
+                    var $val = $container.find("#heading_four");
+                    ignitionPerc = percentage
+                    $({
+                        p: 0
+                    }).animate({
+                        p: ignitionPerc
+                    }, {
+                        duration: 500,
+                        easing: "swing",
+                        step: function(p) {
+                            $bar.css({
+                                transform: "rotate(" + (45 + p * 1.8) +
+                                    "deg)",
+                            });
+                            $val.text(Math.round(p));
+                        }
+                    });
+
+
+                }, 1400);
+
+                setTimeout(() => {
+
+
+                    var value = data.idle;
+                    var container1 = $("#progress_six");
+                    var bar1 = container1.find(".bar");
+                    var val1 = container1.find("#heading_six");
+                    idlePerc = 100 * data.idle / (data.days * 8)
+                    $({
+                        p: 0
+                    }).animate({
+                        p: idlePerc
+                    }, {
+                        duration: 1500,
+                        easing: "swing",
+                        step: function(p) {
+                            bar1.css({
+                                transform: "rotate(" + (45 + p * 1.8) +
+                                    "deg)",
+                            });
+                            val1.text(Math.round(p));
+                        }
+                    });
+                }, 1900);
+
+                setTimeout(() => {
+                    var maxValue = ignitionPerc + idlePerc
+                    var percentage = ignitionPerc - idlePerc * 100 / (maxValue)
+                    var minValue = 0;
+                    var $container = $("#progress_five");
+                    var $bar = $container.find(".bar");
+                    var $val = $container.find("#heading_five");
+                    ignitionPerc = percentage > 0 ? percentage : 0
+                    $({
+                        p: 0
+                    }).animate({
+                        p: ignitionPerc
+                    }, {
+                        duration: 500,
+                        easing: "swing",
+                        step: function(p) {
+                            $bar.css({
+                                transform: "rotate(" + (45 + p * 1.8) +
+                                    "deg)",
+                            });
+                            $val.text(Math.round(p));
+                        }
+                    });
+                }, 2000);
+
             }
-        }
 
-    });
-}
-
+        });
+    }
 </script>
 
 

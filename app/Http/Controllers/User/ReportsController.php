@@ -453,28 +453,31 @@ class ReportsController extends Controller
                     $response[$key]->accelerations  = 0;
                 }
             }
-
             $response[$key]->drivingProductivity = 0;
             $response[$key]->movingTime = 0;
             $response[$key]->utilization = 0;
-            foreach ($summary as $util) {
+            $response[$key]->ignitionTime = 0;
 
-                if ($value->position != null) {
+
+            if ($value->position != null) {
+                foreach ($summary as $util) {
+
                     if ($value->position->deviceId == $util->deviceId) {
                         // ($value->forklift->shift);
                         $utilizationSeconds = ($util->engineHours / 1000);
                         $utilization = $utilizationSeconds / 3600;
-                        if ($value->forklift->shift == null) {
-                            $response[$key]->utilization = $utilization * 100 / 8;
+
+                        if ($utilization > 8 ) {
+                            $response[$key]->utilization = $utilization * 100 / 16;
                         } else {
-                            $response[$key]->utilization = $utilization * 100 / $value->forklift->shift->hours;
+                            $response[$key]->utilization = $utilization * 100 / $utilization * 100 / 8;
                         }
 
                         foreach ($movingTime as $moving) {
                             if ($moving['deviceId'] = $value->position->deviceId && $utilizationSeconds != 0) {
                                 // if ($value->forklift->shift == null) {
-                                $response[$key]->drivingProductivity = ($moving['movingTime'] / 3600) * 100 / 24;
-                                $response[$key]->movingTime = number_format($moving['movingTime'] / 3600, 1);
+                                $response[$key]->drivingProductivity = ($moving['movingTime']) * 100 / 24;
+                                $response[$key]->movingTime = number_format($moving['movingTime'], 1);
                                 // } else {
                                 // $response[$key]->drivingProductivity = ($moving['movingTime'] / 3600 ) * 100 / $value->forklift->shift->hours;
                                 // }
@@ -485,9 +488,6 @@ class ReportsController extends Controller
                         $response[$key]->utilization = number_format($response[$key]->utilization, 0);
                         $response[$key]->ignitionTime = $utilization;
                     }
-                } else {
-                    $response[$key]->utilization = 0;
-                    $response[$key]->ignitionTime = 0;
                 }
             }
         }
