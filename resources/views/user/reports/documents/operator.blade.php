@@ -275,7 +275,7 @@
                 </div> --}}
                     <div class="card-content">
                         <!-- table responsive -->
-                        <div class="table-responsive scroll-inner">
+                        <div class="table-responsive scroll-inner p-5">
                             <table id="forklift_table" class="table mb-0">
                                 <thead>
                                     <tr>
@@ -293,7 +293,7 @@
                                                 </svg>
 
 
-                                                <span>{{ __('messages.operator') }}</span>
+                                                <span style="color:white">{{ __('messages.operator') }}</span>
                                             </div>
                                         </th>
                                         <th class="th-lg" scope="col">
@@ -305,7 +305,7 @@
                                                         fill="white" />
                                                 </svg>
 
-                                                <span>{!! __('messages.id') !!}</span>
+                                                <span style="color:white">{!! __('messages.id') !!}</span>
                                             </div>
                                         </th>
                                         <th class="th-lg" scope="col">
@@ -329,7 +329,7 @@
                                                         fill="white" />
                                                 </svg>
 
-                                                <span>{{ __('messages.documentation') }}</span>
+                                                <span style="color:white">{{ __('messages.documentation') }}</span>
                                             </div>
                                         </th>
                                         <th class="th-lg" scope="col">
@@ -360,7 +360,7 @@
                                                         fill="white" />
                                                 </svg>
 
-                                                <span>{{ __('messages.certification_status') }}</span>
+                                                <span style="color:white">{{ __('messages.certification_status') }}</span>
                                             </div>
                                         </th>
                                         <th class="th-lg" scope="col">
@@ -428,7 +428,7 @@
                                                         fill="white" />
                                                 </svg>
 
-                                                <span>{{ __('messages.duration') }}</span>
+                                                <span style="color:white">{{ __('messages.duration') }}</span>
                                             </div>
                                         </th>
                                         <th width="20%" class="th-lg" scope="col">
@@ -440,7 +440,7 @@
                                                         fill="white" />
                                                 </svg>
 
-                                                <span> {{ __('messages.issue') }} </span>
+                                                <span style="color:white"> {{ __('messages.issue') }} </span>
                                             </div>
                                         </th>
                                         <th width="20%" class="th-lg" scope="col">
@@ -452,7 +452,7 @@
                                                         fill="white" />
                                                 </svg>
 
-                                                <span>{{ __('messages.validity') }} </span>
+                                                <span style="color:white">{{ __('messages.validity') }} </span>
                                             </div>
                                         </th>
                                     </tr>
@@ -580,11 +580,40 @@
 
 <script>
     $(document).on('ready', function() {
-
-
-
         $("#reports_menu").addClass("menu-item-active");
 
+        $("#forklift_table").DataTable({
+            "paging": false,
+            language: {
+                "sInfo": "@lang('messages.showing_entries', ['from' => '_START_', 'to' => '_END_', 'total' => '_TOTAL_'])"
+            },
+            dom: 'Bfrtip',
+            buttons: [{
+                    extend: 'pdfHtml5',
+                    text: '{{ __('messages.export') }} ',
+                    title: $('h3').text(),
+                    orientation: 'landscape',
+                    pageSize: 'LEGAL',
+
+                }, {
+                    extend: 'print',
+                    text: '{{ __('messages.print_pdf') }}',
+                    title: $('h3').text(),
+                }, {
+                    extend: 'excel',
+                    text: '{{ __('messages.Excel') }}',
+                    title: $('h3').text(),
+                },
+                {
+                    extend: 'copy',
+                    text: '{{ __('messages.Copy') }}',
+                    title: $('h3').text(),
+                }
+
+            ],
+        });
+
+            
         const firstForklift = document.querySelector('.operators:first-child');
         if (firstForklift) {
             firstForklift.click();

@@ -107,8 +107,8 @@
         <div class="nav col-md-3 align-items-center">
             <!-- Right navbar links -->
             {{-- <ul class="navbar-nav ml-auto">
-              <!-- Navbar Search -->
-              <li class="nav-item"> --}}
+            <!-- Navbar Search -->
+            <li class="nav-item"> --}}
             <div class="pagination-links text-center">
                 <span>
                     {{ __('messages.showing_entries', ['from' => $forklift->firstItem(), 'to' => $forklift->lastItem(), 'total' => $forklift->total()]) }}
@@ -157,7 +157,7 @@
 
 
             {{-- </li>
-          </ul> --}}
+        </ul> --}}
 
         </div>
         <!--end::Topbar-->
@@ -182,7 +182,7 @@
                         <input class="col-md-4 form-control " name="from" type="date"
                             value="{{ $from }}">
                         {{-- </div> 
-                    <div class="row"> --}}
+                <div class="row"> --}}
                         <label class="col-md-1" style="    margin-top: 10px;"
                             for="">{{ __('messages.to') }}:</label>
                         <input class="col-md-4 form-control" name="to" value="{{ $to }}"
@@ -282,11 +282,11 @@
             <div class="col-lg-8 mb-5">
                 <div class="card">
                     {{-- <div class="card-header">
-                  <h4 class="card-title">Always responsive</h4>
-                </div> --}}
+                <h4 class="card-title">Always responsive</h4>
+            </div> --}}
                     <div class="card-content">
                         <!-- table responsive -->
-                        <div class="table-responsive scroll-inner">
+                        <div class="table-responsive scroll-inner p-5">
                             <table id="forklift_table" class="table mb-0">
                                 <thead>
                                     <tr>
@@ -297,30 +297,28 @@
                                                     xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512"
                                                     xml:space="preserve">
                                                     <g>
-                                                        <path
-                                                            d="M474.045,173.813c-4.201,1.371-6.494,5.888-5.123,10.088c7.571,23.199,11.411,47.457,11.411,72.1
-                                                    c0,62.014-24.149,120.315-68,164.166s-102.153,68-164.167,68s-120.316-24.149-164.167-68S16,318.014,16,256
-                                                    S40.149,135.684,84,91.833s102.153-68,164.167-68c32.889,0,64.668,6.734,94.455,20.017c28.781,12.834,54.287,31.108,75.81,54.315
-                                                    c3.004,3.239,8.066,3.431,11.306,0.425c3.24-3.004,3.43-8.065,0.426-11.306c-23-24.799-50.26-44.328-81.024-58.047
-                                                    C317.287,15.035,283.316,7.833,248.167,7.833c-66.288,0-128.608,25.813-175.48,72.687C25.814,127.392,0,189.712,0,256
-                                                    c0,66.287,25.814,128.607,72.687,175.479c46.872,46.873,109.192,72.687,175.48,72.687s128.608-25.813,175.48-72.687
-                                                    c46.873-46.872,72.687-109.192,72.687-175.479c0-26.332-4.105-52.26-12.201-77.064
-                                                    C482.762,174.736,478.245,172.445,474.045,173.813z" />
-                                                        <path
-                                                            d="M504.969,83.262c-4.532-4.538-10.563-7.037-16.98-7.037s-12.448,2.499-16.978,7.034l-7.161,7.161
-                                                    c-3.124,3.124-3.124,8.189,0,11.313c3.124,3.123,8.19,3.124,11.314-0.001l7.164-7.164c1.51-1.512,3.52-2.344,5.66-2.344
-                                                    s4.15,0.832,5.664,2.348c1.514,1.514,2.348,3.524,2.348,5.663s-0.834,4.149-2.348,5.663L217.802,381.75
-                                                    c-1.51,1.512-3.52,2.344-5.66,2.344s-4.15-0.832-5.664-2.348L98.747,274.015c-1.514-1.514-2.348-3.524-2.348-5.663
-                                                    c0-2.138,0.834-4.149,2.351-5.667c1.51-1.512,3.52-2.344,5.66-2.344s4.15,0.832,5.664,2.348l96.411,96.411
-                                                    c1.5,1.5,3.535,2.343,5.657,2.343s4.157-0.843,5.657-2.343l234.849-234.849c3.125-3.125,3.125-8.189,0-11.314
-                                                    c-3.124-3.123-8.189-3.123-11.313,0L212.142,342.129l-90.75-90.751c-4.533-4.538-10.563-7.037-16.98-7.037
-                                                    s-12.448,2.499-16.978,7.034c-4.536,4.536-7.034,10.565-7.034,16.977c0,6.412,2.498,12.441,7.034,16.978l107.728,107.728
-                                                    c4.532,4.538,10.563,7.037,16.98,7.037c6.417,0,12.448-2.499,16.977-7.033l275.847-275.848c4.536-4.536,7.034-10.565,7.034-16.978
-                                                    S509.502,87.794,504.969,83.262z" />
+                                                        <path d="M474.045,173.813c-4.201,1.371-6.494,5.888-5.123,10.088c7.571,23.199,11.411,47.457,11.411,72.1
+                                                c0,62.014-24.149,120.315-68,164.166s-102.153,68-164.167,68s-120.316-24.149-164.167-68S16,318.014,16,256
+                                                S40.149,135.684,84,91.833s102.153-68,164.167-68c32.889,0,64.668,6.734,94.455,20.017c28.781,12.834,54.287,31.108,75.81,54.315
+                                                c3.004,3.239,8.066,3.431,11.306,0.425c3.24-3.004,3.43-8.065,0.426-11.306c-23-24.799-50.26-44.328-81.024-58.047
+                                                C317.287,15.035,283.316,7.833,248.167,7.833c-66.288,0-128.608,25.813-175.48,72.687C25.814,127.392,0,189.712,0,256
+                                                c0,66.287,25.814,128.607,72.687,175.479c46.872,46.873,109.192,72.687,175.48,72.687s128.608-25.813,175.48-72.687
+                                                c46.873-46.872,72.687-109.192,72.687-175.479c0-26.332-4.105-52.26-12.201-77.064
+                                                C482.762,174.736,478.245,172.445,474.045,173.813z" />
+                                                        <path d="M504.969,83.262c-4.532-4.538-10.563-7.037-16.98-7.037s-12.448,2.499-16.978,7.034l-7.161,7.161
+                                                c-3.124,3.124-3.124,8.189,0,11.313c3.124,3.123,8.19,3.124,11.314-0.001l7.164-7.164c1.51-1.512,3.52-2.344,5.66-2.344
+                                                s4.15,0.832,5.664,2.348c1.514,1.514,2.348,3.524,2.348,5.663s-0.834,4.149-2.348,5.663L217.802,381.75
+                                                c-1.51,1.512-3.52,2.344-5.66,2.344s-4.15-0.832-5.664-2.348L98.747,274.015c-1.514-1.514-2.348-3.524-2.348-5.663
+                                                c0-2.138,0.834-4.149,2.351-5.667c1.51-1.512,3.52-2.344,5.66-2.344s4.15,0.832,5.664,2.348l96.411,96.411
+                                                c1.5,1.5,3.535,2.343,5.657,2.343s4.157-0.843,5.657-2.343l234.849-234.849c3.125-3.125,3.125-8.189,0-11.314
+                                                c-3.124-3.123-8.189-3.123-11.313,0L212.142,342.129l-90.75-90.751c-4.533-4.538-10.563-7.037-16.98-7.037
+                                                s-12.448,2.499-16.978,7.034c-4.536,4.536-7.034,10.565-7.034,16.977c0,6.412,2.498,12.441,7.034,16.978l107.728,107.728
+                                                c4.532,4.538,10.563,7.037,16.98,7.037c6.417,0,12.448-2.499,16.977-7.033l275.847-275.848c4.536-4.536,7.034-10.565,7.034-16.978
+                                                S509.502,87.794,504.969,83.262z" />
                                                     </g>
                                                 </svg>
 
-                                                <span>{{ __('messages.scoring') }}</span>
+                                                <span style="color:white">{{ __('messages.scoring') }}</span>
                                             </div>
                                         </th>
                                         <th class="th-lg" scope="col">
@@ -332,7 +330,7 @@
                                                         fill="white" />
                                                 </svg>
 
-                                                <span>{{ __('messages.forklifts') }} ID</span>
+                                                <span style="color:white">{{ __('messages.forklifts') }} ID</span>
                                             </div>
                                         </th>
                                         <th class="th-lg" scope="col">
@@ -340,8 +338,8 @@
                                                 <svg width="27" height="19" viewBox="0 0 27 19"
                                                     fill="none" xmlns="http://www.w3.org/2000/svg">
                                                     <mask id="mask0_107_128" style="mask-type:luminance"
-                                                        maskUnits="userSpaceOnUse" x="0" y="0"
-                                                        width="27" height="19">
+                                                        maskUnits="userSpaceOnUse" x="0" y="0" width="27"
+                                                        height="19">
                                                         <path d="M0 0H26.6164V18.9268H0V0Z" fill="white" />
                                                     </mask>
                                                     <g mask="url(#mask0_107_128)">
@@ -351,7 +349,7 @@
                                                     </g>
                                                 </svg>
 
-                                                <span>{{ __('messages.brand') }}</span>
+                                                <span style="color:white">{{ __('messages.brand') }}</span>
                                             </div>
                                         </th>
                                         <th class="th-lg" scope="col">
@@ -359,8 +357,8 @@
                                                 <svg width="42" height="28" viewBox="0 0 42 28"
                                                     fill="none" xmlns="http://www.w3.org/2000/svg">
                                                     <mask id="mask0_107_166" style="mask-type:luminance"
-                                                        maskUnits="userSpaceOnUse" x="17" y="0"
-                                                        width="25" height="23">
+                                                        maskUnits="userSpaceOnUse" x="17" y="0" width="25"
+                                                        height="23">
                                                         <path
                                                             d="M24.5732 0L41.186 7.51088L34.5394 22.212L17.9266 14.7011L24.5732 0Z"
                                                             fill="white" />
@@ -374,8 +372,8 @@
                                                         d="M4.36373 15.752C4.36523 14.5339 4.36767 13.3181 4.36993 12.1025C4.37405 10.116 4.378 8.12952 4.37875 6.13383C4.37912 5.94768 4.3688 5.78048 4.36054 5.64818C4.34234 5.34906 4.33146 5.17473 4.45887 4.98427C4.65178 4.69641 4.8946 4.69641 5.47839 4.69641H14.0768C14.2919 4.69641 14.2437 4.69659 14.2583 4.69659C14.6002 4.69265 14.7595 4.69115 14.9395 4.86529C15.0926 5.01354 15.1108 5.15465 15.1451 5.41925C15.1542 5.48943 15.1656 5.5765 15.1909 5.72399L17.3328 18.1455L16.5049 18.2866L14.3632 5.8653C14.3433 5.75045 14.327 5.62529 14.3142 5.52414C14.3137 5.52095 14.3137 5.51814 14.3137 5.51551C14.305 5.52621 14.2906 5.5339 14.2651 5.53409C14.1416 5.53521 14.1534 5.5369 14.0768 5.5369H5.47839C5.20949 5.5369 5.21324 5.36445 5.15525 5.45058C5.12429 5.49712 5.19091 5.47592 5.19841 5.59883C5.2063 5.73131 5.21662 5.8987 5.21662 6.13383C5.21549 8.12952 5.21174 10.116 5.2078 12.1025C5.20554 13.3181 5.20292 14.5339 5.20123 15.752H4.36373ZM14.3546 5.46635C14.3131 5.426 14.3292 5.45997 14.3232 5.49281C14.3457 5.47704 14.3968 5.50707 14.3546 5.46635Z"
                                                         fill="white" />
                                                     <mask id="mask1_107_166" style="mask-type:luminance"
-                                                        maskUnits="userSpaceOnUse" x="17" y="4"
-                                                        width="10" height="19">
+                                                        maskUnits="userSpaceOnUse" x="17" y="4" width="10"
+                                                        height="19">
                                                         <path
                                                             d="M17.9609 5.2572L24.2229 4.48149L26.3909 21.9826L20.1289 22.7583L17.9609 5.2572Z"
                                                             fill="white" />
@@ -389,8 +387,8 @@
                                                         d="M17.5698 22.9505V18.6364H9.01973V17.3947C9.01973 17.0591 8.88199 16.7535 8.66018 16.5318C8.438 16.31 8.13269 16.1721 7.79698 16.1721H2.06381C1.72791 16.1721 1.42222 16.31 1.20042 16.5318C0.97861 16.7535 0.840873 17.0591 0.840873 17.3947V24.3161C0.840873 24.6069 0.960408 24.8717 1.15256 25.0639C1.34472 25.256 1.60931 25.3752 1.90017 25.3752H2.48021V26.2157H1.90017C1.37719 26.2157 0.90186 26.0021 0.55808 25.6582C0.213549 25.314 0 24.8389 0 24.3161V17.3947C0 16.8268 0.232127 16.3112 0.605932 15.9372C0.979736 15.5635 1.49578 15.3314 2.06381 15.3314H7.79698C8.36482 15.3314 8.88049 15.5635 9.25467 15.9375C9.62847 16.3112 9.86098 16.827 9.86098 17.3947V17.7957H18.4106V22.9505H17.5698ZM6.04956 25.3752V26.2157H11.4313V25.3752H6.04956Z"
                                                         fill="white" />
                                                     <mask id="mask2_107_166" style="mask-type:luminance"
-                                                        maskUnits="userSpaceOnUse" x="10" y="19"
-                                                        width="9" height="9">
+                                                        maskUnits="userSpaceOnUse" x="10" y="19" width="9"
+                                                        height="9">
                                                         <path d="M10.5186 19.9391H18.5891V27.9997H10.5186V19.9391Z"
                                                             fill="white" />
                                                     </mask>
@@ -403,8 +401,8 @@
                                                         d="M14.5405 23.5469C14.4208 23.5469 14.3122 23.5957 14.2337 23.6741C14.1553 23.7524 14.1065 23.861 14.1065 23.9808C14.1065 24.1009 14.1553 24.2091 14.2337 24.2874C14.3122 24.3658 14.4208 24.4146 14.5405 24.4146C14.6603 24.4146 14.7689 24.3658 14.8474 24.2874C14.9258 24.2091 14.9744 24.1009 14.9744 23.9808C14.9744 23.861 14.9258 23.7524 14.8474 23.6741C14.7689 23.5957 14.6603 23.5469 14.5405 23.5469ZM13.6391 23.0797C13.8699 22.8492 14.1887 22.7064 14.5405 22.7064C14.8924 22.7064 15.2112 22.8492 15.4418 23.0797C15.6725 23.3103 15.8155 23.6291 15.8155 23.9808C15.8155 24.3326 15.6725 24.6513 15.4418 24.8819C15.2112 25.1125 14.8924 25.2553 14.5405 25.2553C14.1883 25.2553 13.8699 25.1125 13.6391 24.8819C13.4084 24.6513 13.2656 24.3326 13.2656 23.9808C13.2656 23.6291 13.4084 23.3103 13.6391 23.0797Z"
                                                         fill="white" />
                                                     <mask id="mask3_107_166" style="mask-type:luminance"
-                                                        maskUnits="userSpaceOnUse" x="2" y="23"
-                                                        width="5" height="5">
+                                                        maskUnits="userSpaceOnUse" x="2" y="23" width="5"
+                                                        height="5">
                                                         <path d="M2.0437 23.5901H6.48263V27.9997H2.0437V23.5901Z"
                                                             fill="white" />
                                                     </mask>
@@ -424,7 +422,7 @@
                                                         fill="white" />
                                                 </svg>
 
-                                                <span>{{ __('messages.model') }}</span>
+                                                <span style="color:white">{{ __('messages.model') }}</span>
                                             </div>
                                         </th>
                                         <th class="th-lg" scope="col">
@@ -432,8 +430,8 @@
                                                 <svg width="20" height="25" viewBox="0 0 20 25"
                                                     fill="none" xmlns="http://www.w3.org/2000/svg">
                                                     <mask id="mask0_107_155" style="mask-type:luminance"
-                                                        maskUnits="userSpaceOnUse" x="0" y="0"
-                                                        width="9" height="25">
+                                                        maskUnits="userSpaceOnUse" x="0" y="0" width="9"
+                                                        height="25">
                                                         <path d="M0 0H8.67744V25H0V0Z" fill="white" />
                                                     </mask>
                                                     <g mask="url(#mask0_107_155)">
@@ -442,8 +440,8 @@
                                                             fill="white" />
                                                     </g>
                                                     <mask id="mask1_107_155" style="mask-type:luminance"
-                                                        maskUnits="userSpaceOnUse" x="6" y="3"
-                                                        width="14" height="19">
+                                                        maskUnits="userSpaceOnUse" x="6" y="3" width="14"
+                                                        height="19">
                                                         <path d="M6.46338 3.52979H19.0012V21.4831H6.46338V3.52979Z"
                                                             fill="white" />
                                                     </mask>
@@ -455,7 +453,8 @@
                                                 </svg>
 
 
-                                                <span>{{ __('messages.preventive_maintenance') }} </span>
+                                                <span style="color:white">{{ __('messages.preventive_maintenance') }}
+                                                </span>
 
                                             </div>
                                         </th>
@@ -464,8 +463,8 @@
                                                 <svg width="20" height="25" viewBox="0 0 20 25"
                                                     fill="none" xmlns="http://www.w3.org/2000/svg">
                                                     <mask id="mask0_107_155" style="mask-type:luminance"
-                                                        maskUnits="userSpaceOnUse" x="0" y="0"
-                                                        width="9" height="25">
+                                                        maskUnits="userSpaceOnUse" x="0" y="0" width="9"
+                                                        height="25">
                                                         <path d="M0 0H8.67744V25H0V0Z" fill="white" />
                                                     </mask>
                                                     <g mask="url(#mask0_107_155)">
@@ -474,8 +473,8 @@
                                                             fill="white" />
                                                     </g>
                                                     <mask id="mask1_107_155" style="mask-type:luminance"
-                                                        maskUnits="userSpaceOnUse" x="6" y="3"
-                                                        width="14" height="19">
+                                                        maskUnits="userSpaceOnUse" x="6" y="3" width="14"
+                                                        height="19">
                                                         <path d="M6.46338 3.52979H19.0012V21.4831H6.46338V3.52979Z"
                                                             fill="white" />
                                                     </mask>
@@ -486,7 +485,8 @@
                                                     </g>
                                                 </svg>
 
-                                                <span>{{ __('messages.general_maintenance') }} </span>
+                                                <span style="color:white">{{ __('messages.general_maintenance') }}
+                                                </span>
                                             </div>
                                         </th>
                                         <th class="th-lg" scope="col">
@@ -494,8 +494,8 @@
                                                 <svg width="20" height="25" viewBox="0 0 20 25"
                                                     fill="none" xmlns="http://www.w3.org/2000/svg">
                                                     <mask id="mask0_107_155" style="mask-type:luminance"
-                                                        maskUnits="userSpaceOnUse" x="0" y="0"
-                                                        width="9" height="25">
+                                                        maskUnits="userSpaceOnUse" x="0" y="0" width="9"
+                                                        height="25">
                                                         <path d="M0 0H8.67744V25H0V0Z" fill="white" />
                                                     </mask>
                                                     <g mask="url(#mask0_107_155)">
@@ -504,8 +504,8 @@
                                                             fill="white" />
                                                     </g>
                                                     <mask id="mask1_107_155" style="mask-type:luminance"
-                                                        maskUnits="userSpaceOnUse" x="6" y="3"
-                                                        width="14" height="19">
+                                                        maskUnits="userSpaceOnUse" x="6" y="3" width="14"
+                                                        height="19">
                                                         <path d="M6.46338 3.52979H19.0012V21.4831H6.46338V3.52979Z"
                                                             fill="white" />
                                                     </mask>
@@ -516,7 +516,8 @@
                                                     </g>
                                                 </svg>
 
-                                                <span>{{ __('messages.total_corrective') }} </span>
+                                                <span style="color:white">{{ __('messages.total_corrective') }}
+                                                </span>
                                             </div>
                                         </th>
                                         <th class="th-lg" scope="col">
@@ -524,8 +525,8 @@
                                                 <svg width="17" height="27" viewBox="0 0 17 27"
                                                     fill="none" xmlns="http://www.w3.org/2000/svg">
                                                     <mask id="mask0_107_324" style="mask-type:luminance"
-                                                        maskUnits="userSpaceOnUse" x="0" y="0"
-                                                        width="17" height="27">
+                                                        maskUnits="userSpaceOnUse" x="0" y="0" width="17"
+                                                        height="27">
                                                         <path d="M0 0H16.9661V27H0V0Z" fill="white" />
                                                     </mask>
                                                     <g mask="url(#mask0_107_324)">
@@ -548,7 +549,7 @@
                                                 </svg>
 
 
-                                                <span>{!! __('messages.gas_certificate') !!}</span>
+                                                <span style="color:white">{!! __('messages.gas_certificate') !!}</span>
                                             </div>
                                         </th>
 
@@ -557,8 +558,8 @@
                                                 <svg width="17" height="27" viewBox="0 0 17 27"
                                                     fill="none" xmlns="http://www.w3.org/2000/svg">
                                                     <mask id="mask0_107_324" style="mask-type:luminance"
-                                                        maskUnits="userSpaceOnUse" x="0" y="0"
-                                                        width="17" height="27">
+                                                        maskUnits="userSpaceOnUse" x="0" y="0" width="17"
+                                                        height="27">
                                                         <path d="M0 0H16.9661V27H0V0Z" fill="white" />
                                                     </mask>
                                                     <g mask="url(#mask0_107_324)">
@@ -582,7 +583,7 @@
 
 
 
-                                                <span>{!! __('messages.ability_certificate') !!}</span>
+                                                <span style="color:white">{!! __('messages.ability_certificate') !!}</span>
                                             </div>
                                         </th>
 
@@ -630,18 +631,18 @@
                                         <tr class="forklifts" data="{{ json_encode($value) }}"
                                             score={{ $score }} style="cursor:pointer">
                                             {{-- @php
-                                                $latest_preventive = 0;
-                                                if ($value->forklift->latest_preventive != null && isset($value->forklift->latest_preventive[0]) && $value->forklift->latest_preventive[0]->completed_at != null && isset($value->forklift->latest_preventive[0]) && $value->forklift->latest_preventive[0]->maintenance_at < date('Y-m-d', strtotime('now'))) {
-                                                    $latest_preventive = 1;
-                                                }
-                                            @endphp
+                                            $latest_preventive = 0;
+                                            if ($value->forklift->latest_preventive != null && isset($value->forklift->latest_preventive[0]) && $value->forklift->latest_preventive[0]->completed_at != null && isset($value->forklift->latest_preventive[0]) && $value->forklift->latest_preventive[0]->maintenance_at < date('Y-m-d', strtotime('now'))) {
+                                                $latest_preventive = 1;
+                                            }
+                                        @endphp
 
-                                            @php
-                                                $latest_corrective = 0;
-                                                if ($value->forklift->latest_corrective != null && isset($value->forklift->latest_corrective[0]) && $value->forklift->latest_corrective[0]->completed_at != null && isset($value->forklift->latest_corrective[0]) && $value->forklift->latest_corrective[0]->maintenance_at < date('Y-m-d', strtotime('now'))) {
-                                                    $latest_corrective = 1;
-                                                }
-                                            @endphp --}}
+                                        @php
+                                            $latest_corrective = 0;
+                                            if ($value->forklift->latest_corrective != null && isset($value->forklift->latest_corrective[0]) && $value->forklift->latest_corrective[0]->completed_at != null && isset($value->forklift->latest_corrective[0]) && $value->forklift->latest_corrective[0]->maintenance_at < date('Y-m-d', strtotime('now'))) {
+                                                $latest_corrective = 1;
+                                            }
+                                        @endphp --}}
                                             <td>
                                                 @if ($score == 0)
                                                     <div
@@ -672,7 +673,7 @@
                                                 data="{{ $general }}">
                                                 {{ $general }}
                                             </td>
-                                            <td>{{ $value->forklift->expired_corrective_count}}</td>
+                                            <td>{{ $value->forklift->expired_corrective_count }}</td>
                                             <td>
                                                 @php
                                                     echo $gas;
@@ -724,6 +725,52 @@
 
 
     <script>
+        $(document).ready(function() {
+
+            $("#forklift_table").DataTable({
+                "paging": false,
+                language: {
+                    "sInfo": "@lang('messages.showing_entries', ['from' => '_START_', 'to' => '_END_', 'total' => '_TOTAL_'])"
+                },
+                dom: 'Bfrtip',
+                buttons: [{
+                        extend: 'pdfHtml5',
+                        text: '{{ __('messages.export') }} ',
+                        title: $('h3').text(),
+                        orientation: 'landscape',
+                        pageSize: 'LEGAL',
+                        exportOptions: {
+                            columns: ':visible:not(:first-child)'
+                        },
+
+                    }, {
+                        extend: 'print',
+                        text: '{{ __('messages.print_pdf') }}',
+                        title: $('h3').text(),
+                        exportOptions: {
+                            columns: ':visible:not(:first-child)',
+                        },
+                    }, {
+                        extend: 'excel',
+                        text: '{{ __('messages.Excel') }}',
+                        title: $('h3').text(),
+                        exportOptions: {
+                            columns: ':visible:not(:first-child)'
+                        }
+                    },
+                    {
+                        extend: 'copy',
+                        text: '{{ __('messages.Copy') }}',
+                        title: $('h3').text(),
+                        exportOptions: {
+                            columns: ':visible:not(:first-child)'
+                        }
+                    }
+
+                ],
+            });
+        });
+
         var leaflet = L.map('map', {
             center: [45.521743896993634, -74.18518066406251],
             zoom: 9,

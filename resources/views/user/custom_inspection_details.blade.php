@@ -164,7 +164,7 @@
 
                                     <div class="text-inverse-danger font-weight-bolder font-size-h5 mb-2 mt-5">
                                         Operator Name</div>
-                                    <div class="font-weight-bold text-inverse-danger font-size-sm">
+                                    <div class="font-weight-bold text-inverse-danger font-size-sm" id="operator">
                                         {{ $detail['operator']->name }}
                                     </div>
                                 </div>
@@ -182,7 +182,7 @@
 
                                     <div class="text-inverse-danger font-weight-bolder font-size-h5 mb-2 mt-5">
                                         Forklift Reg#</div>
-                                    <div class="font-weight-bold text-inverse-danger font-size-sm">
+                                    <div class="font-weight-bold text-inverse-danger font-size-sm" id="forklift">
                                         {{ $detail['forklift']->reg_no ?? '' }}
                                     </div>
                                 </div>
@@ -200,7 +200,7 @@
                     </div>
 
                     <!--begin: Datatable-->
-                    <table class="table table-separate table-head-custom table-checkable">
+                    <table id="inspections_datatable" class="table table-separate table-head-custom table-checkable">
                         <thead>
                             <tr>
                                 <th>
@@ -263,4 +263,53 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.js"></script>
 <script>
     $("#users_main_menu").addClass("menu-item-active");
+
+    $(document).ready(function() {
+        var table = $('#inspections_datatable').DataTable({
+            "autoWidth": false,
+
+            "lengthMenu": [
+                [10, 25, 50, -1],
+                [10, 25, 50, "All"]
+            ],
+            language: {
+                "sInfo": "@lang('messages.showing_entries', ['from' => '_START_', 'to' => '_END_', 'total' => '_TOTAL_'])"
+            },
+            dom: 'Bfrtip',
+            buttons: [{
+                    extend: 'pdfHtml5',
+                    text: '{{ __('messages.export') }} ',
+                    title: $('h3').text(),
+                    orientation: 'landscape',
+                    pageSize: 'LEGAL',
+                    customize: function(doc) {
+                        doc.content[1].table.widths = Array(doc.content[1].table.body[0]
+                            .length + 1).join('*').split('');
+                        doc.defaultStyle.alignment = 'center';
+                        doc.styles.tableHeader.alignment = 'center';
+
+                    },
+
+                }, {
+                    extend: 'print',
+                    text: '{{ __('messages.print_pdf') }}',
+                    title: $('h3').text() + " - {{ __('messages.operator') }}: " + $("#operator")
+                        .html() + "- {{ __('messages.forklifts') }}: " + $("#forklift").html(),
+                }, {
+                    extend: 'excel',
+                    text: '{{ __('messages.Excel') }}',
+                    title: $('h3').text() + " - {{ __('messages.operator') }}: " + $("#operator")
+                        .html() + "- {{ __('messages.forklifts') }}: " + $("#forklift").html(),
+                },
+                {
+                    extend: 'copy',
+                    text: '{{ __('messages.Copy') }}',
+                    title: $('h3').text() + " - {{ __('messages.operator') }}: " + $("#operator")
+                        .html() + "- {{ __('messages.forklifts') }}: " + $("#forklift").html(),
+                }
+
+            ],
+        });
+
+    });
 </script>

@@ -512,6 +512,8 @@ return [
    "geofenceExit" => "Geofence Exit",
    "driverChanged" => "Driver Changed",
 
+   "date_range_report_export" => "Please enter the range (e.g., 31-12-2020 15:00 to 31-12-2020 18:00 ) Press cancel if you want complete report",
+
    
 ];
 ?>

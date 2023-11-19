@@ -133,14 +133,14 @@ class ReportsController extends Controller
                         $response[$key]->braking  = $val['hardBreaking'];
                         $response[$key]->impacts  = $val['impacts'];
                         $response[$key]->accelerations  = $val['harshAcceleration'];
-                        $response[$key]->speed  = $val['OverSpeed'];
+                        $response[$key]->overspeed  = $val['OverSpeed'];
                         $response[$key]->idle  = $val['idle'];
                     }
                 } else {
                     $response[$key]->braking  = 0;
                     $response[$key]->impacts  = 0;
                     $response[$key]->accelerations  = 0;
-                    $response[$key]->speed  = 0;
+                    $response[$key]->overspeed  = 0;
                     $response[$key]->idle  = 0;
                 }
             }
@@ -158,7 +158,7 @@ class ReportsController extends Controller
         $to_date = date('Y-m-d', strtotime($request->to));
         $from = $from_date . 'T04:00:00Z';
         $to = $to_date . 'T23:59:59Z';
-        $data =  $this->TcDeviceService->all_alarms("deviceId=" . $request->deviceId, $from, $to);
+        $data =  $this->TcDeviceService->all_alarms($request->deviceId, $from, $to);
         return $data;
     }
     public function getDevicePathIgnition(Request $request)
@@ -171,7 +171,6 @@ class ReportsController extends Controller
         $from =  $this->TcDeviceService->getIgnitionTime("deviceId=" . $request->device, $from, $to);
         // dd($from);
         $data =  $this->TcDeviceService->playback("deviceId=" . $request->device, $from, $to);
-
         return $data;
     }
     public function getDevicePath(Request $request)
@@ -470,7 +469,7 @@ class ReportsController extends Controller
                         if ($utilization > 8 ) {
                             $response[$key]->utilization = $utilization * 100 / 16;
                         } else {
-                            $response[$key]->utilization = $utilization * 100 / $utilization * 100 / 8;
+                            $response[$key]->utilization = $utilization * 100 / 8;
                         }
 
                         foreach ($movingTime as $moving) {

@@ -235,7 +235,6 @@
 <!--end::Content-->
 @include('user.include.footer')
 
-<script src="{{ asset('/assets/plugins/custom/datatables/datatables.bundle.js?v=7.0.5') }}"></script>
 {{-- <script src="{{ asset('/assets/js/pages/crud/datatables/basic/paginations.js?v=7.0.5') }}"></script> --}}
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.8.0/dist/leaflet.css"
     integrity="sha512-hoalWLoI8r4UszCkZ5kL8vayOGVae1oxXe/2A4AO6J9+580uKHDO3JdHb7NzwwzK5xr/Fs0W40kiNHxM9vyTtQ=="
@@ -256,7 +255,60 @@ $("#users_main_menu").addClass("menu-item-active");
 
 
     $(document).ready(function() {
-        var table = $('#inspections_datatable').DataTable();
+        var table = $('#inspections_datatable').DataTable({
+             "autoWidth": false,
+
+            "lengthMenu": [
+                [10, 25, 50, -1],
+                [10, 25, 50, "All"]
+            ],
+            language: {
+                "sInfo": "@lang('messages.showing_entries', ['from' => '_START_', 'to' => '_END_', 'total' => '_TOTAL_'])"
+            },
+            dom: 'Bfrtip',
+            buttons: [{
+                    extend: 'pdfHtml5',
+                    text: '{{ __('messages.export') }} ',
+                    title: $('h3').text(),
+                    orientation: 'landscape',
+                    pageSize: 'LEGAL',
+                    exportOptions: {
+                        columns: ':visible:not(:last-child):not(:first-child)'
+                    },
+                    customize: function(doc) {
+                        doc.content[1].table.widths = Array(doc.content[1].table.body[0]
+                            .length + 1).join('*').split('');
+                        doc.defaultStyle.alignment = 'center';
+                        doc.styles.tableHeader.alignment = 'center';
+
+                    },
+
+                }, {
+                    extend: 'print',
+                    text: '{{ __('messages.print_pdf') }}',
+                    title: $('h3').text(),
+                    exportOptions: {
+                        columns: ':visible:not(:last-child):not(:first-child)',
+                    },
+                }, {
+                    extend: 'excel',
+                    text: '{{ __('messages.Excel') }}',
+                    title: $('h3').text(),
+                    exportOptions: {
+                        columns: ':visible:not(:last-child):not(:first-child)'
+                    }
+                },
+                {
+                    extend: 'copy',
+                    text: '{{ __('messages.Copy') }}',
+                    title: $('h3').text(),
+                    exportOptions: {
+                        columns: ':visible:not(:last-child):not(:first-child)'
+                    }
+                }
+
+            ],
+        });
 
     });
 </script>

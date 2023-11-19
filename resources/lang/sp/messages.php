@@ -274,7 +274,7 @@ return [
     'accumulated_hours' => 'Horas Acumuladas',
 
 
-    'accumulated_hours_preventive' => 'Hrs Acumuladas Mant. Preventivo>',
+    'accumulated_hours_preventive' => 'Hrs Acumuladas Mant. Preventivo',
     'accumulated_hours_general' => 'Hrs Acumuladas Mant. General>',
 
     'march' => 'Marcha',
@@ -511,6 +511,8 @@ return [
     "geofenceExit" => "Salida de geocerca",
     "geofenceEnter" => "Geocerca Entrar",
     "driverChanged" => "Conductor cambiado",
+    
+    "date_range_report_export" => "Por favor ingrese el rango (A.G., 31-12-2020 15:00 al 31-12-2020 18:00) Presione Cancelar si desea el informe completo",
 
 
 

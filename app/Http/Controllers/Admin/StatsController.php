@@ -26,6 +26,24 @@ class StatsController extends Controller
         $this->TcDeviceService = $TcDeviceService;
     }
 
+    function convertStringToPattern($input)
+    {
+        // Check if the input string has an even length
+        if (strlen($input) % 2 !== 0) {
+            return "Input string must have an even number of characters.";
+        }
+
+        // Split the input string into an array of characters
+        $characters = str_split($input, 2);
+
+        // Reverse the order of the array
+        $reversed = array_reverse($characters);
+
+        // Join the reversed characters to form the output string
+        $output = implode('', $reversed);
+
+        return $output;
+    }
 
     public function checklists()
     {
@@ -175,7 +193,33 @@ class StatsController extends Controller
         return $status;
     }
 
+    public function idleHours($from, $to)
+    {
+        $forklifts = Forklift::with('device')->get();
+        // $status['no_data'] = 0;
+        // $status['maintenance'] = 0;
+        // $status['transit'] = 0;
+        $device_ids = [];
+        foreach ($forklifts as $value) {
+            if ($value->device != null) {
+                array_push($device_ids, $value->device->tc_device_id);
+            }
+        }
 
+        $idlePercent = 0;
+        $data = $this->TcDeviceService->idleTime($device_ids, $from, $to);
+
+        $date1 = new DateTime($from);
+        $date2 = new DateTime($to);
+        $interval = $date1->diff($date2);
+        $daysDifference = $interval->days;
+        $daysDifference = $daysDifference != 0 ? $daysDifference : 1;
+        $idlePercent = ($data / 3600) / ($daysDifference * 8);
+        $idlePercent *= 100;
+                // dd($data / 3600);
+        return number_format($idlePercent,0);
+    }
+  
     public function ignition(Request $request)
     {
         $forklift = Forklift::where('status', '!=', "Maintenance")->with('device')->get();
@@ -220,7 +264,64 @@ class StatsController extends Controller
 
         $from = $from . ' 04:00:00';
         $to = $to . ' 23:59:59';
-        return $this->TcDeviceService->eventsLocations($devices, $from, $to);
+        $events =  $this->TcDeviceService->eventsLocations($devices, $from, $to);
+
+        $operators = User::where('type', 'Forklift Operator')->get();
+        foreach ($forklifts as $forklift) {
+            if ($forklift->device != null) {
+                foreach ($events['idle'] as &$idle) {
+                    if ($forklift->device->tc_device_id == $idle->deviceid) {
+                        $idle->forklift = $forklift;
+                    }
+                    foreach ($operators as $operator) {
+                        $iButton = $this->convertStringToPattern($idle->p_attributes->driverUniqueId);
+                        // dd($iButton);
+                        if ($iButton == $operator->ibutton_key) {
+                            $idle->operator = $operator;
+                        }
+                    }
+                }
+
+                foreach ($events['hardBreaking'] as &$hardBreaking) {
+                    if ($forklift->device->tc_device_id == $hardBreaking->deviceid) {
+                        $hardBreaking->forklift = $forklift;
+                    }
+                    foreach ($operators as $operator) {
+                        $iButton = $this->convertStringToPattern($hardBreaking->p_attributes->driverUniqueId);
+                        if ($iButton == $operator->ibutton_key) {
+                            $hardBreaking->operator = $operator;
+                        }
+                    }
+                }
+
+                foreach ($events['harshAcceleration'] as &$harshAcceleration) {
+                    if ($forklift->device->tc_device_id == $harshAcceleration->deviceid) {
+                        $harshAcceleration->forklift = $forklift;
+                    }
+                    foreach ($operators as $operator) {
+                        $iButton = $this->convertStringToPattern($harshAcceleration->p_attributes->driverUniqueId);
+                        if ($iButton == $operator->ibutton_key) {
+                            $harshAcceleration->operator = $operator;
+                        }
+                    }
+                }
+
+                foreach ($events['overspeed'] as &$overspeed) {
+                    if ($forklift->device->tc_device_id == $overspeed->deviceid) {
+                        $overspeed->forklift = $forklift;
+                    }
+                    foreach ($operators as $operator) {
+                        $iButton = $this->convertStringToPattern($overspeed->p_attributes->driverUniqueId);
+                        if ($iButton == $operator->ibutton_key) {
+                            $overspeed->operator = $operator;
+                        }
+                    }
+                }
+            }
+        }
+
+        // dd($events);
+        return $events;
     }
 
 
@@ -595,7 +696,7 @@ class StatsController extends Controller
     public function operator_scoring(Request $request)
     {
 
-        $operator  = User::where('type', "Forklift Operator")->with('company', 'forklift.device')->get();
+        $operator  = User::where('type', "Forklift Operator")->with('company', 'forklift', 'forklift.device')->get();
         // dd($operator);
         $device_ids = '';
         $response = [];
