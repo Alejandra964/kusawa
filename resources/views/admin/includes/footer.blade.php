@@ -44,6 +44,8 @@
 		<script src="{{ asset('/assets/plugins/custom/prismjs/prismjs.bundle.js?v=7.0.5') }}"></script>
 		<script src="{{ asset('/assets/js/scripts.bundle.js?v=7.0.5') }}"></script>
 		<!--end::Global Theme Bundle-->
+		<script src="{{ asset('/assets/plugins/custom/datatables/datatables.bundle.js?v=7.0.5') }}"></script>
+
 		<!--begin::Page Vendors(used by this page)-->
 		<script src="{{ asset('/assets/plugins/custom/fullcalendar/fullcalendar.bundle.js?v=7.0.5') }}"></script>
 		<!--end::Page Vendors-->

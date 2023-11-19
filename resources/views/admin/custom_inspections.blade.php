@@ -394,7 +394,20 @@ href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.16/css/bo
                         return "Submitted"
                     }
                 }
-
+            }, {
+                data: 'bad',
+                title: '{{ __('messages.observations') }}',
+                render: function(data, type, row) {
+                    let html = '-'
+                    if (row.submitted != 0)
+                        html =
+                        '<span class="text-success">{{ __('messages.observation') }}</span>'
+                    if (data.length > 0) {
+                        html =
+                            '<span class="text-danger">{{ __('messages.with_observation') }}</span>'
+                    }
+                    return html
+                }
             }, {
                 data: "id",
                 title: "{{ __('messages.operator') }}",

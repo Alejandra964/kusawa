@@ -290,7 +290,7 @@
                 </div> --}}
                     <div class="card-content">
                         <!-- table responsive -->
-                        <div class="table-responsive scroll-inner">
+                        <div class="table-responsive scroll-inner p-5">
                             <table id="forklift_table" class="table mb-0">
                                 <thead>
                                     <tr>
@@ -324,7 +324,7 @@
                                                     </g>
                                                 </svg>
 
-                                                <span>{{ __('messages.scoring') }}</span>
+                                                <span style="color:white">{{ __('messages.scoring') }}</span>
                                             </div>
                                         </th>
                                         <th class="th-lg" scope="col">
@@ -336,7 +336,7 @@
                                                         fill="white" />
                                                 </svg>
 
-                                                <span>{{ __('messages.forklifts') }} ID</span>
+                                                <span style="color:white">{{ __('messages.forklifts') }} ID</span>
                                             </div>
                                         </th>
                                         <th class="th-lg" scope="col">
@@ -355,7 +355,7 @@
                                                     </g>
                                                 </svg>
 
-                                                <span>{{ __('messages.brand') }}</span>
+                                                <span style="color:white">{{ __('messages.brand') }}</span>
                                             </div>
                                         </th>
                                         <th class="th-lg" scope="col">
@@ -428,7 +428,7 @@
                                                         fill="white" />
                                                 </svg>
 
-                                                <span>{{ __('messages.model') }}</span>
+                                                <span style="color:white">{{ __('messages.model') }}</span>
                                             </div>
                                         </th>
                                         <th class="th-lg" scope="col">
@@ -459,7 +459,7 @@
                                                 </svg>
 
 
-                                                <span>{{ __('messages.preventive_maintenance') }} </span>
+                                                <span style="color:white">{{ __('messages.preventive_maintenance') }} </span>
 
                                             </div>
                                         </th>
@@ -490,7 +490,7 @@
                                                     </g>
                                                 </svg>
 
-                                                <span>{{ __('messages.proper_maintenance') }} </span>
+                                                <span style="color:white">{{ __('messages.proper_maintenance') }} </span>
                                             </div>
                                         </th>
                                         <th class="th-lg" scope="col">
@@ -520,7 +520,7 @@
                                                     </g>
                                                 </svg>
 
-                                                <span>{{ __('messages.total_corrective') }} </span>
+                                                <span style="color:white">{{ __('messages.total_corrective') }} </span>
                                             </div>
                                         </th>
                                         <th class="th-lg" scope="col">
@@ -552,7 +552,7 @@
                                                 </svg>
 
 
-                                                <span>{!! __('messages.gas_certificate') !!}</span>
+                                                <span style="color:white">{!! __('messages.gas_certificate') !!}</span>
                                             </div>
                                         </th>
 
@@ -584,7 +584,7 @@
                                                         fill="white" />
                                                 </svg>
 
-                                                <span>{!! __('messages.ability_certificate') !!}</span>
+                                                <span style="color:white">{!! __('messages.ability_certificate') !!}</span>
                                             </div>
                                         </th>
                                     </tr>
@@ -709,6 +709,51 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 
 <script>
+       $(document).ready(function() {
+
+$("#forklift_table").DataTable({
+    "paging": false,
+    language: {
+        "sInfo": "@lang('messages.showing_entries', ['from' => '_START_', 'to' => '_END_', 'total' => '_TOTAL_'])"
+    },
+    dom: 'Bfrtip',
+    buttons: [{
+            extend: 'pdfHtml5',
+            text: '{{ __('messages.export') }} ',
+            title: $('h3').text(),
+            orientation: 'landscape',
+            pageSize: 'LEGAL',
+            exportOptions: {
+                columns: ':visible:not(:first-child)'
+            },
+
+        }, {
+            extend: 'print',
+            text: '{{ __('messages.print_pdf') }}',
+            title: $('h3').text(),
+            exportOptions: {
+                columns: ':visible:not(:first-child)',
+            },
+        }, {
+            extend: 'excel',
+            text: '{{ __('messages.Excel') }}',
+            title: $('h3').text(),
+            exportOptions: {
+                columns: ':visible:not(:first-child)'
+            }
+        },
+        {
+            extend: 'copy',
+            text: '{{ __('messages.Copy') }}',
+            title: $('h3').text(),
+            exportOptions: {
+                columns: ':visible:not(:first-child)'
+            }
+        }
+
+    ],
+});
+});
     var leaflet = L.map('map', {
         center: [45.521743896993634, -74.18518066406251],
         zoom: 9,

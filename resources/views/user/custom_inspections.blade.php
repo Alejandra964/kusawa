@@ -66,10 +66,10 @@
                 <div id="kt_header_menu" class="d-flex h-100 align-items-center">
                     <!--begin::Header Nav-->
                     <ul class="nav align-items-center">
-    
+
                         <li class="nav-item dropdown">
-                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#" role="button"
-                                aria-haspopup="true" aria-expanded="false">
+                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#"
+                                role="button" aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.users') }}
                             </a>
                             <span class="mx-2 text-muted"></span>
@@ -97,7 +97,7 @@
                                 {!! __('messages.warehouse') !!}
                             </a>
                             <span class="mx-2 text-muted"></span>
-                            
+
                         </li>
                         <li class="nav-item ">
                             <a class="nav-link  mx-2  rounded-0" href="{{ url('forklifts') }}" role="button"
@@ -113,11 +113,16 @@
                             <span class="mx-2 text-muted"></span>
                         </li>
                         <li class="nav-item dropdown">
-                            <a class="nav-link h-100 dropdown-toggle active bg-primary text-white" data-toggle="dropdown" href="#" role="button"
-                                aria-haspopup="true" aria-expanded="false">
+                            <a class="nav-link h-100 dropdown-toggle active bg-primary text-white"
+                                data-toggle="dropdown" href="#" role="button" aria-haspopup="true"
+                                aria-expanded="false">
                                 {{ __('messages.inspections') }}
                             </a>
-                            <span class="mx-2 text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>{{ __('messages.custom_inspections') }}</span>
+                            <span class="mx-2 text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="16"
+                                    height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M5 12h13M12 5l7 7-7 7" />
+                                </svg>{{ __('messages.custom_inspections') }}</span>
 
                             <div class="dropdown-menu">
                                 <a class="dropdown-item  " href="{{ url('/inspections') }}">
@@ -136,7 +141,7 @@
             </div>
             <!--end::Header Menu Wrapper-->
             <!--begin::Topbar-->
-            
+
             <!--end::Topbar-->
         </div>
         <!--end::Container-->
@@ -204,8 +209,8 @@
     </div>
     <!--end::Entry-->
 </div>
-<div class="modal fade" id="warehouseAddModal" tabindex="-1" role="dialog" aria-labelledby="warehouseAddModalLabel"
-    aria-hidden="true">
+<div class="modal fade" id="warehouseAddModal" tabindex="-1" role="dialog"
+    aria-labelledby="warehouseAddModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
@@ -235,7 +240,8 @@
                                 <h4> {{ __('messages.write') }} {{ __('messages.question') }} </h4>
                             </label>
                             <input class="form-control form-control" name="question[]" required
-                                placeholder="{{ __('messages.enter') }} {{ __('messages.question') }}" type="text">
+                                placeholder="{{ __('messages.enter') }} {{ __('messages.question') }}"
+                                type="text">
                         </div>
 
                         <a href="#" id="addmore"
@@ -267,7 +273,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.css">
 
 <link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.16/css/bootstrap-multiselect.css">
+    href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.16/css/bootstrap-multiselect.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.16/js/bootstrap-multiselect.min.js">
 </script>
 
@@ -286,7 +292,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.16/css/bo
             $("#req_input").append(
                 '<div class="required_inp"><label><h4>{{ __('messages.add_question') }}</h4></label><input class="form-control form-control" required placeholder=" {{ __('messages.enter') }} {{ __('messages.question') }}" name="question[]" type="text">' +
                 '<input type="button" class="inputRemove btn btn-primary" style="height:40px; width: fit-content;" value="{{ __('messages.remove') }}"/></div>'
-                );
+            );
         });
         $('body').on('click', '.inputRemove', function() {
             $(this).parent('div.required_inp').remove()
@@ -315,7 +321,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.16/css/bo
             serverSide: false,
             columnDefs: [{
                 orderable: false,
-                targets: [0,1,2,3,4]
+                targets: [0, 1, 2, 3, 4]
             }],
             ajax: {
                 url: "{{ url('custom/inspections') }}"
@@ -364,7 +370,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.16/css/bo
                     return formattedDate;
                 }
 
-            },{
+            }, {
                 data: 'operator_id',
                 title: '{{ __('messages.status') }}',
                 render: function(data, type, row) {
@@ -374,7 +380,20 @@ href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.16/css/bo
                         return "Submitted"
                     }
                 }
-
+            }, {
+                data: 'bad',
+                title: '{{ __('messages.observations') }}',
+                render: function(data, type, row) {
+                    let html = '-'
+                    if (row.submitted != 0)
+                        html =
+                        '<span class="text-success">{{ __('messages.observation') }}</span>'
+                    if (data.length > 0) {
+                        html =
+                            '<span class="text-danger">{{ __('messages.with_observation') }}</span>'
+                    }
+                    return html
+                }
             }, {
                 data: "id",
                 title: "{{ __('messages.operator') }}",

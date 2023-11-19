@@ -261,6 +261,16 @@
                     const formattedDate = `${day}/${month}/${year} ${hours}:${minutes}`;
                     return formattedDate;
                 }
+            }, {
+                data: 'bad',
+                title: '{{ __('messages.observations') }}',
+                render: function(data, type, row) {
+                    let html = '<span class="text-success">{{ __("messages.observation") }}</span>'
+                    if(data.length > 0){
+                        html = '<span class="text-danger">{{ __("messages.with_observation") }}</span>'
+                    }
+                    return html
+                }
 
             }, {
                 data: "id",

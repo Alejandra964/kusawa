@@ -36,8 +36,6 @@
     <link href="{{ asset('/assets/css/themes/layout/aside/light.css?v=7.0.5') }}" rel="stylesheet" type="text/css" />
     <!--end::Layout Themes-->
     <link rel="shortcut icon" href="{{ asset('/assets/media/logos/geoliftec-title-logo.png') }}" />
-
-
 </head>
 <div class="sec-header">
     <!--begin::Container-->
@@ -285,7 +283,7 @@
                 </div> --}}
                     <div class="card-content">
                         <!-- table responsive -->
-                        <div class="table-responsive scroll-inner">
+                        <div class="table-responsive scroll-inner p-5">
                             <table id="forklift_table" class="table mb-0">
                                 <thead>
                                     <tr>
@@ -298,7 +296,7 @@
                                                         fill="white" />
                                                 </svg>
 
-                                                <span>{{ __('messages.company') }}</span>
+                                                <span style="color:white">{{ __('messages.company') }}</span>
                                             </div>
                                         </th>
                                         <th class="th-lg" scope="col">
@@ -331,7 +329,7 @@
                                                     </g>
                                                 </svg>
 
-                                                <span>{{ __('messages.scoring') }}</span>
+                                                <span style="color:white">{{ __('messages.scoring') }}</span>
                                             </div>
                         </div>
                         </th>
@@ -344,7 +342,7 @@
                                         fill="white" />
                                 </svg>
 
-                                <span>{{ __('messages.name') }}</span>
+                                <span style="color:white">{{ __('messages.name') }}</span>
                             </div>
                         </th>
                         <th class="th-lg" scope="col">
@@ -356,7 +354,7 @@
                                         fill="white" />
                                 </svg>
 
-                                <span>{{ __('messages.operator') }}
+                                <span style="color:white">{{ __('messages.operator') }}
                                     {!! __('messages.id') !!}</span>
                             </div>
                         </th>
@@ -416,7 +414,7 @@
                                         fill="white" />
                                 </svg>
 
-                                <span>{{ __('messages.impacts') }}</span>
+                                <span  style="color:white">{{ __('messages.impacts') }}</span>
                             </div>
                         </th>
                         <th class="th-lg" scope="col">
@@ -493,7 +491,7 @@
                                         stroke-linejoin="round" />
                                 </svg>
 
-                                <span>{{ __('messages.idling') }}</span>
+                                <span style="color:white">{{ __('messages.idling') }}</span>
                             </div>
                         </th>
                         <th class="th-lg" scope="col">
@@ -552,7 +550,7 @@
                                         stroke="white" />
                                 </svg>
 
-                                <span>{{ __('messages.speeding') }}</span>
+                                <span style="color:white">{{ __('messages.speeding') }}</span>
                             </div>
                         </th>
                         <th class="th-lg" scope="col">
@@ -626,7 +624,7 @@
                                         fill="white" />
                                 </svg>
 
-                                <span>{{ __('messages.sudden_braking') }}</span>
+                                <span style="color:white">{{ __('messages.sudden_braking') }}</span>
                             </div>
                         </th>
                         <th width="20%" class="th-lg" scope="col">
@@ -638,7 +636,7 @@
                                         fill="white" />
                                 </svg>
 
-                                <span> {{ __('messages.daily_checklist') }} </span>
+                                <span style="color:white"> {{ __('messages.daily_checklist') }} </span>
                             </div>
                         </th>
                         <th width="20%" class="th-lg" scope="col">
@@ -656,7 +654,7 @@
                                     </g>
                                 </svg>
 
-                                <span> {{ __('messages.documentation_up_to_date') }} </span>
+                                <span style="color:white"> {{ __('messages.documentation_up_to_date') }} </span>
                             </div>
                         </th>
                         </tr>
@@ -719,6 +717,49 @@
     $(document).on('ready', function() {
 
 
+$("#forklift_table").DataTable({
+    "paging": false,
+    language: {
+        "sInfo": "@lang('messages.showing_entries', ['from' => '_START_', 'to' => '_END_', 'total' => '_TOTAL_'])"
+    },
+    dom: 'Bfrtip',
+    buttons: [{
+            extend: 'pdfHtml5',
+            text: '{{ __('messages.export') }} ',
+            title: $('h3').text(),
+            orientation: 'landscape',
+            pageSize: 'LEGAL',
+            exportOptions: {
+                columns: ':visible:not(:nth-child(2))'
+            },
+
+        }, {
+            extend: 'print',
+            text: '{{ __('messages.print_pdf') }}',
+            title: $('h3').text(),
+            exportOptions: {
+                columns: ':visible:not(:nth-child(2))',
+            },
+        }, {
+            extend: 'excel',
+            text: '{{ __('messages.Excel') }}',
+            title: $('h3').text(),
+            exportOptions: {
+                columns: ':visible:not(:nth-child(2))'
+            }
+        },
+        {
+            extend: 'copy',
+            text: '{{ __('messages.Copy') }}',
+            title: $('h3').text(),
+            exportOptions: {
+                columns: ':visible:not(:nth-child(2))'
+            }
+        }
+
+    ],
+});
+
 
         $("#reports_menu").addClass("menu-item-active");
 
@@ -761,9 +802,6 @@
             let url = "{{ asset('assets/media/svg/avatars/operator_svg.svg') }}"
             $("#operator_image").attr('src', url)
         }
-
-
     });
 </script>
-
 @include('admin.includes.footer')
