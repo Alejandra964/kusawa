@@ -986,9 +986,7 @@
                     values.push(data[1][property]);
                 }
 
-                console.log(labels);
-                console.log(values);
-
+        
                 // Get the canvas element
                 var ctx = document.getElementById('ignitionOffChart').getContext('2d');
 
@@ -1059,7 +1057,7 @@
             dataType: "json",
             success: function(data) {
 
-                $("#idle_count").val(data.time.toFixed(0) + " Hrs")
+                $("#idle_count").html((data.time).toFixed(0) + " Hrs")
 
             }
         })
