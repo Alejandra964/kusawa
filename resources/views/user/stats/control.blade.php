@@ -1074,12 +1074,12 @@
     function idle_operators() {
 
         $.ajax({
-            url: "{{ url('/stats/devices/idle') }}",
+            url: "{{ url('/devices/idle') }}",
             method: "GET",
             dataType: "json",
             success: function(data) {
 
-                $("#idle_count").val(data.time.toFixed(0) + " Hrs")
+                $("#idle_count").html(data.time.toFixed(0) + " Hrs")
 
             }
         })
