@@ -231,32 +231,38 @@ class StatsController extends Controller
         return $status;
     }
 
-    public function idleHours($from, $to)
+    public function idleEvents($from, $to)
     {
-        $forklifts = Forklift::where('company_id',Auth::user()->company_id)->with('device')->get();
-        // $status['no_data'] = 0;
-        // $status['maintenance'] = 0;
-        // $status['transit'] = 0;
+        $operator  = User::where('type', "Forklift Operator")->where('company_id',Auth::user()->company_id)->with('company')->get();
+        $forklift = Forklift::where('company_id', Auth::user()->company_id)->with('device')->get();
         $device_ids = [];
-        foreach ($forklifts as $value) {
-            if ($value->device != null) {
+        $response = [];
+        foreach ($forklift as $value) {
+            if (isset($value->device)) {
                 array_push($device_ids, $value->device->tc_device_id);
             }
         }
-
-        $idlePercent = 0;
-        $data = $this->TcDeviceService->idleTime($device_ids, $from, $to);
-
-        $date1 = new DateTime($from);
-        $date2 = new DateTime($to);
-        $interval = $date1->diff($date2);
-        $daysDifference = $interval->days;
-        $daysDifference = $daysDifference != 0 ? $daysDifference : 1;
-        $idlePercent = ($data / 3600) / ($daysDifference * 8);
-        $idlePercent *= 100;
-                // dd($data / 3600);
-        return number_format($idlePercent,0);
+        $from = $from . 'T04:00:00Z';
+        $to = $to . 'T23:59:59Z';
+        $data =  $this->TcDeviceService->operatorAlarms($device_ids, $from, $to);
+        $counter = 0;
+        foreach ($operator as $key => $value) {
+            $response[$key] = $value;
+            $response[$key]->idle  = 0;
+            foreach ($data as $d) {
+                foreach ($d['idle'] as $val) {
+                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
+                    if ($value->ibutton_key == $result) {
+                        $response[$key]->idle++;
+                        $counter++;
+                    }
+                }
+            }
+        }
+        // dd($response);
+        return $response;
     }
+
 
     public function ignition(Request $request)
     {

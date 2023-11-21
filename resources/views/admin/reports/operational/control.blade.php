@@ -1445,8 +1445,8 @@
                 </thead>
                 <tbody id="activities_table_body">
                     <tr>
-                        <td >{{ __('messages.no_data') }}</td>
-                        <td >{{ __('messages.no_data') }}</td>
+                        <td >-</td>
+                        <td >-</td>
                     </tr>
                 </tbody>
             </table>
@@ -1844,6 +1844,8 @@
                         type = "{{ __('messages.idle') }}"
                     } else if (alarms[i].attributes.alarm == "OverSpeed") {
                         type = "{{ __('messages.overspeed') }}" + ": " + (alarms[i].speed * 1.85).toFixed(1) + " kph"
+                    } else if (alarms[i].attributes.alarm == "crash detection") {
+                        type = "{{ __('messages.impact') }}"
                     } else {
                         type = alarms[i].attributes.alarm
                     }

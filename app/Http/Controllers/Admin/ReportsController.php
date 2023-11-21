@@ -155,9 +155,9 @@ class ReportsController extends Controller
     {
         // dd($request->all());
         $from_date = date('Y-m-d', strtotime($request->from));
-        $to_date = date('Y-m-d', strtotime($request->to));
+        $to_date = date('Y-m-d', strtotime($request->to . "+1 day"));
         $from = $from_date . 'T04:00:00Z';
-        $to = $to_date . 'T23:59:59Z';
+        $to = $to_date . 'T04:00:59Z';
         $data =  $this->TcDeviceService->all_alarms($request->deviceId, $from, $to);
         return $data;
     }
@@ -177,9 +177,9 @@ class ReportsController extends Controller
     {
         // dd($request->all());
         $from_date = date('Y-m-d', strtotime($request->from));
-        $to_date = date('Y-m-d', strtotime($request->to));
+        $to_date = date('Y-m-d', strtotime($request->to . "+1 day"));
         $from = $from_date . 'T00:00:00Z';
-        $to = $to_date . 'T23:59:59Z';
+        $to = $to_date . 'T04:00:59Z';
         $data =  $this->TcDeviceService->playback("deviceId=" . $request->device, $from, $to);
         // $response = 0;
         // dd($data);

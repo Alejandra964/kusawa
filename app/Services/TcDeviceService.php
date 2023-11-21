@@ -431,7 +431,7 @@ class TcDeviceService
                     array_push($harshAcceleration_operators, $event->p_attributes->driverUniqueId);
                 }
             }
-            if ($event->type == 'alarm' && $event->attributes->alarm == "Impacto") {
+            if ($event->type == 'alarm' && $event->attributes->alarm == "crash detection") {
                 $data['impacts'][] = $event;
                 if (!in_array($event->p_attributes->driverUniqueId, $impacts_operators)) {
                     $data['impacts_operators']++;
@@ -453,11 +453,12 @@ class TcDeviceService
     {
         $sessionId = session('cookie');
         $events = [];
-        $data = $device_ids . '&from=' . $from . '&to=' . $to;
+        $data = $device_ids . '&from=' . $from . '&to=' . $to . "&type=alarm";
+        // dd($data);
         $events = static::curl('/api/reports/events?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
         $events = json_decode($events->response);
         $device_array = [];
-        // dd($events);
+        // print_r($events);die();
         // $data['harshAcceleration'] = 0;
         $i = 0;
         $data = [];
@@ -481,7 +482,7 @@ class TcDeviceService
             if ($event->type == 'alarm' && $event->attributes->alarm == "hardAcceleration") {
                 $data[$i]['harshAcceleration']++;
             }
-            if ($event->type == 'alarm' && $event->attributes->alarm == "Impacto") {
+            if ($event->type == 'alarm' && $event->attributes->alarm == "crash detection") {
                 $data[$i]['impacts']++;
             }
             if ($event->type == 'alarm' && $event->attributes->alarm == "Transmission") {
@@ -552,7 +553,7 @@ class TcDeviceService
             if ($event->type == 'alarm' && json_decode($event->attributes)->alarm == "hardAcceleration") {
                 $data[$i]['harshAcceleration'][] = $event;
             }
-            if ($event->type == 'alarm' && json_decode($event->attributes)->alarm == "Impacto") {
+            if ($event->type == 'alarm' && json_decode($event->attributes)->alarm == "crash detection") {
                 $data[$i]['impacts'][] = $event;
             }
             if ($event->type == 'alarm' && json_decode($event->attributes)->alarm == "Transmission") {
@@ -637,7 +638,7 @@ class TcDeviceService
             if ($event->type == 'alarm' && $event->attributes->alarm == "Idle") {
                 $data[$i]['impacts']++;
             }
-            if ($event->type == 'alarm' && $event->attributes->alarm == 'alarm' && $event->attributes->alarm == "Impacto") {
+            if ($event->type == 'alarm' && $event->attributes->alarm == 'alarm' && $event->attributes->alarm == "crash detection") {
                 $data[$i]['impacts']++;
             }
             if ($event->type == 'alarm' && $event->attributes->alarm == 'alarm' && $event->attributes->alarm == "Oil") {
@@ -702,7 +703,7 @@ class TcDeviceService
             if ($event->type == 'hardAcceleration') {
                 $data['acceleration'][] = $event;
             }
-            if ($event->type == 'alarm' && $event->attributes->alarm == "Impacto") {
+            if ($event->type == 'alarm' && $event->attributes->alarm == "crash detection") {
                 $data['impacts'][] = $event;
             }
         }

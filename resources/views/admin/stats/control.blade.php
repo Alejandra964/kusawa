@@ -175,18 +175,18 @@
                             <div class=" row">
 
                                 <div class="mb-2 col-md-12 h-50">
-                                    <h4>{{ __('messages.hours_at_idle') }}</h4>
+                                    <h4>{{ __('messages.working_hours') }}</h4>
                                     <h2 class="p-5 text-primary"
                                         style="color: #6b869b;font-size: 40px;font-weight: 700;" id="idle_count">
-                                        0%
+                                        0 Hrs
                                     </h2>
                                 </div>
                                 <div class="mb-2 col-md-12">
                                     <h4>{{ __('messages.idling_operators') }}</h4>
-                                    {{-- <h2 class="p-5 " style="    color: orange;" id="idle_operators"> No Operator</h2> --}}
                                     <div class="mb-2 col-md-12">
-                                        {{-- <p style="font-weight:bold"> Off</p> --}}
-                                        <canvas id="operatorsIdling" height="180" width="210"></canvas>
+                                        <table class="table">
+                                            <tbody id="operatorsIdling"></tbody>
+                                        </table>
 
                                     </div>
                                 </div>
@@ -1054,71 +1054,52 @@
     function idle_operators() {
 
         $.ajax({
-            url: "{{ url('admin/stats/operator/idling') }}" + "/" + $("#from").val() + "/" + $("#to").val(),
+            url: "{{ url('admin/devices/idle') }}",
             method: "GET",
             dataType: "json",
             success: function(data) {
 
-                $("#idle_count").val(data + "%")
+                $("#idle_count").val(data.time.toFixed(0) + " Hrs")
 
             }
         })
 
-        // Get the canvas element
-        var ctx = document.getElementById('operatorsIdling').getContext('2d');
 
+        $.ajax({
+            url: "{{ url('admin/stats/operator/idling') }}"  + "/" + $("#from").val() + "/" + $("#to").val(),
+            method: "GET",
+            dataType: "json",
+            success: function(data) {
+
+                var html = ''
+                var response = []
+                if(data.length > 0){
+                    data.forEach( element => {
+                        response.push([element.name,element.idle])
+                    });
+                    response.sort((a, b) => b[1] - a[1]);
+    
+    
+                    response.forEach((element, index ) => {
+                        if(index < 5){
+                            html += '<tr>'  
+                            html += '<th>' + element[0] + '</th>'
+                            html += '<td>' + element[1] + '</td>'
+                            html += '</tr>'  
+                        }                        
+                    });
+                }else{
+                    html = '<tr><td>No Operators</td></tr>'
+                }
+                $("#operatorsIdling").html(html)
+
+            }
+        })
+
+        
     }
     
-    // Create the chart
-    var myChart = new Chart(ctx, {
-        type: 'bar',
-        data: {
-            labels: [],
-            datasets: [{
-                data: [],
-                label: "{{ __('messages.idling_operators') }}",
-                backgroundColor: '#D70504',
-            }]
-        },
-        options: {
-            indexAxis: 'y',
-            responsive: false,
-            plugins: {
-                tooltip: {
-                    callbacks: {
-                        label: function(context) {
-                            return context.label + ": " + context.parsed.x;
-                        }
-                    }
-                }
-            },
-            scales: {
-                y: {
-                    beginAtZero: true,
-                    grid: {
-                        display: false
-                    },
-                    title: {
-                        display: true,
-                        text: "{{ __('messages.operators') }}"
-                    },
-                },
-                x: {
-                    grid: {
-                        display: false
-                    },
-                    title: {
-                        display: true,
-                        text: "{{ __('messages.hours_at_idle') }}"
-                    },
-                    ticks: {
-                        precision: 0
-                    }
-                }
-            },
-        }
-    });
-
+    
     getAlarms();
     // setInterval(getAlarms, 5000);
 
