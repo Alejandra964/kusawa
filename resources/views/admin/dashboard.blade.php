@@ -1350,10 +1350,10 @@
                 method: "GET",
                 dataType: "json",
                 success: function(data) {
-                    const timeParts = data.time.toString().split(".");
-                    var hours = parseInt(timeParts[0]);
-                    var minutes = parseInt(timeParts[1] * 60) ;
-                    const idleTimeHtml = '<span class="hours-font">' + hours +
+                    // const timeParts = data.time.toString().split(".");
+                    // var hours = parseFloat(timeParts[0]);
+                    // var minutes = parseInt(timeParts[1] * 60) ;
+                    const idleTimeHtml = '<span class="hours-font">' + data.time.toFixed(1) +
                         '</span><span class="min-font"> hrs</span>'
                     $("#idle_time").html(idleTimeHtml)
                 }

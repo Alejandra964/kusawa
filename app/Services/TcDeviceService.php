@@ -98,6 +98,7 @@ class TcDeviceService
         $sessionId = session('cookie');
         $data =  self::curl('/api/positions', 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
         $data = json_decode($data->response);
+        // dd("HI");
         // dd($data);
         foreach ($data as $key => $value) {
             // print_r($data[$key]->serverTime);
@@ -458,6 +459,7 @@ class TcDeviceService
         $events = static::curl('/api/reports/events?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
         $events = json_decode($events->response);
         $device_array = [];
+        // dd($events);
         // print_r($events);die();
         // $data['harshAcceleration'] = 0;
         $i = 0;
@@ -811,8 +813,8 @@ class TcDeviceService
         $sessionId = Session('cookie');
         // dd($data);
         $summary = static::curl('/api/reports/summary?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
-        $summary = json_decode($summary->response);
-        // dd($summary);
+        // $summary = json_decode($summary->response);
+        dd($summary);
         return $summary;
     }
     public function movingTime($devices, $from, $to)

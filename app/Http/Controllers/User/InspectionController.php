@@ -169,7 +169,7 @@ class InspectionController extends Controller
         $ids = [];
         if(count($request->questions) > 0)
         foreach($request->questions as $value){
-            if($value['id'] != null){
+            if(isset($value['id']) && $value['id'] != null){
                 $question = InspectionQuestion::find($value['id']);
             }else{
                 $question = new InspectionQuestion();

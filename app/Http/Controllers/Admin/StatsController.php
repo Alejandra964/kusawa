@@ -206,7 +206,7 @@ class StatsController extends Controller
         }
         $from = $from . 'T04:00:00Z';
         $to = $to . 'T23:59:59Z';
-        $data =  $this->TcDeviceService->operatorAlarms($device_ids, $from, $to);
+        $data =  $this->TcDeviceService->operatorAlarms($device_ids, $from, date('Y-m-d',strtotime($to . " +1 day")) . "T04:00:00Z" );
         $counter = 0;
         foreach ($operator as $key => $value) {
             $response[$key] = $value;
@@ -269,7 +269,7 @@ class StatsController extends Controller
 
         $from = $from . ' 04:00:00';
         $to = $to . ' 23:59:59';
-        $events =  $this->TcDeviceService->eventsLocations($devices, $from, $to);
+        $events =  $this->TcDeviceService->eventsLocations($devices, $from, date('Y-m-d',strtotime($to . " +1 day")) . " 04:00:00" );
 
         $operators = User::where('type', 'Forklift Operator')->get();
         foreach ($forklifts as $forklift) {
@@ -319,6 +319,17 @@ class StatsController extends Controller
                         $iButton = $this->convertStringToPattern($overspeed->p_attributes->driverUniqueId);
                         if ($iButton == $operator->ibutton_key) {
                             $overspeed->operator = $operator;
+                        }
+                    }
+                }
+                foreach ($events['impacts'] as &$impact) {
+                    if ($forklift->device->tc_device_id == $impact->deviceid) {
+                        $impact->forklift = $forklift;
+                    }
+                    foreach ($operators as $operator) {
+                        $iButton = $this->convertStringToPattern($impact->p_attributes->driverUniqueId);
+                        if ($iButton == $operator->ibutton_key) {
+                            $impact->operator = $operator;
                         }
                     }
                 }
@@ -442,7 +453,7 @@ class StatsController extends Controller
             }
         }
 
-        $data = $this->TcDeviceService->maintenanceAlarmsCount(substr($device_ids, 0, -1), $from, $to);
+        $data = $this->TcDeviceService->maintenanceAlarmsCount(substr($device_ids, 0, -1), $from, date('Y-m-d',strtotime($to . " +1 day")) . "T04:00:00Z");
         // dd($data);
         $response['temperature'] = 0;
         $response['oil'] = 0;
@@ -504,7 +515,7 @@ class StatsController extends Controller
         $to = $to . 'T23:59:59Z';
 
         // dd($device_ids);
-        $summary  = $this->TcDeviceService->summary(substr($device_ids, 0, -1), $from, $to);
+        $summary  = $this->TcDeviceService->summary(substr($device_ids, 0, -1), $from, date('Y-m-d',strtotime($to . " +1 day")) . "T04:00:00Z" );
         // dd($summary);
         $time = 0;
 
@@ -548,7 +559,7 @@ class StatsController extends Controller
             $from = $current_date . 'T04:00:00Z';
             $to = $current_date . 'T23:59:59Z';
         }
-        $summary = $this->TcDeviceService->summary($device_ids, $from, $to);
+        $summary = $this->TcDeviceService->summary($device_ids, $from, date('Y-m-d',strtotime($to . " +1 day")) . "T04:00:00Z" );
         $idle = $this->TcDeviceService->idleTime($device_array, $from, $to);
 
         $percent_utilization = 0;
@@ -627,14 +638,14 @@ class StatsController extends Controller
     public function impacts($from, $to)
     {
 
-        $from = $from . 'T04:00:00Z';
-        $to = $to . 'T23:59:59Z';
+        $from = $from . ' 04:00:00';
+        $to = $to . ' 23:59:59';
 
         $results =  DB::connection('server_db')->table('tc_events')
             ->select('tc_events.*', 'tc_positions.*')
             ->whereDate('tc_events.eventtime', '>=', $from)
-            ->whereDate('tc_events.eventtime', '<=', $to)
-            ->where('tc_events.type', 'impacts')
+            ->whereDate('tc_events.eventtime', '<=', date('Y-m-d',strtotime($to . " +1 day")) . " 04:00:00" )
+            ->where('tc_events.attributes',"like", '%crash%')
             ->join('tc_positions', 'tc_events.positionid', '=', 'tc_positions.id')
             ->get();
         return $results;
@@ -701,8 +712,16 @@ class StatsController extends Controller
     public function operator_scoring(Request $request)
     {
 
-        $operator  = User::where('type', "Forklift Operator")->with('company', 'forklift', 'forklift.device')->get();
-        // dd($operator);
+        $operator  = User::where('type', "Forklift Operator")->with('company')->get();
+        $forklifts = Forklift::where('id','>',0)->with('device')->get();
+        foreach($forklifts as $fork){
+            $ids = explode(',', $fork->operator_id);
+            foreach($operator as &$op){
+                if(in_array($op->id, $ids)){
+                    $op->forklift = $fork;
+                }
+            }
+        }
         $device_ids = '';
         $response = [];
         foreach ($operator as $value) {
@@ -720,7 +739,7 @@ class StatsController extends Controller
             $from = $current_date . 'T04:00:00Z';
             $to = $current_date . 'T23:59:59Z';
         }
-        $data =  $this->TcDeviceService->alarms($device_ids, $from, $to);
+        $data =  $this->TcDeviceService->alarms($device_ids, $from, date('Y-m-d',strtotime($to . " +1 day")) . "T04:00:00Z" );
 
         foreach ($response as $key => $value) {
             $response[$key]->braking  = 0;

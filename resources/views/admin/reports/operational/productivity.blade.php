@@ -645,7 +645,7 @@
                                                     style="color:white">{{ __('messages.productivity_driving') }}</span>
                                             </div>
                                         </th>
-                                        <th class="th-lg" scope="col">
+                                        {{-- <th class="th-lg" scope="col">
                                             <div>
                                                 <svg width="25" height="20" viewBox="0 0 25 20"
                                                     fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -656,11 +656,16 @@
                                                 <span
                                                     style="color:white">{{ __('messages.productivity_load') }}</span>
                                             </div>
-                                        </th>
+                                        </th> --}}
                                     </tr>
                                 </thead>
                                 <tbody class="text-left">
-                                    @foreach ($response as $value)
+                                    @php($total_utilization = 0)
+                                    @php($total_idle = 0)
+                                    @php($total_driving = 0)
+                                    @php($total_ignition = 0)
+                                        
+                                    @foreach ($response as $key => $value)
                                         <tr class="forklifts" data="{{ json_encode($value) }}"
                                             style="cursor:pointer">
 
@@ -713,12 +718,27 @@
                                             <td>{{ $value->forklift->current_operator != '' ? $value->forklift->current_operator : 'Not Assigned' }}
                                             </td>
                                             <td>{{ $value->utilization }}%</td>
-                                            <td>0%</td>
+                                            <td>{{ $value->idle }}</td>
                                             <td>{{ $value->utilization }}%</td>
                                             <td>{{ $value->drivingProductivity }}%</td>
-                                            <td>0</td>
+                                            {{-- <td>0</td> --}}
                                         </tr>
-                                    @endforeach
+                                        @php($total_utilization += $value->utilization)
+                                        @php($total_driving += $value->utilization)
+                                        @php($total_ignition += $value->drivingProductivity)
+                                        @php($total_idle += $value->idle)
+                                        @endforeach
+                                        <div>
+
+                                            <tr class="font-weight-bold bg-econdary mt-5">
+                                            <td colspan="3" ></td>
+                                            <td colspan="2" class="text-left">TOTAL {{ $key + 1 }} EQUIPOS</td>
+                                            <td>{{ number_format($total_utilization / $key + 1 , 0) }}% </td>
+                                            <td>{{ number_format($total_idle / $key + 1 , 0) }}</td>
+                                            <td>{{ number_format($total_driving / $key + 1 , 0) }}%</td>
+                                            <td>{{ number_format($total_ignition / $key + 1 , 0) }}%</td>
+                                            {{-- <td>0</td> --}}
+                                        </tr>
                                 </tbody>
                             </table>
                         </div>
