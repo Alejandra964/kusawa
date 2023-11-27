@@ -170,6 +170,8 @@ return [
     'add_maintenance'=>'Add Maintenance',
     'security'=>'Security',
     'location'=>'Location',
+    'last_location' => 'Last Location',
+
     'brand'=>'Brand',
     'model'=>'Model',
     'today'=>'Today',
@@ -504,13 +506,17 @@ return [
    "or_username" => "or username",
 
    "hardCornering" => "Hard Cornering",
+   "sharpTurn" => "Sharp Turn",
    "hardAcceleration" => "Hard Acceleration",
+   "excessiveAcceleration" => "Excessive Acceleration",
    "hardBraking" => "Hard Braking",
    "ignitionOff" => "Ignition Off",
+   "engineOff" => "Engine Off",
+   "engineOn" => "Engine On",
    "ignitionOn" => "Ignition On",
    "geofenceEnter" => "Geofence Enter",
    "geofenceExit" => "Geofence Exit",
-   "driverChanged" => "Driver Changed",
+   "driverChanged" => "Driver Change",
 
    "date_range_report_export" => "Please enter the range (e.g., 31-12-2020 15:00 to 31-12-2020 18:00 ) Press cancel if you want complete report",
 

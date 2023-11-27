@@ -169,6 +169,7 @@ return [
     'maintainance' => 'Mantenimiento',
     'security' => 'Seguridad',
     'location' => 'Ubicación',
+    'last_location' => 'Última Ubicación',
     'brand' => 'Marca',
     'model' => 'Modelo',
     'today' => 'Hoy',
@@ -504,13 +505,18 @@ return [
 
     "hardBraking" => "Frenado duro",
     "hardAcceleration" => "Aceleraciones duras",
+    "excessiveAcceleration" => "Aceleración Excesiva",
+
     "hardCornering" => "Curvas duras",
+    "sharpTurn" => "Giro Brusco",
 
     "ignitionOff" => "Encendido apagado",
+    "engineOff" => "Motor Apagado",
     "ignitionOn" => "Encendido conectado",
+    "engineOn" => "Motor Apagado",
     "geofenceExit" => "Salida de geocerca",
     "geofenceEnter" => "Geocerca Entrar",
-    "driverChanged" => "Conductor cambiado",
+    "driverChanged" => "Cambio de Conductor",
     
     "date_range_report_export" => "Por favor ingrese el rango (A.G., 31-12-2020 15:00 al 31-12-2020 18:00) Presione Cancelar si desea el informe completo",
 
