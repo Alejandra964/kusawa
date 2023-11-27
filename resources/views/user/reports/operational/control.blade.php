@@ -687,7 +687,7 @@
                                                             fill="#FFFFFD" />
                                                     </g>
                                                 </svg>
-                                                <span style="color:white">{{ __('messages.route') }}</span>
+                                                <span style="color:white">{{ __('messages.last_location') }}</span>
                                             </div>
                                         </th>
                                         <th class="th-lg" scope="col">
@@ -1861,13 +1861,13 @@
 
                     let type = ''
                     if (alarms[i].attributes.alarm == "hardBraking") {
-                        type = "{{ __('messages.hardBraking') }}"
+                        type = "{{ __('messages.sudden') }}"
                     } else if (alarms[i].attributes.alarm == "hardAcceleration") {
-                        type = "{{ __('messages.hardAcceleration') }}"
+                        type = "{{ __('messages.excessiveAcceleration') }}"
                     } else if (alarms[i].attributes.alarm == "hardCornering") {
-                        type = "{{ __('messages.hardCornering') }}"
+                        type = "{{ __('messages.sharpTurn') }}"
                     } else if (alarms[i].attributes.alarm == "Idle") {
-                        type = "{{ __('messages.idle') }}"
+                        type = "{{ __('messages.excessive_idling') }}"
                     } else if (alarms[i].attributes.alarm == "OverSpeed") {
                         type = "{{ __('messages.overspeed') }}" + ": " + (alarms[i].speed * 1.85).toFixed(1) +
                     } else if (alarms[i].attributes.alarm == "crash detection") {
@@ -1908,9 +1908,9 @@
 
                     let type = ''
                     if (activities[i].type == "ignitionOn") {
-                        type = "{{ __('messages.ignitionOn') }}"
+                        type = "{{ __('messages.engineOn') }}"
                     } else if (activities[i].type == "ignitionOff") {
-                        type = "{{ __('messages.ignitionOff') }}"
+                        type = "{{ __('messages.engineOff') }}"
                     } else if (activities[i].type == "geofenceEnter") {
                         type = "{{ __('messages.geofenceEnter') }}"
                     } else if (activities[i].type == "geofenceExit") {
