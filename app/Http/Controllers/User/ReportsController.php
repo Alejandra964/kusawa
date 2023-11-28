@@ -10,6 +10,7 @@ use App\Models\ForkliftInspection;
 use App\Models\Maintenance;
 use App\Models\User;
 use App\Services\TcDeviceService;
+use DateTime;
 use stdClass;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -437,6 +438,12 @@ class ReportsController extends Controller
         $summary = $this->TcDeviceService->summary($device_ids, $from, date('Y-m-d',strtotime($to . " +1 day")) . "T04:00:00Z" );
         $movingTime = $this->TcDeviceService->movingTime($device_ids, $from, date('Y-m-d',strtotime($to . " +1 day")) . "T04:00:00Z" );
 
+        $dateTime1 = new DateTime($from);
+        $dateTime2 = new DateTime($to);
+        $interval = $dateTime1->diff($dateTime2);
+
+        $daysDifference = $interval->days + 1;
+
         foreach ($response as $key => $value) {
             foreach ($data as $val) {
                 if ($value->position != null) {
@@ -469,16 +476,20 @@ class ReportsController extends Controller
                         $utilizationSeconds = ($util->engineHours / 1000);
                         $utilization = $utilizationSeconds / 3600;
 
-                        if ($utilization > 8 ) {
-                            $response[$key]->utilization = $utilization * 100 / 16;
-                        } else {
-                            $response[$key]->utilization = $utilization * 100 / 8;
+                        if($daysDifference == 1){
+                            if ($utilization > 8 ) {
+                                $response[$key]->utilization = $utilization * 100 / 16;
+                            } else {
+                                $response[$key]->utilization = $utilization * 100 / 8;
+                            }
+                        }else{
+                            $response[$key]->utilization = $utilization * 100 / (8 * $daysDifference);
                         }
 
                         foreach ($movingTime as $moving) {
                             if ($moving['deviceId'] = $value->position->deviceId && $utilizationSeconds != 0) {
                                 // if ($value->forklift->shift == null) {
-                                $response[$key]->drivingProductivity = ($moving['movingTime']) * 100 / 24;
+                                $response[$key]->drivingProductivity = ($moving['movingTime']) * 100 / (24 * $daysDifference);
                                 $response[$key]->movingTime = number_format($moving['movingTime'], 1);
                                 // } else {
                                 // $response[$key]->drivingProductivity = ($moving['movingTime'] / 3600 ) * 100 / $value->forklift->shift->hours;

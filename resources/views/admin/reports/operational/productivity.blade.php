@@ -723,20 +723,20 @@
                                             <td>{{ $value->drivingProductivity }}%</td>
                                             {{-- <td>0</td> --}}
                                         </tr>
-                                        @php($total_utilization += $value->utilization)
-                                        @php($total_driving += $value->utilization)
-                                        @php($total_ignition += $value->drivingProductivity)
-                                        @php($total_idle += $value->idle)
+                                        @php($total_utilization += (int) $value->utilization)
+                                        @php($total_ignition += (int) $value->utilization)
+                                        @php($total_driving += (int) $value->drivingProductivity)
+                                        @php($total_idle += (int) $value->idle)
                                         @endforeach
                                         <div>
 
                                             <tr class="font-weight-bold bg-econdary mt-5">
                                             <td colspan="3" ></td>
                                             <td colspan="2" class="text-left">TOTAL {{ $key + 1 }} EQUIPOS</td>
-                                            <td>{{ number_format($total_utilization / $key + 1 , 0) }}% </td>
-                                            <td>{{ number_format($total_idle / $key + 1 , 0) }}</td>
-                                            <td>{{ number_format($total_driving / $key + 1 , 0) }}%</td>
-                                            <td>{{ number_format($total_ignition / $key + 1 , 0) }}%</td>
+                                            <td>{{ number_format($total_utilization / ($key + 1) , 0) }}% </td>
+                                            <td>{{ number_format($total_idle / ($key + 1) , 0) }}</td>
+                                            <td>{{ number_format($total_ignition / ($key + 1) , 0) }}%</td>
+                                            <td>{{ number_format($total_driving / ($key + 1) , 0) }}%</td>
                                             {{-- <td>0</td> --}}
                                         </tr>
                                 </tbody>

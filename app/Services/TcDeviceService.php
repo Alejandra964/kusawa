@@ -930,7 +930,6 @@ class TcDeviceService
         }
 
 
-        // dd($resultArray);
         return $resultArray;
     }
 
