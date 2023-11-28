@@ -445,11 +445,11 @@ class ReportsController extends Controller
         $daysDifference = $interval->days + 1;
 
         foreach ($response as $key => $value) {
+            $response[$key]->braking  = 0;
+            $response[$key]->impacts  = 0;
+            $response[$key]->idle  = 0;
+            $response[$key]->accelerations  = 0;
             foreach ($data as $val) {
-                $response[$key]->braking  = 0;
-                $response[$key]->impacts  = 0;
-                $response[$key]->idle  = 0;
-                $response[$key]->accelerations  = 0;
                 if ($value->position != null) {
                     if ($value->position->deviceId == $val['deviceId']) {
                         $response[$key]->braking  = $val['hardBreaking'];
