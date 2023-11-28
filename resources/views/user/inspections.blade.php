@@ -305,7 +305,7 @@
 
     $(document).ready(function() {
 
-        var questionNo = {{ json_decode(count($questions) - 1 ) }};
+        var questionNo = {{ json_decode(count($questions)  ) }};
         // $("#addmore").click(function() {
         // $(document).on('click','#addmore',function(){
         //     questionNo++;
