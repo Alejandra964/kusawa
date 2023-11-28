@@ -671,7 +671,7 @@
                                     @php($total_idle = 0)
                                     @php($total_driving = 0)
                                     @php($total_ignition = 0)
-                                    @foreach ($response as $value)
+                                    @foreach ($response as $key => $value)
                                         <tr class="forklifts" data="{{ json_encode($value) }}"
                                             style="cursor:pointer">
 
