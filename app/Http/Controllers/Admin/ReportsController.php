@@ -439,6 +439,10 @@ class ReportsController extends Controller
 
         foreach ($response as $key => $value) {
             // dd($value);
+            $response[$key]->braking  = 0;
+            $response[$key]->impacts  = 0;
+            $response[$key]->idle  = 0;
+            $response[$key]->accelerations  = 0;
             foreach ($data as $val) {
                 if ($value->position != null) {
                     if ($value->position->deviceId == $val['deviceId']) {
@@ -447,12 +451,7 @@ class ReportsController extends Controller
                         $response[$key]->accelerations  = $val['harshAcceleration'];
                         $response[$key]->idle  = $val['idle'];
                     }
-                } else {
-                    $response[$key]->braking  = 0;
-                    $response[$key]->impacts  = 0;
-                    $response[$key]->idle  = 0;
-                    $response[$key]->accelerations  = 0;
-                }
+                } 
             }
 
             $response[$key]->drivingProductivity = 0;
