@@ -658,7 +658,7 @@
                                                     } elseif ($months1 < 45) {
                                                         echo '<span class=" my-1">' . $months1 . ' ' . __('messages.months') . '  </span><br>';
                                                     } elseif ($months1 < 0) {
-                                                        echo '<span class=" my-1">{{ __('messages.passed') }}</span>';
+                                                        echo '<span class=" my-1">' . {{ __('messages.passed') }} . '</span>';
                                                     } else {
                                                         echo $months1 . '<br>';
                                                     }
@@ -668,7 +668,7 @@
                                                     } elseif ($months2 < 45) {
                                                         echo '<span class=" my-1">' . $months2 . ' ' . __('messages.months') . '</span><br>';
                                                     } elseif ($months2 < 0) {
-                                                        echo '<span class=" my-1">{{ __('messages.passed') }}</span>';
+                                                        echo '<span class=" my-1">' . {{ __('messages.passed') }} . '</span>';
                                                     } else {
                                                         echo $months2 . '<br>';
                                                     }

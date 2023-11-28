@@ -236,49 +236,6 @@
                 </button>
             </div>
             <div class="modal-body">
-                {{-- <form class="form" id="addForm" action="{{ url('/update/inspection/questions') }}"
-                    method="POST">
-                    @csrf
-                    <div class="card-body">
-
-
-                        @if (count($questions) == 0)
-                            <div id="req_input" class="datainputs">
-                                <label>
-                                    <h4> {{ __('messages.write') }} {{ __('messages.question') }} </h4>
-                                </label>
-                                <input class="form-control form-control" name="question[]" required
-                                    placeholder="{{ __('messages.enter') }} {{ __('messages.question') }}"
-                                    type="text">
-                            </div>
-                        @else
-                        <div id="req_input" class="datainputs">
-
-                            @foreach ($questions as $value)
-                                <div class="required_inp"><label>
-                                        <h4>{{ __('messages.add_question') }}</h4>
-                                    </label><input class="form-control form-control" required
-                                        placeholder=" {{ __('messages.enter') }} {{ __('messages.question') }}"
-                                        name="question[]" type="text" value="{{ $value->question }}">
-                                    <input type="button" class="inputRemove btn btn-primary"
-                                        style="height:40px; width: fit-content;"
-                                        value="{{ __('messages.remove') }}" />
-                                </div>
-                                <br>
-                            @endforeach
-                        </div>
-
-                        @endif
-
-                        <a href="javascript:void(0);" id="addmore"
-                            class="add_input border border-primary">{{ __('messages.add') }}
-                            {{ __('messages.question') }}</a>
-
-                    </div>
-                    <div class="card-footer">
-                        <input type="submit" class="btn btn-primary mr-2" value="{{ __('messages.submit') }}" />
-                    </div>
-                </form> --}}
                 <form class="form" id="addForm" action="{{ url('/update/inspection/questions') }}" method="POST">
                     @csrf
                     <div class="card-body">
@@ -348,7 +305,7 @@
 
     $(document).ready(function() {
 
-        var questionNo = {{ json_decode(count($questions) - 1 ) }};
+        var questionNo = {{ json_decode(count($questions)  ) }};
         // $("#addmore").click(function() {
         // $(document).on('click','#addmore',function(){
         //     questionNo++;

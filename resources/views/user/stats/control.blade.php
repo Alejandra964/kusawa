@@ -1079,7 +1079,7 @@
             dataType: "json",
             success: function(data) {
 
-                $("#idle_count").html(data.time.toFixed(0) + " Hrs")
+                $("#idle_count").html((data.time).toFixed(1) + " Hrs")
 
             }
         })

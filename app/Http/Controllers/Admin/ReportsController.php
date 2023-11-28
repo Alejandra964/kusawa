@@ -124,7 +124,7 @@ class ReportsController extends Controller
             $from = $current_date . 'T04:00:00Z';
             $to = $current_date . 'T23:59:59Z';
         }
-        $data =  $this->TcDeviceService->alarms($device_ids, $from, $to);
+        $data =  $this->TcDeviceService->alarms($device_ids, $from, date('Y-m-d',strtotime($to . " +1 day")) . "T04:00:00Z" );
 
         foreach ($response as $key => $value) {
             foreach ($data as $val) {
@@ -164,7 +164,7 @@ class ReportsController extends Controller
     public function getDevicePathIgnition(Request $request)
     {
         // dd($request->all());
-        $from_date = date('Y-m-d', strtotime('-3 days'));
+        $from_date = date('Y-m-d', strtotime('-1 days'));
         $to_date = date('Y-m-d', strtotime('now'));
         $from = $from_date . 'T00:00:00Z';
         $to = $to_date . 'T23:59:59Z';
@@ -257,7 +257,7 @@ class ReportsController extends Controller
             $from = $current_date . 'T04:00:00Z';
             $to = $current_date . 'T23:59:59Z';
         }
-        $data =  $this->TcDeviceService->maintenanceAlarmsCount($device_ids, $from, $to);
+        $data =  $this->TcDeviceService->maintenanceAlarmsCount($device_ids, $from,date('Y-m-d',strtotime($to . " +1 day")) . "T04:00:00Z" );
 
         // dd($data);
         foreach ($response as $key => $value) {
@@ -293,7 +293,7 @@ class ReportsController extends Controller
         $to_date = date('Y-m-d', strtotime($request->to));
         $from = $from_date . 'T04:00:00Z';
         $to = $to_date . 'T23:59:59Z';
-        $data =  $this->TcDeviceService->maintenanceAlarms("deviceId=" . $request->deviceId, $from, $to);
+        $data =  $this->TcDeviceService->maintenanceAlarms("deviceId=" . $request->deviceId, $from, date('Y-m-d',strtotime($to . " +1 day")) . "T04:00:00Z" );
         // dd($data);
         // $response = [];
 
@@ -306,9 +306,9 @@ class ReportsController extends Controller
     public function maintenanceCount(Request $request)
     {
         $from_date = date('Y-m-d', strtotime($request->from));
-        $to_date = date('Y-m-d', strtotime($request->to));
+        $to_date = date('Y-m-d', strtotime($request->to . "+1 day"));
         $from = $from_date . 'T04:00:00Z';
-        $to = $to_date . 'T23:59:59Z';
+        $to = $to_date . 'T04:00:00Z';
         // $data =  $this->TcDeviceService->maintenanceAlarms("deviceId=" . $request->deviceId, $from, $to);
         $data = [];
         $data['preventive'] = Maintenance::where('forklift_id', $request->forklift_id)
@@ -432,10 +432,10 @@ class ReportsController extends Controller
             $from = $current_date . 'T04:00:00Z';
             $to = $current_date . 'T23:59:59Z';
         }
-        $data =  $this->TcDeviceService->alarms($device_ids, $from, $to);
-        $summary = $this->TcDeviceService->summary($device_ids, $from, $to);
-        $movingTime = $this->TcDeviceService->movingTime($device_ids, $from, $to);
-        // dd($summary);
+        $data =  $this->TcDeviceService->alarms($device_ids, $from, date('Y-m-d',strtotime($to . " +1 day")) . "T04:00:00Z" );
+        $summary = $this->TcDeviceService->summary($device_ids, $from, date('Y-m-d',strtotime($to . " +1 day")) . "T04:00:00Z" );
+        $movingTime = $this->TcDeviceService->movingTime($device_ids, $from, date('Y-m-d',strtotime($to . " +1 day")) . "T04:00:00Z");
+        // dd($data);
 
         foreach ($response as $key => $value) {
             foreach ($data as $val) {
@@ -444,10 +444,12 @@ class ReportsController extends Controller
                         $response[$key]->braking  = $val['hardBreaking'];
                         $response[$key]->impacts  = $val['impacts'];
                         $response[$key]->accelerations  = $val['harshAcceleration'];
+                        $response[$key]->idle  = $val['idle'];
                     }
                 } else {
                     $response[$key]->braking  = 0;
                     $response[$key]->impacts  = 0;
+                    $response[$key]->idle  = 0;
                     $response[$key]->accelerations  = 0;
                 }
             }
@@ -566,7 +568,7 @@ class ReportsController extends Controller
             $from = $current_date . 'T04:00:00Z';
             $to = $current_date . 'T23:59:59Z';
         }
-        $data =  $this->TcDeviceService->alarms($device_ids, $from, $to);
+        $data =  $this->TcDeviceService->alarms($device_ids, $from, date('Y-m-d',strtotime($to . " +1 day")) . "T04:00:00Z" );
 
         foreach ($response as $key => $value) {
             foreach ($data as $val) {
@@ -746,7 +748,7 @@ class ReportsController extends Controller
             $from = $current_date . 'T04:00:00Z';
             $to = $current_date . 'T23:59:59Z';
         }
-        $data =  $this->TcDeviceService->alarms($device_ids, $from, $to);
+        $data =  $this->TcDeviceService->alarms($device_ids, $from, date('Y-m-d',strtotime($to . " +1 day")) . "T04:00:00Z" );
 
         foreach ($response as $key => $value) {
             foreach ($data as $val) {
@@ -812,25 +814,6 @@ class ReportsController extends Controller
             $to = $current_date . 'T23:59:59Z';
         }
         $data =  $this->TcDeviceService->operatorAlarms($device_ids, $from, $to);
-        // dd($data);
-
-        // foreach ($response as $key => $value) {
-        //     foreach ($data as $val) {
-        //         if (isset($value->forklift->device) && $value->forklift->device->tc_device_id == $val['deviceId']) {
-        //             $response[$key]->braking  = $val['hardBreaking'];
-        //             $response[$key]->impacts  = $val['impacts'];
-        //             $response[$key]->accelerations  = $val['harshAcceleration'];
-        //             $response[$key]->speed  = $val['OverSpeed'];
-        //             // dd($response);
-        //         } else {
-        //             $response[$key]->braking  = 0;
-        //             $response[$key]->impacts  = 0;
-        //             $response[$key]->accelerations  = 0;
-        //             $response[$key]->speed  = 0;
-        //         }
-        //     }
-        // }
-
         $counter = 0;
         foreach ($operator as $key => $value) {
             $response[$key] = $value;
