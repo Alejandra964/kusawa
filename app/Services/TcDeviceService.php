@@ -813,7 +813,7 @@ class TcDeviceService
         $sessionId = Session('cookie');
         // dd($data);
         $summary = static::curl('/api/reports/summary?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
-        // $summary = json_decode($summary->response);
+        $summary = json_decode($summary->response);
         // dd($summary);
         return $summary;
     }
