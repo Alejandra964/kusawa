@@ -435,9 +435,10 @@ class ReportsController extends Controller
         $data =  $this->TcDeviceService->alarms($device_ids, $from, date('Y-m-d',strtotime($to . " +1 day")) . "T04:00:00Z" );
         $summary = $this->TcDeviceService->summary($device_ids, $from, date('Y-m-d',strtotime($to . " +1 day")) . "T04:00:00Z" );
         $movingTime = $this->TcDeviceService->movingTime($device_ids, $from, date('Y-m-d',strtotime($to . " +1 day")) . "T04:00:00Z");
-        // dd($data);
+        // dd($summary);
 
         foreach ($response as $key => $value) {
+            // dd($value);
             foreach ($data as $val) {
                 if ($value->position != null) {
                     if ($value->position->deviceId == $val['deviceId']) {
