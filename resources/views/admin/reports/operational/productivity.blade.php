@@ -717,10 +717,10 @@
                                             </td>
                                             <td>{{ $value->forklift->current_operator != '' ? $value->forklift->current_operator : 'Not Assigned' }}
                                             </td>
-                                            <td>{{ $value->utilization }}%</td>
-                                            <td>{{ $value->idle }}</td>
-                                            <td>{{ $value->utilization }}%</td>
-                                            <td>{{ $value->drivingProductivity }}%</td>
+                                            <td>{{ (int) $value->utilization }}%</td>
+                                            <td>{{ (int) $value->idle }}</td>
+                                            <td>{{ (int) $value->utilization }}%</td>
+                                            <td>{{ (int) $value->drivingProductivity }}%</td>
                                             {{-- <td>0</td> --}}
                                         </tr>
                                         @php($total_utilization += (int) $value->utilization)
