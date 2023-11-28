@@ -205,7 +205,7 @@ class DashboardController extends Controller
         $device_ids  = '';
         foreach ($data as $value) {
             if ($value->device != null) {
-                $device_ids .= "deviceId=" . $value->tc_device_id . "&";
+                $device_ids .= "deviceId=" . $value->device->tc_device_id . "&";
             }
         }
         $device_ids = substr($device_ids, 0, -1);
