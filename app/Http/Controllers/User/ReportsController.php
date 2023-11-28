@@ -129,7 +129,7 @@ class ReportsController extends Controller
             $from = $current_date . 'T04:00:00Z';
             $to = $current_date . 'T23:59:59Z';
         }
-        $data =  $this->TcDeviceService->alarms($device_ids, $from, date('Y-m-d',strtotime($to . " +1 day")) . "T04:00:00Z" );
+        $data =  $this->TcDeviceService->alarms($device_ids, $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
         foreach ($response as $key => $value) {
             foreach ($data as $val) {
                 if ($value->position != null) {
@@ -162,7 +162,7 @@ class ReportsController extends Controller
         $to_date = date('Y-m-d', strtotime($request->to . "+1 day"));
         $from = $from_date . 'T04:00:00Z';
         $to = $to_date . 'T04:00:59Z';
-        $data =  $this->TcDeviceService->all_alarms($request->deviceId, $from, date('Y-m-d',strtotime($to . " +1 day")) . "T04:00:00Z" );
+        $data =  $this->TcDeviceService->all_alarms($request->deviceId, $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
         return $data;
     }
     public function getDevicePathIgnition(Request $request)
@@ -197,7 +197,7 @@ class ReportsController extends Controller
             ->leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names FROM forklifts LEFT JOIN users ON FIND_IN_SET(users.id, forklifts.operator_id) > 0 GROUP BY forklifts.id) as operator_names'), 'forklifts.id', '=', 'operator_names.id')
             // ->where('device_id', '!=', null)
             // ->where('device_id', '!=', 'Not assigned')
-            ->with('device',  'pending_maintenance','daily_observed','daily_observed.bad', 'general_hours', 'company', 'warehouse')
+            ->with('device',  'pending_maintenance', 'daily_observed', 'daily_observed.bad', 'general_hours', 'company', 'warehouse')
             ->withCount('total_inspections', 'observed_inspections', 'preventive', 'corrective')
             ->paginate(10);
         // dd($forklift);
@@ -263,7 +263,7 @@ class ReportsController extends Controller
             $from = $current_date . 'T04:00:00Z';
             $to = $current_date . 'T23:59:59Z';
         }
-        $data =  $this->TcDeviceService->maintenanceAlarmsCount($device_ids, $from, date('Y-m-d',strtotime($to . " +1 day")) . "T04:00:00Z" );
+        $data =  $this->TcDeviceService->maintenanceAlarmsCount($device_ids, $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
 
         // dd($data);
         foreach ($response as $key => $value) {
@@ -297,11 +297,11 @@ class ReportsController extends Controller
         $to_date = date('Y-m-d', strtotime($request->to));
         $from = $from_date . 'T04:00:00Z';
         $to = $to_date . 'T23:59:59Z';
-        $data =  $this->TcDeviceService->maintenanceAlarms("deviceId=" . $request->deviceId, $from, date('Y-m-d',strtotime($to . " +1 day")) . "T04:00:00Z" );
+        $data =  $this->TcDeviceService->maintenanceAlarms("deviceId=" . $request->deviceId, $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
 
         // dd($data);
-        $forklift_ids = Forklift::where('company_id',Auth::user()->company_id)->pluck('id');
-        $data['maintenance'] = Maintenance::whereIn('forklift_id',$forklift_ids)->where('preventive', 1)->where('status', 1)->where('maintenance_at', '>=', $from_date)->where('maintenance_at', '<=', $to_date)->count();
+        $forklift_ids = Forklift::where('company_id', Auth::user()->company_id)->pluck('id');
+        $data['maintenance'] = Maintenance::whereIn('forklift_id', $forklift_ids)->where('preventive', 1)->where('status', 1)->where('maintenance_at', '>=', $from_date)->where('maintenance_at', '<=', $to_date)->count();
 
         return $data;
     }
@@ -434,9 +434,9 @@ class ReportsController extends Controller
             $from = $current_date . 'T04:00:00Z';
             $to = $current_date . 'T23:59:59Z';
         }
-        $data =  $this->TcDeviceService->alarms($device_ids, $from, date('Y-m-d',strtotime($to . " +1 day")) . "T04:00:00Z" );
-        $summary = $this->TcDeviceService->summary($device_ids, $from, date('Y-m-d',strtotime($to . " +1 day")) . "T04:00:00Z" );
-        $movingTime = $this->TcDeviceService->movingTime($device_ids, $from, date('Y-m-d',strtotime($to . " +1 day")) . "T04:00:00Z" );
+        $data =  $this->TcDeviceService->alarms($device_ids, $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
+        $summary = $this->TcDeviceService->summary($device_ids, $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
+        $movingTime = $this->TcDeviceService->movingTime($device_ids, $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
 
         $dateTime1 = new DateTime($from);
         $dateTime2 = new DateTime($to);
@@ -446,6 +446,10 @@ class ReportsController extends Controller
 
         foreach ($response as $key => $value) {
             foreach ($data as $val) {
+                $response[$key]->braking  = 0;
+                $response[$key]->impacts  = 0;
+                $response[$key]->idle  = 0;
+                $response[$key]->accelerations  = 0;
                 if ($value->position != null) {
                     if ($value->position->deviceId == $val['deviceId']) {
                         $response[$key]->braking  = $val['hardBreaking'];
@@ -455,11 +459,6 @@ class ReportsController extends Controller
 
                         // dd($response);
                     }
-                } else {
-                    $response[$key]->braking  = 0;
-                    $response[$key]->impacts  = 0;
-                    $response[$key]->accelerations  = 0;
-                    $response[$key]->idle  = 0;
                 }
             }
             $response[$key]->drivingProductivity = 0;
@@ -476,13 +475,13 @@ class ReportsController extends Controller
                         $utilizationSeconds = ($util->engineHours / 1000);
                         $utilization = $utilizationSeconds / 3600;
 
-                        if($daysDifference == 1){
-                            if ($utilization > 8 ) {
+                        if ($daysDifference == 1) {
+                            if ($utilization > 8) {
                                 $response[$key]->utilization = $utilization * 100 / 16;
                             } else {
                                 $response[$key]->utilization = $utilization * 100 / 8;
                             }
-                        }else{
+                        } else {
                             $response[$key]->utilization = $utilization * 100 / (8 * $daysDifference);
                         }
 
@@ -525,7 +524,7 @@ class ReportsController extends Controller
             // ->leftJoin('users', function ($join) {
             //     $join->on(DB::raw("FIND_IN_SET(users.id, forklifts.operator_id)"), '>', DB::raw("'0'"));
             // })
-            ->with('device', 'company', 'warehouse', 'daily_checklist','daily_observed','daily_observed.bad', 'daily_observed.good' , 'pending_maintenance')->paginate(10);
+            ->with('device', 'company', 'warehouse', 'daily_checklist', 'daily_observed', 'daily_observed.bad', 'daily_observed.good', 'pending_maintenance')->paginate(10);
         $device_ids = '';
         $data =  $this->TcDeviceService->positions();
         $response = [];
@@ -581,7 +580,7 @@ class ReportsController extends Controller
             $from = $current_date . 'T04:00:00Z';
             $to = $current_date . 'T23:59:59Z';
         }
-        $data =  $this->TcDeviceService->alarms($device_ids, $from, date('Y-m-d',strtotime($to . " +1 day")) . "T04:00:00Z" );
+        $data =  $this->TcDeviceService->alarms($device_ids, $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
 
         foreach ($response as $key => $value) {
             foreach ($data as $val) {
@@ -766,7 +765,7 @@ class ReportsController extends Controller
             $from = $current_date . 'T04:00:00Z';
             $to = $current_date . 'T23:59:59Z';
         }
-        $data =  $this->TcDeviceService->alarms($device_ids, $from, date('Y-m-d',strtotime($to . " +1 day")) . "T04:00:00Z" );
+        $data =  $this->TcDeviceService->alarms($device_ids, $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
 
         foreach ($response as $key => $value) {
             foreach ($data as $val) {
@@ -813,91 +812,91 @@ class ReportsController extends Controller
     public function operator_scoring(Request $request)
     {
         // if ($request->ajax()) {
-            $operator  = User::where('company_id', Auth::user()->company_id)->where('type', "Forklift Operator")->with('company')->paginate(10);
-            $forklift = Forklift::where('company_id', Auth::user()->company_id)->where('id', '>', 0)->with('device')->get();
-            $device_ids = [];
-            $response = [];
-            foreach ($forklift as $value) {
-                if (isset($value->device)) {
-                    // $device_ids .= "deviceId=" . $value->device->tc_device_id . "&";
-                    array_push($device_ids, $value->device->tc_device_id);
-                }
+        $operator  = User::where('company_id', Auth::user()->company_id)->where('type', "Forklift Operator")->with('company')->paginate(10);
+        $forklift = Forklift::where('company_id', Auth::user()->company_id)->where('id', '>', 0)->with('device')->get();
+        $device_ids = [];
+        $response = [];
+        foreach ($forklift as $value) {
+            if (isset($value->device)) {
+                // $device_ids .= "deviceId=" . $value->device->tc_device_id . "&";
+                array_push($device_ids, $value->device->tc_device_id);
             }
-            // dd($device_ids);
-            // $device_ids = substr($device_ids, 0, -1);
-            if (isset($request->from)) {
-                $from = $request->from . 'T04:00:00Z';
-                $to = $request->to . 'T23:59:59Z';
-            } else {
-                $current_date = date('Y-m-d', strtotime('now'));
-                $from = $current_date . 'T04:00:00Z';
-                $to = $current_date . 'T23:59:59Z';
-            }
-            $data =  $this->TcDeviceService->operatorAlarms($device_ids, $from, date('Y-m-d',strtotime($to . " +1 day")) . "T04:00:00Z" );
-            // dd($data);
-    
-            // foreach ($response as $key => $value) {
-            //     foreach ($data as $val) {
-            //         if (isset($value->forklift->device) && $value->forklift->device->tc_device_id == $val['deviceId']) {
-            //             $response[$key]->braking  = $val['hardBreaking'];
-            //             $response[$key]->impacts  = $val['impacts'];
-            //             $response[$key]->accelerations  = $val['harshAcceleration'];
-            //             $response[$key]->speed  = $val['OverSpeed'];
-            //             // dd($response);
-            //         } else {
-            //             $response[$key]->braking  = 0;
-            //             $response[$key]->impacts  = 0;
-            //             $response[$key]->accelerations  = 0;
-            //             $response[$key]->speed  = 0;
-            //         }
-            //     }
-            // }
-    
-            foreach ($operator as $key => $value) {
-                $response[$key] = $value;
-                $response[$key]->braking  = 0;
-                $response[$key]->impacts  = 0;
-                $response[$key]->accelerations  = 0;
-                $response[$key]->speed  = 0;
-                $response[$key]->idle  = 0;
-                foreach ($data as $d) {
-                    foreach ($d['hardBreaking'] as $val) {
-                        $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
-                        if ($value->ibutton_key == $result) {
-                            $response[$key]->braking++;
-                        }
-                    }
-                    foreach ($d['impacts'] as $val) {
-                        $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
-                        if ($value->ibutton_key == $result) {
-                            $response[$key]->impacts++;
-                        }
-                    }
-                    foreach ($d['harshAcceleration'] as $val) {
-                        $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
-                        if ($value->ibutton_key == $result) {
-                            $response[$key]->accelerations++;
-                        }
-                    }
-                    foreach ($d['OverSpeed'] as $val) {
-                        $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
-                        if ($value->ibutton_key == $result) {
-                            $response[$key]->speed++;
-                        }
-                    }
-                    foreach ($d['idle'] as $val) {
-                        $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
-                        if ($value->ibutton_key == $result) {
-                            $response[$key]->idle++;
-                        }
+        }
+        // dd($device_ids);
+        // $device_ids = substr($device_ids, 0, -1);
+        if (isset($request->from)) {
+            $from = $request->from . 'T04:00:00Z';
+            $to = $request->to . 'T23:59:59Z';
+        } else {
+            $current_date = date('Y-m-d', strtotime('now'));
+            $from = $current_date . 'T04:00:00Z';
+            $to = $current_date . 'T23:59:59Z';
+        }
+        $data =  $this->TcDeviceService->operatorAlarms($device_ids, $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
+        // dd($data);
+
+        // foreach ($response as $key => $value) {
+        //     foreach ($data as $val) {
+        //         if (isset($value->forklift->device) && $value->forklift->device->tc_device_id == $val['deviceId']) {
+        //             $response[$key]->braking  = $val['hardBreaking'];
+        //             $response[$key]->impacts  = $val['impacts'];
+        //             $response[$key]->accelerations  = $val['harshAcceleration'];
+        //             $response[$key]->speed  = $val['OverSpeed'];
+        //             // dd($response);
+        //         } else {
+        //             $response[$key]->braking  = 0;
+        //             $response[$key]->impacts  = 0;
+        //             $response[$key]->accelerations  = 0;
+        //             $response[$key]->speed  = 0;
+        //         }
+        //     }
+        // }
+
+        foreach ($operator as $key => $value) {
+            $response[$key] = $value;
+            $response[$key]->braking  = 0;
+            $response[$key]->impacts  = 0;
+            $response[$key]->accelerations  = 0;
+            $response[$key]->speed  = 0;
+            $response[$key]->idle  = 0;
+            foreach ($data as $d) {
+                foreach ($d['hardBreaking'] as $val) {
+                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
+                    if ($value->ibutton_key == $result) {
+                        $response[$key]->braking++;
                     }
                 }
+                foreach ($d['impacts'] as $val) {
+                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
+                    if ($value->ibutton_key == $result) {
+                        $response[$key]->impacts++;
+                    }
+                }
+                foreach ($d['harshAcceleration'] as $val) {
+                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
+                    if ($value->ibutton_key == $result) {
+                        $response[$key]->accelerations++;
+                    }
+                }
+                foreach ($d['OverSpeed'] as $val) {
+                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
+                    if ($value->ibutton_key == $result) {
+                        $response[$key]->speed++;
+                    }
+                }
+                foreach ($d['idle'] as $val) {
+                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
+                    if ($value->ibutton_key == $result) {
+                        $response[$key]->idle++;
+                    }
+                }
             }
-    
-            // dd($response);  
-            $from = explode("T", $from)[0];
-            $to = explode("T", $to)[0];
-            // dd($response);
+        }
+
+        // dd($response);  
+        $from = explode("T", $from)[0];
+        $to = explode("T", $to)[0];
+        // dd($response);
         return view('user.reports.scoring.operator', compact('response', 'operator', 'from', 'to'));
     }
 
@@ -914,8 +913,8 @@ class ReportsController extends Controller
         $forklift  = Forklift::where('company_id', Auth::user()->company_id)
             // ->where('device_id', '!=', null)
             // ->where('device_id', '!=', 'Not assigned')
-            ->with('pending_maintenance','general_hours')
-            ->withCount('expired_general', 'expired_preventive','expired_corrective')
+            ->with('pending_maintenance', 'general_hours')
+            ->withCount('expired_general', 'expired_preventive', 'expired_corrective')
             ->paginate(10);
         $device_ids = '';
         $data =  $this->TcDeviceService->positions();
