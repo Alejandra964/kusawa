@@ -1869,7 +1869,7 @@
                     } else if (alarms[i].attributes.alarm == "Idle") {
                         type = "{{ __('messages.excessive_idling') }}"
                     } else if (alarms[i].attributes.alarm == "OverSpeed") {
-                        type = "{{ __('messages.overspeed') }}" + ": " + (alarms[i].speed * 1.85).toFixed(1) +
+                        type = "{{ __('messages.overspeed') }}" + ": " + (alarms[i].speed * 1.85).toFixed(1) + " kph"
                     } else if (alarms[i].attributes.alarm == "crash detection") {
                         type = "{{ __('messages.impact') }}"
                     } else {
