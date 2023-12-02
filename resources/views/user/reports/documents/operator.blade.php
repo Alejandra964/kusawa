@@ -68,8 +68,8 @@
                         </div>
                     </li>
                     <li class="nav-item dropdown">
-                        <a class="nav-link h-100 dropdown-toggle active bg-primary text-white" data-toggle="dropdown" href="#"
-                            role="button" aria-haspopup="true" aria-expanded="false">
+                        <a class="nav-link h-100 dropdown-toggle active bg-primary text-white" data-toggle="dropdown"
+                            href="#" role="button" aria-haspopup="true" aria-expanded="false">
                             {{ __('messages.documents') }}
                         </a>
                         <span class=" position-absolute text-muted my-1" style="top:90%; left:15%"><svg
@@ -123,8 +123,8 @@
                         </li>
                     @else
                         <li class="page-item">
-                            <a class="page-link" href="{{ $operator->previousPageUrl() . "&from=$from&to=$to"}}" rel="prev"
-                                aria-label="@lang('pagination.previous')">&lsaquo;</a>
+                            <a class="page-link" href="{{ $operator->previousPageUrl() . "&from=$from&to=$to" }}"
+                                rel="prev" aria-label="@lang('pagination.previous')">&lsaquo;</a>
                         </li>
                     @endif
 
@@ -135,15 +135,15 @@
                                     class="page-link">{{ $page }}</span></li>
                         @else
                             <li class="page-item"><a class="page-link"
-                                    href="{{ $url . "&from=$from&to=$to"  }}">{{ $page }}</a></li>
+                                    href="{{ $url . "&from=$from&to=$to" }}">{{ $page }}</a></li>
                         @endif
                     @endforeach
 
                     {{-- Next Page Link --}}
                     @if ($operator->hasMorePages())
                         <li class="page-item">
-                            <a class="page-link" href="{{ $operator->nextPageUrl() . "&from=$from&to=$to" }}" rel="next"
-                                aria-label="@lang('pagination.next')">&rsaquo;</a>
+                            <a class="page-link" href="{{ $operator->nextPageUrl() . "&from=$from&to=$to" }}"
+                                rel="next" aria-label="@lang('pagination.next')">&rsaquo;</a>
                         </li>
                     @else
                         <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.next')">
@@ -177,12 +177,14 @@
                 <form action="{{ url('documents/operator') }}" method="GET">
                     <div class="row">
                         @csrf
-                        <label class="col-md-1" style="    margin-top: 10px;" for="">{{  __('messages.from') }}:</label>
+                        <label class="col-md-1" style="    margin-top: 10px;"
+                            for="">{{ __('messages.from') }}:</label>
                         <input class="col-md-4 form-control " name="from" type="date"
                             value="{{ $from }}">
                         {{-- </div> 
                     <div class="row"> --}}
-                        <label class="col-md-1" style="    margin-top: 10px;" for="">{{ __('messages.to') }}:</label>
+                        <label class="col-md-1" style="    margin-top: 10px;"
+                            for="">{{ __('messages.to') }}:</label>
                         <input class="col-md-4 form-control" name="to" value="{{ $to }}"
                             type="date">
                         <div class="col-md-1">
@@ -231,21 +233,19 @@
                                         <text fill="#ffffff"
                                             font-size="9
                                              "
-                                            font-family="Verdana" x="5"
-                                            y="32">{{ __('messages.current') }}</text>
+                                            font-family="Verdana" x="5" y="32">{{ __('messages.current') }}</text>
                                     </svg></span>
                             </div>
                             <div class="col-lg-6 three-tabs spanflx  p-0">
-                                <p class="fw-600">{!! __('messages.training_certificate') !!}</p> <span
-                                    class="text-muted" id="operator_training">
+                                <p class="fw-600">{!! __('messages.training_certificate') !!}</p> <span class="text-muted"
+                                    id="operator_training">
                                     <svg width="50" height="50">
                                         <circle cx="26" cy="26" r="22" stroke="#d70504"
                                             stroke-width="4" fill="#d70504" />
                                         <text fill="#ffffff"
                                             font-size="9
                                              "
-                                            font-family="Verdana" x="5"
-                                            y="32">{{ __('messages.expired') }}</text>
+                                            font-family="Verdana" x="5" y="32">{{ __('messages.expired') }}</text>
                                     </svg></span>
                             </div>
 
@@ -253,8 +253,7 @@
                         <hr>
                         <div id="kt_card_widget_13_chart" class="row p-6">
                             <div class="col-lg-12 three-tabs spanflx  p-0">
-                                <p class="fw-600">{!! __('messages.operation_area') !!}</p> <span
-                                    id="operator_warehouse">
+                                <p class="fw-600">{!! __('messages.operation_area') !!}</p> <span id="operator_warehouse">
                                 </span>
                             </div>
                             <div class="col-lg-12 three-tabs spanflx  p-0">
@@ -337,8 +336,8 @@
                                                 <svg width="17" height="27" viewBox="0 0 17 27"
                                                     fill="none" xmlns="http://www.w3.org/2000/svg">
                                                     <mask id="mask0_107_865" style="mask-type:luminance"
-                                                        maskUnits="userSpaceOnUse" x="0" y="0"
-                                                        width="17" height="27">
+                                                        maskUnits="userSpaceOnUse" x="0" y="0" width="17"
+                                                        height="27">
                                                         <path d="M0 0H16.9661V27H0V0Z" fill="white" />
                                                     </mask>
                                                     <g mask="url(#mask0_107_865)">
@@ -360,7 +359,8 @@
                                                         fill="white" />
                                                 </svg>
 
-                                                <span style="color:white">{{ __('messages.certification_status') }}</span>
+                                                <span
+                                                    style="color:white">{{ __('messages.certification_status') }}</span>
                                             </div>
                                         </th>
                                         <th class="th-lg" scope="col">
@@ -368,8 +368,8 @@
                                                 <svg width="24" height="23" viewBox="0 0 24 23"
                                                     fill="none" xmlns="http://www.w3.org/2000/svg">
                                                     <mask id="mask0_107_876" style="mask-type:luminance"
-                                                        maskUnits="userSpaceOnUse" x="12" y="0"
-                                                        width="2" height="1">
+                                                        maskUnits="userSpaceOnUse" x="12" y="0" width="2"
+                                                        height="1">
                                                         <path d="M12.3821 0H13.3468V0.925265H12.3821V0Z"
                                                             fill="white" />
                                                     </mask>
@@ -384,10 +384,9 @@
                                                     <path d="M2.5715 11.587H1.71436V10.7304L2.5715 10.7255V11.587Z"
                                                         fill="white" />
                                                     <mask id="mask1_107_876" style="mask-type:luminance"
-                                                        maskUnits="userSpaceOnUse" x="1" y="0"
-                                                        width="23" height="23">
-                                                        <path d="M1.6958 0H23.9998V22.2968H1.6958V0Z"
-                                                            fill="white" />
+                                                        maskUnits="userSpaceOnUse" x="1" y="0" width="23"
+                                                        height="23">
+                                                        <path d="M1.6958 0H23.9998V22.2968H1.6958V0Z" fill="white" />
                                                     </mask>
                                                     <g mask="url(#mask1_107_876)">
                                                         <path
@@ -467,43 +466,58 @@
                                             <td>
                                                 @if ($value->id_card != null)
                                                     {!! __('messages.id') !!} <br>
+                                                @else
+                                                    -
                                                 @endif
                                                 @if ($value->license_image != null)
                                                     {!! __('messages.driving_license') !!} <br>
+                                                @else
+                                                    -
                                                 @endif
                                                 @if ($value->training_image != null)
                                                     {!! __('messages.forklift_training') !!} <br>
+                                                @else
+                                                    -
                                                 @endif
                                             </td>
                                             <td>
-                                                @if($value->id_expiry == null)
-                                                    {{ "-" }} <br>
-                                                @elseif ( $value->id_expiry < date('Y-m-d', strtotime('now'))) 
-                                                    <span style='color:#d70504'> {{ __('messages.expired') }}<span><br>
-                                                @elseif( date('Y-m-d',strtotime('now')) > date('Y-m-d', strtotime($value->id_expiry . '-40 days')))
-                                                    <span style='color:#f9c95b'> {{ __('messages.alert') }}<span><br>
-                                                @else
-                                                    <span style='color:#6f8e84'> {{ __('messages.valid') }}<span><br>
+                                                @if ($value->id_expiry == null || $value->id_card == null)
+                                                    {{ '-' }} <br>
+                                                @elseif ($value->id_expiry < date('Y-m-d', strtotime('now')))
+                                                    <span style='color:#d70504'>
+                                                        {{ __('messages.expired') }}<span><br>
+                                                        @elseif(date('Y-m-d', strtotime('now')) > date('Y-m-d', strtotime($value->id_expiry . '-40 days')))
+                                                            <span style='color:#f9c95b'>
+                                                                {{ __('messages.alert') }}<span><br>
+                                                                @else
+                                                                    <span style='color:#6f8e84'>
+                                                                        {{ __('messages.valid') }}<span><br>
                                                 @endif
 
-                                                @if($value->license_expiry == null)
-                                                        {{ "-" }} <br>
-                                                @elseif ( $value->license_expiry < date('Y-m-d', strtotime('now'))) 
-                                                    <span style='color:#d70504'> {{ __('messages.expired') }}<span><br>
-                                                @elseif( date('Y-m-d',strtotime('now')) > date('Y-m-d', strtotime($value->license_expiry . '-40 days')))
-                                                    <span style='color:#f9c95b'> {{ __('messages.alert') }}<span><br>
-                                                @else
-                                                    <span style='color:#6f8e84'> {{ __('messages.valid') }}<span><br>
+                                                @if ($value->license_expiry == null || $value->license_image == null)
+                                                    {{ '-' }} <br>
+                                                @elseif ($value->license_expiry < date('Y-m-d', strtotime('now')))
+                                                    <span style='color:#d70504'>
+                                                        {{ __('messages.expired') }}<span><br>
+                                                        @elseif(date('Y-m-d', strtotime('now')) > date('Y-m-d', strtotime($value->license_expiry . '-40 days')))
+                                                            <span style='color:#f9c95b'>
+                                                                {{ __('messages.alert') }}<span><br>
+                                                                @else
+                                                                    <span style='color:#6f8e84'>
+                                                                        {{ __('messages.valid') }}<span><br>
                                                 @endif
 
-                                                @if($value->training_expiry == null)
-                                                        {{ "-" }} <br>
-                                                @elseif ( $value->training_expiry < date('Y-m-d', strtotime('now'))) 
-                                                    <span style='color:#d70504'> {{ __('messages.expired') }}<span><br>
-                                                @elseif( date('Y-m-d',strtotime('now')) > date('Y-m-d', strtotime($value->training_expiry . '-40 days')))
-                                                    <span style='color:#f9c95b'> {{ __('messages.alert') }}<span><br>
-                                                @else
-                                                    <span style='color:#6f8e84'> {{ __('messages.valid') }}<span><br>
+                                                @if ($value->training_expiry == null || $value->training_image == null)
+                                                    {{ '-' }} <br>
+                                                @elseif ($value->training_expiry < date('Y-m-d', strtotime('now')))
+                                                    <span style='color:#d70504'>
+                                                        {{ __('messages.expired') }}<span><br>
+                                                        @elseif(date('Y-m-d', strtotime('now')) > date('Y-m-d', strtotime($value->training_expiry . '-40 days')))
+                                                            <span style='color:#f9c95b'>
+                                                                {{ __('messages.alert') }}<span><br>
+                                                                @else
+                                                                    <span style='color:#6f8e84'>
+                                                                        {{ __('messages.valid') }}<span><br>
                                                 @endif
 
                                             </td>
@@ -532,34 +546,37 @@
                                                         if ($months3 == 0 || $months3 > $html) {
                                                             $months3 = $html;
                                                         }
-                                                    }                                                    
-                                                    echo $months1 . "<br>" . $months2 . "<br>" . $months3 . "<br>" ;
-                                                    
+                                                    }
+                                                    echo $months1 . '<br>' . $months2 . '<br>' . $months3 . '<br>';
+
                                                 @endphp
                                             </td>
                                             <td>
                                                 @php
-                                                    if ($value->id_renew != null) {
-                                                        echo date('d-M-Y', strtotime($value->id_renew)) . "<br>"; 
+                                                    if ($value->id_renew != null && $value->id_card != null) {
+                                                        echo date('d-M-Y', strtotime($value->id_renew)) . '<br>';
                                                     } else {
                                                         echo '-';
                                                     }
-                                                    if ($value->license_renew != null) {
-                                                        echo date('d-M-Y', strtotime($value->license_renew)) . "<br>"; 
+                                                    if ($value->license_renew != null && $value->license_image != null) {
+                                                        echo date('d-M-Y', strtotime($value->license_renew)) . '<br>';
                                                     } else {
                                                         echo '-';
                                                     }
-                                                    if ($value->training_renew != null) {
-                                                        echo date('d-M-Y', strtotime($value->training_renew)) . "<br>"; 
+                                                    if ($value->training_renew != null && $value->training_image != null) {
+                                                        echo date('d-M-Y', strtotime($value->training_renew)) . '<br>';
                                                     } else {
                                                         echo '-';
                                                     }
                                                 @endphp
                                             </td>
                                             <td>
-                                                {{ $value->id_expiry != null ?  date('d-M-Y', strtotime($value->id_expiry)) : '-' }} <br>
-                                                {{ $value->license_expiry != null ?  date('d-M-Y', strtotime($value->license_expiry)) : '-' }} <br>
-                                                {{ $value->training_expiry != null ? date('d-M-Y', strtotime($value->training_expiry)) : '-' }} <br>
+                                                {{ ($value->id_expiry != null && $value->id_card != null) ? date('d-M-Y', strtotime($value->id_expiry)) : '-' }}
+                                                <br>
+                                                {{ ($value->license_expiry != null && $value->license_image) != null ? date('d-M-Y', strtotime($value->license_expiry)) : '-' }}
+                                                <br>
+                                                {{( $value->training_expiry != null && $value->training_image) != null ? date('d-M-Y', strtotime($value->training_expiry)) : '-' }}
+                                                <br>
                                             </td>
 
                                         </tr>
@@ -613,7 +630,7 @@
             ],
         });
 
-            
+
         const firstForklift = document.querySelector('.operators:first-child');
         if (firstForklift) {
             firstForklift.click();
@@ -646,7 +663,11 @@
             $("#operator_warehouse").html("-")
         }
         var date = new Date(data.date_of_joining);
-        var formattedDate = date.toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' });
+        var formattedDate = date.toLocaleDateString('en-US', {
+            day: 'numeric',
+            month: 'short',
+            year: 'numeric'
+        });
 
         $("#operator_company_join").html(formattedDate)
         const now = new Date();
