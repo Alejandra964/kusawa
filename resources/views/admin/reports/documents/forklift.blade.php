@@ -539,9 +539,14 @@
                                             <td>
                                                 @if ($value->forklift->gas_certificate != null)
                                                     {!! __('messages.gas_certificate') !!}
+                                                @else
+                                                    -
                                                 @endif
+                                                <br>
                                                 @if ($value->forklift->ability_certificate != null)
                                                     {!! __('messages.ability_certificate') !!}
+                                                @else
+                                                    -
                                                 @endif
                                                 {{-- @if ($value->forklift->equipment_certificate != null)
                                                     {!! __('messages.equipment_certificate') !!}
@@ -549,7 +554,7 @@
                                             </td>
                                             <td>
 
-                                                @if ($value->forklift->gas_certificate_expiry == null)
+                                                @if ($value->forklift->gas_certificate_expiry == null || $value->forklift->gas_certificate == null)
                                                     {{ '-' }} <br>
                                                 @elseif($value->forklift->gas_certificate_expiry < date('Y-m-d', strtotime('now')))
                                                     <span style='color:#d70504'>
@@ -563,7 +568,7 @@
                                                 @endif
 
 
-                                                @if ($value->forklift->ability_certificate_expiry == null)
+                                                @if ($value->forklift->ability_certificate_expiry == null || $value->forklift->ability_certificate == null)
                                                     {{ '-' }} <br>
                                                 @elseif($value->forklift->ability_certificate_expiry < date('Y-m-d', strtotime('now')))
                                                     <span style='color:#d70504'>
@@ -590,12 +595,12 @@
                                             </td>
                                             <td>
                                                 @php
-                                                    if ($value->forklift->gas_certificate_renew != null) {
+                                                    if ($value->forklift->gas_certificate_renew != null && $value->forklift->gas_certificate != null) {
                                                         echo date('d-M-Y', strtotime($value->forklift->gas_certificate_renew)) . '<br>';
                                                     } else {
                                                         echo '- <br>';
                                                     }
-                                                    if ($value->forklift->ability_certificate_renew != null) {
+                                                    if ($value->forklift->ability_certificate_renew != null && $value->forklift->ability_certificate != null) {
                                                         echo date('d-M-Y', strtotime($value->forklift->ability_certificate_renew)) . '<br>';
                                                     } else {
                                                         echo '- <br>';
@@ -618,7 +623,7 @@
                                                     $days3 = 0;
                                                     $expiry3 = '';
 
-                                                    if ($value->forklift->gas_certificate_expiry != null) {
+                                                    if ($value->forklift->gas_certificate_expiry != null && $value->forklift->gas_certificate != null) {
                                                         $expiry1 = date('d-M-Y', strtotime($value->forklift->gas_certificate_expiry));
                                                     }
                                                     if ($value->forklift->gas_certificate_expiry != null && $value->forklift->gas_certificate_expiry > date('Y-m-d')) {
@@ -630,7 +635,7 @@
                                                         }
                                                     }
 
-                                                    if ($value->forklift->ability_certificate_expiry != null) {
+                                                    if ($value->forklift->ability_certificate_expiry != null && $value->forklift->ability_certificate != null) {
                                                         $expiry2 = date('d-M-Y', strtotime($value->forklift->ability_certificate_expiry));
                                                     }
                                                     if ($value->forklift->ability_certificate_expiry != null && $value->forklift->ability_certificate_expiry > date('Y-m-d')) {
@@ -658,7 +663,7 @@
                                                     } elseif ($months1 < 45) {
                                                         echo '<span class=" my-1">' . $months1 . ' ' . __('messages.months') . '  </span><br>';
                                                     } elseif ($months1 < 0) {
-                                                        echo '<span class=" my-1">' . {{ __('messages.passed') }} . '</span>';
+                                                        echo '<span class=" my-1">{{ __('messages.passed') }}</span>';
                                                     } else {
                                                         echo $months1 . '<br>';
                                                     }
@@ -668,7 +673,7 @@
                                                     } elseif ($months2 < 45) {
                                                         echo '<span class=" my-1">' . $months2 . ' ' . __('messages.months') . '</span><br>';
                                                     } elseif ($months2 < 0) {
-                                                        echo '<span class=" my-1">' . {{ __('messages.passed') }} . '</span>';
+                                                        echo '<span class=" my-1">{{ __('messages.passed') }}</span>';
                                                     } else {
                                                         echo $months2 . '<br>';
                                                     }
