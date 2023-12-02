@@ -482,16 +482,22 @@
                                             <td>
                                                 @if ($value->id_card != null)
                                                     {!! __('messages.id') !!} <br>
+                                                @else
+                                                    -
                                                 @endif
                                                 @if ($value->license_image != null)
                                                     {!! __('messages.driving_license') !!} <br>
+                                                @else
+                                                    -
                                                 @endif
                                                 @if ($value->training_image != null)
                                                     {!! __('messages.forklift_training') !!} <br>
+                                                @else
+                                                    -
                                                 @endif
                                             </td>
                                             <td>
-                                                @if ($value->id_expiry == null)
+                                                @if ($value->id_expiry == null || $value->id_card == null)
                                                     {{ '-' }} <br>
                                                 @elseif ($value->id_expiry < date('Y-m-d', strtotime('now')))
                                                     <span style='color:#d70504'>
@@ -504,7 +510,7 @@
                                                                         {{ __('messages.valid') }}<span><br>
                                                 @endif
 
-                                                @if ($value->license_expiry == null)
+                                                @if ($value->license_expiry == null || $value->training_image == null)
                                                     {{ '-' }} <br>
                                                 @elseif ($value->license_expiry < date('Y-m-d', strtotime('now')))
                                                     <span style='color:#d70504'>
@@ -517,7 +523,7 @@
                                                                         {{ __('messages.valid') }}<span><br>
                                                 @endif
 
-                                                @if ($value->training_expiry == null)
+                                                @if ($value->training_expiry == null || $value->training_image == null)
                                                     {{ '-' }} <br>
                                                 @elseif ($value->training_expiry < date('Y-m-d', strtotime('now')))
                                                     <span style='color:#d70504'>
@@ -562,17 +568,17 @@
                                             </td>
                                             <td>
                                                 @php
-                                                    if ($value->id_renew != null) {
+                                                    if ($value->id_renew != null && $value->id_card != null) {
                                                         echo date('d-M-Y', strtotime($value->id_renew)) . '<br>';
                                                     } else {
                                                         echo '-';
                                                     }
-                                                    if ($value->license_renew != null) {
+                                                    if ($value->license_renew != null && $value->training_image != null) {
                                                         echo date('d-M-Y', strtotime($value->license_renew)) . '<br>';
                                                     } else {
                                                         echo '-';
                                                     }
-                                                    if ($value->training_renew != null) {
+                                                    if ($value->training_renew != null && $value->training_image != null) {
                                                         echo date('d-M-Y', strtotime($value->training_renew)) . '<br>';
                                                     } else {
                                                         echo '-';
@@ -580,11 +586,11 @@
                                                 @endphp
                                             </td>
                                             <td>
-                                                {{ $value->id_expiry != null ? date('d-M-Y', strtotime($value->id_expiry)) : '-' }}
+                                                {{ $value->id_expiry != null && $value->id_card != null ? date('d-M-Y', strtotime($value->id_expiry)) : '-' }}
                                                 <br>
-                                                {{ $value->license_expiry != null ? date('d-M-Y', strtotime($value->license_expiry)) : '-' }}
+                                                {{ ($value->license_expiry && $value->training_image != null) != null ? date('d-M-Y', strtotime($value->license_expiry)) : '-' }}
                                                 <br>
-                                                {{ $value->training_expiry != null ? date('d-M-Y', strtotime($value->training_expiry)) : '-' }}
+                                                {{ $value->training_expiry != null && $value->training_image != null ? date('d-M-Y', strtotime($value->training_expiry)) : '-' }}
                                                 <br>
                                             </td>
                                         </tr>
