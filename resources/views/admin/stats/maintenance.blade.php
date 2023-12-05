@@ -277,7 +277,6 @@
         });
     }
 
-
     nextPreventive()
 
     function nextPreventive() {
@@ -394,7 +393,7 @@
                 });
                 // Example range values
                 var range = ['{{ __('messages.more_than_1000') }}', "501-1000", "251-500", "101-250",
-                    "0-1000"
+                    "0-100"
                 ];
 
                 // Get the canvas element
@@ -482,7 +481,7 @@
                
                 // Example range values
                 var range = ['{{ __('messages.more_than_1000') }}', "501-1000", "251-500", "101-250",
-                    "0-1000"
+                    "0-100"
                 ];
 
                 // Get the canvas element
