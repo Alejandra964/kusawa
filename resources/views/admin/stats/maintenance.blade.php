@@ -256,43 +256,26 @@
 
     $("#search").on('click', function() {
         alarms()
+        maintenance()
     });
     maintenance()
 
     function maintenance() {
         $.ajax({
-            url: "{{ url('/admin/stats/maintenance/count') }}",
+            url: "{{ url('/admin/stats/maintenance/count') }}"  + "/" + $("#from").val() + "/" + $("#to").val(),
             method: "GET",
             dataType: "json",
             success: function(data) {
                 $("#maintenance_count").html(data.maintenance.length)
                 let percentage = (data.maintenance.length / data.all) * 100
                 $("#fleet_percentage").html(percentage.toFixed(0) + "%")
-
-                let preventive = 0,
-                    corrective = 0,
-                    general = 0;
-                for (let i = 0; i < data.maintenance.length; i++) {
-                    // console.log(data.maintenance[i].closest_maintenance);
-                    if (data.maintenance[i].closest_maintenance != null) {
-                        if (data.maintenance[i].closest_maintenance.preventive == 1) {
-                            preventive++;
-                        } else if (data.maintenance[i].closest_maintenance.preventive == 0) {
-                            general++;
-                        } else if (data.maintenance[i].closest_maintenance.preventive == 2) {
-                            corrective++;
-                        }
-                    }
-                }
-
-                $("#preventive_count").html(preventive)
-                $("#corrective_count").html(corrective)
-                $("#general_count").html(general)
+                $("#preventive_count").html(data.preventive)
+                $("#corrective_count").html(data.corrective)
+                $("#general_count").html(data.general)
             }
 
         });
     }
-
 
     nextPreventive()
 
@@ -410,7 +393,7 @@
                 });
                 // Example range values
                 var range = ['{{ __('messages.more_than_1000') }}', "501-1000", "251-500", "101-250",
-                    "0-1000"
+                    "0-100"
                 ];
 
                 // Get the canvas element
@@ -498,7 +481,7 @@
                
                 // Example range values
                 var range = ['{{ __('messages.more_than_1000') }}', "501-1000", "251-500", "101-250",
-                    "0-1000"
+                    "0-100"
                 ];
 
                 // Get the canvas element

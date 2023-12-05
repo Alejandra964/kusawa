@@ -206,7 +206,7 @@ class StatsController extends Controller
         }
         $from = $from . 'T04:00:00Z';
         $to = $to . 'T23:59:59Z';
-        $data =  $this->TcDeviceService->operatorAlarms($device_ids, $from, date('Y-m-d',strtotime($to . " +1 day")) . "T04:00:00Z" );
+        $data =  $this->TcDeviceService->operatorAlarms($device_ids, $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
         $counter = 0;
         foreach ($operator as $key => $value) {
             $response[$key] = $value;
@@ -269,7 +269,7 @@ class StatsController extends Controller
 
         $from = $from . ' 04:00:00';
         $to = $to . ' 23:59:59';
-        $events =  $this->TcDeviceService->eventsLocations($devices, $from, date('Y-m-d',strtotime($to . " +1 day")) . " 04:00:00" );
+        $events =  $this->TcDeviceService->eventsLocations($devices, $from, date('Y-m-d', strtotime($to . " +1 day")) . " 04:00:00");
 
         $operators = User::where('type', 'Forklift Operator')->get();
         foreach ($forklifts as $forklift) {
@@ -345,10 +345,35 @@ class StatsController extends Controller
     {
         return view('admin.stats.maintenance');
     }
-    public function maintenanceCount()
+    public function maintenanceCount($from, $to)
     {
+        $from .= " 00:00:00";
+        $to .= " 23:59:00";
+        $forklift_id = Forklift::pluck('id');
         $forklifts['all'] = Forklift::where('id', '>', 0)->count();
         $forklifts['maintenance'] = Forklift::where('status', 'Maintenance')->with('closest_maintenance')->get();
+        $forklifts['preventive'] = Maintenance::whereIn('forklift_id', $forklift_id)
+            ->where('status', 1)
+            ->where('preventive', 1)
+            ->where('completed_at', '>', $from)
+            ->where('completed_at', '<', $to)
+            ->count();
+
+        $forklifts['general'] = Maintenance::whereIn('forklift_id', $forklift_id)
+            ->where('status', 1)
+            ->where('preventive', 0)
+            ->where('completed_at', '>', $from)
+            ->where('completed_at', '<', $to)
+            ->count();
+
+        $forklifts['corrective'] = Maintenance::whereIn('forklift_id', $forklift_id)
+            ->where('status', 1)
+            ->where('preventive', 2)
+            ->where('completed_at', '>', $from)
+            ->where('completed_at', '<', $to)
+            ->count();
+
+            // dd($forklifts);
         return $forklifts;
     }
 
@@ -453,7 +478,7 @@ class StatsController extends Controller
             }
         }
 
-        $data = $this->TcDeviceService->maintenanceAlarmsCount(substr($device_ids, 0, -1), $from, date('Y-m-d',strtotime($to . " +1 day")) . "T04:00:00Z");
+        $data = $this->TcDeviceService->maintenanceAlarmsCount(substr($device_ids, 0, -1), $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
         // dd($data);
         $response['temperature'] = 0;
         $response['oil'] = 0;
@@ -515,7 +540,7 @@ class StatsController extends Controller
         $to = $to . 'T23:59:59Z';
 
         // dd($device_ids);
-        $summary  = $this->TcDeviceService->summary(substr($device_ids, 0, -1), $from, date('Y-m-d',strtotime($to . " +1 day")) . "T04:00:00Z" );
+        $summary  = $this->TcDeviceService->summary(substr($device_ids, 0, -1), $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
         // dd($summary);
         $time = 0;
 
@@ -559,7 +584,7 @@ class StatsController extends Controller
             $from = $current_date . 'T04:00:00Z';
             $to = $current_date . 'T23:59:59Z';
         }
-        $summary = $this->TcDeviceService->summary($device_ids, $from, date('Y-m-d',strtotime($to . " +1 day")) . "T04:00:00Z" );
+        $summary = $this->TcDeviceService->summary($device_ids, $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
         $idle = $this->TcDeviceService->idleTime($device_array, $from, $to);
 
         $percent_utilization = 0;
@@ -644,8 +669,8 @@ class StatsController extends Controller
         $results =  DB::connection('server_db')->table('tc_events')
             ->select('tc_events.*', 'tc_positions.*')
             ->whereDate('tc_events.eventtime', '>=', $from)
-            ->whereDate('tc_events.eventtime', '<=', date('Y-m-d',strtotime($to . " +1 day")) . " 04:00:00" )
-            ->where('tc_events.attributes',"like", '%crash%')
+            ->whereDate('tc_events.eventtime', '<=', date('Y-m-d', strtotime($to . " +1 day")) . " 04:00:00")
+            ->where('tc_events.attributes', "like", '%crash%')
             ->join('tc_positions', 'tc_events.positionid', '=', 'tc_positions.id')
             ->get();
         return $results;
@@ -713,11 +738,11 @@ class StatsController extends Controller
     {
 
         $operator  = User::where('type', "Forklift Operator")->with('company')->get();
-        $forklifts = Forklift::where('id','>',0)->with('device')->get();
-        foreach($forklifts as $fork){
+        $forklifts = Forklift::where('id', '>', 0)->with('device')->get();
+        foreach ($forklifts as $fork) {
             $ids = explode(',', $fork->operator_id);
-            foreach($operator as &$op){
-                if(in_array($op->id, $ids)){
+            foreach ($operator as &$op) {
+                if (in_array($op->id, $ids)) {
                     $op->forklift = $fork;
                 }
             }
@@ -739,7 +764,7 @@ class StatsController extends Controller
             $from = $current_date . 'T04:00:00Z';
             $to = $current_date . 'T23:59:59Z';
         }
-        $data =  $this->TcDeviceService->alarms($device_ids, $from, date('Y-m-d',strtotime($to . " +1 day")) . "T04:00:00Z" );
+        $data =  $this->TcDeviceService->alarms($device_ids, $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
 
         foreach ($response as $key => $value) {
             $response[$key]->braking  = 0;
