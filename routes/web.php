@@ -199,7 +199,7 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::get('/stats/control/ignition', [AdminStatsController::class, 'ignition']);
 
   Route::get('/stats/maintenance', [AdminStatsController::class, 'maintenance']);
-  Route::get('/stats/maintenance/count', [AdminStatsController::class, 'maintenanceCount']);
+  Route::get('/stats/maintenance/count/{from}/{to}', [AdminStatsController::class, 'maintenanceCount']);
   Route::get('/stats/maintenance/next/preventive', [AdminStatsController::class, 'nextPreventiveHours']);
   Route::get('/stats/maintenance/next/general', [AdminStatsController::class, 'nextGeneralHours']);
   Route::get('/stats/maintenance/odometer', [AdminStatsController::class, 'odometerMaintenance']);
@@ -354,7 +354,7 @@ Route::group(['middleware' => ['userauth']], function () {
   Route::get('/stats/control/ignition', [UserStatsController::class, 'ignition']);
 
   Route::get('/stats/maintenance', [UserStatsController::class, 'maintenance']);
-  Route::get('/stats/maintenance/count', [UserStatsController::class, 'maintenanceCount']);
+  Route::get('/stats/maintenance/count/{from}/{to}', [UserStatsController::class, 'maintenanceCount']);
   Route::get('/stats/maintenance/next/preventive', [UserStatsController::class, 'nextPreventiveHours']);
   Route::get('/stats/maintenance/next/general', [UserStatsController::class, 'nextGeneralHours']);
   Route::get('/stats/maintenance/odometer', [UserStatsController::class, 'odometerMaintenance']);

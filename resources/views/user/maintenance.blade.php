@@ -662,7 +662,12 @@
                 data: 'maintenance_at',
                 title: '{{ __("messages.maintenance_date") }}',
                 render: function(data, type, row) {
-                    if (row.maintenance_at) {
+                    if(row.completed_at != null){
+                        let date = row.completed_at != null ? row
+                            .completed_at.split(' ')[0] : '';
+                            
+                        return date;
+                    }else if (row.maintenance_at) {
                         let date = row.maintenance_at != null ? row
                             .maintenance_at.split(' ')[0] : '';
 
@@ -808,9 +813,7 @@
                         columns: ':visible:not(:last-child):not(:first-child)'
                     }
                 }
-
             ],
-
         });
     });
 </script>
