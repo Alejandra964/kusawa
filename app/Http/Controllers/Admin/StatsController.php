@@ -224,6 +224,20 @@ class StatsController extends Controller
         // dd($response);
         return $response;
     }
+    public function idlingEvents($from, $to)
+    {
+        $forklift = Forklift::where('id', '>', 0)->with('device')->get();
+        $device_ids = '';
+        foreach ($forklift as $value) {
+            if (isset($value->device)) {
+                $device_ids .= "deviceId=" . $value->device->tc_device_id . "&";
+            }
+        }
+        $from = $from . 'T04:00:00Z';
+        $to = $to . 'T23:59:59Z';
+        $data =  $this->TcDeviceService->idlingEvents(substr($device_ids, 0, -1), $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
+        return $data;
+    }
 
     public function ignition(Request $request)
     {
@@ -683,7 +697,6 @@ class StatsController extends Controller
 
     public function forklift_scoring(Request $request)
     {
-
         if (isset($request->from)) {
             $from = $request->from . 'T04:00:00Z';
             $to = $request->to . 'T23:59:59Z';
@@ -720,6 +733,7 @@ class StatsController extends Controller
             }
             $score = $value->expired_general_count + $value->expired_preventive_count + $value->corrective_count + $gas + $ability;
 
+
             if ($score == 0) {
                 $data['optimum']++;
             } elseif ($score < 3) {
@@ -732,6 +746,7 @@ class StatsController extends Controller
             $total += $score;
         }
         $data['avg'] = number_format(($total / count($forklift)), 1);
+        dd($data);
         return $data;
     }
     public function operator_scoring(Request $request)

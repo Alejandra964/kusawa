@@ -215,6 +215,7 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::get('/stats/productivity/utilization/{from}/{to}', [AdminStatsController::class, 'utilization']);
   Route::get('/stats/productivity/inactivity/{from}/{to}', [AdminStatsController::class, 'inactivity']);
   Route::get('/stats/productivity/gross/utilization/{from}/{to}', [AdminStatsController::class, 'grossUtilization']);
+  Route::get('/stats/productivity/idle/events/{from}/{to}', [AdminStatsController::class, 'idlingEvents']);
   
   Route::get('/stats/scoring', [AdminStatsController::class, 'scoring']);
   Route::get('/stats/scoring/forklift', [AdminStatsController::class, 'forklift_scoring']);
@@ -370,6 +371,7 @@ Route::group(['middleware' => ['userauth']], function () {
   Route::get('/stats/productivity/utilization/{from}/{to}', [UserStatsController::class, 'utilization']);
   Route::get('/stats/productivity/inactivity/{from}/{to}', [UserStatsController::class, 'inactivity']);
   Route::get('/stats/productivity/gross/utilization/{from}/{to}', [UserStatsController::class, 'grossUtilization']);
+  Route::get('/stats/productivity/idle/events/{from}/{to}', [UserStatsController::class, 'idlingEvents']);
     
   Route::get('/stats/scoring', [UserStatsController::class, 'scoring']);
   Route::get('/stats/scoring/forklift', [UserStatsController::class, 'forklift_scoring']);

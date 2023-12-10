@@ -712,6 +712,22 @@ class TcDeviceService
         return $data;
     }
 
+    public function idlingEvents($device_ids, $from, $to)
+    {
+        $sessionId = session('cookie');
+        $data = $device_ids . '&from=' . $from . '&to=' . $to . "&type=alarm";
+        $events = static::curl('/api/reports/events?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
+        $events = json_decode($events->response);
+        // dd($events);
+        $data = 0;
+        foreach ($events as $event) {
+            if ($event->type == 'alarm' && $event->attributes->alarm == "Idle") {
+                $data++;
+            }
+        }
+        return $data;
+    }
+
 
     public function deviceStatus($devices)
     {

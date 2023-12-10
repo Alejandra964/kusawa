@@ -288,6 +288,8 @@ return [
     'ignition_productivity' => 'Productividad Ignición',
     'productivity_driving' => 'Productividad Marcha',
     'productivity_load' => 'Productividad Carga',
+    'transported_kilograms' => 'Kilogramos desplazados',
+    'incidents' => "Incidencias",
 
     'shift_hours' => 'Horas de turno',
     'seat_belt' => 'Cinturón de seguridad',
