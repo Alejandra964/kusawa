@@ -105,7 +105,7 @@
                                         <div class="progress-bar not-observed" role="progressbar"
                                             style="width: 65%;background:#9e9d9e" aria-valuenow="50" aria-valuemin="0"
                                             aria-valuemax="100"></div>
-                                    </div>
+                                                                                                                                       </div>
                                     <span class="text-dark mr-2 font-size-lg font-weight-bolder p-3">
                                         {{ __('messages.with_observation') }}: <span id="observed">0</span>
                                     </span>
@@ -767,7 +767,7 @@
                                 </div>
                                 <!--end::Heading-->
                             </div>
-                            <!--end::Body-->
+                             <!--end::Body-->
                         </div>
                         <!--end::Engage widget 1-->
                     </div>

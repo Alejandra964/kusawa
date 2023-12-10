@@ -303,7 +303,8 @@ return [
     'ignition_productivity'=>'Ignition Productivity',
     'productivity_driving'=>'Productivity Driving',
     'productivity_load'=>'Productivity Load',
-
+    'transported_kilograms' => 'Transported Kilograms',
+    'incidents' => "Incidents",
     'seat_belt'=>'Seat belt',
     'checklist_configured'=>'Checklist configured',
     'inspection_configured'=>'Checklist configured',

@@ -263,6 +263,21 @@ class StatsController extends Controller
         return $response;
     }
 
+    public function idlingEvents($from, $to)
+    {
+        $forklift = Forklift::where('company_id', Auth::user()->company_id)->with('device')->get();
+        $device_ids = '';
+        foreach ($forklift as $value) {
+            if (isset($value->device)) {
+                $device_ids .= "deviceId=" . $value->device->tc_device_id . "&";
+            }
+        }
+        $from = $from . 'T04:00:00Z';
+        $to = $to . 'T23:59:59Z';
+        $data =  $this->TcDeviceService->idlingEvents(substr($device_ids, 0, -1), $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
+        return $data;
+    }
+
 
     public function ignition(Request $request)
     {
