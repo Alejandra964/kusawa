@@ -58,19 +58,21 @@ class DeviceController extends Controller
 
     public function update(Request $request)
     {
+        // dd($request->all());
         $device = Device::where('unique_identifier', $request->unique_identifier)->where('id', '!=', $request->device_id)->first();
         if (isset($device->id)) {
             return redirect()->back()->withErrors(['unique_identifier' => 'Unique Identifier already exists.']);
         }
 
-        $tc_response = $this->TcDeviceService->update($request);
+        $device = Device::find($request->device_id);
+        $tc_response = $this->TcDeviceService->update($request,$device->tc_device_id);
+        // dd($tc_response);
         if ($tc_response->responseCode == 200) {
-            $user = Device::find($request->device_id);
-            $user->name = $request->name;
-            $user->carrier = $request->carrier;
-            $user->device_contact = $request->phone;
-            $user->unique_identifier = $request->unique_identifier;
-            if ($user->save()) {
+            $device->name = $request->name;
+            $device->carrier = $request->carrier;
+            $device->device_contact = $request->phone;
+            $device->unique_identifier = $request->unique_identifier;
+            if ($device->save()) {
                 return redirect()->back()->with('success', 'Device updated successfully.');
             }
         }

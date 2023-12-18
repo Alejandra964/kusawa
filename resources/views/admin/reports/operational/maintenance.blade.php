@@ -981,7 +981,7 @@
                                             </td>
                                             {{-- <td>{{ (count($value->forklift->latest_corrective) != 0 && $value->forklift->latest_corrective != null ) ? explode(' ',$value->forklift->latest_corrective[count($value->forklift->latest_corrective) -1]->maintenance_at)[0] : '-' }}</td> --}}
                                             {{-- <td>{{ $value->forklift->latest_corrective != null ?? substr($value->forklift->latest_corrective[count($value->forklift->latest_corrective) -1]->maintenance_at, 0, strpos($value->forklift->latest_corrective[count($value->forklift->latest_corrective) -1]->maintenance_at, ' ') ?: strlen($value->forklift->latest_corrective[count($value->forklift->latest_corrective) -1]->maintenance_at)) }}</td> --}}
-                                            <td>{{ $value->forklift->corrective_count }}</td>
+                                            <td>{{ $value->forklift->completed_corrective_count }}</td>
                                             <td>{{ $value->temperature }}</td>
                                             <td>{{ $value->oil }}</td>
                                             <td>{{ $value->transmission }}</td>
@@ -1058,6 +1058,7 @@
     $(document).ready(function() {
 
         $("#forklift_table").DataTable({
+            "ordering": false,
             "paging": false,
             language: {
                 "sInfo": "@lang('messages.showing_entries', ['from' => '_START_', 'to' => '_END_', 'total' => '_TOTAL_'])"

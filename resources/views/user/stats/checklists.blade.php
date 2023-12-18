@@ -259,46 +259,52 @@
             success: function(data) {
 
 
-                // Sort the data based on the `cases` property in descending order
-                data.details.sort(function(a, b) {
-                    if (b.cases !== a.cases) {
-                        return b.cases - a.cases; // Sort by cases in descending order
-                    } else {
-                        // If cases are equal, sort by another property (e.g., "total_cases") in ascending order
-                        return a.total_cases - b.total_cases;
-                    }
+                var observations = data.observations
+                const questionCounts = observations.reduce((acc, observation) => {
+                    const {
+                        question
+                    } = observation;
+                    acc[question] = (acc[question] || 0) + 1;
+                    return acc;
+                }, {});
+                const questionStatistics = Object.keys(questionCounts).map(question => {
+                    const occurrences = questionCounts[question];
+                    const percentage = (occurrences / observations.length) * 100;
+                    return {
+                        question,
+                        occurrences,
+                        percentage: percentage.toFixed(2) + '%'
+                    };
                 });
-                console.log(data);
-
+                questionStatistics.sort((a, b) => b.occurrences - a.occurrences);
                 var html = ''
-                var all_cases = 0;
+                var all_cases = observations.length;
                 var remaining_cases = 0;
-                var remaining_total = 0;
-                for (let i = 0; i < data.observations.length; i++) {
-                    all_cases += data.observations[i].length
+                let display = 0;
+                for (let i = 0; i < questionStatistics.length; i++) {
                     if (i < 3) {
+                        display += questionStatistics[i].occurrences
                         html += '<tr>'
-                        html += '<td>' + data.observations[i].question + '</td>'
-                        html += '<td>' + data.observations[i].condition + '</td>'
-                        html += '<td>' + ((1 / data.observations.length) * 100)
-                            .toFixed(0) + '%</td>'
+                        html += '<td>' + questionStatistics[i].question + '</td>'
+                        html += '<td>' + questionStatistics[i].occurrences + '</td>'
+                        html += '<td>' + questionStatistics[i].percentage + '</td>'
                         html += '</tr>'
+
                     } else {
-                        remaining_cases += data.observations.length - 3
-                        remaining_total += data.observations.length
+                        remaining_cases += observations.length - display
                         break;
                     }
                 }
                 html += '<tr>'
                 html += '<td>{{ __('messages.other') }}</td>'
                 html += '<td>' + remaining_cases + '</td>'
-                html += '<td>' + (remaining_total != 0 ? ((remaining_cases / remaining_total) * 100)
+                html += '<td>' + (all_cases != 0 ? ((remaining_cases / all_cases) * 100)
                     .toFixed(0) : 0) + '%</td>'
                 html += '</tr>'
 
                 html += '<tr>'
                 html += '<th>TOTAL</th>'
-                html += '<th>' + remaining_total + '</th>'
+                html += '<th>' + all_cases + '</th>'
                 html += '<th>100%</th>'
                 html += '</tr>'
 
@@ -307,58 +313,23 @@
                 $("#observation_table").on('click', function() {
                     var columnCounts = {};
                     let html = ''
-
-                    // Iterate over the array
-                    for (var i = 0; i < data.observations.length; i++) {
-                        var observation = data.observations[i];
-
-                        // if (!columnCounts.some(item => item.question === data.observation[i].question)) {
-                        //     columnCounts.push({
-                        //         "question": data.observation[i].question,
-                        //         "value": data.observation[i].value
-                        //     });
-                        // }
-                        // var foundObject = columnCounts.find(item => item.question ===
-                        //     data.observation[i].question);
-
-                        // // Check if the object was found
-                        // if (foundObject) {
-                        //     // Increment the value property
-                        //     foundObject.value += 1;
-                        // }
-  
-    
+                    for (var i = 0; i < questionStatistics.length; i++) {
+                        var observation = questionStatistics[i];
                         html += '<tr>'
                         html += '<th>' + observation.question + '</th>'
-                        html += '<td>' + observation.condition + '</td>'
-                        html += '<td>' + ((1 / data.observations.length) * 100)
-                            .toFixed(0) +
-                            '%</td>'
+                        html += '<td>' + observation.occurrences + '</td>'
+                        html += '<td>' + observation.percentage +
+                            '</td>'
                         html += '</tr>'
                     }
-
-
-                    //     sum_cases += columnCounts[column]
-                    //     // console.log(column + " Count:", columnCounts[column]);
-                    // }
-
                     html += '<tr>'
                     html += '<th>TOTAL</th>'
-                    html += '<th>' + data.observations.length + '</th>'
+                    html += '<th>' + observations.length + '</th>'
                     html += '<th>100%</th>'
                     html += '</tr>'
-
-
                     $("#all_observation_body").html(html)
                     $("#observationModal").modal('show')
-
                 });
-                // $("#remark_count").html(data.observations)
-                // $("#cases_count").html(data.cases)
-                // let percent = ((data.cases / data.total_cases) * 100).toFixed(0)
-                // console.log(percent);
-                // if (percent != "NaN")
-                //     $("#in_percentage").html(percent + "%")
             }
         });
 

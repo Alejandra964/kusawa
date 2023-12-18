@@ -729,6 +729,7 @@
 
             $("#forklift_table").DataTable({
                 "paging": false,
+                "ordering": false,
                 language: {
                     "sInfo": "@lang('messages.showing_entries', ['from' => '_START_', 'to' => '_END_', 'total' => '_TOTAL_'])"
                 },

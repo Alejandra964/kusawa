@@ -312,7 +312,7 @@
                             <div class="col-lg-4 three-tabs spanflx p-0 ">
                                 <p class="fw-600">{{ __('messages.loadcontrol') }} </p>
                                 <span class="text-muted justify-content-start">
-                                    <i class="fa fa-clock"></i> &nbsp; <span id="loadState"> 0</span>&nbsp; Hs</span>
+                                    <i class="fa fa-clock"></i> &nbsp; <span id="load_state"> 0</span>&nbsp; kg</span>
 
                             </div>
 
@@ -645,7 +645,7 @@
                                                     style="color:white">{{ __('messages.productivity_driving') }}</span>
                                             </div>
                                         </th>
-                                        {{-- <th class="th-lg" scope="col">
+                                        <th class="th-lg" scope="col">
                                             <div>
                                                 <svg width="25" height="20" viewBox="0 0 25 20"
                                                     fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -656,7 +656,7 @@
                                                 <span
                                                     style="color:white">{{ __('messages.productivity_load') }}</span>
                                             </div>
-                                        </th> --}}
+                                        </th>
                                     </tr>
                                 </thead>
                                 <tbody class="text-left">
@@ -664,7 +664,7 @@
                                     @php($total_idle = 0)
                                     @php($total_driving = 0)
                                     @php($total_ignition = 0)
-                                        
+
                                     @foreach ($response as $key => $value)
                                         <tr class="forklifts" data="{{ json_encode($value) }}"
                                             style="cursor:pointer">
@@ -717,28 +717,29 @@
                                             </td>
                                             <td>{{ $value->forklift->current_operator != '' ? $value->forklift->current_operator : 'Not Assigned' }}
                                             </td>
-                                            <td>{{ (int) $value->utilization }}%</td>
+                                            <td>{{ $value->forklift->status == 'Maintenance' ? '0' : '100' }}%</td>
                                             <td>{{ (int) $value->idle }}</td>
                                             <td>{{ (int) $value->utilization }}%</td>
                                             <td>{{ (int) $value->drivingProductivity }}%</td>
-                                            {{-- <td>0</td> --}}
+                                            <td>0 kg</td>
                                         </tr>
-                                        @php($total_utilization += (int) $value->utilization)
+                                        @php($total_utilization += $value->forklift->status == 'Maintenance' ? 0 : 100)
                                         @php($total_ignition += (int) $value->utilization)
                                         @php($total_driving += (int) $value->drivingProductivity)
                                         @php($total_idle += (int) $value->idle)
-                                        @endforeach
-                                        <div>
-
-                                            <tr class="font-weight-bold bg-econdary mt-5">
-                                            <td colspan="3" ></td>
-                                            <td colspan="2" class="text-left">TOTAL {{ $key + 1 }} EQUIPOS</td>
-                                            <td>{{ number_format($total_utilization / ($key + 1) , 0) }}% </td>
-                                            <td>{{ number_format($total_idle / ($key + 1) , 0) }}</td>
-                                            <td>{{ number_format($total_ignition / ($key + 1) , 0) }}%</td>
-                                            <td>{{ number_format($total_driving / ($key + 1) , 0) }}%</td>
-                                            {{-- <td>0</td> --}}
-                                        </tr>
+                                    @endforeach
+                                    <tr class="font-weight-bold bg-secondary" style="font-size: large">
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th>TOTAL&nbsp;{{ $key + 1 }}&nbsp;EQUIPOS</th>
+                                        <th class="text-left"> </th>
+                                        <th>{{ number_format($total_utilization / ($key + 1), 0) }}% </th>
+                                        <th>{{ number_format($total_idle / ($key + 1), 0) }}</th>
+                                        <th>{{ number_format($total_ignition / ($key + 1), 0) }}%</th>
+                                        <th>{{ number_format($total_driving / ($key + 1), 0) }}%</th>
+                                        <th>0 kg</th>
+                                    </tr>
                                 </tbody>
                             </table>
                         </div>
@@ -777,8 +778,9 @@
 <script>
     $(document).ready(function() {
 
-        $("#forklift_table").DataTable({
+        var table = $("#forklift_table").DataTable({
             "paging": false,
+            "ordering": false,
             language: {
                 "sInfo": "@lang('messages.showing_entries', ['from' => '_START_', 'to' => '_END_', 'total' => '_TOTAL_'])"
             },
@@ -818,6 +820,16 @@
 
             ],
         });
+
+        // var dataTableNode = table.table().node();
+
+        // var firstRow = dataTableNode.getElementsByTagName('tbody')[0].getElementsByTagName('tr')[0];
+
+        // firstRow.remove();
+
+        // dataTableNode.getElementsByTagName('tbody')[0].appendChild(firstRow);
+
+
     });
     var today_navigate = {!! json_encode($today) !!}
     var from_navigate = {!! json_encode($from) !!}
@@ -1025,6 +1037,7 @@
         $(".forklifts").css("background-color", "");
         $(this).css("background-color", "#cfe4fd");
         var data = JSON.parse($(this).attr('data'));
+        console.log(data);
         selected = data
         let address = "-"
         let last_time = "-"

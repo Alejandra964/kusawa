@@ -178,6 +178,11 @@ class Forklift extends Model
         return $this->hasMany(Maintenance::class)->where('preventive', 2);
     }
 
+    public function completed_corrective()
+    {
+        return $this->corrective()->where('completed_at', '!=' ,null);
+    }
+
     public function general()
     {
         return $this->hasMany(Maintenance::class)->where('preventive', 0);

@@ -100,7 +100,8 @@
     <div class="col-md-8">
         <div class="card py-2 px-5">
             <div class="row">
-                <label class="col-md-1" style="  font-weight: bold;  margin-top: 10px;" for="">{{  __('messages.from') }}:</label>
+                <label class="col-md-1" style="  font-weight: bold;  margin-top: 10px;"
+                    for="">{{ __('messages.from') }}:</label>
                 <input class="col-md-4 form-control " id="from" type="date" value="{{ date('Y-m-d') }}">
 
                 <label class="col-md-1" style="font-weight: bold;margin-left: 80px;margin-top: 10px;"
@@ -165,6 +166,7 @@
                                 <div class="row">
 
                                     <h3 class="col-md-12 text-center">{{ __('messages.fleet_score') }}
+                                        <span id="avg_forklift"></span>
                                     </h3>
                                     <div class="mb-2 col-md-12" style="height: 300px;overflow:auto">
                                         <table id="observation_table" class="table text-center  mt-5">
@@ -191,6 +193,7 @@
                                 <div class="row">
 
                                     <h3 class="col-md-12 text-center">{{ __('messages.distribution_of_checklists') }}
+                                        <span id="avg_operator"></span>
                                     </h3>
                                     <div class="mb-2 col-md-12" style="height: 300px;overflow:auto">
                                         <table id="observation_table" class="table text-center  mt-5">
@@ -255,11 +258,9 @@
     var forkliftScoreChart
     var operatorScoreChart
 
-    $(document).on('ready', function() {
-
-
-    })
-
+    $("#search").on('click', function() {
+        operator()
+    });
 
 
 
@@ -320,13 +321,16 @@
                 });
                 forkliftScoreChart.render();
                 forkliftScoreChart.updateSeries([optimum, medium, defficient]);
+                const sortedData = data.list.sort((a, b) => b.score - a.score);
 
                 let html = ''
-                for (let i = 0; i < data.list.length; i++) {
-                    html += ' <tr><td>' + data.list[i].id + '</td><td>' + data.list[i].score + '</td></tr>'
+                for (let i = 0; i < sortedData.length; i++) {
+                    html += ' <tr><td>' + sortedData[i].id + '</td><td>' + sortedData[i].score +
+                        '</td></tr>'
                 }
-                html += ' <tr><th>Average</th><th>' + data.avg + '</th></tr>'
+                // html += ' <tr><th>Average</th><th>' + data.avg + '</th></tr>'
                 $("#fleet_score_body").html(html)
+                $("#avg_forklift").html("(" + data.avg + ")")
             }
         });
 
@@ -338,9 +342,14 @@
 
     function operator() {
         $.ajax({
-            url: "{{ url('admin/stats/scoring/operator') }}",
+            url: "{{ url('admin/stats/scoring/operator') }}" + "/" + $("#from").val() + "/" + $("#to")
+                .val(),
             method: "GET",
             dataType: "json",
+            beforeSend: function(){
+                $("#operator_score_body").html('')
+                $("#avg_operator").html(0)
+            },
             success: function(data) {
 
                 let optimum = (data.optimum * 100) / (data.optimum + data.medium + data.defficient)
@@ -392,15 +401,24 @@
                 operatorScoreChart.render();
                 operatorScoreChart.updateSeries([optimum, medium, defficient]);
 
+                let array = []
                 let html = ''
                 for (let i = 0; i < data.response.length; i++) {
-                    html += ' <tr><td>' + data.response[i].name + '</td><td>' + parseInt(data.response[i]
-                            .accelerations + data.response[i].impacts + data.response[i].braking) +
-                        '</td></tr>'
+                    array.push({
+                        'name' : data.response[i].name,
+                        'score': data.response[i].score
+                    })
                 }
-                html += ' <tr><th>Average</th><th>' + (data.total / data.response.length).toFixed(1) +
-                    '</th></tr>'
+                console.log(array);
+                const sortedData = array.sort((a, b) => b.score - a.score);
+                let total = 0;
+                let i = 0
+                for (; i < sortedData.length; i++) {
+                    total += sortedData[i].score
+                    html += ' <tr><td>' + sortedData[i].name + '</td><td>' + sortedData[i].score + '</td></tr>'
+                }
                 $("#operator_score_body").html(html)
+                $("#avg_operator").html( "(" +  (total / (i)).toFixed(1) + ")")
             }
         });
 

@@ -513,7 +513,7 @@ return [
     "sharpTurn" => "Giro Brusco",
 
     "ignitionOff" => "Encendido apagado",
-    "engineOff" => "Motor Apagado",
+    "engineOff" => "Motor Encendido",
     "ignitionOn" => "Encendido conectado",
     "engineOn" => "Motor Apagado",
     "geofenceExit" => "Salida de geocerca",

@@ -173,12 +173,14 @@
                 <form action="{{ url('admin/scoring/operator') }}" method="GET">
                     <div class="row">
                         @csrf
-                        <label class="col-md-1" style="    margin-top: 10px;" for="">{{  __('messages.from') }}:</label>
+                        <label class="col-md-1" style="    margin-top: 10px;"
+                            for="">{{ __('messages.from') }}:</label>
                         <input class="col-md-4 form-control " name="from" type="date"
                             value="{{ $from }}">
                         {{-- </div> 
                     <div class="row"> --}}
-                        <label class="col-md-1" style="    margin-top: 10px;" for="">{{ __('messages.to') }}:</label>
+                        <label class="col-md-1" style="    margin-top: 10px;"
+                            for="">{{ __('messages.to') }}:</label>
                         <input class="col-md-4 form-control" name="to" value="{{ $to }}"
                             type="date">
                         <div class="col-md-1">
@@ -222,7 +224,7 @@
                             <div class="col-lg-5 three-tabs spanflx p-0 ">
                                 <h4 class="fw-600">{{ __('messages.number_of_faults') }}</h4>
                                 <span class="text-muted">
-                                    <span id="fork_temperature">0</span>
+                                    <span id="operator_score">0</span>
                                 </span>
                                 <h4 class="fw-600">{{ __('messages.scoring') }}</h4>
                                 <span class="text-muted">
@@ -242,7 +244,7 @@
                                                     style="border-radius:50%;width:20px;  height:20px; background: #6f8e84">
                                                 </div>
                                             </td>
-                                            <td class="text-center">&nbsp;0&nbsp;{{ __('messages.observations') }}
+                                            <td class="text-center">&nbsp;0&nbsp;{{ __('messages.or') }} 1&nbsp;{{ __('messages.observations') }}
                                             </td>
                                         </tr>
                                         <tr>
@@ -252,7 +254,7 @@
                                                     style="border-radius:50%;width:20px;  height:20px; background: #f9c95b">
                                                 </div>
                                             </td>
-                                            <td class="text-center">&nbsp;1&nbsp; {{ __('messages.or') }} 2
+                                            <td class="text-center">&nbsp;2 - 5
                                                 {{ __('messages.observations') }}</td>
                                         </tr>
                                         <tr>
@@ -262,7 +264,7 @@
                                                     style="border-radius:50%;width:20px;  height:20px; background: #d70504">
                                                 </div>
                                             </td>
-                                            <td class="text-center">&nbsp;3&nbsp;{{ __('messages.observations') }}
+                                            <td class="text-center">&nbsp; > 5 &nbsp;{{ __('messages.observations') }}
                                             </td>
                                         </tr>
 
@@ -306,8 +308,7 @@
                                                     xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512"
                                                     xml:space="preserve">
                                                     <g>
-                                                        <path
-                                                            d="M474.045,173.813c-4.201,1.371-6.494,5.888-5.123,10.088c7.571,23.199,11.411,47.457,11.411,72.1
+                                                        <path d="M474.045,173.813c-4.201,1.371-6.494,5.888-5.123,10.088c7.571,23.199,11.411,47.457,11.411,72.1
                                                 c0,62.014-24.149,120.315-68,164.166s-102.153,68-164.167,68s-120.316-24.149-164.167-68S16,318.014,16,256
                                                 S40.149,135.684,84,91.833s102.153-68,164.167-68c32.889,0,64.668,6.734,94.455,20.017c28.781,12.834,54.287,31.108,75.81,54.315
                                                 c3.004,3.239,8.066,3.431,11.306,0.425c3.24-3.004,3.43-8.065,0.426-11.306c-23-24.799-50.26-44.328-81.024-58.047
@@ -315,8 +316,7 @@
                                                 c0,66.287,25.814,128.607,72.687,175.479c46.872,46.873,109.192,72.687,175.48,72.687s128.608-25.813,175.48-72.687
                                                 c46.873-46.872,72.687-109.192,72.687-175.479c0-26.332-4.105-52.26-12.201-77.064
                                                 C482.762,174.736,478.245,172.445,474.045,173.813z" />
-                                                        <path
-                                                            d="M504.969,83.262c-4.532-4.538-10.563-7.037-16.98-7.037s-12.448,2.499-16.978,7.034l-7.161,7.161
+                                                        <path d="M504.969,83.262c-4.532-4.538-10.563-7.037-16.98-7.037s-12.448,2.499-16.978,7.034l-7.161,7.161
                                                 c-3.124,3.124-3.124,8.189,0,11.313c3.124,3.123,8.19,3.124,11.314-0.001l7.164-7.164c1.51-1.512,3.52-2.344,5.66-2.344
                                                 s4.15,0.832,5.664,2.348c1.514,1.514,2.348,3.524,2.348,5.663s-0.834,4.149-2.348,5.663L217.802,381.75
                                                 c-1.51,1.512-3.52,2.344-5.66,2.344s-4.15-0.832-5.664-2.348L98.747,274.015c-1.514-1.514-2.348-3.524-2.348-5.663
@@ -410,11 +410,10 @@
                                     <path
                                         d="M16.1648 11.0465C16.1675 11.0558 17.1637 14.0074 16.1235 16.2717L19.1119 17.2416L18.8224 18.1335L14.7163 16.8009L15.0488 16.2885C16.2967 14.3661 15.2788 11.3484 15.2755 11.3397L16.1648 11.0465Z"
                                         fill="white" />
-                                    <rect x="30" y="3" width="6" height="26"
-                                        fill="white" />
+                                    <rect x="30" y="3" width="6" height="26" fill="white" />
                                 </svg>
 
-                                <span  style="color:white">{{ __('messages.impacts') }}</span>
+                                <span style="color:white">{{ __('messages.impacts') }}</span>
                             </div>
                         </th>
                         <th class="th-lg" scope="col">
@@ -426,8 +425,7 @@
                                         fill="white" />
                                     <mask id="mask0_136_140" style="mask-type:luminance" maskUnits="userSpaceOnUse"
                                         x="31" y="0" width="9" height="20">
-                                        <path d="M31.9639 0.119263H39.0035V19.7939H31.9639V0.119263Z"
-                                            fill="white" />
+                                        <path d="M31.9639 0.119263H39.0035V19.7939H31.9639V0.119263Z" fill="white" />
                                     </mask>
                                     <g mask="url(#mask0_136_140)">
                                         <path d="M32.9035 0.118896V18.992H39.0038V19.7829H31.9653V0.118896H32.9035Z"
@@ -560,8 +558,8 @@
                                     <path
                                         d="M12.2679 25.7273L11.3076 29.4214L12.1704 28.6134L11.6276 31.3586L12.3 30.7466L12.028 34.3659L12.9747 29.6688L12.1195 30.4196L12.7066 27.5881L11.9039 28.351L12.2679 25.7273Z"
                                         fill="white" />
-                                    <mask id="mask0_0_1" style="mask-type:luminance" maskUnits="userSpaceOnUse"
-                                        x="2" y="21" width="9" height="11">
+                                    <mask id="mask0_0_1" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="2"
+                                        y="21" width="9" height="11">
                                         <path
                                             d="M6.31641 21.0879L10.6736 23.4695L6.35699 31.3668L1.99977 28.9851L6.31641 21.0879Z"
                                             fill="white" />
@@ -662,9 +660,24 @@
                         <tbody class="text-left">
                             @foreach ($response as $value)
                                 @php
-                                    $score = $value->impacts + $value->speed + $value->braking + $value->idle;
+                                    $document = 0;
+                                    if (in_array(null, [$value->id_card, $value->license_image, $value->training_image])) {
+                                        $document = 1;
+                                    } else {
+                                        $expiryDates = [$value->training_expiry, $value->id_expiry, $value->license_expiry];
+                                        $currentDate = strtotime('now');
+                                        foreach ($expiryDates as $expiryDate) {
+                                            if ($expiryDate !== null && strtotime($expiryDate) < $currentDate) {
+                                                $document = 1;
+                                                break;
+                                            }
+                                        }
+                                    }
+                                    $daily_inspection = $value->daily_inspection == null ? 1 : 0;
+                                    $score = $value->impacts + $value->speed + $value->braking + $value->idle + $daily_inspection + $document;
                                 @endphp
-                                <tr class="operators" data="{{ json_encode($value) }}" style="cursor:pointer" score="{{ $score }}">
+                                <tr class="operators" data="{{ json_encode($value) }}" style="cursor:pointer"
+                                    score="{{ $score }}">
                                     <td>
                                         @if ($value->company != null)
                                             {{ $value->company->name }}
@@ -674,11 +687,11 @@
                                     </td>
                                     <td>
 
-                                        @if ($score == 0)
+                                        @if ($score < 2)
                                             <div
                                                 style="border-radius:50%;width:20px;margin-left:10px; height:20px; background: #6f8e84">
                                             </div>
-                                        @elseif($score < 3)
+                                        @elseif($score < 6)
                                             <div
                                                 style="border-radius:50%;width:20px;margin-left:10px; height:20px; background: #f9c95b">
                                             </div>
@@ -694,8 +707,8 @@
                                     <td>{{ $value->idle }}</td>
                                     <td>{{ $value->speed }}</td>
                                     <td>{{ $value->braking }}</td>
-                                    <td>0</td>
-                                    <td>0</td>
+                                    <td>{{ $daily_inspection }}</td>
+                                    <td>{{  $document }}</td>
 
                                 </tr>
                             @endforeach
@@ -717,48 +730,49 @@
     $(document).on('ready', function() {
 
 
-$("#forklift_table").DataTable({
-    "paging": false,
-    language: {
-        "sInfo": "@lang('messages.showing_entries', ['from' => '_START_', 'to' => '_END_', 'total' => '_TOTAL_'])"
-    },
-    dom: 'Bfrtip',
-    buttons: [{
-            extend: 'pdfHtml5',
-            text: '{{ __('messages.export') }} ',
-            title: $('h3').text(),
-            orientation: 'landscape',
-            pageSize: 'LEGAL',
-            exportOptions: {
-                columns: ':visible:not(:nth-child(2))'
+        $("#forklift_table").DataTable({
+            "ordering": false,
+            "paging": false,
+            language: {
+                "sInfo": "@lang('messages.showing_entries', ['from' => '_START_', 'to' => '_END_', 'total' => '_TOTAL_'])"
             },
+            dom: 'Bfrtip',
+            buttons: [{
+                    extend: 'pdfHtml5',
+                    text: '{{ __('messages.export') }} ',
+                    title: $('h3').text(),
+                    orientation: 'landscape',
+                    pageSize: 'LEGAL',
+                    exportOptions: {
+                        columns: ':visible:not(:nth-child(2))'
+                    },
 
-        }, {
-            extend: 'print',
-            text: '{{ __('messages.print_pdf') }}',
-            title: $('h3').text(),
-            exportOptions: {
-                columns: ':visible:not(:nth-child(2))',
-            },
-        }, {
-            extend: 'excel',
-            text: '{{ __('messages.Excel') }}',
-            title: $('h3').text(),
-            exportOptions: {
-                columns: ':visible:not(:nth-child(2))'
-            }
-        },
-        {
-            extend: 'copy',
-            text: '{{ __('messages.Copy') }}',
-            title: $('h3').text(),
-            exportOptions: {
-                columns: ':visible:not(:nth-child(2))'
-            }
-        }
+                }, {
+                    extend: 'print',
+                    text: '{{ __('messages.print_pdf') }}',
+                    title: $('h3').text(),
+                    exportOptions: {
+                        columns: ':visible:not(:nth-child(2))',
+                    },
+                }, {
+                    extend: 'excel',
+                    text: '{{ __('messages.Excel') }}',
+                    title: $('h3').text(),
+                    exportOptions: {
+                        columns: ':visible:not(:nth-child(2))'
+                    }
+                },
+                {
+                    extend: 'copy',
+                    text: '{{ __('messages.Copy') }}',
+                    title: $('h3').text(),
+                    exportOptions: {
+                        columns: ':visible:not(:nth-child(2))'
+                    }
+                }
 
-    ],
-});
+            ],
+        });
 
 
         $("#reports_menu").addClass("menu-item-active");
@@ -775,12 +789,15 @@ $("#forklift_table").DataTable({
         $(this).css("background-color", "#cfe4fd");
         var data = JSON.parse($(this).attr('data'));
         var score = $(this).attr('score');
-        if(score == 0){
-            $("#score").html('<div style="border-radius:50%;width:20px;  height:20px; background: #6f8e84"></div>"')
-        }else if(score < 3){
-            $("#score").html('<div style="border-radius:50%;width:20px;  height:20px; background: #f9c95b"></div>"')
-        }else{
-            $("#score").html('<div style="border-radius:50%;width:20px;  height:20px; background: #d70504"></div>"')
+        if (score < 2) {
+            $("#score").html(
+                '<div style="border-radius:50%;width:20px;  height:20px; background: #6f8e84"></div>"')
+        } else if (score < 6) {
+            $("#score").html(
+                '<div style="border-radius:50%;width:20px;  height:20px; background: #f9c95b"></div>"')
+        } else {
+            $("#score").html(
+                '<div style="border-radius:50%;width:20px;  height:20px; background: #d70504"></div>"')
         }
         $("#operator_name").html(data.name)
         $("#operator_phone").html(data.phone)
@@ -788,6 +805,7 @@ $("#forklift_table").DataTable({
         $("#operator_id").html(data.operator_id)
         $("#operator_key").html(data.ibutton_key)
         $("#operator_company_join").html(data.date_of_joining)
+        $("#operator_score").html(score)
 
         if (data.company != null) {
             $("#operator_company").html(data.company.name)
