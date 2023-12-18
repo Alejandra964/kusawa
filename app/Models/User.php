@@ -75,4 +75,8 @@ class User extends Authenticatable
     {
         return $this->hasOne("App\Models\Warehouse", "id", "warehouse_id");
     }    
+
+    public function daily_inspection(){
+        return $this->hasOne(ForkliftInspection::class,'operator_id','id')->where('created_at', '>=', now()->subDay()) ;
+    }
 }

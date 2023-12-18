@@ -429,7 +429,7 @@ class StatsController extends Controller
             ->where('completed_at', '<', $to)
             ->count();
 
-            // dd($forklifts);
+        // dd($forklifts);
 
         return $forklifts;
     }
@@ -637,6 +637,13 @@ class StatsController extends Controller
         }
         $summary = $this->TcDeviceService->summary($device_ids, $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
         $idle = $this->TcDeviceService->idleTime($device_array, $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
+        $movingTime = $this->TcDeviceService->io499($device_array, date('Y-m-d 04:00:00', strtotime($from)), date('Y-m-d', strtotime($to . " +1 day")) . " 04:00:00");
+
+
+        $moving = 0;
+        foreach ($movingTime as $val) {
+            $moving += (int) $val['movingTime'];
+        }
 
         $percent_utilization = 0;
         foreach ($summary as $key => $util) {
@@ -656,12 +663,17 @@ class StatsController extends Controller
 
         // Calculate the difference in days
         $interval = $from->diff($to);
-        $daysDifference = $interval->days;
+        $daysDifference = ($interval->days > 0 ? $interval->days : 1);
+        // dd( $daysDifference);
+
+        $moving = ($moving * 100) / (8 * $daysDifference * count($movingTime)); 
 
         $data['days'] = $daysDifference + 1;
         $data['idle'] = ($idle * 5) / 60;
+        $data['moving'] = $moving;
         $data['fit'] = $percent_utilization;
         $data['not'] = ((isset($key) && $key != 0 ? $key + 1 : 1) * 8);
+
 
         return $data;
     }
@@ -803,12 +815,9 @@ class StatsController extends Controller
         $data['avg'] = number_format(($total / count($forklift)), 1);
         return $data;
     }
-    public function operator_scoring(Request $request)
+    public function operator_scoring($from,$to)
     {
-
-        // $operator  = User::where('company_id', Auth::user()->company_id)->where('type', "Forklift Operator")->with('company', 'forklift.device')->get();
-        // dd($operator);
-        $operator  = User::where('company_id', Auth::user()->company_id)->where('type', "Forklift Operator")->with('company')->get();
+        $operator  = User::where('company_id', Auth::user()->company_id)->where('type', "Forklift Operator")->with('company', 'daily_inspection')->get();
         $forklifts = Forklift::where('company_id', Auth::user()->company_id)->with('device')->get();
         foreach ($forklifts as $fork) {
             $ids = explode(',', $fork->operator_id);
@@ -818,70 +827,95 @@ class StatsController extends Controller
                 }
             }
         }
-        $device_ids = '';
+        $device_ids = [];
         $response = [];
         foreach ($operator as $value) {
             if (isset($value->forklift->device)) {
-                $device_ids .= "deviceId=" . $value->forklift->device->tc_device_id . "&";
+                array_push($device_ids, $value->forklift->device->tc_device_id);
             }
-            array_push($response, $value);
         }
-        $device_ids = substr($device_ids, 0, -1);
-        if (isset($request->from)) {
-            $from = $request->from . 'T04:00:00Z';
-            $to = $request->to . 'T23:59:59Z';
-        } else {
-            $current_date = date('Y-m-d', strtotime('now'));
-            $from = $current_date . 'T04:00:00Z';
-            $to = $current_date . 'T23:59:59Z';
-        }
-        $data =  $this->TcDeviceService->alarms($device_ids, $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
-
-        foreach ($response as $key => $value) {
+        $from = $from . 'T04:00:00Z';
+        $to = $to . 'T23:59:59Z';
+        $data =  $this->TcDeviceService->operatorAlarms($device_ids, $from, $to);
+        $counter = 0;
+        foreach ($operator as $key => $value) {
+            $response[$key] = $value;
             $response[$key]->braking  = 0;
             $response[$key]->impacts  = 0;
             $response[$key]->accelerations  = 0;
-            foreach ($data as $val) {
-                if (isset($value->forklift->device) && $value->forklift->device->tc_device_id == $val['deviceId']) {
-                    $response[$key]->braking  = $val['hardBreaking'];
-                    $response[$key]->impacts  = $val['impacts'];
-                    $response[$key]->accelerations  = $val['harshAcceleration'];
-                    // dd($response);
-                } else {
+            $response[$key]->speed  = 0;
+            $response[$key]->idle  = 0;
+            foreach ($data as $d) {
+                foreach ($d['hardBreaking'] as $val) {
+                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
+                    if ($value->ibutton_key == $result) {
+                        $response[$key]->braking++;
+                        $counter++;
+                    }
+                }
+                foreach ($d['impacts'] as $val) {
+                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
+                    if ($value->ibutton_key == $result) {
+                        $response[$key]->impacts++;
+                        $counter++;
+                    }
+                }
+                foreach ($d['harshAcceleration'] as $val) {
+                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
+                    if ($value->ibutton_key == $result) {
+                        $response[$key]->accelerations++;
+                        $counter++;
+                    }
+                }
+                foreach ($d['OverSpeed'] as $val) {
+                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
+                    if ($value->ibutton_key == $result) {
+                        $response[$key]->speed++;
+                        $counter++;
+                    }
+                }
+                foreach ($d['idle'] as $val) {
+                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
+                    if ($value->ibutton_key == $result) {
+                        $response[$key]->idle++;
+                        $counter++;
+                    }
                 }
             }
         }
-
-
         $data = [];
-        $data['response'] = $response;
         $data['optimum'] = 0;
         $data['medium'] = 0;
         $data['defficient'] = 0;
         $data['total'] = 0;
-
         $total = 0;
-
-        // dd($response);
-        foreach ($response as $value) {
-            $score = $value->accelerations + $value->braking + $value->impacts;
-            if ($score == 0) {
+        foreach ($response as &$value) {
+            $document = 0;
+            if (in_array(null, [$value->id_card, $value->license_image, $value->training_image])) {
+                $document = 1;
+            } else {
+                $expiryDates = [$value->training_expiry, $value->id_expiry, $value->license_expiry];
+                $currentDate = strtotime('now');
+                foreach ($expiryDates as $expiryDate) {
+                    if ($expiryDate !== null && strtotime($expiryDate) < $currentDate) {
+                        $document = 1;
+                        break;
+                    }
+                }
+            }
+            $daily_inspection = $value->daily_inspection == null ? 1 : 0;
+            $score = $value->impacts + $value->speed + $value->braking + $value->idle + $daily_inspection + $document;
+            if ($score < 2) {
                 $data['optimum']++;
-            } elseif ($score < 3) {
+            } elseif ($score < 6) {
                 $data['medium']++;
             } else {
                 $data['defficient']++;
             }
+            $value->score = $score;
             $total += $score;
         }
-        // dd($response);  
-        // $from = explode("T", $from)[0];
-        // $to = explode("T", $to)[0];
-
-
-        // $data['response'] = $response;
-        // $data['operator'] = $operator;
-        // dd($data);
+        $data['response'] = $response;
         return $data;
     }
 

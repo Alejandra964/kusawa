@@ -12,6 +12,7 @@ use Config;
 use Dflydev\DotAccessData\Data;
 use Illuminate\Database\Eloquent\Casts\Json;
 use Illuminate\Support\Facades\DB;
+use NumberFormatter;
 use PhpParser\JsonDecoder;
 
 class TcDeviceService
@@ -81,11 +82,11 @@ class TcDeviceService
     }
 
 
-    public function update($request)
+    public function update($request, $id)
     {
         $sessionId = session('cookie');
         $tc_device = new stdClass();
-        $tc_device->id = $request->user_id;
+        $tc_device->id = $id;
         $tc_device->phone = $request->phone;
         $tc_device->name =  $request->name;
         $tc_device->uniqueId =  $request->unique_identifier;
@@ -218,12 +219,12 @@ class TcDeviceService
         // $events = static::curl('/api/reports/events?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
         // $events = json_decode($events->response);
         $events =  DB::connection('server_db')->table('tc_events')
-        ->select('tc_events.*', 'tc_positions.latitude',  'tc_positions.speed', 'tc_positions.longitude', 'tc_positions.attributes as p_attributes')
-        ->where('tc_events.eventtime', '>=', $from)
-        ->where('tc_events.eventtime', '<=', $to)
-        ->whereIn('tc_events.deviceid', [$device_ids])
-        ->join('tc_positions', 'tc_events.positionid', '=', 'tc_positions.id')
-        ->get();
+            ->select('tc_events.*', 'tc_positions.latitude',  'tc_positions.speed', 'tc_positions.longitude', 'tc_positions.attributes as p_attributes')
+            ->where('tc_events.eventtime', '>=', $from)
+            ->where('tc_events.eventtime', '<=', $to)
+            ->whereIn('tc_events.deviceid', [$device_ids])
+            ->join('tc_positions', 'tc_events.positionid', '=', 'tc_positions.id')
+            ->get();
         // dd($events);
         $device_array = [];
         // $data['harshAcceleration'] = 0;
@@ -394,6 +395,8 @@ class TcDeviceService
         $data['impacts_operators'] = 0;
         $data['impacts'] = [];
         foreach ($events as $key => $event) {
+            // dd($event);
+            $event->eventtime = date('Y-m-d H:i:s', strtotime($event->eventtime . ' -4 hours'));
             // $position = null;
             // if ($event->positionId != 0) {
             //     $position = DB::connection('server_db')->table('tc_positions')
@@ -833,6 +836,88 @@ class TcDeviceService
         // dd($summary);
         return $summary;
     }
+
+    public function io499($device_ids, $from, $to)
+    {
+        // $result = DB::connection('server_db')->table('tc_positions')
+        // ->select('deviceid')
+        // ->selectRaw('MIN(ABS(TIMESTAMPDIFF(SECOND, servertime, ?))) as time_difference_from', [$from])
+        // ->selectRaw('MIN(ABS(TIMESTAMPDIFF(SECOND, servertime, ?))) as time_difference_to', [$to])
+        // ->selectRaw('JSON_UNQUOTE(JSON_EXTRACT(attributes, "$.io449")) as io449_from')
+        // ->selectRaw('LAG(JSON_UNQUOTE(JSON_EXTRACT(attributes, "$.io449"))) OVER (PARTITION BY deviceid ORDER BY ABS(TIMESTAMPDIFF(SECOND, servertime, ?))) as io449_to', [$to])
+        // ->whereIn('deviceid', $device_ids)
+        // ->groupBy('deviceid')
+        // ->get();
+        // $result_from = DB::connection('server_db')->table('tc_positions')
+        // ->select('deviceid', 'servertime', 'attributes')
+        // ->selectRaw('ABS(TIMESTAMPDIFF(SECOND, servertime, ?)) as time_difference_from', [$from])
+        // ->whereIn('deviceid', $device_ids)
+        // ->orderBy('time_difference_from')
+        // ->groupBy('deviceid')
+        // ->havingRaw('time_difference_from = MIN(ABS(TIMESTAMPDIFF(SECOND, servertime, ?)))', [$from])
+        // ->get();
+
+
+
+        $result_from = DB::connection('server_db')
+            ->table('tc_positions as p1')
+            ->select('p1.*')
+            ->join(DB::raw('(SELECT deviceid, MAX(servertime) as max_servertime
+               FROM tc_positions
+               WHERE servertime <= \'' . $from . '\'
+               AND deviceid IN (' . implode(',', $device_ids) . ')
+               GROUP BY deviceid) as p2'), function ($join) {
+                $join->on('p1.deviceid', '=', 'p2.deviceid')
+                    ->on('p1.servertime', '=', 'p2.max_servertime');
+            })
+            ->where('p1.servertime', '<=', $from)
+            ->get();
+
+        $result_to = DB::connection('server_db')
+            ->table('tc_positions as p1')
+            ->select('p1.*')
+            ->join(DB::raw('(SELECT deviceid, MAX(servertime) as max_servertime
+               FROM tc_positions
+               WHERE servertime <= \'' . $to . '\'
+               AND deviceid IN (' . implode(',', $device_ids) . ')
+               GROUP BY deviceid) as p2'), function ($join) {
+                $join->on('p1.deviceid', '=', 'p2.deviceid')
+                    ->on('p1.servertime', '=', 'p2.max_servertime');
+            })
+            ->where('p1.servertime', '<=', $to)
+            ->get();
+
+        //     print_r($result_from);
+        // print_r($result_to);
+        $response = [];
+        foreach ($result_from as $value) {
+            foreach ($result_to as $val) {
+                if ($value->deviceid == $val->deviceid) {
+                    $attributes_from = json_decode($value->attributes);
+                    $attributes_to = json_decode($val->attributes);
+                    if($attributes_from == null || $attributes_to == null){
+                        // print_r($attributes_from);
+                        // print_r($attributes_to);
+                    }
+                    // print_r(property_exists($attributes_from,'io449'));die();
+                    $io449_from = isset($attributes_from->io449) ? $attributes_from->io449 : 0;
+                    $io449_to = isset($attributes_to->io449) ? $attributes_to->io449 : 0;
+                    $hours = ($io449_to - $io449_from) / 3600;
+                    // array_push($response, ['deviceId' => $value->deviceid, 'movingTime' => number_format($hours, 1)]);
+                    $existingDeviceIds = array_column($response, 'deviceId');
+
+                    if (!in_array($value->deviceid, $existingDeviceIds)) {
+                        // If deviceId does not exist, push the data
+                        array_push($response, ['deviceId' => $value->deviceid, 'movingTime' => number_format($hours, 1)]);
+                    }
+                }
+            }
+        }
+        
+        // print_r($result_from);
+        // dd($response);
+        return($response);
+    }
     public function movingTime($devices, $from, $to)
     {
 
@@ -899,7 +984,7 @@ class TcDeviceService
 
         foreach ($events as $event) {
             $deviceId = $event->deviceId;
-    
+
             if (!isset($deviceMovingTimes[$deviceId])) {
                 $deviceMovingTimes[$deviceId] = [
                     'isMoving' => false,
@@ -907,9 +992,9 @@ class TcDeviceService
                     'totalMovingTime' => 0,
                 ];
             }
-    
+
             $deviceInfo = &$deviceMovingTimes[$deviceId];
-    
+
             if ($event->type === 'deviceMoving' && !$deviceInfo['isMoving']) {
                 // If a 'deviceMoving' event is encountered and the device is not already moving, start tracking moving time.
                 $deviceInfo['isMoving'] = true;
@@ -925,7 +1010,7 @@ class TcDeviceService
                 $deviceInfo['isMoving'] = false; // Device is no longer moving
             }
         }
-    
+
         // Add time from "2023-10-31T04:00:00Z" for devices that start with 'deviceStopped'
         foreach ($deviceMovingTimes as &$deviceInfo) {
             if (!$deviceInfo['isMoving'] && $deviceInfo['movingStartTime'] === null) {
@@ -935,9 +1020,9 @@ class TcDeviceService
                 $deviceInfo['totalMovingTime'] += $elapsedTime;
             }
         }
-    
+
         $resultArray = [];
-    
+
         foreach ($deviceMovingTimes as $deviceId => $deviceInfo) {
             $resultArray[] = [
                 'deviceId' => $deviceId,

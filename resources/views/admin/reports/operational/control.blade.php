@@ -1496,6 +1496,7 @@
             ],
         });
         $("#forklift_table").DataTable({
+            "ordering": false,
             "paging": false,
             language: {
                 "sInfo": "@lang('messages.showing_entries', ['from' => '_START_', 'to' => '_END_', 'total' => '_TOTAL_'])"
@@ -1829,6 +1830,7 @@
                     "<tr ><td colspan='2'>{{ __('messages.no_data') }}</td></tr>")
 
             } else {
+                activity_table.clear();
                 for (let i = 0; i < alarms.length; i++) {
                     var formattedDate = (alarms[i].eventtime.slice(' ')[0])
                         .trim();
@@ -1869,6 +1871,7 @@
                     "<tr ><td colspan='2'>{{ __('messages.no_data') }}</td></tr>")
 
             } else {
+                activity_table.clear();
                 for (let i = 0; i < activities.length; i++) {
                     var formattedDate = (activities[i].eventtime.slice(' ')[0])
                         .trim();
@@ -1889,8 +1892,6 @@
                     }
                     // addTableRow([activities[i].eventtime, type])
                     activity_table.row.add([activities[i].eventtime, type]).draw();
-
-
                 }
             }
         });

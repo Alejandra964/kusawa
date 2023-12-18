@@ -318,7 +318,7 @@
                         datasets: [{
                             data: values,
                             label: '{{ __('messages.number_of_cases') }}',
-                            backgroundColor: 'green',
+                            backgroundColor: '#6f8e84',
                         }]
                     },
                     options: {
@@ -403,7 +403,7 @@
                         datasets: [{
                             data: values,
                             label: '{{ __('messages.number_of_cases') }}',
-                            backgroundColor: 'green',
+                            backgroundColor: '#6f8e84',
                         }]
                     },
                     options: {
@@ -490,7 +490,7 @@
                         datasets: [{
                             data: values,
                             label: '{{ __('messages.number_of_cases') }}',
-                            backgroundColor: 'green',
+                            backgroundColor: '#6f8e84',
                         }]
                     },
                     options: {

@@ -228,7 +228,7 @@
                             <div class="col-lg-5 three-tabs spanflx p-0 ">
                                 <h4 class="fw-600">{{ __('messages.number_of_faults') }}</h4>
                                 <span class="text-muted">
-                                    <span id="fork_temperature">0</span>
+                                    <span id="operator_score">0</span>
                                 </span>
                                 <h4 class="fw-600">{{ __('messages.scoring') }}</h4>
                                 <span class="text-muted">
@@ -248,7 +248,7 @@
                                                     style="border-radius:50%;width:20px;  height:20px; background: #6f8e84">
                                                 </div>
                                             </td>
-                                            <td class="text-center">&nbsp;0&nbsp;{{ __('messages.observations') }}
+                                            <td class="text-center">&nbsp;0&nbsp;{{ __('messages.or') }} 1&nbsp;{{ __('messages.observations') }}
                                             </td>
                                         </tr>
                                         <tr>
@@ -258,7 +258,7 @@
                                                     style="border-radius:50%;width:20px;  height:20px; background: #f9c95b">
                                                 </div>
                                             </td>
-                                            <td class="text-center">&nbsp;1&nbsp; {{ __('messages.or') }} 2
+                                            <td class="text-center">&nbsp;2 - 5
                                                 {{ __('messages.observations') }}</td>
                                         </tr>
                                         <tr>
@@ -268,7 +268,7 @@
                                                     style="border-radius:50%;width:20px;  height:20px; background: #d70504">
                                                 </div>
                                             </td>
-                                            <td class="text-center">&nbsp;3&nbsp;{{ __('messages.observations') }}
+                                            <td class="text-center">&nbsp; > 5 &nbsp;{{ __('messages.observations') }}
                                             </td>
                                         </tr>
 
@@ -663,7 +663,21 @@
                         <tbody class="text-left">
                             @foreach ($response as $value)
                                 @php
-                                    $score = $value->impacts + $value->speed + $value->braking + $value->idle;
+                                    $document = 0;
+                                    if (in_array(null, [$value->id_card, $value->license_image, $value->training_image])) {
+                                        $document = 1;
+                                    } else {
+                                        $expiryDates = [$value->training_expiry, $value->id_expiry, $value->license_expiry];
+                                        $currentDate = strtotime('now');
+                                        foreach ($expiryDates as $expiryDate) {
+                                            if ($expiryDate !== null && strtotime($expiryDate) < $currentDate) {
+                                                $document = 1;
+                                                break;
+                                            }
+                                        }
+                                    }
+                                    $daily_inspection = $value->daily_inspection == null ? 1 : 0;
+                                    $score = $value->impacts + $value->speed + $value->braking + $value->idle + $daily_inspection + $document;
                                 @endphp
                                 <tr class="operators" data="{{ json_encode($value) }}" style="cursor:pointer"
                                     score="{{ $score }}">
@@ -675,12 +689,11 @@
                                         @endif
                                     </td>
                                     <td>
-
-                                        @if ($score == 0)
+                                        @if ($score < 2)
                                             <div
                                                 style="border-radius:50%;width:20px;margin-left:10px; height:20px; background: #6f8e84">
                                             </div>
-                                        @elseif($score < 3)
+                                        @elseif($score < 6)
                                             <div
                                                 style="border-radius:50%;width:20px;margin-left:10px; height:20px; background: #f9c95b">
                                             </div>
@@ -696,8 +709,8 @@
                                     <td>{{ $value->idle }}</td>
                                     <td>{{ $value->speed }}</td>
                                     <td>{{ $value->braking }}</td>
-                                    <td>0</td>
-                                    <td>0</td>
+                                    <td>{{ $daily_inspection }}</td>
+                                    <td>{{  $document }}</td>
 
                                 </tr>
                             @endforeach
@@ -723,6 +736,7 @@
 
 
         $("#forklift_table").DataTable({
+            "ordering": false,
             "paging": false,
             language: {
                 "sInfo": "@lang('messages.showing_entries', ['from' => '_START_', 'to' => '_END_', 'total' => '_TOTAL_'])"
@@ -778,10 +792,10 @@
         $(this).css("background-color", "#cfe4fd");
         var data = JSON.parse($(this).attr('data'));
         var score = $(this).attr('score');
-        if (score == 0) {
+        if (score < 2) {
             $("#score").html(
                 '<div style="border-radius:50%;width:20px;  height:20px; background: #6f8e84"></div>"')
-        } else if (score < 3) {
+        } else if (score < 6) {
             $("#score").html(
                 '<div style="border-radius:50%;width:20px;  height:20px; background: #f9c95b"></div>"')
         } else {
@@ -793,8 +807,9 @@
         $("#operator_address").html(data.address)
         $("#operator_id").html(data.operator_id)
         $("#operator_key").html(data.ibutton_key)
-        $("#operator_company").html(data.company.name)
         $("#operator_company_join").html(data.date_of_joining)
+        $("#operator_score").html(score)
+
 
         if (data.image != null) {
             let url = "{{ asset('assets/media/user-profile-images') }}" + "/" + data.image

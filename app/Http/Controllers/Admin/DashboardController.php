@@ -178,42 +178,43 @@ class DashboardController extends Controller
 
     public function utilization()
     {
-        // $all = Forklift::count();
-        // if ($all > 0) {
-        //     $utilization = $fit * 100 / $all;
-        // } else {
-        //     $utilization = 0;
+        $all = Forklift::count();
+        $fit = Forklift::where('status', '!=', 'Maintenance')->count();
+        if ($all > 0) {
+            $utilization = $fit * 100 / $all;
+        } else {
+            $utilization = 0;
+        }
+
+        return number_format($utilization, 0);
+
+        // $data = Forklift::where('id', '>', 0)->with('device')->get();
+        // $device_ids  = '';
+        // foreach ($data as $value) {
+        //     if ($value->device != null) {
+        //         $device_ids .= "deviceId=" . $value->device->tc_device_id . "&";
+        //     }
         // }
+        // $device_ids = substr($device_ids, 0, -1);
+        // $from = date('Y-m-d', strtotime('now'));
+        // $from = $from . 'T04:00:00Z';
+        // $to = date('Y-m-d', strtotime('+1 day'));
+        // $to = $to . 'T04:00:00Z';
 
-        // return number_format($utilization, 0);
+        // $utilization =0;
 
-        $data = Forklift::where('id', '>', 0)->with('device')->get();
-        $device_ids  = '';
-        foreach ($data as $value) {
-            if ($value->device != null) {
-                $device_ids .= "deviceId=" . $value->device->tc_device_id . "&";
-            }
-        }
-        $device_ids = substr($device_ids, 0, -1);
-        $from = date('Y-m-d', strtotime('now'));
-        $from = $from . 'T04:00:00Z';
-        $to = date('Y-m-d', strtotime('+1 day'));
-        $to = $to . 'T04:00:00Z';
+        // $summary = $this->TcDeviceService->summary($device_ids, $from, $to);
+        // foreach ($summary as $key => $util) {
 
-        $utilization =0;
+        //     $utilizationSeconds = ($util->engineHours / 1000);
+        //     $current_utilization = $utilizationSeconds / 3600;
 
-        $summary = $this->TcDeviceService->summary($device_ids, $from, $to);
-        foreach ($summary as $key => $util) {
-
-            $utilizationSeconds = ($util->engineHours / 1000);
-            $current_utilization = $utilizationSeconds / 3600;
-
-            if ($current_utilization > 8) {
-                $utilization += $current_utilization * 100 / 16;
-            } else {
-                $utilization += $current_utilization * 100 / 8;
-            }
-        }
-        return number_format($utilization / $key + 1, 0);
+        //     if ($current_utilization > 8) {
+        //         $utilization += $current_utilization * 100 / 16;
+        //     } else {
+        //         $utilization += $current_utilization * 100 / 8;
+        //     }
+        // }
+        // return number_format($utilization / $key + 1, 0);
     }
 }

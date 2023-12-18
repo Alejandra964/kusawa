@@ -484,34 +484,33 @@
 
                 }, 1400);
 
+                // setTimeout(() => {
+
+
+                //     var value = data.idle;
+                //     var container1 = $("#progress_six");
+                //     var bar1 = container1.find(".bar");
+                //     var val1 = container1.find("#heading_six");
+                //     idlePerc = 100 * data.idle / (data.days * 8)
+                //     $({
+                //         p: 0
+                //     }).animate({
+                //         p: idlePerc
+                //     }, {
+                //         duration: 1500,
+                //         easing: "swing",
+                //         step: function(p) {
+                //             bar1.css({
+                //                 transform: "rotate(" + (45 + p * 1.8) +
+                //                     "deg)",
+                //             });
+                //             val1.text(Math.round(p));
+                //         }
+                //     });
+                // }, 1900);
+
                 setTimeout(() => {
-
-
-                    var value = data.idle;
-                    var container1 = $("#progress_six");
-                    var bar1 = container1.find(".bar");
-                    var val1 = container1.find("#heading_six");
-                    idlePerc = 100 * data.idle / (data.days * 8)
-                    $({
-                        p: 0
-                    }).animate({
-                        p: idlePerc
-                    }, {
-                        duration: 1500,
-                        easing: "swing",
-                        step: function(p) {
-                            bar1.css({
-                                transform: "rotate(" + (45 + p * 1.8) +
-                                    "deg)",
-                            });
-                            val1.text(Math.round(p));
-                        }
-                    });
-                }, 1900);
-
-                setTimeout(() => {
-                    var maxValue = ignitionPerc + idlePerc
-                    var percentage = ignitionPerc - idlePerc * 100 / (maxValue)
+                    var percentage = (data.moving).toFixed(1)
                     var minValue = 0;
                     var $container = $("#progress_five");
                     var $bar = $container.find(".bar");
