@@ -398,15 +398,17 @@ class ReportsController extends Controller
                         $object->position = $val;
                         $object->forklift->current_operator = '-';
                         $object->forklift->shift = null;
+                        $shift_hours = 0;
                         foreach ($operators as $operator) {
                             if (isset($val->attributes->driverUniqueId)) {
                                 $result = $this->convertStringToPattern($val->attributes->driverUniqueId);
                                 if ($operator->ibutton_key == $result) {
                                     $object->forklift->current_operator = $operator->name;
-                                    $object->forklift->shift = $operator->shift;
+                                    $shift_hours += $operator->shift != null ? $operator->shift->hours : 0;
                                 }
                             }
                         }
+                        $object->forklift->shift = $shift_hours;
                         if (strtotime($val->serverTime) <= strtotime('-1 hour')) {
                             $object->position->status = "in_active";
                         } elseif ($val->attributes->motion == 1) {
@@ -448,8 +450,9 @@ class ReportsController extends Controller
             $to = $current_date . 'T23:59:59Z';
         }
         $data =  $this->TcDeviceService->alarms($device_ids, $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
-        $summary = $this->TcDeviceService->summary($device_ids, $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
-        $movingTime = $this->TcDeviceService->io499($device_array, date('Y-m-d 04:00:00', strtotime($from)), date('Y-m-d', strtotime($to . " +1 day")) . " 04:00:00");
+        // $summary = $this->TcDeviceService->summary($device_ids, $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
+        // $movingTime = $this->TcDeviceService->io499($device_array, date('Y-m-d 04:00:00', strtotime($from)), date('Y-m-d', strtotime($to . " +1 day")) . " 04:00:00");
+        $trips = $this->TcDeviceService->trips($device_ids, $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
         // dd($summary);
 
         $dateTime1 = new DateTime($from);
@@ -465,7 +468,7 @@ class ReportsController extends Controller
 
             //     dd($value);
             // }
-            $shift_hours = (int) ($value->forklift->shift != null ? $value->forklift->shift->hours : 8);
+            $shift_hours = (int) ($value->forklift->shift != 0 ? $value->forklift->shift : 8);
 
             $response[$key]->braking  = 0;
             $response[$key]->impacts  = 0;
@@ -489,38 +492,47 @@ class ReportsController extends Controller
 
 
             if ($value->position != null) {
-                foreach ($summary as $util) {
-
-                    if ($value->position->deviceId == $util->deviceId) {
-                        // ($value->forklift->shift);
-                        $utilizationSeconds = ($util->engineHours / 1000);
-                        $utilization = $utilizationSeconds / 3600;
-
-                        if ($daysDifference == 1) {
-                            $response[$key]->drivingProductivity = $utilization * 100 / $shift_hours;
-                        } else {
-                            $response[$key]->drivingProductivity = $utilization * 100 / ($shift_hours * $daysDifference);
-                        }
-                        $response[$key]->drivingProductivity = $response[$key]->drivingProductivity < 100 ? $response[$key]->drivingProductivity : 100;
-
-
-                        foreach ($movingTime as $moving) {
-                            if ($moving['deviceId'] = $value->position->deviceId && $utilizationSeconds != 0) {
-                                // if ($value->forklift->shift == null) {
-                                $response[$key]->utilization = ($moving['movingTime']) * 100 / ($shift_hours * $daysDifference);
-                                $response[$key]->utilization = $response[$key]->utilization < 100 ? $response[$key]->utilization : 100;
-                                $response[$key]->ignitionTime = (int) number_format($moving['movingTime'], 1);
-                                // } else {
-                                // $response[$key]->utilization = ($moving['movingTime'] / 3600 ) * 100 / $value->forklift->shift->hours;
-                                // }
-                            }
-                        }
-
-                        $response[$key]->utilization = number_format($response[$key]->utilization, 0);
-                        $response[$key]->drivingProductivity = number_format($response[$key]->drivingProductivity, 0);
-                        $response[$key]->movingTime = $utilization;
+                foreach ($trips as $t => $trip) {
+                    // dd($trip);
+                    if ($t == $value->position->deviceId) {
+                        $response[$key]->ignitionTime = $trip['totalDuration'];
+                        $response[$key]->movingTime = $trip['totalDuration'];
+                        $response[$key]->utilization = $trip['totalDuration'] * 100 / ($shift_hours * $daysDifference);
+                        $response[$key]->drivingProductivity = $trip['totalDistance'];
                     }
                 }
+                // foreach ($summary as $util) {
+
+                //     if ($value->position->deviceId == $util->deviceId) {
+                //         // ($value->forklift->shift);
+                //         $utilizationSeconds = ($util->engineHours / 1000);
+                //         $utilization = $utilizationSeconds / 3600;
+
+                //         if ($daysDifference == 1) {
+                //             $response[$key]->drivingProductivity = $utilization * 100 / $shift_hours;
+                //         } else {
+                //             $response[$key]->drivingProductivity = $utilization * 100 / ($shift_hours * $daysDifference);
+                //         }
+                //         $response[$key]->drivingProductivity = $response[$key]->drivingProductivity < 100 ? $response[$key]->drivingProductivity : 100;
+
+
+                //         foreach ($movingTime as $moving) {
+                //             if ($moving['deviceId'] = $value->position->deviceId && $utilizationSeconds != 0) {
+                //                 // if ($value->forklift->shift == null) {
+                //                 $response[$key]->utilization = ($moving['movingTime']) * 100 / ($shift_hours * $daysDifference);
+                //                 $response[$key]->utilization = $response[$key]->utilization < 100 ? $response[$key]->utilization : 100;
+                //                 $response[$key]->ignitionTime = (int) number_format($moving['movingTime'], 1);
+                //                 // } else {
+                //                 // $response[$key]->utilization = ($moving['movingTime'] / 3600 ) * 100 / $value->forklift->shift->hours;
+                //                 // }
+                //             }
+                //         }
+
+                //         $response[$key]->utilization = number_format($response[$key]->utilization, 0);
+                //         $response[$key]->drivingProductivity = number_format($response[$key]->drivingProductivity, 0);
+                //         $response[$key]->movingTime = $utilization;
+                //     }
+                // }
             }
         }
 

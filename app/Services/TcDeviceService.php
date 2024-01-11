@@ -895,7 +895,7 @@ class TcDeviceService
                 if ($value->deviceid == $val->deviceid) {
                     $attributes_from = json_decode($value->attributes);
                     $attributes_to = json_decode($val->attributes);
-                    if($attributes_from == null || $attributes_to == null){
+                    if ($attributes_from == null || $attributes_to == null) {
                         // print_r($attributes_from);
                         // print_r($attributes_to);
                     }
@@ -913,10 +913,10 @@ class TcDeviceService
                 }
             }
         }
-        
+
         // print_r($result_from);
         // dd($response);
-        return($response);
+        return ($response);
     }
     public function movingTime($devices, $from, $to)
     {
@@ -1032,6 +1032,37 @@ class TcDeviceService
 
 
         return $resultArray;
+    }
+
+    public function trips($devices, $from, $to)
+    {
+
+        $sessionId = Session('cookie');
+        $data = $devices . '&from=' . $from . '&to=' . $to;
+        $trips = self::curl('/api/reports/trips?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
+        $trips = json_decode($trips->response);
+        $totals = [];
+        foreach ($trips as $entry) {
+            // Extract relevant information
+            $deviceId = $entry->deviceId;
+            $distance = $entry->distance / 1000;
+            $duration = $entry->duration / 3600000;
+
+            // If the device is not in the totals array, initialize it
+            if (!isset($totals[$deviceId])) {
+                $totals[$deviceId] = [
+                    'totalDistance' => 0,
+                    'totalDuration' => 0,
+                ];
+            }
+
+            // Update totals for the device
+            $totals[$deviceId]['totalDistance'] += number_format($distance,1);
+            $totals[$deviceId]['totalDuration'] += number_format($duration,1);
+        }
+
+        // dd($totals);
+        return $totals;
     }
 
     public function idleTime($device_id, $from, $to)

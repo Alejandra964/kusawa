@@ -43,9 +43,6 @@ Route::get('/', [LoginController::class, 'index']);
 Route::post('/login', [LoginController::class, 'login']);
 Route::get('/logout', [LoginController::class, 'logout']);
 
-Route::get('/admindash', function () {
-  return view('user.dashboard');
-});
 
 // Route::get('/usertable', function () {
 //   return view('user.usertables');

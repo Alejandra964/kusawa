@@ -268,9 +268,9 @@
                                 </span>
                             </div>
                             <div class="col-lg-4 three-tabs spanflx p-0 ">
-                                <p class="fw-600">{{ __('messages.driving_productivity') }}</p>
+                                <p class="fw-600">{{ __('messages.distance_travelled') }}</p>
                                 <span class="text-muted">
-                                    <div class=" py-5" id="progress_two"
+                                    {{-- <div class=" py-5" id="progress_two"
                                         style="position: relative; margin: 4px; height: 80px; background: none; width: 160px; background: none; float: left; text-align: center;">
                                         <div class="barOverflow"
                                             style="position: relative; width: 80px; height: 40px; margin-bottom: -14px; overflow: hidden;">
@@ -278,10 +278,10 @@
                                                 style="position: absolute; top: 0; left: 0; width: 80px; height: 80px; border-radius: 50%; box-sizing: border-box; border: 10px solid #ccc; border-bottom-color: rgb(170, 125, 11); border-right-color: rgb(205, 171, 22); transform: rotate(45deg);">
                                             </div>
                                         </div>
-                                        <span
-                                            style="font-size: 15px; position: absolute; top: 80%; left: 40px; transform: translate(-50%, -50%);"><span
-                                                id="heading_two">0</span><span>%</span></span>
-                                    </div>
+                                    </div> --}}
+                                    <span
+                                        style="color:#8c6d73;font-weight: bolder;font-size: 21px; position: absolute; top: 80%; left: 40px; transform: translate(-50%, -50%);"><span
+                                            id="heading_two">0</span><span>KM</span></span>
                                 </span>
                             </div>
                             <div class="col-lg-4 three-tabs spanflx p-0 ">
@@ -300,14 +300,14 @@
                         </div>
                         <div id="kt_card_widget_13_chart" class="row p-6">
                             <div class="col-lg-4 three-tabs spanflx p-0 ">
-                                <p class="fw-600">{{ __('messages.contact') }}</p>
+                                <p class="fw-600">{{ __('messages.working_hours') }}</p>
                                 <span class="text-muted justify-content-start">
                                     <i class="fa fa-clock"></i> &nbsp; <span id="engine_on"> 0</span>&nbsp; Hs</span>
                             </div>
                             <div class="col-lg-4 three-tabs spanflx p-0 ">
-                                <p class="fw-600">{{ __('messages.march') }}</p>
+                                {{-- <p class="fw-600">{{ __('messages.march') }}</p>
                                 <span class="text-muted justify-content-start">
-                                    <i class="fa fa-clock"></i> &nbsp; <span id="odometer"> 0</span>&nbsp; Hs</span>
+                                    <i class="fa fa-clock"></i> &nbsp; <span id="odometer"> 0</span>&nbsp; Hs</span> --}}
                             </div>
                             <div class="col-lg-4 three-tabs spanflx p-0 ">
                                 <p class="fw-600">{{ __('messages.loadcontrol') }} </p>
@@ -720,7 +720,7 @@
                                             <td>{{ $value->forklift->status == 'Maintenance' ? '0' : '100' }}%</td>
                                             <td>{{ (int) $value->idle }}</td>
                                             <td>{{ (int) $value->utilization }}%</td>
-                                            <td>{{ (int) $value->drivingProductivity }}%</td>
+                                            <td>{{ (int) $value->drivingProductivity }} km</td>
                                             <td>0 kg</td>
                                         </tr>
                                         @php($total_utilization += $value->forklift->status == 'Maintenance' ? 0 : 100)
@@ -737,7 +737,7 @@
                                         <th>{{ number_format($total_utilization / ($key + 1), 0) }}% </th>
                                         <th>{{ number_format($total_idle / ($key + 1), 0) }}</th>
                                         <th>{{ number_format($total_ignition / ($key + 1), 0) }}%</th>
-                                        <th>{{ number_format($total_driving / ($key + 1), 0) }}%</th>
+                                        <th>{{ number_format($total_driving / ($key + 1), 1) }} km</th>
                                         <th>0 kg</th>
                                     </tr>
                                 </tbody>
@@ -1058,11 +1058,11 @@
                 headingId: "heading_one",
                 value: parseInt(utilization)
             },
-            {
-                containerId: "progress_two",
-                headingId: "heading_two",
-                value: parseInt(drivingProductivity)
-            }
+            // {
+            //     containerId: "progress_two",
+            //     headingId: "heading_two",
+            //     value: parseInt(drivingProductivity)
+            // }
         ];
 
         $.each(progressData, function(index, data) {
@@ -1146,8 +1146,9 @@
         $("#fork_last_time").html(last_time)
         $("#fork_alarms").html(braking + accelerations);
         $("#engine_on").html((data.ignitionTime).toFixed(1));
-        $("#odometer").html(parseInt(data.movingTime));
+        $("#heading_two").html(parseInt(data.drivingProductivity + " km"));
 
+        
         if (today_navigate != from_navigate) {
             $(".info-table-header:last").trigger("click");
         } else {
