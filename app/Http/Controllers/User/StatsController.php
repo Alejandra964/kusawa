@@ -618,6 +618,30 @@ class StatsController extends Controller
             ->with('device')
             ->get();
 
+
+        $operator_ids = Forklift::where('id', ">", 0)
+            ->pluck('operator_id');
+        $operators = [];
+        foreach ($operator_ids as $idsString) {
+            // Remove leading and trailing commas, then explode by commas
+            $ids = explode(',', trim($idsString, ','));
+
+            // Merge the IDs into the unique array
+            $operators = array_merge($operators, $ids);
+        }
+        $operators = array_values(array_unique($operators));
+
+        $operators = User::whereIn('id', $operators)->with('shift')->get();
+
+        $shift_hours = 0;
+        foreach ($operators as $op) {
+            if ($op->shift != null) {
+                $shift_hours += $op->shift->hours;
+            }
+        }
+        $shift_hours = $shift_hours == 0 ? $shift_hours : 8;
+
+
         $device_ids  = '';
         $device_array  = [];
         foreach ($forklift as $value) {
@@ -635,23 +659,31 @@ class StatsController extends Controller
             $from = $current_date . 'T04:00:00Z';
             $to = $current_date . 'T23:59:59Z';
         }
-        $summary = $this->TcDeviceService->summary($device_ids, $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
+        // $summary = $this->TcDeviceService->summary($device_ids, $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
         $idle = $this->TcDeviceService->idleTime($device_array, $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
-        $movingTime = $this->TcDeviceService->io499($device_array, date('Y-m-d 04:00:00', strtotime($from)), date('Y-m-d', strtotime($to . " +1 day")) . " 04:00:00");
+        // $movingTime = $this->TcDeviceService->io499($device_array, date('Y-m-d 04:00:00', strtotime($from)), date('Y-m-d', strtotime($to . " +1 day")) . " 04:00:00");
+        $trips = $this->TcDeviceService->trips($device_ids, $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
 
 
         $moving = 0;
-        foreach ($movingTime as $val) {
-            $moving += (int) $val['movingTime'];
-        }
-
+        // foreach ($movingTime as $val) {
+        //     $moving += (int) $val['movingTime'];
+        // }
         $percent_utilization = 0;
-        foreach ($summary as $key => $util) {
-            $utilizationSeconds = ($util->engineHours / 1000);
-            $utilization = $utilizationSeconds / 3600;
-            $pc = $utilization * 100 / 8;
-            $percent_utilization += round($pc, 0);
+        foreach ($trips as $t => $trip) {
+            // dd($trip);
+            $moving += (int) $trip['totalDuration'];
+            $percent_utilization += (int) $trip['totalDistance'];
         }
+        $percent_utilization = $percent_utilization * 100 / $shift_hours;
+
+
+        // foreach ($summary as $key => $util) {
+        //     $utilizationSeconds = ($util->engineHours / 1000);
+        //     $utilization = $utilizationSeconds / 3600;
+        //     $pc = $utilization * 100 / 8;
+        //     $percent_utilization += round($pc, 0);
+        // }
         // $data['total'] = Forklift::count();
 
         $from = new DateTime($from);
@@ -666,7 +698,7 @@ class StatsController extends Controller
         $daysDifference = ($interval->days > 0 ? $interval->days : 1);
         // dd( $daysDifference);
 
-        $moving = ($moving * 100) / (8 * $daysDifference * count($movingTime)); 
+        // $moving = ($moving * 100) / (8 * $daysDifference * count($movingTime)); 
 
         $data['days'] = $daysDifference + 1;
         $data['idle'] = ($idle * 5) / 60;
@@ -815,7 +847,7 @@ class StatsController extends Controller
         $data['avg'] = number_format(($total / count($forklift)), 1);
         return $data;
     }
-    public function operator_scoring($from,$to)
+    public function operator_scoring($from, $to)
     {
         $operator  = User::where('company_id', Auth::user()->company_id)->where('type', "Forklift Operator")->with('company', 'daily_inspection')->get();
         $forklifts = Forklift::where('company_id', Auth::user()->company_id)->with('device')->get();
