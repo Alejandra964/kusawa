@@ -1052,7 +1052,7 @@
     function idle_operators() {
 
         $.ajax({
-            url: "{{ url('admin/devices/idle') }}",
+            url: "{{ url('admin/devices/working/hours') }}",
             method: "GET",
             dataType: "json",
             success: function(data) {

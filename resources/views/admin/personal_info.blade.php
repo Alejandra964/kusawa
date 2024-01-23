@@ -56,7 +56,7 @@
                             </div>
                             <div class="card-toolbar">
                                 <button id="changePassword" data-toggle="modal" data-target="#passChangeModal"
-                                    class="btn btn-primary  mr-2">Change Password</button>
+                                    class="btn btn-primary  mr-2">{{  __("messages.change_password") }}</button>
                                 <button form="personalInfoForm" class="btn btn-success mr-2">Save Changes</button>
                             </div>
                         </div>
@@ -162,7 +162,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="passChangeModalLabel">Change Password</h5>
+                <h5 class="modal-title" id="passChangeModalLabel">{{  __("messages.change_password") }}</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <i aria-hidden="true" class="ki ki-close"></i>
                 </button>

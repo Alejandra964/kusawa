@@ -495,7 +495,7 @@ class ReportsController extends Controller
                 foreach ($trips as $t => $trip) {
                     // dd($trip);
                     if ($t == $value->position->deviceId) {
-                        $response[$key]->ignitionTime = $trip['totalDuration'];
+                        $response[$key]->ignitionTime = (float) $trip['totalDuration'];
                         $response[$key]->movingTime = $trip['totalDuration'];
                         $response[$key]->utilization = $trip['totalDuration'] * 100 / ($shift_hours * $daysDifference);
                         $response[$key]->drivingProductivity = $trip['totalDistance'];

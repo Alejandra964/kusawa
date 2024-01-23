@@ -107,7 +107,7 @@ class DashboardService
         $data['speed'] = 0;
         $data['idle'] = 0;
         $data['impacts'] = 0;
-        
+
         $speed_vehicles = [];
         $temperature_vehicles = [];
         $oil_vehicles = [];
@@ -118,51 +118,51 @@ class DashboardService
         foreach ($events as $event) {
             if ($event->type == 'alarm' && $event->attributes->alarm == "temperature") {
                 $data['temperature']++;
-                if(!in_array($event->deviceId,$temperature_vehicles)){
+                if (!in_array($event->deviceId, $temperature_vehicles)) {
                     $data['temperature_vehicles']++;
-                    array_push($temperature_vehicles,$event->deviceId);
+                    array_push($temperature_vehicles, $event->deviceId);
                 }
             }
             if ($event->type == 'alarm' && $event->attributes->alarm == "Idle") {
                 $data['idle']++;
-                if(!in_array($event->deviceId,$idle_vehicles)){
+                if (!in_array($event->deviceId, $idle_vehicles)) {
                     $data['idle_vehicles']++;
-                    array_push($idle_vehicles,$event->deviceId);
+                    array_push($idle_vehicles, $event->deviceId);
                 }
             }
             if ($event->type == 'alarm' && $event->attributes->alarm == "oil") {
                 $data['braking']++;
-                if(!in_array($event->deviceId,$oil_vehicles)){
+                if (!in_array($event->deviceId, $oil_vehicles)) {
                     $data['oil_vehicles']++;
-                    array_push($oil_vehicles,$event->deviceId);
+                    array_push($oil_vehicles, $event->deviceId);
                 }
             }
             if ($event->type == 'alarm' && $event->attributes->alarm == "hardBraking") {
                 $data['braking']++;
-                if(!in_array($event->deviceId,$braking_vehicles)){
+                if (!in_array($event->deviceId, $braking_vehicles)) {
                     $data['braking_vehicles']++;
-                    array_push($braking_vehicles,$event->deviceId);
+                    array_push($braking_vehicles, $event->deviceId);
                 }
             }
             if ($event->type == 'alarm' && $event->attributes->alarm == "hardAcceleration") {
                 $data['acceleration']++;
-                if(!in_array($event->deviceId,$acceleration_vehicles)){
+                if (!in_array($event->deviceId, $acceleration_vehicles)) {
                     $data['acceleration_vehicles']++;
-                    array_push($acceleration_vehicles,$event->deviceId);
+                    array_push($acceleration_vehicles, $event->deviceId);
                 }
             }
             if ($event->type == 'alarm' && $event->attributes->alarm == "impact") {
                 $data['impacts']++;
-                if(!in_array($event->deviceId,$impacts_vehicles)){
+                if (!in_array($event->deviceId, $impacts_vehicles)) {
                     $data['impacts_vehicles']++;
-                    array_push($impacts_vehicles,$event->deviceId);
+                    array_push($impacts_vehicles, $event->deviceId);
                 }
             }
             if ($event->type == 'alarm' && $event->attributes->alarm == "OverSpeed") {
                 $data['speed']++;
-                if(!in_array($event->deviceId,$speed_vehicles)){
+                if (!in_array($event->deviceId, $speed_vehicles)) {
                     $data['speed_vehicles']++;
-                    array_push($speed_vehicles,$event->deviceId);
+                    array_push($speed_vehicles, $event->deviceId);
                 }
             }
         }
@@ -212,22 +212,58 @@ class DashboardService
         //         $device_ids .= "&";
         //     }
         // }
-        $from = date('Y-m-d', strtotime('now'));
-        $from = date('Y-m-d H:i:s', strtotime('-3 hours' . $from));
+        // $from = date('Y-m-d', strtotime('now'));
+        // $from = date('Y-m-d H:i:s', strtotime('-3 hours' . $from));
+        // $current_time = time();
+        // $report = [];
+        // for ($i = 0; $i < 8; $i++) {
+        //     $from = date('Y-m-d H:i:s', strtotime('+3 hours'  . $from));
+        //     $to = date('Y-m-d H:i:s', strtotime('+3 hours'  . $from));
+        //     if (strtotime($from) > $current_time) {
+        //         break;
+        //     }
+        //     $from_time = str_replace(' ', 'T', $from) . "Z";
+        //     $to_time = str_replace(' ', 'T', $to) . "Z";
+        //     $data = $device_ids . '&from=' . $from_time . '&to=' . $to_time;
+        //     $summary = static::curl('/api/reports/summary?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
+        //     $summary = json_decode($summary->response);
+        //     // dd($summary);
+        //     array_push($report, $summary);
+        // }
+
+        $from = date('Y-m-d', strtotime('today')); // Start of the current day
         $current_time = time();
         $report = [];
+
         for ($i = 0; $i < 8; $i++) {
-            $from = date('Y-m-d H:i:s', strtotime('+3 hours'  . $from));
-            $to = date('Y-m-d H:i:s', strtotime('+3 hours'  . $from));
-            if (strtotime($from) > $current_time) {
+            $to = date('Y-m-d H:i:s', strtotime("+3 hours", strtotime($from)));
+
+            // Check if the 'to' time exceeds the current time
+            if (strtotime($to) > $current_time) {
                 break;
             }
+
             $from_time = str_replace(' ', 'T', $from) . "Z";
             $to_time = str_replace(' ', 'T', $to) . "Z";
             $data = $device_ids . '&from=' . $from_time . '&to=' . $to_time;
+
+            // Assuming you have a curl method similar to the one you used
             $summary = static::curl('/api/reports/summary?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
             $summary = json_decode($summary->response);
-            array_push($report, count($summary));
+
+            $object = new stdClass();
+            if($summary != null){
+                $object->summary = $summary;
+                $object->from = date("H",strtotime($from));
+                $object->to = date("H",strtotime($to));
+            }else{
+                $object->summary = null;
+                $object->from = date("H",strtotime($from));
+                $object->to = date("H",strtotime($to));
+            }
+            array_push($report, $object);
+
+            $from = $to; // Update the 'from' time for the next iteration
         }
         return $report;
     }

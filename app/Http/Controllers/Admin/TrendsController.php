@@ -5,12 +5,14 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Device;
 use App\Models\Forklift;
+use App\Models\InspectionQuestion;
 use App\Models\Maintenance;
 use App\Models\User;
 use Illuminate\Http\Request;
 use DateTime;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Auth;
 
 class TrendsController extends Controller
 {
@@ -124,6 +126,7 @@ class TrendsController extends Controller
         // }
 
         $inspectionsByMonth['forklifts'] = count($forklifts);
+        // dd($inspectionsByMonth);
         return $inspectionsByMonth;
     }
 
@@ -131,34 +134,52 @@ class TrendsController extends Controller
 
     public function evolution()
     {
-        $questions = InspectionQuestion::where('company_id', Auth::user()->company_id)->get();
-        foreach ($questions as $value) {
-            $columns[$value->question] = 0;
+        $questions = [];
+        $counts = [];
+        for ($i = 5; $i >= 0; $i--) {
+            $month = now()->subMonths($i)->format('F'); 
+            $data = DB::table('custom_inspection_questions')
+                ->select('question', DB::raw('COUNT(*) as count'))
+                ->where('condition', 'Bad')
+                ->whereMonth('created_at', '=', now()->subMonths($i)->month)
+                ->groupBy('question')
+                ->get();
+            $counts[$month] = $data->pluck('count', 'question')->toArray();
+            $questions = array_merge($questions, array_keys($counts[$month]));
         }
-        $countArray = [];
-
-        foreach ($columns as $key => $column) {
-            $partCount = [];
-            for ($i = 0; $i < 6; $i++) {
-                $query = DB::table('forklift_inspections')
-                    ->join('forklifts', 'forklifts.id', '=', 'forklift_inspections.forklift_id')
-                    // ->where('forklifts.company_id', '=', Auth::user()->company_id)
-                    ->join('custom_inspection_questions', 'forklift_inspections.id', '=', 'custom_inspection_questions.inspection_id')
-
-                    ->where(function ($query) use ($key) {
-                        $query->where('custom_inspection_questions.question', $key)
-                            ->where('custom_inspection_questions.condition', 'Bad');
-                    })
-                    ->whereMonth('forklift_inspections.created_at', '=', date('m', strtotime("-$i month")))
-                    ->whereYear('forklift_inspections.created_at', '=', date('Y', strtotime("-$i month")))
-                    ->count();
-                $partCount[] = $query;
-            }
-            $countArray[$column] = array_reverse($partCount);
+        $questions = array_values(array_unique($questions));
+        foreach ($counts as &$monthCounts) {
+            $monthCounts = array_merge(array_fill_keys($questions, 0), $monthCounts);
         }
-        // dd($countArray);
+        foreach ($counts as &$value) {
+            $value =  array_values($value);
+        }
+        $chartData = $this->prepareChartData($counts, $questions);
+        $result['questions'] = $questions;
+        $result['data'] = $chartData;
 
-        return $countArray;
+        return $chartData;
+    }
+
+    function prepareChartData($months, $questions)
+    {
+        $chartData = [];
+
+        foreach ($questions as $index => $question) {
+            $dataset = [
+                'label' => $question,
+                'data' => array_column($months, $index),
+                'fill' => false,
+                'borderColor' => '#' . dechex(rand(0x000000, 0xFFFFFF)),
+                'tension' => 0.2
+            ];
+
+            $chartData['datasets'][] = $dataset;
+        }
+
+        $chartData['labels'] = array_keys($months);
+
+        return json_encode($chartData);
     }
 
 
