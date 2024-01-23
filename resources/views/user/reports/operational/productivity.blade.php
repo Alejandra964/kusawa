@@ -734,7 +734,7 @@
                                             <td>{{ $value->forklift->status == 'Maintenance' ? '0' : '100' }}%</td>
                                             <td>{{ (int) $value->idle }}</td>
                                             <td>{{ (int) $value->utilization }}%</td>
-                                            <td>{{ (int) $value->drivingProductivity }} km</td>
+                                            <td>{{ number_format($value->drivingProductivity,2) }} km</td>
                                             <td>0 kg</td>
                                         </tr>
                                         @php($total_utilization += $value->forklift->status == 'Maintenance' ? 0 : 100)
@@ -751,7 +751,7 @@
                                         <th>{{ number_format($total_utilization / ($key + 1), 0) }}% </th>
                                         <th>{{ number_format($total_idle / ($key + 1), 0) }}</th>
                                         <th>{{ number_format($total_ignition / ($key + 1), 0) }}%</th>
-                                        <th>{{ number_format($total_driving / ($key + 1), 1) }} km</th>
+                                        <th>{{ number_format($total_driving / ($key + 1), 2) }} km</th>
                                         <th>0 kg</th>
                                     </tr>
                                 </tbody>
@@ -1147,7 +1147,7 @@
         $("#fork_last_time").html(last_time)
         $("#fork_alarms").html(braking + accelerations);
         $("#engine_on").html((data.ignitionTime).toFixed(1));
-        $("#heading_two").html(parseInt(data.drivingProductivity + " km"));
+        $("#heading_two").html(data.drivingProductivity.toFixed(2));
         if (today_navigate != from_navigate) {
             $(".info-table-header:last").trigger("click");
         } else {

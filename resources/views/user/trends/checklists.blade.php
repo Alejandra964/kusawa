@@ -145,6 +145,8 @@
 
 <script type="text/javascript">
     var months = [];
+    var years = [];
+
 
     const date = new Date();
     date.setDate(10);
@@ -153,11 +155,42 @@
             month: 'long'
         });
         months.push(monthName);
+        const year = date.getFullYear().toString().slice(-2);
+        years.push(year);
         date.setMonth(date.getMonth() - 1);
     }
     months = months.reverse()
+    years = years.reverse()
 
 
+    var months_labels = []
+    months.forEach((element, index) => {
+        if (element == "January")
+            months_labels.push("{{ __('messages.January') }}" + "-" + years[index]);
+        if (element == "Feburary")
+            months_labels.push("{{ __('messages.Feburary') }}" + "-" + years[index]);
+        if (element == "March")
+            months_labels.push("{{ __('messages.March') }}" + "-" + years[index]);
+        if (element == "April")
+            months_labels.push("{{ __('messages.April') }}" + "-" + years[index]);
+        if (element == "May")
+            months_labels.push("{{ __('messages.May') }}" + "-" + years[index]);
+        if (element == "June")
+            months_labels.push("{{ __('messages.June') }}" + "-" + years[index]);
+        if (element == "July")
+            months_labels.push("{{ __('messages.July') }}" + "-" + years[index]);
+        if (element == "August")
+            months_labels.push("{{ __('messages.August') }}" + "-" + years[index]);
+        if (element == "September")
+            months_labels.push("{{ __('messages.September') }}" + "-" + years[index]);
+        if (element == "October")
+            months_labels.push("{{ __('messages.October') }}" + "-" + years[index]);
+        if (element == "November")
+            months_labels.push("{{ __('messages.November') }}" + "-" + years[index]);
+        if (element == "December")
+            months_labels.push("{{ __('messages.December') }}" + "-" + years[index]);
+    });
+    // console.log(months_labels);
 
 
     $("#trends_main_menu").addClass("menu-item-active");
@@ -238,7 +271,7 @@
                         title: {
                             text: '{{ __('messages.months') }}'
                         },
-                        categories: months
+                        categories: months_labels
                     },
                     yaxis: {
                         tickAmount: Math.max(...not_observed_months),
@@ -290,7 +323,7 @@
                         title: {
                             text: '{{ __('messages.months') }}'
                         },
-                        categories: months
+                        categories: months_labels
                     },
                     yaxis: {
                         tickAmount: Math.max(...observed_months),
@@ -325,135 +358,33 @@
                 // Get the canvas element
                 var ctx = document.getElementById('myChart').getContext('2d');
 
-                // Define the data for the chart
-                var chart_data = {
-                    labels: months,
-                    datasets: [{
-                            label: '{{ __('messages.radiator_level') }}',
-                            data: data.radiator_level,
-                            borderColor: '#41515e',
-                            tension: 0.4
-                        },
-                        {
-                            label: '{{ __('messages.engine_oil') }}',
-                            data: data.engine_oil,
-                            borderColor: '#d70504',
-                            tension: 0.4
-                        },
-                        {
-                            label: '{{ __('messages.hydraulic_oil') }}',
-                            data: data.hydraulic_oil,
-                            borderColor: '#fbe5b2 ',
-                            tension: 0.4
-                        },
-                        {
-                            label: '{{ __('messages.brake_fluid') }}',
-                            data: data.brake_fluid,
-                            borderColor: '#f9c95b',
-                            tension: 0.4
-                        },
-                        {
-                            label: '{{ __('messages.battery_electrolyte') }}',
-                            data: data.battery_electrolyte,
-                            borderColor: '#6f8e84',
-                            tension: 0.4
-                        },
-                        {
-                            label: '{{ __('messages.fuel') }}',
-                            data: data.fuel,
-                            borderColor: '#bea19c',
-                            tension: 0.4
-                        },
-                        {
-                            label: '{{ __('messages.leaks') }}',
-                            data: data.Leaks,
-                            borderColor: '#9bb8b2 ',
-                            tension: 0.4
-                        },
-                        {
-                            label: '{{ __('messages.mast_chains') }}',
-                            data: data.mast_chains,
-                            borderColor: '#00000',
-                            tension: 0.4
-                        },
-                        {
-                            label: '{{ __('messages.hydraulic_drive') }}',
-                            data: data.hydraulic_drive,
-                            borderColor: '#8db1cc ',
-                            tension: 0.4
-                        },
-                        {
-                            label: '{{ __('messages.hydraulic_hoses') }}',
-                            data: data.hydraulic_hoses,
-                            borderColor: '#6B859B',
-                            tension: 0.4
-                        },
-                        {
-                            label: '{{ __('messages.mirrors') }}',
-                            data: data.mirrors,
-                            borderColor: '#da7070',
-                            tension: 0.4
-                        },
-                        {
-                            label: '{{ __('messages.pedals') }}',
-                            data: data.pedals,
-                            borderColor: '#9e9d9e ',
-                            tension: 0.4
-                        },
-                        {
-                            label: '{{ __('messages.tires') }}',
-                            data: data.tires,
-                            borderColor: '#8C6D73',
-                            tension: 0.4
-                        },
-                        {
-                            label: '{{ __('messages.forks') }}',
-                            data: data.forks,
-                            borderColor: '#dddbdc',
-                            tension: 0.4
-                        },
-                        {
-                            label: '{{ __('messages.retro_horns') }}',
-                            data: data.retro_horn,
-                            borderColor: '#d7d29f',
-                            tension: 0.4
-                        },
-                        {
-                            label: '{{ __('messages.flasher_beacon') }}',
-                            data: data.flasher_beacon,
-                            borderColor: '#2d6e66 ',
-                            tension: 0.4
-                        },
-                    ]
-                };
-
-                // Create the chart
+                data.labels = months_labels
                 var myChart = new Chart(ctx, {
                     type: 'line',
-                    data: chart_data,
+                    data: data,
                     options: {
                         responsive: true,
                         plugins: {
                             // title: {
-                            //     display: true,
-                            //     text: ' Evolution of Checklist Observations'
+                            // display: true,
+                            // text: ' Evolution of Checklist Observations'
                             // },
                             legend: {
                                 display: true,
-                                position: 'bottom'
+                                position: 'right'
                             }
                         },
                         scales: {
                             x: {
                                 title: {
                                     display: true,
-                                    text: '{{ __("messages.months") }}'
+                                    text: '{{ __('messages.months') }}'
                                 }
                             },
                             y: {
                                 title: {
                                     display: true,
-                                    text: '{{ __("messages.number_of_observations") }}'
+                                    text: '{{ __('messages.number_of_observations') }}'
                                 }
                             }
                         }

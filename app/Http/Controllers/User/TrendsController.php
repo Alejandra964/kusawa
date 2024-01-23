@@ -5,6 +5,7 @@ namespace App\Http\Controllers\User;
 use App\Http\Controllers\Controller;
 use App\Models\Device;
 use App\Models\Forklift;
+use App\Models\ForkliftInspection;
 use App\Models\InspectionQuestion;
 use App\Models\Maintenance;
 use App\Models\User;
@@ -133,36 +134,59 @@ class TrendsController extends Controller
 
     public function evolution()
     {
-        $questions = InspectionQuestion::where('company_id', Auth::user()->company_id)->get();
-        foreach ($questions as $value) {
-            $columns[$value->question] = 0;
+        $forklifts = Forklift::where('company_id', Auth::user()->company_id)->pluck('id');
+        $inspections = ForkliftInspection::whereIn('forklift_id', $forklifts)->whereMonth('created_at', '>', now()->subMonths(7)->month)->pluck('id');
+
+        $questions = [];
+        $counts = [];
+        for ($i = 5; $i >= 0; $i--) {
+            $month = now()->subMonths($i)->format('F');
+            $data = DB::table('custom_inspection_questions')
+                ->select('question', DB::raw('COUNT(*) as count'))
+                ->whereIn('inspection_id', $inspections )
+                ->where('condition', 'Bad')
+                ->whereMonth('created_at', '=', now()->subMonths($i)->month)
+                ->groupBy('question')
+                ->get();
+            $counts[$month] = $data->pluck('count', 'question')->toArray();
+            $questions = array_merge($questions, array_keys($counts[$month]));
         }
-        $countArray = [];
-
-        foreach ($columns as $key => $column) {
-            $partCount = [];
-            for ($i = 0; $i < 6; $i++) {
-                $query = DB::table('forklift_inspections')
-                ->join('forklifts', 'forklifts.id', '=', 'forklift_inspections.forklift_id')
-                ->where('forklifts.company_id', '=', Auth::user()->company_id)
-                ->join('custom_inspection_questions', 'forklift_inspections.id', '=', 'custom_inspection_questions.inspection_id')
-                
-                ->where(function ($query) use ($key) {
-                    $query->where('custom_inspection_questions.question', $key)
-                        ->where('custom_inspection_questions.condition', 'Bad');
-
-                })
-                    ->whereMonth('forklift_inspections.created_at', '=', date('m', strtotime("-$i month")))
-                    ->whereYear('forklift_inspections.created_at', '=', date('Y', strtotime("-$i month")))
-                    ->count();
-                $partCount[] = $query;
-            }
-            $countArray[$column] = array_reverse($partCount);
+        $questions = array_values(array_unique($questions));
+        foreach ($counts as &$monthCounts) {
+            $monthCounts = array_merge(array_fill_keys($questions, 0), $monthCounts);
         }
-        // dd($countArray);
+        foreach ($counts as &$value) {
+            $value =  array_values($value);
+        }
+        $chartData = $this->prepareChartData($counts, $questions);
+        $result['questions'] = $questions;
+        $result['data'] = $chartData;
 
-        return $countArray;
+        return $chartData;
     }
+
+
+    function prepareChartData($months, $questions)
+    {
+        $chartData = [];
+
+        foreach ($questions as $index => $question) {
+            $dataset = [
+                'label' => $question,
+                'data' => array_column($months, $index),
+                'fill' => false,
+                'borderColor' => '#' . dechex(rand(0x000000, 0xFFFFFF)),
+                'tension' => 0.2
+            ];
+
+            $chartData['datasets'][] = $dataset;
+        }
+
+        $chartData['labels'] = array_keys($months);
+
+        return json_encode($chartData);
+    }
+
 
 
     public function control()
@@ -398,7 +422,7 @@ class TrendsController extends Controller
             $to = $month->endOfMonth()->toDateTimeString();
 
             $training_operators = User::where('type', 'Forklift Operator')
-                ->where('company_id',Auth::user()->company_id)
+                ->where('company_id', Auth::user()->company_id)
                 ->whereBetween('created_at', [$from, $to])
                 ->where(function ($query) use ($to) {
                     $query->whereNull('training_uploaded_at')
@@ -407,7 +431,7 @@ class TrendsController extends Controller
                 ->count();
 
             $license_operators = User::where('type', 'Forklift Operator')
-                ->where('company_id',Auth::user()->company_id)
+                ->where('company_id', Auth::user()->company_id)
                 ->whereBetween('created_at', [$from, $to])
                 ->where(function ($query) use ($to) {
                     $query->whereNull('license_uploaded_at')
@@ -416,7 +440,7 @@ class TrendsController extends Controller
                 ->count();
 
             $id_operators = User::where('type', 'Forklift Operator')
-                ->where('company_id',Auth::user()->company_id)
+                ->where('company_id', Auth::user()->company_id)
                 ->whereBetween('created_at', [$from, $to])
                 ->where(function ($query) use ($to) {
                     $query->whereNull('id_uploaded_at')
@@ -437,7 +461,7 @@ class TrendsController extends Controller
 
     public function ignitionProductivity()
     {
-        $forklifts = Forklift::where('company_id',Auth::user()->company_id)->whereNotNull('device_id')->pluck('device_id');
+        $forklifts = Forklift::where('company_id', Auth::user()->company_id)->whereNotNull('device_id')->pluck('device_id');
         $devices = Device::whereIn('id', $forklifts)->pluck('tc_device_id')->toArray();
         $monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
@@ -470,7 +494,7 @@ class TrendsController extends Controller
     }
     public function idleProductivity()
     {
-        $forklifts = Forklift::where('company_id',Auth::user()->company_id)->whereNotNull('device_id')->pluck('device_id');
+        $forklifts = Forklift::where('company_id', Auth::user()->company_id)->whereNotNull('device_id')->pluck('device_id');
         $devices = Device::whereIn('id', $forklifts)->pluck('tc_device_id');
         $monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
@@ -493,7 +517,7 @@ class TrendsController extends Controller
     }
     public function activity()
     {
-        $forklifts = Forklift::where('company_id',Auth::user()->company_id)->whereNotNull('device_id')->pluck('device_id');
+        $forklifts = Forklift::where('company_id', Auth::user()->company_id)->whereNotNull('device_id')->pluck('device_id');
         $devices = Device::whereIn('id', $forklifts)->pluck('tc_device_id');
         $monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
         $countArray = [];

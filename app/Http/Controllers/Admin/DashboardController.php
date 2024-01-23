@@ -83,7 +83,83 @@ class DashboardController extends Controller
                 $device_ids .= "deviceId=" . $value->device->tc_device_id . "&";
             }
         }
-        return $this->DashboardService->shifts(substr($device_ids, 0, -1));
+        $originalArray =  $this->DashboardService->shifts(substr($device_ids, 0, -1));
+        $newArray = [];
+        foreach ($originalArray as $item) {
+            $fromHour = $item->from;
+            $newArray[$fromHour] = [];
+            if ($item->summary === null) {
+                foreach ($newArray[$fromHour] as $deviceId => $duration) {
+                    $newArray[$fromHour][$deviceId] = 0;
+                }
+            } else {
+                foreach ($item->summary as $deviceData) {
+                    $differenceInSeconds = number_format(($deviceData->engineHours) / 3600000, 1);
+                    $newArray[$fromHour][$deviceData->deviceId] = $differenceInSeconds;
+                }
+            }
+        }
+        foreach ($newArray as &$hourArray) {
+            $this->customSortByKeys($hourArray);
+        }
+
+        $allIds = [];
+        foreach ($newArray as $hourArray) {
+            $allIds = array_merge($allIds, array_keys($hourArray));
+        }
+        $allIds = array_unique($allIds);
+        $newArray2 = [];
+        foreach ($newArray as $hour => $hourArray) {
+            $newArray2[$hour] = isset($newArray2[$hour]) ? $newArray2[$hour] : array_fill_keys($allIds, 0);
+            foreach ($hourArray as $id => $value) {
+                $newArray2[$hour][$id] = $value;
+            }
+        }
+
+        foreach ($newArray2 as &$hourArray) {
+            $this->customSortByKeys($hourArray);
+        }
+
+        foreach ($forklift as $fork) {
+            if ($fork->device != null) {
+                foreach ($newArray2 as $a => &$array) {
+                    if (array_key_exists($fork->device->tc_device_id, $array)) {
+                        $array[$fork->model] = $array[$fork->device->tc_device_id];
+                        unset($array[$fork->device->tc_device_id]);
+                    }
+                }
+            }
+        }
+        // dd($newArray2);
+        return $newArray2;
+    }
+
+
+
+    function customSortByKeys(&$array)
+    {
+        $keys = array_keys($array);
+        $values = array_values($array);
+
+        // Bubble sort
+        for ($i = 0; $i < count($keys) - 1; $i++) {
+            for ($j = 0; $j < count($keys) - $i - 1; $j++) {
+                if ($keys[$j] > $keys[$j + 1]) {
+                    // Swap keys
+                    $tempKey = $keys[$j];
+                    $keys[$j] = $keys[$j + 1];
+                    $keys[$j + 1] = $tempKey;
+
+                    // Swap values
+                    $tempValue = $values[$j];
+                    $values[$j] = $values[$j + 1];
+                    $values[$j + 1] = $tempValue;
+                }
+            }
+        }
+
+        // Rebuild the array with sorted keys and values
+        $array = array_combine($keys, $values);
     }
 
 
@@ -101,14 +177,16 @@ class DashboardController extends Controller
         $from = $from . 'T04:00:00Z';
         $to = date('Y-m-d', strtotime('+1 day'));
         $to = $to . 'T04:00:00Z';
-        $summary =  $this->TcDeviceService->summary($device_ids, $from, $to);
+        // $summary =  $this->TcDeviceService->summary($device_ids, $from, $to);
+        $trips = $this->TcDeviceService->trips($device_ids, $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
+        // dd($trips);
         $hours = 0;
         // dd($summary);
-        foreach ($summary as $value) {
-            $hours += $value->engineHours / 1000;
+        foreach ($trips as $value) {
+            $hours += $value['totalDuration'];
         }
         // dd($hours);
-        $hours = $hours / 3600;
+        $hours = $hours;
         return response()->json(['time' => $hours]);
     }
 

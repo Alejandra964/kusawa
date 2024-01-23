@@ -15,7 +15,7 @@ return [
     'home' => 'Hogar',
     'dashboard' => 'Panel',
     'working' => 'Trabajando en movimiento',
-    'working_hours'=>'Horas de trabajo',
+    'working_hours' => 'Horas de trabajo',
     'working_graph' => '<span style="width:50px;">Trabajando en movimiento</span>',
     'status_idling' => 'Trabajo Estacionario',
     'off' => 'Apagado',
@@ -70,7 +70,7 @@ return [
     'total_pending' => 'Total Mantenimiento Pendiente',
     'total_performed' => 'Total Mantenimiento Realizado',
     'add_new' => 'Agregar Área',
-    'overspeed'=>'Exceso de Velocidad',
+    'overspeed' => 'Exceso de Velocidad',
     'warehouse' => 'Áreas&nbsp;de&nbsp;Operación',
     'forklift' => 'Máquina elevadora',
     'register_forklifts' => 'Register Forklifts',
@@ -109,7 +109,7 @@ return [
     'designation' => 'Designation',
     'select_designation' => 'Seleccionar Usuario',
     'edit_user' => 'editar usuario',
-    'change_password' => 'Cambiar la contraseña',
+    'change_password' => 'Cambiar contraseña',
 
     'change' => 'Cambiar',
     'company' => 'Compañía',
@@ -210,7 +210,7 @@ return [
     'main_dashboard' => 'Tablero principal ',
     'fleet_status' => 'Estado de la Flota',
     'fleet' => 'Flota',
-    'use_of_fleet' => 'Uso de la flota en las últimas 24 horas',
+    'use_of_fleet' => 'Horas del motor del día actual',
     'idle' => 'Flota en Ralentí',
     'idle_event' => 'Ralentí',
     'summary' => 'Resumen de la lista de verificación',
@@ -491,7 +491,7 @@ return [
     "assign" => 'Asignar',
 
     "sure_complete_maintenance" => '¿Estás seguro de completar este mantenimiento?',
-    "complete" => 'Completo',
+    "Complete" => 'Completo',
 
     "fleet_score" => "Nota Flota",
 
@@ -515,16 +515,34 @@ return [
     "sharpTurn" => "Giro Brusco",
 
     "ignitionOff" => "Encendido apagado",
-    "engineOff" => "Motor Encendido",
+    "engineOn" => "Motor Encendido",
     "ignitionOn" => "Encendido conectado",
-    "engineOn" => "Motor Apagado",
+    "engineOff" => "Motor Apagado",
     "geofenceExit" => "Salida de geocerca",
     "geofenceEnter" => "Geocerca Entrar",
     "driverChanged" => "Cambio de Conductor",
-    
+
     "date_range_report_export" => "Por favor ingrese el rango (A.G., 31-12-2020 15:00 al 31-12-2020 18:00) Presione Cancelar si desea el informe completo",
 
+    "edit_details" => "Editar",
+    "asign_shift" => "Asignar turno",
+    "delete" => "Eliminar",
+    "update_status" => "Cambiar estado",
+    "complete" =>"Ejecutado",
+    "completed" =>"Ejecutado",
+    "pending" =>"Pendiente",
+    "expire" => "Expirar",
 
-
-
+    "January" => "Ene",
+    "Feburary" => "Feb",
+    "March" => "Mar",
+    "April" => "Abr",
+    "May" => "May",
+    "June" => "Jun",
+    "July" => "Jul",
+    "August" => "Ago",
+    "September" => "Sep",
+    "October" => "Oct",
+    "November" => "Nov",
+    "December" => "Dic",
 ];
