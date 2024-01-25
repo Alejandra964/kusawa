@@ -194,7 +194,7 @@
 
     function noObservations() {
         $.ajax({
-            url: "{{ url('admin/trends/checklists/observations') }}",
+            url: "{{ url('admin/trends/control/working/hours') }}",
             method: "GET",
             dataType: "json",
             success: function(data) {

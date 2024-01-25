@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Casts\Json;
 use Illuminate\Support\Facades\DB;
 use NumberFormatter;
 use PhpParser\JsonDecoder;
+use PHPUnit\Framework\Attributes\IgnoreFunctionForCodeCoverage;
 
 class TcDeviceService
 {
@@ -1057,8 +1058,8 @@ class TcDeviceService
             }
 
             // Update totals for the device
-            $totals[$deviceId]['totalDistance'] += number_format($distance,1);
-            $totals[$deviceId]['totalDuration'] += number_format($duration,1);
+            $totals[$deviceId]['totalDistance'] += number_format($distance, 1);
+            $totals[$deviceId]['totalDuration'] += number_format($duration, 1);
         }
 
         // dd($totals);
@@ -1077,5 +1078,80 @@ class TcDeviceService
             ->count();
 
         return $events;
+    }
+
+    public function workingHours($devices)
+    {
+        // dd($devices);   
+        $positions = DB::table('traccar.tc_positions')
+            ->select('*')
+            ->whereIn('deviceid', $devices)
+            ->whereIn(DB::raw('(YEAR(servertime), MONTH(servertime))'), function ($query) {
+                $query->select(DB::raw('YEAR(MIN(servertime)) as year, MONTH(MIN(servertime)) as month'))
+                    ->from('traccar.tc_positions')
+                    ->where('servertime', '>=', now()->subMonths(6))
+                    ->groupBy(DB::raw('YEAR(servertime), MONTH(servertime)'));
+            })
+            ->orderBy('deviceid')
+            ->orderBy('servertime')
+            ->get();
+
+
+        dd($positions);
+    }
+
+    public function overspeedCount($devices)
+    {
+        // dd($devices);   
+    //     $overspeedCounts = DB::table('traccar.tc_events')
+    // ->select(DB::raw('COUNT(*) as count'), 'deviceid', DB::raw('YEAR(eventtime) as year, MONTH(eventtime) as month'))
+    // ->whereIn('deviceid', $devices)
+    // ->whereRaw('JSON_EXTRACT(attributes, "$.alarm") = "OverSpeed"')
+    // ->whereBetween('eventtime', [now()->subMonths(6), now()])
+    // ->groupBy('deviceid', DB::raw('YEAR(eventtime), MONTH(eventtime)'))
+    // ->orderBy('deviceid')
+    // ->orderBy('year')
+    // ->orderBy('month')
+    // ->get();
+    $overspeedCounts = DB::table('traccar.tc_events')
+    ->select(DB::raw('COUNT(*) as count'), DB::raw('YEAR(eventtime) as year, MONTH(eventtime) as month'))
+    ->whereIn('deviceid', $devices)
+    ->whereRaw('JSON_EXTRACT(attributes, "$.alarm") = "OverSpeed"')
+    ->whereBetween('eventtime', [now()->subMonths(6), now()])
+    ->groupBy(DB::raw('YEAR(eventtime), MONTH(eventtime)'))
+    ->orderBy('year')
+    ->orderBy('month')
+    ->get();
+
+
+    
+
+    // dd($overspeedCounts);
+    $currentMonth = now()->month;
+    $monthlyCounts = $overspeedCounts
+        ->sortBy(function ($item) use ($currentMonth) {
+            $monthOrder = ($item->year * 12 + $item->month) - ($currentMonth - 1);
+            return $monthOrder;
+        })
+        ->values();
+    
+    // Create an array to hold the final result with months in the correct order
+    $result = [];
+    $monthNames = [
+        1 => 'January', 2 => 'February', 3 => 'March', 4 => 'April',
+        5 => 'May', 6 => 'June', 7 => 'July', 8 => 'August',
+        9 => 'September', 10 => 'October', 11 => 'November', 12 => 'December',
+    ];
+    
+    // Fill the result array with counts, considering missing months
+    foreach ($monthNames as $monthNumber => $monthName) {
+        $found = $monthlyCounts->first(function ($item) use ($monthNumber) {
+            return $item->month == $monthNumber;
+        });
+    
+        $result[$monthName] = $found ? $found->count : 0;
+    }
+
+        dd($result);
     }
 }

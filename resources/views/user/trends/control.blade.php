@@ -349,7 +349,7 @@
 
 
         $.ajax({
-            url: "{{ url('/trends/control/ignition') }}",
+            url: "{{ url('/trends/control/working/hours') }}",
             method: "GET",
             dataType: "json",
             success: function(data) {

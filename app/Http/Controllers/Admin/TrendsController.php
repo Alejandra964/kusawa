@@ -13,11 +13,16 @@ use DateTime;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
+use App\Services\TcDeviceService;
 
 class TrendsController extends Controller
 {
-    public function __construct()
+    protected $TcDeviceService;
+
+
+    public function __construct(TcDeviceService $TcDeviceService)
     {
+        $this->TcDeviceService = $TcDeviceService;
     }
 
     public function checklists()
@@ -263,6 +268,20 @@ class TrendsController extends Controller
             $countArray[$monthNames[$month->month - 1]][1] = $query;
         }
         return $countArray;
+    }
+
+    public function working_hours(){
+        $forklifts = Forklift::where('id',">",0)->with('device')->get();
+        
+        $device_ids = [];
+        $response = [];
+        foreach ($forklifts as $value) {
+            if (isset($value->device)) {
+                // $device_ids .= "deviceId=" . $value->device->tc_device_id . "&";
+                array_push($device_ids, $value->device->tc_device_id);
+            }
+        }
+        $data = $this->TcDeviceService->overspeedCount($device_ids);
     }
 
 

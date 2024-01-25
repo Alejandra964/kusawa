@@ -169,6 +169,7 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::get('/trends/control/braking', [AdminTrendsController::class, 'braking']);
   Route::get('/trends/control/impacts', [AdminTrendsController::class, 'impacts']);
   Route::get('/trends/control/ignition', [AdminTrendsController::class, 'ignition']);
+  Route::get('/trends/control/working/hours', [AdminTrendsController::class, 'working_hours']);
 
   Route::get('/trends/maintenance', [AdminTrendsController::class, 'maintenance']);
   Route::get('/trends/maintenance/total', [AdminTrendsController::class, 'totalMaintenance']);
