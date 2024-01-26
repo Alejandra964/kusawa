@@ -94,9 +94,9 @@
                 <div class=" h-md-100" dir="ltr" style="min-height: 400px;">
                     <div class="row">
 
-                        <div class="p-1 col-md-4">
+                        {{-- <div class="p-1 col-md-4">
                             <div class="p-2 card" style=" background-color: rgba(111, 143, 131, 0.2);">
-                                <h4 class="fs-4 bold-20">{{ __("messages.fleet_utilization") }}</h4>
+                                <h4 class="fs-4 bold-20">{{ __('messages.fleet_utilization') }}</h4>
 
                                 <div class="py-5 text-center">
                                     <div id="fleet-utilization">
@@ -105,10 +105,10 @@
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="p-1 col-md-4">
+                        </div> --}}
+                        {{-- <div class="p-1 col-md-4">
                             <div class="p-2 card" style="background-color: rgba(215, 5, 4, 0.2);">
-                                <h4 class="fs-4 bold-20">{{ __("messages.fleet_inactivity") }}</h4>
+                                <h4 class="fs-4 bold-20">{{ __('messages.fleet_inactivity') }}</h4>
 
                                 <div class="py-5 text-center">
                                     <div id="fleet-inactivity">
@@ -117,11 +117,11 @@
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="p-1 col-md-4">
+                        </div> --}}
+                        <div class="p-1 col-md-6 ">
                             <div class="p-2 card" style="background-color: rgba(249, 201, 91, 0.2);">
 
-                                <h4 class="fs-4 bold-20">{{ __("messages.excessive_idling") }}</h4>
+                                <h4 class="fs-4 bold-20">{{ __('messages.excessive_idling') }}</h4>
 
                                 <div class="py-5 text-center">
                                     <div id="idling">
@@ -131,9 +131,9 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="p-1 col-md-4">
+                        <div class="p-1 col-md-6 ">
                             <div class="p-2 card" style="background-color: rgba(65, 81, 94, 0.2);">
-                                <h4 class="fs-4 bold-20">{{ __("messages.ignition_in_shift") }}</h4>
+                                <h4 class="fs-4 bold-20">{{ __('messages.ignition_in_shift') }}</h4>
 
                                 <div class="py-5 text-center">
                                     <div id="ignition-productivity">
@@ -143,10 +143,10 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="p-1 col-md-4">
+                        <div class="p-1 col-md-6 ">
                             <div class="p-2 card" style=" background-color: rgba(140, 109, 115, 0.2);">
 
-                                <h4 class="fs-4 bold-20">{{ __("messages.driving_in_shift") }}</h4>
+                                <h4 class="fs-4 bold-20">{{ __('messages.driving_in_shift') }}</h4>
 
                                 <div class="py-5 text-center">
                                     <div id="driving-productivity">
@@ -156,10 +156,9 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="p-1 col-md-4">
+                        <div class="p-1 col-md-6 ">
                             <div class="p-2 card" style="background-color: rgba(158, 157, 158, 0.1);">
-
-                                <h4 class="fs-4 bold-20">{{ __("messages.activity_in_designated_area") }}</h4>
+                                <h4 class="fs-4 bold-20">{{ __('messages.activity_in_designated_area') }}</h4>
 
                                 <div class="py-5 text-center">
                                     <div id="fleet-activity">
@@ -170,6 +169,7 @@
                             </div>
                         </div>
                     </div>
+
                 </div>
 
             </div>
@@ -186,14 +186,55 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@3.6.0/dist/chart.min.js"></script>
 {{-- <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> --}}
 
-<script type="text/javascript">
-    var months = [];
-
-
-    
+<script type="text/javascript">    
     $("#trends_main_menu").addClass("menu-item-active");
     $("#trends_sub_menu").attr('style',"");
     $("#trends_productivity_menu").addClass("menu-item-active");
+
+
+    var months = [];
+        var years = [];
+        const date = new Date();
+        // date.setDate(10);
+        for (let i = 0; i < 6; i++) {
+            const monthName = date.toLocaleString('default', {
+                month: 'long'
+            });
+            months.push(monthName);
+            const year = date.getFullYear().toString().slice(-2);
+            years.push(year);
+            date.setMonth(date.getMonth() - 1);
+        }
+        months = months.reverse()
+        years = years.reverse()
+
+        var months_labels = []
+        months.forEach((element, index) => {
+            if (element == "January")
+                months_labels.push("{{ __('messages.January') }}" + "-" + years[index]);
+            if (element == "Feburary")
+                months_labels.push("{{ __('messages.Feburary') }}" + "-" + years[index]);
+            if (element == "March")
+                months_labels.push("{{ __('messages.March') }}" + "-" + years[index]);
+            if (element == "April")
+                months_labels.push("{{ __('messages.April') }}" + "-" + years[index]);
+            if (element == "May")
+                months_labels.push("{{ __('messages.May') }}" + "-" + years[index]);
+            if (element == "June")
+                months_labels.push("{{ __('messages.June') }}" + "-" + years[index]);
+            if (element == "July")
+                months_labels.push("{{ __('messages.July') }}" + "-" + years[index]);
+            if (element == "August")
+                months_labels.push("{{ __('messages.August') }}" + "-" + years[index]);
+            if (element == "September")
+                months_labels.push("{{ __('messages.September') }}" + "-" + years[index]);
+            if (element == "October")
+                months_labels.push("{{ __('messages.October') }}" + "-" + years[index]);
+            if (element == "November")
+                months_labels.push("{{ __('messages.November') }}" + "-" + years[index]);
+            if (element == "December")
+                months_labels.push("{{ __('messages.December') }}" + "-" + years[index]);
+        });
 
 
    
@@ -213,13 +254,16 @@
                             //     values.push(element)
                             // });
 
-                            for (var month in data) {
-                                if (data.hasOwnProperty(month)) {
-                                    var records = data[month];
-                                    values.push(records)
-                                    labels.push(month)
-                                }
+                            // for (var month in data) {
+                            if (data.hasOwnProperty(month)) {
+                                var records = data[month];
+                                values.push(records)
+                                labels.push(month)
                             }
+                            // }
+
+
+                            $("#driving-productivity").html('');
 
                             var options1 = {
                                 chart: {
@@ -237,7 +281,7 @@
                                 },
                                 series: [{
                                     name: "{{ __('messages.hours') }}",
-                                    data: values
+                                    data: inactivity
                                 }],
                                 fill: {
                                     type: "gradient",
@@ -245,61 +289,21 @@
                                         shadeIntensity: 1,
                                         opacityFrom: 0.7,
                                         opacityTo: 0.9,
-                                        stops: months
+                                        stops: months_labels
                                     }
                                 },
                                 xaxis: {
                                     title: 'Months',
-                                    categories: labels
+                                    categories: months_labels
                                 },
 
-                                colors: ['#6F8F83']
+                                colors: ['#8C6D73']
                             };
 
-                            var chart1 = new ApexCharts(document.querySelector("#fleet-utilization"),
+                            var chart1 = new ApexCharts(document.querySelector("#driving-productivity"),
                                 options1);
                             chart1.render();
 
-                            $("#ignition-productivity").html('');
-
-                            var options1 = {
-                                chart: {
-                                    height: 280,
-                                    type: "area",
-                                    toolbar: {
-                                        show: false
-                                    },
-                                    zoom: {
-                                        enabled: false
-                                    }
-                                },
-                                dataLabels: {
-                                    enabled: false
-                                },
-                                series: [{
-                                    name: "{{ __('messages.hours') }}",
-                                    data: values
-                                }],
-                                fill: {
-                                    type: "gradient",
-                                    gradient: {
-                                        shadeIntensity: 1,
-                                        opacityFrom: 0.7,
-                                        opacityTo: 0.9,
-                                        stops: months
-                                    }
-                                },
-                                xaxis: {
-                                    title: 'Months',
-                                    categories: labels
-                                },
-
-                                colors: ['#41515e']
-                            };
-
-                            var chart1 = new ApexCharts(document.querySelector("#ignition-productivity"),
-                                options1);
-                            chart1.render();
                         }
                     })
                     .done(data => resolve(data))
@@ -352,12 +356,12 @@
                                 shadeIntensity: 1,
                                 opacityFrom: 0.7,
                                 opacityTo: 0.9,
-                                stops: labels
+                                stops: months_labels
                             }
                         },
                         xaxis: {
                             title: 'Months',
-                            categories: labels
+                            categories: months_labels
                         },
 
                         colors: ['#9e9d9e']
@@ -419,12 +423,12 @@
                                         shadeIntensity: 1,
                                         opacityFrom: 0.7,
                                         opacityTo: 0.9,
-                                        stops: months
+                                        stops: months_labels
                                     }
                                 },
                                 xaxis: {
                                     title: 'Months',
-                                    categories: labels
+                                    categories: months_labels
                                 },
 
                                 colors: ['#9e9d9e']
@@ -458,12 +462,12 @@
                                         shadeIntensity: 1,
                                         opacityFrom: 0.7,
                                         opacityTo: 0.9,
-                                        stops: labels
+                                        stops: months_labels
                                     }
                                 },
                                 xaxis: {
                                     title: 'Months',
-                                    categories: labels
+                                    categories: months_labels
                                 },
 
                                 colors: ['#d70504']
@@ -527,12 +531,12 @@
                         shadeIntensity: 1,
                         opacityFrom: 0.7,
                         opacityTo: 0.9,
-                        stops: labels
+                        stops: months_labels
                     }
                 },
                 xaxis: {
                     title: 'Months',
-                    categories: labels
+                    categories: months_labels
                 },
 
                 colors: ['#8C6D73']

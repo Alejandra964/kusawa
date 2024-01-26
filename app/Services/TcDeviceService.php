@@ -32,7 +32,7 @@ class TcDeviceService
         $data = 'email=' . $adminEmail . '&password=' . $adminPassword;
         $response = static::curl('/api/session', 'POST', '', $data, array(Config::get('constants.Constants.urlEncoded')));
         $res = json_decode($response->response);
-        // dd($res);
+        // dd($response);
         // if (!isset($res->id))
         // return redirect()->back()->with('error', 'Internet Connection error not found.');
         session(['tc_id' => $res->id]);
@@ -829,12 +829,13 @@ class TcDeviceService
     public function summary($devices, $from, $to)
     {
 
-        $data = $devices . "&from=" . $from . "&to=" . $to;
+        $data = $devices . "&from=" . $from . "&to=" . $to . "&daily=false";
         $sessionId = Session('cookie');
         // dd($data);
         $summary = static::curl('/api/reports/summary?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
         $summary = json_decode($summary->response);
-        // dd($summary);
+        // print_r($summary);
+        // print_r("___________________________________________");
         return $summary;
     }
 
@@ -1103,55 +1104,60 @@ class TcDeviceService
     public function overspeedCount($devices)
     {
         // dd($devices);   
-    //     $overspeedCounts = DB::table('traccar.tc_events')
-    // ->select(DB::raw('COUNT(*) as count'), 'deviceid', DB::raw('YEAR(eventtime) as year, MONTH(eventtime) as month'))
-    // ->whereIn('deviceid', $devices)
-    // ->whereRaw('JSON_EXTRACT(attributes, "$.alarm") = "OverSpeed"')
-    // ->whereBetween('eventtime', [now()->subMonths(6), now()])
-    // ->groupBy('deviceid', DB::raw('YEAR(eventtime), MONTH(eventtime)'))
-    // ->orderBy('deviceid')
-    // ->orderBy('year')
-    // ->orderBy('month')
-    // ->get();
-    $overspeedCounts = DB::table('traccar.tc_events')
-    ->select(DB::raw('COUNT(*) as count'), DB::raw('YEAR(eventtime) as year, MONTH(eventtime) as month'))
-    ->whereIn('deviceid', $devices)
-    ->whereRaw('JSON_EXTRACT(attributes, "$.alarm") = "OverSpeed"')
-    ->whereBetween('eventtime', [now()->subMonths(6), now()])
-    ->groupBy(DB::raw('YEAR(eventtime), MONTH(eventtime)'))
-    ->orderBy('year')
-    ->orderBy('month')
-    ->get();
+        //     $overspeedCounts = DB::table('traccar.tc_events')
+        // ->select(DB::raw('COUNT(*) as count'), 'deviceid', DB::raw('YEAR(eventtime) as year, MONTH(eventtime) as month'))
+        // ->whereIn('deviceid', $devices)
+        // ->whereRaw('JSON_EXTRACT(attributes, "$.alarm") = "OverSpeed"')
+        // ->whereBetween('eventtime', [now()->subMonths(6), now()])
+        // ->groupBy('deviceid', DB::raw('YEAR(eventtime), MONTH(eventtime)'))
+        // ->orderBy('deviceid')
+        // ->orderBy('year')
+        // ->orderBy('month')
+        // ->get();
+        $overspeedCounts = DB::table('traccar.tc_events')
+            ->select(DB::raw('COUNT(*) as count'), DB::raw('YEAR(eventtime) as year, MONTH(eventtime) as month'))
+            ->whereIn('deviceid', $devices)
+            ->whereRaw('JSON_EXTRACT(attributes, "$.alarm") = "OverSpeed"')
+            ->whereBetween('eventtime', [now()->subMonths(6), now()])
+            ->groupBy(DB::raw('YEAR(eventtime), MONTH(eventtime)'))
+            ->orderBy('year')
+            ->orderBy('month')
+            ->get();
 
 
-    
+        $currentMonth = date('F');
+        $previousMonths = [];
 
-    // dd($overspeedCounts);
-    $currentMonth = now()->month;
-    $monthlyCounts = $overspeedCounts
-        ->sortBy(function ($item) use ($currentMonth) {
-            $monthOrder = ($item->year * 12 + $item->month) - ($currentMonth - 1);
-            return $monthOrder;
-        })
-        ->values();
-    
-    // Create an array to hold the final result with months in the correct order
-    $result = [];
-    $monthNames = [
-        1 => 'January', 2 => 'February', 3 => 'March', 4 => 'April',
-        5 => 'May', 6 => 'June', 7 => 'July', 8 => 'August',
-        9 => 'September', 10 => 'October', 11 => 'November', 12 => 'December',
-    ];
-    
-    // Fill the result array with counts, considering missing months
-    foreach ($monthNames as $monthNumber => $monthName) {
-        $found = $monthlyCounts->first(function ($item) use ($monthNumber) {
-            return $item->month == $monthNumber;
-        });
-    
-        $result[$monthName] = $found ? $found->count : 0;
-    }
+        for ($i = 5; $i >= 0; $i--) {
+            $previousMonths[] = date('F', strtotime("-$i month"));
+        }
 
-        dd($result);
+        // Output the result
+        // dd($overspeedCounts);
+
+
+        // dd($overspeedCounts);
+        $currentMonth = now()->month;
+        $monthlyCounts = $overspeedCounts
+            ->sortBy(function ($item) use ($currentMonth) {
+                $monthOrder = ($item->year * 12 + $item->month) - ($currentMonth - 1);
+                return $monthOrder;
+            })
+            ->values();
+
+
+        // Initialize the result array with counts set to zero
+        $result = array_fill_keys($previousMonths, 0);
+
+        // Map the counts to the corresponding month
+        foreach ($overspeedCounts as $item) {
+            $monthIndex = array_search(date('F', mktime(0, 0, 0, $item->month, 1)), $previousMonths);
+            if ($monthIndex !== false) {
+                $result[$previousMonths[$monthIndex]] = $item->count;
+            }
+        }
+
+        // dd($result);
+        return $result;
     }
 }

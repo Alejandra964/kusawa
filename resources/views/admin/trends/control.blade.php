@@ -117,23 +117,13 @@
                         </div>
                         <div class="p-1 col-md-4">
                             <div class="card p-2" style="  background-color: rgba(159, 0, 15, 0.2);">
-                                <h4 class="fs-4 bold-20">{{ __('messages.hours_at_idle') }}</h4>
+                                <h4 class="fs-4 bold-20">{{ __('messages.overspeed') }}</h4>
 
                                 <div class="py-10 text-center">
-                                    <div id="idle-chart">
+                                    <div id="overpeed-count">
                                         <div class="spinner"></div>
 
                                     </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="p-1 col-md-4">
-                            <div class="card p-2" style="background-color: rgba(249, 201, 91, 0.2);">
-
-                                <h4 class="fs-4 bold-20">{{ __('messages.excessive_acceleration') }}</h4>
-
-                                <div class="py-10 text-center">
-                                    <canvas id="acceleration-chart" height="280"></canvas>
                                 </div>
                             </div>
                         </div>
@@ -147,6 +137,17 @@
                                 </div>
                             </div>
                         </div>
+                        <div class="p-1 col-md-4">
+                            <div class="card p-2" style="background-color: rgba(249, 201, 91, 0.2);">
+
+                                <h4 class="fs-4 bold-20">{{ __('messages.geofence_exits') }}</h4>
+
+                                <div class="py-10 text-center">
+                                    <canvas id="geofenes-chart" height="280"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
                         <div class="p-1 col-md-4">
                             <div class="card p-2" style="background-color: rgba(215, 5, 4, 0.2);">
 
@@ -179,6 +180,7 @@
     $("#trends_control_menu").addClass("menu-item-active");
 
     var months = [];
+    var years = [];
     const date = new Date();
     date.setDate(10);
     for (let i = 0; i < 6; i++) {
@@ -186,43 +188,74 @@
             month: 'long'
         });
         months.push(monthName);
+        const year = date.getFullYear().toString().slice(-2);
+        years.push(year);
         date.setMonth(date.getMonth() - 1);
     }
     months = months.reverse()
+    years = years.reverse()
+
+
+    var months_labels = []
+    months.forEach((element, index) => {
+        if (element == "January")
+            months_labels.push("{{ __('messages.January') }}" + "-" + years[index]);
+        if (element == "Feburary")
+            months_labels.push("{{ __('messages.Feburary') }}" + "-" + years[index]);
+        if (element == "March")
+            months_labels.push("{{ __('messages.March') }}" + "-" + years[index]);
+        if (element == "April")
+            months_labels.push("{{ __('messages.April') }}" + "-" + years[index]);
+        if (element == "May")
+            months_labels.push("{{ __('messages.May') }}" + "-" + years[index]);
+        if (element == "June")
+            months_labels.push("{{ __('messages.June') }}" + "-" + years[index]);
+        if (element == "July")
+            months_labels.push("{{ __('messages.July') }}" + "-" + years[index]);
+        if (element == "August")
+            months_labels.push("{{ __('messages.August') }}" + "-" + years[index]);
+        if (element == "September")
+            months_labels.push("{{ __('messages.September') }}" + "-" + years[index]);
+        if (element == "October")
+            months_labels.push("{{ __('messages.October') }}" + "-" + years[index]);
+        if (element == "November")
+            months_labels.push("{{ __('messages.November') }}" + "-" + years[index]);
+        if (element == "December")
+            months_labels.push("{{ __('messages.December') }}" + "-" + years[index]);
+    });
+
 
     noObservations()
 
     function noObservations() {
         $.ajax({
-            url: "{{ url('admin/trends/control/working/hours') }}",
+            url: "{{ url('admin/trends/control/overspeed/count') }}",
             method: "GET",
             dataType: "json",
             success: function(data) {
 
-                var not_observed_months = []
-                var observed_months = []
+
+                // console.log(months);
+                // console.log(data);
+                var overspeed = []
                 months.forEach(function(month, index) {
-                    not_observed_months[index] = 0
-                    observed_months[index] = 0
-                    if (data[month].length != 0) {
-                        // console.log(data[month]);
-
-                        data[month].forEach(function(forklift) {
-
-                            if (forklift.hasOwnProperty('notObserved')) {
-                                not_observed_months[index]++;
-                            }
-                            if (forklift.hasOwnProperty('observed')) {
-                                observed_months[index]++;
-                            }
-                            // console.log(index);
-                            // console.log(forklift);
-                        });
-                    }
+                    overspeed[index] = 0
+                    Object.keys(data).forEach(function(m, i) {
+                        // console.log(month);
+                        // console.log(m);
+                        // console.log(i);
+                        if (month == m)
+                            overspeed[index] = data[m]
+                    });
                 });
 
+                console.log(overspeed);
+
+
+                var not_observed_months = [0, 3, 5, 12, 5, 1]
+
                 $("#not-observed").html('')
-                $("#idle-chart").html('')
+                $("#overpeed-count").html('')
                 // console.log(data);
                 var options1 = {
                     chart: {
@@ -250,7 +283,7 @@
                             shadeIntensity: 1,
                             opacityFrom: 0.7,
                             opacityTo: 0.9,
-                            stops: months
+                            stops: months_labels
                         }
                     },
                     xaxis: {
@@ -258,7 +291,7 @@
                             display: true,
                             text: '{{ __('messages.months') }}'
                         },
-                        categories: months
+                        categories: months_labels
                     },
                     yaxis: {
                         tickAmount: Math.max(...not_observed_months),
@@ -294,8 +327,8 @@
                         enabled: false
                     },
                     series: [{
-                        name: "Forklifts",
-                        data: observed_months
+                        name: "{{ __('messages.number_of_events') }}",
+                        data: overspeed
                     }],
 
                     fill: {
@@ -304,7 +337,7 @@
                             shadeIntensity: 1,
                             opacityFrom: 0.7,
                             opacityTo: 0.9,
-                            stops: months
+                            stops: months_labels
                         }
                     },
                     xaxis: {
@@ -312,10 +345,10 @@
                             display: true,
                             text: '{{ __('messages.months') }}'
                         },
-                        categories: months
+                        categories: months_labels
                     },
                     yaxis: {
-                        tickAmount: Math.max(...observed_months),
+                        tickAmount: 5,
                         labels: {
                             formatter: function(val) {
                                 return Math.round(
@@ -323,14 +356,14 @@
                             }
                         },
                         title: {
-                                display: true,
-                                text: '{{ __('messages.number_of_hours_at_idle') }}'
-                            },
+                            display: true,
+                            text: '{{ __('messages.alarms') }}'
+                        },
                     },
                     colors: ['#9F000F']
                 };
 
-                var chart1 = new ApexCharts(document.querySelector("#idle-chart"), options1);
+                var chart1 = new ApexCharts(document.querySelector("#overpeed-count"), options1);
                 chart1.render();
 
             }
@@ -372,7 +405,7 @@
                 // console.log(ignitionOff);
 
                 var chartData = {
-                    labels: months,
+                    labels: months_labels,
                     datasets: [{
                         label: "Off",
                         backgroundColor: "#d70504",
@@ -392,7 +425,11 @@
                         x: {
                             title: {
                                 display: true,
-                                text: '{{ __('messages.months') }}'
+                                text: '{{ __('messages.months') }}',
+                                font: {
+                                weight: '700',
+                                family: 'Arial',
+                            }
                             }
                         },
                         y: {
@@ -401,10 +438,14 @@
                             },
                             title: {
                                 display: true,
-                                text: '{{ __('messages.number_of_forklifts') }}'
+                                text: '{{ __('messages.number_of_forklifts') }}',
+                                font: {
+                                weight: '700',
+                                family: 'Arial',
+                            }
                             }
                         }
-                           
+
                     }
                 };
                 // Initialize the chart
@@ -421,27 +462,27 @@
 
     }
 
-    accelerations()
+    goefences()
 
-    function accelerations() {
+    function goefences() {
         $.ajax({
-            url: "{{ url('admin/trends/control/accelerations') }}",
+            url: "{{ url('admin/trends/control/geofences') }}",
             method: "GET",
             dataType: "json",
             success: function(data) {
-                var accelerations = []
+                var geofences = []
                 months.forEach(function(month, index) {
 
                     // console.log(month);
-                    accelerations.push(data[month])
+                    geofences.push(data[month])
 
                 });
                 var chartData = {
-                    labels: months,
+                    labels: months_labels,
                     datasets: [{
-                        label: "Acceleration",
+                        label: "{{ __('messages.geofences') }}",
                         backgroundColor: "#f9c95b",
-                        data: accelerations
+                        data: geofences
                     }]
                 };
 
@@ -452,8 +493,13 @@
                         x: {
                             title: {
                                 display: true,
-                                text: '{{ __('messages.months') }}'
+                                text: '{{ __('messages.months') }}',
+                                font: {
+                                weight: '700',
+                                family: 'Arial',
                             }
+                            },
+                           
                         },
                         y: {
                             ticks: {
@@ -461,16 +507,20 @@
                             },
                             title: {
                                 display: true,
-                                text: '{{ __('messages.number_of_forklifts') }}'
-                            }
+                                text: '{{ __('messages.alarms') }}',
+                                font: {
+                                    weight: '700',
+                                    family: 'Arial',
+                                }
+                            },
                         }
                     }
                 };
 
                 // Initialize the chart
-                var ctx = document.getElementById("acceleration-chart").getContext("2d");
+                var ctx = document.getElementById("geofenes-chart").getContext("2d");
                 var myChart = new Chart(ctx, {
-                    type: 'bar',
+                    type: 'line',
                     data: chartData,
                     options: chartOptions
                 });
@@ -479,6 +529,7 @@
 
     }
     braking()
+
     function braking() {
         $.ajax({
             url: "{{ url('admin/trends/control/braking') }}",
@@ -493,9 +544,9 @@
 
                 });
                 var chartData = {
-                    labels: months,
+                    labels: months_labels,
                     datasets: [{
-                        label: "Braking",
+                        label: "{{ __('messages.hard_braking') }}",
                         backgroundColor: "#bea19c",
                         data: braking
                     }]
@@ -508,17 +559,26 @@
                         x: {
                             title: {
                                 display: true,
-                                text: '{{ __('messages.months') }}'
+                                text: '{{ __('messages.months') }}',
+                                font: {
+                                weight: '700',
+                                family: 'Arial',
                             }
+                            },
                         },
                         y: {
                             ticks: {
-                                beginAtZero: true
+                                beginAtZero: true,
                             },
                             title: {
                                 display: true,
-                                text: '{{ __('messages.number_of_forklifts') }}'
+                                text: '{{ __('messages.alarms') }}',
+                                font: {
+                                weight: '700',
+                                family: 'Arial',
                             }
+                            },
+                            
                         }
                     }
                 };
@@ -526,10 +586,11 @@
                 // Initialize the chart
                 var ctx = document.getElementById("braking-chart").getContext("2d");
                 var myChart = new Chart(ctx, {
-                    type: 'bar',
+                    type: 'line',
                     data: chartData,
                     options: chartOptions
                 });
+
             }
         });
 
@@ -554,7 +615,7 @@
                 var chartData = {
                     labels: months,
                     datasets: [{
-                        label: "Impacts",
+                        label: "{{ __('messages.impacts') }}",
                         backgroundColor: "#d70504",
                         data: impact
                     }]
@@ -567,8 +628,13 @@
                         x: {
                             title: {
                                 display: true,
-                                text: '{{ __('messages.months') }}'
+                                text: '{{ __('messages.months') }}',
+                                font: {
+                                weight: '700',
+                                family: 'Arial',
                             }
+                            },
+                           
                         },
                         y: {
                             ticks: {
@@ -576,8 +642,13 @@
                             },
                             title: {
                                 display: true,
-                                text: '{{ __('messages.number_of_forklifts') }}'
+                                text: '{{ __('messages.number_of_forklifts') }}',
+                                font: {
+                                weight: '700',
+                                family: 'Arial',
                             }
+                            },
+                           
                         }
                     }
                 };
@@ -585,7 +656,7 @@
                 // Initialize the chart
                 var ctx = document.getElementById("impact-chart").getContext("2d");
                 var myChart = new Chart(ctx, {
-                    type: 'bar',
+                    type: 'line',
                     data: chartData,
                     options: chartOptions
                 });
