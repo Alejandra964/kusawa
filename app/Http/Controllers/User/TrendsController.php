@@ -11,14 +11,19 @@ use App\Models\Maintenance;
 use App\Models\User;
 use Illuminate\Http\Request;
 use DateTime;
+use App\Services\TcDeviceService;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 
 class TrendsController extends Controller
 {
-    public function __construct()
+    protected $TcDeviceService;
+
+
+    public function __construct(TcDeviceService $TcDeviceService)
     {
+        $this->TcDeviceService = $TcDeviceService;
     }
 
     public function checklists()
@@ -143,7 +148,7 @@ class TrendsController extends Controller
             $month = now()->subMonths($i)->format('F');
             $data = DB::table('custom_inspection_questions')
                 ->select('question', DB::raw('COUNT(*) as count'))
-                ->whereIn('inspection_id', $inspections )
+                ->whereIn('inspection_id', $inspections)
                 ->where('condition', 'Bad')
                 ->whereMonth('created_at', '=', now()->subMonths($i)->month)
                 ->groupBy('question')
@@ -207,9 +212,7 @@ class TrendsController extends Controller
             ->pluck('tc_device_id')
             ->toArray();
 
-
         $countArray = [];
-
 
         for ($i = 5; $i >= 0; $i--) {
             $month = Carbon::now()->startOfMonth()->subMonths($i);
@@ -219,13 +222,47 @@ class TrendsController extends Controller
                 ->whereIn('deviceid', $devices)
                 ->where('eventtime', '>', $from)
                 ->where('eventtime', '<', $to)
-                ->where('type', 'deviceOnline')
+                ->whereJsonContains('attributes->alarm', 'hardAcceleration')
                 ->count();
             $countArray[$monthNames[$month->month - 1]] = $query;
         }
         return $countArray;
     }
 
+
+    public function geofences()
+    {
+
+        $monthNames = ['January', 'February', 'March', 'April', 'May', 'June',    'July', 'August', 'September', 'October', 'November', 'December'];
+
+        $devices = DB::table('devices')
+            ->select('tc_device_id')
+            ->join('forklifts', 'forklifts.device_id', '=', 'devices.id')
+            ->where('forklifts.company_id', '=', Auth::user()->company_id)
+            ->get()
+            ->pluck('tc_device_id')
+            ->toArray();
+
+
+        $countArray = [];
+
+        for ($i = 5; $i >= 0; $i--) {
+            $month = Carbon::now()->startOfMonth()->subMonths($i);
+            $from = $month->startOfMonth()->toDateTimeString();
+
+            $to = $month->endOfMonth()->toDateTimeString();
+            $query = DB::connection('server_db')->table('tc_events')
+                ->whereIn('deviceid', $devices)
+                ->where('eventtime', '>', $from)
+                ->where('eventtime', '<', $to)
+                ->where('type', 'geofenceExit')
+                ->count();
+
+            $countArray[$monthNames[$month->month - 1]] = $query;
+        }
+        // dd($countArray);
+        return $countArray;
+    }
     public function braking()
     {
 
@@ -251,13 +288,31 @@ class TrendsController extends Controller
                 ->whereIn('deviceid', $devices)
                 ->where('eventtime', '>', $from)
                 ->where('eventtime', '<', $to)
-                ->where('type', 'deviceOffline')
+                ->whereJsonContains('attributes->alarm', 'hardBraking')
                 ->count();
 
             $countArray[$monthNames[$month->month - 1]] = $query;
         }
         return $countArray;
     }
+
+    public function overspeedCount()
+    {
+        $forklifts = Forklift::where('company_id', Auth::user()->company_id)->with('device')->get();
+
+        $device_ids = [];
+        $response = [];
+        foreach ($forklifts as $value) {
+            if (isset($value->device)) {
+                // $device_ids .= "deviceId=" . $value->device->tc_device_id . "&";
+                array_push($device_ids, $value->device->tc_device_id);
+            }
+        }
+        $data = $this->TcDeviceService->overspeedCount($device_ids);
+        return $data;
+    }
+
+
 
     public function impacts()
     {
@@ -283,7 +338,7 @@ class TrendsController extends Controller
                 ->whereIn('deviceid', $devices)
                 ->where('eventtime', '>', $from)
                 ->where('eventtime', '<', $to)
-                ->where('type', 'deviceUnknown')
+                ->whereJsonContains('attributes->alarm', 'crash detection')
                 ->count();
 
             $countArray[$monthNames[$month->month - 1]] = $query;
@@ -361,15 +416,24 @@ class TrendsController extends Controller
                 ->whereIn('forklift_id', $forklifts)
                 ->where('created_at', '<', $to)
                 ->where('preventive', 0)
+                ->groupBy('forklift_id')
                 ->count();
 
             $preventive_1_count = Maintenance::where('created_at', '>', $from)
                 ->whereIn('forklift_id', $forklifts)
                 ->where('created_at', '<', $to)
                 ->where('preventive', 1)
+                ->groupBy('forklift_id')
                 ->count();
 
-            $countArray[$monthNames[$month->month - 1]] = [$preventive_0_count, $preventive_1_count];
+            $preventive_2_count = Maintenance::where('created_at', '>', $from)
+                ->whereIn('forklift_id', $forklifts)
+                ->where('created_at', '<', $to)
+                ->where('preventive', 2)
+                ->groupBy('forklift_id')
+                ->count();
+
+            $countArray[$monthNames[$month->month - 1]] = [$preventive_0_count, $preventive_1_count, $preventive_2_count];
         }
 
 

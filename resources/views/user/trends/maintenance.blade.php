@@ -90,18 +90,30 @@
 
                 <div class="h-md-100" dir="ltr" style="min-height: 400px;">
                     <div class="row">
-                        <div class="p-1 col-md-4">
-                            <div class="p-2 card">
-                                <h4 class="fs-4 bold-20">Maintenance</h4>
+                        <div class="p-1 col-md-6">
+                            <div class="p-4 card" style="background-color: rgba(249, 201, 91, 0.2);">
+                                <h4 class="fs-4 bold-20">{{ __('messages.maintenance_types') }}</h4>
 
                                 <div class="py-5 text-center">
                                     <canvas id="maintenance-chart" height="295"></canvas>
                                 </div>
                             </div>
                         </div>
-                        <div class="p-1 col-md-4">
-                            <div class="p-2 card" style="background-color: rgba(215, 5, 4, 0.3);">
-                                <h4 class="fs-4 bold-20">{{ __('messages.preventive_maintenance') }}</h4>
+                        <div class="p-1 col-md-6">
+                            <div class="p-4 card" style=" background-color: rgba(45, 110, 102, 0.2);">
+                                <h4 class="fs-4 bold-20"> {{ __('messages.corrective') }}</h4>
+
+                                <div class="py-5 text-center">
+                                    <div id="corrective">
+                                        <div class="spinner"></div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-1 col-md-6">
+                            <div class="p-4 card" style="background-color:#bea19c8c;">
+                                <h4 class="fs-4 bold-20">{{ __('messages.upcoming_preventive') }}</h4>
 
                                 <div class="py-5 text-center">
                                     <div id="next-preventive">
@@ -111,19 +123,20 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="p-1 col-md-4">
-                            <div class="p-2 card" style=" background-color: rgba(45, 110, 102, 0.2);">
-                                <h4 class="fs-4 bold-20"> General Maintenance</h4>
+                        <div class="p-1 col-md-6">
+                            <div class="p-4 card" style=" background-color: rgba(45, 110, 102, 0.2);">
+                                <h4 class="fs-4 bold-20"> {{ __('messages.upcoming_general') }}</h4>
 
                                 <div class="py-5 text-center">
-                                    <div id="next-corrective">
+                                    <div id="next-general">
                                         <div class="spinner"></div>
 
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="p-1 col-md-6">
+
+                        {{-- <div class="p-1 col-md-6">
                             <div class="p-2 card">
                                 <h4 class="fs-4 bold-20">Evolution</h4>
 
@@ -138,7 +151,7 @@
 
                                 <div class="py-5 text-center">
                                     <div id="odometer-chart">
-                                        {{-- <div class="spinner"></div> --}}
+                                        <div class="spinner"></div>
 
                                     </div>
                                 </div>
@@ -150,12 +163,12 @@
 
                                 <div class="py-5 text-center">
                                     <div id="hours-chart">
-                                        {{-- <div class="spinner"></div> --}}
+                                        <div class="spinner"></div>
 
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </div> --}}
 
                     </div>
                 </div>
@@ -174,7 +187,10 @@
 {{-- <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> --}}
 
 <script type="text/javascript">
+    
     var months = [];
+    var upcoming_months = [];
+    var years = [];
     const date = new Date();
     date.setDate(10);
     for (let i = 0; i < 6; i++) {
@@ -182,9 +198,82 @@
             month: 'long'
         });
         months.push(monthName);
+        const year = date.getFullYear().toString().slice(-2);
+        years.push(year);
         date.setMonth(date.getMonth() - 1);
     }
     months = months.reverse()
+    years = years.reverse()
+
+    const date2 = new Date();
+    date2.setDate(10);
+    for (let i = 0; i < 6; i++) {
+        const monthName = date2.toLocaleString('default', {
+            month: 'long'
+        });
+        upcoming_months.push(monthName);
+        const year = date2.getFullYear().toString().slice(-2);
+        date2.setMonth(date2.getMonth() + 1);
+    }
+
+
+    var months_labels = []
+    months.forEach((element, index) => {
+        if (element == "January")
+            months_labels.push("{{ __('messages.January') }}" + "-" + years[index]);
+        if (element == "Feburary")
+            months_labels.push("{{ __('messages.Feburary') }}" + "-" + years[index]);
+        if (element == "March")
+            months_labels.push("{{ __('messages.March') }}" + "-" + years[index]);
+        if (element == "April")
+            months_labels.push("{{ __('messages.April') }}" + "-" + years[index]);
+        if (element == "May")
+            months_labels.push("{{ __('messages.May') }}" + "-" + years[index]);
+        if (element == "June")
+            months_labels.push("{{ __('messages.June') }}" + "-" + years[index]);
+        if (element == "July")
+            months_labels.push("{{ __('messages.July') }}" + "-" + years[index]);
+        if (element == "August")
+            months_labels.push("{{ __('messages.August') }}" + "-" + years[index]);
+        if (element == "September")
+            months_labels.push("{{ __('messages.September') }}" + "-" + years[index]);
+        if (element == "October")
+            months_labels.push("{{ __('messages.October') }}" + "-" + years[index]);
+        if (element == "November")
+            months_labels.push("{{ __('messages.November') }}" + "-" + years[index]);
+        if (element == "December")
+            months_labels.push("{{ __('messages.December') }}" + "-" + years[index]);
+    });
+
+    var upcoming_months_labels = []
+    upcoming_months.forEach((element, index) => {
+        if (element == "January")
+            upcoming_months_labels.push("{{ __('messages.January') }}" + "-" + years[index]);
+        if (element == "Feburary")
+            upcoming_months_labels.push("{{ __('messages.Feburary') }}" + "-" + years[index]);
+        if (element == "March")
+            upcoming_months_labels.push("{{ __('messages.March') }}" + "-" + years[index]);
+        if (element == "April")
+            upcoming_months_labels.push("{{ __('messages.April') }}" + "-" + years[index]);
+        if (element == "May")
+            upcoming_months_labels.push("{{ __('messages.May') }}" + "-" + years[index]);
+        if (element == "June")
+            upcoming_months_labels.push("{{ __('messages.June') }}" + "-" + years[index]);
+        if (element == "July")
+            upcoming_months_labels.push("{{ __('messages.July') }}" + "-" + years[index]);
+        if (element == "August")
+            upcoming_months_labels.push("{{ __('messages.August') }}" + "-" + years[index]);
+        if (element == "September")
+            upcoming_months_labels.push("{{ __('messages.September') }}" + "-" + years[index]);
+        if (element == "October")
+            upcoming_months_labels.push("{{ __('messages.October') }}" + "-" + years[index]);
+        if (element == "November")
+            upcoming_months_labels.push("{{ __('messages.November') }}" + "-" + years[index]);
+        if (element == "December")
+            upcoming_months_labels.push("{{ __('messages.December') }}" + "-" + years[index]);
+    });
+
+
 
 
 
@@ -194,102 +283,101 @@
 
 
 
-    odometer()
+    // odometer()
 
-    function odometer() {
-        var months_try = ["January", "February", "March", "April", "May", "June"];
-        var not_observed_months = [30, 40, 35, 50, 45, 60];
+    // function odometer() {
+    //     var months_try = ["January", "February", "March", "April", "May", "June"];
+    //     var not_observed_months = [30, 40, 35, 50, 45, 60];
 
-        var options1 = {
-            chart: {
-                height: 280,
-                type: "area",
-                toolbar: {
-                    show: false
-                },
-                zoom: {
-                    enabled: false
-                }
-            },
-            dataLabels: {
-                enabled: false
-            },
-            series: [{
-                name: "Forklifts",
-                data: not_observed_months
-            }],
-            fill: {
-                type: "gradient",
-                gradient: {
-                    shadeIntensity: 1,
-                    opacityFrom: 0.7,
-                    opacityTo: 0.9,
-                    stops: months
-                }
-            },
-            xaxis: {
-                title: 'Months',
-                categories: months_try
-            },
+    //     var options1 = {
+    //         chart: {
+    //             height: 280,
+    //             type: "area",
+    //             toolbar: {
+    //                 show: false
+    //             },
+    //             zoom: {
+    //                 enabled: false
+    //             }
+    //         },
+    //         dataLabels: {
+    //             enabled: false
+    //         },
+    //         series: [{
+    //             name: "Forklifts",
+    //             data: not_observed_months
+    //         }],
+    //         fill: {
+    //             type: "gradient",
+    //             gradient: {
+    //                 shadeIntensity: 1,
+    //                 opacityFrom: 0.7,
+    //                 opacityTo: 0.9,
+    //                 stops: months
+    //             }
+    //         },
+    //         xaxis: {
+    //             title: 'Months',
+    //             categories: months_try
+    //         },
 
-            colors: ['#9B1B30']
-        };
+    //         colors: ['#9B1B30']
+    //     };
 
-        var chart1 = new ApexCharts(document.querySelector("#odometer-chart"), options1);
-        chart1.render();
-    }
-    hours()
+    //     var chart1 = new ApexCharts(document.querySelector("#odometer-chart"), options1);
+    //     chart1.render();
+    // }
+    // hours()
+    // function hours() {
+    //     var months_try = ["January", "February", "March", "April", "May", "June"];
+    //     var not_observed_months = [30, 40, 35, 50, 45, 60];
+    //     var not_observed_months1 = [10, 30, 75, 5, 450, 500];
+    //     var not_observed_months2 = [50, 50, 75, 150, 105, 60];
 
-    function hours() {
-        var months_try = ["January", "February", "March", "April", "May", "June"];
-        var not_observed_months = [30, 40, 35, 50, 45, 60];
-        var not_observed_months1 = [10, 30, 75, 5, 450, 500];
-        var not_observed_months2 = [50, 50, 75, 150, 105, 60];
+    //     var options1 = {
+    //         chart: {
+    //             height: 280,
+    //             type: "area",
+    //             toolbar: {
+    //                 show: false
+    //             },
+    //             zoom: {
+    //                 enabled: false
+    //             }
+    //         },
+    //         dataLabels: {
+    //             enabled: false
+    //         },
+    //         series: [{
+    //             name: "Volvo",
+    //             data: not_observed_months
+    //         }, {
+    //             name: "Mod6",
+    //             data: not_observed_months1
+    //         }, {
+    //             name: "T34ERS",
+    //             data: not_observed_months2
+    //         }],
+    //         fill: {
+    //             type: "gradient",
+    //             gradient: {
+    //                 shadeIntensity: 1,
+    //                 opacityFrom: 0.7,
+    //                 opacityTo: 0.9,
+    //                 stops: months
+    //             }
+    //         },
+    //         xaxis: {
+    //             title: 'Months',
+    //             categories: months_try
+    //         },
 
-        var options1 = {
-            chart: {
-                height: 280,
-                type: "area",
-                toolbar: {
-                    show: false
-                },
-                zoom: {
-                    enabled: false
-                }
-            },
-            dataLabels: {
-                enabled: false
-            },
-            series: [{
-                name: "Volvo",
-                data: not_observed_months
-            }, {
-                name: "Mod6",
-                data: not_observed_months1
-            }, {
-                name: "T34ERS",
-                data: not_observed_months2
-            }],
-            fill: {
-                type: "gradient",
-                gradient: {
-                    shadeIntensity: 1,
-                    opacityFrom: 0.7,
-                    opacityTo: 0.9,
-                    stops: months
-                }
-            },
-            xaxis: {
-                title: 'Months',
-                categories: months_try
-            },
+    //         colors: ['#fcc100', '#0061fc', '#6500fc']
+    //     };
 
-            colors: ['#fcc100', '#0061fc', '#6500fc']
-        };
-
-        var chart1 = new ApexCharts(document.querySelector("#hours-chart"), options1);
-        chart1.render();
-    }
+    //     var chart1 = new ApexCharts(document.querySelector("#hours-chart"), options1);
+    //     chart1.render();
+    // }
 
     nextMaintenance()
 
@@ -301,30 +389,20 @@
             success: function(data) {
 
 
-
-                var upcoming_months = []
-                const date = new Date();
-                date.setDate(10);
-                for (let i = 0; i < 6; i++) {
-                    var monthName = date.toLocaleString('default', {
-                        month: 'long'
-                    });
-                    upcoming_months.push(monthName);
-                    date.setMonth(date.getMonth() + 1);
-                }
-                // upcoming_months = upcoming_months.reverse()
-
-
                 var preventive = []
-                var corrective = []
+                var general = []
+                console.log(months);
+                console.log(data);
+
                 upcoming_months.forEach(function(month, index) {
-                    corrective[index] = data[month][0]
-                    preventive[index] = data[month][1]
+
+                    general.push(data[month][0])
+                    preventive.push(data[month][1])
+
                 });
 
-
                 $("#next-preventive").html('')
-                $("#next-corrective").html('')
+                $("#next-general").html('')
                 // console.log(data);
                 var options1 = {
                     chart: {
@@ -342,7 +420,7 @@
                         enabled: false
                     },
                     series: [{
-                        name: "Maintenance",
+                        name: "{{ __('messages.upcoming_preventive') }}",
                         data: preventive
                     }],
 
@@ -352,12 +430,12 @@
                             shadeIntensity: 1,
                             opacityFrom: 0.7,
                             opacityTo: 0.9,
-                            stops: upcoming_months
+                            stops: upcoming_months_labels
                         }
                     },
                     xaxis: {
-                        title: 'Upcoming Months',
-                        categories: upcoming_months
+                        title: '{{ __('messages.months') }}',
+                        categories: upcoming_months_labels
                     },
                     yaxis: {
                         tickAmount: Math.max(...preventive),
@@ -368,11 +446,136 @@
                             }
                         }
                     },
-                    colors: ['#d70504']
+                    colors: ['#bea19c']
                 };
                 var chart1 = new ApexCharts(document.querySelector("#next-preventive"), options1);
                 chart1.render();
 
+                var options1 = {
+                    chart: {
+                        height: 280,
+                        type: "area",
+                        toolbar: {
+                            show: false
+                        },
+                        zoom: {
+                            enabled: false
+                        }
+                    },
+                    dataLabels: {
+                        enabled: false
+                    },
+                    series: [{
+                        name: "{{ __('upcoming_general') }}",
+                        data: general
+                    }],
+
+                    fill: {
+                        type: "gradient",
+                        gradient: {
+                            shadeIntensity: 1,
+                            opacityFrom: 0.7,
+                            opacityTo: 0.9,
+                            stops: upcoming_months_labels
+                        }
+                    },
+                    xaxis: {
+                        title: '{{ __('messages.upcoming_general') }}',
+                        categories: upcoming_months_labels
+                    },
+                    yaxis: {
+                        tickAmount: Math.max(...general),
+                        labels: {
+                            formatter: function(val) {
+                                return Math.round(
+                                    val);
+                            }
+                        }
+                    },
+                    colors: ['#8db1cc']
+                };
+
+                var chart1 = new ApexCharts(document.querySelector("#next-general"), options1);
+                chart1.render();
+
+
+            }
+        });
+
+    }
+
+
+    allMaintenance()
+
+    function allMaintenance() {
+        $.ajax({
+            url: "{{ url('/trends/maintenance/total') }}",
+            method: "GET",
+            dataType: "json",
+            success: function(data) {
+                var preventive = []
+                var general = []
+                var corrective = []
+                months.forEach(function(month, index) {
+
+                    // console.log(month);
+                    general.push(data[month][0])
+                    preventive.push(data[month][1])
+                    corrective.push(data[month][2])
+
+                });
+                var chartData = {
+                    labels: months_labels,
+                    datasets: [{
+                        label: "{{ __('messages.general') }}",
+                        backgroundColor: "#8db1cc",
+                        data: general
+                    }, {
+                        label: "{{ __('messages.preventive') }}",
+                        backgroundColor: "#98b6b0",
+                        data: preventive
+                    }, {
+                        label: "{{ __('corrective') }}",
+                        backgroundColor: "#d70504",
+                        data: corrective
+                    }]
+                };
+
+                var chartOptions = {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    yaxis: {
+                        tickAmount: ((Math.max(...preventive) + Math.max(...corrective) + Math.max(...
+                            general)) / 2).toFixed(0),
+                        labels: {
+                            formatter: function(val) {
+                                return Math.round(
+                                    val);
+                            }
+                        }
+                    },
+                    scales: {},
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top'
+                        }
+                    },
+                };
+
+                // Initialize the chart
+                var ctx = document.getElementById("maintenance-chart").getContext("2d");
+                var myChart = new Chart(ctx, {
+                    type: 'bar',
+                    data: chartData,
+                    options: chartOptions
+                });
+
+
+
+
+                $("#corrective").html('')
+                // console.log(data);
                 var options1 = {
                     chart: {
                         height: 280,
@@ -389,7 +592,7 @@
                         enabled: false
                     },
                     series: [{
-                        name: "Maintenance",
+                        name: "{{ __('messages.corrrective') }}",
                         data: corrective
                     }],
 
@@ -399,12 +602,12 @@
                             shadeIntensity: 1,
                             opacityFrom: 0.7,
                             opacityTo: 0.9,
-                            stops: upcoming_months
+                            stops: months_labels
                         }
                     },
                     xaxis: {
-                        title: 'Upcoming Months',
-                        categories: upcoming_months
+                        title: '{{ __('messages.mpnths') }}',
+                        categories: months_labels
                     },
                     yaxis: {
                         tickAmount: Math.max(...corrective),
@@ -415,208 +618,147 @@
                             }
                         }
                     },
-                    colors: ['#2d6e66']
+                    colors: ['#8db1cc']
                 };
-
-                var chart1 = new ApexCharts(document.querySelector("#next-corrective"), options1);
+                var chart1 = new ApexCharts(document.querySelector("#corrective"), options1);
                 chart1.render();
-
             }
         });
 
     }
 
 
-    maintenance()
+    // evolution()
 
-    function maintenance() {
-        $.ajax({
-            url: "{{ url('/trends/maintenance/total') }}",
-            method: "GET",
-            dataType: "json",
-            success: function(data) {
-                var preventive = []
-                var corrective = []
-                months.forEach(function(month, index) {
+    // function evolution() {
+    //     $.ajax({
+    //         url: "{{ url('/trends/checklists/observations/evolution') }}",
+    //         method: "GET",
+    //         dataType: "json",
+    //         success: function(data) {
+    //             // Get the canvas element
+    //             var ctx = document.getElementById('evolution').getContext('2d');
 
-                    // console.log(month);
-                    corrective.push(data[month][0])
-                    preventive.push(data[month][1])
+    //             // Define the data for the chart
+    //             var chart_data = {
+    //                 labels: months,
+    //                 datasets: [{
+    //                         label: 'Engine Oil',
+    //                         data: data.engine_oil,
+    //                         borderColor: '#FF0000',
+    //                         tension: 0.4
+    //                     },
+    //                     {
+    //                         label: 'Hydraulic Oil',
+    //                         data: data.hydraulic_oil,
+    //                         borderColor: '#FFA500 ',
+    //                         tension: 0.4
+    //                     },
+    //                     {
+    //                         label: 'Brake Fluid',
+    //                         data: data.brake_fluid,
+    //                         borderColor: '#FFFF00',
+    //                         tension: 0.4
+    //                     },
+    //                     {
+    //                         label: 'Battery Electrolyte',
+    //                         data: data.battery_electrolyte,
+    //                         borderColor: '#008000',
+    //                         tension: 0.4
+    //                     },
+    //                     {
+    //                         label: 'Fuel',
+    //                         data: data.fuel,
+    //                         borderColor: '#00FFFF',
+    //                         tension: 0.4
+    //                     },
+    //                     {
+    //                         label: 'Leaks',
+    //                         data: data.Leaks,
+    //                         borderColor: '#0000FF ',
+    //                         tension: 0.4
+    //                     },
+    //                     {
+    //                         label: 'Mast Chains',
+    //                         data: data.mast_chains,
+    //                         borderColor: '#800080',
+    //                         tension: 0.4
+    //                     },
+    //                     {
+    //                         label: 'Hydraulic Drive',
+    //                         data: data.hydraulic_drive,
+    //                         borderColor: '#FFC0CB ',
+    //                         tension: 0.4
+    //                     },
+    //                     {
+    //                         label: 'Hydraulic Hoses',
+    //                         data: data.hydraulic_hoses,
+    //                         borderColor: '#808080',
+    //                         tension: 0.4
+    //                     },
+    //                     {
+    //                         label: 'Mirrors',
+    //                         data: data.mirrors,
+    //                         borderColor: '#FFD700',
+    //                         tension: 0.4
+    //                     },
+    //                     {
+    //                         label: 'Pedals',
+    //                         data: data.pedals,
+    //                         borderColor: '#00FF00 ',
+    //                         tension: 0.4
+    //                     },
+    //                     {
+    //                         label: 'Tires',
+    //                         data: data.tires,
+    //                         borderColor: '#800000',
+    //                         tension: 0.4
+    //                     },
+    //                     {
+    //                         label: 'Forks',
+    //                         data: data.forks,
+    //                         borderColor: '#FF69B4',
+    //                         tension: 0.4
+    //                     },
+    //                     {
+    //                         label: 'Retro horn',
+    //                         data: data.retro_horn,
+    //                         borderColor: '#9400D3',
+    //                         tension: 0.4
+    //                     },
+    //                     {
+    //                         label: 'Flasher-Beacon',
+    //                         data: data.flasher_beacon,
+    //                         borderColor: '#00BFFF ',
+    //                         tension: 0.4
+    //                     },
+    //                 ]
+    //             };
 
-                });
-                var chartData = {
-                    labels: months,
-                    datasets: [{
-                        label: "Preventive",
-                        backgroundColor: "green",
-                        data: preventive
-                    }, {
-                        label: "Corrective",
-                        backgroundColor: "orange",
-                        data: corrective
-                    }]
-                };
-
-                var chartOptions = {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    scales: {
-                        yaxis: {
-                            tickAmount: Math.max(...preventive) + Math.max(...corrective),
-                            labels: {
-                                formatter: function(val) {
-                                    return Math.round(
-                                        val);
-                                }
-                            }
-                        },
-                    }
-                };
-
-                // Initialize the chart
-                var ctx = document.getElementById("maintenance-chart").getContext("2d");
-                var myChart = new Chart(ctx, {
-                    type: 'bar',
-                    data: chartData,
-                    options: chartOptions
-                });
-            }
-        });
-
-    }
-
-
-    evolution()
-
-    function evolution() {
-        $.ajax({
-            url: "{{ url('/trends/checklists/observations/evolution') }}",
-            method: "GET",
-            dataType: "json",
-            success: function(data) {
-                // Get the canvas element
-                var ctx = document.getElementById('evolution').getContext('2d');
-
-                // Define the data for the chart
-                var chart_data = {
-                    labels: months,
-                    datasets: [{
-                            label: 'Engine Oil',
-                            data: data.engine_oil,
-                            borderColor: '#FF0000',
-                            tension: 0.4
-                        },
-                        {
-                            label: 'Hydraulic Oil',
-                            data: data.hydraulic_oil,
-                            borderColor: '#FFA500 ',
-                            tension: 0.4
-                        },
-                        {
-                            label: 'Brake Fluid',
-                            data: data.brake_fluid,
-                            borderColor: '#FFFF00',
-                            tension: 0.4
-                        },
-                        {
-                            label: 'Battery Electrolyte',
-                            data: data.battery_electrolyte,
-                            borderColor: '#008000',
-                            tension: 0.4
-                        },
-                        {
-                            label: 'Fuel',
-                            data: data.fuel,
-                            borderColor: '#00FFFF',
-                            tension: 0.4
-                        },
-                        {
-                            label: 'Leaks',
-                            data: data.Leaks,
-                            borderColor: '#0000FF ',
-                            tension: 0.4
-                        },
-                        {
-                            label: 'Mast Chains',
-                            data: data.mast_chains,
-                            borderColor: '#800080',
-                            tension: 0.4
-                        },
-                        {
-                            label: 'Hydraulic Drive',
-                            data: data.hydraulic_drive,
-                            borderColor: '#FFC0CB ',
-                            tension: 0.4
-                        },
-                        {
-                            label: 'Hydraulic Hoses',
-                            data: data.hydraulic_hoses,
-                            borderColor: '#808080',
-                            tension: 0.4
-                        },
-                        {
-                            label: 'Mirrors',
-                            data: data.mirrors,
-                            borderColor: '#FFD700',
-                            tension: 0.4
-                        },
-                        {
-                            label: 'Pedals',
-                            data: data.pedals,
-                            borderColor: '#00FF00 ',
-                            tension: 0.4
-                        },
-                        {
-                            label: 'Tires',
-                            data: data.tires,
-                            borderColor: '#800000',
-                            tension: 0.4
-                        },
-                        {
-                            label: 'Forks',
-                            data: data.forks,
-                            borderColor: '#FF69B4',
-                            tension: 0.4
-                        },
-                        {
-                            label: 'Retro horn',
-                            data: data.retro_horn,
-                            borderColor: '#9400D3',
-                            tension: 0.4
-                        },
-                        {
-                            label: 'Flasher-Beacon',
-                            data: data.flasher_beacon,
-                            borderColor: '#00BFFF ',
-                            tension: 0.4
-                        },
-                    ]
-                };
-
-                // Create the chart
-                var myChart = new Chart(ctx, {
-                    type: 'line',
-                    data: chart_data,
-                    options: {
-                        responsive: true,
-                        plugins: {
-                            title: {
-                                display: true,
-                                text: ' Evolution of Checklist Observations'
-                            },
-                            legend: {
-                                display: true,
-                                position: 'bottom'
-                            }
-                        }
-                    }
-                });
+    //             // Create the chart
+    //             var myChart = new Chart(ctx, {
+    //                 type: 'line',
+    //                 data: chart_data,
+    //                 options: {
+    //                     responsive: true,
+    //                     plugins: {
+    //                         title: {
+    //                             display: true,
+    //                             text: ' Evolution of Checklist Observations'
+    //                         },
+    //                         legend: {
+    //                             display: true,
+    //                             position: 'bottom'
+    //                         }
+    //                     }
+    //                 }
+    //             });
 
 
-            }
-        });
+    //         }
+    //     });
 
-    }
+    // }
 
 
 

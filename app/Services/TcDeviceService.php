@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Casts\Json;
 use Illuminate\Support\Facades\DB;
 use NumberFormatter;
 use PhpParser\JsonDecoder;
+use PHPUnit\Framework\Attributes\IgnoreFunctionForCodeCoverage;
 
 class TcDeviceService
 {
@@ -31,7 +32,7 @@ class TcDeviceService
         $data = 'email=' . $adminEmail . '&password=' . $adminPassword;
         $response = static::curl('/api/session', 'POST', '', $data, array(Config::get('constants.Constants.urlEncoded')));
         $res = json_decode($response->response);
-        // dd($res);
+        // dd($response);
         // if (!isset($res->id))
         // return redirect()->back()->with('error', 'Internet Connection error not found.');
         session(['tc_id' => $res->id]);
@@ -828,12 +829,13 @@ class TcDeviceService
     public function summary($devices, $from, $to)
     {
 
-        $data = $devices . "&from=" . $from . "&to=" . $to;
+        $data = $devices . "&from=" . $from . "&to=" . $to . "&daily=false";
         $sessionId = Session('cookie');
         // dd($data);
         $summary = static::curl('/api/reports/summary?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
         $summary = json_decode($summary->response);
-        // dd($summary);
+        // print_r($summary);
+        // print_r("___________________________________________");
         return $summary;
     }
 
@@ -1057,8 +1059,8 @@ class TcDeviceService
             }
 
             // Update totals for the device
-            $totals[$deviceId]['totalDistance'] += number_format($distance,1);
-            $totals[$deviceId]['totalDuration'] += number_format($duration,1);
+            $totals[$deviceId]['totalDistance'] += number_format($distance, 1);
+            $totals[$deviceId]['totalDuration'] += number_format($duration, 1);
         }
 
         // dd($totals);
@@ -1077,5 +1079,85 @@ class TcDeviceService
             ->count();
 
         return $events;
+    }
+
+    public function workingHours($devices)
+    {
+        // dd($devices);   
+        $positions = DB::table('traccar.tc_positions')
+            ->select('*')
+            ->whereIn('deviceid', $devices)
+            ->whereIn(DB::raw('(YEAR(servertime), MONTH(servertime))'), function ($query) {
+                $query->select(DB::raw('YEAR(MIN(servertime)) as year, MONTH(MIN(servertime)) as month'))
+                    ->from('traccar.tc_positions')
+                    ->where('servertime', '>=', now()->subMonths(6))
+                    ->groupBy(DB::raw('YEAR(servertime), MONTH(servertime)'));
+            })
+            ->orderBy('deviceid')
+            ->orderBy('servertime')
+            ->get();
+
+
+        dd($positions);
+    }
+
+    public function overspeedCount($devices)
+    {
+        // dd($devices);   
+        //     $overspeedCounts = DB::table('traccar.tc_events')
+        // ->select(DB::raw('COUNT(*) as count'), 'deviceid', DB::raw('YEAR(eventtime) as year, MONTH(eventtime) as month'))
+        // ->whereIn('deviceid', $devices)
+        // ->whereRaw('JSON_EXTRACT(attributes, "$.alarm") = "OverSpeed"')
+        // ->whereBetween('eventtime', [now()->subMonths(6), now()])
+        // ->groupBy('deviceid', DB::raw('YEAR(eventtime), MONTH(eventtime)'))
+        // ->orderBy('deviceid')
+        // ->orderBy('year')
+        // ->orderBy('month')
+        // ->get();
+        $overspeedCounts = DB::table('traccar.tc_events')
+            ->select(DB::raw('COUNT(*) as count'), DB::raw('YEAR(eventtime) as year, MONTH(eventtime) as month'))
+            ->whereIn('deviceid', $devices)
+            ->whereRaw('JSON_EXTRACT(attributes, "$.alarm") = "OverSpeed"')
+            ->whereBetween('eventtime', [now()->subMonths(6), now()])
+            ->groupBy(DB::raw('YEAR(eventtime), MONTH(eventtime)'))
+            ->orderBy('year')
+            ->orderBy('month')
+            ->get();
+
+
+        $currentMonth = date('F');
+        $previousMonths = [];
+
+        for ($i = 5; $i >= 0; $i--) {
+            $previousMonths[] = date('F', strtotime("-$i month"));
+        }
+
+        // Output the result
+        // dd($overspeedCounts);
+
+
+        // dd($overspeedCounts);
+        $currentMonth = now()->month;
+        $monthlyCounts = $overspeedCounts
+            ->sortBy(function ($item) use ($currentMonth) {
+                $monthOrder = ($item->year * 12 + $item->month) - ($currentMonth - 1);
+                return $monthOrder;
+            })
+            ->values();
+
+
+        // Initialize the result array with counts set to zero
+        $result = array_fill_keys($previousMonths, 0);
+
+        // Map the counts to the corresponding month
+        foreach ($overspeedCounts as $item) {
+            $monthIndex = array_search(date('F', mktime(0, 0, 0, $item->month, 1)), $previousMonths);
+            if ($monthIndex !== false) {
+                $result[$previousMonths[$monthIndex]] = $item->count;
+            }
+        }
+
+        // dd($result);
+        return $result;
     }
 }

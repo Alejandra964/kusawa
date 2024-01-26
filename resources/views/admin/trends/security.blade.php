@@ -162,23 +162,55 @@
 {{-- <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> --}}
 
 <script type="text/javascript">
-    var months = [];
-    const date = new Date();
-    date.setDate(10);
-    for (let i = 0; i < 6; i++) {
-        const monthName = date.toLocaleString('default', {
-            month: 'long'
-        });
-        months.push(monthName);
-        date.setMonth(date.getMonth() - 1);
-    }
-    months = months.reverse()
-
-
     $("#trends_main_menu").addClass("menu-item-active");
     $("#trends_sub_menu").attr('style', "");
     $("#trends_security_menu").addClass("menu-item-active");
 
+
+
+    var months = [];
+        var years = [];
+        const date = new Date();
+        // date.setDate(10);
+        for (let i = 0; i < 6; i++) {
+            const monthName = date.toLocaleString('default', {
+                month: 'long'
+            });
+            months.push(monthName);
+            const year = date.getFullYear().toString().slice(-2);
+            years.push(year);
+            date.setMonth(date.getMonth() - 1);
+        }
+        months = months.reverse()
+        years = years.reverse()
+
+        var months_labels = []
+        months.forEach((element, index) => {
+            if (element == "January")
+                months_labels.push("{{ __('messages.January') }}" + "-" + years[index]);
+            if (element == "Feburary")
+                months_labels.push("{{ __('messages.Feburary') }}" + "-" + years[index]);
+            if (element == "March")
+                months_labels.push("{{ __('messages.March') }}" + "-" + years[index]);
+            if (element == "April")
+                months_labels.push("{{ __('messages.April') }}" + "-" + years[index]);
+            if (element == "May")
+                months_labels.push("{{ __('messages.May') }}" + "-" + years[index]);
+            if (element == "June")
+                months_labels.push("{{ __('messages.June') }}" + "-" + years[index]);
+            if (element == "July")
+                months_labels.push("{{ __('messages.July') }}" + "-" + years[index]);
+            if (element == "August")
+                months_labels.push("{{ __('messages.August') }}" + "-" + years[index]);
+            if (element == "September")
+                months_labels.push("{{ __('messages.September') }}" + "-" + years[index]);
+            if (element == "October")
+                months_labels.push("{{ __('messages.October') }}" + "-" + years[index]);
+            if (element == "November")
+                months_labels.push("{{ __('messages.November') }}" + "-" + years[index]);
+            if (element == "December")
+                months_labels.push("{{ __('messages.December') }}" + "-" + years[index]);
+        });
 
 
 
@@ -201,7 +233,7 @@
 
                 });
                 var chartData = {
-                    labels: months,
+                    labels: months_labels,
                     datasets: [{
                         label: "Driver License",
                         backgroundColor: "blue",
@@ -282,14 +314,14 @@
 
 
                 var chartData = {
-                    labels: months,
+                    labels: months_labels,
                     datasets: [{
                         label: "Observed",
                         backgroundColor: "red",
                         data: observed_months
                     }, {
                         label: "No Comments",
-                        backgroundColor: "green",
+                        backgroundColor: "#98b6b0",
                         data: not_observed_months
                     }]
                 };
@@ -354,12 +386,12 @@
                     shadeIntensity: 1,
                     opacityFrom: 0.7,
                     opacityTo: 0.9,
-                    stops: months
+                    stops: months_labels
                 }
             },
             xaxis: {
                 title: 'Months',
-                categories: months_try
+                categories: months_labels
             },
 
             colors: ['#f50707']
@@ -416,12 +448,12 @@
                             shadeIntensity: 1,
                             opacityFrom: 0.7,
                             opacityTo: 0.9,
-                            stops: months
+                            stops: months_labels
                         }
                     },
                     xaxis: {
                         title: 'Months',
-                        categories: months
+                        categories: months_labels
                     },
                     colors: ['#fc6d00']
                 };

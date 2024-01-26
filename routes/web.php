@@ -166,21 +166,26 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
 
   Route::get('/trends/control', [AdminTrendsController::class, 'control']);
   Route::get('/trends/control/accelerations', [AdminTrendsController::class, 'accelerations']);
+  Route::get('/trends/control/geofences', [AdminTrendsController::class, 'geofences']);
   Route::get('/trends/control/braking', [AdminTrendsController::class, 'braking']);
   Route::get('/trends/control/impacts', [AdminTrendsController::class, 'impacts']);
   Route::get('/trends/control/ignition', [AdminTrendsController::class, 'ignition']);
+  Route::get('/trends/control/working/hours', [AdminTrendsController::class, 'working_hours']);
+  Route::get('/trends/control/overspeed/count', [AdminTrendsController::class, 'overspeedCount']);
 
   Route::get('/trends/maintenance', [AdminTrendsController::class, 'maintenance']);
   Route::get('/trends/maintenance/total', [AdminTrendsController::class, 'totalMaintenance']);
   Route::get('/trends/maintenance/next', [AdminTrendsController::class, 'nextMaintenance']);
-
+  
+  
   Route::get('/trends/security', [AdminTrendsController::class, 'security']);
   Route::get('/trends/security/operator', [AdminTrendsController::class, 'operator']);
-
+  
   Route::get('/trends/productivity', [AdminTrendsController::class, 'productivity']);
   Route::get('/trends/productivity/ignition', [AdminTrendsController::class, 'ignitionProductivity']);
   Route::get('/trends/productivity/idle', [AdminTrendsController::class, 'idleProductivity']);
   Route::get('/trends/productivity/activity', [AdminTrendsController::class, 'activity']);
+  Route::get('/trends/productivity/distance', [AdminTrendsController::class, 'distance']);
 
 
   //Stats
@@ -322,9 +327,12 @@ Route::group(['middleware' => ['userauth']], function () {
 
   Route::get('/trends/control', [UserTrendsController::class, 'control']);
   Route::get('/trends/control/accelerations', [UserTrendsController::class, 'accelerations']);
+  Route::get('/trends/control/geofences', [UserTrendsController::class, 'geofences']);
   Route::get('/trends/control/braking', [UserTrendsController::class, 'braking']);
   Route::get('/trends/control/impacts', [UserTrendsController::class, 'impacts']);
+  Route::get('/trends/control/working/hours', [UserTrendsController::class, 'working_hours']);
   Route::get('/trends/control/ignition', [UserTrendsController::class, 'ignition']);
+  Route::get('/trends/control/overspeed/count', [UserTrendsController::class, 'overspeedCount']);
 
   Route::get('/trends/maintenance', [UserTrendsController::class, 'maintenance']);
   Route::get('/trends/maintenance/total', [UserTrendsController::class, 'totalMaintenance']);
