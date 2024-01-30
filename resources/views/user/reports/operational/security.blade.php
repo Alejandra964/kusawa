@@ -763,7 +763,7 @@
                                             <td>{{ $value->forklift->make }}</td>
                                             <td>{{ $value->forklift->model }}</td>
                                             <td>{{ $value->forklift->reg_no }}</td>
-                                            <td>{{ $value->forklift->operator_names != '' ? $value->forklift->operator_names : 'Not Assigned' }}
+                                            <td>{{ $value->forklift->current_operator != '' ? $value->forklift->current_operator->name : 'Not Assigned' }}
                                             </td>
                                             <td>
                                                 {{ $value->forklift->warehouse != null ? $value->forklift->warehouse->name : '-' }}
@@ -1185,7 +1185,7 @@
             $("#fork_type").html("{{ __('messages.CNG') }}")
         }
 
-        if (data.forklift.operator != null) {
+        if (data.forklift.current_operator != null && data.forklift.current_operator.ibutton_key != null) {
             $("#fork_operator").html(htmlYes)
         } else {
             $("#fork_operator").html(htmlNo)

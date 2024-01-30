@@ -61,12 +61,12 @@
                             {{ __('messages.productivity') }}
                         </a>
                     </li>
-                    <li class="nav-item ">
+                    {{-- <li class="nav-item ">
                         <a class="nav-link" href="{{ url('admin/trends/security') }}" role="button"
                             aria-haspopup="true">
                             {{ __('messages.security') }}
                         </a>
-                    </li>
+                    </li> --}}
                 </ul>
                 <!--end::Header Nav-->
             </div>
@@ -166,8 +166,8 @@
     months.forEach((element, index) => {
         if (element == "January")
             months_labels.push("{{ __('messages.January') }}" + "-" + years[index]);
-        if (element == "Feburary")
-            months_labels.push("{{ __('messages.Feburary') }}" + "-" + years[index]);
+        if (element == "February")
+            months_labels.push("{{ __('messages.February') }}" + "-" + years[index]);
         if (element == "March")
             months_labels.push("{{ __('messages.March') }}" + "-" + years[index]);
         if (element == "April")

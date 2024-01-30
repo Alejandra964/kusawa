@@ -70,7 +70,7 @@ class ReportsController extends Controller
                         $device_ids .= "deviceId=" . $val->deviceId . "&";
                         $object = new stdClass();
                         $object->forklift = $value;
-                        $object->forklift->current_operator = '-';
+                        $object->forklift->current_operator = '';
                         foreach ($operators as $operator) {
                             if (isset($val->attributes->driverUniqueId)) {
                                 $result = $this->convertStringToPattern($val->attributes->driverUniqueId);
@@ -395,7 +395,7 @@ class ReportsController extends Controller
                         $object = new stdClass();
                         $object->forklift = $value;
                         $object->position = $val;
-                        $object->forklift->current_operator = '-';
+                        $object->forklift->current_operator = '';
                         $object->forklift->shift = null;
                         $shift_hours = 0;
                         foreach ($operators as $operator) {
@@ -558,6 +558,7 @@ class ReportsController extends Controller
             ->with('device', 'company', 'warehouse', 'daily_checklist', 'daily_observed', 'daily_observed.bad', 'daily_observed.good', 'pending_maintenance')->paginate(10);
         $device_ids = '';
         $data =  $this->TcDeviceService->positions();
+        $operators = User::where('type', 'Forklift Operator')->get();
         $response = [];
         $found_position = 0;
         $device_array  = [];
@@ -571,6 +572,15 @@ class ReportsController extends Controller
                         $object->forklift = $value;
                         $object->position = $val;
                         $object->current_engine_hours = isset($val->attributes->io449) ? round($val->attributes->io449 / 3600) : 0;
+                        $object->forklift->current_operator = '';
+                        foreach ($operators as $operator) {
+                            if (isset($val->attributes->driverUniqueId)) {
+                                $result = $this->convertStringToPattern($val->attributes->driverUniqueId);
+                                if ($operator->ibutton_key == $result) {
+                                    $object->forklift->current_operator = $operator;
+                                }
+                            }
+                        }
                         if (strtotime($val->serverTime) <= strtotime('-1 hour')) {
                             $object->position->status = "in_active";
                         } elseif ($val->attributes->motion == 1) {

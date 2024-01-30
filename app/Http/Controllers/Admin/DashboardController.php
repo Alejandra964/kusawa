@@ -124,7 +124,7 @@ class DashboardController extends Controller
             if ($fork->device != null) {
                 foreach ($newArray2 as $a => &$array) {
                     if (array_key_exists($fork->device->tc_device_id, $array)) {
-                        $array[$fork->model] = $array[$fork->device->tc_device_id];
+                        $array[$fork->reg_no] = $array[$fork->device->tc_device_id];
                         unset($array[$fork->device->tc_device_id]);
                     }
                 }
