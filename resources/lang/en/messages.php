@@ -228,6 +228,7 @@ return [
     'maintenance_reminder' => 'Maintenance Reminder',
     'maintenance_parameters' => 'Maintenance Parameters',
     'maintenance_performed' => 'Maintenance Performed',
+    'corrective_performed' => 'Corrective Maintenance Performed',
     'up_to_date' => 'Valid',
     'expire' => 'Expired',
     'expire_doc' => 'Expired',
@@ -413,7 +414,7 @@ return [
     'to' => 'To',
 
     'good_items' => 'Items with problems',
-    'bad_items' => 'Items withh problems',
+    'bad_items' => 'Items without problems',
     'bad' => 'Bad',
     'good' => 'Good',
 
@@ -538,7 +539,7 @@ return [
     "expire" => "Expire",
 
     "January" => "Jan",
-    "Feburary" => "Feb",
+    "February" => "Feb",
     "March" => "Mar",
     "April" => "Apr",
     "May" => "May",

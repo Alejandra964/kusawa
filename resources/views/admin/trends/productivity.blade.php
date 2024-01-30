@@ -65,12 +65,12 @@
                             {{ __('messages.productivity') }}
                         </a>
                     </li>
-                    <li class="nav-item ">
+                    {{-- <li class="nav-item ">
                         <a class="nav-link" href="{{ url('admin/trends/security') }}" role="button"
                             aria-haspopup="true">
                             {{ __('messages.security') }}
                         </a>
-                    </li>
+                    </li> --}}
                 </ul>
                 <!--end::Header Nav-->
             </div>
@@ -208,8 +208,8 @@
         months.forEach((element, index) => {
             if (element == "January")
                 months_labels.push("{{ __('messages.January') }}" + "-" + years[index]);
-            if (element == "Feburary")
-                months_labels.push("{{ __('messages.Feburary') }}" + "-" + years[index]);
+            if (element == "February")
+                months_labels.push("{{ __('messages.February') }}" + "-" + years[index]);
             if (element == "March")
                 months_labels.push("{{ __('messages.March') }}" + "-" + years[index]);
             if (element == "April")
@@ -232,77 +232,77 @@
                 months_labels.push("{{ __('messages.December') }}" + "-" + years[index]);
         });
 
-        function fleet() {
-            return new Promise((resolve, reject) => {
-                $.ajax({
-                        url: "{{ url('admin/trends/productivity/distance') }}",
-                        method: "GET",
-                        dataType: "json",
-                        success: function(data) {
-                            $("#fleet-utilization").html('');
-                            var labels = []
-                            var values = []
-                            // data.forEach((element, index) => {
-                            //     labels.push(index)
-                            //     values.push(element)
-                            // });
+        // function fleet() {
+        //     return new Promise((resolve, reject) => {
+        //         $.ajax({
+        //                 url: "{{ url('admin/trends/productivity/distance') }}",
+        //                 method: "GET",
+        //                 dataType: "json",
+        //                 success: function(data) {
+        //                     $("#fleet-utilization").html('');
+        //                     var labels = []
+        //                     var values = []
+        //                     // data.forEach((element, index) => {
+        //                     //     labels.push(index)
+        //                     //     values.push(element)
+        //                     // });
 
-                            // for (var month in data) {
-                            if (data.hasOwnProperty(month)) {
-                                var records = data[month];
-                                values.push(records)
-                                labels.push(month)
-                            }
-                            // }
+        //                     // for (var month in data) {
+        //                     if (data.hasOwnProperty(month)) {
+        //                         var records = data[month];
+        //                         values.push(records)
+        //                         labels.push(month)
+        //                     }
+        //                     // }
 
 
-                            $("#driving-productivity").html('');
+        //                     $("#driving-productivity").html('');
 
-                            var options1 = {
-                                chart: {
-                                    height: 280,
-                                    type: "area",
-                                    toolbar: {
-                                        show: false
-                                    },
-                                    zoom: {
-                                        enabled: false
-                                    }
-                                },
-                                dataLabels: {
-                                    enabled: false
-                                },
-                                series: [{
-                                    name: "{{ __('messages.hours') }}",
-                                    data: inactivity
-                                }],
-                                fill: {
-                                    type: "gradient",
-                                    gradient: {
-                                        shadeIntensity: 1,
-                                        opacityFrom: 0.7,
-                                        opacityTo: 0.9,
-                                        stops: months_labels
-                                    }
-                                },
-                                xaxis: {
-                                    title: 'Months',
-                                    categories: months_labels
-                                },
+        //                     var options1 = {
+        //                         chart: {
+        //                             height: 280,
+        //                             type: "area",
+        //                             toolbar: {
+        //                                 show: false
+        //                             },
+        //                             zoom: {
+        //                                 enabled: false
+        //                             }
+        //                         },
+        //                         dataLabels: {
+        //                             enabled: false
+        //                         },
+        //                         series: [{
+        //                             name: "{{ __('messages.hours') }}",
+        //                             data: inactivity
+        //                         }],
+        //                         fill: {
+        //                             type: "gradient",
+        //                             gradient: {
+        //                                 shadeIntensity: 1,
+        //                                 opacityFrom: 0.7,
+        //                                 opacityTo: 0.9,
+        //                                 stops: months_labels
+        //                             }
+        //                         },
+        //                         xaxis: {
+        //                             title: 'Months',
+        //                             categories: months_labels
+        //                         },
 
-                                colors: ['#8C6D73']
-                            };
+        //                         colors: ['#8C6D73']
+        //                     };
 
-                            var chart1 = new ApexCharts(document.querySelector("#driving-productivity"),
-                                options1);
-                            chart1.render();
+        //                     var chart1 = new ApexCharts(document.querySelector("#driving-productivity"),
+        //                         options1);
+        //                     chart1.render();
 
-                        }
-                    })
-                    .done(data => resolve(data))
-                    .fail(error => reject(error));
-            });
-        }
+        //                 }
+        //             })
+        //             .done(data => resolve(data))
+        //             .fail(error => reject(error));
+        //     });
+        // }
 
 
         activity()
@@ -473,6 +473,93 @@
             });
 
         }
+
+        $("#driving-productivity").html('');
+        $("#ignition-productivity").html('');
+
+
+
+        var options1 = {
+            chart: {
+                height: 280,
+                type: "area",
+                toolbar: {
+                    show: false
+                },
+                zoom: {
+                    enabled: false
+                }
+            },
+            dataLabels: {
+                enabled: false
+            },
+            series: [{
+                name: "{{ __('messages.hours') }}",
+                data: [0, 23, 32, 45, 12, 9]
+            }],
+            fill: {
+                type: "gradient",
+                gradient: {
+                    shadeIntensity: 1,
+                    opacityFrom: 0.7,
+                    opacityTo: 0.9,
+                    stops: months_labels
+                }
+            },
+            xaxis: {
+                title: 'Months',
+                categories: months_labels
+            },
+
+            colors: ['#8C6D73']
+        };
+
+        var chart1 = new ApexCharts(document.querySelector("#driving-productivity"),
+            options1);
+        chart1.render();
+
+
+
+
+        var options1 = {
+            chart: {
+                height: 280,
+                type: "area",
+                toolbar: {
+                    show: false
+                },
+                zoom: {
+                    enabled: false
+                }
+            },
+            dataLabels: {
+                enabled: false
+            },
+            series: [{
+                name: "{{ __('messages.hours') }}",
+                data: [0, 23, 32, 45, 12, 9]
+            }],
+            fill: {
+                type: "gradient",
+                gradient: {
+                    shadeIntensity: 1,
+                    opacityFrom: 0.7,
+                    opacityTo: 0.9,
+                    stops: months_labels
+                }
+            },
+            xaxis: {
+                title: 'Months',
+                categories: months_labels
+            },
+
+            colors: ['#8C6D73']
+        };
+
+        var chart1 = new ApexCharts(document.querySelector("#ignition-productivity"),
+            options1);
+        chart1.render();
+
 
 
 

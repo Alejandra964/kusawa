@@ -205,6 +205,7 @@ return [
     'maintenance_reminder' => 'Recordatorio de mantenimiento',
     'maintenance_parameters' => 'Parámetros de Mantenimiento',
     'maintenance_performed' => 'Mantenimientos Realizados',
+    'corrective_performed' => 'Correctivo Mantenimientos Realizados',
     'general_hours' => 'Horas de mantenimiento general',
     'preventive_hours' => 'Horas de mantenimiento preventivo',
     'up_to_date' => 'Vigente',
@@ -542,7 +543,7 @@ return [
     "expire" => "Expirar",
 
     "January" => "Ene",
-    "Feburary" => "Feb",
+    "February" => "Feb",
     "March" => "Mar",
     "April" => "Abr",
     "May" => "May",

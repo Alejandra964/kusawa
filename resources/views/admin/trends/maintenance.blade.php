@@ -59,12 +59,12 @@
                             {{ __('messages.productivity') }}
                         </a>
                     </li>
-                    <li class="nav-item ">
+                    {{-- <li class="nav-item ">
                         <a class="nav-link" href="{{ url('admin/trends/security') }}" role="button"
                             aria-haspopup="true">
                             {{ __('messages.security') }}
                         </a>
-                    </li>
+                    </li> --}}
                 </ul>
                 <!--end::Header Nav-->
             </div>
@@ -99,7 +99,7 @@
                         </div>
                         <div class="p-1 col-md-6">
                             <div class="p-4 card" style=" background-color: rgba(45, 110, 102, 0.2);">
-                                <h4 class="fs-4 bold-20"> {{ __('messages.corrective') }}</h4>
+                                <h4 class="fs-4 bold-20"> {{ __('messages.corrective_performed') }}</h4>
 
                                 <div class="py-5 text-center">
                                     <div id="corrective">
@@ -189,6 +189,7 @@
     var months = [];
     var upcoming_months = [];
     var years = [];
+    var upcoming_years = [];
     const date = new Date();
     date.setDate(10);
     for (let i = 0; i < 6; i++) {
@@ -211,16 +212,18 @@
         });
         upcoming_months.push(monthName);
         const year = date2.getFullYear().toString().slice(-2);
+        upcoming_years.push(year);
         date2.setMonth(date2.getMonth() + 1);
     }
+    // console.log(upcoming_months)
 
 
     var months_labels = []
     months.forEach((element, index) => {
         if (element == "January")
             months_labels.push("{{ __('messages.January') }}" + "-" + years[index]);
-        if (element == "Feburary")
-            months_labels.push("{{ __('messages.Feburary') }}" + "-" + years[index]);
+        if (element == "February")
+            months_labels.push("{{ __('messages.February') }}" + "-" + years[index]);
         if (element == "March")
             months_labels.push("{{ __('messages.March') }}" + "-" + years[index]);
         if (element == "April")
@@ -246,29 +249,29 @@
     var upcoming_months_labels = []
     upcoming_months.forEach((element, index) => {
         if (element == "January")
-            upcoming_months_labels.push("{{ __('messages.January') }}" + "-" + years[index]);
-        if (element == "Feburary")
-            upcoming_months_labels.push("{{ __('messages.Feburary') }}" + "-" + years[index]);
+            upcoming_months_labels.push("{{ __('messages.January') }}" + "-" + upcoming_years[index]);
+        if (element == "February")
+            upcoming_months_labels.push("{{ __('messages.February') }}" + "-" + upcoming_years[index]);
         if (element == "March")
-            upcoming_months_labels.push("{{ __('messages.March') }}" + "-" + years[index]);
+            upcoming_months_labels.push("{{ __('messages.March') }}" + "-" + upcoming_years[index]);
         if (element == "April")
-            upcoming_months_labels.push("{{ __('messages.April') }}" + "-" + years[index]);
+            upcoming_months_labels.push("{{ __('messages.April') }}" + "-" + upcoming_years[index]);
         if (element == "May")
-            upcoming_months_labels.push("{{ __('messages.May') }}" + "-" + years[index]);
+            upcoming_months_labels.push("{{ __('messages.May') }}" + "-" + upcoming_years[index]);
         if (element == "June")
-            upcoming_months_labels.push("{{ __('messages.June') }}" + "-" + years[index]);
+            upcoming_months_labels.push("{{ __('messages.June') }}" + "-" + upcoming_years[index]);
         if (element == "July")
-            upcoming_months_labels.push("{{ __('messages.July') }}" + "-" + years[index]);
+            upcoming_months_labels.push("{{ __('messages.July') }}" + "-" + upcoming_years[index]);
         if (element == "August")
-            upcoming_months_labels.push("{{ __('messages.August') }}" + "-" + years[index]);
+            upcoming_months_labels.push("{{ __('messages.August') }}" + "-" + upcoming_years[index]);
         if (element == "September")
-            upcoming_months_labels.push("{{ __('messages.September') }}" + "-" + years[index]);
+            upcoming_months_labels.push("{{ __('messages.September') }}" + "-" + upcoming_years[index]);
         if (element == "October")
-            upcoming_months_labels.push("{{ __('messages.October') }}" + "-" + years[index]);
+            upcoming_months_labels.push("{{ __('messages.October') }}" + "-" + upcoming_years[index]);
         if (element == "November")
-            upcoming_months_labels.push("{{ __('messages.November') }}" + "-" + years[index]);
+            upcoming_months_labels.push("{{ __('messages.November') }}" + "-" + upcoming_years[index]);
         if (element == "December")
-            upcoming_months_labels.push("{{ __('messages.December') }}" + "-" + years[index]);
+            upcoming_months_labels.push("{{ __('messages.December') }}" + "-" + upcoming_years[index]);
     });
 
 
@@ -464,7 +467,7 @@
                         enabled: false
                     },
                     series: [{
-                        name: "{{ __('upcoming_general') }}",
+                        name: "{{ __('messages.upcoming_general') }}",
                         data: general
                     }],
 
@@ -542,8 +545,7 @@
                     responsive: true,
                     maintainAspectRatio: false,
                     yaxis: {
-                        tickAmount: ((Math.max(...preventive) + Math.max(...corrective) + Math.max(...
-                            general)) / 2).toFixed(0),
+                        tickAmount: 3,
                         labels: {
                             formatter: function(val) {
                                 return Math.round(
@@ -551,7 +553,18 @@
                             }
                         }
                     },
-                    scales: {},
+                    scales: {
+                        y: {
+                            ticks: {
+                                stepSize: 2,
+                                beginAtZero: true,
+                                callback: function(value, index, values) {
+                                    return Math.round(
+                                    value); // Rounds the y-axis label to the nearest integer
+                                }
+                            }
+                        }
+                    },
                     plugins: {
                         legend: {
                             display: true,
@@ -589,7 +602,7 @@
                         enabled: false
                     },
                     series: [{
-                        name: "{{ __('messages.corrrective') }}",
+                        name: "{{ __('messages.corrective') }}",
                         data: corrective
                     }],
 

@@ -1808,6 +1808,11 @@
     });
 
     $("#date_navigate").on('click', function() {
+        $(".info-table-header").removeClass("active");
+        var date_range = $("#start-date").val() + ' - ' + $("#end-date").val();
+        $('td[colspan="5"]').text(date_range);
+        $(".info-table-header:eq(4)").addClass("active");
+        
         ajaxCall($("#start-date").val(), $("#end-date").val());
         // ajaxCall( ) 
     });
