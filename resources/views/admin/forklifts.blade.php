@@ -1309,7 +1309,7 @@
                 title: '{{ __('messages.operator') }}',
                 render: function(data, type, row) {
                     let html = ''
-                    if (row.operator_id != null) {
+                    if (data != null) {
                         for (let i = 0; i < data.length; i++) {
                             html += data[i]
 
