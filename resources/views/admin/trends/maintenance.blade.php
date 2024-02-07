@@ -435,10 +435,21 @@
                         }
                     },
                     xaxis: {
-                        title: '{{ __('messages.months') }}',
+                        title: {
+                            text: '{{ __('messages.months') }}',
+                            style: {
+                                fontSize: '14px'
+                            }
+                        },
                         categories: upcoming_months_labels
                     },
                     yaxis: {
+                        title: {
+                            text: '{{ __('messages.no_preventive_maintenance') }}',
+                            style: {
+                                fontSize: '14px'
+                            }
+                        },
                         tickAmount: Math.max(...preventive),
                         labels: {
                             formatter: function(val) {
@@ -481,10 +492,21 @@
                         }
                     },
                     xaxis: {
-                        title: '{{ __('messages.upcoming_general') }}',
+                        title: {
+                            text: '{{ __('messages.months') }}',
+                            style: {
+                                fontSize: '14px'
+                            }
+                        },
                         categories: upcoming_months_labels
                     },
                     yaxis: {
+                        title: {
+                            text: '{{ __('messages.no_general_maintenance') }}',
+                            style: {
+                                fontSize: '14px'
+                            }
+                        },
                         tickAmount: Math.max(...general),
                         labels: {
                             formatter: function(val) {
@@ -544,7 +566,21 @@
                 var chartOptions = {
                     responsive: true,
                     maintainAspectRatio: false,
+                    xaxis:{
+                        title: {
+                            text: '{{ __('messages.months') }}',
+                            style: {
+                                fontSize: '14px'
+                            }
+                        },
+                    },
                     yaxis: {
+                        title: {
+                            text: '{{ __('messages.maintenance') }}',
+                            style: {
+                                fontSize: '14px'
+                            }
+                        },
                         tickAmount: 3,
                         labels: {
                             formatter: function(val) {
@@ -616,10 +652,21 @@
                         }
                     },
                     xaxis: {
-                        title: '{{ __('messages.mpnths') }}',
+                        title: {
+                            text: '{{ __('messages.months') }}',
+                            style: {
+                                fontSize: '14px'
+                            }
+                        },
                         categories: months_labels
                     },
                     yaxis: {
+                        title: {
+                            text: '{{ __('messages.no_corrective_maintenance') }}',
+                            style: {
+                                fontSize: '14px'
+                            }
+                        },
                         tickAmount: Math.max(...corrective),
                         labels: {
                             formatter: function(val) {
