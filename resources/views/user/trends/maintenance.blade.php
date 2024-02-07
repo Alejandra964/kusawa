@@ -187,7 +187,6 @@
 {{-- <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> --}}
 
 <script type="text/javascript">
-    
     var months = [];
     var upcoming_months = [];
     var years = [];
@@ -436,10 +435,21 @@
                         }
                     },
                     xaxis: {
-                        title: '{{ __('messages.months') }}',
+                        title: {
+                            text: '{{ __('messages.months') }}',
+                            style: {
+                                fontSize: '14px'
+                            }
+                        },
                         categories: upcoming_months_labels
                     },
                     yaxis: {
+                        title: {
+                            text: '{{ __('messages.no_preventive_maintenance') }}',
+                            style: {
+                                fontSize: '14px'
+                            }
+                        },
                         tickAmount: Math.max(...preventive),
                         labels: {
                             formatter: function(val) {
@@ -482,10 +492,21 @@
                         }
                     },
                     xaxis: {
-                        title: '{{ __('messages.upcoming_general') }}',
+                        title: {
+                            text: '{{ __('messages.months') }}',
+                            style: {
+                                fontSize: '14px'
+                            }
+                        },
                         categories: upcoming_months_labels
                     },
                     yaxis: {
+                        title: {
+                            text: '{{ __('messages.no_general_maintenance') }}',
+                            style: {
+                                fontSize: '14px'
+                            }
+                        },
                         tickAmount: Math.max(...general),
                         labels: {
                             formatter: function(val) {
@@ -546,27 +567,24 @@
                 var chartOptions = {
                     responsive: true,
                     maintainAspectRatio: false,
-                    yaxis: {
-                        tickAmount: 3,
-                        labels: {
-                            formatter: function(val) {
-                                return Math.round(
-                                    val);
-                            }
-                        }
-                    },
                     scales: {
                         y: {
+                            title: {
+                                display: true,
+                                text: '{{ __("messages.maintenance") }}'
+                            },
+
                             ticks: {
                                 stepSize: 2,
                                 beginAtZero: true,
                                 callback: function(value, index, values) {
                                     return Math.round(
-                                    value); // Rounds the y-axis label to the nearest integer
+                                        value); // Rounds the y-axis label to the nearest integer
                                 }
                             }
                         }
-                    },                    plugins: {
+                    },
+                    plugins: {
                         legend: {
                             display: true,
                             position: 'top'
@@ -617,10 +635,21 @@
                         }
                     },
                     xaxis: {
-                        title: '{{ __('messages.mpnths') }}',
+                        title: {
+                            text: '{{ __('messages.months') }}',
+                            style: {
+                                fontSize: '14px'
+                            }
+                        },
                         categories: months_labels
                     },
                     yaxis: {
+                        title: {
+                            text: '{{ __('messages.no_corrective_maintenance') }}',
+                            style: {
+                                fontSize: '14px'
+                            }
+                        },
                         tickAmount: Math.max(...corrective),
                         labels: {
                             formatter: function(val) {
