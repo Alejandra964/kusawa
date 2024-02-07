@@ -197,6 +197,7 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::get('/stats/control', [AdminStatsController::class, 'control']);
   Route::get('/stats/events/locations/{from}/{to}', [AdminStatsController::class, 'eventsLocations']);
   Route::get('/stats/operator/idling/{from}/{to}', [AdminStatsController::class, 'idleEvents']);
+  Route::get('/stats/working/hours/{from}/{to}', [AdminStatsController::class, 'working_hours']);
   Route::get('/stats/control/status', [AdminStatsController::class, 'status']);
   Route::get('/stats/control/ignition', [AdminStatsController::class, 'ignition']);
 
@@ -355,6 +356,7 @@ Route::group(['middleware' => ['userauth']], function () {
   Route::get('/stats/control', [UserStatsController::class, 'control']);
   Route::get('/stats/events/locations/{from}/{to}', [UserStatsController::class, 'eventsLocations']);
   Route::get('/stats/operator/idling/{from}/{to}', [UserStatsController::class, 'idleEvents']);
+  Route::get('/stats/working/hours/{from}/{to}', [UserStatsController::class, 'working_hours']);
   Route::get('/stats/control/status', [UserStatsController::class, 'status']);
   Route::get('/stats/control/ignition', [UserStatsController::class, 'ignition']);
 

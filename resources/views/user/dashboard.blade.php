@@ -1196,13 +1196,14 @@
 
 
         $.ajax({
-            url: "{{ url('stats/productivity/inactivity') }}" + "/" + new Date().toJSON().slice(0, 10) + "/" +
+            url: "{{ url('stats/productivity/gross/utilization') }}" + "/" + new Date().toJSON().slice(0, 10) + "/" +
                 new Date().toJSON().slice(0, 10),
             method: "GET",
             dataType: "json",
             success: function(data) {
                 if (data.total != 0) {
-                    var percentage = 100 * data.inactive / (data.total)
+                    // var percentage = 100 * data.inactive / (data.total)
+                    var percentage = 100 - (100 * data.fit / (data.fit + data.not))
                     var value = percentage.toFixed(0);
                     $("#fleet_inactivity").html(value + "%")
                 }

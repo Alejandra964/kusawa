@@ -497,6 +497,7 @@ class ReportsController extends Controller
                     if ($t == $value->position->deviceId) {
                         $response[$key]->ignitionTime = (float) $trip['totalDuration'];
                         $response[$key]->movingTime = $trip['totalDuration'];
+                        $shift_hours = ($trip['totalDuration'] / $daysDifference) > 8 ? 16 : $shift_hours;
                         $response[$key]->utilization = $trip['totalDuration'] * 100 / ($shift_hours * $daysDifference);
                         $response[$key]->drivingProductivity = $trip['totalDistance'];
                     }

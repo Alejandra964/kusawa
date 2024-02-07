@@ -203,6 +203,33 @@ class StatsController extends Controller
     // }
 
 
+    public function working_hours($from,$to)
+    {
+        $forklifts = Forklift::where('company_id', Auth::user()->company_id)->with('device')->get();
+        $device_ids = '';
+        foreach ($forklifts as $key => $value) {
+            if ($value->device != null) {
+                $device_ids .= "deviceId=" . $value->device->tc_device_id . "&";
+            }
+        }
+        $device_ids = substr($device_ids, 0, -1);
+        $from = date('Y-m-d', strtotime($from));
+        $from = $from . 'T04:00:00Z';
+        $to = date('Y-m-d', strtotime($to . '+1 day'));
+        $to = $to . 'T04:00:00Z';
+        // $summary =  $this->TcDeviceService->summary($device_ids, $from, $to);
+        $trips = $this->TcDeviceService->trips($device_ids, $from, $to);
+        // dd($trips);
+        $hours = 0;
+        // dd($summary);
+        foreach ($trips as $value) {
+            $hours += $value['totalDuration'];
+        }
+        // dd($hours);
+        $hours = $hours;
+        return response()->json(['time' => $hours]);
+    }
+
     public function status(Request $request)
     {
         $forklifts = Forklift::where('company_id', Auth::user()->company_id)->with('device')->get();
@@ -469,7 +496,7 @@ class StatsController extends Controller
     public function nextGeneralHours()
     {
         $forklifts = Forklift::where('company_id', Auth::user()->company_id)->pluck('id');
-        $data = Maintenance::whereIn('forklift_id', $forklifts)->where('preventive', 1)->with('forklift', 'forklift.device')->orderBy('created_at', 'DESC')->get();
+        $data = Maintenance::whereIn('forklift_id', $forklifts)->where('preventive', 0)->with('forklift', 'forklift.device')->orderBy('created_at', 'DESC')->get();
         $response  = $this->TcDeviceService->positions();
         foreach ($data as &$value) {
             foreach ($response as $val) {
@@ -552,8 +579,21 @@ class StatsController extends Controller
     }
     public function accumulatedHours()
     {
-        $forklifts = Forklift::where('company_id', Auth::user()->company_id)->pluck('id');
-        $brands = MaintenanceParameter::whereIn('id', $forklifts)->with('forklift')->get();
+        // $forklifts = Forklift::where('company_id', Auth::user()->company_id)->pluck('id');
+        // $brands = MaintenanceParameter::whereIn('id', $forklifts)->with('forklift')->get();
+        $data = Forklift::where('company_id',Auth::user()->company_id)->with('device')->get();
+        $response  = $this->TcDeviceService->positions();
+        $brands = [];
+        foreach($data as &$value){
+            foreach($response as $val){
+                if($value->device != null){
+                    if($value->device->tc_device_id == $val->deviceId){
+                        $current_engine_hours = isset($val->attributes->io449) ? round($val->attributes->io449 / 3600) : 0;
+                        array_push($brands,[$current_engine_hours,$value->reg_no]);
+                    }
+                }
+            }
+        }
 
         return $brands;
     }

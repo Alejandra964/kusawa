@@ -373,7 +373,6 @@
                     const value = data[key];
                     if (value.hours < 100) {
                         values[4]++
-
                     } else if (value.hours < 251) {
                         values[3]++
                     } else if (value.hours < 501) {
@@ -384,7 +383,6 @@
 
                     } else {
                         values[0]++
-
                     }
                 });
                 // Example range values
@@ -544,8 +542,8 @@
 
                 Object.keys(data).forEach(key => {
                     const value = data[key];
-                    labels.push(value.forklift.make);
-                    values.push(value.general_hours);
+                    labels.push(value[1]);
+                    values.push(value[0]);
                 });
                
 

@@ -164,6 +164,32 @@ class StatsController extends Controller
         return view('admin.stats.control');
     }
 
+    public function working_hours($from, $to)
+    {
+        $forklifts = Forklift::where('id', '>', 0)->with('device')->get();
+        $device_ids = '';
+        foreach ($forklifts as $key => $value) {
+            if ($value->device != null) {
+                $device_ids .= "deviceId=" . $value->device->tc_device_id . "&";
+            }
+        }
+        $device_ids = substr($device_ids, 0, -1);
+        $from = date('Y-m-d', strtotime($from));
+        $from = $from . 'T04:00:00Z';
+        $to = date('Y-m-d', strtotime($to . '+1 day'));
+        $to = $to . 'T04:00:00Z';
+        // $summary =  $this->TcDeviceService->summary($device_ids, $from, $to);
+        $trips = $this->TcDeviceService->trips($device_ids, $from, $to);
+        // dd($trips);
+        $hours = 0;
+        // dd($summary);
+        foreach ($trips as $value) {
+            $hours += $value['totalDuration'];
+        }
+        // dd($hours);
+        $hours = $hours;
+        return response()->json(['time' => $hours]);
+    }
 
     public function status(Request $request)
     {
@@ -455,7 +481,7 @@ class StatsController extends Controller
             }
         }
 
-        // dd($data);
+        // dd($response);
         return $response;
     }
     public function odometerMaintenance()
@@ -515,9 +541,21 @@ class StatsController extends Controller
     }
     public function accumulatedHours()
     {
-        $brands = MaintenanceParameter::with('forklift')->get();
+        // $brands = MaintenanceParameter::with('forklift')->get();
         // $brands = Forklift::pluck('id')->whereIn();
-
+        $data = Forklift::where('id', '>', 0)->with('device')->get();
+        $response  = $this->TcDeviceService->positions();
+        $brands = [];
+        foreach($data as &$value){
+            foreach($response as $val){
+                if($value->device != null){
+                    if($value->device->tc_device_id == $val->deviceId){
+                        $current_engine_hours = isset($val->attributes->io449) ? round($val->attributes->io449 / 3600) : 0;
+                        array_push($brands,[$current_engine_hours,$value->reg_no]);
+                    }
+                }
+            }
+        }
         return $brands;
     }
     public function productivity()
@@ -582,22 +620,22 @@ class StatsController extends Controller
             ->get();
 
         $operator_ids = Forklift::where('id', ">", 0)
-        ->pluck('operator_id');
+            ->pluck('operator_id');
         $operators = [];
         foreach ($operator_ids as $idsString) {
             // Remove leading and trailing commas, then explode by commas
             $ids = explode(',', trim($idsString, ','));
-        
+
             // Merge the IDs into the unique array
             $operators = array_merge($operators, $ids);
         }
         $operators = array_values(array_unique($operators));
 
-        $operators = User::whereIn('id',$operators)->with('shift')->get();
+        $operators = User::whereIn('id', $operators)->with('shift')->get();
 
         $shift_hours = 0;
-        foreach($operators as $op){
-            if($op->shift != null){
+        foreach ($operators as $op) {
+            if ($op->shift != null) {
                 $shift_hours += $op->shift->hours;
             }
         }

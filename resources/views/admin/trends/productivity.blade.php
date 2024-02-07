@@ -353,8 +353,21 @@
                             }
                         },
                         xaxis: {
-                            title: 'Months',
-                            categories: months_labels
+                            categories: months_labels,
+                            title: {
+                                text: '{{ __('messages.months') }}',
+                                style: {
+                                    fontSize: '14px'
+                                }
+                            }
+                        },
+                        yaxis: {
+                            title: {
+                                text: '{{ __('messages.alarms') }}',
+                                style: {
+                                    fontSize: '14px'
+                                }
+                            }
                         },
 
                         colors: ['#9e9d9e']
@@ -417,8 +430,21 @@
                                     }
                                 },
                                 xaxis: {
-                                    title: 'Months',
-                                    categories: months_labels
+                                    categories: months_labels,
+                                    title: {
+                                        text: '{{ __('messages.months') }}',
+                                        style: {
+                                            fontSize: '14px'
+                                        }
+                                    }
+                                },
+                                yaxis: {
+                                    title: {
+                                        text: '{{ __('messages.alarms') }}',
+                                        style: {
+                                            fontSize: '14px'
+                                        }
+                                    }
                                 },
 
                                 colors: ['#9e9d9e']
@@ -495,7 +521,7 @@
             },
             series: [{
                 name: "{{ __('messages.hours') }}",
-                data: [0, 23, 32, 45, 12, 9]
+                data: [0, 2, 3, 3, 1, 3]
             }],
             fill: {
                 type: "gradient",
@@ -507,8 +533,21 @@
                 }
             },
             xaxis: {
-                title: 'Months',
-                categories: months_labels
+                categories: months_labels,
+                title: {
+                    text: '{{ __('messages.months') }}',
+                    style: {
+                        fontSize: '14px'
+                    }
+                }
+            },
+            yaxis: {
+                title: {
+                    text: '{{ __('messages.hours') }}',
+                    style: {
+                        fontSize: '14px'
+                    }
+                }
             },
 
             colors: ['#8C6D73']
@@ -537,7 +576,7 @@
             },
             series: [{
                 name: "{{ __('messages.hours') }}",
-                data: [0, 23, 32, 45, 12, 9]
+                data: [0, 2, 3, 3, 1, 3]
             }],
             fill: {
                 type: "gradient",
@@ -549,8 +588,21 @@
                 }
             },
             xaxis: {
-                title: 'Months',
-                categories: months_labels
+                categories: months_labels,
+                title: {
+                    text: '{{ __('messages.months') }}',
+                    style: {
+                        fontSize: '14px'
+                    }
+                }
+            },
+            yaxis: {
+                title: {
+                    text: '{{ __('messages.hours') }}',
+                    style: {
+                        fontSize: '14px'
+                    }
+                }
             },
 
             colors: ['#8C6D73']

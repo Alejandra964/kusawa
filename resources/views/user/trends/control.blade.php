@@ -112,15 +112,17 @@
                             </div>
                         </div> --}}
                         <div class="p-1 col-md-6">
-                            <div class="card p-2" style="  background-color: rgba(159, 0, 15, 0.2);">
+                            <div class="card p-2" style="  background-color: rgba(152, 182, 176, 0.2);">
                                 <h4 class="fs-4 bold-20">{{ __('messages.overspeed') }}</h4>
 
                                 <div class="py-10 text-center">
-                                    <div id="overpeed-count">
+                                    {{-- <div id="overpeed-count">
                                         <div class="spinner"></div>
 
-                                    </div>
+                                    </div> --}}
+                                    <canvas id="overpeed-count" height="280"></canvas>
                                 </div>
+
                             </div>
                         </div>
                         <div class="p-1 col-md-6">
@@ -306,60 +308,108 @@
                 // var chart1 = new ApexCharts(document.querySelector("#not-observed"), options1);
                 // chart1.render();
 
-                var options1 = {
-                    chart: {
-                        height: 280,
-                        type: "area",
-                        toolbar: {
-                            show: false
-                        },
-                        zoom: {
-                            enabled: false
-                        }
-                    },
+                // var options1 = {
+                //     chart: {
+                //         height: 280,
+                //         type: "area",
+                //         toolbar: {
+                //             show: false
+                //         },
+                //         zoom: {
+                //             enabled: false
+                //         }
+                //     },
 
-                    dataLabels: {
-                        enabled: false
-                    },
-                    series: [{
-                        name: "{{ __('messages.number_of_events') }}",
+                //     dataLabels: {
+                //         enabled: false
+                //     },
+                //     series: [{
+                //         name: "{{ __('messages.number_of_events') }}",
+                //         data: overspeed
+                //     }],
+
+                //     fill: {
+                //         type: "gradient",
+                //         gradient: {
+                //             shadeIntensity: 1,
+                //             opacityFrom: 0.7,
+                //             opacityTo: 0.9,
+                //             stops: months_labels
+                //         }
+                //     },
+                //     xaxis: {
+                //         title: {
+                //             display: true,
+                //             text: '{{ __('messages.months') }}'
+                //         },
+                //         categories: months_labels
+                //     },
+                //     yaxis: {
+                //         tickAmount: 5,
+                //         labels: {
+                //             formatter: function(val) {
+                //                 return Math.round(
+                //                     val);
+                //             }
+                //         },
+                //         title: {
+                //             display: true,
+                //             text: '{{ __('messages.alarms') }}'
+                //         },
+                //     },
+                //     colors: ['#9F000F']
+                // };
+
+                // var chart1 = new ApexCharts(document.querySelector("#overpeed-count"), options1);
+                // chart1.render();
+
+                var chartData = {
+                    labels: months_labels,
+                    datasets: [{
+                        label: "{{ __('messages.overspeed') }}",
+                        backgroundColor: "#98b6b0",
                         data: overspeed
-                    }],
-
-                    fill: {
-                        type: "gradient",
-                        gradient: {
-                            shadeIntensity: 1,
-                            opacityFrom: 0.7,
-                            opacityTo: 0.9,
-                            stops: months_labels
-                        }
-                    },
-                    xaxis: {
-                        title: {
-                            display: true,
-                            text: '{{ __('messages.months') }}'
-                        },
-                        categories: months_labels
-                    },
-                    yaxis: {
-                        tickAmount: 5,
-                        labels: {
-                            formatter: function(val) {
-                                return Math.round(
-                                    val);
-                            }
-                        },
-                        title: {
-                            display: true,
-                            text: '{{ __('messages.alarms') }}'
-                        },
-                    },
-                    colors: ['#9F000F']
+                    }]
                 };
 
-                var chart1 = new ApexCharts(document.querySelector("#overpeed-count"), options1);
-                chart1.render();
+                var chartOptions = {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: '{{ __('messages.months') }}',
+                                font: {
+                                weight: '700',
+                                family: 'Arial',
+                            }
+                            },
+                           
+                        },
+                        y: {
+                            ticks: {
+                                beginAtZero: true
+                            },
+                            title: {
+                                display: true,
+                                text: '{{ __('messages.alarms') }}',
+                                font: {
+                                    weight: '700',
+                                    family: 'Arial',
+                                }
+                            },
+                        }
+                    }
+                };
+
+                // Initialize the chart
+                var ctx = document.getElementById("overpeed-count").getContext("2d");
+                var myChart = new Chart(ctx, {
+                    type: 'line',
+                    data: chartData,
+                    options: chartOptions
+                });
 
 
             }
