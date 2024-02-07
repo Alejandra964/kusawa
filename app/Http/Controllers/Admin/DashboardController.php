@@ -13,6 +13,8 @@ use App\Services\TcDeviceService;
 use App\Models\Maintenance;
 use App\Models\User;
 use Dflydev\DotAccessData\Data;
+use Illuminate\Support\Facades\DB;
+use stdClass;
 
 class DashboardController extends Controller
 {
@@ -178,7 +180,7 @@ class DashboardController extends Controller
         $to = date('Y-m-d', strtotime('+1 day'));
         $to = $to . 'T04:00:00Z';
         // $summary =  $this->TcDeviceService->summary($device_ids, $from, $to);
-        $trips = $this->TcDeviceService->trips($device_ids, $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
+        $trips = $this->TcDeviceService->trips($device_ids, $from, $to);
         // dd($trips);
         $hours = 0;
         // dd($summary);
@@ -226,14 +228,51 @@ class DashboardController extends Controller
 
     public function maintenance(Request $request)
     {
-        $expired = Maintenance::where('completed_at', '!=', null)->where('maintenance_at', '<', date('Y-m-d H:i:s', strtotime('now')))->groupBy('forklift_id')->count();
-        $upToDate = Maintenance::where('completed_at', '!=', null)->groupBy('forklift_id')->count();
+        // $expired = Maintenance::whereNull('completed_at')->where('maintenance_at', '<', date('Y-m-d H:i:s', strtotime('now')))->groupBy('forklift_id')->count();
+        // $upToDate = Maintenance::where('completed_at', null)->where('maintenance_at', '>', date('Y-m-d H:i:s', strtotime('now')))->groupBy('forklift_id')->count();
 
-        $data = [];
-        $data['expired'] = $expired;
-        $data['upToDate'] = $upToDate;
+        // $data = [];
+        // $data['expired'] = $expired;
+        // $data['upToDate'] = $upToDate;
 
-        return $data;
+        // return $data;
+
+        $forklift = Forklift::leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names FROM forklifts LEFT JOIN users ON FIND_IN_SET(users.id, forklifts.operator_id) > 0 GROUP BY forklifts.id) as operator_names'), 'forklifts.id', '=', 'operator_names.id')
+            ->with('device', 'pending_maintenance', 'daily_observed', 'daily_observed.bad', 'general_hours', 'company', 'warehouse', 'latest_corrective')
+            ->withCount(['total_inspections', 'observed_inspections'])
+            ->get();
+
+        // dd($forklift);
+        $device_ids = '';
+        $data =  $this->TcDeviceService->positions();
+        $response['expired'] = 0;
+        $response['up_to_date'] = 0;
+        foreach ($forklift as $key => $value) {
+            if ($value->device != null) {
+                foreach ($data as $val) {
+                    if ($value->device->tc_device_id == $val->deviceId) {
+                        // $device_ids .= "deviceId=" . $val->deviceId . "&";
+                        // $object = new stdClass();
+                        // $object->forklift = $value;
+                        // $object->position = $val;
+                        $current_engine_hours = isset($val->attributes->io449) ? round($val->attributes->io449 / 3600) : 0;
+                        if($value->pending_maintenance !=null){
+                            $hours = $value->pending_maintenance->engine_hours + $value->pending_maintenance->hours;
+                            if($current_engine_hours > $hours){
+                                $response['expired']++;
+                            }else{
+                                $response['up_to_date']++;
+                            }
+                        }
+                        // dd($value);
+                        // array_push($response,$object);
+                        // break;
+                    }
+                }
+            } 
+        }
+        // dd($response[0]->forklift);
+        return $response;
     }
     public function operator(Request $request)
     {

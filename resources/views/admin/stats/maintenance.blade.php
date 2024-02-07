@@ -549,8 +549,8 @@
 
                 Object.keys(data).forEach(key => {
                     const value = data[key];
-                    labels.push(value.forklift.make);
-                    values.push(value.general_hours);
+                    labels.push(value[1]);
+                    values.push(value[0]);
                 });
                
                 // Get the canvas element

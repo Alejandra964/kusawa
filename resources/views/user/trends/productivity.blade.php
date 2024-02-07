@@ -359,10 +359,22 @@
                         }
                     },
                     xaxis: {
-                        title: 'Months',
-                        categories: months_labels
+                        categories: months_labels,
+                        title: {
+                            text: '{{ __('messages.months') }}',
+                            style: {
+                                fontSize: '14px'
+                            }
+                        }
                     },
-
+                    yaxis: {
+                        title: {
+                            text: '{{ __('messages.alarms') }}',
+                            style: {
+                                fontSize: '14px'
+                            }
+                        }
+                    },
                     colors: ['#9e9d9e']
                 };
 
@@ -426,8 +438,21 @@
                                 }
                             },
                             xaxis: {
-                                title: 'Months',
-                                categories: months_labels
+                                categories: months_labels,
+                                title: {
+                                    text: '{{ __('messages.months') }}',
+                                    style: {
+                                        fontSize: '14px'
+                                    }
+                                }
+                            },
+                            yaxis: {
+                                title: {
+                                    text: '{{ __('messages.alarms') }}',
+                                    style: {
+                                        fontSize: '14px'
+                                    }
+                                }
                             },
 
                             colors: ['#9e9d9e']
@@ -465,8 +490,21 @@
                                 }
                             },
                             xaxis: {
-                                title: 'Months',
-                                categories: months_labels
+                                categories: months_labels,
+                                title: {
+                                    text: '{{ __('messages.months') }}',
+                                    style: {
+                                        fontSize: '14px'
+                                    }
+                                }
+                            },
+                            yaxis: {
+                                title: {
+                                    text: '{{ __('messages.alarms') }}',
+                                    style: {
+                                        fontSize: '14px'
+                                    }
+                                }
                             },
 
                             colors: ['#d70504']
@@ -485,90 +523,116 @@
 
 
     $("#driving-productivity").html('');
-        $("#ignition-productivity").html('');
+    $("#ignition-productivity").html('');
 
 
 
-        var options1 = {
-            chart: {
-                height: 280,
-                type: "area",
-                toolbar: {
-                    show: false
-                },
-                zoom: {
-                    enabled: false
-                }
+    var options1 = {
+        chart: {
+            height: 280,
+            type: "area",
+            toolbar: {
+                show: false
             },
-            dataLabels: {
+            zoom: {
                 enabled: false
-            },
-            series: [{
-                name: "{{ __('messages.hours') }}",
-                data: [0, 23, 32, 45, 12, 9]
-            }],
-            fill: {
-                type: "gradient",
-                gradient: {
-                    shadeIntensity: 1,
-                    opacityFrom: 0.7,
-                    opacityTo: 0.9,
-                    stops: months_labels
+            }
+        },
+        dataLabels: {
+            enabled: false
+        },
+        series: [{
+            name: "{{ __('messages.hours') }}",
+            data: [0, 2, 3, 3, 1, 3]
+        }],
+        fill: {
+            type: "gradient",
+            gradient: {
+                shadeIntensity: 1,
+                opacityFrom: 0.7,
+                opacityTo: 0.9,
+                stops: months_labels
+            }
+        },
+        xaxis: {
+            categories: months_labels,
+            title: {
+                text: '{{ __('messages.months') }}',
+                style: {
+                    fontSize: '14px'
                 }
-            },
-            xaxis: {
-                title: 'Months',
-                categories: months_labels
-            },
-
-            colors: ['#8C6D73']
-        };
-
-        var chart1 = new ApexCharts(document.querySelector("#driving-productivity"),
-            options1);
-        chart1.render();
-
-
-
-
-        var options1 = {
-            chart: {
-                height: 280,
-                type: "area",
-                toolbar: {
-                    show: false
-                },
-                zoom: {
-                    enabled: false
+            }
+        },
+        yaxis: {
+            title: {
+                text: '{{ __('messages.hours') }}',
+                style: {
+                    fontSize: '14px'
                 }
+            }
+        },
+
+        colors: ['#8C6D73']
+    };
+
+    var chart1 = new ApexCharts(document.querySelector("#driving-productivity"),
+        options1);
+    chart1.render();
+
+
+
+
+    var options1 = {
+        chart: {
+            height: 280,
+            type: "area",
+            toolbar: {
+                show: false
             },
-            dataLabels: {
+            zoom: {
                 enabled: false
-            },
-            series: [{
-                name: "{{ __('messages.hours') }}",
-                data: [0, 23, 32, 45, 12, 9]
-            }],
-            fill: {
-                type: "gradient",
-                gradient: {
-                    shadeIntensity: 1,
-                    opacityFrom: 0.7,
-                    opacityTo: 0.9,
-                    stops: months_labels
+            }
+        },
+        dataLabels: {
+            enabled: false
+        },
+        series: [{
+            name: "{{ __('messages.hours') }}",
+            data: [0, 2, 3, 3, 1, 3]
+        }],
+        fill: {
+            type: "gradient",
+            gradient: {
+                shadeIntensity: 1,
+                opacityFrom: 0.7,
+                opacityTo: 0.9,
+                stops: months_labels
+            }
+        },
+        xaxis: {
+            categories: months_labels,
+            title: {
+                text: '{{ __('messages.months') }}',
+                style: {
+                    fontSize: '14px'
                 }
-            },
-            xaxis: {
-                title: 'Months',
-                categories: months_labels
-            },
+            }
+        },
+        yaxis: {
+            title: {
+                text: '{{ __('messages.hours') }}',
+                style: {
+                    fontSize: '14px'
+                }
+            }
+        },
 
-            colors: ['#8C6D73']
-        };
+        colors: ['#8C6D73']
+    };
 
-        var chart1 = new ApexCharts(document.querySelector("#ignition-productivity"),
-            options1);
-        chart1.render();
+    var chart1 = new ApexCharts(document.querySelector("#ignition-productivity"),
+        options1);
+    chart1.render();
 
     // Usage
     Promise.all([idling(), fleet()]).then(results => {

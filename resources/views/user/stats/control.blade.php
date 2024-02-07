@@ -1074,7 +1074,7 @@
     function idle_operators() {
 
         $.ajax({
-            url: "{{ url('/devices/working/hours') }}",
+            url: "{{ url('/stats/working/hours') }}"  + "/" + $("#from").val() + "/" + $("#to").val(), 
             method: "GET",
             dataType: "json",
             success: function(data) {

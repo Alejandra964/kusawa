@@ -449,7 +449,7 @@ class TrendsController extends Controller
             ->pluck('id')
             ->toArray();
 
-
+// dd($forklifts);
         $countArray = [];
 
         for ($i = 0; $i <= 5; $i++) {
