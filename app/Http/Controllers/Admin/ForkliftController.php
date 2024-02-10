@@ -218,10 +218,13 @@ class ForkliftController extends Controller
 
             // dd($commaSeparatedString);
 
+            // dd($newlyAddedOperatorIds);
             if (!empty($request->device_id) && count($newlyAddedOperatorIds) != 0) {
                 foreach ($newlyAddedOperatorIds as $newlyAddedOperatorId) {
-                    $newOperator = User::find($newlyAddedOperatorId);
-                    $this->TcUserService->assginDeviceToTcUser($newOperator->tc_user_id, $newDevice->tc_device_id);
+                    if($newlyAddedOperatorId != null){
+                        $newOperator = User::find($newlyAddedOperatorId);
+                        $this->TcUserService->assginDeviceToTcUser($newOperator->tc_user_id, $newDevice->tc_device_id);
+                    }
                 }
             }
             if (!empty($request->device_id) && count($removedOperatorIds) != 0) {
