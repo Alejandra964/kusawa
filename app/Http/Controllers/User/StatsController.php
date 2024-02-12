@@ -466,7 +466,7 @@ class StatsController extends Controller
 
         $forklifts = Forklift::where('company_id', Auth::user()->company_id)->pluck('id');
         // dd($forklifts);
-        $data = Maintenance::whereIn('forklift_id', $forklifts)->where('preventive', 1)->with('forklift', 'forklift.device')->orderBy('created_at', 'DESC')->get();
+        $data = Maintenance::whereIn('forklift_id', $forklifts)->where('preventive', 1)->with('forklift', 'forklift.device')->whereNull('completed_at')->orderBy('created_at', 'DESC')->get();
         $response  = $this->TcDeviceService->positions();
         foreach ($data as &$value) {
             foreach ($response as $val) {
@@ -489,14 +489,14 @@ class StatsController extends Controller
                 $prev = $value->forklift_id;
             }
         }
+        // dd($response);
 
-        // dd($data);
         return $response;
     }
     public function nextGeneralHours()
     {
         $forklifts = Forklift::where('company_id', Auth::user()->company_id)->pluck('id');
-        $data = Maintenance::whereIn('forklift_id', $forklifts)->where('preventive', 0)->with('forklift', 'forklift.device')->orderBy('created_at', 'DESC')->get();
+        $data = Maintenance::whereIn('forklift_id', $forklifts)->where('preventive', 0)->with('forklift', 'forklift.device')->whereNull('completed_at')->orderBy('created_at', 'DESC')->get();
         $response  = $this->TcDeviceService->positions();
         foreach ($data as &$value) {
             foreach ($response as $val) {
@@ -541,7 +541,7 @@ class StatsController extends Controller
             }
         }
 
-        $data = $data->sortBy('hours');
+        // $data = $data->sortBy('hours');
         return $data;
     }
     public function alarms($from, $to)
@@ -589,7 +589,7 @@ class StatsController extends Controller
                 if($value->device != null){
                     if($value->device->tc_device_id == $val->deviceId){
                         $current_engine_hours = isset($val->attributes->io449) ? round($val->attributes->io449 / 3600) : 0;
-                        array_push($brands,[$current_engine_hours,$value->reg_no]);
+                        array_push($brands,[$current_engine_hours,$value->make]);
                     }
                 }
             }

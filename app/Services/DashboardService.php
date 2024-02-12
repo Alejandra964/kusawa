@@ -151,7 +151,7 @@ class DashboardService
                     array_push($acceleration_vehicles, $event->deviceId);
                 }
             }
-            if ($event->type == 'alarm' && $event->attributes->alarm == "impact") {
+            if ($event->type == 'alarm' && $event->attributes->alarm == "crash detection") {
                 $data['impacts']++;
                 if (!in_array($event->deviceId, $impacts_vehicles)) {
                     $data['impacts_vehicles']++;

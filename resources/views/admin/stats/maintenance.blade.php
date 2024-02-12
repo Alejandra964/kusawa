@@ -462,15 +462,15 @@
 
                 Object.keys(data).forEach(key => {
                     const value = data[key];
-                    if (value.hours < 100) {
+                    if (value.current_engine_hours < 100) {
                         values[4]++
 
-                    } else if (value.hours < 251) {
+                    } else if (value.current_engine_hours < 251) {
                         values[3]++
-                    } else if (value.hours < 501) {
+                    } else if (value.current_engine_hours < 501) {
                         values[2]++
 
-                    } else if (value.hours < 1000) {
+                    } else if (value.current_engine_hours < 1000) {
                         values[1]++
 
                     } else {
