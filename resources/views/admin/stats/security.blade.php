@@ -220,7 +220,7 @@
                                     <div class="row text-center">
                                         <div class="mb-2 col-md-6">
                                             {{-- <p class="fs-4 bold-20">Location of Impacts</p> --}}
-                                            <h2 class="px-5 " style="color: #d70504;font-size:40px;" id="impacts_count"> 0</h2>
+                                            <h2 class="px-5 " style="color: #d70504;font-size:40px;" id="impacts_count">0</h2>
                                             <h3>{{ __("messages.incidents") }}</h3>
 
                                         </div>
@@ -326,6 +326,9 @@
             url: "{{ url('admin/stats/security/geofence') }}" + "/" + $("#from").val() + "/" + $("#to").val(),
             method: "GET",
             dataType: "json",
+            beforeSend : function(){
+                $("#geofence_count").html(`<div class="spinner-border mx-auto" style="margin:0px !important"><div>`)
+            },
             success: function(data) {
                 geoLocations = data
                 $("#geofence_count").html(data.length)
@@ -341,6 +344,9 @@
             url: "{{ url('admin/stats/security/impacts') }}" + "/" + $("#from").val() + "/" + $("#to").val(),
             method: "GET",
             dataType: "json",
+            beforeSend : function(){
+                $("#impacts_count").html(`<div class="spinner-border mx-auto" style="margin:0px !important"><div>`)
+            },
             success: function(data) {
                 impactLocations = data
                 $("#impacts_count").html(data.length)

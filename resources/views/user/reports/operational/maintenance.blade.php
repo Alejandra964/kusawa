@@ -1428,9 +1428,9 @@
         $("#corrective_hours").html($("#remaining-hours-general-" + data.forklift.id).attr(
             'data-general') + " hrs");
 
-        if (data.position && data.position.attributes.hours) {
+        if (data.position && data.position.attributes.io449) {
 
-            $("#odometer").html(((data.position.attributes.hours) / 3600000).toFixed(2) + " hrs")
+            $("#odometer").html(((data.position.attributes.io449) / 3600).toFixed(2) + " hrs")
         } else {
             $("#odometer").html("0 hrs")
 

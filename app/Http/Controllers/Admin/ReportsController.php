@@ -499,6 +499,7 @@ class ReportsController extends Controller
                         $response[$key]->movingTime = $trip['totalDuration'];
                         $shift_hours = ($trip['totalDuration'] / $daysDifference) > 8 ? 16 : $shift_hours;
                         $response[$key]->utilization = $trip['totalDuration'] * 100 / ($shift_hours * $daysDifference);
+                        $response[$key]->utilization = $response[$key]->utilization > 100 ? 100 : $response[$key]->utilization;
                         $response[$key]->drivingProductivity = $trip['totalDistance'];
                     }
                 }

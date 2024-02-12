@@ -419,7 +419,7 @@ class StatsController extends Controller
 
     public function nextPreventiveHours()
     {
-        $data = Maintenance::where('id', '>', 0)->where('preventive', 1)->with('forklift', 'forklift.device')->orderBy('created_at', 'DESC')->get();
+        $data = Maintenance::where('id', '>', 0)->where('preventive', 1)->with('forklift', 'forklift.device')->whereNull('completed_at')->orderBy('created_at', 'DESC')->get();
         $response  = $this->TcDeviceService->positions();
         foreach ($data as &$value) {
             foreach ($response as $val) {
@@ -457,7 +457,7 @@ class StatsController extends Controller
         //     ->where('m1.preventive', 0)
         //     ->get();
 
-        $data = Maintenance::where('id', '>', 0)->where('preventive', 0)->with('forklift', 'forklift.device')->orderBy('created_at', 'DESC')->get();
+        $data = Maintenance::where('id', '>', 0)->where('preventive', 0)->with('forklift', 'forklift.device')->whereNull('completed_at')->orderBy('created_at', 'DESC')->get();
         $response  = $this->TcDeviceService->positions();
         foreach ($data as &$value) {
             foreach ($response as $val) {
@@ -551,7 +551,7 @@ class StatsController extends Controller
                 if($value->device != null){
                     if($value->device->tc_device_id == $val->deviceId){
                         $current_engine_hours = isset($val->attributes->io449) ? round($val->attributes->io449 / 3600) : 0;
-                        array_push($brands,[$current_engine_hours,$value->reg_no]);
+                        array_push($brands,[$current_engine_hours,$value->make]);
                     }
                 }
             }

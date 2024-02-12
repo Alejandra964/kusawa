@@ -324,6 +324,9 @@
             url: "{{ url('/stats/security/geofence') }}"  + "/" + $("#from").val() + "/" + $("#to").val(),
             method: "GET",
             dataType: "json",
+            beforeSend : function(){
+                $("#geofence_count").html(`<div class="spinner-border mx-auto" style="margin:0px !important"><div>`)
+            },
             success: function(data) {
                 geoLocations = data
                 $("#geofence_count").html(data.length)
@@ -339,6 +342,9 @@
             url: "{{ url('/stats/security/impacts') }}"  + "/" + $("#from").val() + "/" + $("#to").val(),
             method: "GET",
             dataType: "json",
+            beforeSend : function(){
+                $("#impacts_count").html(`<div class="spinner-border mx-auto" style="margin:0px !important"><div>`)
+            },
             success: function(data) {
                 impactLocations = data
                 $("#impacts_count").html(data.length)

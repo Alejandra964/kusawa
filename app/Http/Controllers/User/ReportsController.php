@@ -499,6 +499,7 @@ class ReportsController extends Controller
                         $response[$key]->movingTime = $trip['totalDuration'];
                         $shift_hours = ($trip['totalDuration'] / $daysDifference) > 8 ? 16 : $shift_hours;
                         $response[$key]->utilization = $trip['totalDuration'] * 100 / ($shift_hours * $daysDifference);
+                        $response[$key]->utilization = $response[$key]->utilization > 100 ? 100 : $response[$key]->utilization;
                         $response[$key]->drivingProductivity = $trip['totalDistance'];
                     }
                 }
@@ -559,6 +560,7 @@ class ReportsController extends Controller
             // })
             ->with('device', 'company', 'warehouse', 'daily_checklist', 'daily_observed', 'daily_observed.bad', 'daily_observed.good', 'pending_maintenance')->paginate(10);
         $device_ids = '';
+        $operators = User::where('company_id',Auth::user()->company_id)->where('type', 'Forklift Operator')->get();
         $data =  $this->TcDeviceService->positions();
         $response = [];
         $found_position = 0;
@@ -573,6 +575,15 @@ class ReportsController extends Controller
                         $object->forklift = $value;
                         $object->position = $val;
                         $object->current_engine_hours = isset($val->attributes->io449) ? round($val->attributes->io449 / 3600) : 0;
+                        $object->forklift->current_operator = '';
+                        foreach ($operators as $operator) {
+                            if (isset($val->attributes->driverUniqueId)) {
+                                $result = $this->convertStringToPattern($val->attributes->driverUniqueId);
+                                if ($operator->ibutton_key == $result) {
+                                    $object->forklift->current_operator = $operator;
+                                }
+                            }
+                        }
                         if (strtotime($val->serverTime) <= strtotime('-1 hour')) {
                             $object->position->status = "in_active";
                         } elseif ($val->attributes->motion == 1) {
