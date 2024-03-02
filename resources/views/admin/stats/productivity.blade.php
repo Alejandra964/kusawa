@@ -204,7 +204,8 @@
                                     <span
                                         style="color:#f9c95b;font-size: 40px;font-weight:bolder; position: absolute; top: 50%; left: 45%; transform: translate(-50%, -50%);"><span
                                             id="heading_five">0</span></span>
-                                    <h3 style="position: absolute;top: 60%;left: 33%;">{{ __('messages.kilometers') }}</h3>
+                                    <h3 style="position: absolute;top: 60%;left: 33%;">{{ __('messages.kilometers') }}
+                                    </h3>
 
                                 </div>
                             </div>
@@ -433,7 +434,7 @@
                         val1.text(Math.round(p));
                     }
                 });
-                
+
 
                 // setTimeout(() => {
                 //     var percentage = 100 * data.fit / (data.fit + data.not)
@@ -465,7 +466,7 @@
                 var ignitionPerc, idlePerc
                 setTimeout(() => {
 
-                    var percentage = 100 * data.fit / (data.fit + data.not)
+                    var percentage = data.fit
                     var value = data.fit.toFixed(0);
                     var minValue = 0;
                     var maxValue = data.fit + data.not

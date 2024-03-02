@@ -11,6 +11,7 @@ use App\Models\ForkliftInspection;
 use App\Models\Maintenance;
 use App\Services\TcDeviceService;
 use App\Models\User;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 
 class DashboardController extends Controller

@@ -432,7 +432,7 @@
                 var ignitionPerc, idlePerc
                 setTimeout(() => {
 
-                    var percentage = 100 * data.fit / (data.fit + data.not)
+                    var percentage = data.fit 
                     var value = data.fit.toFixed(0);
                     var minValue = 0;
                     var maxValue = data.fit + data.not
