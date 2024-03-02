@@ -254,12 +254,12 @@ class DashboardService
             $object = new stdClass();
             if($summary != null){
                 $object->summary = $summary;
-                $object->from = date("H",strtotime($from));
-                $object->to = date("H",strtotime($to));
+                $object->from = date("h a",strtotime($from));
+                $object->to = date("h a",strtotime($to));
             }else{
                 $object->summary = null;
-                $object->from = date("H",strtotime($from));
-                $object->to = date("H",strtotime($to));
+                $object->from = date("h a",strtotime($from));
+                $object->to = date("h a",strtotime($to));
             }
             array_push($report, $object);
 

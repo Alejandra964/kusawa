@@ -693,40 +693,6 @@
     </div>
 </div>
 
-<div class="modal fade" id="shiftModal" tabindex="-1" role="dialog" aria-labelledby="shiftModalLabel"
-    aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="shiftModalLabel">{{ __('messages.shifts') }}</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <i aria-hidden="true" class="ki ki-close"></i>
-                </button>
-            </div>
-            <form action="{{ url('admin/change/user/shift') }}" method="post">
-                <div class="modal-body">
-                    @csrf
-                    <input type="hidden" name="user_id" id="changeShiftUser" />
-                    <div class="form-group">
-                        <div class="form-group">
-                            <label>{{ __('messages.assign_shift') }}:</label>
-                            <select class="form-control form-control-solid" name="shift_id" id="shift_id">
-                            </select>
-                        </div>
-
-                    </div>
-                  
-                </div>
-                <div class="card-footer">
-                    <input type="submit" 
-                    class="btn btn-primary mr-2" value="{{ __('messages.assign') }}" />
-                    <button type="reset" class="btn btn-secondary"
-                        data-dismiss="modal">{{ __('messages.cancel') }}</button>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
 <!--end::Content-->
 @include('admin.includes.footer')
 

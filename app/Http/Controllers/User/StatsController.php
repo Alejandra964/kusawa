@@ -203,7 +203,7 @@ class StatsController extends Controller
     // }
 
 
-    public function working_hours($from,$to)
+    public function working_hours($from, $to)
     {
         $forklifts = Forklift::where('company_id', Auth::user()->company_id)->with('device')->get();
         $device_ids = '';
@@ -581,15 +581,15 @@ class StatsController extends Controller
     {
         // $forklifts = Forklift::where('company_id', Auth::user()->company_id)->pluck('id');
         // $brands = MaintenanceParameter::whereIn('id', $forklifts)->with('forklift')->get();
-        $data = Forklift::where('company_id',Auth::user()->company_id)->with('device')->get();
+        $data = Forklift::where('company_id', Auth::user()->company_id)->with('device')->get();
         $response  = $this->TcDeviceService->positions();
         $brands = [];
-        foreach($data as &$value){
-            foreach($response as $val){
-                if($value->device != null){
-                    if($value->device->tc_device_id == $val->deviceId){
+        foreach ($data as &$value) {
+            foreach ($response as $val) {
+                if ($value->device != null) {
+                    if ($value->device->tc_device_id == $val->deviceId) {
                         $current_engine_hours = isset($val->attributes->io449) ? round($val->attributes->io449 / 3600) : 0;
-                        array_push($brands,[$current_engine_hours,$value->make]);
+                        array_push($brands, [$current_engine_hours, $value->make]);
                     }
                 }
             }
@@ -704,18 +704,30 @@ class StatsController extends Controller
         // $movingTime = $this->TcDeviceService->io499($device_array, date('Y-m-d 04:00:00', strtotime($from)), date('Y-m-d', strtotime($to . " +1 day")) . " 04:00:00");
         $trips = $this->TcDeviceService->trips($device_ids, $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
 
+        $dateTime1 = new DateTime($from);
+        $dateTime2 = new DateTime($to);
+
+        $interval = $dateTime1->diff($dateTime2);
+
+        $daysDifference = $interval->days + 1;
 
         $moving = 0;
         // foreach ($movingTime as $val) {
         //     $moving += (int) $val['movingTime'];
         // }
         $percent_utilization = 0;
+        $counter = 0;
         foreach ($trips as $t => $trip) {
+            $counter++;
             // dd($trip);
             $moving += (int) $trip['totalDuration'];
-            $percent_utilization += (int) $trip['totalDistance'];
+
+            $shift_hours = ($trip['totalDuration'] / $daysDifference) > 8 ? 16 : $shift_hours;
+            $percent_utilization += (int) ($trip['totalDuration'] * 100 / ($shift_hours * $daysDifference));
+
+            // $percent_utilization += (int) $trip['totalDistance'];
         }
-        $percent_utilization = $percent_utilization * 100 / $shift_hours;
+        $percent_utilization = $percent_utilization / $counter;
 
 
         // foreach ($summary as $key => $util) {
@@ -796,8 +808,8 @@ class StatsController extends Controller
         // dd($devices);
         $results =  DB::connection('server_db')->table('tc_events')
             ->select('tc_events.*', 'tc_positions.*')
-            ->whereDate('tc_events.eventtime', '>=', $from)
-            ->whereDate('tc_events.eventtime', '<=', $to)
+            ->where('tc_events.eventtime', '>=', $from)
+            ->where('tc_events.eventtime', '<=', date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z")
             ->whereIn('tc_events.deviceid', $devices)
             ->whereIn('tc_events.type', ['geofenceEnter', 'geofenceExit'])
             ->join('tc_positions', 'tc_events.positionid', '=', 'tc_positions.id')
@@ -817,10 +829,12 @@ class StatsController extends Controller
                 $devices[] = $value->device->tc_device_id;
             }
         }
+        // print_r($from);
+        // print_r(date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
         $results =  DB::connection('server_db')->table('tc_events')
             ->select('tc_events.*', 'tc_positions.*')
-            ->whereDate('tc_events.eventtime', '>=', $from)
-            ->whereDate('tc_events.eventtime', '<=', date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z")
+            ->where('tc_events.eventtime', '>=', $from)
+            ->where('tc_events.eventtime', '<=', date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z")
             ->whereIn('tc_events.deviceid', $devices)
             ->where('tc_events.attributes', "like", '%crash%')
             ->join('tc_positions', 'tc_events.positionid', '=', 'tc_positions.id')

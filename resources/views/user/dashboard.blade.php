@@ -998,7 +998,8 @@
                 var series = [];
                 var colors = [];
 
-                for (var forklift in originalData["00"]) {
+
+                for (var forklift in originalData["12 am"]) {
                     var entityData = {
                         name: forklift,
                         data: []
@@ -1010,7 +1011,7 @@
 
 
                     for (var hour in originalData) {
-                        var value = originalData[hour][forklift];
+                        var value = Math.abs(originalData[hour][forklift]);
                         entityData.data.push(value || 0);
                     }
 
@@ -1019,7 +1020,8 @@
 
                 var options1 = {
                     chart: {
-                        height: 280,
+                        height: 300,
+                        // width: 280,
                         type: "line", // Use "line" type for a line chart
                         toolbar: {
                             show: false
@@ -1032,6 +1034,13 @@
                         enabled: false
                     },
                     series: series,
+                    scales: {
+        y: {
+            ticks: {
+                padding: 10, // Adjust the padding as needed
+            }
+        }
+    },
                     xaxis: {
                         title: {
                             text: '{{ __('messages.shift_hours') }}'
@@ -1044,7 +1053,7 @@
                         },
                         labels: {
                             formatter: function(value) {
-                                return Math.round(value);
+                                return value;
                             }
                         },
                         tickAmount: 2,

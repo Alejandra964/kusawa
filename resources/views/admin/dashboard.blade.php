@@ -1271,7 +1271,7 @@
                 var series = [];
                 var colors = [];
 
-                for (var forklift in originalData["00"]) {
+                for (var forklift in originalData["12 am"]) {
                     var entityData = {
                         name: forklift,
                         data: []
@@ -1281,7 +1281,7 @@
                     colors.push(color);
 
                     for (var hour in originalData) {
-                        var value = originalData[hour][forklift];
+                        var value = Math.abs([hour][forklift]);
                         entityData.data.push(value || 0);
                     }
 
@@ -1315,7 +1315,7 @@
                         },
                         labels: {
                             formatter: function(value) {
-                                return Math.round(value);
+                                return value;
                             }
                         },
                         tickAmount: 2,
