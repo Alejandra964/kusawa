@@ -1281,7 +1281,7 @@
                     colors.push(color);
 
                     for (var hour in originalData) {
-                        var value = Math.abs([hour][forklift]);
+                        var value = originalData[hour][forklift];
                         entityData.data.push(value || 0);
                     }
 

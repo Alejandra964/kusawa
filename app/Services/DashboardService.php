@@ -231,7 +231,7 @@ class DashboardService
         //     array_push($report, $summary);
         // }
 
-        $from = date('Y-m-d', strtotime('today')); // Start of the current day
+        $from = date('Y-m-d 00:00:00', strtotime('today')); // Start of the current day
         $current_time = time();
         $report = [];
 
@@ -254,16 +254,15 @@ class DashboardService
             $object = new stdClass();
             if($summary != null){
                 $object->summary = $summary;
-                $object->from = date("h a",strtotime($from));
-                $object->to = date("h a",strtotime($to));
+                $object->from = date("h a",strtotime($from ));
+                $object->to = date("h a",strtotime($to ));
             }else{
                 $object->summary = null;
-                $object->from = date("h a",strtotime($from));
-                $object->to = date("h a",strtotime($to));
+                $object->from = date("h a",strtotime($from ));
+                $object->to = date("h a",strtotime($to ));
             }
             array_push($report, $object);
-
-            $from = $to; // Update the 'from' time for the next iteration
+            $from = $to;
         }
         return $report;
     }

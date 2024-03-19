@@ -120,6 +120,7 @@ class DashboardController extends Controller
         // dd($status);
         return $status;
     }
+   
     public function shifts(Request $request)
     {
         $forklift = Forklift::where('company_id', Auth::user()->company_id)->where('device_id', '!=', null)->with('device')->get();
@@ -176,7 +177,6 @@ class DashboardController extends Controller
                 }
             }
         }
-        // dd($newArray2);
         return $newArray2;
     }
 
