@@ -676,7 +676,7 @@
                                             }
                                         }
                                     }
-                                    $daily_inspection = $value->daily_inspection == null ? 1 : 0;
+                                    $daily_inspection = $value->daily_inspection == null ? 1 : $value->daily_inspection;
                                     $score = $value->impacts + $value->speed + $value->braking + $value->idle + $daily_inspection + $document;
                                 @endphp
                                 <tr class="operators" data="{{ json_encode($value) }}" style="cursor:pointer"

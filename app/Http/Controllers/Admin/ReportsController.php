@@ -851,6 +851,7 @@ class ReportsController extends Controller
         $operator  = User::where('type', "Forklift Operator")->with('company')->with('daily_inspection')->paginate(10);
         $forklift = Forklift::where('id', '>', 0)->with('device')->get();
         $device_ids = [];
+        $operators_ids = [];
         $response = [];
         foreach ($forklift as $value) {
             if (isset($value->device)) {
@@ -858,7 +859,11 @@ class ReportsController extends Controller
                 array_push($device_ids, $value->device->tc_device_id);
             }
         }
-        // dd($device_ids);
+
+        foreach ($operator as $value) {
+            array_push($operators_ids, $value->id);
+        }
+
         // $device_ids = substr($device_ids, 0, -1);
         if (isset($request->from)) {
             $from = $request->from . 'T04:00:00Z';
@@ -868,6 +873,21 @@ class ReportsController extends Controller
             $from = $current_date . 'T04:00:00Z';
             $to = $current_date . 'T23:59:59Z';
         }
+
+        $fromDate = new DateTime($request->from);
+        $toDate = new DateTime($request->to);
+    
+        // Calculate the difference in days
+        $difference = $fromDate->diff($toDate)->days + 1;
+
+        // dd($difference);
+        $inspections = ForkliftInspection::whereIn('operator_id', $operators_ids)
+            ->whereBetween('created_at', [$from, $to])
+            ->selectRaw('operator_id, count(*) as count')
+            ->groupBy('operator_id')
+            ->get();
+        // dd($inspections);
+
         $data =  $this->TcDeviceService->operatorAlarms($device_ids, $from, $to);
         $counter = 0;
         foreach ($operator as $key => $value) {
@@ -877,6 +897,15 @@ class ReportsController extends Controller
             $response[$key]->accelerations  = 0;
             $response[$key]->speed  = 0;
             $response[$key]->idle  = 0;
+
+            $response[$key]->daily_inspection = $difference;
+            foreach ($inspections as $ins) {
+                if($ins->operator_id == $value->id){
+                    $response[$key]->daily_inspection = $difference - $ins->count;
+                }
+            }
+
+
             foreach ($data as $d) {
                 foreach ($d['hardBreaking'] as $val) {
                     $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);

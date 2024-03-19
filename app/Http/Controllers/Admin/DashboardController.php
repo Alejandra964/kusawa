@@ -86,6 +86,7 @@ class DashboardController extends Controller
             }
         }
         $originalArray =  $this->DashboardService->shifts(substr($device_ids, 0, -1));
+        // dd($originalArray);
         $newArray = [];
         foreach ($originalArray as $item) {
             $fromHour = $item->from;

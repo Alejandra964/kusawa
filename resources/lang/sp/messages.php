@@ -258,6 +258,7 @@ return [
     'no_preventive_maintenance' => 'Nro. Mant. Preventivo',
     'no_general_maintenance' => 'Nro. Mant. General',
     'no_corrective_maintenance' => 'Nro. Mant. Correctivo',
+    'corrective_maintenance' => 'Mantenimiento Correctivo',
     'corrective' => 'Correctivo',
     'preventive_maintenance' => 'Mantenimiento Preventivo',
     'preventive' => 'Preventivo',

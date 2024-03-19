@@ -261,6 +261,7 @@ return [
     'general_maintenance' => 'Maintenance General',
     'no_preventive_maintenance' => 'Preventive Maintenance',
     'no_corrective_maintenance' => 'Corrective Maintenance',
+    'corrective_maintenance' => 'Corrective Maintenance',
     'no_general_maintenance' => 'General Maintenance',
     'corrective' => 'Corrective',
     'general_hours' => 'Hours for general maintenance',

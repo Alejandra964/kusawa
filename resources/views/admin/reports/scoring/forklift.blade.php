@@ -516,7 +516,7 @@
                                                     </g>
                                                 </svg>
 
-                                                <span style="color:white">{{ __('messages.total_corrective') }}
+                                                <span style="color:white">{{ __('messages.corrective_maintenance') }}
                                                 </span>
                                             </div>
                                         </th>

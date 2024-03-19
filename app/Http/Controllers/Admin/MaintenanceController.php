@@ -129,7 +129,6 @@ class MaintenanceController extends Controller
         }
         $data->feedback = $request->description;
         $data->observation = $request->observation;
-        // dd($data);
 
         if ($data->save()) {
             $parameter = MaintenanceParameter::where('forklift_id', $data->forklift_id)->first();

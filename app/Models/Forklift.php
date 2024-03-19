@@ -123,15 +123,7 @@ class Forklift extends Model
             ->orderByRaw('ABS(TIMESTAMPDIFF(SECOND, maintenance_at, NOW()))')
             ->orderBy('maintenance_at');
     }
-    public function expired_corrective()
-    {
-        return $this->hasOne(Maintenance::class, 'forklift_id')
-            ->where('preventive', 2)
-            ->where('status', 0)
-            ->whereDate('maintenance_at', '<', date('Y-m-d', strtotime('+ ' . $this->duration . ' days')));
-        // ->orderByRaw('ABS(TIMESTAMPDIFF(SECOND, maintenance_at, NOW()))')
-        // ->orderBy('maintenance_at');
-    }
+   
 
     public function inspections()
     {
@@ -205,6 +197,14 @@ class Forklift extends Model
     public function expired_general()
     {
         return $this->general()->where('status', 0)->where('maintenance_at', '<', now()->format('Y-m-d H:i:s'));
+    }
+
+    public function expired_corrective()
+    {
+        return $this->hasOne(Maintenance::class, 'forklift_id')
+            ->where('preventive', 2)
+            ->where('status', 0)
+            ->whereDate('maintenance_at', '<', date('Y-m-d', strtotime('+ ' . $this->duration . ' days')));
     }
 
     public function pending_maintenance()

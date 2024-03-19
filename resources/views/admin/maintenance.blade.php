@@ -716,7 +716,7 @@
                     }
                     return 0
                 }
-               
+
             }, {
                 data: 'hours',
                 title: '{{ __("messages.parameter") }}',

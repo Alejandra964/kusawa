@@ -859,12 +859,17 @@ class ReportsController extends Controller
         $operator  = User::where('company_id', Auth::user()->company_id)->where('type', "Forklift Operator")->with('company')->paginate(10);
         $forklift = Forklift::where('company_id', Auth::user()->company_id)->where('id', '>', 0)->with('device')->get();
         $device_ids = [];
+        $operators_ids = [];
         $response = [];
         foreach ($forklift as $value) {
             if (isset($value->device)) {
                 // $device_ids .= "deviceId=" . $value->device->tc_device_id . "&";
                 array_push($device_ids, $value->device->tc_device_id);
             }
+        }
+
+        foreach ($operator as $value) {
+            array_push($operators_ids, $value->id);
         }
         // dd($device_ids);
         // $device_ids = substr($device_ids, 0, -1);
@@ -876,26 +881,25 @@ class ReportsController extends Controller
             $from = $current_date . 'T04:00:00Z';
             $to = $current_date . 'T23:59:59Z';
         }
+
+        $fromDate = new DateTime($request->from);
+        $toDate = new DateTime($request->to);
+    
+        // Calculate the difference in days
+        $difference = $fromDate->diff($toDate)->days + 1;
+
+        // dd($difference);
+        $inspections = ForkliftInspection::whereIn('operator_id', $operators_ids)
+            ->whereBetween('created_at', [$from, $to])
+            ->selectRaw('operator_id, count(*) as count')
+            ->groupBy('operator_id')
+            ->get();
+        // dd($inspections);
+
+
+
         $data =  $this->TcDeviceService->operatorAlarms($device_ids, $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
-        // dd($data);
-
-        // foreach ($response as $key => $value) {
-        //     foreach ($data as $val) {
-        //         if (isset($value->forklift->device) && $value->forklift->device->tc_device_id == $val['deviceId']) {
-        //             $response[$key]->braking  = $val['hardBreaking'];
-        //             $response[$key]->impacts  = $val['impacts'];
-        //             $response[$key]->accelerations  = $val['harshAcceleration'];
-        //             $response[$key]->speed  = $val['OverSpeed'];
-        //             // dd($response);
-        //         } else {
-        //             $response[$key]->braking  = 0;
-        //             $response[$key]->impacts  = 0;
-        //             $response[$key]->accelerations  = 0;
-        //             $response[$key]->speed  = 0;
-        //         }
-        //     }
-        // }
-
+     
         foreach ($operator as $key => $value) {
             $response[$key] = $value;
             $response[$key]->braking  = 0;
@@ -903,6 +907,15 @@ class ReportsController extends Controller
             $response[$key]->accelerations  = 0;
             $response[$key]->speed  = 0;
             $response[$key]->idle  = 0;
+
+
+            $response[$key]->daily_inspection = $difference;
+            foreach ($inspections as $ins) {
+                if($ins->operator_id == $value->id){
+                    $response[$key]->daily_inspection = $difference - $ins->count;
+                }
+            }
+                
             foreach ($data as $d) {
                 foreach ($d['hardBreaking'] as $val) {
                     $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
