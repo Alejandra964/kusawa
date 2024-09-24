@@ -14,6 +14,7 @@ use App\Models\CustomInspectionQuestions;
 use App\Models\Device;
 use App\Models\Forklift;
 use App\Models\InspectionQuestion;
+use App\Models\Shift;
 use App\Services\TcDeviceService;
 // use Illuminate\Support\Facades\Config;
 // use App\Models\User;
@@ -70,46 +71,7 @@ class InspectionController extends Controller
         } catch (\Throwable $e) {
             return $this->apiJsonResponse(400, "Something went wrong", '', $e->getMessage());
         }
-
-        // $this->adminLogin();
-        // $inspection = ForkliftInspection::where('created_at',">",now()->format('Y-m-d'))->where('operator_id',$request->user()->id)->first();
-        // if($inspection == null){
-        //     return $this->apiJsonResponse(200, "You can create an inspection for today", "", "");
-        // }
-
-        // $forklifts = Forklift::whereRaw("FIND_IN_SET(?, operator_id)", [$request->user()->id])->pluck('device_id');
-        // $devices = Device::whereIn('id',$forklifts)->pluck('tc_device_id');
-        // // dd($devices);
-        // $device_ids = '';
-        // foreach($devices as $key =>$value ){
-        //     $device_ids .= "deviceId=" . $value;
-        //     if($key < (count($devices) - 1)){
-        //         $device_ids .= "&";
-        //     }
-        // }
-        // $respone = $this->TcDeviceService->getEvents($device_ids);
-        // // dd($respone);
-        // // dd($request->user()->ibutton_key);
-        // $current_id = null;
-        // foreach($respone as $value){
-        //     $attr = ($value->attributes);
-        //     if(isset($attr->driverUniqueId)){
-        //         if($attr->driverUniqueId == $request->user()->ibutton_key){
-        //             $current_id = $value->deviceId;
-        //         }
-        //         // dd($value);
-        //     }
-        // }
-        // if($current_id != null){
-        //     $forklift_id = Device::where('tc_device_id',$current_id)->join('forklifts','forklifts.device_id','devices.id')->pluck('forklifts.id');
-        //     $inspection = ForkliftInspection::where('created_at',">",now()->format('Y-m-d'))->where('operator_id',$request->user()->id)->where('forklift_id',$forklift_id)->first();
-        //     if($inspection == null){
-        //         return $this->apiJsonResponse(200, "You can create an inspection for today", "", "");
-        //     }
-    
-        // }
-        // dd($forklift_id);
-        // $sessionId = session('cookie');
+ 
     }
 
     public function store(Request $request, Validate $validate)
@@ -117,63 +79,26 @@ class InspectionController extends Controller
         $validationErrors = $validate->validate($request, $this->rules->inspectionValidationRules(), $this->validationMessages->inspectionValidationMessages());
         if ($validationErrors) {
             return (new ErrorResource($validationErrors))->response()->setStatusCode(400);
-        }
-        // dd($request->all());
+        } 
         $forkliftInspection = new ForkliftInspection;
-        $forkliftInspection->operator_id = $request->user()->id;
-        $forklift = Forklift::whereRaw("FIND_IN_SET(?, operator_id)", [$request->user()->id])->first();
-        $forkliftInspection->forklift_id = $forklift->id;
+        $forkliftInspection->operator_id = $request->user()->id; 
+        $forkliftInspection->forklift_id = $request->forklift_id;
+        $forkliftInspection->shift = $request->shift;
+        $forkliftInspection->shift_hours = $request->shift_hours;
+        $forkliftInspection->forklift_type = $request->forklift_type;
         $forkliftInspection->submitted = 1;
         $forkliftInspection->custom = 1;
         $forkliftInspection->rotuine = 1;
         $forkliftInspection->save();
 
         foreach ($request->questions as $item) {
-            // $question = CustomInspectionQuestions::find($item['id']);
             $question =  new CustomInspectionQuestions();
             $question->inspection_id = $forkliftInspection->id;
             $question->question = $item['question'];
             $question->remark = $item['remark'];
             $question->condition = $item['condition'];
             $question->save();
-        }
-        // $inspection = ForkliftInspection::find($question->inspection_id);
-        // $inspection->submitted = 1;
-        // $inspection->save();
-        // if(isset($request->radiator_level) && isset($request->engine_oil)){
-        //     $forkliftInspection->radiator_level = $request->radiator_level;
-        //     $forkliftInspection->radiator_level_remark = $request->radiator_level_remark;
-        //     $forkliftInspection->engine_oil = $request->engine_oil;
-        //     $forkliftInspection->engine_oil_remark = $request->engine_oil_remark;
-        // }
-        // $forkliftInspection->hydraulic_oil = $request->hydraulic_oil;
-        // $forkliftInspection->hydraulic_oil_remark = $request->hydraulic_oil_remark;
-        // $forkliftInspection->brake_fluid = $request->brake_fluid;
-        // $forkliftInspection->brake_fluid_remark = $request->brake_fluid_remark;
-        // $forkliftInspection->battery_electrolyte = $request->battery_electrolyte;
-        // $forkliftInspection->battery_electrolyte_remark = $request->battery_electrolyte_remark;
-        // $forkliftInspection->fuel = $request->fuel;
-        // $forkliftInspection->fuel_remark = $request->fuel_remark;
-        // $forkliftInspection->Leaks = $request->Leaks;
-        // $forkliftInspection->Leaks_remark = $request->Leaks_remark;
-        // $forkliftInspection->mast_chains = $request->mast_chains;
-        // $forkliftInspection->mast_chains_remark = $request->mast_chains_remark;
-        // $forkliftInspection->hydraulic_drive = $request->hydraulic_drive;
-        // $forkliftInspection->hydraulic_drive_remark = $request->hydraulic_drive_remark;
-        // $forkliftInspection->hydraulic_hoses = $request->hydraulic_hoses;
-        // $forkliftInspection->hydraulic_hoses_remark = $request->hydraulic_hoses_remark;
-        // $forkliftInspection->mirrors = $request->mirrors;
-        // $forkliftInspection->mirrors_remark = $request->mirrors_remark;
-        // $forkliftInspection->pedals = $request->pedals;
-        // $forkliftInspection->pedals_remark = $request->pedals_remark;
-        // $forkliftInspection->tires = $request->tires;
-        // $forkliftInspection->tires_remark = $request->tires_remark;
-        // $forkliftInspection->forks = $request->forks;
-        // $forkliftInspection->forks_remark = $request->forks_remark;
-        // $forkliftInspection->retro_horn = $request->retro_horn;
-        // $forkliftInspection->retro_horn_remark = $request->retro_horn_remark;
-        // $forkliftInspection->flasher_beacon = $request->flasher_beacon;
-        // $forkliftInspection->flasher_beacon_remark = $request->flasher_beacon_remark;
+        } 
         return $this->apiJsonResponse(200, "Success", "", "");
     }
 
@@ -190,6 +115,26 @@ class InspectionController extends Controller
                 $responseArray[$key] = $inspection->question;
             }
             return $this->apiJsonResponse(200, "Success", $responseArray, "");
+        } catch (\Throwable $e) {
+            return $this->apiJsonResponse(400, "Something went wrong", '', $e->getMessage());
+        }
+    }
+    public function getAllForklifts(Request $request)
+    {
+        try {
+            $forklift = Forklift::where('warehouse_id',$request->user()->warehouse_id)->get();
+            return $this->apiJsonResponse(200, "Success", $forklift, "");
+        } catch (\Throwable $e) {
+            return $this->apiJsonResponse(400, "Something went wrong", '', $e->getMessage());
+        }
+    }
+
+
+    public function getAllShifts(Request $request)
+    {   
+        try {
+            $shifts = Shift::where('company_id',$request->user()->company_id)->get();
+            return $this->apiJsonResponse(200, "Success", $shifts, "");
         } catch (\Throwable $e) {
             return $this->apiJsonResponse(400, "Something went wrong", '', $e->getMessage());
         }

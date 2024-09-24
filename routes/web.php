@@ -14,6 +14,9 @@ use App\Http\Controllers\Admin\TrendsController as AdminTrendsController;
 use App\Http\Controllers\Admin\StatsController as AdminStatsController;
 use App\Http\Controllers\Admin\InspectionController as AdminInspectionController;
 use App\Http\Controllers\Admin\ShiftsController as AdminShiftsController;
+use App\Http\Controllers\Admin\LimitsController as AdminLimitsController;
+use App\Http\Controllers\Admin\ParameterController as AdminParameterController;
+use App\Http\Controllers\Admin\WeightController as AdminWeightController;
 
 
 use App\Http\Controllers\User\DashboardController as UserDashboardController;
@@ -26,6 +29,9 @@ use App\Http\Controllers\User\ReportsController as UserReportsController;
 use App\Http\Controllers\User\TrendsController as UserTrendsController;
 use App\Http\Controllers\User\StatsController as UserStatsController;
 use App\Http\Controllers\User\ShiftsController as UserShiftsController;
+use App\Http\Controllers\User\WeightController as UserWeightController;
+use App\Http\Controllers\User\ParameterController as UserParameterController;
+use App\Http\Controllers\User\LimitsController as UserLimitsController;
 use App\Models\User;
 
 /*
@@ -116,8 +122,7 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::get('/get/company/operators/{id}', [AdminCompaniesController::class, 'companyOperators']);
   Route::put('/forklift-status/{id}', [AdminForkliftsController::class, 'changeStatus']);
   Route::get('/forklifts/positions', [AdminForkliftsController::class, 'positions']);
-  Route::get('/device/position/{id}', [AdminForkliftsController::class, 'getPosiiton']);
-  // Route::get('/checklist/disable/{forklift}', [UserInspectionController::class, 'disableChecklist']);
+  Route::get('/device/position/{id}', [AdminForkliftsController::class, 'getPosiiton']); 
   Route::post('/update/forklift/status', [AdminForkliftsController::class, 'changeAvailability']);
   Route::get('/forklift/maintenances/{id}', [AdminForkliftsController::class, 'allMaintenance']);
 
@@ -125,6 +130,8 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   //Inspections
   Route::get('/inspections', [AdminInspectionController::class, 'index']);
   Route::get('/inspection/details/{id}', [AdminInspectionController::class, 'details']);
+  Route::get('/inspections/fuel', [AdminInspectionController::class, 'fuel']);
+  Route::get('inspections/electric', [AdminInspectionController::class, 'electric']);
   Route::get('custom/inspections', [AdminInspectionController::class, 'customInspections']);
   Route::post('/create/custom/inspection/questions', [AdminInspectionController::class, 'storeCustomQuestions']);
   Route::get('custom/inspection/details/{id}', [AdminInspectionController::class, 'customInspectionDetails']);
@@ -141,6 +148,7 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::post('/get/operator/checklists', [AdminReportsController::class, 'getChecklists']);
   Route::get('documents/forklifts', [AdminReportsController::class, 'forklift']);
   Route::get('documents/operator', [AdminReportsController::class, 'operator']);
+  Route::get('scoring/scoring', [AdminReportsController::class, 'scoring_scoring']);
   Route::get('scoring/operator', [AdminReportsController::class, 'operator_scoring']);
   Route::get('scoring/forklifts', [AdminReportsController::class, 'forklift_scoring']);
 
@@ -229,6 +237,19 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::get('/stats/documents/operator', [AdminStatsController::class, 'operator_documents']);
 
 
+   //Weights
+   Route::get('weights', [AdminWeightController::class, 'index']);
+   Route::post('update/weight', [AdminWeightController::class, 'update']);
+ 
+   //Parameters
+   Route::get('parameters', [AdminParameterController::class, 'index']);
+   Route::post('update/parameter', [AdminParameterController::class, 'update']);
+ 
+   //Limits
+   Route::get('limits', [AdminLimitsController::class, 'index']);
+   Route::post('update/limit', [AdminLimitsController::class, 'update']);
+
+   
   //Shifts
   Route::get('/shifts', [AdminShiftsController::class, 'index']);
   Route::post('create/shift', [AdminShiftsController::class, 'create']);
@@ -286,6 +307,8 @@ Route::group(['middleware' => ['userauth']], function () {
 
   Route::get('/inspections', [UserInspectionController::class, 'index']);
   Route::get('/inspection/details/{id}', [UserInspectionController::class, 'details']);
+  Route::get('/inspections/fuel', [UserInspectionController::class, 'fuel']);
+  Route::get('inspections/electric', [UserInspectionController::class, 'electric']);
   Route::get('custom/inspections', [UserInspectionController::class, 'customInspections']);
   Route::post('/create/custom/inspection/questions', [UserInspectionController::class, 'storeCustomQuestions']);
   Route::get('custom/inspection/details/{id}', [UserInspectionController::class, 'customInspectionDetails']);
@@ -303,6 +326,7 @@ Route::group(['middleware' => ['userauth']], function () {
   Route::post('/get/operator/checklists', [UserReportsController::class, 'getChecklists']);
   Route::get('documents/forklifts', [UserReportsController::class, 'forklift']);
   Route::get('documents/operator', [UserReportsController::class, 'operator']);
+  Route::get('scoring/scoring', [UserReportsController::class, 'scoring_scoring']);
   Route::get('scoring/operator', [UserReportsController::class, 'operator_scoring']);
   Route::get('scoring/forklifts', [UserReportsController::class, 'forklift_scoring']);
 
@@ -311,6 +335,18 @@ Route::group(['middleware' => ['userauth']], function () {
 
   Route::post('get/alarms', [UserReportsController::class, 'getAlarms']);
   Route::post('get/maintenance/alarms', [UserReportsController::class, 'maintenanceAlarms']);
+
+  //Weights
+  Route::get('weights', [UserWeightController::class, 'index']);
+  Route::post('update/weight', [UserWeightController::class, 'update']);
+
+  //Parameters
+  Route::get('parameters', [UserParameterController::class, 'index']);
+  Route::post('update/parameter', [UserParameterController::class, 'update']);
+
+  //Limits
+  Route::get('limits', [UserLimitsController::class, 'index']);
+  Route::post('update/limit', [UserLimitsController::class, 'update']);
 
   //Maintenance
   Route::get('/maintenance', [UserMaintenanceController::class, 'index']);

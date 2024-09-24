@@ -55,15 +55,15 @@
                             </div>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-white mx-2 bg-primary rounded-0" href="{{ url('/shifts') }}" role="button" aria-haspopup="true">
+                            <a class="nav-link text-white mx-2 bg-primary rounded-0" href="{{ url('/shifts') }}"
+                                role="button" aria-haspopup="true">
                                 {{ __('messages.shifts') }}
                             </a>
                             <span class="mx-2 text-muted"></span>
 
                         </li>
                         <li class="nav-item ">
-                            <a class="nav-link" href="{{ url('/warehouses') }}" role="button"
-                                aria-haspopup="true">
+                            <a class="nav-link" href="{{ url('/warehouses') }}" role="button" aria-haspopup="true">
                                 {!! __('messages.warehouse') !!}
                             </a>
                             <span class="mx-2 text-muted"></span>
@@ -76,8 +76,7 @@
                             <span class="mx-2 text-muted"></span>
                         </li>
                         <li class="nav-item ">
-                            <a class="nav-link" href="{{ url('/maintenance') }}" role="button"
-                                aria-haspopup="true">
+                            <a class="nav-link" href="{{ url('/maintenance') }}" role="button" aria-haspopup="true">
                                 {{ __('messages.maintenance') }}
                             </a>
                             <span class="mx-2 text-muted"></span>
@@ -90,15 +89,41 @@
                             </a>
                             <span class="mx-2 text-muted"></span>
                             <div class="dropdown-menu">
-                                <a class="dropdown-item " href="{{ url('/company/inspections') }}">
-                                    {{ __('messages.routine_inspections') }}</a>
-                                <a class="dropdown-item " href="{{ url('/custom/inspections') }}">
-                                    {{ __('messages.custom_inspections') }}</a>
-                                {{-- <a class="dropdown-item" href="{{ url('/operational/productivity') }}">{{__('messages.productivity')}}</a>
-                                <a class="dropdown-item "
-                                    href="{{ url('/operational/security') }}">{{ __('messages.security') }}</a> --}}
+                                <!-- Routine Inspections with Popover -->
+                                <a class="dropdown-item" href="#" id="routinePopover" data-toggle="popover"
+                                    data-html="true" 
+                                    data-content="
+                                       <a class='text-center text-dark my-2' href='{{ url('/inspections/fuel') }}'>Fuel</a><br>
+                                       <a class='text-center text-dark my-2' href='{{ url('/inspections/electric') }}'>Electric</a>
+                                   ">
+                                    {{ __('messages.routine_inspections') }}
+                                </a>
+                            <!-- Custom Inspections -->
+                                <a class="dropdown-item" href="{{ url('/custom/inspections') }}">
+                                    {{ __('messages.custom_inspections') }}
+                                </a>
                             </div>
                         </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link h-100 dropdown-toggle active "
+                                data-toggle="dropdown" href="#" role="button" aria-haspopup="true"
+                                aria-expanded="false">
+                                {{ __('messages.scoring') }}
+                            </a>
+                            <span class="mx-2 text-muted"></span>
+
+                              <div class="dropdown-menu">
+                                <a class="dropdown-item  " href="{{ url('weights') }}">
+                                    {{ __('messages.weights') }}</a>
+                                <a class="dropdown-item" href="{{ url('limits') }}">
+                                    {{ __('messages.limits') }}</a>
+                                <a class="dropdown-item" href="{{ url('parameters') }}">
+                                    {{ __('messages.parameters') }}</a>
+
+                               
+                            </div>
+                        </li>
+
                     </ul>
                     <!--end::Header Nav-->
                 </div>
@@ -196,7 +221,7 @@
                                     <div class="text-inverse-danger font-weight-bolder font-size-h5 mb-2 mt-5">
                                         {{ $data['totalShifts'] }}</div>
                                     <div class="font-weight-bold text-inverse-danger font-size-sm">
-                                       Total {{ __('messages.shifts') }}
+                                        Total {{ __('messages.shifts') }}
                                     </div>
                                 </div>
                             </a>
@@ -236,7 +261,7 @@
                     @csrf
                     <div class="card-body">
 
-                     
+
                         <div class="form-group">
                             <label>{{ __('messages.shift_name') }}:</label>
                             <input type="text" name="name" class="form-control " value="{{ old('name') }}"
@@ -278,7 +303,7 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="shiftEditModalLabel">{{ __("messages.edit_shift") }}</h5>
+                <h5 class="modal-title" id="shiftEditModalLabel">{{ __('messages.edit_shift') }}</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <i aria-hidden="true" class="ki ki-close"></i>
                 </button>
@@ -290,7 +315,7 @@
                     <div class="card-body">
 
                         <div class="form-group">
-                            <label>{{ __("messages.shift_name") }}:</label>
+                            <label>{{ __('messages.shift_name') }}:</label>
                             <input type="text" name="name" id="name"
                                 class="form-control form-control-solid" value="Loading..." required
                                 placeholder="Loading..." />
@@ -298,14 +323,14 @@
 
                         <div class="form-group row">
                             <div class="col-md-6 pr-1">
-                                <label for="hour1edit">{{ __("messages.start_time") }}</label>
+                                <label for="hour1edit">{{ __('messages.start_time') }}</label>
                                 <input type="time" class="form-control" onchange="calculateHoursEdit()"
                                     name="start" id="hour1edit">
 
 
                             </div>
                             <div class="col-md-6 pl-1">
-                                <label for="hour2edit">{{ __("messages.end_time") }}</label>
+                                <label for="hour2edit">{{ __('messages.end_time') }}</label>
                                 <input type="time" class="form-control" onchange="calculateHoursEdit()"
                                     name="end" id="hour2edit">
 
@@ -313,7 +338,7 @@
 
                         </div>
                         <div class="form-group">
-                            <label for="hours">{{ __("messages.work_hours") }}</label>
+                            <label for="hours">{{ __('messages.work_hours') }}</label>
                             <input type="text" readonly class="form-control form-control-solid" name="hours"
                                 id="hours" />
                         </div>
@@ -364,7 +389,7 @@
     "use strict";
 
     document.getElementById("result").value = (parseInt(document.getElementById("hour2").value) - parseInt(document
-            .getElementById("hour1").value) + 24) % 24;
+        .getElementById("hour1").value) + 24) % 24;
 
     function calculateHours() {
         const startTimeInput = document.getElementById("hour1");
@@ -391,7 +416,7 @@
         resultElement.value = ((hoursDifference + 24.0) % 24).toFixed(1)
     }
 
-   
+
 
     function calculateHoursEdit() {
         const startTimeInput = document.getElementById("hour1edit");
@@ -436,7 +461,7 @@
                 $("#hour1edit").val(data.start)
                 $("#hour2edit").val(data.end)
                 $("#hours").val(data.hours)
-             
+
             }
         });
 
@@ -479,16 +504,16 @@
                     }
                 }
 
-            },{
+            }, {
                 data: 'hours',
-                title: '{{ __("messages.hours") }}'
-            },{
+                title: '{{ __('messages.hours') }}'
+            }, {
                 data: 'start',
-                title: '{{ __("messages.start_hour") }}'
-            },{
+                title: '{{ __('messages.start_hour') }}'
+            }, {
                 data: 'end',
-                title: '{{ __("messages.end_hour") }}'
-            },{
+                title: '{{ __('messages.end_hour') }}'
+            }, {
                 data: "id",
                 title: '{{ __('messages.action') }}',
                 width: 150,
@@ -496,12 +521,12 @@
                     let html = ''
                     html += '<div class="row">'
                     html += '<a href="javascript:;" shift_id=' + data +
-                        ' class="edit-shift btn btn-sm btn-clean btn-icon mr-2" title="{{  __("messages.edit_details") }}">	                            <span class="svg-icon svg-icon-md">	                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">	                                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">	                                        <rect x="0" y="0" width="24" height="24"></rect>	                                        <path d="M8,17.9148182 L8,5.96685884 C8,5.56391781 8.16211443,5.17792052 8.44982609,4.89581508 L10.965708,2.42895648 C11.5426798,1.86322723 12.4640974,1.85620921 13.0496196,2.41308426 L15.5337377,4.77566479 C15.8314604,5.0588212 16,5.45170806 16,5.86258077 L16,17.9148182 C16,18.7432453 15.3284271,19.4148182 14.5,19.4148182 L9.5,19.4148182 C8.67157288,19.4148182 8,18.7432453 8,17.9148182 Z" fill="#000000" fill-rule="nonzero" transform="translate(12.000000, 10.707409) rotate(-135.000000) translate(-12.000000, -10.707409) "></path>	                                        <rect fill="#000000" opacity="0.3" x="5" y="20" width="15" height="2" rx="1"></rect>	                                    </g>	                                </svg>	                            </span>	                        </a>'
+                        ' class="edit-shift btn btn-sm btn-clean btn-icon mr-2" title="{{ __('messages.edit_details') }}">	                            <span class="svg-icon svg-icon-md">	                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">	                                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">	                                        <rect x="0" y="0" width="24" height="24"></rect>	                                        <path d="M8,17.9148182 L8,5.96685884 C8,5.56391781 8.16211443,5.17792052 8.44982609,4.89581508 L10.965708,2.42895648 C11.5426798,1.86322723 12.4640974,1.85620921 13.0496196,2.41308426 L15.5337377,4.77566479 C15.8314604,5.0588212 16,5.45170806 16,5.86258077 L16,17.9148182 C16,18.7432453 15.3284271,19.4148182 14.5,19.4148182 L9.5,19.4148182 C8.67157288,19.4148182 8,18.7432453 8,17.9148182 Z" fill="#000000" fill-rule="nonzero" transform="translate(12.000000, 10.707409) rotate(-135.000000) translate(-12.000000, -10.707409) "></path>	                                        <rect fill="#000000" opacity="0.3" x="5" y="20" width="15" height="2" rx="1"></rect>	                                    </g>	                                </svg>	                            </span>	                        </a>'
                     html += '&nbsp;<a href="javascript:;" shift_id=' + data +
-                        ' class="delete-shift btn btn-sm btn-clean btn-icon" title={{  __("messages.delete") }}>	                            <span class="svg-icon svg-icon-md">	                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">	                                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">	                                        <rect x="0" y="0" width="24" height="24"></rect>	                                        <path d="M6,8 L6,20.5 C6,21.3284271 6.67157288,22 7.5,22 L16.5,22 C17.3284271,22 18,21.3284271 18,20.5 L18,8 L6,8 Z" fill="#000000" fill-rule="nonzero"></path>	                                        <path d="M14,4.5 L14,4 C14,3.44771525 13.5522847,3 13,3 L11,3 C10.4477153,3 10,3.44771525 10,4 L10,4.5 L5.5,4.5 C5.22385763,4.5 5,4.72385763 5,5 L5,5.5 C5,5.77614237 5.22385763,6 5.5,6 L18.5,6 C18.7761424,6 19,5.77614237 19,5.5 L19,5 C19,4.72385763 18.7761424,4.5 18.5,4.5 L14,4.5 Z" fill="#000000" opacity="0.3"></path>	                                    </g>	                                </svg>	                            </span>	                        </a>'
-                  
-               
-                    
+                        ' class="delete-shift btn btn-sm btn-clean btn-icon" title={{ __('messages.delete') }}>	                            <span class="svg-icon svg-icon-md">	                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">	                                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">	                                        <rect x="0" y="0" width="24" height="24"></rect>	                                        <path d="M6,8 L6,20.5 C6,21.3284271 6.67157288,22 7.5,22 L16.5,22 C17.3284271,22 18,21.3284271 18,20.5 L18,8 L6,8 Z" fill="#000000" fill-rule="nonzero"></path>	                                        <path d="M14,4.5 L14,4 C14,3.44771525 13.5522847,3 13,3 L11,3 C10.4477153,3 10,3.44771525 10,4 L10,4.5 L5.5,4.5 C5.22385763,4.5 5,4.72385763 5,5 L5,5.5 C5,5.77614237 5.22385763,6 5.5,6 L18.5,6 C18.7761424,6 19,5.77614237 19,5.5 L19,5 C19,4.72385763 18.7761424,4.5 18.5,4.5 L14,4.5 Z" fill="#000000" opacity="0.3"></path>	                                    </g>	                                </svg>	                            </span>	                        </a>'
+
+
+
                     html += '</div>'
                     return html;
                 }
@@ -568,4 +593,5 @@
 
         });
     });
+
 </script>

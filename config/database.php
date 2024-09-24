@@ -95,7 +95,7 @@ return [
 
         'server_db' => [
             'driver' => 'mysql',
-            'host' => '38.242.154.202',
+            'host' => '37.60.255.10',
             'port' => '3306',
             'database' => 'traccar',
             'username' => 'umar',

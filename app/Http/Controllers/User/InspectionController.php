@@ -39,6 +39,30 @@ class InspectionController extends Controller
         // dd($questions);
         return view('user/inspections', compact('questions'));
     }
+    public function fuel(Request $request)
+    {
+        if ($request->ajax()) {
+            $forklift_ids = Forklift::where('company_id', Auth::user()->company_id)->pluck('id');
+            // dd($forklift_ids);
+            $users = ForkliftInspection::whereIn('forklift_id', $forklift_ids)->where('custom', 1)->where('forklift_type','fuel')->where('rotuine', 1)->with('forklift', 'operator', 'bad')->orderBy('created_at', 'desc')->get();
+            return DataTables::of($users)->make(true);
+        }
+        $questions = InspectionQuestion::where('company_id', Auth::user()->company_id)->get();
+        // dd($questions);
+        return view('user.fuel_inspections', compact('questions'));
+    }
+    public function electric(Request $request)
+    {
+        if ($request->ajax()) {
+            $forklift_ids = Forklift::where('company_id', Auth::user()->company_id)->pluck('id');
+            // dd($forklift_ids);
+            $users = ForkliftInspection::whereIn('forklift_id', $forklift_ids)->where('custom', 1)->where('forklift_type','electric')->where('rotuine', 1)->with('forklift', 'operator', 'bad')->orderBy('created_at', 'desc')->get();
+            return DataTables::of($users)->make(true);
+        }
+        $questions = InspectionQuestion::where('company_id', Auth::user()->company_id)->get();
+        // dd($questions);
+        return view('user.electric_inspections', compact('questions'));
+    }
 
     public function details($id)
     {

@@ -1,0 +1,391 @@
+@include('user.include.sidebar')
+@include('user.include.header')
+
+<style>
+    .multiselect-container.dropdown-menu {
+        height: 450px;
+        overflow-y: scroll;
+    }
+</style>
+<!--begin::Content-->
+<div class="content d-flex flex-column flex-column-fluid" id="kt_content">
+    <!--begin::Subheader-->
+    <div class="subheader py-2 py-lg-4 subheader-solid" id="kt_subheader">
+        <div class="container-fluid d-flex align-items-center justify-content-between flex-wrap flex-sm-nowrap">
+            <!--begin::Info-->
+            <div class="d-flex align-items-center flex-wrap mr-2">
+                <!--begin::Page Title-->
+                <h5 class="text-dark font-weight-bold mt-2 mb-2 mr-5"> {{ __('messages.limits') }}</h5>
+                <!--end::Page Title-->
+                <!--begin::Actions-->
+                <div class="subheader-separator subheader-separator-ver mt-2 mb-2 mr-4 bg-gray-200"></div>
+                {{-- <span class="text-muted font-weight-bold mr-4">#XRS-45670</span>
+                <a href="#" class="btn btn-light-warning font-weight-bolder btn-sm">Add New</a> --}}
+                <!--end::Actions-->
+            </div>
+            <!--end::Info-->
+        </div>
+    </div>
+    <!--end::Subheader-->
+    <div class="sec-header mb-5">
+        <!--begin::Container-->
+        <div class="container-fluid row d-flex align-items-stretch justify-content-between p-5">
+            <!--begin::Header Menu Wrapper-->
+            <div class="col-md-9" id="kt_header_menu_wrapper">
+                <!--begin::Header Menu-->
+                <div id="kt_header_menu" class="d-flex h-100 align-items-center">
+                    <!--begin::Header Nav-->
+                    <ul class="nav align-items-center">
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link h-100 dropdown-toggle  " data-toggle="dropdown" href="#"
+                                role="button" aria-haspopup="true" aria-expanded="false">
+                                {{ __('messages.users') }}
+                            </a>
+                            <span class="mx-2 text-muted"></span>
+
+                            <div class="dropdown-menu">
+                                <a class="dropdown-item " href="{{ url('/users') }}">
+                                    {{ __('messages.user_managment') }}</a>
+                                <a class="dropdown-item " href="{{ url('/operators') }}">
+                                    {{ __('messages.operator') }}</a>
+                                {{-- <a class="dropdown-item" href="{{ url('/operational/productivity') }}">{{__('messages.productivity')}}</a>
+                                <a class="dropdown-item "
+                                    href="{{ url('/operational/security') }}">{{ __('messages.security') }}</a> --}}
+                            </div>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link  mx-2 rounded-0" href="{{ url('/shifts') }}" role="button"
+                                aria-haspopup="true">
+                                {{ __('messages.shifts') }}
+                            </a>
+                            <span class="mx-2 text-muted"></span>
+
+                        </li>
+                        <li class="nav-item ">
+                            <a class="nav-link" href="{{ url('/warehouses') }}" role="button" aria-haspopup="true">
+                                {!! __('messages.warehouse') !!}
+                            </a>
+                            <span class="mx-2 text-muted"></span>
+
+                        </li>
+                        <li class="nav-item ">
+                            <a class="nav-link" href="{{ url('/forklifts') }}" role="button" aria-haspopup="true">
+                                {{ __('messages.forklifts') }}
+                            </a>
+                            <span class="mx-2 text-muted"></span>
+                        </li>
+                        <li class="nav-item ">
+                            <a class="nav-link" href="{{ url('/maintenance') }}" role="button" aria-haspopup="true">
+                                {{ __('messages.maintenance') }}
+                            </a>
+                            <span class="mx-2 text-muted"></span>
+
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#"
+                                role="button" aria-haspopup="true" aria-expanded="false">
+                                {{ __('messages.inspections') }}
+                            </a>
+                            <span class="mx-2 text-muted"></span>
+                            <div class="dropdown-menu">
+                                <!-- Routine Inspections with Popover -->
+                                <a class="dropdown-item" href="#" id="routinePopover" data-toggle="popover"
+                                    data-html="true"
+                                    data-content="
+                                       <a class='text-center text-dark my-2' href='{{ url('/inspections/fuel') }}'>Fuel</a><br>
+                                       <a class='text-center text-dark my-2' href='{{ url('/inspections/electric') }}'>Electric</a>
+                                   ">
+                                    {{ __('messages.routine_inspections') }}
+                                </a>
+                                <!-- Custom Inspections -->
+                                <a class="dropdown-item" href="{{ url('/custom/inspections') }}">
+                                    {{ __('messages.custom_inspections') }}
+                                </a>
+                            </div>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link h-100 dropdown-toggle active bg-primary text-white"
+                                data-toggle="dropdown" href="#" role="button" aria-haspopup="true"
+                                aria-expanded="false">
+                                {{ __('messages.scoring') }}
+                            </a>
+                            <span class="mx-2 text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="16"
+                                    height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M5 12h13M12 5l7 7-7 7" />
+                                </svg>{{ __('messages.limits') }}</span>
+
+
+                            <div class="dropdown-menu">
+                                <a class="dropdown-item " href="{{ url('weights') }}">
+                                    {{ __('messages.weights') }}</a>
+                                <a class="dropdown-item active" href="{{ url('limits') }}">
+                                    {{ __('messages.limits') }}</a>
+                                <a class="dropdown-item" href="{{ url('parameters') }}">
+                                    {{ __('messages.parameters') }}</a>
+
+                               
+                            </div>
+                        </li>
+
+                    </ul>
+                    <!--end::Header Nav-->
+                </div>
+                <!--end::Header Menu-->
+            </div>
+            <!--end::Header Menu Wrapper-->
+            <!--begin::Topbar-->
+
+            <!--end::Topbar-->
+        </div>
+        <!--end::Container-->
+    </div>
+    <!--begin::Entry-->
+    <div class="d-flex flex-column-fluid">
+        <!--begin::Container-->
+        <div class="container">
+            <!--begin::Dashboard-->
+            <div class="card card-custom">
+                <!--begin::Header-->
+                @if (session('success'))
+                    <div class="alert alert-success m-2">
+                        {{ session('success') }}
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                @endif
+                @if (session('error'))
+                    <div class="alert alert-danger m-2">
+                        {{ session('error') }}
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                @endif
+                <div class="card-header flex-wrap border-0 pt-6 pb-0">
+                    <div class="card-title">
+                        <h3 class="card-label">{{ __('messages.limits') }}</h3>
+                        {{-- <span class="d-block text-muted pt-2 font-size-sm">User management made easy</span></h3> --}}
+                    </div>
+                    <div class="card-toolbar">
+                        <!--begin::Button-->
+
+                        <button data-toggle="modal" data-target="#editModal"
+                            class="btn btn-primary font-weight-bolder">
+                            <span class="svg-icon svg-icon-md">
+                                <!--begin::Svg Icon | path:assets/media/svg/icons/Design/Flatten.svg-->
+                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                                    width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
+                                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                        <rect x="0" y="0" width="24" height="24"></rect>
+                                        <circle fill="#000000" cx="9" cy="15" r="6">
+                                        </circle>
+                                        <path
+                                            d="M8.8012943,7.00241953 C9.83837775,5.20768121 11.7781543,4 14,4 C17.3137085,4 20,6.6862915 20,10 C20,12.2218457 18.7923188,14.1616223 16.9975805,15.1987057 C16.9991904,15.1326658 17,15.0664274 17,15 C17,10.581722 13.418278,7 9,7 C8.93357256,7 8.86733422,7.00080962 8.8012943,7.00241953 Z"
+                                            fill="#000000" opacity="0.3"></path>
+                                    </g>
+                                </svg>
+                                <!--end::Svg Icon-->
+                            </span>{{ __('messages.edit') }}
+                        </button>
+
+                        <!--end::Button-->
+                    </div>
+                </div>
+                <!--end::Header-->
+                <!--begin::Body-->
+                <div class="card-body " style="overflow: auto;">
+                    <!--begin: Datatable-->
+
+                    <table class="table table-separate table-head-custom table-checkable" id="shifts_datatable">
+
+                    </table>
+                    <!--end: Datatable-->
+                </div>
+                <!--end::Body-->
+            </div>
+
+            <!--end::Dashboard-->
+        </div>
+        <!--end::Container-->
+    </div>
+    <!--end::Entry-->
+</div>
+
+<!-- Modal-->
+<div class="modal fade" id="editModal" tabindex="-1" role="dialog" aria-labelledby="editModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editModalLabel">Update Limits</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <i aria-hidden="true" class="ki ki-close"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form class="form" action="{{ url('/update/limit') }}" method="POST"
+                    enctype="multipart/form-data" id="shiftForm">
+                    @csrf
+                    <div class="card-body row">
+
+                        <div class="form-group col-md-6">
+                            <label>{{ __('messages.impacts') }} / Hr:</label>
+                            <input type="number" name="impacts" class="form-control "
+                                value="{{ $data['impacts'] }}" required />
+                        </div>
+                        
+                        <div class="form-group col-md-6">
+                            <label>{{ __('messages.speeding') }} / Hr:</label>
+                            <input type="number" name="speeding" class="form-control "
+                                value="{{ $data['speeding'] }}" required />
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label>{{ __('messages.idling') }} / Hr:</label>
+                            <input type="number" name="idling" class="form-control "
+                                value="{{ $data['idling'] }}" required />
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label>{{ __('messages.hardBraking') }} / Hr:</label>
+                            <input type="number" name="hardBraking" class="form-control "
+                                value="{{ $data['hardBraking'] }}" required />
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label>{{ __('messages.hardCornering') }} / Hr:</label>
+                            <input type="number" name="hardCornering" class="form-control "
+                                value="{{ $data['hardCornering'] }}" required />
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label>{{ __('messages.excessiveAcceleration') }} / Hr:</label>
+                            <input type="number" name="excessiveAcceleration" class="form-control "
+                                value="{{ $data['excessiveAcceleration'] }}" required />
+                        </div>
+                        
+
+                    </div>
+                    <div class="card-footer">
+                        <button type="submit" id="submit_button"
+                            class="btn btn-primary mr-2">{{ __('messages.submit') }}</button>
+                        <button type="reset" class="btn btn-secondary"
+                            data-dismiss="modal">{{ __('messages.cancel') }}</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@include('user.include.footer')
+
+<script src="{{ asset('/assets/plugins/custom/datatables/datatables.bundle.js?v=7.0.5') }}"></script>
+
+<script>
+    "use strict";
+
+
+
+    $("#users_main_menu").addClass("menu-item-active");
+  
+
+    var types = {
+        impacts: "{{ __('messages.impacts') }}",
+         speeding: "{{ __('messages.speeding') }}",
+        idling: "{{ __('messages.idling') }}",
+        hardBraking: "{{ __('messages.hardBraking') }}",
+        hardCornering: "{{ __('messages.hardCornering') }}",
+        excessiveAcceleration: "{{ __('messages.excessiveAcceleration') }}",
+     }
+
+    $(document).ready(function() {
+        var table = $('#shifts_datatable').DataTable({
+            paging: true,
+            // pageLength : parseInt(vv),
+            responsive: false,
+            processing: false,
+            serverSide: false,
+
+            ajax: {
+                url: "{{ url('/limits') }}"
+            },
+
+            columns: [{
+                "data": "id",
+                "title": "#",
+                render: function(data, type, row, meta) {
+                    return meta.row + meta.settings._iDisplayStart + 1;
+                }
+            }, {
+                data: 'name',
+                title: '{{ __('messages.name') }}',
+                render: function(data) {
+                    return types[data];
+                }
+            }, {
+                data: 'value',
+                title: '{{ __('messages.limit') }}'
+            }, ],
+
+            "autoWidth": true,
+
+            "lengthMenu": [
+                [10, 25, 50, -1],
+                [10, 25, 50, "All"]
+            ],
+            language: {
+                "sInfo": "@lang('messages.showing_entries', ['from' => '_START_', 'to' => '_END_', 'total' => '_TOTAL_'])"
+            },
+            dom: 'Bfrtip',
+            buttons: [
+                // {
+                //     extend: 'pdfHtml5',
+                //     text: '{{ __('messages.export') }}',
+                //     title: $('h3').text(),
+                //     orientation: 'landscape',
+                //     pageSize: 'LEGAL',
+                //     exportOptions: {
+                //         columns: ':visible:not(:nth-child(2)):not(:last-child):not(:first-child)'
+
+                //     },
+                //     customize: function(doc) {
+                //         doc.content[1].table.widths = Array(doc.content[1].table.body[0]
+                //             .length + 1).join('*').split('');
+                //         doc.defaultStyle.alignment = 'center';
+                //         doc.styles.tableHeader.alignment = 'center';
+
+                //     },
+
+                // },
+                {
+                    extend: 'print',
+                    text: '{{ __('messages.print_pdf') }}',
+                    title: $('h3').text(),
+                    // pageSize: 'LEGAL',
+                    exportOptions: {
+                        columns: ':visible:not(:nth-child(2)):visible:not(:nth-child(13)):visible:not(:nth-child(14)):visible:not(:nth-child(15)):not(:last-child):not(:first-child)',
+                    },
+                }, {
+                    extend: 'excel',
+                    text: '{{ __('messages.Excel') }}',
+                    title: $('h3').text(),
+                    exportOptions: {
+                        columns: ':visible:not(:nth-child(2)):visible:not(:nth-child(13)):visible:not(:nth-child(14)):visible:not(:nth-child(15)):not(:last-child):not(:first-child)',
+
+                    }
+                },
+                {
+                    extend: 'copy',
+                    text: '{{ __('messages.Copy') }}',
+                    title: $('h3').text(),
+                    exportOptions: {
+                        columns: ':visible:not(:nth-child(2)):visible:not(:nth-child(13)):visible:not(:nth-child(14)):visible:not(:nth-child(15)):not(:last-child):not(:first-child)',
+
+                    }
+                }
+
+            ],
+
+        });
+    });
+</script>

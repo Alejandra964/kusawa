@@ -134,6 +134,7 @@
         window.languageChange = function(e) {
             window.location.href = url + "?lang=" + e.value;
         }
+        
     </script>
 
 </head>

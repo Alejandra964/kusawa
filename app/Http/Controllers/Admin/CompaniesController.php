@@ -120,9 +120,9 @@ class CompaniesController extends Controller
 
         $forkliftDevices = Device::whereDoesntHave('forklift')->get();
         $forkliftDrivers = User::where('type', 'Forklift Operator')->where('company_id', $id)
-            ->whereDoesntHave('forklift', function ($query) {
-                $query->whereNotNull('operator_id');
-            })
+            // ->whereDoesntHave('forklift', function ($query) {
+            //     $query->whereNotNull('operator_id');
+            // })
             ->get();
         return view('admin/company_overview', compact('forkliftDevices', 'forkliftDrivers', 'company', 'wareHouses', 'forklifts', 'totalAdmins', 'totalOperators', 'totalManagers', 'totalUsers', 'totalWarehouses', 'totalForklifts', 'types'));
     }

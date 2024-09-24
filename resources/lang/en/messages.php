@@ -102,6 +102,7 @@ return [
     'add_new_warehouse' => 'Add Warehouse',
     'add_device' => 'Add device',
     'device_name' => 'Device Name',
+    'edit' => 'Edit',
     'edit_device' => 'Edit Device',
     'update' => 'Update',
     'del_User' => 'Delete User',
@@ -168,12 +169,32 @@ return [
     'operational' => ' Operational',
     'documents' => ' Documents',
     'scoring' => ' Scoring',
+    'performance' => 'Performance',
     'control' => 'Control',
     'maintainance' => 'Maintenance',
     'add_maintenance' => 'Add Maintenance',
     'security' => 'Security',
     'location' => 'Location',
     'last_location' => 'Last Location',
+
+
+    "weights" => 'Weights',
+    "weight" => 'Weight',
+    "limits" => 'Limits',
+    "limit" => 'Limit',
+    "parameters" => 'Parameters',
+
+    'parameter_model_operator' => 'Parameter Model Operator',
+    'parameter_safe_operator' => 'Parameter Safe Operator',
+    'parameter_risky_operator' => 'Parameter Risky Operator',
+
+    'model_operator' => 'Model Operator',
+    'safe_operator' => 'Safe Operator',
+    'risky_operator' => 'Risky Operator',
+
+    'error_model_less_than_safe' => "The model operator value should be higher than the safe operator",
+
+    'lower_limit' => 'Lower Limit',
 
     'brand' => 'Brand',
     'model' => 'Model',
@@ -253,6 +274,7 @@ return [
     //user->reports
     'productivity' => 'Productivity',
     'odometer' => 'Odometer',
+    'hourometer' => 'Hourometer',
     'odometer_general_forklift' => 'Hourometer Forklift with current General Maintenance',
     'hr_prev_main' => 'Hrs to next Preventive Maint.',
     'hr_gen_main' => 'Hrs to next General Maint.',
@@ -426,6 +448,7 @@ return [
     'half' => 'Half',
     'deficient' => 'Deficient',
     'or' => 'or',
+    'till' => 'to',
 
     'no_data_found'  => 'No Data Found!',
     'data_found'  => 'Data Found!',
@@ -486,6 +509,7 @@ return [
     'idling_operators'  => 'Idling in Operators',
 
     "shifts" => 'Shifts',
+    "shift" => 'Shift',
     "edit_shift" => 'Edit Shift',
     "add_shift" => 'Add new shift',
     "delete_shift" => 'Delete Shift',
@@ -536,7 +560,7 @@ return [
     "update_status" => "Update Status",
     "complete" => "Complete",
     "completed" => "Completed",
-    "pending" =>"Pending",
+    "pending" => "Pending",
     "expire" => "Expire",
 
     "January" => "Jan",

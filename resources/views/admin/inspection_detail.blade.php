@@ -76,6 +76,12 @@
                             <span class="mx-2 text-muted"></span>
                         </li>
                         <li class="nav-item ">
+                            <a class="nav-link" href="{{ url('admin/devices') }}" role="button" aria-haspopup="true">
+                                {{ __('messages.devices') }}
+                            </a>
+                            <span class="mx-2 text-muted"></span>
+                        </li>
+                        <li class="nav-item ">
                             <a class="nav-link" href="{{ url('admin/maintenance') }}" role="button"
                                 aria-haspopup="true">
                                 {{ __('messages.maintenance') }}
@@ -108,6 +114,56 @@
                                 {{-- <a class="dropdown-item" href="{{ url('admin/operational/productivity') }}">{{__('messages.productivity')}}</a>
                                 <a class="dropdown-item "
                                     href="{{ url('admin/operational/security') }}">{{ __('messages.security') }}</a> --}}
+                            </div>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link h-100 dropdown-toggle bg-primary text-light" data-toggle="dropdown"
+                                href="#" role="button" aria-haspopup="true" aria-expanded="false">
+                                {{ __('messages.inspections') }}
+                            </a>
+                            <span class="mx-2 text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="16"
+                                    height="16" viewBox="0 0 24 24" fill="none" stroke="#000000"
+                                    stroke-width="0" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M5 12h13M12 5l7 7-7 7" />
+                                </svg>{{ __('messages.routine_inspections') }}</span>
+                            <span class="mx-2 text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="16"
+                                    height="16" viewBox="0 0 24 24" fill="none" stroke="#000000"
+                                    stroke-width="0" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M5 12h13M12 5l7 7-7 7" />
+                                </svg>{{ __('messages.view') }}</span>
+                            <div class="dropdown-menu">
+                                <!-- Routine Inspections with Popover -->
+                                <a class="dropdown-item" href="#" id="routinePopover" data-toggle="popover"
+                                    data-html="true"
+                                    data-content="
+                                       <a class='text-center text-dark my-2' href='{{ url('admin/inspections/fuel') }}'>Fuel</a><br>
+                                       <a class='text-center text-dark my-2' href='{{ url('admin/inspections/electric') }}'>Electric</a>
+                                   ">
+                                    {{ __('messages.routine_inspections') }}
+                                </a>
+                                <!-- Custom Inspections -->
+                                <a class="dropdown-item active" href="{{ url('admin/custom/inspections') }}">
+                                    {{ __('messages.custom_inspections') }}
+                                </a>
+                            </div>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link h-100 dropdown-toggle active " data-toggle="dropdown" href="#"
+                                role="button" aria-haspopup="true" aria-expanded="false">
+                                {{ __('messages.scoring') }}
+                            </a>
+                            <span class="mx-2 text-muted"></span>
+
+
+                            <div class="dropdown-menu">
+                                <a class="dropdown-item  " href="{{ url('admin/weights') }}">
+                                    {{ __('messages.weights') }}</a>
+                                <a class="dropdown-item" href="{{ url('admin/limits') }}">
+                                    {{ __('messages.limits') }}</a>
+                                <a class="dropdown-item" href="{{ url('admin/parameters') }}">
+                                    {{ __('messages.parameters') }}</a>
+
+
                             </div>
                         </li>
                     </ul>
@@ -302,16 +358,19 @@
                 }, {
                     extend: 'print',
                     text: '{{ __('messages.print_pdf') }}',
-                    title: $('h3').text() + " - {{ __('messages.operator') }}: " + $("#operator").html() + "- {{ __('messages.forklifts') }}: " + $("#forklift").html(),
+                    title: $('h3').text() + " - {{ __('messages.operator') }}: " + $("#operator")
+                        .html() + "- {{ __('messages.forklifts') }}: " + $("#forklift").html(),
                 }, {
                     extend: 'excel',
                     text: '{{ __('messages.Excel') }}',
-                    title: $('h3').text() + " - {{ __('messages.operator') }}: " + $("#operator").html() + "- {{ __('messages.forklifts') }}: " + $("#forklift").html(),
+                    title: $('h3').text() + " - {{ __('messages.operator') }}: " + $("#operator")
+                        .html() + "- {{ __('messages.forklifts') }}: " + $("#forklift").html(),
                 },
                 {
                     extend: 'copy',
                     text: '{{ __('messages.Copy') }}',
-                    title: $('h3').text() + " - {{ __('messages.operator') }}: " + $("#operator").html() + "- {{ __('messages.forklifts') }}: " + $("#forklift").html(),
+                    title: $('h3').text() + " - {{ __('messages.operator') }}: " + $("#operator")
+                        .html() + "- {{ __('messages.forklifts') }}: " + $("#forklift").html(),
                 }
 
             ],

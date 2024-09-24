@@ -2,7 +2,7 @@
 
 return [
     'Constants' => [
-        'host' 	 => "http://38.242.154.202:8082",
+        'host' 	 => "http://37.60.255.10:8082",
         'adminEmail' 		 =>  "admin",
 		'adminPassword'=> "admin",
 		'jsonA'  => 'Accept: application/json',
@@ -10,4 +10,3 @@ return [
 		'urlEncoded'  	 => 'Content-Type: application/x-www-form-urlencoded'
     ]
 ];
-// 154.38.165.94     admin1982    admin

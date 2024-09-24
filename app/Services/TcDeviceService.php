@@ -544,6 +544,7 @@ class TcDeviceService
                 $data[$i]['deviceId']  = $event->deviceid;
                 array_push($device_array, $event->deviceid);
                 $data[$i]['hardBreaking'] = [];
+                $data[$i]['hardCornering'] = [];
                 $data[$i]['harshAcceleration'] = [];
                 $data[$i]['transmission'] = [];
                 $data[$i]['oil'] = [];
@@ -577,10 +578,14 @@ class TcDeviceService
             if ($event->type == 'alarm' && json_decode($event->attributes)->alarm == "Idle") {
                 $data[$i]['idle'][] = $event;
             }
+            if ($event->type == 'alarm' && json_decode($event->attributes)->alarm == "Hard Cornering") {
+                $data[$i]['hardCornering'][] = $event;
+            }
             if ($key > 0 && !in_array($event->deviceid, $device_array)) {
                 $i++;
                 $data[$i]['deviceId']  = $event->deviceid;
                 $data[$i]['hardBreaking'] = [];
+                $data[$i]['hardCornering'] = [];
                 $data[$i]['harshAcceleration'] = [];
                 $data[$i]['transmission'] = [];
                 $data[$i]['oil'] = [];
