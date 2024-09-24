@@ -92,7 +92,7 @@
                     <li class="nav-item dropdown">
                         <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#" role="button"
                             aria-haspopup="true" aria-expanded="false">
-                            {{ __('messages.scoring') }}
+                            {{ __('messages.performance') }}
                         </a>
                         <div class="dropdown-menu">
                             <a class="dropdown-item"
@@ -100,6 +100,12 @@
                             <a class="dropdown-item"
                                 href="{{ url('scoring/operator') }}">{{ __('messages.operator') }}</a>
                         </div>
+                    </li>
+                    <li class="nav-item ">
+                        <a class="nav-link h-100 " href="{{ url('scoring/scoring') }}" role="button"
+                            aria-haspopup="true" aria-expanded="false">
+                            {{ __('messages.scoring') }}
+                        </a>
                     </li>
                 </ul>
                 <!--end::Header Nav-->

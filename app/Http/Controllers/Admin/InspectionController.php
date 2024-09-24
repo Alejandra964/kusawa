@@ -35,6 +35,27 @@ class InspectionController extends Controller
         return view('admin/inspections');
     }
 
+    public function fuel(Request $request)
+    {
+        if ($request->ajax()) {
+            $forklift_ids = Forklift::where('id','>',0)->pluck('id');
+            // dd($forklift_ids);
+            $users = ForkliftInspection::whereIn('forklift_id', $forklift_ids)->where('custom', 1)->where('forklift_type','fuel')->where('rotuine', 1)->with('forklift', 'operator', 'bad')->orderBy('created_at', 'desc')->get();
+            return DataTables::of($users)->make(true);
+        }
+        return view('admin.fuel_inspections');
+    }
+    public function electric(Request $request)
+    {
+        if ($request->ajax()) {
+            $forklift_ids = Forklift::where('id','>',0)->pluck('id');
+            // dd($forklift_ids);
+            $users = ForkliftInspection::whereIn('forklift_id', $forklift_ids)->where('custom', 1)->where('forklift_type','electric')->where('rotuine', 1)->with('forklift', 'operator', 'bad')->orderBy('created_at', 'desc')->get();
+            return DataTables::of($users)->make(true);
+        }
+        return view('admin.electric_inspections');
+    }
+
     public function details($id)
     {
         $detail = ForkliftInspection::where('id', $id)->with('forklift', 'operator')->first();

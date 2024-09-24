@@ -14,9 +14,9 @@ class LoginController extends Controller
     use curl;
 
     public function index(){
-        if(!Auth::check())
+        // if(!Auth::check())
             return view('login');
-        return redirect('admin/dashboard');
+        // return redirect('admin/dashboard');
     }
 
     public function login(Request $request){
@@ -29,6 +29,7 @@ class LoginController extends Controller
             return response()->json(['result' => "invalid"]);
         }else if (Auth::attempt(['email' => $request->username, 'password' => $request->password])) {
              $this->adminLogin();
+            //  dd($user->type);
              if(strtolower($user->type)=='superadmin'){
                 return response()->json(['result' => "superadmin"]);
              }else if(strtolower($user->type)=='admin'){
@@ -48,7 +49,7 @@ class LoginController extends Controller
         $data = 'email=' . $adminEmail . '&password=' . $adminPassword;
         $response = static::curl('/api/session', 'POST', '', $data, array(Config::get('constants.Constants.urlEncoded')));
         $res = json_decode($response->response);
-        // dd(!isset($res->id));
+        // dd($res);
         if(!isset($res->id))
             return redirect()->back()->with('error','Internet Connection error login.');
         session(['tc_id' => $res->id]);

@@ -1049,7 +1049,8 @@
 
 
     idle_operators()
-    function idle_operators() {
+    function 
+    () {
 
         $.ajax({
             url: "{{ url('admin/stats/working/hours') }}"  + "/" + $("#from").val() + "/" + $("#to").val(), 

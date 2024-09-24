@@ -249,6 +249,7 @@ return [
     // 'working'=>'Trabajando',
     'productivity' => 'Productividad',
     'odometer' => 'Horómetro',
+    'hourometer' => 'Horómetro',
     'odometer_general_forklift' => 'Horómetro Montacargas con Mantenimiento General Vigente',
     'hr_prev_main' => 'Horas Restantes Mant. Preventivo',
     'hr_gen_main' => 'Horas Restantes Mant. General',
@@ -426,6 +427,7 @@ return [
     'half' => 'Medio',
     'deficient' => 'Deficiente',
     'or' => 'ó',
+    'till' => 'a',
 
     'data_found'  => 'Datos encontrados!',
     'no_data_found'  => 'Datos no encontrados!',
@@ -485,6 +487,29 @@ return [
     'idling_operators'  => 'Ralenti en Operadores',
 
     "shifts" => 'Turnos',
+    "shift" => 'Turno',
+
+    "weights" => 'Pesos',
+    "weight" => 'Peso',
+    "limits" => 'Límites',
+    "limit" => 'Límite',
+    "parameters" => 'Parámetros',
+
+    'parameter_model_operator' => 'Parámetro Operador Modelo',
+    'parameter_safe_operator' => 'Parámetro Operador Seguro',
+    'parameter_risky_operator' => 'Parámetro Operador Riesgoso',
+
+    'model_operator' => 'Operador Modelo',
+    'safe_operator' => 'Operador Seguro',
+    'risky_operator' => 'Operador Riesgoso',
+
+    'lower_limit' => 'Límite inferior',
+
+    'error_model_less_than_safe' => "El valor del operador del modelo debe ser mayor que el del operador seguro.",
+
+
+    'performance' => 'Desempeño',
+    "edit" => 'Editar',
     "edit_shift" => 'Editar turno',
     "add_shift" => 'Registrar turno',
     "delete_shift" => 'Eliminar turno',

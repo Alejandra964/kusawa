@@ -52,6 +52,33 @@
 		<!--begin::Page Scripts(used by this page)-->
 		<script src="{{ asset('/assets/js/pages/widgets.js?v=7.0.5') }}"></script>
 		<!--end::Page Scripts-->
+		<script>
+			$(document).ready(function() {
+				// Initialize popover
+				$('#routinePopover').popover({
+					trigger: 'manual',
+					html: true,
+					placement: 'right',
+				}).on('mouseenter', function() {
+					let _this = this;
+					$(this).popover('show');
+		
+					// Check if user hovers over the popover itself
+					$('.popover').on('mouseenter', function() {
+						$(this).on('mouseleave', function() {
+							$(_this).popover('hide');
+						});
+					});
+				}).on('mouseleave', function() {
+					let _this = this;
+					setTimeout(function() {
+						if (!$('.popover:hover').length) {
+							$(_this).popover('show');
+						}
+					}, 300);
+				});
+			});
+		</script>
 	</body>
 	<!--end::Body-->
 </html>

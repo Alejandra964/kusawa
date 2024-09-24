@@ -23,6 +23,10 @@ class ValidationRules
     public function inspectionValidationRules(): array
     {
         return [
+            'forklift_type' => 'required|in:electric,fuel',
+            'shift' => 'required',
+            'shift_hours' => 'required',
+            'forklift_id' => 'required|exists:forklifts,id',
             'questions' => 'required|array'
         ];
     }

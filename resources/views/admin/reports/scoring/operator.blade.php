@@ -79,7 +79,7 @@
                     <li class="nav-item dropdown active">
                         <a class="nav-link h-100 dropdown-toggle bg-primary text-white" data-toggle="dropdown"
                             href="#" role="button" aria-haspopup="true" aria-expanded="false">
-                            {{ __('messages.scoring') }}
+                            {{ __('messages.performance') }}
                         </a>
                         <span class=" position-absolute text-muted my-1" style="top:90%; left:15%"><svg
                                 xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
@@ -94,6 +94,12 @@
                             <a class="dropdown-item active"
                                 href="{{ url('admin/scoring/operator') }}">{{ __('messages.operator') }}</a>
                         </div>
+                    </li>
+                    <li class="nav-item ">
+                        <a class="nav-link h-100 " href="{{ url('admin/scoring/scoring') }}" role="button"
+                            aria-haspopup="true" aria-expanded="false">
+                            {{ __('messages.scoring') }}
+                        </a>
                     </li>
                 </ul>
                 <!--end::Header Nav-->

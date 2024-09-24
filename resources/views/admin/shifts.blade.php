@@ -104,13 +104,37 @@
                             </a>
                             <span class="mx-2 text-muted"></span>
                             <div class="dropdown-menu">
-                                <a class="dropdown-item " href="{{ url('/admin/inspections') }}">
-                                    {{ __('messages.routine_inspections') }}</a>
-                                <a class="dropdown-item " href="{{ url('admin/custom/inspections') }}">
-                                    {{ __('messages.custom_inspections') }}</a>
-                                {{-- <a class="dropdown-item" href="{{ url('admin/operational/productivity') }}">{{__('messages.productivity')}}</a>
-                                <a class="dropdown-item "
-                                    href="{{ url('admin/operational/security') }}">{{ __('messages.security') }}</a> --}}
+                                <!-- Routine Inspections with Popover -->
+                                <a class="dropdown-item" href="#" id="routinePopover" data-toggle="popover"
+                                    data-html="true" 
+                                    data-content="
+                                       <a class='text-center text-dark my-2' href='{{ url('admin/inspections/fuel') }}'>Fuel</a><br>
+                                       <a class='text-center text-dark my-2' href='{{ url('admin/inspections/electric') }}'>Electric</a>
+                                   ">
+                                    {{ __('messages.routine_inspections') }}
+                                </a>
+                            <!-- Custom Inspections -->
+                                <a class="dropdown-item" href="{{ url('admin/custom/inspections') }}">
+                                    {{ __('messages.custom_inspections') }}
+                                </a>
+                            </div>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link h-100 dropdown-toggle active " data-toggle="dropdown" href="#"
+                                role="button" aria-haspopup="true" aria-expanded="false">
+                                {{ __('messages.scoring') }}
+                            </a>
+                            <span class="mx-2 text-muted"></span>
+
+                            <div class="dropdown-menu">
+                                <a class="dropdown-item  " href="{{ url('admin/weights') }}">
+                                    {{ __('messages.weights') }}</a>
+                                <a class="dropdown-item" href="{{ url('admin/limits') }}">
+                                    {{ __('messages.limits') }}</a>
+                                <a class="dropdown-item" href="{{ url('admin/parameters') }}">
+                                    {{ __('messages.parameters') }}</a>
+
+
                             </div>
                         </li>
                     </ul>

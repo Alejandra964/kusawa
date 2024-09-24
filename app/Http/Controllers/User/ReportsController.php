@@ -7,8 +7,11 @@ use App\Models\Device;
 use Illuminate\Http\Request;
 use App\Models\Forklift;
 use App\Models\ForkliftInspection;
+use App\Models\Limit;
 use App\Models\Maintenance;
+use App\Models\Parameter;
 use App\Models\User;
+use App\Models\Weight;
 use App\Services\TcDeviceService;
 use DateTime;
 use stdClass;
@@ -40,7 +43,7 @@ class ReportsController extends Controller
 
         // Join the reversed characters to form the output string
         $output = implode('', $reversed);
-
+        
         return $output;
     }
 
@@ -560,7 +563,7 @@ class ReportsController extends Controller
             // })
             ->with('device', 'company', 'warehouse', 'daily_checklist', 'daily_observed', 'daily_observed.bad', 'daily_observed.good', 'pending_maintenance')->paginate(10);
         $device_ids = '';
-        $operators = User::where('company_id',Auth::user()->company_id)->where('type', 'Forklift Operator')->get();
+        $operators = User::where('company_id', Auth::user()->company_id)->where('type', 'Forklift Operator')->get();
         $data =  $this->TcDeviceService->positions();
         $response = [];
         $found_position = 0;
@@ -688,10 +691,22 @@ class ReportsController extends Controller
             ->reduce(function ($carry, $item) {
                 $goodPartsCount = 0;
                 $parts = [
-                    'radiator_level', 'engine_oil', 'hydraulic_oil', 'brake_fluid',
-                    'battery_electrolyte', 'fuel', 'Leaks', 'mast_chains',
-                    'hydraulic_drive', 'hydraulic_hoses', 'mirrors', 'pedals',
-                    'tires', 'forks', 'retro_horn', 'flasher_beacon'
+                    'radiator_level',
+                    'engine_oil',
+                    'hydraulic_oil',
+                    'brake_fluid',
+                    'battery_electrolyte',
+                    'fuel',
+                    'Leaks',
+                    'mast_chains',
+                    'hydraulic_drive',
+                    'hydraulic_hoses',
+                    'mirrors',
+                    'pedals',
+                    'tires',
+                    'forks',
+                    'retro_horn',
+                    'flasher_beacon'
                 ];
 
                 foreach ($parts as $part) {
@@ -727,10 +742,22 @@ class ReportsController extends Controller
             ->reduce(function ($carry, $item) {
                 $badPartsCount = 0;
                 $parts = [
-                    'radiator_level', 'engine_oil', 'hydraulic_oil', 'brake_fluid',
-                    'battery_electrolyte', 'fuel', 'Leaks', 'mast_chains',
-                    'hydraulic_drive', 'hydraulic_hoses', 'mirrors', 'pedals',
-                    'tires', 'forks', 'retro_horn', 'flasher_beacon'
+                    'radiator_level',
+                    'engine_oil',
+                    'hydraulic_oil',
+                    'brake_fluid',
+                    'battery_electrolyte',
+                    'fuel',
+                    'Leaks',
+                    'mast_chains',
+                    'hydraulic_drive',
+                    'hydraulic_hoses',
+                    'mirrors',
+                    'pedals',
+                    'tires',
+                    'forks',
+                    'retro_horn',
+                    'flasher_beacon'
                 ];
 
                 foreach ($parts as $part) {
@@ -884,7 +911,7 @@ class ReportsController extends Controller
 
         $fromDate = new DateTime($request->from);
         $toDate = new DateTime($request->to);
-    
+
         // Calculate the difference in days
         $difference = $fromDate->diff($toDate)->days + 1;
 
@@ -899,7 +926,7 @@ class ReportsController extends Controller
 
 
         $data =  $this->TcDeviceService->operatorAlarms($device_ids, $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
-     
+
         foreach ($operator as $key => $value) {
             $response[$key] = $value;
             $response[$key]->braking  = 0;
@@ -911,11 +938,11 @@ class ReportsController extends Controller
 
             $response[$key]->daily_inspection = $difference;
             foreach ($inspections as $ins) {
-                if($ins->operator_id == $value->id){
+                if ($ins->operator_id == $value->id) {
                     $response[$key]->daily_inspection = $difference - $ins->count;
                 }
             }
-                
+
             foreach ($data as $d) {
                 foreach ($d['hardBreaking'] as $val) {
                     $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
@@ -1020,9 +1047,185 @@ class ReportsController extends Controller
             }
         }
         // dd($response);
-
+        
         $from = explode("T", $from)[0];
         $to = explode("T", $to)[0];
         return view('user.reports.scoring.forklift', compact('response', 'forklift', 'from', 'to'));
     }
+
+    public function scoring_scoring(Request $request)
+    {
+
+        // dd($this->convertStringToPattern('95000001A1CE2E01'));
+        // dd(md5('12345678'));
+        // if ($request->ajax()) {
+        $operator  = User::where('company_id', Auth::user()->company_id)->where('type', "Forklift Operator")->with('company')->paginate(10);
+        $forklift = Forklift::where('company_id', Auth::user()->company_id)->where('id', '>', 0)->with('device')->get();
+        $device_ids = [];
+        $operators_ids = [];
+        $response = [];
+        foreach ($forklift as $value) {
+            if (isset($value->device)) {
+                // $device_ids .= "deviceId=" . $value->device->tc_device_id . "&";
+                array_push($device_ids, $value->device->tc_device_id);
+            }
+        }
+
+        foreach ($operator as $value) {
+            array_push($operators_ids, $value->id);
+        }
+        // dd($device_ids);
+        // $device_ids = substr($device_ids, 0, -1);
+        if (isset($request->from)) {
+            $from = $request->from . 'T04:00:00Z';
+            $to = $request->to . 'T23:59:59Z';
+        } else {
+            $current_date = date('Y-m-d', strtotime('now'));
+            $from = $current_date . 'T04:00:00Z';
+            $to = $current_date . 'T23:59:59Z';
+        }
+
+        $fromDate = new DateTime($request->from);
+        $toDate = new DateTime($request->to);
+
+        // Calculate the difference in days
+        $difference = $fromDate->diff($toDate)->days + 1;
+
+        // dd($difference);
+        $inspections = ForkliftInspection::whereIn('operator_id', $operators_ids)
+            ->whereBetween('created_at', [$from, $to])
+            ->selectRaw('operator_id, count(*) as count')
+            ->groupBy('operator_id')
+            ->get();
+        // dd($inspections);
+
+
+        
+        $data =  $this->TcDeviceService->operatorAlarms($device_ids, $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
+        // dd($data);
+
+        foreach ($operator as $key => $value) {
+            $response[$key] = $value;
+            $response[$key]->braking  = 0;
+            $braking_event  = [];
+            $response[$key]->impacts  = 0;
+            $impacts_event  = [];
+            $response[$key]->accelerations  = 0;
+            $accelerations_event  = [];
+            $response[$key]->cornering  = 0;
+            $cornering_event  = [];
+            $response[$key]->speed  = 0;
+            $speed_event  = [];
+            $response[$key]->idle  = 0;
+            $idle_event  = [];
+
+
+            $response[$key]->daily_inspection = $difference;
+            foreach ($inspections as $ins) {
+                if ($ins->operator_id == $value->id) {
+                    $response[$key]->daily_inspection = $difference - $ins->count;
+                }
+            }
+            foreach ($data as $d) {
+                foreach ($d['hardBreaking'] as $val) {
+                    // dd($val);
+                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
+                    if ($value->ibutton_key == $result) {
+                        $response[$key]->braking++;
+                        $braking_event[] = $val;
+                    }
+                }
+                foreach ($d['impacts'] as $val) {
+                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
+                    if ($value->ibutton_key == $result) {
+                        $response[$key]->impacts++;
+                        $impacts_event[] = $val;
+                    }
+                }
+                foreach ($d['harshAcceleration'] as $val) {
+                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
+                    if ($value->ibutton_key == $result) {
+                        $response[$key]->accelerations++;
+                        $accelerations_event[] = $val;
+                    }
+                }
+                foreach ($d['OverSpeed'] as $val) {
+                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
+                    if ($value->ibutton_key == $result) {
+                        $response[$key]->speed++;
+                        $speed_event[] = $val;
+                    }
+                }
+                foreach ($d['idle'] as $val) {
+                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
+                    if ($value->ibutton_key == $result) {
+                        $response[$key]->idle++;
+                        $idle_event[] = $val;
+                    }
+                }
+                foreach ($d['hardCornering'] as $val) {
+                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
+                    if ($value->ibutton_key == $result) {
+                        $response[$key]->cornering++;
+                        $cornering_event[] = $val;
+                    }
+                }
+            }
+
+            $response[$key]->braking_event = $braking_event;
+            $response[$key]->impacts_event = $impacts_event;
+            $response[$key]->accelerations_event = $accelerations_event;
+            $response[$key]->cornering_event = $cornering_event;
+            $response[$key]->idle_event = $idle_event;
+
+
+        }
+
+        $from = explode("T", $from)[0];
+        $to = explode("T", $to)[0];
+        // dd($response);
+        $alarmWeights = Weight::where('company_id', Auth::user()->company_id)->get();
+        // $weights = [];
+        $weights['impacts'] = 10;
+        $weights['daily_checklist'] = 20;
+        $weights['speeding'] = 10;
+        $weights['idling'] = 10;
+        $weights['hardBraking'] = 10;
+        $weights['hardCornering'] = 10;
+        $weights['excessiveAcceleration'] = 10;
+        $weights['documentation'] = 20;
+        foreach ($alarmWeights as $key => $value) {
+            $weights[$value->name] = $value->value;
+        }
+        // dd($weights);
+        $alarmLimits = Limit::where('company_id', Auth::user()->company_id)->get();
+
+        $limits['impacts'] = 10;
+        $limits['speeding'] = 10;
+        $limits['idling'] = 10;
+        $limits['hardBraking'] = 10;
+        $limits['hardCornering'] = 10;
+        $limits['excessiveAcceleration'] = 10;
+
+        foreach ($alarmLimits as $key => $value) {
+            $limits[$value->name] = $value->value;
+        }
+        // dd($limits);
+
+        $parametersArray = Parameter::where('company_id',Auth::user()->company_id)->get();
+        // dd($parametersArray);
+
+
+        $parameters['parameter_model_operator'] = 80;
+        $parameters['parameter_safe_operator'] = 50;
+        $parameters['parameter_risky_operator'] = 49;
+        foreach ($parametersArray as $key => $value) {
+            $parameters[$value->name] = $value->value;
+        }
+        // dd($parameters);
+
+        
+        return view('user.reports.scoring.scoring', compact('response', 'operator', 'from', 'to', 'weights','limits','parameters'));
+    }
 }
+
