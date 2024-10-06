@@ -37,7 +37,7 @@ class UserController extends Controller
     public function index(Request $request)
     {
         if ($request->ajax()) {
-            $users = User::where('type', '!=', 'SuperAdmin')
+            $users = User::where('type', '!=', 'superadmin')
                 ->where('type', '!=', 'Forklift Operator')
                 ->where('type', '!=', 'Admin')
                 ->where('company_id', Auth::user()->company_id)
@@ -50,7 +50,7 @@ class UserController extends Controller
         }
         $companies = Company::get();
         $types = User::userTypes();
-        $totalUsers = User::where('type', '!=', 'Forklift Operator')
+        $totalUsers = User::whereNotIn('type', ['Forklift Operator','superadmin'])
             ->where('company_id', Auth::user()->company_id)
             ->count();
         $totalAdmins = User::where('type', 'Admin')
