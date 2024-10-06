@@ -99,8 +99,8 @@
                                 <a class="dropdown-item" href="#" id="routinePopover" data-toggle="popover"
                                     data-html="true" 
                                     data-content="
-                                       <a class='text-center text-dark my-2' href='{{ url('admin/inspections/fuel') }}'>Fuel</a><br>
-                                       <a class='text-center text-dark my-2' href='{{ url('admin/inspections/electric') }}'>Electric</a>
+                                       <a class='text-center text-dark my-2' href='{{ url('admin/inspections/fuel') }}'>{{ __('messages.fuel') }}</a><br>
+                                       <a class='text-center text-dark my-2' href='{{ url('admin/inspections/electric') }}'>{{ __('messages.electric') }}</a>
                                    ">
                                     {{ __('messages.routine_inspections') }}
                                 </a>
@@ -236,7 +236,7 @@
                                 required placeholder="Enter unique identifier" />
                         </div>
                         <div class="form-group">
-                            <label>{!! __('messages.joining_date') !!}:</label>
+                            <label>{!! __('messages.registered_telephone') !!}:</label>
                             <input type="text" name="phone" value="{{ $errors->first('phone') }}"
                                 class="form-control form-control-solid" required placeholder="Enter phone" />
                         </div>

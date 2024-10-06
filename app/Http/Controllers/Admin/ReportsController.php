@@ -11,6 +11,7 @@ use App\Models\User;
 use App\Models\Device;
 use App\Models\Limit;
 use App\Models\Parameter;
+use App\Models\Warehouse;
 use App\Models\Weight;
 use App\Services\TcDeviceService;
 use DateTime;
@@ -151,7 +152,7 @@ class ReportsController extends Controller
         }
         $from = explode("T", $from)[0];
         $to = explode("T", $to)[0];
-        // dd($response);
+        // dd($forklift);
         return view('admin.reports.operational.control', compact('response', 'forklift', 'from', 'to'));
     }
 
@@ -685,10 +686,22 @@ class ReportsController extends Controller
             ->reduce(function ($carry, $item) {
                 $goodPartsCount = 0;
                 $parts = [
-                    'radiator_level', 'engine_oil', 'hydraulic_oil', 'brake_fluid',
-                    'battery_electrolyte', 'fuel', 'Leaks', 'mast_chains',
-                    'hydraulic_drive', 'hydraulic_hoses', 'mirrors', 'pedals',
-                    'tires', 'forks', 'retro_horn', 'flasher_beacon'
+                    'radiator_level',
+                    'engine_oil',
+                    'hydraulic_oil',
+                    'brake_fluid',
+                    'battery_electrolyte',
+                    'fuel',
+                    'Leaks',
+                    'mast_chains',
+                    'hydraulic_drive',
+                    'hydraulic_hoses',
+                    'mirrors',
+                    'pedals',
+                    'tires',
+                    'forks',
+                    'retro_horn',
+                    'flasher_beacon'
                 ];
 
                 foreach ($parts as $part) {
@@ -724,10 +737,22 @@ class ReportsController extends Controller
             ->reduce(function ($carry, $item) {
                 $badPartsCount = 0;
                 $parts = [
-                    'radiator_level', 'engine_oil', 'hydraulic_oil', 'brake_fluid',
-                    'battery_electrolyte', 'fuel', 'Leaks', 'mast_chains',
-                    'hydraulic_drive', 'hydraulic_hoses', 'mirrors', 'pedals',
-                    'tires', 'forks', 'retro_horn', 'flasher_beacon'
+                    'radiator_level',
+                    'engine_oil',
+                    'hydraulic_oil',
+                    'brake_fluid',
+                    'battery_electrolyte',
+                    'fuel',
+                    'Leaks',
+                    'mast_chains',
+                    'hydraulic_drive',
+                    'hydraulic_hoses',
+                    'mirrors',
+                    'pedals',
+                    'tires',
+                    'forks',
+                    'retro_horn',
+                    'flasher_beacon'
                 ];
 
                 foreach ($parts as $part) {
@@ -879,7 +904,7 @@ class ReportsController extends Controller
 
         $fromDate = new DateTime($request->from);
         $toDate = new DateTime($request->to);
-    
+
         // Calculate the difference in days
         $difference = $fromDate->diff($toDate)->days + 1;
 
@@ -903,7 +928,7 @@ class ReportsController extends Controller
 
             $response[$key]->daily_inspection = $difference;
             foreach ($inspections as $ins) {
-                if($ins->operator_id == $value->id){
+                if ($ins->operator_id == $value->id) {
                     $response[$key]->daily_inspection = $difference - $ins->count;
                 }
             }
@@ -1039,7 +1064,13 @@ class ReportsController extends Controller
         // dd($this->convertStringToPattern('95000001A1CE2E01'));
         // dd(md5('12345678'));
         // if ($request->ajax()) {
-        $operator  = User::where('type', "Forklift Operator")->with('company')->paginate(10);
+        $warehouses = $operator = User::where('type', "Forklift Operator");
+        $warehouses =  $warehouses->pluck('warehouse_id')->toArray();
+        $warehouses = Warehouse::whereIn('id', $warehouses)->get();
+        if (isset($request->warehouse_id)) {
+            $operator = $operator->where('warehouse_id', $request->warehouse_id);
+        }
+        $operator = $operator->with('company','warehouse')->paginate(10);
         $forklift = Forklift::where('id', '>', 0)->with('device')->get();
         $device_ids = [];
         $operators_ids = [];
@@ -1080,7 +1111,7 @@ class ReportsController extends Controller
         // dd($inspections);
 
 
-        
+
         $data =  $this->TcDeviceService->operatorAlarms($device_ids, $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
         // dd($data);
 
@@ -1157,14 +1188,12 @@ class ReportsController extends Controller
             $response[$key]->accelerations_event = $accelerations_event;
             $response[$key]->cornering_event = $cornering_event;
             $response[$key]->idle_event = $idle_event;
-
-
         }
 
         $from = explode("T", $from)[0];
         $to = explode("T", $to)[0];
         // dd($response);
-        $alarmWeights = Weight::whereNull('company_id' )->get();
+        $alarmWeights = Weight::whereNull('company_id')->get();
         // $weights = [];
         $weights['impacts'] = 10;
         $weights['daily_checklist'] = 20;
@@ -1178,7 +1207,7 @@ class ReportsController extends Controller
             $weights[$value->name] = $value->value;
         }
         // dd($weights);
-        $alarmLimits = Limit::whereNull('company_id' )->get();
+        $alarmLimits = Limit::whereNull('company_id')->get();
 
         $limits['impacts'] = 10;
         $limits['speeding'] = 10;
@@ -1204,7 +1233,7 @@ class ReportsController extends Controller
         }
         // dd($parameters);
 
-        
-        return view('admin.reports.scoring.scoring', compact('response', 'operator', 'from', 'to', 'weights','limits','parameters'));
+
+        return view('admin.reports.scoring.scoring', compact('response', 'operator', 'from', 'to', 'weights', 'limits', 'parameters','warehouses'));
     }
 }

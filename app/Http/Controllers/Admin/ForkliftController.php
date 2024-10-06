@@ -312,6 +312,7 @@ class ForkliftController extends Controller
         // $device_ids = substr($device_ids, 0, -1);
         $positions = $this->TcDeviceService->positions();
         foreach ($forklifts as $key => $value) {
+            // dd($value);
             foreach ($positions as $val) {
                 if ($value->device != null)
                     if ($value->device->tc_device_id == $val->deviceId) {
@@ -319,12 +320,12 @@ class ForkliftController extends Controller
                         $data[$key]['make'] = $value->make;
                         $data[$key]['model'] = $value->model;
                         $data[$key]['reg_date'] = $value->reg_date;
-                        $data[$key]['reg_date'] = $value->reg_date;
+                        $data[$key]['reg_no'] = $value->reg_no;
                         $data[$key]['company'] = $value->company == null ? "Not Assigned" : $value->company;
                         $data[$key]['longitude'] = $val->longitude;
                         $data[$key]['latitude'] = $val->latitude;
                         $data[$key]['speed'] = $val->speed;
-                        $data[$key]['time'] = date('Y-m-d h:i A', strtotime($val->serverTime));
+                        $data[$key]['time'] = date('Y-m-d h:i A', strtotime($val->serverTime . ' -4 hours'));
                         // $data[$key]['position']  = $val;
                     }
             }

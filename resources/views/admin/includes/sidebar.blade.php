@@ -302,7 +302,7 @@
                                         </g>
                                     </svg>
                                 </span>
-                                <span class="menu-text">&nbsp;&nbsp;{{ __('messages.register') }}</span></a>
+                                <span class="menu-text">&nbsp;&nbsp;{{ __('messages.record') }}</span></a>
                                 
                        
                             </li>

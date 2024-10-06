@@ -87,8 +87,8 @@
                                 <a class="dropdown-item" href="#" id="routinePopover" data-toggle="popover"
                                     data-html="true" 
                                     data-content="
-                                       <a class='text-center text-dark my-2' href='{{ url('/inspections/fuel') }}'>Fuel</a><br>
-                                       <a class='text-center text-dark my-2' href='{{ url('/inspections/electric') }}'>Electric</a>
+                                       <a class='text-center text-dark my-2' href='{{ url('/inspections/fuel') }}'>{{ __('messages.fuel') }}</a><br>
+                                       <a class='text-center text-dark my-2' href='{{ url('/inspections/electric') }}'>{{ __('messages.electric') }}</a>
                                    ">
                                     {{ __('messages.routine_inspections') }}
                                 </a>
@@ -552,6 +552,7 @@
                             "<b>Make:</b> " + data.make + "<br>" +
                             "<b>Model:</b> " + data.model + "<br>" +
                             "<b>Reg. date:</b> " + data.reg_date + "<br>" +
+                            "<b>Reg. #:</b> " + data.reg_no + "<br>" +
                             "<b>Speed:</b> " + data.speed + "<br>" +
                             "<b>Last Update:</b> " + data.time)
                     } else {
@@ -562,6 +563,7 @@
                         marker.bindPopup(`<div id="driver_marker${data.id}"><b>Company:</b> ${data.company}<br>
                         <b>Make:</b> ${data.make}<br>
                         <b>Model:</b> ${data.model}<br>
+                        <b>Reg. #:</b> ${data.reg_no} <br>
                         <b>Reg. date:</b> ${data.reg_date}<br>
                         <b>Speed:</b> ${data.speed}<br>
                         <b>Last Update:</b> ${data.time} </div>`);

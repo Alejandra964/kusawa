@@ -198,7 +198,7 @@
                         <input class="col-md-4 form-control" name="to" value="{{ $to }}"
                             type="date">
                         <div class="col-md-1">
-                            <button type="submit" class="btn btn-sm btn-primary">Search</button>
+                            <button type="submit" class="btn btn-sm btn-primary">{{ __('messages.search') }}</button>
                         </div>
 
                     </div>
@@ -1262,7 +1262,7 @@
                                                 @endif
                                             </td>
                                             <td>{{ $value->forklift->reg_no }}</td>
-                                            <td>{{ $value->forklift->current_operator != '' ? $value->forklift->current_operator : 'Not Assigned' }}
+                                            <td>{{ $value->forklift->current_operator != '' ? $value->forklift->current_operator : $value->forklift->operator_names }}
                                             </td>
                                             <td>
                                                 {{ $value->forklift->warehouse != null ? $value->forklift->warehouse->name : '-' }}

@@ -255,12 +255,12 @@ class ForkliftController extends Controller
                         $data[$key]['make'] = $value->make;
                         $data[$key]['model'] = $value->model;
                         $data[$key]['reg_date'] = $value->reg_date;
-                        $data[$key]['reg_date'] = $value->reg_date;
+                        $data[$key]['reg_no'] = $value->reg_no;
                         $data[$key]['company'] = $value->company == null ? "Not Assigned" : $value->company;
                         $data[$key]['longitude'] = $val->longitude;
                         $data[$key]['latitude'] = $val->latitude;
                         $data[$key]['speed'] = $val->speed;
-                        $data[$key]['time'] = date('Y-m-d h:i A', strtotime($val->serverTime));
+                        $data[$key]['time'] = date('Y-m-d h:i A', strtotime($val->serverTime . ' -4 hours'));
                     }
             }
         }

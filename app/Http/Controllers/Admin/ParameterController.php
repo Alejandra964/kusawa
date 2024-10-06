@@ -17,9 +17,9 @@ class ParameterController extends Controller
             return DataTables::of($parameters)->make(true);
         }
 
-        $data['parameter_model_operator'] = 0;
-        $data['parameter_safe_operator'] = 0;
-        $data['parameter_risky_operator'] = 0;
+        $data['parameter_model_operator'] = 80;
+        $data['parameter_safe_operator'] = 50;
+        $data['parameter_risky_operator'] = 49;
         foreach ($parameters as $val) {
             $data[$val->name] = $val->value;
         }
@@ -30,9 +30,7 @@ class ParameterController extends Controller
     {
         $data =  $request->all();
         unset($data['_token']);
-        // dd($data);
-        // $weight = Weight::where('company_id',Auth::user()->company_id)->get();
-        // dd($data);
+         
 
         foreach ($data as $key => $val) {
             // dd($key);   

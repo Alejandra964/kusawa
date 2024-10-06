@@ -88,7 +88,9 @@ return [
     'assign_warehouse' => 'Asignar Almacén',
     'assign_device' => 'Asignar dispositivo',
     'assign_driver' => 'Asignar conductor',
-    'register' => 'Registro',
+    'record' => 'Registro',
+    'register' => 'Registrar',
+    'registered_telephone' => 'Línea Telefónica Registrada',
     'cancel' => 'Cancelar',
     'add_forklift' => 'Agregar montacargas',
     'add' => 'Agregar',
@@ -112,8 +114,8 @@ return [
     'email_address' => 'Dirección de correo electrónico',
     'password' => 'Contraseña',
     'allowed_file' => 'Tipos de archivos permitidos: png, jpg, jpeg.',
-    'designation' => 'Designation',
-    'select_designation' => 'Seleccionar Usuario',
+    'designation' => 'Designación',
+    'select_designation' => 'Seleccionar Designación',
     'edit_user' => 'editar usuario',
     'change_password' => 'Cambiar contraseña',
 
@@ -152,6 +154,8 @@ return [
     'inspections' => 'Inspecciones',
     'routine_inspections' => 'Inspecciones de rutina',
     'custom_inspections' => 'Inspecciones personalizadas',
+    'fuel_inspections' => 'Inspecciones de Montacargas a Combustión',
+    'electric_inspections' => 'Inspecciones de Montacargas Eléctricos',
     'custom' => 'Personalizadas',
     'view' => 'Vista',
     'question' => 'Pregunta',
@@ -439,7 +443,7 @@ return [
     'hydraulic_oil'  => 'Aceite Hidráulico',
     'brake_fluid'  => 'Líquido de Freno',
     'battery_electrolyte'  => 'Electrolito para Batería',
-    'fuel'  => 'Combustible',
+    'fuel'  => 'Combustión',
     'leaks'  => 'Fugas',
     'mast_chains'  => 'Cadenas del Mástil',
     'hydraulic_drive'  => 'Accionamiento Hidráulico',
@@ -490,10 +494,13 @@ return [
     "shift" => 'Turno',
 
     "weights" => 'Pesos',
+    "update_weights" => 'Registrar Ponderadores',
     "weight" => 'Peso',
     "limits" => 'Límites',
+    "update_limits" => 'Registrar límites',
     "limit" => 'Límite',
     "parameters" => 'Parámetros',
+    "update_parameters" => 'Registrar Parámetros',
 
     'parameter_model_operator' => 'Parámetro Operador Modelo',
     'parameter_safe_operator' => 'Parámetro Operador Seguro',
@@ -540,11 +547,11 @@ return [
 
     "or_username" => "o usuario",
 
-    "hardBraking" => "Frenado duro",
+    "hardBraking" => "Frenada brusca",
     "hardAcceleration" => "Aceleraciones duras",
     "excessiveAcceleration" => "Aceleración Excesiva",
 
-    "hardCornering" => "Curvas duras",
+    "hardCornering" => "Giro Brusco",
     "sharpTurn" => "Giro Brusco",
 
     "ignitionOff" => "Encendido apagado",

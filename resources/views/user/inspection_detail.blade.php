@@ -17,7 +17,7 @@
         </div>
     </div>
     <!--end::Subheader-->
-    
+
     <div class="sec-header mb-5">
         <!--begin::Container-->
         <div class="container-fluid row d-flex align-items-stretch justify-content-between p-5">
@@ -27,10 +27,10 @@
                 <div id="kt_header_menu" class="d-flex h-100 align-items-center">
                     <!--begin::Header Nav-->
                     <ul class="nav align-items-center">
-    
+
                         <li class="nav-item dropdown">
-                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#" role="button"
-                                aria-haspopup="true" aria-expanded="false">
+                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#"
+                                role="button" aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.users') }}
                             </a>
                             <span class="mx-2 text-muted"></span>
@@ -58,7 +58,7 @@
                                 {!! __('messages.warehouse') !!}
                             </a>
                             <span class="mx-2 text-muted"></span>
-                            
+
                         </li>
                         <li class="nav-item ">
                             <a class="nav-link  mx-2  rounded-0" href="{{ url('forklifts') }}" role="button"
@@ -74,32 +74,58 @@
                             <span class="mx-2 text-muted"></span>
                         </li>
                         <li class="nav-item dropdown">
-                            <a class="nav-link h-100 dropdown-toggle active bg-primary text-white" data-toggle="dropdown" href="#" role="button"
-                                aria-haspopup="true" aria-expanded="false">
+                            <a class="nav-link h-100 dropdown-toggle bg-primary text-light" data-toggle="dropdown"
+                                href="#" role="button" aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.inspections') }}
                             </a>
-                            <span class="mx-2 text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>{{ __('messages.routine_inspections') }}</span>
-                            <span class="mx-2 text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>{{ __('messages.view') }}</span>
-
+                            <span class="mx-2 text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="16"
+                                    height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M5 12h13M12 5l7 7-7 7" />
+                                </svg>{{ __('messages.view') }}</span>
                             <div class="dropdown-menu">
-                                <a class="dropdown-item active " href="{{ url('/inspections') }}">
-                                    {{ __('messages.routine_inspections') }}</a>
-                                <a class="dropdown-item " href="{{ url('custom/inspections') }}">
-                                    {{ __('messages.custom_inspections') }}</a>
-                                {{-- <a class="dropdown-item" href="{{ url('admin/operational/productivity') }}">{{__('messages.productivity')}}</a>
-                                <a class="dropdown-item "
-                                    href="{{ url('admin/operational/security') }}">{{ __('messages.security') }}</a> --}}
+                                <!-- Routine Inspections with Popover -->
+                                <a class="dropdown-item" href="#" id="routinePopover" data-toggle="popover"
+                                    data-html="true"
+                                    data-content="
+                                       <a class='text-center text-dark my-2' href='{{ url('/inspections/fuel') }}'>{{ __('messages.fuel') }}</a><br>
+                                       <a class='text-center text-dark my-2' href='{{ url('/inspections/electric') }}'>{{ __('messages.electric') }}</a>
+                                   ">
+                                    {{ __('messages.routine_inspections') }}
+                                </a>
+                                <!-- Custom Inspections -->
+                                <a class="dropdown-item" href="{{ url('/custom/inspections') }}">
+                                    {{ __('messages.custom_inspections') }}
+                                </a>
                             </div>
                         </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link h-100 dropdown-toggle active " data-toggle="dropdown" href="#"
+                                role="button" aria-haspopup="true" aria-expanded="false">
+                                {{ __('messages.scoring') }}
+                            </a>
+                            <span class="mx-2 text-muted"></span>
+
+                            <div class="dropdown-menu">
+                                <a class="dropdown-item  " href="{{ url('weights') }}">
+                                    {{ __('messages.weights') }}</a>
+                                <a class="dropdown-item" href="{{ url('limits') }}">
+                                    {{ __('messages.limits') }}</a>
+                                <a class="dropdown-item" href="{{ url('parameters') }}">
+                                    {{ __('messages.parameters') }}</a>
+                            </div>
+                        </li>
+
                     </ul>
                     <!--end::Header Nav-->
                 </div>
                 <!--end::Header Menu-->
             </div>
-            <a href="{{ URL::previous() }}" class="btn btn-secondary btn-pill p-5"> <i class="fa fa-reply"></i> Back</a>
+            <a href="{{ URL::previous() }}" class="btn btn-secondary btn-pill p-5"> <i class="fa fa-reply"></i>
+                Back</a>
             <!--end::Header Menu Wrapper-->
             <!--begin::Topbar-->
-            
+
             <!--end::Topbar-->
         </div>
         <!--end::Container-->
@@ -130,7 +156,7 @@
                 @endif
                 <div class="card-header flex-wrap border-0 pt-6 pb-0">
                     <div class="card-title">
-                        <h3 class="card-label">{{ __("messages.inspection_details") }}
+                        <h3 class="card-label">{{ __('messages.inspection_details') }}
                             {{-- <span class="d-block text-muted pt-2 font-size-sm">Warehouse management made easy</span> --}}
                         </h3>
                     </div>
@@ -149,12 +175,13 @@
 
                         <div class="col-xl-3">
                             <!--begin::Stats Widget 13-->
-                            <a href="#" class="card card-custom  card-stretch gutter-b" style="background: #6b869b">
+                            <a href="#" class="card card-custom  card-stretch gutter-b"
+                                style="background: #6b869b">
                                 <!--begin::Body-->
                                 <div class="card-body">
-                       
+
                                     <div class="text-inverse-danger font-weight-bolder font-size-h5 mb-2 mt-5">
-                                        {{ __("messages.operator") }}</div>
+                                        {{ __('messages.operator') }}</div>
                                     <div class="font-weight-bold text-inverse-danger font-size-sm">
                                         {{ $detail['operator']->name }}
                                     </div>
@@ -166,12 +193,13 @@
 
                         <div class="col-xl-3">
                             <!--begin::Stats Widget 13-->
-                            <a href="#" class="card card-custom   card-stretch gutter-b" style="background: #8db1cc">
+                            <a href="#" class="card card-custom   card-stretch gutter-b"
+                                style="background: #8db1cc">
                                 <!--begin::Body-->
                                 <div class="card-body">
-                                  
+
                                     <div class="text-inverse-danger font-weight-bolder font-size-h5 mb-2 mt-5">
-                                        {{ __("messages.forklift_re") }}</div>
+                                        {{ __('messages.forklift_re') }}</div>
                                     <div class="font-weight-bold text-inverse-danger font-size-sm">
                                         {{ $detail['forklift']->reg_no }}
                                     </div>
@@ -180,7 +208,7 @@
                             </a>
                             <!--end::Stats Widget 13-->
                         </div>
-                 
+
 
                         <!--end::Body-->
 
@@ -194,26 +222,26 @@
                         <thead>
                             <tr>
                                 <th>
-                                    {{ __("messages.name") }}
+                                    {{ __('messages.name') }}
                                 </th>
                                 <th>
-                                    {{ __("messages.condition") }}
+                                    {{ __('messages.condition') }}
                                 </th>
                                 <th>
-                                    {{ __("messages.remarks") }}
+                                    {{ __('messages.remarks') }}
                                 </th>
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach ($questions as $question )
-                            <tr>
-                                <td>{{ $question->question }}</td>
-                                <td>{{ $question->condition == "Good" ? __("messages.good") : __("messages.bad") }}</td>
-                                <td>{{ $question->remark  }}</td>
-                            </tr>
-                                
+                            @foreach ($questions as $question)
+                                <tr>
+                                    <td>{{ $question->question }}</td>
+                                    <td>{{ $question->condition == 'Good' ? __('messages.good') : __('messages.bad') }}
+                                    </td>
+                                    <td>{{ $question->remark }}</td>
+                                </tr>
                             @endforeach
- 
+
                         </tbody>
                     </table>
                     <!--end: Datatable-->
@@ -247,16 +275,13 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.js"></script>
 <script>
-
-
-
-$("#users_main_menu").addClass("menu-item-active");
+    $("#users_main_menu").addClass("menu-item-active");
 
 
 
     $(document).ready(function() {
         var table = $('#inspections_datatable').DataTable({
-             "autoWidth": false,
+            "autoWidth": false,
 
             "lengthMenu": [
                 [10, 25, 50, -1],
