@@ -37,7 +37,7 @@ class UsersController extends Controller
     public function index(Request $request)
     {
         if ($request->ajax()) {
-            $users = User::where('type', '!=', 'SuperAdmin')->where('type', '!=', 'Forklift Operator')->with('company')->get();
+            $users = User::whereNotIn('type', ['Forklift Operator','superadmin'])->with('company')->get();
             return DataTables::of($users)->editColumn('image', function ($img) {
                 $path = URL::asset('assets/media/user-profile-images/' . $img->image);
                 return "<img src='" . $path . "' height='120' width='120'>";
@@ -45,7 +45,7 @@ class UsersController extends Controller
         }
         $companies = Company::get();
         $types = User::userTypes();
-        $totalUsers = User::where('type', '!=', 'Forklift Operator')->count();
+        $totalUsers = User::whereNotIn('type',['Forklift Operator','superadmin'])->count();
         $totalAdmins = User::where('type', 'Admin')->count();
         $totalManagers = User::where('type', 'Manager')->count();
         return view('admin/users', compact('companies', 'types', 'totalUsers', 'totalAdmins', 'totalManagers'));
