@@ -103,7 +103,7 @@
                     for="">{{ __('messages.to') }}:</label>
                 <input class="col-md-4 form-control" id="to" value="{{ date('Y-m-d') }}" type="date">
                 <div class="col-md-1">
-                    <button id="search" class="btn btn-sm btn-primary mt-1">Search</button>
+                    <button id="search" class="btn btn-sm btn-primary mt-1">{{ __('messages.search') }}</button>
                 </div>
             </div>
         </div>

@@ -142,8 +142,8 @@
                                 <a class="dropdown-item" href="#" id="routinePopover" data-toggle="popover"
                                     data-html="true"
                                     data-content="
-                                       <a class='text-center text-dark my-2' href='{{ url('admin/inspections/fuel') }}'>Fuel</a><br>
-                                       <a class='text-center text-dark my-2' href='{{ url('admin/inspections/electric') }}'>Electric</a>
+                                       <a class='text-center text-dark my-2' href='{{ url('admin/inspections/fuel') }}'>{{ __('messages.fuel') }}</a><br>
+                                       <a class='text-center text-dark my-2' href='{{ url('admin/inspections/electric') }}'>{{ __('messages.electric') }}</a>
                                    ">
                                     {{ __('messages.routine_inspections') }}
                                 </a>

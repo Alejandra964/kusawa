@@ -84,7 +84,9 @@ return [
     'assign_warehouse' => 'Assign Warehouse',
     'assign_device' => 'Assign Device',
     'assign_driver' => 'Assign Driver',
-    'register' => 'Register',
+    'record' => 'Registry',
+    'register' => 'Registrar',
+    'registered_telephone' => 'Registered Telephone',
     'status' => 'Status',
     'device_status' => 'Device Status',
     'forklift_status' => 'Forklift Status',
@@ -153,6 +155,8 @@ return [
     'inspections' => 'Inspections',
     'routine_inspections' => 'Routine Inspections',
     'custom_inspections' => 'Custom Inspections',
+    'fuel_inspections' => 'Fuel Inspections',
+    'electric_inspections' => 'Electric Inspections',
     'custom' => 'Custom',
     'question' => 'Question',
     'new' => 'New',
@@ -179,10 +183,13 @@ return [
 
 
     "weights" => 'Weights',
+    "update_weights" => 'Update Weights',
     "weight" => 'Weight',
     "limits" => 'Limits',
+    "update_limits" => 'Update Limits',
     "limit" => 'Limit',
     "parameters" => 'Parameters',
+    "update_parameters" => 'Update Parameters',
 
     'parameter_model_operator' => 'Parameter Model Operator',
     'parameter_safe_operator' => 'Parameter Safe Operator',

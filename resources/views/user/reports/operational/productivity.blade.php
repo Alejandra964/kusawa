@@ -198,7 +198,7 @@
                         <input class="col-md-4 form-control" name="to" value="{{ $to }}"
                             type="date">
                         <div class="col-md-1">
-                            <button type="submit" class="btn btn-sm btn-primary">Search</button>
+                            <button type="submit" class="btn btn-sm btn-primary">{{ __('messages.search') }}</button>
                         </div>
 
                     </div>

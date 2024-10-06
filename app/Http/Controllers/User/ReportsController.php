@@ -11,6 +11,7 @@ use App\Models\Limit;
 use App\Models\Maintenance;
 use App\Models\Parameter;
 use App\Models\User;
+use App\Models\Warehouse;
 use App\Models\Weight;
 use App\Services\TcDeviceService;
 use DateTime;
@@ -1059,7 +1060,14 @@ class ReportsController extends Controller
         // dd($this->convertStringToPattern('95000001A1CE2E01'));
         // dd(md5('12345678'));
         // if ($request->ajax()) {
-        $operator  = User::where('company_id', Auth::user()->company_id)->where('type', "Forklift Operator")->with('company')->paginate(10);
+        // $operator  = User::where('company_id', Auth::user()->company_id)->where('type', "Forklift Operator")->with('company')->paginate(10);
+        $warehouses = $operator = User::where('company_id', Auth::user()->company_id)->where('type', "Forklift Operator");
+        $warehouses =  $warehouses->pluck('warehouse_id')->toArray();
+        $warehouses = Warehouse::whereIn('id', $warehouses)->get();
+        if (isset($request->warehouse_id)) {
+            $operator = $operator->where('warehouse_id', $request->warehouse_id);
+        }
+        $operator = $operator->with('company','warehouse')->paginate(10);
         $forklift = Forklift::where('company_id', Auth::user()->company_id)->where('id', '>', 0)->with('device')->get();
         $device_ids = [];
         $operators_ids = [];
@@ -1225,7 +1233,7 @@ class ReportsController extends Controller
         // dd($parameters);
 
         
-        return view('user.reports.scoring.scoring', compact('response', 'operator', 'from', 'to', 'weights','limits','parameters'));
+        return view('user.reports.scoring.scoring', compact('response', 'operator', 'from', 'to', 'weights','limits','parameters','warehouses'));
     }
 }
 

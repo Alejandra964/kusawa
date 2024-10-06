@@ -102,8 +102,8 @@
                                 <a class="dropdown-item" href="#" id="routinePopover" data-toggle="popover"
                                     data-html="true" 
                                     data-content="
-                                       <a class='text-center text-dark my-2' href='{{ url('admin/inspections/fuel') }}'>Fuel</a><br>
-                                       <a class='text-center text-dark my-2' href='{{ url('admin/inspections/electric') }}'>Electric</a>
+                                       <a class='text-center text-dark my-2' href='{{ url('admin/inspections/fuel') }}'>{{ __('messages.fuel') }}</a><br>
+                                       <a class='text-center text-dark my-2' href='{{ url('admin/inspections/electric') }}'>{{ __('messages.electric') }}</a>
                                    ">
                                     {{ __('messages.routine_inspections') }}
                                 </a>
@@ -881,12 +881,15 @@
                     if (data.company != "Not Assigned") {
                         data.company = data.company.name
                     }
+                    // console.log(data);
                     if (markers[i]) {
+                        
                         markers[i].setLatLng(coordinates);
                         $("#driver_marker" + data.id).html("<b>Company:</b> " + data.company +
                             "<br>" +
                             "<b>Make:</b> " + data.make + "<br>" +
                             "<b>Model:</b> " + data.model + "<br>" +
+                            "<b>Reg. #:</b> " + data.reg_no + "<br>" +
                             "<b>Reg. date:</b> " + data.reg_date + "<br>" +
                             "<b>Speed:</b> " + data.speed + "<br>" +
                             "<b>Last Update:</b> " + data.time)
@@ -898,6 +901,7 @@
                         marker.bindPopup(`<div id="driver_marker${data.id}"><b>Company:</b> ${data.company}<br>
                         <b>Make:</b> ${data.make}<br>
                         <b>Model:</b> ${data.model}<br>
+                        <b>Reg. #:</b>  ${data.reg_no} <br>
                         <b>Reg. date:</b> ${data.reg_date}<br>
                         <b>Speed:</b> ${data.speed}<br>
                         <b>Last Update:</b> ${data.time} </div>`);

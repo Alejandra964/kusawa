@@ -8,7 +8,8 @@
             <!--begin::Info-->
             <div class="d-flex align-items-center flex-wrap mr-2">
                 <!--begin::Page Title-->
-                <h5 class="text-dark font-weight-bold mt-2 mb-2 mr-5">{{ __('messages.forklifts') }} {{ __('messages.maintainance') }}</h5>
+                <h5 class="text-dark font-weight-bold mt-2 mb-2 mr-5">{{ __('messages.forklifts') }}
+                    {{ __('messages.maintainance') }}</h5>
                 <!--end::Page Title-->
                 <!--begin::Actions-->
                 <div class="subheader-separator subheader-separator-ver mt-2 mb-2 mr-4 bg-gray-200"></div>
@@ -28,10 +29,10 @@
                 <div id="kt_header_menu" class="d-flex h-100 align-items-center">
                     <!--begin::Header Nav-->
                     <ul class="nav align-items-center">
-    
+
                         <li class="nav-item dropdown">
-                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#" role="button"
-                                aria-haspopup="true" aria-expanded="false">
+                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#"
+                                role="button" aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.users') }}
                             </a>
                             <span class="mx-2 text-muted"></span>
@@ -62,23 +63,26 @@
                                 {!! __('messages.warehouse') !!}
                             </a>
                             <span class="mx-2 text-muted"></span>
-                            
-                        </li>
-                        <li class="nav-item ">
-                            <a class="nav-link text-white mx-2 bg-primary rounded-0" href="{{ url('/forklifts') }}" role="button"
-                                aria-haspopup="true">
-                                {{ __('messages.forklifts') }}
-                            </a>
-                            <span class="mx-2 text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>{{ __('messages.maintenance') }}</span>
 
                         </li>
                         <li class="nav-item ">
-                            <a class="nav-link" href="{{ url('/devices') }}" role="button"
-                                aria-haspopup="true">
+                            <a class="nav-link text-white mx-2 bg-primary rounded-0" href="{{ url('/forklifts') }}"
+                                role="button" aria-haspopup="true">
+                                {{ __('messages.forklifts') }}
+                            </a>
+                            <span class="mx-2 text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="16"
+                                    height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M5 12h13M12 5l7 7-7 7" />
+                                </svg>{{ __('messages.maintenance') }}</span>
+
+                        </li>
+                        <li class="nav-item ">
+                            <a class="nav-link" href="{{ url('/devices') }}" role="button" aria-haspopup="true">
                                 {{ __('messages.devices') }}
                             </a>
                             <span class="mx-2 text-muted"></span>
-                    </li>
+                        </li>
                         <li class="nav-item ">
                             <a class="nav-link" href="{{ url('/maintenance') }}" role="button" aria-haspopup="true">
                                 {{ __('messages.maintenance') }}
@@ -87,22 +91,25 @@
 
                         </li>
                         <li class="nav-item dropdown">
-                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#" role="button"
-                                aria-haspopup="true" aria-expanded="false">
+                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#"
+                                role="button" aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.inspections') }}
                             </a>
-                            {{-- <span class="mx-2 text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>{{ __('messages.routine_inspections') }}</span> --}}
                             <span class="mx-2 text-muted"></span>
-
-
                             <div class="dropdown-menu">
-                                <a class="dropdown-item " href="{{ url('/admin/inspections') }}">
-                                    {{ __('messages.routine_inspections') }}</a>
-                                <a class="dropdown-item " href="{{ url('/custom/inspections') }}">
-                                    {{ __('messages.custom_inspections') }}</a>
-                                {{-- <a class="dropdown-item" href="{{ url('/operational/productivity') }}">{{__('messages.productivity')}}</a>
-                                <a class="dropdown-item "
-                                    href="{{ url('/operational/security') }}">{{ __('messages.security') }}</a> --}}
+                                <!-- Routine Inspections with Popover -->
+                                <a class="dropdown-item" href="#" id="routinePopover" data-toggle="popover"
+                                    data-html="true"
+                                    data-content="
+                                       <a class='text-center text-dark my-2' href='{{ url('/inspections/fuel') }}'>{{ __('messages.fuel') }}</a><br>
+                                       <a class='text-center text-dark my-2' href='{{ url('/inspections/electric') }}'>{{ __('messages.electric') }}</a>
+                                   ">
+                                    {{ __('messages.routine_inspections') }}
+                                </a>
+
+                                <a class="dropdown-item" href="{{ url('/custom/inspections') }}">
+                                    {{ __('messages.custom_inspections') }}
+                                </a>
                             </div>
                         </li>
                     </ul>
@@ -112,7 +119,7 @@
             </div>
             <!--end::Header Menu Wrapper-->
             <!--begin::Topbar-->
-            
+
             <!--end::Topbar-->
         </div>
         <!--end::Container-->
@@ -152,7 +159,7 @@
                     <div class="card-toolbar">
                         <!--begin::Button-->
 
-                      
+
 
 
                         <!--end::Button-->
@@ -264,7 +271,8 @@
                 <div class="modal-footer">
                     <input type="hidden" name="status" value="1" />
                     <input type="hidden" id="maintenanceId" name="maintenance_id" />
-                    <input type="submit" class="btn btn-primary font-weight-bold" value="{{ __('messages.complete') }}" />
+                    <input type="submit" class="btn btn-primary font-weight-bold"
+                        value="{{ __('messages.complete') }}" />
                     <button type="button" class="btn btn-light-primary font-weight-bold"
                         data-dismiss="modal">{{ __('messages.no') }}</button>
                 </div>
@@ -348,7 +356,7 @@
 
     $("#users_main_menu").addClass("menu-item-active");
 
- 
+
     $(document).on('click', '.edit-status', function() {
         let id = $(this).attr('maintenance_id')
         let status = $(this).attr('status')
@@ -435,7 +443,7 @@
                 render: function(data, type, row) {
                     return data.make + " " + data.model + " - " + data.reg_no
                 }
-            },  {
+            }, {
                 data: 'maintenance_at',
                 title: 'Maintenance&nbsp;Date',
                 render: function(data, type, row) {
@@ -450,13 +458,13 @@
             }, {
                 data: 'current_engine_hours',
                 title: 'Current&nbsp;Engine&nbsp;Hours',
-                render:function(data,type,row){
-                    if(data != null ){
+                render: function(data, type, row) {
+                    if (data != null) {
                         return data
                     }
                     return 0
                 }
-               
+
             }, {
                 data: 'hours',
                 title: 'Parameter',
@@ -466,7 +474,7 @@
                     if (row.status == 1) {
                         return "<span class='badge badge-success'>Completed</span>"
                     } else if (row.type == "Time" && row.preventive != 2) {
-                        if (row.expiry_status =='expired') {
+                        if (row.expiry_status == 'expired') {
                             return "<span class='badge badge-danger'>Expired</span>"
                         }
                         return "Hours&nbsp;Left:<span class='badge badge-warning'>" + data +
@@ -476,7 +484,7 @@
                     }
                 }
 
-            },  {
+            }, {
                 data: 'preventive',
                 title: 'Type',
                 render: function(data, type, row) {
@@ -516,13 +524,13 @@
                     if (row.status == 0) {
                         html += '<div class="row">'
                         html += '<a href="javascript:;" maintenance_id=' + data +
-                            ' class="edit-maintenance btn btn-sm btn-clean btn-icon mr-2" title="{{  __("messages.edit_details") }}">	                            <span class="svg-icon svg-icon-md">	                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">	                                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">	                                        <rect x="0" y="0" width="24" height="24"></rect>	                                        <path d="M8,17.9148182 L8,5.96685884 C8,5.56391781 8.16211443,5.17792052 8.44982609,4.89581508 L10.965708,2.42895648 C11.5426798,1.86322723 12.4640974,1.85620921 13.0496196,2.41308426 L15.5337377,4.77566479 C15.8314604,5.0588212 16,5.45170806 16,5.86258077 L16,17.9148182 C16,18.7432453 15.3284271,19.4148182 14.5,19.4148182 L9.5,19.4148182 C8.67157288,19.4148182 8,18.7432453 8,17.9148182 Z" fill="#000000" fill-rule="nonzero" transform="translate(12.000000, 10.707409) rotate(-135.000000) translate(-12.000000, -10.707409) "></path>	                                        <rect fill="#000000" opacity="0.3" x="5" y="20" width="15" height="2" rx="1"></rect>	                                    </g>	                                </svg>	                            </span></a>'
+                            ' class="edit-maintenance btn btn-sm btn-clean btn-icon mr-2" title="{{ __('messages.edit_details') }}">	                            <span class="svg-icon svg-icon-md">	                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">	                                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">	                                        <rect x="0" y="0" width="24" height="24"></rect>	                                        <path d="M8,17.9148182 L8,5.96685884 C8,5.56391781 8.16211443,5.17792052 8.44982609,4.89581508 L10.965708,2.42895648 C11.5426798,1.86322723 12.4640974,1.85620921 13.0496196,2.41308426 L15.5337377,4.77566479 C15.8314604,5.0588212 16,5.45170806 16,5.86258077 L16,17.9148182 C16,18.7432453 15.3284271,19.4148182 14.5,19.4148182 L9.5,19.4148182 C8.67157288,19.4148182 8,18.7432453 8,17.9148182 Z" fill="#000000" fill-rule="nonzero" transform="translate(12.000000, 10.707409) rotate(-135.000000) translate(-12.000000, -10.707409) "></path>	                                        <rect fill="#000000" opacity="0.3" x="5" y="20" width="15" height="2" rx="1"></rect>	                                    </g>	                                </svg>	                            </span></a>'
                         // console.log(row.blocked);
                         html += '&nbsp;<a href="javascript:;" maintenance_id=' + data +
-                            ' class="delete-maintenance btn btn-sm btn-clean btn-icon" title={{  __("messages.delete") }}>	                            <span class="svg-icon svg-icon-md">	                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">	                                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">	                                        <rect x="0" y="0" width="24" height="24"></rect>	                                        <path d="M6,8 L6,20.5 C6,21.3284271 6.67157288,22 7.5,22 L16.5,22 C17.3284271,22 18,21.3284271 18,20.5 L18,8 L6,8 Z" fill="#000000" fill-rule="nonzero"></path>	                                        <path d="M14,4.5 L14,4 C14,3.44771525 13.5522847,3 13,3 L11,3 C10.4477153,3 10,3.44771525 10,4 L10,4.5 L5.5,4.5 C5.22385763,4.5 5,4.72385763 5,5 L5,5.5 C5,5.77614237 5.22385763,6 5.5,6 L18.5,6 C18.7761424,6 19,5.77614237 19,5.5 L19,5 C19,4.72385763 18.7761424,4.5 18.5,4.5 L14,4.5 Z" fill="#000000" opacity="0.3"></path>	                                    </g>	                                </svg>	                            </span>	                        </a>'
+                            ' class="delete-maintenance btn btn-sm btn-clean btn-icon" title={{ __('messages.delete') }}>	                            <span class="svg-icon svg-icon-md">	                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">	                                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">	                                        <rect x="0" y="0" width="24" height="24"></rect>	                                        <path d="M6,8 L6,20.5 C6,21.3284271 6.67157288,22 7.5,22 L16.5,22 C17.3284271,22 18,21.3284271 18,20.5 L18,8 L6,8 Z" fill="#000000" fill-rule="nonzero"></path>	                                        <path d="M14,4.5 L14,4 C14,3.44771525 13.5522847,3 13,3 L11,3 C10.4477153,3 10,3.44771525 10,4 L10,4.5 L5.5,4.5 C5.22385763,4.5 5,4.72385763 5,5 L5,5.5 C5,5.77614237 5.22385763,6 5.5,6 L18.5,6 C18.7761424,6 19,5.77614237 19,5.5 L19,5 C19,4.72385763 18.7761424,4.5 18.5,4.5 L14,4.5 Z" fill="#000000" opacity="0.3"></path>	                                    </g>	                                </svg>	                            </span>	                        </a>'
                         html += '&nbsp;<a href="javascript:;" maintenance_id=' + data +
                             '  status=' + row.status +
-                            ' class="edit-status btn btn-sm btn-clean btn-icon" title="{{ __("messages.update_status") }}">	                           <span class="svg-icon svg-icon-primary svg-icon-2x"><!--begin::Svg Icon | path:C:\wamp64\www\keenthemes\themes\metronic\theme\html\demo1\dist/../src/media/svg/icons\Shopping\Settings.svg--><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">        <rect opacity="0.200000003" x="0" y="0" width="24" height="24"/>        <path d="M4.5,7 L9.5,7 C10.3284271,7 11,7.67157288 11,8.5 C11,9.32842712 10.3284271,10 9.5,10 L4.5,10 C3.67157288,10 3,9.32842712 3,8.5 C3,7.67157288 3.67157288,7 4.5,7 Z M13.5,15 L18.5,15 C19.3284271,15 20,15.6715729 20,16.5 C20,17.3284271 19.3284271,18 18.5,18 L13.5,18 C12.6715729,18 12,17.3284271 12,16.5 C12,15.6715729 12.6715729,15 13.5,15 Z" fill="#000000" opacity="0.3"/>        <path d="M17,11 C15.3431458,11 14,9.65685425 14,8 C14,6.34314575 15.3431458,5 17,5 C18.6568542,5 20,6.34314575 20,8 C20,9.65685425 18.6568542,11 17,11 Z M6,19 C4.34314575,19 3,17.6568542 3,16 C3,14.3431458 4.34314575,13 6,13 C7.65685425,13 9,14.3431458 9,16 C9,17.6568542 7.65685425,19 6,19 Z" fill="#000000"/>    </g></svg><!--end::Svg Icon--></span>	                        </a'
+                            ' class="edit-status btn btn-sm btn-clean btn-icon" title="{{ __('messages.update_status') }}">	                           <span class="svg-icon svg-icon-primary svg-icon-2x"><!--begin::Svg Icon | path:C:\wamp64\www\keenthemes\themes\metronic\theme\html\demo1\dist/../src/media/svg/icons\Shopping\Settings.svg--><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">        <rect opacity="0.200000003" x="0" y="0" width="24" height="24"/>        <path d="M4.5,7 L9.5,7 C10.3284271,7 11,7.67157288 11,8.5 C11,9.32842712 10.3284271,10 9.5,10 L4.5,10 C3.67157288,10 3,9.32842712 3,8.5 C3,7.67157288 3.67157288,7 4.5,7 Z M13.5,15 L18.5,15 C19.3284271,15 20,15.6715729 20,16.5 C20,17.3284271 19.3284271,18 18.5,18 L13.5,18 C12.6715729,18 12,17.3284271 12,16.5 C12,15.6715729 12.6715729,15 13.5,15 Z" fill="#000000" opacity="0.3"/>        <path d="M17,11 C15.3431458,11 14,9.65685425 14,8 C14,6.34314575 15.3431458,5 17,5 C18.6568542,5 20,6.34314575 20,8 C20,9.65685425 18.6568542,11 17,11 Z M6,19 C4.34314575,19 3,17.6568542 3,16 C3,14.3431458 4.34314575,13 6,13 C7.65685425,13 9,14.3431458 9,16 C9,17.6568542 7.65685425,19 6,19 Z" fill="#000000"/>    </g></svg><!--end::Svg Icon--></span>	                        </a'
 
 
                         html += '</div>'

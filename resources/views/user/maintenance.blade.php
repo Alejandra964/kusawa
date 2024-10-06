@@ -81,8 +81,8 @@
                                 <a class="dropdown-item" href="#" id="routinePopover" data-toggle="popover"
                                     data-html="true"
                                     data-content="
-                                       <a class='text-center text-dark my-2' href='{{ url('/inspections/fuel') }}'>Fuel</a><br>
-                                       <a class='text-center text-dark my-2' href='{{ url('/inspections/electric') }}'>Electric</a>
+                                       <a class='text-center text-dark my-2' href='{{ url('/inspections/fuel') }}'>{{ __('messages.fuel') }}</a><br>
+                                       <a class='text-center text-dark my-2' href='{{ url('/inspections/electric') }}'>{{ __('messages.electric') }}</a>
                                    ">
                                     {{ __('messages.routine_inspections') }}
                                 </a>
@@ -538,9 +538,9 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button class="btn btn-primary font-weight-bold" type="submit">Update</button>
+                    <button class="btn btn-primary font-weight-bold" type="submit">{{ (__('messages.update')) }}</button>
                     <button type="button" class="btn btn-light-primary font-weight-bold"
-                        data-dismiss="modal">Close</button>
+                        data-dismiss="modal">{{ __('messages.cancel') }}</button>
                 </div>
             </form>
         </div>
