@@ -1,5 +1,19 @@
 @include('user.include.sidebar')
 @include('user.include.header')
+<style>
+     th:nth-child(2), td:nth-child(2) {
+            position: sticky;
+            left: 0;
+            background-color: white; /* Set background color so the sticky column looks natural */
+            z-index: 1; /* Ensure it stays on top */
+        }
+
+        /* Optional styling for horizontal scrolling */
+        .dataTables_wrapper {
+            overflow-x: scroll;
+        }
+  
+</style>
 <!--begin::Content-->
 <div class="content d-flex flex-column flex-column-fluid" id="kt_content">
     <!--begin::Subheader-->
@@ -1016,7 +1030,11 @@
             responsive: false,
             processing: false,
             serverSide: false,
-
+            scrollX: true,
+            scrollY: '500px',
+            scrollCollapse: true,
+            scrollX: true,
+            fixedHeader: true,
             ajax: {
                 url: "{{ url('operators') }}"
             },

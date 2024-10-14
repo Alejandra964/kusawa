@@ -16,6 +16,7 @@ return [
     'working' => 'Work in motion',
     'working_graph' => '<span style="width:50px;" >Working in Motion</span>',
     'working_hours' => 'Working Hours',
+    'working_hours_displacement' => 'Working Hours with Displacement',
     'status_idling' => 'Stationary Work',
     'shutdown' => 'Shutdown',
     'off' => 'Off',

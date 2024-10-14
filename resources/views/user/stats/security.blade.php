@@ -287,9 +287,9 @@
             method: "GET",
             dataType: "json",
             success: function(data) {
-                let id = (data.id / data.total) * 100
-                let license = (data.license / data.total) * 100
-                let training = (data.training / data.total) * 100
+                let id = 100 - (data.id / data.total) * 100
+                let license = 100 - (data.license / data.total) * 100
+                let training = 100 - (data.training / data.total) * 100
                 $("#id_count").html(id.toFixed(0) + "%")
                 $("#training_count").html(training.toFixed(0) + "%")
                 $("#license_count").html(license.toFixed(0) + "%")

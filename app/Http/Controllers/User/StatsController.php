@@ -589,7 +589,7 @@ class StatsController extends Controller
                 if ($value->device != null) {
                     if ($value->device->tc_device_id == $val->deviceId) {
                         $current_engine_hours = isset($val->attributes->io449) ? round($val->attributes->io449 / 3600) : 0;
-                        array_push($brands, [$current_engine_hours, $value->make]);
+                        array_push($brands, [$current_engine_hours, $value->reg_no]);
                     }
                 }
             }

@@ -1447,10 +1447,12 @@
                     <tr>
                         <th>{{ __('messages.time') }}</th>
                         <th>{{ __('messages.alarm_type') }}</th>
+                        <th>{{ __('messages.operator') }}</th>
                     </tr>
                 </thead>
                 <tbody id="activities_table_body">
                     <tr>
+                        <td >-</td>
                         <td >-</td>
                         <td >-</td>
                     </tr>
@@ -1839,7 +1841,7 @@
 
             if (alarms.length == 0) {
                 $("#activities_table_body").html(
-                    "<tr ><td colspan='2'>{{ __('messages.no_data') }}</td></tr>")
+                    "<tr ><td colspan='3'>{{ __('messages.no_data') }}</td></tr>")
 
             } else {
                 activity_table.clear();
@@ -1864,7 +1866,8 @@
                         type = alarms[i].attributes.alarm
                     }
                     // addTableRow([alarms[i].eventtime, type])
-                    activity_table.row.add([alarms[i].eventtime, type]).draw();
+                    let operator = alarms[i].operator != null ? alarms[i].operator.name : '-'
+                    activity_table.row.add([alarms[i].eventtime, type, operator]).draw();
 
 
                 }
@@ -1880,7 +1883,7 @@
 
             if (activities.length == 0) {
                 $("#activities_table_body").html(
-                    "<tr ><td colspan='2'>{{ __('messages.no_data') }}</td></tr>")
+                    "<tr ><td colspan='3'>{{ __('messages.no_data') }}</td></tr>")
 
             } else {
                 activity_table.clear();
@@ -1903,7 +1906,9 @@
                         type = activities[i].type
                     }
                     // addTableRow([activities[i].eventtime, type])
-                    activity_table.row.add([activities[i].eventtime, type]).draw();
+                    let operator = alarms[i].operator != null ? alarms[i].operator.name : '-'
+
+                    activity_table.row.add([activities[i].eventtime, type,operator]).draw();
                 }
             }
         });

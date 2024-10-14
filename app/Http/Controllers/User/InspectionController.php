@@ -79,15 +79,14 @@ class InspectionController extends Controller
             $users = ForkliftInspection::whereIn('forklift_id', $forklift_ids)->where('custom', 1)->where('rotuine', 0)->with('forklift', 'operator', 'bad')->orderBy('created_at', 'desc')->get();
             return DataTables::of($users)->make(true);
         }
-        $operatorIds = Forklift::where('company_id', Auth::user()->company_id)->pluck('operator_id');
-        $operatorIdsArray = explode(',', $operatorIds); // Split the comma-separated string into an array of IDs
-        $operatorIdsArray = array_map(function ($operatorId) {
-            $operatorId = trim($operatorId, "[]\"");
-            return ($operatorId !== "null") ? $operatorId : null;
-        }, $operatorIdsArray);
-        $operatorIdsArray = array_unique(array_filter($operatorIdsArray));
-        $operators = User::whereIn('id', $operatorIdsArray)
-            ->where('type', 'Forklift Operator')
+        // $operatorIds = Forklift::where('company_id', Auth::user()->company_id)->pluck('operator_id');
+        // $operatorIdsArray = explode(',', $operatorIds); // Split the comma-separated string into an array of IDs
+        // $operatorIdsArray = array_map(function ($operatorId) {
+        //     $operatorId = trim($operatorId, "[]\"");
+        //     return ($operatorId !== "null") ? $operatorId : null;
+        // }, $operatorIdsArray);
+        // $operatorIdsArray = array_unique(array_filter($operatorIdsArray));
+        $operators = User::where('type', 'Forklift Operator')
             ->where('company_id', Auth::user()->company_id)
             ->get();
         //dd($operators);

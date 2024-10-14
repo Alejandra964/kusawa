@@ -122,7 +122,7 @@
                                 <!--begin::Heading-->
                                 <div class="mb-2">
                                     <!--begin::Title-->
-                                    <p style="font-weight: bold;font-size: 17px;">{{ __('messages.use_of_fleet') }}</p>
+                                    <p style="font-weight: bold;font-size: 17px;">{{ __('messages.working_hours') }}</p>
                                     <!--end::Title-->
 
                                     <!--begin::Illustration-->
@@ -181,7 +181,7 @@
                                     <!--end::Statistics-->
 
                                     <!--begin::Description-->
-                                    <p style="font-weight: bold;font-size: 17px;">{{ __('messages.working_hours') }}</p>
+                                    <p style="font-weight: bold;font-size: 17px;">{{ __('messages.working_hours_displacement') }}</p>
                                     <!--end::Description-->
                                 </div>
                                 <!--end::Statistics-->
