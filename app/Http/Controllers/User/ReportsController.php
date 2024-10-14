@@ -167,6 +167,33 @@ class ReportsController extends Controller
         $from = $from_date . 'T04:00:00Z';
         $to = $to_date . 'T04:00:59Z';
         $data =  $this->TcDeviceService->all_alarms($request->deviceId, $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
+
+        $operators = User::where('type', 'Forklift Operator')->get();
+
+        foreach ($operators as $operator) {
+            foreach ($data['alarms'] as $key => &$val) {
+                $attr = json_decode($val->p_attributes);
+                $val->operator = null;
+                if (isset($attr->driverUniqueId)) {
+                    // dd($attr->driverUniqueId);
+                    $result = $this->convertStringToPattern($attr->driverUniqueId);
+                    // dd($result);
+                    if ($operator->ibutton_key == $result) {
+                        $val->operator = $operator;
+                    }
+                }
+            }
+            foreach ($data['activities'] as $key => &$val) {
+                $attr = json_decode($val->p_attributes);
+                $val->operator = null;
+                if (isset($attr->driverUniqueId)) {
+                    $result = $this->convertStringToPattern($attr->driverUniqueId);
+                    if ($operator->ibutton_key == $result) {
+                        $val->operator = $operator;
+                    }
+                }
+            }
+        }
         return $data;
     }
     public function getDevicePathIgnition(Request $request)

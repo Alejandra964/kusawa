@@ -1391,10 +1391,12 @@
                     <tr>
                         <th>{{ __('messages.time') }}</th>
                         <th>{{ __('messages.alarm_type') }} </th>
+                        <th>{{ __('messages.operator') }} </th>
                     </tr>
                 </thead>
                 <tbody id="activities_table_body">
                     <tr>
+                        <td>{{ __('messages.no_data') }}</td>
                         <td>{{ __('messages.no_data') }}</td>
                         <td>{{ __('messages.no_data') }}</td>
                     </tr>
@@ -1888,7 +1890,9 @@
                         type = alarms[i].attributes.alarm
                     }
                     // addTableRow([alarms[i].eventtime, type])
-                    activity_table.row.add([alarms[i].eventtime, type]).draw();
+                    let operator = alarms[i].operator != null ? alarms[i].operator.name : '-'
+
+                    activity_table.row.add([alarms[i].eventtime, type,operator]).draw();
 
 
                 }
@@ -1933,7 +1937,9 @@
                         type = activities[i].type
                     }
                     // addTableRow([activities[i].eventtime, type])
-                    activity_table.row.add([activities[i].eventtime, type]).draw();
+                    let operator = alarms[i].operator != null ? alarms[i].operator.name : '-'
+
+                    activity_table.row.add([activities[i].eventtime, type,operator]).draw();
 
 
                 }

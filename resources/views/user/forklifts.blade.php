@@ -804,6 +804,11 @@
             responsive: false,
             processing: false,
             serverSide: false,
+            scrollX: true,
+            scrollY: '500px',
+            scrollCollapse: true,
+            scrollX: true,
+            fixedHeader: true,
 
             ajax: {
                 url: "{{ url('/forklifts') }}"

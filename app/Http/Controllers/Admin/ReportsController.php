@@ -29,6 +29,7 @@ class ReportsController extends Controller
 
     function convertStringToPattern($input)
     {
+        return $input;
         // Check if the input string has an even length
         if (strlen($input) % 2 !== 0) {
             return "Input string must have an even number of characters.";
@@ -164,6 +165,33 @@ class ReportsController extends Controller
         $from = $from_date . 'T04:00:00Z';
         $to = $to_date . 'T04:00:59Z';
         $data =  $this->TcDeviceService->all_alarms($request->deviceId, $from, $to);
+
+        $operators = User::where('type', 'Forklift Operator')->get();
+
+        foreach ($operators as $operator) {
+            foreach ($data['alarms'] as $key => &$val) {
+                $attr = json_decode($val->p_attributes);
+                // $val->operator = null;
+                if (isset($attr->driverUniqueId)) {
+                    // dd($attr->driverUniqueId);
+                    $result = $this->convertStringToPattern($attr->driverUniqueId);
+                    // dd($result);
+                    if ($operator->ibutton_key == $result) {
+                        $val->operator = $operator;
+                    }
+                }
+            }
+            foreach ($data['activities'] as $key => &$val) {
+                $attr = json_decode($val->p_attributes);
+                // $val->operator = null;
+                if (isset($attr->driverUniqueId)) {
+                    $result = $this->convertStringToPattern($attr->driverUniqueId);
+                    if ($operator->ibutton_key == $result) {
+                        $val->operator = $operator;
+                    }
+                }
+            }
+        }
         return $data;
     }
     public function getDevicePathIgnition(Request $request)
@@ -1070,7 +1098,7 @@ class ReportsController extends Controller
         if (isset($request->warehouse_id)) {
             $operator = $operator->where('warehouse_id', $request->warehouse_id);
         }
-        $operator = $operator->with('company','warehouse')->paginate(10);
+        $operator = $operator->with('company', 'warehouse')->paginate(10);
         $forklift = Forklift::where('id', '>', 0)->with('device')->get();
         $device_ids = [];
         $operators_ids = [];
@@ -1234,6 +1262,6 @@ class ReportsController extends Controller
         // dd($parameters);
 
 
-        return view('admin.reports.scoring.scoring', compact('response', 'operator', 'from', 'to', 'weights', 'limits', 'parameters','warehouses'));
+        return view('admin.reports.scoring.scoring', compact('response', 'operator', 'from', 'to', 'weights', 'limits', 'parameters', 'warehouses'));
     }
 }

@@ -66,7 +66,7 @@
                         <div class="card h-md-100" dir="ltr" style="height: 450px;">
                             <div class="card-body d-flex flex-column">
                                 <div class="mb-2">
-                                    <p style="font-weight: bold;font-size: 17px;">{{ __('messages.use_of_fleet') }}</p>
+                                    <p style="font-weight: bold;font-size: 17px;">{{ __('messages.working_hours') }}</p>
                                     <div class="py-9 text-center">
                                         <div id="area-chart">
                                             <div class="spinner"></div>
@@ -80,7 +80,7 @@
                         <div class="card card-sides overflow-hidden h-md-50 mb-1" style="height:225px;">
                             <div class="card-body d-flex justify-content-between flex-column px-0 pb-0">
                                 <div class="mb-4 px-9">
-                                    <p style="font-weight: bold;font-size: 17px;">{{ __('messages.working_hours') }}</p>
+                                    <p style="font-weight: bold;font-size: 17px;">{{ __('messages.working_hours_displacement') }}</p>
                                 </div>
                                 <div id="kt_card_widget_13_chart"
                                     class="d-flex justify-content-center align-items-center min-h-auto pb-2"
