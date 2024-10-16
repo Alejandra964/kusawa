@@ -16,7 +16,7 @@ return [
     'dashboard' => 'Panel',
     'working' => 'Trabajando en movimiento',
     'working_hours' => 'Horas de trabajo',
-    'working_hours_displacement' => 'Jornada Laboral con Desplazamiento',
+    'working_hours_displacement' => 'Horas trabajadas con desplazamiento',
     'working_graph' => '<span style="width:50px;">Trabajando en movimiento</span>',
     'status_idling' => 'Trabajo Estacionario',
     'off' => 'Apagado',

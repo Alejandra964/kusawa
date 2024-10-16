@@ -67,7 +67,8 @@ class MaintenanceController extends Controller
         }
 
         $position = $this->TcDeviceService->devicePosition("deviceId=" . $device);
-        if(!isset($position[0]->attributes->io449)){
+        // dd($position);
+        if(isset($position[0]->attributes->io449)){
             $engineHours = $position[0]->attributes->io449;
             $engineHours = floor($engineHours / 3600);
         }else{
