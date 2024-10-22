@@ -111,51 +111,77 @@
             {{-- <ul class="navbar-nav ml-auto">
               <!-- Navbar Search -->
               <li class="nav-item"> --}}
-            <div class="pagination-links text-center">
-                <span>
-                    {{ __('messages.showing_entries', ['from' => $operator->firstItem(), 'to' => $operator->lastItem(), 'total' => $operator->total()]) }}
-
-                </span>
-                <ul class="pagination justify-content-center mt-3">
-                    {{-- Previous Page Link --}}
-                    @if ($operator->onFirstPage())
-                        <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.previous')">
-                            <span class="page-link" aria-hidden="true">&lsaquo;</span>
-                        </li>
-                    @else
-                        <li class="page-item">
-                            <a class="page-link" href="{{ $operator->previousPageUrl() . "&from=$from&to=$to" }}"
-                                rel="prev" aria-label="@lang('pagination.previous')">&lsaquo;</a>
-                        </li>
-                    @endif
-
-                    {{-- Pagination Elements --}}
-                    @foreach ($operator->getUrlRange(1, $operator->lastPage()) as $page => $url)
-                        @if ($page == $operator->currentPage())
-                            <li class="page-item active" aria-current="page"><span
-                                    class="page-link">{{ $page }}</span></li>
+                <div class="pagination-links text-center">
+                    <span>
+                        {{ __('messages.showing_entries', ['from' => $operator->firstItem(), 'to' => $operator->lastItem(), 'total' => $operator->total()]) }}
+                    </span>
+    
+                    <!-- Custom "Show Records" Form -->
+                    <form method="GET" action="{{ request()->url() }}" id="recordsPerPageForm"
+                        class="d-inline-block">
+                        <label for="recordsPerPage">Show:</label>
+                        <select id="recordsPerPage" name="perPage" class="form-control d-inline-block w-auto"
+                            onchange="this.form.submit()">
+                            <!-- Options for records per page -->
+                            <option value="10" {{ request()->input('perPage') == 10 ? 'selected' : '' }}>10</option>
+                            <option value="25" {{ request()->input('perPage') == 25 ? 'selected' : '' }}>25</option>
+                            <option value="50" {{ request()->input('perPage') == 50 ? 'selected' : '' }}>50</option>
+                            <option value="100" {{ request()->input('perPage') == 100 ? 'selected' : '' }}>100</option>
+                        </select>
+    
+                        <!-- Ensure other parameters like current page or filters are passed through -->
+                        <input type="hidden" name="page" value="{{ request()->input('page', 1) }}">
+                        <input type="hidden" name="from" value="{{ $from }}">
+                        <input type="hidden" name="to" value="{{ $to }}">
+                    </form>
+    
+                    <ul class="pagination justify-content-center mt-3">
+                        {{-- Previous Page Link --}}
+                        @if ($operator->onFirstPage())
+                            <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.previous')">
+                                <span class="page-link" aria-hidden="true">&lsaquo;</span>
+                            </li>
                         @else
-                            <li class="page-item"><a class="page-link"
-                                    href="{{ $url . "&from=$from&to=$to" }}">{{ $page }}</a></li>
+                            <li class="page-item">
+                                <a class="page-link"
+                                    href="{{ $operator->previousPageUrl() . "&from=$from&to=$to&perPage=" . request()->input('perPage') }}"
+                                    rel="prev" aria-label="@lang('pagination.previous')">&lsaquo;</a>
+                            </li>
                         @endif
-                    @endforeach
-
-                    {{-- Next Page Link --}}
-                    @if ($operator->hasMorePages())
-                        <li class="page-item">
-                            <a class="page-link" href="{{ $operator->nextPageUrl() . "&from=$from&to=$to" }}"
-                                rel="next" aria-label="@lang('pagination.next')">&rsaquo;</a>
-                        </li>
-                    @else
-                        <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.next')">
-                            <span class="page-link" aria-hidden="true">&rsaquo;</span>
-                        </li>
-                    @endif
-                </ul>
-                <span>
-                    {{ __('messages.page_no', ['current' => $operator->currentPage(), 'total' => $operator->lastPage()]) }}
-                </span>
-            </div>
+    
+                        {{-- Pagination Elements --}}
+                        @foreach ($operator->getUrlRange(1, $operator->lastPage()) as $page => $url)
+                            @if ($page == $operator->currentPage())
+                                <li class="page-item active" aria-current="page"><span
+                                        class="page-link">{{ $page }}</span></li>
+                            @else
+                                <li class="page-item">
+                                    <a class="page-link"
+                                        href="{{ $url . "&from=$from&to=$to&perPage=" . request()->input('perPage') }}">
+                                        {{ $page }}
+                                    </a>
+                                </li>
+                            @endif
+                        @endforeach
+    
+                        {{-- Next Page Link --}}
+                        @if ($operator->hasMorePages())
+                            <li class="page-item">
+                                <a class="page-link"
+                                    href="{{ $operator->nextPageUrl() . "&from=$from&to=$to&perPage=" . request()->input('perPage') }}"
+                                    rel="next" aria-label="@lang('pagination.next')">&rsaquo;</a>
+                            </li>
+                        @else
+                            <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.next')">
+                                <span class="page-link" aria-hidden="true">&rsaquo;</span>
+                            </li>
+                        @endif
+                    </ul>
+    
+                    <span>
+                        {{ __('messages.page_no', ['current' => $operator->currentPage(), 'total' => $operator->lastPage()]) }}
+                    </span>
+                </div>
 
             {{-- </li>
           </ul> --}}

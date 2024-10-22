@@ -119,8 +119,27 @@
             <div class="pagination-links text-center">
                 <span>
                     {{ __('messages.showing_entries', ['from' => $operator->firstItem(), 'to' => $operator->lastItem(), 'total' => $operator->total()]) }}
-
                 </span>
+
+                <!-- Custom "Show Records" Form -->
+                <form method="GET" action="{{ request()->url() }}" id="recordsPerPageForm"
+                    class="d-inline-block">
+                    <label for="recordsPerPage">Show:</label>
+                    <select id="recordsPerPage" name="perPage" class="form-control d-inline-block w-auto"
+                        onchange="this.form.submit()">
+                        <!-- Options for records per page -->
+                        <option value="10" {{ request()->input('perPage') == 10 ? 'selected' : '' }}>10</option>
+                        <option value="25" {{ request()->input('perPage') == 25 ? 'selected' : '' }}>25</option>
+                        <option value="50" {{ request()->input('perPage') == 50 ? 'selected' : '' }}>50</option>
+                        <option value="100" {{ request()->input('perPage') == 100 ? 'selected' : '' }}>100</option>
+                    </select>
+
+                    <!-- Ensure other parameters like current page or filters are passed through -->
+                    <input type="hidden" name="page" value="{{ request()->input('page', 1) }}">
+                    <input type="hidden" name="from" value="{{ $from }}">
+                    <input type="hidden" name="to" value="{{ $to }}">
+                </form>
+
                 <ul class="pagination justify-content-center mt-3">
                     {{-- Previous Page Link --}}
                     @if ($operator->onFirstPage())
@@ -129,7 +148,8 @@
                         </li>
                     @else
                         <li class="page-item">
-                            <a class="page-link" href="{{ $operator->previousPageUrl() . "&from=$from&to=$to" }}"
+                            <a class="page-link"
+                                href="{{ $operator->previousPageUrl() . "&from=$from&to=$to&perPage=" . request()->input('perPage') }}"
                                 rel="prev" aria-label="@lang('pagination.previous')">&lsaquo;</a>
                         </li>
                     @endif
@@ -140,15 +160,20 @@
                             <li class="page-item active" aria-current="page"><span
                                     class="page-link">{{ $page }}</span></li>
                         @else
-                            <li class="page-item"><a class="page-link"
-                                    href="{{ $url . "&from=$from&to=$to" }}">{{ $page }}</a></li>
+                            <li class="page-item">
+                                <a class="page-link"
+                                    href="{{ $url . "&from=$from&to=$to&perPage=" . request()->input('perPage') }}">
+                                    {{ $page }}
+                                </a>
+                            </li>
                         @endif
                     @endforeach
 
                     {{-- Next Page Link --}}
                     @if ($operator->hasMorePages())
                         <li class="page-item">
-                            <a class="page-link" href="{{ $operator->nextPageUrl() . "&from=$from&to=$to" }}"
+                            <a class="page-link"
+                                href="{{ $operator->nextPageUrl() . "&from=$from&to=$to&perPage=" . request()->input('perPage') }}"
                                 rel="next" aria-label="@lang('pagination.next')">&rsaquo;</a>
                         </li>
                     @else
@@ -157,6 +182,7 @@
                         </li>
                     @endif
                 </ul>
+
                 <span>
                     {{ __('messages.page_no', ['current' => $operator->currentPage(), 'total' => $operator->lastPage()]) }}
                 </span>
@@ -194,7 +220,8 @@
                         <input class="col-md-4 form-control" name="to" value="{{ $to }}"
                             type="date">
                         <div class="col-md-1">
-                            <button type="submit" class="btn btn-sm btn-primary">{{ __('messages.search') }}</button>
+                            <button type="submit"
+                                class="btn btn-sm btn-primary">{{ __('messages.search') }}</button>
                         </div>
 
                     </div>
@@ -548,21 +575,30 @@
                                                     $months1 = 0;
                                                     $months2 = 0;
                                                     $months3 = 0;
-                                                    if ($value->id_expiry != null && $value->id_expiry > date('Y-m-d', strtotime('now'))) {
+                                                    if (
+                                                        $value->id_expiry != null &&
+                                                        $value->id_expiry > date('Y-m-d', strtotime('now'))
+                                                    ) {
                                                         $html = strtotime($value->id_expiry) - strtotime('now');
                                                         $html = ceil($html / (30 * 24 * 60 * 60));
                                                         if ($months1 == 0 || $months1 > $html) {
                                                             $months1 = $html;
                                                         }
                                                     }
-                                                    if ($value->license_expiry != null && $value->license_expiry > date('Y-m-d', strtotime('now'))) {
+                                                    if (
+                                                        $value->license_expiry != null &&
+                                                        $value->license_expiry > date('Y-m-d', strtotime('now'))
+                                                    ) {
                                                         $html = strtotime($value->license_expiry) - strtotime('now');
                                                         $html = ceil($html / (30 * 24 * 60 * 60));
                                                         if ($months2 == 0 || $months2 > $html) {
                                                             $months2 = $html;
                                                         }
                                                     }
-                                                    if ($value->training_expiry != null && $value->training_expiry > date('Y-m-d', strtotime('now'))) {
+                                                    if (
+                                                        $value->training_expiry != null &&
+                                                        $value->training_expiry > date('Y-m-d', strtotime('now'))
+                                                    ) {
                                                         $html = strtotime($value->training_expiry) - strtotime('now');
                                                         $html = ceil($html / (30 * 24 * 60 * 60));
                                                         if ($months3 == 0 || $months3 > $html) {
@@ -579,12 +615,18 @@
                                                     } else {
                                                         echo '-';
                                                     }
-                                                    if ($value->license_renew != null && $value->training_image != null) {
+                                                    if (
+                                                        $value->license_renew != null &&
+                                                        $value->training_image != null
+                                                    ) {
                                                         echo date('d-M-Y', strtotime($value->license_renew)) . '<br>';
                                                     } else {
                                                         echo '-';
                                                     }
-                                                    if ($value->training_renew != null && $value->training_image != null) {
+                                                    if (
+                                                        $value->training_renew != null &&
+                                                        $value->training_image != null
+                                                    ) {
                                                         echo date('d-M-Y', strtotime($value->training_renew)) . '<br>';
                                                     } else {
                                                         echo '-';

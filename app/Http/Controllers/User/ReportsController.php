@@ -31,6 +31,7 @@ class ReportsController extends Controller
 
     function convertStringToPattern($input)
     {
+        return $input;
         // Check if the input string has an even length
         if (strlen($input) % 2 !== 0) {
             return "Input string must have an even number of characters.";
@@ -55,13 +56,13 @@ class ReportsController extends Controller
     public function control(Request $request)
     {
         // dd($request->all());    
-        // $forklift  = Forklift::where('company_id', Auth::user()->company_id)->where('device_id','!=', null)->with('device', 'company', 'warehouse', 'operator')->paginate(10);
+        // $forklift  = Forklift::where('company_id', Auth::user()->company_id)->where('device_id','!=', null)->with('device', 'company', 'warehouse', 'operator')->paginate($request->input('perPage', 10));
         $forklift = Forklift::where('forklifts.company_id', Auth::user()->company_id)
             // ->where('device_id', '!=', null)
             // ->where('device_id', '!=', 'Not assigned')
             ->leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names FROM forklifts LEFT JOIN users ON FIND_IN_SET(users.id, forklifts.operator_id) > 0 GROUP BY forklifts.id) as operator_names'), 'forklifts.id', '=', 'operator_names.id')
             ->with('device', 'company', 'warehouse')
-            ->paginate(10);
+            ->paginate($request->input('perPage', 10));
         $operators = User::where('type', 'Forklift Operator')->get();
 
         $device_ids = '';
@@ -167,33 +168,35 @@ class ReportsController extends Controller
         $from = $from_date . 'T04:00:00Z';
         $to = $to_date . 'T04:00:59Z';
         $data =  $this->TcDeviceService->all_alarms($request->deviceId, $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
+        // dd($data);
 
         $operators = User::where('type', 'Forklift Operator')->get();
+        // dd($operators);
 
         foreach ($operators as $operator) {
             foreach ($data['alarms'] as $key => &$val) {
-                $attr = json_decode($val->p_attributes);
-                $val->operator = null;
-                if (isset($attr->driverUniqueId)) {
-                    // dd($attr->driverUniqueId);
-                    $result = $this->convertStringToPattern($attr->driverUniqueId);
-                    // dd($result);
-                    if ($operator->ibutton_key == $result) {
-                        $val->operator = $operator;
-                    }
+                $attr = json_decode($val->p_attributes);          
+        
+                // $val->operator = null;
+                $result = $this->convertStringToPattern($attr->driverUniqueId);
+    
+                if ($operator->ibutton_key == $result) {
+                    $val->operator = $operator->toArray();
                 }
             }
-            foreach ($data['activities'] as $key => &$val) {
-                $attr = json_decode($val->p_attributes);
-                $val->operator = null;
+
+            foreach ($data['activities'] as $key => &$val2) {
+                $attr = json_decode($val2->p_attributes);
+                // $val2->operator = null;
                 if (isset($attr->driverUniqueId)) {
                     $result = $this->convertStringToPattern($attr->driverUniqueId);
                     if ($operator->ibutton_key == $result) {
-                        $val->operator = $operator;
+                        $val2->operator = $operator;
                     }
                 }
             }
         }
+        // dd($data['alarms']);
         return $data;
     }
     public function getDevicePathIgnition(Request $request)
@@ -230,7 +233,7 @@ class ReportsController extends Controller
             $from = $current_date . ' 00:00:00';
             $to = $current_date . ' 23:59:59';
         }
-        // $forklift  = Forklift::where('company_id', Auth::user()->company_id)->where('device_id','!=', null)->with('device', 'pending_maintenance', 'company', 'warehouse', 'operator')->withCount('total_inspections', 'observed_inspections', 'preventive')->paginate(10);
+        // $forklift  = Forklift::where('company_id', Auth::user()->company_id)->where('device_id','!=', null)->with('device', 'pending_maintenance', 'company', 'warehouse', 'operator')->withCount('total_inspections', 'observed_inspections', 'preventive')->paginate($request->input('perPage', 10));
         // dd($forklift);
         $forklift = Forklift::where('forklifts.company_id', Auth::user()->company_id)
             ->leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names FROM forklifts LEFT JOIN users ON FIND_IN_SET(users.id, forklifts.operator_id) > 0 GROUP BY forklifts.id) as operator_names'), 'forklifts.id', '=', 'operator_names.id')
@@ -241,7 +244,7 @@ class ReportsController extends Controller
                 $query->where('completed_at', '>=', $from)
                     ->where('completed_at', '<=', $to);
             }])
-            ->paginate(10);
+            ->paginate($request->input('perPage', 10));
         // dd($forklift);
         $device_ids = '';
         $data =  $this->TcDeviceService->positions();
@@ -403,13 +406,13 @@ class ReportsController extends Controller
     public function productivity(Request $request)
     {
         // if ($request->ajax()) {
-        // $forklift  = Forklift::where('company_id', Auth::user()->company_id)->where('device_id', '!=', null)->with('device', 'company', 'warehouse', 'operator')->paginate(10);
+        // $forklift  = Forklift::where('company_id', Auth::user()->company_id)->where('device_id', '!=', null)->with('device', 'company', 'warehouse', 'operator')->paginate($request->input('perPage', 10));
         $forklift = Forklift::where('forklifts.company_id', Auth::user()->company_id)
             // ->where('device_id', '!=', null)
             // ->where('device_id', '!=', 'Not assigned')
             ->leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names FROM forklifts LEFT JOIN users ON FIND_IN_SET(users.id, forklifts.operator_id) > 0 GROUP BY forklifts.id) as operator_names'), 'forklifts.id', '=', 'operator_names.id')
             ->with('device', 'company', 'warehouse')
-            ->paginate(10);
+            ->paginate($request->input('perPage', 10));
         $device_ids = '';
         $operators = User::where('company_id', Auth::user()->company_id)->where('type', 'Forklift Operator')->with('shift')->get();
         $data =  $this->TcDeviceService->positions();
@@ -581,7 +584,7 @@ class ReportsController extends Controller
     public function security(Request $request)
     {
         // if ($request->ajax()) {
-        // $forklift  = Forklift::where('company_id', Auth::user()->company_id)->where('device_id', '!=', null)->with('device', 'company', 'warehouse', 'operator', 'daily_checklist', 'pending_maintenance')->paginate(10);
+        // $forklift  = Forklift::where('company_id', Auth::user()->company_id)->where('device_id', '!=', null)->with('device', 'company', 'warehouse', 'operator', 'daily_checklist', 'pending_maintenance')->paginate($request->input('perPage', 10));
         $forklift = Forklift::where('forklifts.company_id', Auth::user()->company_id)
             // ->where('device_id', '!=', null)
             // ->where('device_id', '!=', 'Not assigned')
@@ -589,7 +592,7 @@ class ReportsController extends Controller
             // ->leftJoin('users', function ($join) {
             //     $join->on(DB::raw("FIND_IN_SET(users.id, forklifts.operator_id)"), '>', DB::raw("'0'"));
             // })
-            ->with('device', 'company', 'warehouse', 'daily_checklist', 'daily_observed', 'daily_observed.bad', 'daily_observed.good', 'pending_maintenance')->paginate(10);
+            ->with('device', 'company', 'warehouse', 'daily_checklist', 'daily_observed', 'daily_observed.bad', 'daily_observed.good', 'pending_maintenance')->paginate($request->input('perPage', 10));
         $device_ids = '';
         $operators = User::where('company_id', Auth::user()->company_id)->where('type', 'Forklift Operator')->get();
         $data =  $this->TcDeviceService->positions();
@@ -802,14 +805,14 @@ class ReportsController extends Controller
     public function forklift(Request $request)
     {
         // if ($request->ajax()) {
-        // $forklift  = Forklift::where('company_id', Auth::user()->company_id)->where('device_id', '!=', null)->with('device', 'company', 'warehouse', 'operator')->paginate(10);
+        // $forklift  = Forklift::where('company_id', Auth::user()->company_id)->where('device_id', '!=', null)->with('device', 'company', 'warehouse', 'operator')->paginate($request->input('perPage', 10));
         $forklift = Forklift::select('forklifts.*', DB::raw('operator_names.operator_names'))
             ->where('company_id', Auth::user()->company_id)
             // ->where('device_id', '!=', null)
             // ->where('device_id', '!=', 'Not assigned')
             ->leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names FROM forklifts LEFT JOIN users ON FIND_IN_SET(users.id, forklifts.operator_id) > 0 GROUP BY forklifts.id) as operator_names'), 'forklifts.id', '=', 'operator_names.id')
             ->with('device', 'company', 'warehouse')
-            ->paginate(10);
+            ->paginate($request->input('perPage', 10));
         $device_ids = '';
         $data =  $this->TcDeviceService->positions();
         $response = [];
@@ -892,7 +895,7 @@ class ReportsController extends Controller
     public function operator(Request $request)
     {
         // if ($request->ajax()) {
-        $operator  = User::where('type', "Forklift Operator")->where('company_id', Auth::user()->company_id)->with('company', 'warehouse')->paginate(10);
+        $operator  = User::where('type', "Forklift Operator")->where('company_id', Auth::user()->company_id)->with('company', 'warehouse')->paginate($request->input('perPage', 10));
         // dd($operator);
 
         if (isset($request->from)) {
@@ -911,7 +914,7 @@ class ReportsController extends Controller
     public function operator_scoring(Request $request)
     {
         // if ($request->ajax()) {
-        $operator  = User::where('company_id', Auth::user()->company_id)->where('type', "Forklift Operator")->with('company')->paginate(10);
+        $operator  = User::where('company_id', Auth::user()->company_id)->where('type', "Forklift Operator")->with('company')->paginate($request->input('perPage', 10));
         $forklift = Forklift::where('company_id', Auth::user()->company_id)->where('id', '>', 0)->with('device')->get();
         $device_ids = [];
         $operators_ids = [];
@@ -1027,7 +1030,7 @@ class ReportsController extends Controller
             // ->where('device_id', '!=', 'Not assigned')
             ->with('pending_maintenance', 'general_hours')
             ->withCount('expired_general', 'expired_preventive', 'expired_corrective')
-            ->paginate(10);
+            ->paginate($request->input('perPage', 10));
         $device_ids = '';
         $data =  $this->TcDeviceService->positions();
         $response = [];
@@ -1087,14 +1090,14 @@ class ReportsController extends Controller
         // dd($this->convertStringToPattern('95000001A1CE2E01'));
         // dd(md5('12345678'));
         // if ($request->ajax()) {
-        // $operator  = User::where('company_id', Auth::user()->company_id)->where('type', "Forklift Operator")->with('company')->paginate(10);
+        // $operator  = User::where('company_id', Auth::user()->company_id)->where('type', "Forklift Operator")->with('company')->paginate($request->input('perPage', 10));
         $warehouses = $operator = User::where('company_id', Auth::user()->company_id)->where('type', "Forklift Operator");
         $warehouses =  $warehouses->pluck('warehouse_id')->toArray();
         $warehouses = Warehouse::whereIn('id', $warehouses)->get();
         if (isset($request->warehouse_id)) {
             $operator = $operator->where('warehouse_id', $request->warehouse_id);
         }
-        $operator = $operator->with('company','warehouse')->paginate(10);
+        $operator = $operator->with('company','warehouse')->paginate($request->input('perPage', 10));
         $forklift = Forklift::where('company_id', Auth::user()->company_id)->where('id', '>', 0)->with('device')->get();
         $device_ids = [];
         $operators_ids = [];
