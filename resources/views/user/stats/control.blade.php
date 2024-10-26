@@ -1230,9 +1230,11 @@
                         icon: redIcon
                     }).addTo(leaflet);
 
+                    let operator_name = item.operator !== undefined ? item.operator.name : 'No Operador';
+
                     // You can customize the marker icon and popup content as needed
                     marker.bindPopup(
-                        `Operator: ${item.operator.name}<br>Forklift: ${item.forklift.make} - ${item.forklift.reg_no}<br>Speed: ${(item.speed * 1.85).toFixed(1)} kmh<br>Event Time: ${item.eventtime}`
+                        `Operator: ${operator_name}<br>Forklift: ${item.forklift.make} - ${item.forklift.reg_no}<br>Speed: ${(item.speed * 1.85).toFixed(1)} kmh<br>Event Time: ${item.eventtime}`
                     );
                 }
             });
@@ -1272,9 +1274,10 @@
                         icon: redIcon
                     }).addTo(leaflet);
 
+                    let operator_name = item.operator !== undefined ? item.operator.name : 'No Operador';
                     // You can customize the marker icon and popup content as needed
                     marker.bindPopup(
-                        `Operator: ${item.operator.name}<br>Forklift: ${item.forklift.make} - ${item.forklift.reg_no}<br>Speed: ${(item.speed * 1.85).toFixed(1)} kmh<br>Event Time: ${item.eventtime}`
+                        `Operator: ${operator_name}<br>Forklift: ${item.forklift.make} - ${item.forklift.reg_no}<br>Speed: ${(item.speed * 1.85).toFixed(1)} kmh<br>Event Time: ${item.eventtime}`
                     );
                 }
             });
@@ -1316,9 +1319,10 @@
                         icon: redIcon
                     }).addTo(leaflet);
 
+                    let operator_name = item.operator !== undefined ? item.operator.name : 'No Operador';
                     // You can customize the marker icon and popup content as needed
                     marker.bindPopup(
-                        `Operator: ${item.operator.name}<br>Forklift: ${item.forklift.make} - ${item.forklift.reg_no}<br>Speed: ${(item.speed * 1.85).toFixed(1)} kmh<br>Event Time: ${item.eventtime}`
+                        `Operator: ${operator_name}<br>Forklift: ${item.forklift.make} - ${item.forklift.reg_no}<br>Speed: ${(item.speed * 1.85).toFixed(1)} kmh<br>Event Time: ${item.eventtime}`
                     );
                 }
             });
@@ -1357,9 +1361,10 @@
                         icon: redIcon
                     }).addTo(leaflet);
 
+                    let operator_name = item.operator !== undefined ? item.operator.name : 'No Operador';
                     // You can customize the marker icon and popup content as needed
                     marker.bindPopup(
-                        `Operator: ${item.operator.name}<br>Forklift: ${item.forklift.make} - ${item.forklift.reg_no}<br>Speed: ${(item.speed * 1.85).toFixed(1)} kmh<br>Event Time: ${item.eventtime}`
+                        `Operator: ${operator_name}<br>Forklift: ${item.forklift.make} - ${item.forklift.reg_no}<br>Speed: ${(item.speed * 1.85).toFixed(1)} kmh<br>Event Time: ${item.eventtime}`
                     );
                 }
             });

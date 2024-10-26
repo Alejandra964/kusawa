@@ -7,9 +7,12 @@ use App\Models\Device;
 use App\Models\Forklift;
 use App\Models\ForkliftInspection;
 use App\Models\InspectionQuestion;
+use App\Models\Limit;
 use App\Models\Maintenance;
 use App\Models\MaintenanceParameter;
+use App\Models\Parameter;
 use App\Models\User;
+use App\Models\Weight;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Services\TcDeviceService;
@@ -679,7 +682,7 @@ class StatsController extends Controller
                 $shift_hours += $op->shift->hours;
             }
         }
-        $shift_hours = $shift_hours == 0 ? $shift_hours : 8;
+        $shift_hours = $shift_hours != 0 ? $shift_hours : 8;
 
 
         $device_ids  = '';
@@ -901,105 +904,333 @@ class StatsController extends Controller
         $data['avg'] = number_format(($total / count($forklift)), 1);
         return $data;
     }
-    public function operator_scoring($from, $to)
+    public function operator_scoring( Request $request , $from, $to)
     {
-        $operator  = User::where('company_id', Auth::user()->company_id)->where('type', "Forklift Operator")->with('company', 'daily_inspection')->get();
-        $forklifts = Forklift::where('company_id', Auth::user()->company_id)->with('device')->get();
-        foreach ($forklifts as $fork) {
-            $ids = explode(',', $fork->operator_id);
-            foreach ($operator as &$op) {
-                if (in_array($op->id, $ids)) {
-                    $op->forklift = $fork;
-                }
-            }
+        $operator  = User::where('company_id', Auth::user()->company_id)->where('type', "Forklift Operator")->with('company', 'daily_inspection','warehouse');
+        if (isset($request->warehouse_id)) {
+            $operator = $operator->where('warehouse_id', $request->warehouse_id);
         }
+        $operator = $operator->paginate($request->input('perPage', 10));;
+        $forklift = Forklift::where('company_id', Auth::user()->company_id)->with('device')->get();
         $device_ids = [];
+        $operators_ids = [];
         $response = [];
-        foreach ($operator as $value) {
-            if (isset($value->forklift->device)) {
-                array_push($device_ids, $value->forklift->device->tc_device_id);
+        foreach ($forklift as $value) {
+            if (isset($value->device)) {
+                // $device_ids .= "deviceId=" . $value->device->tc_device_id . "&";
+                array_push($device_ids, $value->device->tc_device_id);
             }
         }
-        $from = $from . 'T04:00:00Z';
-        $to = $to . 'T23:59:59Z';
-        $data =  $this->TcDeviceService->operatorAlarms($device_ids, $from, $to);
-        $counter = 0;
+
+        foreach ($operator as $value) {
+            array_push($operators_ids, $value->id);
+        }
+        // dd($device_ids);
+        // $device_ids = substr($device_ids, 0, -1);
+        if (isset($request->from)) {
+            $from = $request->from . 'T04:00:00Z';
+            $to = $request->to . 'T23:59:59Z';
+        } else {
+            $current_date = date('Y-m-d', strtotime('now'));
+            $from = $current_date . 'T04:00:00Z';
+            $to = $current_date . 'T23:59:59Z';
+        }
+
+        $fromDate = new DateTime($from);
+        $toDate = new DateTime($to);
+
+        // Calculate the difference in days
+        $difference = $fromDate->diff($toDate)->days + 1;
+
+        // dd($difference);
+        $inspections = ForkliftInspection::whereIn('operator_id', $operators_ids)
+            ->whereBetween('created_at', [$from, $to])
+            ->selectRaw('operator_id, count(*) as count')
+            ->groupBy('operator_id')
+            ->get();
+        // dd($inspections);
+
+
+
+        $data =  $this->TcDeviceService->operatorAlarms($device_ids, $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
+        // dd($data);
+
         foreach ($operator as $key => $value) {
             $response[$key] = $value;
             $response[$key]->braking  = 0;
+            $braking_event  = [];
             $response[$key]->impacts  = 0;
+            $impacts_event  = [];
             $response[$key]->accelerations  = 0;
+            $accelerations_event  = [];
+            $response[$key]->cornering  = 0;
+            $cornering_event  = [];
             $response[$key]->speed  = 0;
+            $speed_event  = [];
             $response[$key]->idle  = 0;
+            $idle_event  = [];
+
+
+            $response[$key]->daily_inspection = $difference;
+            foreach ($inspections as $ins) {
+                if ($ins->operator_id == $value->id) {
+                    $response[$key]->daily_inspection = $difference - $ins->count;
+                }
+            }
             foreach ($data as $d) {
                 foreach ($d['hardBreaking'] as $val) {
+                    // dd($val);
                     $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
                     if ($value->ibutton_key == $result) {
                         $response[$key]->braking++;
-                        $counter++;
+                        $braking_event[] = $val;
                     }
                 }
                 foreach ($d['impacts'] as $val) {
                     $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
                     if ($value->ibutton_key == $result) {
                         $response[$key]->impacts++;
-                        $counter++;
+                        $impacts_event[] = $val;
                     }
                 }
                 foreach ($d['harshAcceleration'] as $val) {
                     $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
                     if ($value->ibutton_key == $result) {
                         $response[$key]->accelerations++;
-                        $counter++;
+                        $accelerations_event[] = $val;
                     }
                 }
                 foreach ($d['OverSpeed'] as $val) {
                     $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
                     if ($value->ibutton_key == $result) {
                         $response[$key]->speed++;
-                        $counter++;
+                        $speed_event[] = $val;
                     }
                 }
                 foreach ($d['idle'] as $val) {
                     $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
                     if ($value->ibutton_key == $result) {
                         $response[$key]->idle++;
-                        $counter++;
+                        $idle_event[] = $val;
+                    }
+                }
+                foreach ($d['hardCornering'] as $val) {
+                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
+                    if ($value->ibutton_key == $result) {
+                        $response[$key]->cornering++;
+                        $cornering_event[] = $val;
                     }
                 }
             }
+
+            $response[$key]->braking_event = $braking_event;
+            $response[$key]->impacts_event = $impacts_event;
+            $response[$key]->accelerations_event = $accelerations_event;
+            $response[$key]->cornering_event = $cornering_event;
+            $response[$key]->idle_event = $idle_event;
         }
+
+        $from = explode("T", $from)[0];
+        $to = explode("T", $to)[0];
+        // dd($response);
+        $alarmWeights = Weight::where('company_id' , Auth::user()->company_id)->get();
+        // $weights = [];
+        $weights['impacts'] = 10;
+        $weights['daily_checklist'] = 20;
+        $weights['speeding'] = 10;
+        $weights['idling'] = 10;
+        $weights['hardBraking'] = 10;
+        $weights['hardCornering'] = 10;
+        $weights['excessiveAcceleration'] = 10;
+        $weights['documentation'] = 20;
+        foreach ($alarmWeights as $key => $value) {
+            $weights[$value->name] = $value->value;
+        }
+        // dd($weights);
+        $alarmLimits = Limit::where('company_id' , Auth::user()->company_id)->get();
+
+        $limits['impacts'] = 10;
+        $limits['speeding'] = 10;
+        $limits['idling'] = 10;
+        $limits['hardBraking'] = 10;
+        $limits['hardCornering'] = 10;
+        $limits['excessiveAcceleration'] = 10;
+
+        foreach ($alarmLimits as $key => $value) {
+            $limits[$value->name] = $value->value;
+        }
+        // dd($limits);
+
+        $parametersArray = Parameter::where('company_id' , Auth::user()->company_id)->get();
+        // dd($parametersArray);
+
+
+        $parameters['parameter_model_operator'] = 80;
+        $parameters['parameter_safe_operator'] = 50;
+        $parameters['parameter_risky_operator'] = 49;
+        foreach ($parametersArray as $key => $value) {
+            $parameters[$value->name] = $value->value;
+        }
+        // dd($parameters);
+
+
+
         $data = [];
         $data['optimum'] = 0;
         $data['medium'] = 0;
         $data['defficient'] = 0;
         $data['total'] = 0;
         $total = 0;
-        foreach ($response as &$value) {
+
+
+        foreach ($response as $key => &$value) {
+
             $document = 0;
-            if (in_array(null, [$value->id_card, $value->license_image, $value->training_image])) {
-                $document = 1;
+            if (
+                in_array(null, [
+                    $value->id_card,
+                    $value->license_image,
+                    $value->training_image,
+                ])
+            ) {
+                // $document = $weights['documentation'];
+                $document = 0;
             } else {
-                $expiryDates = [$value->training_expiry, $value->id_expiry, $value->license_expiry];
+                $document = $weights['documentation'];
+                $expiryDates = [
+                    $value->training_expiry,
+                    $value->id_expiry,
+                    $value->license_expiry,
+                ];
                 $currentDate = strtotime('now');
                 foreach ($expiryDates as $expiryDate) {
                     if ($expiryDate !== null && strtotime($expiryDate) < $currentDate) {
-                        $document = 1;
+                        $document = 0;
                         break;
                     }
                 }
             }
-            $daily_inspection = $value->daily_inspection == null ? 1 : 0;
-            $score = $value->impacts + $value->speed + $value->braking + $value->idle + $daily_inspection + $document;
-            if ($score < 2) {
-                $data['optimum']++;
-            } elseif ($score < 6) {
-                $data['medium']++;
+            $daily_inspection =
+                $value->daily_inspection == null ? $weights['daily_checklist'] : ($value->daily_inspection * $weights['daily_checklist']);
+
+
+            $braking = $value->braking;
+            if ($braking > 0) {
+                $start = json_decode($value->braking_event[0]->p_attributes)->io449;
+                $end = json_decode($value->braking_event[count($value->braking_event) - 1]->p_attributes)->io449;
+                $engineHours = (($end - $start) / 3600);
+                $engineHours = $engineHours == 0 ? 1 : $engineHours;
+                $valuePerHour = $braking / $engineHours;
+                $deviation = abs($valuePerHour - $limits['hardBraking']) / ($limits['hardBraking'] > 0 ? $limits['hardBraking'] : 5);
+                $deviation = $deviation > 100 ? 100 : $deviation;
+                $componentScrore = 100 - ($deviation * 100 / ($limits['hardBraking'] > 0 ? $limits['hardBraking'] : 5));
+                // dd($componentScrore);
+                $brakingScore = ($weights['hardBraking'] * $componentScrore);
+                $brakingScore = round($brakingScore / 100, 2);
             } else {
-                $data['defficient']++;
+                $brakingScore  = 0;
             }
+            // dd($brakingScore);
+
+            $impacts = $value->impacts;
+            if ($impacts > 0) {
+                $start = json_decode($value->impacts_event[0]->p_attributes)->io449;
+                $end = json_decode($value->impacts_event[count($value->impacts_event) - 1]->p_attributes)->io449;
+                $engineHours = (($end - $start) / 3600);
+                $valuePerHour = $impacts / $engineHours;
+                $deviation = ($valuePerHour - $limits['impacts']) / ($limits['impacts'] > 0 ? $limits['impacts'] : 5);
+                $deviation = $deviation > 100 ? 100 : $deviation;
+                $componentScrore = 100 - ($deviation * 100 / ($limits['impacts'] > 0 ? $limits['impacts'] : 5));
+                $impactScore = ($weights['impacts'] * $componentScrore);
+                $impactScore = round($impactScore / 100, 2);
+            } else {
+                $impactScore  = 0;
+            }
+
+            $cornering = $value->cornering;
+            if ($cornering > 0) {
+                $start = json_decode($value->cornering_event[0]->p_attributes)->io449;
+                $end = json_decode($value->cornering_event[count($value->cornering_event) - 1]->p_attributes)->io449;
+                $engineHours = (($end - $start) / 3600);
+                $valuePerHour = $cornering / $engineHours;
+                $deviation = ($valuePerHour - $limits['hardCornering']) / ($limits['hardCornering'] > 0 ? $limits['hardCornering'] : 5);
+                $deviation = $deviation > 100 ? 100 : $deviation;
+                $componentScrore = 100 - ($deviation * 100 / ($limits['hardCornering'] > 0 ? $limits['hardCornering'] : 5));
+                $corneringScore = ($weights['hardCornering'] * $componentScrore);
+                $corneringScore = number_format($corneringScore / 100, 2);
+            } else {
+                $corneringScore  = 0;
+            }
+
+            $accelerations = $value->accelerations;
+            if ($accelerations > 0) {
+                $start = json_decode($value->accelerations_event[0]->p_attributes)->io449;
+                $end = json_decode($value->accelerations_event[count($value->accelerations_event) - 1]->p_attributes)->io449;
+                $engineHours = (($end - $start) / 3600);
+                $valuePerHour = $accelerations / $engineHours;
+                $deviation = ($valuePerHour - $limits['excessiveAcceleration']) / ($limits['excessiveAcceleration'] > 0 ? $limits['excessiveAcceleration'] : 5);
+                $deviation = $deviation > 100 ? 100 : $deviation;
+                $componentScrore = 100 - ($deviation * 100 / ($limits['excessiveAcceleration'] > 0 ? $limits['excessiveAcceleration'] : 5));
+                $accelerationScore = ($weights['excessiveAcceleration'] * $componentScrore);
+                $accelerationScore = number_format($accelerationScore / 100, 2);
+            } else {
+                $accelerationScore  = 0;
+            }
+
+            $speed = $value->speed;
+            if ($speed > 0) {
+                $start = json_decode($value->speed_event[0]->p_attributes)->io449;
+                $end = json_decode($value->speed_event[count($value->speed_event) - 1]->p_attributes)->io449;
+                $engineHours = (($end - $start) / 3600);
+                $valuePerHour = $speed / $engineHours;
+                $deviation = ($valuePerHour - $limits['speeding']) / ($limits['speeding'] > 0 ? $limits['speeding'] : 5);
+                $deviation = $deviation > 100 ? 100 : $deviation;
+                $componentScrore = 100 - ($deviation * 100 / ($limits['speeding'] > 0 ? $limits['speeding'] : 5));
+                $speedScore = number_format($weights['speeding'] * $componentScrore, 2);
+            } else {
+                $speedScore  = 0;
+            }
+
+            $idle = $value->idle;
+            if ($idle > 0) {
+                $start = json_decode($value->idle_event[0]->p_attributes)->io449;
+                $end = json_decode($value->idle_event[count($value->idle_event) - 1]->p_attributes)->io449;
+                $engineHours = (($end - $start) / 3600);
+                $valuePerHour = $idle / $engineHours;
+                $deviation = ($valuePerHour - $limits['idle']) / ($limits['idle'] > 0 ? $limits['idle'] : 5);
+                $deviation = $deviation > 100 ? 100 : $deviation;
+                $componentScrore = 100 - ($deviation * 100 / ($limits['idle'] > 0 ? $limits['idle'] : 5));
+                $idleScore = ($weights['idle'] * $componentScrore);
+                $idleScore = number_format($idleScore / 100, 2);
+            } else {
+                $idleScore  = 0;
+            }
+          
+            $score = 100 -
+                number_format($impactScore +
+                    $speedScore +
+                    $brakingScore +
+                    $idleScore +
+                    $accelerationScore +
+                    $corneringScore +
+                    $daily_inspection +
+                    $document, 2);
+
+            if ($score >= $parameters['parameter_model_operator']) {
+                $data['optimum']++;
+            }elseif($score >= $parameters['parameter_safe_operator']){
+                $data['medium']++;
+
+            }else{
+                $data['defficient']++;
+
+            }
+
+
+
             $value->score = $score;
-            $total += $score;
+                     
+
         }
         $data['response'] = $response;
         return $data;
