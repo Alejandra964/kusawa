@@ -86,8 +86,8 @@ class DashboardController extends Controller
             }
         }
         $originalArray =  $this->DashboardService->shifts(substr($device_ids, 0, -1));
-        // dd($originalArray);
         $newArray = [];
+        $total_summary = 0.0;
         foreach ($originalArray as $item) {
             $fromHour = $item->from;
             $newArray[$fromHour] = [];
@@ -98,6 +98,7 @@ class DashboardController extends Controller
             } else {
                 foreach ($item->summary as $deviceData) {
                     $differenceInSeconds = number_format(($deviceData->engineHours) / 3600000, 1);
+                    $total_summary += (float) $differenceInSeconds;
                     $newArray[$fromHour][$deviceData->deviceId] = $differenceInSeconds;
                 }
             }
@@ -134,7 +135,9 @@ class DashboardController extends Controller
             }
         }
         // dd($newArray2);
-        return $newArray2;
+        $response['report'] = $newArray2;
+        $response['hours'] = $total_summary;
+        return $response;
     }
 
 

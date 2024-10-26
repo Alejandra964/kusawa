@@ -235,16 +235,17 @@ class DashboardService
         $current_time = time();
         $report = [];
 
+        $total_summary = 0.0;
+
         for ($i = 0; $i < 8; $i++) {
             $to = date('Y-m-d H:i:s', strtotime("+3 hours", strtotime($from)));
 
-            // Check if the 'to' time exceeds the current time
             if (strtotime($to) > $current_time) {
                 break;
             }
 
-            $from_time = str_replace(' ', 'T', $from) . "Z";
-            $to_time = str_replace(' ', 'T', $to) . "Z";
+            $from_time = str_replace(' ', 'T', date("Y-m-d H:i:s", strtotime('+4 hours' . $from))) . "Z";
+            $to_time = str_replace(' ', 'T', date("Y-m-d H:i:s", strtotime('+4 hours' . $to))) . "Z";
             $data = $device_ids . '&from=' . $from_time . '&to=' . $to_time;
 
             // Assuming you have a curl method similar to the one you used
@@ -252,18 +253,22 @@ class DashboardService
             $summary = json_decode($summary->response);
 
             $object = new stdClass();
-            if($summary != null){
+            if ($summary != null) {
+           
                 $object->summary = $summary;
-                $object->from = date("h a",strtotime($from ));
-                $object->to = date("h a",strtotime($to ));
-            }else{
+                $object->from = date("h a", strtotime($from));
+                $object->to = date("h a", strtotime($to));
+            } else {
                 $object->summary = null;
-                $object->from = date("h a",strtotime($from ));
-                $object->to = date("h a",strtotime($to ));
+                $object->from = date("h a", strtotime($from));
+                $object->to = date("h a", strtotime($to));
             }
             array_push($report, $object);
             $from = $to;
         }
+        // $response['report'] = $report;
+        // $response['hours'] = $total_summary;
+
         return $report;
     }
 }

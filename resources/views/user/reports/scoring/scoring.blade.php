@@ -915,19 +915,19 @@
                                                 $value->daily_inspection == null ? $weights['daily_checklist'] : ($value->daily_inspection * $weights['daily_checklist']);
 
 
-                                            $braking = $value->braking;
+                                                $braking = $value->braking;
                                             if($braking > 0){
                                                 $start = json_decode($value->braking_event[0]->p_attributes)->io449 ;
                                                 $end = json_decode($value->braking_event[count($value->braking_event) - 1]->p_attributes)->io449 ;
                                                 $engineHours = (($end - $start) / 3600);
                                                 $engineHours= $engineHours == 0 ? 1 : $engineHours;
                                                 $valuePerHour = $braking / $engineHours ;
-                                                $deviation = abs($valuePerHour - $limits['hardBraking']) / $limits['hardBraking'];
+                                                $deviation = abs($valuePerHour - $limits['hardBraking']) / ($limits['hardBraking'] > 0 ? $limits['hardBraking'] : 5);
                                                 $deviation = $deviation > 100 ? 100 : $deviation;
-                                                $componentScrore = 100 - ($deviation * 100 / $limits['hardBraking'] );
+                                                $componentScrore = 100 - ($deviation * 100 / ($limits['hardBraking'] > 0 ? $limits['hardBraking'] : 5) );
                                                 // dd($componentScrore);
                                                 $brakingScore = ($weights['hardBraking'] * $componentScrore);
-                                                $brakingScore = number_format($brakingScore / 100,2);
+                                                $brakingScore = round($brakingScore / 100,2);
                                             }else{
                                                 $brakingScore  = 0;
                                             }
@@ -939,11 +939,11 @@
                                                 $end = json_decode($value->impacts_event[count($value->impacts_event) - 1]->p_attributes)->io449 ;
                                                 $engineHours = (($end - $start) / 3600);
                                                 $valuePerHour = $impacts / $engineHours ;
-                                                $deviation = ($valuePerHour - $limits['impacts']) / $limits['impacts'];
+                                                $deviation = ($valuePerHour - $limits['impacts']) / ($limits['impacts'] > 0 ? $limits['impacts'] : 5);
                                                 $deviation = $deviation > 100 ? 100 : $deviation;
-                                                $componentScrore = 100 - ($deviation * 100 / $limits['impacts'] );
+                                                $componentScrore = 100 - ($deviation * 100 / ($limits['impacts'] > 0 ? $limits['impacts'] : 5) );
                                                 $impactScore = ($weights['impacts'] * $componentScrore);
-                                                $impactScore = number_format($impactScore / 100,2);
+                                                $impactScore = round($impactScore / 100,2);
                                             }else{
                                                 $impactScore  = 0;
                                             }
@@ -954,9 +954,9 @@
                                                 $end = json_decode($value->cornering_event[count($value->cornering_event) - 1]->p_attributes)->io449 ;
                                                 $engineHours = (($end - $start) / 3600);
                                                 $valuePerHour = $cornering / $engineHours ;
-                                                $deviation = ($valuePerHour - $limits['hardCornering']) / $limits['hardCornering'];
+                                                $deviation = ($valuePerHour - $limits['hardCornering']) / ($limits['hardCornering'] > 0 ?$limits['hardCornering'] : 5);
                                                 $deviation = $deviation > 100 ? 100 : $deviation;
-                                                $componentScrore = 100 - ($deviation * 100 / $limits['hardCornering'] );
+                                                $componentScrore = 100 - ($deviation * 100 / ($limits['hardCornering'] > 0 ?$limits['hardCornering'] : 5) );
                                                 $corneringScore = ($weights['hardCornering'] * $componentScrore);
                                                 $corneringScore = number_format($corneringScore / 100,2);
                                             }else{
@@ -969,9 +969,9 @@
                                                 $end = json_decode($value->accelerations_event[count($value->accelerations_event) - 1]->p_attributes)->io449 ;
                                                 $engineHours = (($end - $start) / 3600);
                                                 $valuePerHour = $accelerations / $engineHours ;
-                                                $deviation = ($valuePerHour - $limits['excessiveAcceleration']) / $limits['excessiveAcceleration'];
+                                                $deviation = ($valuePerHour - $limits['excessiveAcceleration']) / ($limits['excessiveAcceleration'] > 0 ? $limits['excessiveAcceleration'] : 5);
                                                 $deviation = $deviation > 100 ? 100 : $deviation;
-                                                $componentScrore = 100 - ($deviation * 100 / $limits['excessiveAcceleration'] );
+                                                $componentScrore = 100 - ($deviation * 100 / ($limits['excessiveAcceleration'] > 0 ? $limits['excessiveAcceleration'] : 5) );
                                                 $accelerationScore = ($weights['excessiveAcceleration'] * $componentScrore);
                                                 $accelerationScore = number_format($accelerationScore / 100,2);
                                             }else{
@@ -984,10 +984,10 @@
                                                 $end = json_decode($value->speed_event[count($value->speed_event) - 1]->p_attributes)->io449 ;
                                                 $engineHours = (($end - $start) / 3600);
                                                 $valuePerHour = $speed / $engineHours ;
-                                                $deviation = ($valuePerHour - $limits['speeding']) / $limits['speeding'];
+                                                $deviation = ($valuePerHour - $limits['speeding']) / ($limits['speeding'] > 0 ? $limits['speeding'] : 5);
                                                 $deviation = $deviation > 100 ? 100 : $deviation;
-                                                $componentScrore = 100 - ($deviation * 100 / $limits['speeding'] );
-                                                $speedScore =number_format($weights['speeding'] * $componentScrore,2);
+                                                $componentScrore = 100 - ($deviation * 100 / ($limits['speeding'] > 0 ? $limits['speeding'] : 5) );
+                                                $speedScore =number_format ($weights['speeding'] * $componentScrore,2);
                                             }else{
                                                 $speedScore  = 0;
                                             }
@@ -998,9 +998,9 @@
                                                 $end = json_decode($value->idle_event[count($value->idle_event) - 1]->p_attributes)->io449 ;
                                                 $engineHours = (($end - $start) / 3600);
                                                 $valuePerHour = $idle / $engineHours ;
-                                                $deviation = ($valuePerHour - $limits['idle']) / $limits['idle'];
+                                                $deviation = ($valuePerHour - $limits['idle']) / ($limits['idle'] > 0 ? $limits['idle'] : 5);
                                                 $deviation = $deviation > 100 ? 100 : $deviation;
-                                                $componentScrore = 100 - ($deviation * 100 / $limits['idle'] );
+                                                $componentScrore = 100 - ($deviation * 100 / ($limits['idle'] > 0 ? $limits['idle'] : 5) );
                                                 $idleScore = ($weights['idle'] * $componentScrore);
                                                 $idleScore = number_format($idleScore / 100,2);
                                             }else{

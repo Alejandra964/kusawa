@@ -66,7 +66,7 @@
                         <div class="card h-md-100" dir="ltr" style="height: 450px;">
                             <div class="card-body d-flex flex-column">
                                 <div class="mb-2">
-                                    <p style="font-weight: bold;font-size: 17px;">{{ __('messages.working_hours') }}</p>
+                                    <p style="font-weight: bold;font-size: 17px;">{{ __('messages.working_hours') }} <span id="working_hours"></span> </p>
                                     <div class="py-9 text-center">
                                         <div id="area-chart">
                                             <div class="spinner"></div>
@@ -993,7 +993,10 @@
                 $("#area-chart").html('')
                 console.log(data);
 
-                var originalData = data
+                $("#working_hours").html( " ("+ data.hours.toFixed(1) + ") ")
+
+                var originalData =   data.report
+
                 var categories = Object.keys(originalData);
                 var series = [];
                 var colors = [];
