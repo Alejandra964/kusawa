@@ -1141,9 +1141,49 @@ class StatsController extends Controller
         $total = 0;
 
 
+        foreach ($response as &$value) {
+
+            if (!isset($value->total_braking)) {
+                $value->total_braking = $value->braking;
+            } else {
+                $value->total_braking += $value->braking;
+            }
+
+            if (!isset($value->total_impact)) {
+                $value->total_impact = $value->impacts;
+            } else {
+                $value->total_impact += $value->impacts;
+            }
+
+            if (!isset($value->total_cornering)) {
+                $value->total_cornering = $value->cornering;
+            } else {
+                $value->total_cornering += $value->cornering;
+            }
+
+            if (!isset($value->total_acceleration)) {
+                $value->total_acceleration = $value->accelerations;
+            } else {
+                $value->total_acceleration += $value->accelerations;
+            }
+
+            if (!isset($value->total_speed)) {
+                $value->total_speed = $value->speed;
+            } else {
+                $value->total_speed += $value->speed;
+            }
+
+            if (!isset($value->total_idle)) {
+                $value->total_idle = $value->idle;
+            } else {
+                $value->total_idle += $value->idle;
+            }
+        }
+
         foreach ($response as $key => &$value) {
 
-            $document = 0;
+
+            $document = $weights['documentation'] ?? 5;
             if (
                 in_array(null, [
                     $value->id_card,
@@ -1151,10 +1191,8 @@ class StatsController extends Controller
                     $value->training_image,
                 ])
             ) {
-                // $document = $weights['documentation'];
                 $document = 0;
             } else {
-                $document = $weights['documentation'];
                 $expiryDates = [
                     $value->training_expiry,
                     $value->id_expiry,
@@ -1168,133 +1206,110 @@ class StatsController extends Controller
                     }
                 }
             }
+
+            // Daily Inspection Score
             $daily_inspection =
-                $value->daily_inspection == null ? $weights['daily_checklist'] : ($value->daily_inspection * $weights['daily_checklist']);
+                $value->daily_inspection == null ? $weights['daily_checklist'] ?? 0 : 0;
+
+            // Calculating scores for different metrics with checks for weights and limits
+            $brakingScore = isset($weights['hardBraking'], $limits['hardBraking'])
+                ? calculateScore(
+                    $value->braking,
+                    $value->braking_event,
+                    $limits['hardBraking'],
+                    $weights['hardBraking'],
+                    $value->total_braking,
+                )
+                : 0;
+
+            $impactScore = isset($weights['impacts'], $limits['impacts'])
+                ? calculateScore(
+                    $value->impacts,
+                    $value->impacts_event,
+                    $limits['impacts'],
+                    $weights['impacts'],
+                    $value->total_impact,
+                )
+                : 0;
+
+            $corneringScore = isset($weights['hardCornering'], $limits['hardCornering'])
+                ? calculateScore(
+                    $value->cornering,
+                    $value->cornering_event,
+                    $limits['hardCornering'],
+                    $weights['hardCornering'],
+                    $value->total_cornering,
+                )
+                : 0;
+
+            $accelerationScore = isset(
+                $weights['excessiveAcceleration'],
+                $limits['excessiveAcceleration'],
+            )
+                ? calculateScore(
+                    $value->accelerations,
+                    $value->accelerations_event,
+                    $limits['excessiveAcceleration'],
+                    $weights['excessiveAcceleration'],
+                    $value->total_acceleration,
+                )
+                : 0;
+
+            $speedScore = isset($weights['speeding'], $limits['speeding'])
+                ? calculateScore(
+                    $value->speed,
+                    $value->speed_event,
+                    $limits['speeding'],
+                    $weights['speeding'],
+                    $value->total_speed,
+                )
+                : 0;
+
+            $idleScore = isset($weights['idle'], $limits['idle'])
+                ? calculateScore(
+                    $value->idle,
+                    $value->idle_event,
+                    $limits['idle'],
+                    $weights['idle'],
+                    $value->total_idle,
+                )
+                : 0;
+
+            // Total Score Calculation
+            $score = number_format(
+                100 -
+                    ($impactScore +
+                        $speedScore +
+                        $brakingScore +
+                        $idleScore +
+                        $accelerationScore +
+                        $corneringScore) +
+                    ($daily_inspection != 0
+                        ? $daily_inspection
+                        : 0 - $weights['daily_checklist']) +
+                    ($document != 0 ? $document : 0 - $weights['documentation']),
+                2,
+            );
 
 
-            $braking = $value->braking;
-            if ($braking > 0) {
-                $start = json_decode($value->braking_event[0]->p_attributes)->io449;
-                $end = json_decode($value->braking_event[count($value->braking_event) - 1]->p_attributes)->io449;
-                $engineHours = (($end - $start) / 3600);
-                $engineHours = $engineHours == 0 ? 1 : $engineHours;
-                $valuePerHour = $braking / $engineHours;
-                $deviation = abs($valuePerHour - $limits['hardBraking']) / ($limits['hardBraking'] > 0 ? $limits['hardBraking'] : 5);
-                $deviation = $deviation > 100 ? 100 : $deviation;
-                $componentScrore = 100 - ($deviation * 100 / ($limits['hardBraking'] > 0 ? $limits['hardBraking'] : 5));
-                // dd($componentScrore);
-                $brakingScore = ($weights['hardBraking'] * $componentScrore);
-                $brakingScore = round($brakingScore / 100, 2);
-            } else {
-                $brakingScore  = 0;
-            }
-            // dd($brakingScore);
-
-            $impacts = $value->impacts;
-            if ($impacts > 0) {
-                $start = json_decode($value->impacts_event[0]->p_attributes)->io449;
-                $end = json_decode($value->impacts_event[count($value->impacts_event) - 1]->p_attributes)->io449;
-                $engineHours = (($end - $start) / 3600);
-                $valuePerHour = $impacts / $engineHours;
-                $deviation = ($valuePerHour - $limits['impacts']) / ($limits['impacts'] > 0 ? $limits['impacts'] : 5);
-                $deviation = $deviation > 100 ? 100 : $deviation;
-                $componentScrore = 100 - ($deviation * 100 / ($limits['impacts'] > 0 ? $limits['impacts'] : 5));
-                $impactScore = ($weights['impacts'] * $componentScrore);
-                $impactScore = round($impactScore / 100, 2);
-            } else {
-                $impactScore  = 0;
-            }
-
-            $cornering = $value->cornering;
-            if ($cornering > 0) {
-                $start = json_decode($value->cornering_event[0]->p_attributes)->io449;
-                $end = json_decode($value->cornering_event[count($value->cornering_event) - 1]->p_attributes)->io449;
-                $engineHours = (($end - $start) / 3600);
-                $valuePerHour = $cornering / $engineHours;
-                $deviation = ($valuePerHour - $limits['hardCornering']) / ($limits['hardCornering'] > 0 ? $limits['hardCornering'] : 5);
-                $deviation = $deviation > 100 ? 100 : $deviation;
-                $componentScrore = 100 - ($deviation * 100 / ($limits['hardCornering'] > 0 ? $limits['hardCornering'] : 5));
-                $corneringScore = ($weights['hardCornering'] * $componentScrore);
-                $corneringScore = number_format($corneringScore / 100, 2);
-            } else {
-                $corneringScore  = 0;
-            }
-
-            $accelerations = $value->accelerations;
-            if ($accelerations > 0) {
-                $start = json_decode($value->accelerations_event[0]->p_attributes)->io449;
-                $end = json_decode($value->accelerations_event[count($value->accelerations_event) - 1]->p_attributes)->io449;
-                $engineHours = (($end - $start) / 3600);
-                $valuePerHour = $accelerations / $engineHours;
-                $deviation = ($valuePerHour - $limits['excessiveAcceleration']) / ($limits['excessiveAcceleration'] > 0 ? $limits['excessiveAcceleration'] : 5);
-                $deviation = $deviation > 100 ? 100 : $deviation;
-                $componentScrore = 100 - ($deviation * 100 / ($limits['excessiveAcceleration'] > 0 ? $limits['excessiveAcceleration'] : 5));
-                $accelerationScore = ($weights['excessiveAcceleration'] * $componentScrore);
-                $accelerationScore = number_format($accelerationScore / 100, 2);
-            } else {
-                $accelerationScore  = 0;
-            }
-
-            $speed = $value->speed;
-            if ($speed > 0) {
-                $start = json_decode($value->speed_event[0]->p_attributes)->io449;
-                $end = json_decode($value->speed_event[count($value->speed_event) - 1]->p_attributes)->io449;
-                $engineHours = (($end - $start) / 3600);
-                $valuePerHour = $speed / $engineHours;
-                $deviation = ($valuePerHour - $limits['speeding']) / ($limits['speeding'] > 0 ? $limits['speeding'] : 5);
-                $deviation = $deviation > 100 ? 100 : $deviation;
-                $componentScrore = 100 - ($deviation * 100 / ($limits['speeding'] > 0 ? $limits['speeding'] : 5));
-                $speedScore = number_format($weights['speeding'] * $componentScrore, 2);
-            } else {
-                $speedScore  = 0;
-            }
-
-            $idle = $value->idle;
-            if ($idle > 0) {
-                $start = json_decode($value->idle_event[0]->p_attributes)->io449;
-                $end = json_decode($value->idle_event[count($value->idle_event) - 1]->p_attributes)->io449;
-                $engineHours = (($end - $start) / 3600);
-                $valuePerHour = $idle / $engineHours;
-                $deviation = ($valuePerHour - $limits['idle']) / ($limits['idle'] > 0 ? $limits['idle'] : 5);
-                $deviation = $deviation > 100 ? 100 : $deviation;
-                $componentScrore = 100 - ($deviation * 100 / ($limits['idle'] > 0 ? $limits['idle'] : 5));
-                $idleScore = ($weights['idle'] * $componentScrore);
-                $idleScore = number_format($idleScore / 100, 2);
-            } else {
-                $idleScore  = 0;
-            }
-          
-            $score = 100 -
-                number_format($impactScore +
-                    $speedScore +
-                    $brakingScore +
-                    $idleScore +
-                    $accelerationScore +
-                    $corneringScore +
-                    $daily_inspection +
-                    $document, 2);
 
             if ($score >= $parameters['parameter_model_operator']) {
                 $data['optimum']++;
-            }elseif($score >= $parameters['parameter_safe_operator']){
+            } elseif ($score >= $parameters['parameter_safe_operator']) {
                 $data['medium']++;
-
-            }else{
+            } else {
                 $data['defficient']++;
-
             }
 
 
 
             $value->score = $score;
-                     
-
         }
         $data['response'] = $response;
         return $data;
     }
 
-    function calculateScore($metric, $events, $limit, $weight,$total)
+    function calculateScore($metric, $events, $limit, $weight, $total)
     {
         if ($metric > 0 && count($events) > 0 && $weight > 0) {
             $start = json_decode($events[0]->p_attributes)->io449 ?? 0;
@@ -1318,7 +1333,5 @@ class StatsController extends Controller
             }
         }
         return 0;
-
-
     }
 }
