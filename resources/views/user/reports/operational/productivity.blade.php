@@ -41,6 +41,24 @@
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
 
+    <style>
+        .multiselect-container.dropdown-menu {
+            height: 450px;
+            overflow-y: scroll;
+        }
+
+        th:nth-child(2),
+        td:nth-child(2) {
+            position: sticky;
+            left: 0;
+            background-color: white;
+            z-index: 1;
+        }
+
+        .dataTables_wrapper {
+            overflow-x: scroll;
+        }
+    </style>
 
 
 </head>
@@ -121,78 +139,78 @@
             {{-- <ul class="navbar-nav ml-auto">
               <!-- Navbar Search -->
               <li class="nav-item"> --}}
-                <div class="pagination-links text-center">
-                    <span>
-                        {{ __('messages.showing_entries', ['from' => $forklift->firstItem(), 'to' => $forklift->lastItem(), 'total' => $forklift->total()]) }}
-                    </span>
-    
-                    <!-- Custom "Show Records" Form -->
-                    <form method="GET" action="{{ request()->url() }}" id="recordsPerPageForm"
-                        class="d-inline-block">
-                        <label for="recordsPerPage">Show:</label>
-                        <select id="recordsPerPage" name="perPage" class="form-control d-inline-block w-auto"
-                            onchange="this.form.submit()">
-                            <!-- Options for records per page -->
-                            <option value="10" {{ request()->input('perPage') == 1 ? 'selected' : '' }}>10</option>
-                            <option value="25" {{ request()->input('perPage') == 25 ? 'selected' : '' }}>25</option>
-                            <option value="50" {{ request()->input('perPage') == 50 ? 'selected' : '' }}>50</option>
-                            <option value="100" {{ request()->input('perPage') == 100 ? 'selected' : '' }}>100</option>
-                        </select>
-    
-                        <!-- Ensure other parameters like current page or filters are passed through -->
-                        <input type="hidden" name="page" value="{{ request()->input('page', 1) }}">
-                        <input type="hidden" name="from" value="{{ $from }}">
-                        <input type="hidden" name="to" value="{{ $to }}">
-                    </form>
-    
-                    <ul class="pagination justify-content-center mt-3">
-                        {{-- Previous Page Link --}}
-                        @if ($forklift->onFirstPage())
-                            <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.previous')">
-                                <span class="page-link" aria-hidden="true">&lsaquo;</span>
+            <div class="pagination-links text-center">
+                <span>
+                    {{ __('messages.showing_entries', ['from' => $forklift->firstItem(), 'to' => $forklift->lastItem(), 'total' => $forklift->total()]) }}
+                </span>
+
+                <!-- Custom "Show Records" Form -->
+                <form method="GET" action="{{ request()->url() }}" id="recordsPerPageForm"
+                    class="d-inline-block">
+                    <label for="recordsPerPage">Show:</label>
+                    <select id="recordsPerPage" name="perPage" class="form-control d-inline-block w-auto"
+                        onchange="this.form.submit()">
+                        <!-- Options for records per page -->
+                        <option value="10" {{ request()->input('perPage') == 1 ? 'selected' : '' }}>10</option>
+                        <option value="25" {{ request()->input('perPage') == 25 ? 'selected' : '' }}>25</option>
+                        <option value="50" {{ request()->input('perPage') == 50 ? 'selected' : '' }}>50</option>
+                        <option value="100" {{ request()->input('perPage') == 100 ? 'selected' : '' }}>100</option>
+                    </select>
+
+                    <!-- Ensure other parameters like current page or filters are passed through -->
+                    <input type="hidden" name="page" value="{{ request()->input('page', 1) }}">
+                    <input type="hidden" name="from" value="{{ $from }}">
+                    <input type="hidden" name="to" value="{{ $to }}">
+                </form>
+
+                <ul class="pagination justify-content-center mt-3">
+                    {{-- Previous Page Link --}}
+                    @if ($forklift->onFirstPage())
+                        <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.previous')">
+                            <span class="page-link" aria-hidden="true">&lsaquo;</span>
+                        </li>
+                    @else
+                        <li class="page-item">
+                            <a class="page-link"
+                                href="{{ $forklift->previousPageUrl() . "&from=$from&to=$to&perPage=" . request()->input('perPage') }}"
+                                rel="prev" aria-label="@lang('pagination.previous')">&lsaquo;</a>
+                        </li>
+                    @endif
+
+                    {{-- Pagination Elements --}}
+                    @foreach ($forklift->getUrlRange(1, $forklift->lastPage()) as $page => $url)
+                        @if ($page == $forklift->currentPage())
+                            <li class="page-item active" aria-current="page">
+                                <span class="page-link">{{ $page }}</span>
                             </li>
                         @else
                             <li class="page-item">
                                 <a class="page-link"
-                                    href="{{ $forklift->previousPageUrl() . "&from=$from&to=$to&perPage=" . request()->input('perPage') }}"
-                                    rel="prev" aria-label="@lang('pagination.previous')">&lsaquo;</a>
+                                    href="{{ $url . "&from=$from&to=$to&perPage=" . request()->input('perPage') }}">
+                                    {{ $page }}
+                                </a>
                             </li>
                         @endif
-    
-                        {{-- Pagination Elements --}}
-                        @foreach ($forklift->getUrlRange(1, $forklift->lastPage()) as $page => $url)
-                            @if ($page == $forklift->currentPage())
-                                <li class="page-item active" aria-current="page">
-                                    <span class="page-link">{{ $page }}</span>
-                                </li>
-                            @else
-                                <li class="page-item">
-                                    <a class="page-link"
-                                        href="{{ $url . "&from=$from&to=$to&perPage=" . request()->input('perPage') }}">
-                                        {{ $page }}
-                                    </a>
-                                </li>
-                            @endif
-                        @endforeach
-    
-                        {{-- Next Page Link --}}
-                        @if ($forklift->hasMorePages())
-                            <li class="page-item">
-                                <a class="page-link"
-                                    href="{{ $forklift->nextPageUrl() . "&from=$from&to=$to&perPage=" . request()->input('perPage') }}"
-                                    rel="next" aria-label="@lang('pagination.next')">&rsaquo;</a>
-                            </li>
-                        @else
-                            <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.next')">
-                                <span class="page-link" aria-hidden="true">&rsaquo;</span>
-                            </li>
-                        @endif
-                    </ul>
-    
-                    <span>
-                        {{ __('messages.page_no', ['current' => $forklift->currentPage(), 'total' => $forklift->lastPage()]) }}
-                    </span>
-                </div>
+                    @endforeach
+
+                    {{-- Next Page Link --}}
+                    @if ($forklift->hasMorePages())
+                        <li class="page-item">
+                            <a class="page-link"
+                                href="{{ $forklift->nextPageUrl() . "&from=$from&to=$to&perPage=" . request()->input('perPage') }}"
+                                rel="next" aria-label="@lang('pagination.next')">&rsaquo;</a>
+                        </li>
+                    @else
+                        <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.next')">
+                            <span class="page-link" aria-hidden="true">&rsaquo;</span>
+                        </li>
+                    @endif
+                </ul>
+
+                <span>
+                    {{ __('messages.page_no', ['current' => $forklift->currentPage(), 'total' => $forklift->lastPage()]) }}
+                </span>
+            </div>
 
 
 
@@ -227,7 +245,8 @@
                         <input class="col-md-4 form-control" name="to" value="{{ $to }}"
                             type="date">
                         <div class="col-md-1">
-                            <button type="submit" class="btn btn-sm btn-primary">{{ __('messages.search') }}</button>
+                            <button type="submit"
+                                class="btn btn-sm btn-primary">{{ __('messages.search') }}</button>
                         </div>
 
                     </div>
@@ -715,7 +734,7 @@
                                     @php($total_ignition = 0)
                                     @php($counter = 0)
                                     @foreach ($response as $key => $value)
-                                    @php($counter++)
+                                        @php($counter++)
                                         <tr class="forklifts" data="{{ json_encode($value) }}"
                                             style="cursor:pointer">
 
@@ -771,7 +790,7 @@
                                             <td>{{ $value->forklift->status == 'Maintenance' ? '0' : '100' }}%</td>
                                             <td>{{ (int) $value->idle }}</td>
                                             <td>{{ (int) $value->utilization }}%</td>
-                                            <td>{{ number_format($value->drivingProductivity,2) }} km</td>
+                                            <td>{{ number_format($value->drivingProductivity, 2) }} km</td>
                                             <td>0 kg</td>
                                         </tr>
                                         @php($total_utilization += $value->forklift->status == 'Maintenance' ? 0 : 100)
@@ -785,10 +804,13 @@
                                         <th></th>
                                         <th>TOTAL&nbsp;{{ $counter == 0 ? 1 : $counter }}&nbsp;EQUIPOS</th>
                                         <th class="text-left"> </th>
-                                        <th>{{ number_format($total_utilization / ($counter == 0 ? 1 : $counter), 0) }}% </th>
+                                        <th>{{ number_format($total_utilization / ($counter == 0 ? 1 : $counter), 0) }}%
+                                        </th>
                                         <th>{{ number_format($total_idle / ($counter == 0 ? 1 : $counter), 0) }}</th>
-                                        <th>{{ number_format($total_ignition / ($counter == 0 ? 1 : $counter), 0) }}%</th>
-                                        <th>{{ number_format($total_driving / ($counter == 0 ? 1 : $counter), 2) }} km</th>
+                                        <th>{{ number_format($total_ignition / ($counter == 0 ? 1 : $counter), 0) }}%
+                                        </th>
+                                        <th>{{ number_format($total_driving / ($counter == 0 ? 1 : $counter), 2) }} km
+                                        </th>
                                         <th>0 kg</th>
                                     </tr>
                                 </tbody>

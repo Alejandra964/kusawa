@@ -42,6 +42,23 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
 
 
+    <style>
+         .multiselect-container.dropdown-menu {
+        height: 450px;
+        overflow-y: scroll;
+    }
+
+    th:nth-child(2), td:nth-child(2){
+            position: sticky;
+            left: 0;
+            background-color: white; 
+            z-index: 1; 
+        }
+
+        .dataTables_wrapper {
+            overflow-x: scroll;
+        }
+    </style>
 
 </head>
 <div class="sec-header">

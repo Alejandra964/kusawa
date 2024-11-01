@@ -38,6 +38,24 @@
     <link rel="shortcut icon" href="{{ asset('/assets/media/logos/geoliftec-title-logo.png') }}" />
 
 
+    <style>
+        .multiselect-container.dropdown-menu {
+            height: 450px;
+            overflow-y: scroll;
+        }
+
+        th:nth-child(3),
+        td:nth-child(3) {
+            position: sticky;
+            left: 0;
+            background-color: white;
+            z-index: 1;
+        }
+
+        .dataTables_wrapper {
+            overflow-x: scroll;
+        }
+    </style>
 
 </head>
 <div class="sec-header">
@@ -111,77 +129,78 @@
             {{-- <ul class="navbar-nav ml-auto">
               <!-- Navbar Search -->
               <li class="nav-item"> --}}
-                <div class="pagination-links text-center">
-                    <span>
-                        {{ __('messages.showing_entries', ['from' => $operator->firstItem(), 'to' => $operator->lastItem(), 'total' => $operator->total()]) }}
-                    </span>
-    
-                    <!-- Custom "Show Records" Form -->
-                    <form method="GET" action="{{ request()->url() }}" id="recordsPerPageForm"
-                        class="d-inline-block">
-                        <label for="recordsPerPage">Show:</label>
-                        <select id="recordsPerPage" name="perPage" class="form-control d-inline-block w-auto"
-                            onchange="this.form.submit()">
-                            <!-- Options for records per page -->
-                            <option value="10" {{ request()->input('perPage') == 10 ? 'selected' : '' }}>10</option>
-                            <option value="25" {{ request()->input('perPage') == 25 ? 'selected' : '' }}>25</option>
-                            <option value="50" {{ request()->input('perPage') == 50 ? 'selected' : '' }}>50</option>
-                            <option value="100" {{ request()->input('perPage') == 100 ? 'selected' : '' }}>100</option>
-                        </select>
-    
-                        <!-- Ensure other parameters like current page or filters are passed through -->
-                        <input type="hidden" name="page" value="{{ request()->input('page', 1) }}">
-                        <input type="hidden" name="from" value="{{ $from }}">
-                        <input type="hidden" name="to" value="{{ $to }}">
-                    </form>
-    
-                    <ul class="pagination justify-content-center mt-3">
-                        {{-- Previous Page Link --}}
-                        @if ($operator->onFirstPage())
-                            <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.previous')">
-                                <span class="page-link" aria-hidden="true">&lsaquo;</span>
-                            </li>
+            <div class="pagination-links text-center">
+                <span>
+                    {{ __('messages.showing_entries', ['from' => $operator->firstItem(), 'to' => $operator->lastItem(), 'total' => $operator->total()]) }}
+                </span>
+
+                <!-- Custom "Show Records" Form -->
+                <form method="GET" action="{{ request()->url() }}" id="recordsPerPageForm"
+                    class="d-inline-block">
+                    <label for="recordsPerPage">Show:</label>
+                    <select id="recordsPerPage" name="perPage" class="form-control d-inline-block w-auto"
+                        onchange="this.form.submit()">
+                        <!-- Options for records per page -->
+                        <option value="10" {{ request()->input('perPage') == 10 ? 'selected' : '' }}>10</option>
+                        <option value="25" {{ request()->input('perPage') == 25 ? 'selected' : '' }}>25</option>
+                        <option value="50" {{ request()->input('perPage') == 50 ? 'selected' : '' }}>50</option>
+                        <option value="100" {{ request()->input('perPage') == 100 ? 'selected' : '' }}>100</option>
+                    </select>
+
+                    <!-- Ensure other parameters like current page or filters are passed through -->
+                    <input type="hidden" name="page" value="{{ request()->input('page', 1) }}">
+                    <input type="hidden" name="from" value="{{ $from }}">
+                    <input type="hidden" name="warehouse_id" value="{{ $warehouse_id }}">
+                    <input type="hidden" name="to" value="{{ $to }}">
+                </form>
+
+                <ul class="pagination justify-content-center mt-3">
+                    {{-- Previous Page Link --}}
+                    @if ($operator->onFirstPage())
+                        <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.previous')">
+                            <span class="page-link" aria-hidden="true">&lsaquo;</span>
+                        </li>
+                    @else
+                        <li class="page-item">
+                            <a class="page-link"
+                                href="{{ $operator->previousPageUrl() . "&warehouse_id=$warehouse_id&from=$from&to=$to&perPage=" . request()->input('perPage') }}"
+                                rel="prev" aria-label="@lang('pagination.previous')">&lsaquo;</a>
+                        </li>
+                    @endif
+
+                    {{-- Pagination Elements --}}
+                    @foreach ($operator->getUrlRange(1, $operator->lastPage()) as $page => $url)
+                        @if ($page == $operator->currentPage())
+                            <li class="page-item active" aria-current="page"><span
+                                    class="page-link">{{ $page }}</span></li>
                         @else
                             <li class="page-item">
                                 <a class="page-link"
-                                    href="{{ $operator->previousPageUrl() . "&from=$from&to=$to&perPage=" . request()->input('perPage') }}"
-                                    rel="prev" aria-label="@lang('pagination.previous')">&lsaquo;</a>
+                                    href="{{ $url . "&warehouse_id=$warehouse_id&from=$from&to=$to&perPage=" . request()->input('perPage') }}">
+                                    {{ $page }}
+                                </a>
                             </li>
                         @endif
-    
-                        {{-- Pagination Elements --}}
-                        @foreach ($operator->getUrlRange(1, $operator->lastPage()) as $page => $url)
-                            @if ($page == $operator->currentPage())
-                                <li class="page-item active" aria-current="page"><span
-                                        class="page-link">{{ $page }}</span></li>
-                            @else
-                                <li class="page-item">
-                                    <a class="page-link"
-                                        href="{{ $url . "&from=$from&to=$to&perPage=" . request()->input('perPage') }}">
-                                        {{ $page }}
-                                    </a>
-                                </li>
-                            @endif
-                        @endforeach
-    
-                        {{-- Next Page Link --}}
-                        @if ($operator->hasMorePages())
-                            <li class="page-item">
-                                <a class="page-link"
-                                    href="{{ $operator->nextPageUrl() . "&from=$from&to=$to&perPage=" . request()->input('perPage') }}"
-                                    rel="next" aria-label="@lang('pagination.next')">&rsaquo;</a>
-                            </li>
-                        @else
-                            <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.next')">
-                                <span class="page-link" aria-hidden="true">&rsaquo;</span>
-                            </li>
-                        @endif
-                    </ul>
-    
-                    <span>
-                        {{ __('messages.page_no', ['current' => $operator->currentPage(), 'total' => $operator->lastPage()]) }}
-                    </span>
-                </div>
+                    @endforeach
+
+                    {{-- Next Page Link --}}
+                    @if ($operator->hasMorePages())
+                        <li class="page-item">
+                            <a class="page-link"
+                                href="{{ $operator->nextPageUrl() . "&warehouse_id=$warehouse_id&from=$from&to=$to&perPage=" . request()->input('perPage') }}"
+                                rel="next" aria-label="@lang('pagination.next')">&rsaquo;</a>
+                        </li>
+                    @else
+                        <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.next')">
+                            <span class="page-link" aria-hidden="true">&rsaquo;</span>
+                        </li>
+                    @endif
+                </ul>
+
+                <span>
+                    {{ __('messages.page_no', ['current' => $operator->currentPage(), 'total' => $operator->lastPage()]) }}
+                </span>
+            </div>
 
             {{-- </li>
           </ul> --}}
@@ -215,7 +234,8 @@
                         <input class="col-md-4 form-control" name="to" value="{{ $to }}"
                             type="date">
                         <div class="col-md-1">
-                            <button type="submit" class="btn btn-sm btn-primary">{{ __('messages.search') }}</button>
+                            <button type="submit"
+                                class="btn btn-sm btn-primary">{{ __('messages.search') }}</button>
                         </div>
 
                     </div>
@@ -236,8 +256,8 @@
                             class="row d-flex justify-content-center align-items-center min-h-auto p-6 mb-3"
                             style="">
                             <div class="col-md-9 p-0">
-                                <span><b>{!! __('messages.id') !!}: </b> <span id="operator_id">Toyota</span>
-                                </span><br>
+                                {{-- <span><b>{!! __('messages.id') !!}: </b> <span id="operator_id">Toyota</span>
+                                </span><br> --}}
                                 <span><b>{{ __('messages.cell_phone') }}: </b> <span id="operator_phone">452-92</span>
                                 </span><br>
                                 <span><b>{{ __('messages.address') }}: </b> <span id="operator_address"></span>
@@ -275,7 +295,8 @@
                                                     style="border-radius:50%;width:20px;  height:20px; background: #6f8e84">
                                                 </div>
                                             </td>
-                                            <td class="text-center">&nbsp;{{ $parameters['parameter_model_operator'] }}&nbsp;{{ __('messages.till') }}
+                                            <td class="text-center">
+                                                &nbsp;{{ $parameters['parameter_model_operator'] }}&nbsp;{{ __('messages.till') }}
                                                 100&nbsp;
                                             </td>
                                         </tr>
@@ -286,8 +307,10 @@
                                                     style="border-radius:50%;width:20px;  height:20px; background: #f9c95b">
                                                 </div>
                                             </td>
-                                            <td class="text-center">&nbsp;{{ $parameters['parameter_safe_operator'] }} {{ __('messages.till') }} {{ $parameters['parameter_model_operator'] - 1 }}
-                                                </td>
+                                            <td class="text-center">&nbsp;{{ $parameters['parameter_safe_operator'] }}
+                                                {{ __('messages.till') }}
+                                                {{ $parameters['parameter_model_operator'] - 1 }}
+                                            </td>
                                         </tr>
                                         <tr>
                                             <td class="text-center">{{ __('messages.risky_operator') }}</td>
@@ -296,8 +319,9 @@
                                                     style="border-radius:50%;width:20px;  height:20px; background: #d70504">
                                                 </div>
                                             </td>
-                                            <td class="text-center">&nbsp;0 {{ __('messages.till') }} {{ $parameters['parameter_risky_operator']}} 
-                                                </td>
+                                            <td class="text-center">&nbsp;0 {{ __('messages.till') }}
+                                                {{ $parameters['parameter_risky_operator'] }}
+                                            </td>
                                         </tr>
 
                                         <!-- Add more rows as needed -->
@@ -332,17 +356,17 @@
 
 
 
-                                                <a class="text-white h-100 dropdown-toggle " data-toggle="dropdown" href="#" role="button"
-                                                    aria-haspopup="true" aria-expanded="false">
+                                                <a class="text-white h-100 dropdown-toggle " data-toggle="dropdown"
+                                                    href="#" role="button" aria-haspopup="true"
+                                                    aria-expanded="false">
                                                     {{ __('messages.company') }}
                                                 </a>
 
 
                                                 <div class="dropdown-menu ">
                                                     @foreach ($warehouses as $item)
-                                                    <a class="dropdown-item"
-                                                        href="{{ url('/scoring/scoring?warehouse_id=' . $item->id) }}">{{ $item->name }}</a>
-                                                        
+                                                        <a class="dropdown-item"
+                                                            href="{{ url('/scoring/scoring?warehouse_id=' . $item->id) }}">{{ $item->name }}</a>
                                                     @endforeach
                                                 </div>
 
@@ -403,7 +427,7 @@
                                                 <span style="color:white">{{ __('messages.scoring') }}</span>
                                             </div>
                                         </th>
-                                        <th class="th-lg" scope="col">
+                                        {{-- <th class="th-lg" scope="col">
                                             <div>
                                                 <svg width="31" height="23" viewBox="0 0 31 23"
                                                     fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -415,7 +439,7 @@
                                                 <span style="color:white">{{ __('messages.operator') }}
                                                     {!! __('messages.id') !!}</span>
                                             </div>
-                                        </th>
+                                        </th> --}}
                                         <th class="th-lg" scope="col">
                                             <div>
                                                 <svg width="36" height="34" viewBox="0 0 36 34"
@@ -884,9 +908,40 @@
                                     </tr>
                                 </thead>
                                 <tbody class="text-left">
+                                    @php
+
+                                        function calculateScore($metric, $events, $limit, $weight,$total)
+                                        {
+                                            if ($metric > 0 && count($events) > 0 && $weight > 0) {
+                                                $start = json_decode($events[0]->p_attributes)->io449 ?? 0;
+                                                $end = json_decode($events[count($events) - 1]->p_attributes)->io449 ?? 0;
+                                                $timeDifference = $end - $start;
+
+                                                if ($timeDifference > 0) {
+                                                    $engineHours = $timeDifference / 3600;
+                                                    $engineHours = $engineHours < 1 ? 1 : $engineHours;
+                                                    $valuePerHour = $metric / $engineHours;
+                                                    $valueLimit = $valuePerHour - $limit;
+                                                    $valueLimit = $valueLimit < 0 ? 0 : $valueLimit;
+                                                    if ($total > 0) {
+                                                        $deviation = $valueLimit / $total;
+                                                    } else {
+                                                        $deviation = 0;
+                                                    }
+                                                    $score = $weight * $deviation;
+                                                    $socre = $weight - $score;
+                                                    return round($score, 2);
+                                                }
+                                            }
+                                            return 0;
+
+
+                                        }
+                                    @endphp
                                     @foreach ($response as $value)
                                         @php
-                                            $document = 0;
+
+                                            $document = $weights['documentation'] ?? 5;
                                             if (
                                                 in_array(null, [
                                                     $value->id_card,
@@ -894,10 +949,8 @@
                                                     $value->training_image,
                                                 ])
                                             ) {
-                                                // $document = $weights['documentation'];
                                                 $document = 0;
                                             } else {
-                                                $document = $weights['documentation'];
                                                 $expiryDates = [
                                                     $value->training_expiry,
                                                     $value->id_expiry,
@@ -911,112 +964,91 @@
                                                     }
                                                 }
                                             }
+
+                                            // Daily Inspection Score
                                             $daily_inspection =
-                                                $value->daily_inspection == null ? $weights['daily_checklist'] : ($value->daily_inspection * $weights['daily_checklist']);
+                                                $value->daily_inspection == null ? $weights['daily_checklist'] ?? 0 : 0;
 
+                                            // Calculating scores for different metrics with checks for weights and limits
+                                            $brakingScore = isset($weights['hardBraking'], $limits['hardBraking'])
+                                                ? calculateScore(
+                                                    $value->braking,
+                                                    $value->braking_event,
+                                                    $limits['hardBraking'],
+                                                    $weights['hardBraking'],
+                                                    $value->total_braking,
+                                                )
+                                                : 0;
 
-                                                $braking = $value->braking;
-                                            if($braking > 0){
-                                                $start = json_decode($value->braking_event[0]->p_attributes)->io449 ;
-                                                $end = json_decode($value->braking_event[count($value->braking_event) - 1]->p_attributes)->io449 ;
-                                                $engineHours = (($end - $start) / 3600);
-                                                $engineHours= $engineHours == 0 ? 1 : $engineHours;
-                                                $valuePerHour = $braking / $engineHours ;
-                                                $deviation = abs($valuePerHour - $limits['hardBraking']) / ($limits['hardBraking'] > 0 ? $limits['hardBraking'] : 5);
-                                                $deviation = $deviation > 100 ? 100 : $deviation;
-                                                $componentScrore = 100 - ($deviation * 100 / ($limits['hardBraking'] > 0 ? $limits['hardBraking'] : 5) );
-                                                // dd($componentScrore);
-                                                $brakingScore = ($weights['hardBraking'] * $componentScrore);
-                                                $brakingScore = round($brakingScore / 100,2);
-                                            }else{
-                                                $brakingScore  = 0;
-                                            }
-                                            // dd($brakingScore);
-                                         
-                                            $impacts = $value->impacts;
-                                            if($impacts > 0){
-                                                $start = json_decode($value->impacts_event[0]->p_attributes)->io449 ;
-                                                $end = json_decode($value->impacts_event[count($value->impacts_event) - 1]->p_attributes)->io449 ;
-                                                $engineHours = (($end - $start) / 3600);
-                                                $valuePerHour = $impacts / $engineHours ;
-                                                $deviation = ($valuePerHour - $limits['impacts']) / ($limits['impacts'] > 0 ? $limits['impacts'] : 5);
-                                                $deviation = $deviation > 100 ? 100 : $deviation;
-                                                $componentScrore = 100 - ($deviation * 100 / ($limits['impacts'] > 0 ? $limits['impacts'] : 5) );
-                                                $impactScore = ($weights['impacts'] * $componentScrore);
-                                                $impactScore = round($impactScore / 100,2);
-                                            }else{
-                                                $impactScore  = 0;
-                                            }
-                                         
-                                            $cornering = $value->cornering;
-                                            if($cornering > 0){
-                                                $start = json_decode($value->cornering_event[0]->p_attributes)->io449 ;
-                                                $end = json_decode($value->cornering_event[count($value->cornering_event) - 1]->p_attributes)->io449 ;
-                                                $engineHours = (($end - $start) / 3600);
-                                                $valuePerHour = $cornering / $engineHours ;
-                                                $deviation = ($valuePerHour - $limits['hardCornering']) / ($limits['hardCornering'] > 0 ?$limits['hardCornering'] : 5);
-                                                $deviation = $deviation > 100 ? 100 : $deviation;
-                                                $componentScrore = 100 - ($deviation * 100 / ($limits['hardCornering'] > 0 ?$limits['hardCornering'] : 5) );
-                                                $corneringScore = ($weights['hardCornering'] * $componentScrore);
-                                                $corneringScore = number_format($corneringScore / 100,2);
-                                            }else{
-                                                $corneringScore  = 0;
-                                            }
-                                         
-                                            $accelerations = $value->accelerations;
-                                            if($accelerations > 0){
-                                                $start = json_decode($value->accelerations_event[0]->p_attributes)->io449 ;
-                                                $end = json_decode($value->accelerations_event[count($value->accelerations_event) - 1]->p_attributes)->io449 ;
-                                                $engineHours = (($end - $start) / 3600);
-                                                $valuePerHour = $accelerations / $engineHours ;
-                                                $deviation = ($valuePerHour - $limits['excessiveAcceleration']) / ($limits['excessiveAcceleration'] > 0 ? $limits['excessiveAcceleration'] : 5);
-                                                $deviation = $deviation > 100 ? 100 : $deviation;
-                                                $componentScrore = 100 - ($deviation * 100 / ($limits['excessiveAcceleration'] > 0 ? $limits['excessiveAcceleration'] : 5) );
-                                                $accelerationScore = ($weights['excessiveAcceleration'] * $componentScrore);
-                                                $accelerationScore = number_format($accelerationScore / 100,2);
-                                            }else{
-                                                $accelerationScore  = 0;
-                                            }
-                                         
-                                            $speed = $value->speed;
-                                            if($speed > 0){
-                                                $start = json_decode($value->speed_event[0]->p_attributes)->io449 ;
-                                                $end = json_decode($value->speed_event[count($value->speed_event) - 1]->p_attributes)->io449 ;
-                                                $engineHours = (($end - $start) / 3600);
-                                                $valuePerHour = $speed / $engineHours ;
-                                                $deviation = ($valuePerHour - $limits['speeding']) / ($limits['speeding'] > 0 ? $limits['speeding'] : 5);
-                                                $deviation = $deviation > 100 ? 100 : $deviation;
-                                                $componentScrore = 100 - ($deviation * 100 / ($limits['speeding'] > 0 ? $limits['speeding'] : 5) );
-                                                $speedScore =number_format ($weights['speeding'] * $componentScrore,2);
-                                            }else{
-                                                $speedScore  = 0;
-                                            }
-                                         
-                                            $idle = $value->idle;
-                                            if($idle > 0){
-                                                $start = json_decode($value->idle_event[0]->p_attributes)->io449 ;
-                                                $end = json_decode($value->idle_event[count($value->idle_event) - 1]->p_attributes)->io449 ;
-                                                $engineHours = (($end - $start) / 3600);
-                                                $valuePerHour = $idle / $engineHours ;
-                                                $deviation = ($valuePerHour - $limits['idle']) / ($limits['idle'] > 0 ? $limits['idle'] : 5);
-                                                $deviation = $deviation > 100 ? 100 : $deviation;
-                                                $componentScrore = 100 - ($deviation * 100 / ($limits['idle'] > 0 ? $limits['idle'] : 5) );
-                                                $idleScore = ($weights['idle'] * $componentScrore);
-                                                $idleScore = number_format($idleScore / 100,2);
-                                            }else{
-                                                $idleScore  = 0;
-                                            }
-                                         
-                                            $score = 100 -
-                                                number_format($impactScore +
-                                                $speedScore +
-                                                $brakingScore +
-                                                $idleScore +
-                                                $accelerationScore +
-                                                $corneringScore +
-                                                $daily_inspection +
-                                                $document,2);
+                                            $impactScore = isset($weights['impacts'], $limits['impacts'])
+                                                ? calculateScore(
+                                                    $value->impacts,
+                                                    $value->impacts_event,
+                                                    $limits['impacts'],
+                                                    $weights['impacts'],
+                                                    $value->total_impact,
+                                                )
+                                                : 0;
+
+                                            $corneringScore = isset($weights['hardCornering'], $limits['hardCornering'])
+                                                ? calculateScore(
+                                                    $value->cornering,
+                                                    $value->cornering_event,
+                                                    $limits['hardCornering'],
+                                                    $weights['hardCornering'],
+                                                    $value->total_cornering,
+                                                )
+                                                : 0;
+
+                                            $accelerationScore = isset(
+                                                $weights['excessiveAcceleration'],
+                                                $limits['excessiveAcceleration'],
+                                            )
+                                                ? calculateScore(
+                                                    $value->accelerations,
+                                                    $value->accelerations_event,
+                                                    $limits['excessiveAcceleration'],
+                                                    $weights['excessiveAcceleration'],
+                                                    $value->total_acceleration,
+                                                )
+                                                : 0;
+
+                                            $speedScore = isset($weights['speeding'], $limits['speeding'])
+                                                ? calculateScore(
+                                                    $value->speed,
+                                                    $value->speed_event,
+                                                    $limits['speeding'],
+                                                    $weights['speeding'],
+                                                    $value->total_speed,
+                                                )
+                                                : 0;
+
+                                            $idleScore = isset($weights['idle'], $limits['idle'])
+                                                ? calculateScore(
+                                                    $value->idle,
+                                                    $value->idle_event,
+                                                    $limits['idle'],
+                                                    $weights['idle'],
+                                                    $value->total_idle,
+                                                )
+                                                : 0;
+
+                                            // Total Score Calculation
+                                            $score = number_format(
+                                                100 -
+                                                    ($impactScore +
+                                                        $speedScore +
+                                                        $brakingScore +
+                                                        $idleScore +
+                                                        $accelerationScore +
+                                                        $corneringScore) +
+                                                    $daily_inspection +
+                                                    $document,
+                                                2,
+                                            );
                                         @endphp
+
+
                                         <tr class="operators" data="{{ json_encode($value) }}"
                                             style="cursor:pointer" score="{{ $score }}">
                                             <td>
@@ -1051,7 +1083,7 @@
                                                 <span class="font-weight-bold">{{ $score }}</span>
 
                                             </td>
-                                            <td>{{ $value->operator_id }}</td>
+                                            {{-- <td>{{ $value->operator_id }}</td> --}}
                                             <td>{{ $impactScore }}</td>
                                             <td>{{ $idleScore }}</td>
                                             <td>{{ $speedScore }}</td>
@@ -1146,18 +1178,21 @@
         var score = $(this).attr('score');
         if (score >= parameters['parameter_model_operator']) {
             $("#score").html(
-                '<div style="border-radius:50%;width:50px;  height:50px; background: #6f8e84"></div><h3>{{ __("messages.model_operator") }}</h3>')
+                '<div style="border-radius:50%;width:50px;  height:50px; background: #6f8e84"></div><h3>{{ __('messages.model_operator') }}</h3>'
+            )
         } else if (score >= parameters['parameter_safe_operator']) {
             $("#score").html(
-                '<div style="border-radius:50%;width:50px;  height:50px; background: #f9c95b"></div><h3>{{ __("messages.safe_operator") }}</h3>')
+                '<div style="border-radius:50%;width:50px;  height:50px; background: #f9c95b"></div><h3>{{ __('messages.safe_operator') }}</h3>'
+            )
         } else {
             $("#score").html(
-                '<div style="border-radius:50%;width:50px;  height:50px; background: #d70504"></div><h3>{{ __("messages.risky_operator") }}</h3>')
+                '<div style="border-radius:50%;width:50px;  height:50px; background: #d70504"></div><h3>{{ __('messages.risky_operator') }}</h3>'
+            )
         }
         $("#operator_name").html(data.name)
         $("#operator_phone").html(data.phone)
         $("#operator_address").html(data.address)
-        $("#operator_id").html(data.operator_id)
+        // $("#operator_id").html(data.operator_id)
         $("#operator_key").html(data.ibutton_key)
         $("#operator_company_join").html(data.date_of_joining)
         $("#operator_score").html(score)

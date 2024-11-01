@@ -7,14 +7,13 @@
         overflow-y: scroll;
     }
 
-    th:nth-child(2), td:nth-child(2) {
+    th:nth-child(3), td:nth-child(3) {
             position: sticky;
             left: 0;
-            background-color: white; /* Set background color so the sticky column looks natural */
-            z-index: 1; /* Ensure it stays on top */
+            background-color: white; 
+            z-index: 1; 
         }
 
-        /* Optional styling for horizontal scrolling */
         .dataTables_wrapper {
             overflow-x: scroll;
         }
@@ -1059,6 +1058,8 @@
             scrollCollapse: true,
             scrollX: true,
             fixedHeader: true,
+
+          
 
             ajax: {
                 url: "{{ url('admin/operators') }}"

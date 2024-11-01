@@ -47,7 +47,7 @@ class InspectionController extends Controller
             $users = ForkliftInspection::whereIn('forklift_id', $forklift_ids)->where('custom', 1)->where('forklift_type','fuel')->where('rotuine', 1)->with('forklift', 'operator', 'bad')->orderBy('created_at', 'desc')->get();
             return DataTables::of($users)->make(true);
         }
-        $questions = InspectionQuestion::where('company_id', Auth::user()->company_id)->get();
+        $questions = InspectionQuestion::where('company_id', Auth::user()->company_id)->where('type','fuel')->get();
         // dd($questions);
         return view('user.fuel_inspections', compact('questions'));
     }
@@ -59,7 +59,7 @@ class InspectionController extends Controller
             $users = ForkliftInspection::whereIn('forklift_id', $forklift_ids)->where('custom', 1)->where('forklift_type','electric')->where('rotuine', 1)->with('forklift', 'operator', 'bad')->orderBy('created_at', 'desc')->get();
             return DataTables::of($users)->make(true);
         }
-        $questions = InspectionQuestion::where('company_id', Auth::user()->company_id)->get();
+        $questions = InspectionQuestion::where('company_id', Auth::user()->company_id)->where('type','electric')->get();
         // dd($questions);
         return view('user.electric_inspections', compact('questions'));
     }
@@ -187,8 +187,9 @@ class InspectionController extends Controller
 
     public function inspectionQuestions(Request $request)
     {
+        // dd($request->all());
         if (!isset($request->questions)) {
-            InspectionQuestion::where('company_id', Auth::user()->company_id)->delete();
+            InspectionQuestion::where('company_id', Auth::user()->company_id)->where('type',$request->ins_type)->delete();
             return redirect('inspections')->with('success', 'Questions deleted successfully');
         }
         $ids = [];
@@ -199,12 +200,13 @@ class InspectionController extends Controller
                 } else {
                     $question = new InspectionQuestion();
                 }
+                $question->type = $request->ins_type;
                 $question->question = $value['question'];
                 $question->company_id = Auth::user()->company_id;
                 $question->save();
                 array_push($ids, $question->id);
             }
-        InspectionQuestion::where('company_id', Auth::user()->company_id)->whereNotIn('id', $ids)->delete();
-        return redirect('inspections')->with('success', 'Questions udpated successfully');
+        InspectionQuestion::where('company_id', Auth::user()->company_id)->whereNotIn('id', $ids)->where('type',$request->ins_type)->delete();
+        return redirect()->back()->with('success', 'Questions udpated successfully');
     }
 }

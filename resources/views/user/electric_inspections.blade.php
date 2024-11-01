@@ -295,6 +295,7 @@
                         </a>
                     </div>
                     <div class="card-footer">
+                        <input type="hidden" name="ins_type" value="electric">
                         <input type="submit" class="btn btn-primary mr-2" value="{{ __('messages.submit') }}" />
                     </div>
                 </form>

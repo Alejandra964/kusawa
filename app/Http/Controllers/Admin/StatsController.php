@@ -1293,4 +1293,32 @@ class StatsController extends Controller
         $data['response'] = $response;
         return $data;
     }
+
+    function calculateScore($metric, $events, $limit, $weight,$total)
+    {
+        if ($metric > 0 && count($events) > 0 && $weight > 0) {
+            $start = json_decode($events[0]->p_attributes)->io449 ?? 0;
+            $end =
+                json_decode($events[count($events) - 1]->p_attributes)->io449 ?? 0;
+            $timeDifference = $end - $start;
+
+            if ($timeDifference > 0) {
+                $engineHours = $timeDifference / 3600;
+                $valuePerHour = $metric / $engineHours;
+                $valueLimit = $valuePerHour - $limit;
+                $valueLimit = $valueLimit < 0 ? 0 : $valueLimit;
+                if ($total > 0) {
+                    $deviation = $valueLimit / $total;
+                } else {
+                    $deviation = 0;
+                }
+                $score = $weight * $deviation;
+                $socre = $weight - $score;
+                return round($score, 2);
+            }
+        }
+        return 0;
+
+
+    }
 }
