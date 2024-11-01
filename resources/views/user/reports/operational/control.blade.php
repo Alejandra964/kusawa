@@ -42,16 +42,17 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
 
     <style>
-                 .multiselect-container.dropdown-menu {
-        height: 450px;
-        overflow-y: scroll;
-    }
+        .multiselect-container.dropdown-menu {
+            height: 450px;
+            overflow-y: scroll;
+        }
 
-    th:nth-child(2), td:nth-child(2){
+        th:nth-child(2),
+        td:nth-child(2) {
             position: sticky;
             left: 0;
-            background-color: white; 
-            z-index: 1; 
+            background-color: white;
+            z-index: 1;
         }
 
         .dataTables_wrapper {
@@ -137,78 +138,78 @@
             {{-- <ul class="navbar-nav ml-auto">
               <!-- Navbar Search -->
               <li class="nav-item"> --}}
-                <div class="pagination-links text-center">
-                    <span>
-                        {{ __('messages.showing_entries', ['from' => $forklift->firstItem(), 'to' => $forklift->lastItem(), 'total' => $forklift->total()]) }}
-                    </span>
-    
-                    <!-- Custom "Show Records" Form -->
-                    <form method="GET" action="{{ request()->url() }}" id="recordsPerPageForm"
-                        class="d-inline-block">
-                        <label for="recordsPerPage">Show:</label>
-                        <select id="recordsPerPage" name="perPage" class="form-control d-inline-block w-auto"
-                            onchange="this.form.submit()">
-                            <!-- Options for records per page -->
-                            <option value="10" {{ request()->input('perPage') == 1 ? 'selected' : '' }}>10</option>
-                            <option value="25" {{ request()->input('perPage') == 25 ? 'selected' : '' }}>25</option>
-                            <option value="50" {{ request()->input('perPage') == 50 ? 'selected' : '' }}>50</option>
-                            <option value="100" {{ request()->input('perPage') == 100 ? 'selected' : '' }}>100</option>
-                        </select>
-    
-                        <!-- Ensure other parameters like current page or filters are passed through -->
-                        <input type="hidden" name="page" value="{{ request()->input('page', 1) }}">
-                        <input type="hidden" name="from" value="{{ $from }}">
-                        <input type="hidden" name="to" value="{{ $to }}">
-                    </form>
-    
-                    <ul class="pagination justify-content-center mt-3">
-                        {{-- Previous Page Link --}}
-                        @if ($forklift->onFirstPage())
-                            <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.previous')">
-                                <span class="page-link" aria-hidden="true">&lsaquo;</span>
+            <div class="pagination-links text-center">
+                <span>
+                    {{ __('messages.showing_entries', ['from' => $forklift->firstItem(), 'to' => $forklift->lastItem(), 'total' => $forklift->total()]) }}
+                </span>
+
+                <!-- Custom "Show Records" Form -->
+                <form method="GET" action="{{ request()->url() }}" id="recordsPerPageForm"
+                    class="d-inline-block">
+                    <label for="recordsPerPage">Show:</label>
+                    <select id="recordsPerPage" name="perPage" class="form-control d-inline-block w-auto"
+                        onchange="this.form.submit()">
+                        <!-- Options for records per page -->
+                        <option value="10" {{ request()->input('perPage') == 1 ? 'selected' : '' }}>10</option>
+                        <option value="25" {{ request()->input('perPage') == 25 ? 'selected' : '' }}>25</option>
+                        <option value="50" {{ request()->input('perPage') == 50 ? 'selected' : '' }}>50</option>
+                        <option value="100" {{ request()->input('perPage') == 100 ? 'selected' : '' }}>100</option>
+                    </select>
+
+                    <!-- Ensure other parameters like current page or filters are passed through -->
+                    <input type="hidden" name="page" value="1">
+                    <input type="hidden" name="from" value="{{ $from }}">
+                    <input type="hidden" name="to" value="{{ $to }}">
+                </form>
+
+                <ul class="pagination justify-content-center mt-3">
+                    {{-- Previous Page Link --}}
+                    @if ($forklift->onFirstPage())
+                        <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.previous')">
+                            <span class="page-link" aria-hidden="true">&lsaquo;</span>
+                        </li>
+                    @else
+                        <li class="page-item">
+                            <a class="page-link"
+                                href="{{ $forklift->previousPageUrl() . "&from=$from&to=$to&perPage=" . request()->input('perPage') }}"
+                                rel="prev" aria-label="@lang('pagination.previous')">&lsaquo;</a>
+                        </li>
+                    @endif
+
+                    {{-- Pagination Elements --}}
+                    @foreach ($forklift->getUrlRange(1, $forklift->lastPage()) as $page => $url)
+                        @if ($page == $forklift->currentPage())
+                            <li class="page-item active" aria-current="page">
+                                <span class="page-link">{{ $page }}</span>
                             </li>
                         @else
                             <li class="page-item">
                                 <a class="page-link"
-                                    href="{{ $forklift->previousPageUrl() . "&from=$from&to=$to&perPage=" . request()->input('perPage') }}"
-                                    rel="prev" aria-label="@lang('pagination.previous')">&lsaquo;</a>
+                                    href="{{ $url . "&from=$from&to=$to&perPage=" . request()->input('perPage') }}">
+                                    {{ $page }}
+                                </a>
                             </li>
                         @endif
-    
-                        {{-- Pagination Elements --}}
-                        @foreach ($forklift->getUrlRange(1, $forklift->lastPage()) as $page => $url)
-                            @if ($page == $forklift->currentPage())
-                                <li class="page-item active" aria-current="page">
-                                    <span class="page-link">{{ $page }}</span>
-                                </li>
-                            @else
-                                <li class="page-item">
-                                    <a class="page-link"
-                                        href="{{ $url . "&from=$from&to=$to&perPage=" . request()->input('perPage') }}">
-                                        {{ $page }}
-                                    </a>
-                                </li>
-                            @endif
-                        @endforeach
-    
-                        {{-- Next Page Link --}}
-                        @if ($forklift->hasMorePages())
-                            <li class="page-item">
-                                <a class="page-link"
-                                    href="{{ $forklift->nextPageUrl() . "&from=$from&to=$to&perPage=" . request()->input('perPage') }}"
-                                    rel="next" aria-label="@lang('pagination.next')">&rsaquo;</a>
-                            </li>
-                        @else
-                            <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.next')">
-                                <span class="page-link" aria-hidden="true">&rsaquo;</span>
-                            </li>
-                        @endif
-                    </ul>
-    
-                    <span>
-                        {{ __('messages.page_no', ['current' => $forklift->currentPage(), 'total' => $forklift->lastPage()]) }}
-                    </span>
-                </div>
+                    @endforeach
+
+                    {{-- Next Page Link --}}
+                    @if ($forklift->hasMorePages())
+                        <li class="page-item">
+                            <a class="page-link"
+                                href="{{ $forklift->nextPageUrl() . "&from=$from&to=$to&perPage=" . request()->input('perPage') }}"
+                                rel="next" aria-label="@lang('pagination.next')">&rsaquo;</a>
+                        </li>
+                    @else
+                        <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.next')">
+                            <span class="page-link" aria-hidden="true">&rsaquo;</span>
+                        </li>
+                    @endif
+                </ul>
+
+                <span>
+                    {{ __('messages.page_no', ['current' => $forklift->currentPage(), 'total' => $forklift->lastPage()]) }}
+                </span>
+            </div>
 
 
 
@@ -243,7 +244,8 @@
                         <input class="col-md-4 form-control" name="to" value="{{ $to }}"
                             type="date">
                         <div class="col-md-1">
-                            <button type="submit" class="btn btn-sm btn-primary">{{ __('messages.search') }}</button>
+                            <button type="submit"
+                                class="btn btn-sm btn-primary">{{ __('messages.search') }}</button>
                         </div>
 
                     </div>
@@ -1371,7 +1373,8 @@
                 </button>
             </div>
             <div class="modal-body">
-                <div class="form-group row mt-3 col-sm-12 my-3 mx-auto" id="plabackControls" style="display: none">
+                <div class="form-group row mt-3 col-sm-12 my-3 mx-auto" id="plabackControls"
+                    style="display: none">
                     <div class="row">
                         <table class="table text-center">
                             <thead>
@@ -1488,7 +1491,8 @@
 
                         if (doc && doc.content && doc.content[0] && doc.content[0].table && doc
                             .content[0].table.body) {
-                                var promptString = '{{ __("messages.date_range_report_export") }}';
+                            var promptString =
+                            '{{ __('messages.date_range_report_export') }}';
 
                             var userRange = window.prompt(promptString, '');
 
@@ -1498,10 +1502,12 @@
                                 doc.content[0].table.body = doc.content[0].table.body.filter(
                                     function(row) {
                                         var rowDate = row[0].text;
-                                        return (rowDate >= startDate && rowDate <= endDate) || (rowDate.includes(startDate) && rowDate.includes(endDate));
+                                        return (rowDate >= startDate && rowDate <=
+                                            endDate) || (rowDate.includes(startDate) &&
+                                                rowDate.includes(endDate));
                                     });
 
-                                    doc.content[0].table.body.unshift(customHeader);
+                                doc.content[0].table.body.unshift(customHeader);
                                 doc.content.unshift({
                                     text: 'Alarmas Informe',
                                     style: 'header', // You can define a style for the header
@@ -1526,44 +1532,48 @@
                     extend: 'excel',
                     text: '{{ __('messages.Excel') }}',
                     title: "Alarmas Infome",
-                    action: function (e, dt, button, config) {
-            // Get user input for date range
-            var userRange = window.prompt('{{ __("messages.date_range_report_export") }}', '');
+                    action: function(e, dt, button, config) {
+                        // Get user input for date range
+                        var userRange = window.prompt(
+                            '{{ __('messages.date_range_report_export') }}', '');
 
-            if (userRange) {
-                var [startDate, endDate] = userRange.split(' to ');
+                        if (userRange) {
+                            var [startDate, endDate] = userRange.split(' to ');
 
-                console.log(dt.rows().data());
-                // Filter table rows based on the entered date range
-                var filteredData = dt.rows().data().filter(function (row) {
-                    var rowDate = row[0]; // Assuming the date is in the first column
-                    return (rowDate >= startDate && rowDate <= endDate) || (rowDate.includes(startDate) && rowDate.includes(endDate));
-                });
+                            console.log(dt.rows().data());
+                            // Filter table rows based on the entered date range
+                            var filteredData = dt.rows().data().filter(function(row) {
+                                var rowDate = row[
+                                0]; // Assuming the date is in the first column
+                                return (rowDate >= startDate && rowDate <= endDate) || (
+                                    rowDate.includes(startDate) && rowDate.includes(
+                                        endDate));
+                            });
 
-                // Add custom header row
-                var header = ['{{ __("messages.time") }}', '{{ __("messages.alarm_type") }}'];
-                filteredData.unshift(header);
+                            // Add custom header row
+                            var header = ['{{ __('messages.time') }}',
+                                '{{ __('messages.alarm_type') }}'
+                            ];
+                            filteredData.unshift(header);
 
-                // Create a new DataTable with the filtered data
-                var filteredTable = $('#example').DataTable({
-                    data: filteredData,
-                    columns: [{}, {}], // Add more columns as needed
-                    dom: 'Bfrtip',
-                    buttons: [
-                        {
-                            extend: 'excelHtml5',
-                            text: 'Export Excel',
-                            title: 'Alarmas Informe'
+                            // Create a new DataTable with the filtered data
+                            var filteredTable = $('#example').DataTable({
+                                data: filteredData,
+                                columns: [{}, {}], // Add more columns as needed
+                                dom: 'Bfrtip',
+                                buttons: [{
+                                    extend: 'excelHtml5',
+                                    text: 'Export Excel',
+                                    title: 'Alarmas Informe'
+                                }]
+                            });
+
+                            // Trigger the Excel export
+                            filteredTable.button(0).trigger();
+                        } else {
+                            console.error('Invalid date range entered.');
                         }
-                    ]
-                });
-
-                // Trigger the Excel export
-                filteredTable.button(0).trigger();
-            } else {
-                console.error('Invalid date range entered.');
-            }
-        }
+                    }
 
                 },
                 {
@@ -1865,7 +1875,7 @@
         var date_range = $("#start-date").val() + ' - ' + $("#end-date").val();
         $('td[colspan="5"]').text(date_range);
         $(".info-table-header:eq(4)").addClass("active");
-        
+
         ajaxCall($("#start-date").val(), $("#end-date").val());
         // ajaxCall( ) 
     });
@@ -1898,99 +1908,107 @@
         });
 
         $("#alarms_div").on('click', function() {
-
             $("#activitiesModal").modal("show");
-
-            $("#activities_table_body").html("")
+            $("#activities_table_body").html("");
 
             if (alarms.length == 0) {
-                if (activity_table) {
-                    activity_table.clear();
-                    activity_table.row.add(["{{ __('messages.no_data') }}", "{{ __('messages.no_data') }}"])
-                        .draw();
-                }
-
+                $("#activities_table_body").html(
+                    "<tr><td colspan='3'>{{ __('messages.no_data') }}</td></tr>"
+                );
             } else {
-                if (activity_table) {
-                    activity_table.clear();
-                }
+                activity_table.clear();
                 for (let i = 0; i < alarms.length; i++) {
-                    var formattedDate = (alarms[i].eventtime.slice(' ')[0])
-                        .trim();
+                    if (alarms[i] && alarms[i].eventtime && alarms[i].attributes && alarms[i].attributes
+                        .alarm) {
+                        var formattedDate = (alarms[i].eventtime.slice(' ')[0]).trim();
 
-                    let type = ''
-                    if (alarms[i].attributes.alarm == "hardBraking") {
-                        type = "{{ __('messages.sudden') }}"
-                    } else if (alarms[i].attributes.alarm == "hardAcceleration") {
-                        type = "{{ __('messages.excessiveAcceleration') }}"
-                    } else if (alarms[i].attributes.alarm == "hardCornering") {
-                        type = "{{ __('messages.sharpTurn') }}"
-                    } else if (alarms[i].attributes.alarm == "Idle") {
-                        type = "{{ __('messages.excessive_idling') }}"
-                    } else if (alarms[i].attributes.alarm == "OverSpeed") {
-                        type = "{{ __('messages.overspeed') }}" + ": " + (alarms[i].speed * 1.85).toFixed(1) + " kph"
-                    } else if (alarms[i].attributes.alarm == "crash detection") {
-                        type = "{{ __('messages.impact') }}"
+                        let type = '';
+                        switch (alarms[i].attributes.alarm) {
+                            case "hardBraking":
+                                type = "{{ __('messages.sudden') }}";
+                                break;
+                            case "hardAcceleration":
+                                type = "{{ __('messages.excessiveAcceleration') }}";
+                                break;
+                            case "hardCornering":
+                                type = "{{ __('messages.sharpTurn') }}";
+                                break;
+                            case "Idle":
+                                type = "{{ __('messages.excessive_idling') }}";
+                                break;
+                            case "OverSpeed":
+                                type = "{{ __('messages.overspeed') }}" + ": " + (alarms[i].speed * 1.85)
+                                    .toFixed(1) + " kph";
+                                break;
+                            case "crash detection":
+                                type = "{{ __('messages.impact') }}";
+                                break;
+                            default:
+                                type = alarms[i].attributes.alarm;
+                        }
+
+                        let operator = alarms[i].operator != null ? alarms[i].operator.name : '-';
+
+                        try {
+                            activity_table.row.add([alarms[i].eventtime, type, operator]);
+                        } catch (error) {
+                            console.error("Error adding row: ", error, alarms[i]);
+                        }
                     } else {
-                        type = alarms[i].attributes.alarm
+                        console.warn("Skipping invalid alarm: ", alarms[i]);
                     }
-                    // addTableRow([alarms[i].eventtime, type])
-                    let operator = alarms[i].operator != null ? alarms[i].operator.name : '-'
-
-                    activity_table.row.add([alarms[i].eventtime, type,operator]).draw();
-
-
                 }
+                activity_table.draw();
             }
-
-
         });
 
         $("#activities_div").on('click', function() {
-
-
             $("#activitiesModal").modal("show");
-
-            $("#activities_table_body").html("")
+            $("#activities_table_body").html("");
 
             if (activities.length == 0) {
-                if (activity_table) {
-                    activity_table.clear();
-                    activity_table.row.add(["{{ __('messages.no_data') }}"]).draw();
-                }
+                $("#activities_table_body").html(
+                    "<tr><td colspan='3'>{{ __('messages.no_data') }}</td></tr>"
+                );
             } else {
-                if (activity_table) {
-                    activity_table.clear();
-                }
-
+                activity_table.clear();
                 for (let i = 0; i < activities.length; i++) {
-                    var formattedDate = (activities[i].eventtime.slice(' ')[0])
-                        .trim();
+                    if (activities[i] && activities[i].eventtime && activities[i].type) {
+                        var formattedDate = (activities[i].eventtime.slice(' ')[0]).trim();
 
-                    let type = ''
-                    if (activities[i].type == "ignitionOn") {
-                        type = "{{ __('messages.engineOn') }}"
-                    } else if (activities[i].type == "ignitionOff") {
-                        type = "{{ __('messages.engineOff') }}"
-                    } else if (activities[i].type == "geofenceEnter") {
-                        type = "{{ __('messages.geofenceEnter') }}"
-                    } else if (activities[i].type == "geofenceExit") {
-                        type = "{{ __('messages.geofenceExit') }}"
-                    } else if (activities[i].type == "driverChanged") {
-                        type = "{{ __('messages.driverChanged') }}"
+                        let type = '';
+                        switch (activities[i].type) {
+                            case "ignitionOn":
+                                type = "{{ __('messages.engineOn') }}";
+                                break;
+                            case "ignitionOff":
+                                type = "{{ __('messages.engineOff') }}";
+                                break;
+                            case "geofenceEnter":
+                                type = "{{ __('messages.geofenceEnter') }}";
+                                break;
+                            case "geofenceExit":
+                                type = "{{ __('messages.geofenceExit') }}";
+                                break;
+                            case "driverChanged":
+                                type = "{{ __('messages.driverChanged') }}";
+                                break;
+                            default:
+                                type = activities[i].type;
+                        }
+
+                        let operator = activities[i].operator != null ? activities[i].operator.name : '-';
+                        try {
+                            activity_table.row.add([activities[i].eventtime, type, operator]);
+                        } catch (error) {
+                            console.error("Error adding row: ", error, activities[i]);
+                        }
                     } else {
-                        type = activities[i].type
+                        console.warn("Skipping invalid activity: ", activities[i]);
                     }
-                    // addTableRow([activities[i].eventtime, type])
-                    let operator = activities[i].operator != null ? activities[i].operator.name : '-'
-
-                    activity_table.row.add([activities[i].eventtime, type,operator]).draw();
-
-
                 }
+                activity_table.draw();
             }
-
-
         });
     }
 

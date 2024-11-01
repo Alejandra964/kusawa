@@ -147,7 +147,7 @@
                         <option value="100" {{ request()->input('perPage') == 100 ? 'selected' : '' }}>100</option>
                     </select>
 
-                    <input type="hidden" name="page" value="{{ request()->input('page', 1) }}">
+                    <input type="hidden" name="page" value="1">
                     <input type="hidden" name="from" value="{{ $from }}">
                     <input type="hidden" name="warehouse_id" value="{{ $warehouse_id }}">
                     <input type="hidden" name="to" value="{{ $to }}">

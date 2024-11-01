@@ -135,7 +135,7 @@
                     </select>
 
                     <!-- Ensure other parameters like current page or filters are passed through -->
-                    <input type="hidden" name="page" value="{{ request()->input('page', 1) }}">
+                    <input type="hidden" name="page" value="1">
                     <input type="hidden" name="from" value="{{ $from }}">
                     <input type="hidden" name="to" value="{{ $to }}">
                 </form>
