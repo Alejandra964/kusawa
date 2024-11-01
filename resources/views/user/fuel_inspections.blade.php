@@ -271,6 +271,7 @@
                                 </label>
                                 <input class="form-control form-control" name="questions[0][question]" required
                                     placeholder="{{ __('messages.enter') }} {{ __('messages.question') }}" type="text">
+                                    <input type="hidden" name="questions[0][id]" value="">
                             </div>
                         @else
                         <div id="req_input" class="datainputs">
@@ -296,6 +297,7 @@
                         </a>
                     </div>
                     <div class="card-footer">
+                        <input type="hidden" name="ins_type" value="fuel">
                         <input type="submit" class="btn btn-primary mr-2" value="{{ __('messages.submit') }}" />
                     </div>
                 </form>

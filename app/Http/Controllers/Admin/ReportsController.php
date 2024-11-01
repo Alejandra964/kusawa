@@ -1096,7 +1096,9 @@ class ReportsController extends Controller
         $warehouses = $operator = User::where('type', "Forklift Operator");
         $warehouses =  $warehouses->pluck('warehouse_id')->toArray();
         $warehouses = Warehouse::whereIn('id', $warehouses)->get();
-        if (isset($request->warehouse_id)) {
+        $warehouse_id = 0;
+        if (isset($request->warehouse_id) && $request->warehouse_id != 0) {
+            $warehouse_id = $request->warehouse_id;
             $operator = $operator->where('warehouse_id', $request->warehouse_id);
         }
         $operator = $operator->with('company', 'warehouse')->paginate($request->input('perPage', 10));;
@@ -1169,45 +1171,57 @@ class ReportsController extends Controller
             foreach ($data as $d) {
                 foreach ($d['hardBreaking'] as $val) {
                     // dd($val);
-                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
-                    if ($value->ibutton_key == $result) {
-                        $response[$key]->braking++;
-                        $braking_event[] = $val;
+                    if (isset(json_decode($val->p_attributes)->driverUniqueId)) {
+                        $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
+                        if ($value->ibutton_key == $result) {
+                            $response[$key]->braking++;
+                            $braking_event[] = $val;
+                        }
                     }
                 }
                 foreach ($d['impacts'] as $val) {
-                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
-                    if ($value->ibutton_key == $result) {
-                        $response[$key]->impacts++;
-                        $impacts_event[] = $val;
+                    if (isset(json_decode($val->p_attributes)->driverUniqueId)) {
+                        $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
+                        if ($value->ibutton_key == $result) {
+                            $response[$key]->impacts++;
+                            $impacts_event[] = $val;
+                        }
                     }
                 }
                 foreach ($d['harshAcceleration'] as $val) {
-                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
-                    if ($value->ibutton_key == $result) {
-                        $response[$key]->accelerations++;
-                        $accelerations_event[] = $val;
+                    if (isset(json_decode($val->p_attributes)->driverUniqueId)) {
+                        $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
+                        if ($value->ibutton_key == $result) {
+                            $response[$key]->accelerations++;
+                            $accelerations_event[] = $val;
+                        }
                     }
                 }
                 foreach ($d['OverSpeed'] as $val) {
-                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
-                    if ($value->ibutton_key == $result) {
-                        $response[$key]->speed++;
-                        $speed_event[] = $val;
+                    if (isset(json_decode($val->p_attributes)->driverUniqueId)) {
+                        $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
+                        if ($value->ibutton_key == $result) {
+                            $response[$key]->speed++;
+                            $speed_event[] = $val;
+                        }
                     }
                 }
                 foreach ($d['idle'] as $val) {
-                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
-                    if ($value->ibutton_key == $result) {
-                        $response[$key]->idle++;
-                        $idle_event[] = $val;
+                    if (isset(json_decode($val->p_attributes)->driverUniqueId)) {
+                        $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
+                        if ($value->ibutton_key == $result) {
+                            $response[$key]->idle++;
+                            $idle_event[] = $val;
+                        }
                     }
                 }
                 foreach ($d['hardCornering'] as $val) {
-                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
-                    if ($value->ibutton_key == $result) {
-                        $response[$key]->cornering++;
-                        $cornering_event[] = $val;
+                    if (isset(json_decode($val->p_attributes)->driverUniqueId)) {
+                        $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
+                        if ($value->ibutton_key == $result) {
+                            $response[$key]->cornering++;
+                            $cornering_event[] = $val;
+                        }
                     }
                 }
             }
@@ -1262,7 +1276,48 @@ class ReportsController extends Controller
         }
         // dd($parameters);
 
+        foreach ($response as &$value) {
 
-        return view('admin.reports.scoring.scoring', compact('response', 'operator', 'from', 'to', 'weights', 'limits', 'parameters', 'warehouses'));
+            if (!isset($value->total_braking)) {
+                $value->total_braking = $value->braking;
+            } else {
+                $value->total_braking += $value->braking;
+            }
+
+            if (!isset($value->total_impact)) {
+                $value->total_impact = $value->impacts;
+            } else {
+                $value->total_impact += $value->impacts;
+            }
+
+            if (!isset($value->total_cornering)) {
+                $value->total_cornering = $value->cornering;
+            } else {
+                $value->total_cornering += $value->cornering;
+            }
+
+            if (!isset($value->total_acceleration)) {
+                $value->total_acceleration = $value->accelerations;
+            } else {
+                $value->total_acceleration += $value->accelerations;
+            }
+
+            if (!isset($value->total_speed)) {
+                $value->total_speed = $value->speed;
+            } else {
+                $value->total_speed += $value->speed;
+            }
+
+            if (!isset($value->total_idle)) {
+                $value->total_idle = $value->idle;
+            } else {
+                $value->total_idle += $value->idle;
+            }
+        }
+
+        // dd($response);
+
+
+        return view('admin.reports.scoring.scoring', compact('response', 'operator', 'from', 'to', 'weights', 'limits', 'parameters', 'warehouses', 'warehouse_id'));
     }
 }

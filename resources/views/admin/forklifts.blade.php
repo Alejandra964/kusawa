@@ -267,10 +267,10 @@
                         <div class="form-group">
                             <label>{{ __('messages.type') }}:</label>
                             <select name="electric" class="form-control form-control-solid">
-                                <option value="0">{{ __('messages.internal_combustion') }}</option>
-                                <option value="1" selected>{{ __('messages.electric') }}</option>
-                                <option value="2">{{ __('messages.diesel') }}</option>
-                                <option value="3">{{ __('messages.CNG') }}</option>
+                                <option value="0">Type 1</option>
+                                <option value="1" selected>Type 2</option>
+                                {{-- <option value="2">{{ __('messages.diesel') }}</option>
+                                <option value="3">{{ __('messages.CNG') }}</option> --}}
                             </select>
                         </div>
 
@@ -470,10 +470,10 @@
                         <div class="form-group">
                             <label>{{ __('messages.type') }}:</label>
                             <select name="electric" id="forklift_type" class="form-control form-control-solid">
-                                <option value="0">{{ __('messages.internal_combustion') }}</option>
-                                <option value="1" selected>{{ __('messages.electric') }}</option>
-                                <option value="2">{{ __('messages.diesel') }}</option>
-                                <option value="3">{{ __('messages.CNG') }}</option>
+                                <option value="0">Type 1</option>
+                                <option value="1" selected>Type 2</option>
+                                {{-- <option value="2">{{ __('messages.diesel') }}</option>
+                                <option value="3">{{ __('messages.CNG') }}</option> --}}
                             </select>
                         </div>
 
@@ -1297,13 +1297,9 @@
                 title: '{{ __('messages.type') }}',
                 render: function(data, type, row) {
                     if (data == 0) {
-                        return "{!! __('messages.internal_combustion') !!}"
-                    } else if (data == 1) {
-                        return "{!! __('messages.electric') !!}"
-                    } else if (data == 2) {
-                        return "{!! __('messages.diesel') !!}"
-                    } else if (data == 3) {
-                        return "{!! __('messages.CNG') !!}"
+                        return "Type 1"
+                    } else  {
+                        return "Type 2"
                     }
                 }
             }, {
