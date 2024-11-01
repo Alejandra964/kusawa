@@ -154,7 +154,7 @@
                         </select>
                 
                         <!-- Ensure other parameters like current page or filters are passed through -->
-                        <input type="hidden" name="page" value="{{ request()->input('page', 1) }}">
+                        <input type="hidden" name="page" value="1">
                         <input type="hidden" name="from" value="{{ $from }}">
                         <input type="hidden" name="to" value="{{ $to }}">
                     </form>
@@ -1870,82 +1870,104 @@
         });
 
         $("#alarms_div").on('click', function() {
-
             $("#activitiesModal").modal("show");
-
-            $("#activities_table_body").html("")
+            $("#activities_table_body").html("");
 
             if (alarms.length == 0) {
                 $("#activities_table_body").html(
-                    "<tr ><td colspan='3'>{{ __('messages.no_data') }}</td></tr>")
-
+                    "<tr><td colspan='3'>{{ __('messages.no_data') }}</td></tr>"
+                );
             } else {
                 activity_table.clear();
                 for (let i = 0; i < alarms.length; i++) {
-                    var formattedDate = (alarms[i].eventtime.slice(' ')[0])
-                        .trim();
+                    if (alarms[i] && alarms[i].eventtime && alarms[i].attributes && alarms[i].attributes.alarm) {
+                        var formattedDate = (alarms[i].eventtime.slice(' ')[0]).trim();
 
-                    let type = ''
-                    if (alarms[i].attributes.alarm == "hardBraking") {
-                        type = "{{ __('messages.sudden') }}"
-                    } else if (alarms[i].attributes.alarm == "hardAcceleration") {
-                        type = "{{ __('messages.excessiveAcceleration') }}"
-                    } else if (alarms[i].attributes.alarm == "hardCornering") {
-                        type = "{{ __('messages.sharpTurn') }}"
-                    } else if (alarms[i].attributes.alarm == "Idle") {
-                        type = "{{ __('messages.excessive_idling') }}"
-                    } else if (alarms[i].attributes.alarm == "OverSpeed") {
-                        type = "{{ __('messages.overspeed') }}" + ": " + (alarms[i].speed * 1.85).toFixed(1) + " kph"
-                    } else if (alarms[i].attributes.alarm == "crash detection") {
-                        type = "{{ __('messages.impact') }}"
+                        let type = '';
+                        switch (alarms[i].attributes.alarm) {
+                            case "hardBraking":
+                                type = "{{ __('messages.sudden') }}";
+                                break;
+                            case "hardAcceleration":
+                                type = "{{ __('messages.excessiveAcceleration') }}";
+                                break;
+                            case "hardCornering":
+                                type = "{{ __('messages.sharpTurn') }}";
+                                break;
+                            case "Idle":
+                                type = "{{ __('messages.excessive_idling') }}";
+                                break;
+                            case "OverSpeed":
+                                type = "{{ __('messages.overspeed') }}" + ": " + (alarms[i].speed * 1.85).toFixed(1) + " kph";
+                                break;
+                            case "crash detection":
+                                type = "{{ __('messages.impact') }}";
+                                break;
+                            default:
+                                type = alarms[i].attributes.alarm;
+                        }
+
+                        let operator = alarms[i].operator != null ? alarms[i].operator.name : '-';
+
+                        try {
+                            activity_table.row.add([alarms[i].eventtime, type, operator]);
+                        } catch (error) {
+                            console.error("Error adding row: ", error, alarms[i]);
+                        }
                     } else {
-                        type = alarms[i].attributes.alarm
+                        console.warn("Skipping invalid alarm: ", alarms[i]);
                     }
-                    // addTableRow([alarms[i].eventtime, type])
-                    let operator = alarms[i].operator != null ? alarms[i].operator.name : '-'
-                    activity_table.row.add([alarms[i].eventtime, type, operator]).draw();
-
-
                 }
+                activity_table.draw();
             }
         });
 
-
         $("#activities_div").on('click', function() {
-
             $("#activitiesModal").modal("show");
-
-            $("#activities_table_body").html("")
+            $("#activities_table_body").html("");
 
             if (activities.length == 0) {
                 $("#activities_table_body").html(
-                    "<tr ><td colspan='3'>{{ __('messages.no_data') }}</td></tr>")
-
+                    "<tr><td colspan='3'>{{ __('messages.no_data') }}</td></tr>"
+                );
             } else {
                 activity_table.clear();
                 for (let i = 0; i < activities.length; i++) {
-                    var formattedDate = (activities[i].eventtime.slice(' ')[0])
-                        .trim();
+                    if (activities[i] && activities[i].eventtime && activities[i].type) {
+                        var formattedDate = (activities[i].eventtime.slice(' ')[0]).trim();
 
-                    let type = ''
-                    if (activities[i].type == "ignitionOn") {
-                        type = "{{ __('messages.engineOn') }}"
-                    } else if (activities[i].type == "ignitionOff") {
-                        type = "{{ __('messages.engineOff') }}"
-                    } else if (activities[i].type == "geofenceEnter") {
-                        type = "{{ __('messages.geofenceEnter') }}"
-                    } else if (activities[i].type == "geofenceExit") {
-                        type = "{{ __('messages.geofenceExit') }}"
-                    } else if (activities[i].type == "driverChanged") {
-                        type = "{{ __('messages.driverChanged') }}"
+                        let type = '';
+                        switch (activities[i].type) {
+                            case "ignitionOn":
+                                type = "{{ __('messages.engineOn') }}";
+                                break;
+                            case "ignitionOff":
+                                type = "{{ __('messages.engineOff') }}";
+                                break;
+                            case "geofenceEnter":
+                                type = "{{ __('messages.geofenceEnter') }}";
+                                break;
+                            case "geofenceExit":
+                                type = "{{ __('messages.geofenceExit') }}";
+                                break;
+                            case "driverChanged":
+                                type = "{{ __('messages.driverChanged') }}";
+                                break;
+                            default:
+                                type = activities[i].type;
+                        }
+
+                        let operator = activities[i].operator != null ? activities[i].operator.name : '-';
+                        try {
+                            activity_table.row.add([activities[i].eventtime, type, operator]);
+                        } catch (error) {
+                            console.error("Error adding row: ", error, activities[i]);
+                        }
                     } else {
-                        type = activities[i].type
+                        console.warn("Skipping invalid activity: ", activities[i]);
                     }
-                    // addTableRow([activities[i].eventtime, type])
-                    let operator = activities[i].operator != null ? activities[i].operator.name : '-'
-
-                    activity_table.row.add([activities[i].eventtime, type,operator]).draw();
                 }
+                activity_table.draw();
             }
         });
 
