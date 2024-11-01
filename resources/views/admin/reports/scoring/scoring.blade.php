@@ -1030,8 +1030,8 @@
                                                 )
                                                 : 0;
 
-                                            // Total Score Calculation
-                                            $score = number_format(
+                                             // Total Score Calculation
+                                             $score = number_format(
                                                 100 -
                                                     ($impactScore +
                                                         $speedScore +
@@ -1039,8 +1039,10 @@
                                                         $idleScore +
                                                         $accelerationScore +
                                                         $corneringScore) +
-                                                    $daily_inspection +
-                                                    $document,
+                                                    ($daily_inspection != 0
+                                                        ? $daily_inspection
+                                                        : 0 - $weights['daily_checklist']) +
+                                                    ($document != 0 ? $document : 0 - $weights['documentation']),
                                                 2,
                                             );
                                         @endphp

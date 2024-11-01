@@ -910,11 +910,12 @@
                                 <tbody class="text-left">
                                     @php
 
-                                        function calculateScore($metric, $events, $limit, $weight,$total)
+                                        function calculateScore($metric, $events, $limit, $weight, $total)
                                         {
                                             if ($metric > 0 && count($events) > 0 && $weight > 0) {
                                                 $start = json_decode($events[0]->p_attributes)->io449 ?? 0;
-                                                $end = json_decode($events[count($events) - 1]->p_attributes)->io449 ?? 0;
+                                                $end =
+                                                    json_decode($events[count($events) - 1]->p_attributes)->io449 ?? 0;
                                                 $timeDifference = $end - $start;
 
                                                 if ($timeDifference > 0) {
@@ -934,8 +935,6 @@
                                                 }
                                             }
                                             return 0;
-
-
                                         }
                                     @endphp
                                     @foreach ($response as $value)
@@ -1042,8 +1041,10 @@
                                                         $idleScore +
                                                         $accelerationScore +
                                                         $corneringScore) +
-                                                    $daily_inspection +
-                                                    $document,
+                                                    ($daily_inspection != 0
+                                                        ? $daily_inspection
+                                                        : 0 - $weights['daily_checklist']) +
+                                                    ($document != 0 ? $document : 0 - $weights['documentation']),
                                                 2,
                                             );
                                         @endphp
