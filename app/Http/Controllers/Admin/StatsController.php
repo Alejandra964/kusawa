@@ -1213,7 +1213,7 @@ class StatsController extends Controller
 
             // Calculating scores for different metrics with checks for weights and limits
             $brakingScore = isset($weights['hardBraking'], $limits['hardBraking'])
-                ? calculateScore(
+                ? $this->calculateScore(
                     $value->braking,
                     $value->braking_event,
                     $limits['hardBraking'],
@@ -1223,7 +1223,7 @@ class StatsController extends Controller
                 : 0;
 
             $impactScore = isset($weights['impacts'], $limits['impacts'])
-                ? calculateScore(
+                ? $this->calculateScore(
                     $value->impacts,
                     $value->impacts_event,
                     $limits['impacts'],
@@ -1233,7 +1233,7 @@ class StatsController extends Controller
                 : 0;
 
             $corneringScore = isset($weights['hardCornering'], $limits['hardCornering'])
-                ? calculateScore(
+                ? $this->calculateScore(
                     $value->cornering,
                     $value->cornering_event,
                     $limits['hardCornering'],
@@ -1246,7 +1246,7 @@ class StatsController extends Controller
                 $weights['excessiveAcceleration'],
                 $limits['excessiveAcceleration'],
             )
-                ? calculateScore(
+                ? $this->calculateScore(
                     $value->accelerations,
                     $value->accelerations_event,
                     $limits['excessiveAcceleration'],
@@ -1256,7 +1256,7 @@ class StatsController extends Controller
                 : 0;
 
             $speedScore = isset($weights['speeding'], $limits['speeding'])
-                ? calculateScore(
+                ? $this->calculateScore(
                     $value->speed,
                     $value->speed_event,
                     $limits['speeding'],
@@ -1266,7 +1266,7 @@ class StatsController extends Controller
                 : 0;
 
             $idleScore = isset($weights['idle'], $limits['idle'])
-                ? calculateScore(
+                ? $this->calculateScore(
                     $value->idle,
                     $value->idle_event,
                     $limits['idle'],
@@ -1309,7 +1309,7 @@ class StatsController extends Controller
         return $data;
     }
 
-    function calculateScore($metric, $events, $limit, $weight, $total)
+    public function calculateScore($metric, $events, $limit, $weight, $total)
     {
         if ($metric > 0 && count($events) > 0 && $weight > 0) {
             $start = json_decode($events[0]->p_attributes)->io449 ?? 0;
