@@ -13,6 +13,7 @@ use App\Helpers\Curl;
 use App\Models\CustomInspectionQuestions;
 use App\Models\Device;
 use App\Models\Forklift;
+use App\Models\InspectionGroup;
 use App\Models\InspectionQuestion;
 use App\Models\Shift;
 use App\Services\TcDeviceService;
@@ -86,6 +87,8 @@ class InspectionController extends Controller
         $forkliftInspection->shift = $request->shift;
         $forkliftInspection->shift_hours = $request->shift_hours;
         $forkliftInspection->forklift_type = $request->forklift_type;
+        $forkliftInspection->group_id = $request->group_id;
+        $forkliftInspection->sub_group_id = $request->sub_group_id;
         $forkliftInspection->submitted = 1;
         $forkliftInspection->custom = 1;
         $forkliftInspection->rotuine = 1;
@@ -104,8 +107,15 @@ class InspectionController extends Controller
 
     public function rotuineInspectionQuestions(Request $request, Validate $validate)
     {
+         $validationErrors = $validate->validate($request, $this->rules->inspectionGetValidationRules(), $this->validationMessages->inspectionGetValidationMessages());
+        if ($validationErrors) {
+            return (new ErrorResource($validationErrors))->response()->setStatusCode(400);
+        }
         try {
-            $inspections = InspectionQuestion::where('company_id',  $request->user()->company_id)->get();
+            $inspections = InspectionQuestion::where('company_id',  $request->user()->company_id)->where('type',$request->type)
+            ->where('group_id',$request->group_id)
+            ->where('sub_group_id',$request->sub_group_id)
+            ->get();
 
             $responseArray = [];
             foreach ($inspections as $key => $inspection) {
@@ -115,6 +125,16 @@ class InspectionController extends Controller
                 $responseArray[$key] = $inspection->question;
             }
             return $this->apiJsonResponse(200, "Success", $responseArray, "");
+        } catch (\Throwable $e) {
+            return $this->apiJsonResponse(400, "Something went wrong", '', $e->getMessage());
+        }
+    }
+
+    public function groups(Request $request, Validate $validate)
+    {
+        try {
+            $inspections = InspectionGroup::where('company_id',  $request->user()->company_id)->with('subGroup')->get();
+            return $this->apiJsonResponse(200, "Success", $inspections, "");
         } catch (\Throwable $e) {
             return $this->apiJsonResponse(400, "Something went wrong", '', $e->getMessage());
         }

@@ -6,6 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Models\CustomInspectionQuestions;
 use App\Models\Forklift;
 use App\Models\ForkliftInspection;
+use App\Models\InspectionGroup;
+use App\Models\InspectionQuestion;
+use App\Models\InspectionSubGroup;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Yajra\DataTables\DataTables;
@@ -33,6 +36,12 @@ class InspectionController extends Controller
             return DataTables::of($users)->make(true);
         }
         return view('admin/inspections');
+    }
+
+    public function groupQuestions($type, $group, $subgroup)
+    {
+        $questions = InspectionQuestion::where('type', $type)->where('group_id', $group)->where('sub_group_id', $subgroup)->get();
+        return response()->json(['questions' => $questions]);
     }
 
     public function fuel(Request $request)
@@ -133,6 +142,76 @@ class InspectionController extends Controller
             return $inspection->delete();
         }
         return false;
+    }
+
+
+    public function groups(Request $request)
+    {
+        if ($request->ajax()) {
+            $groups = InspectionGroup::with('subGroups')->get();
+            return DataTables::of($groups)->make(true);
+        }
+        return view('admin.inspection_groups');
+    }
+
+
+
+
+    public function groupCreate(Request $request)
+    {
+        $group = InspectionGroup::create([
+            'name' => $request->input('group_name')
+        ]);
+
+        foreach ($request->input('subgroups') as $subgroup) {
+            InspectionSubGroup::create([
+                'name' => $subgroup['name'],
+                'inspection_group_id' => $group->id
+            ]);
+        }
+
+        return redirect()->back()->with('success', "Group added successfully");
+    }
+
+
+    public function editGroup($id)
+    {
+        // Find the group with its subgroups
+        $group = InspectionGroup::with('subGroups')->findOrFail($id);
+
+        // Return the group data as JSON for frontend use
+        return response()->json($group);
+    }
+
+
+    public function groupUpdate(Request $request)
+    {
+
+        $group = InspectionGroup::findOrFail($request->input('group_id'));
+        $group->update(['name' => $request->input('group_name')]);
+
+        $submittedSubgroupIds = [];
+
+        foreach ($request->input('subgroups') as $subgroupData) {
+            if (isset($subgroupData['id'])) {
+
+                $subgroup = InspectionSubGroup::findOrFail($subgroupData['id']);
+                $subgroup->update(['name' => $subgroupData['name']]);
+                $submittedSubgroupIds[] = $subgroupData['id'];
+            } else {
+
+                $newSubgroup = InspectionSubGroup::create([
+                    'name' => $subgroupData['name'],
+                    'inspection_group_id' => $group->id,
+                ]);
+                $submittedSubgroupIds[] = $newSubgroup->id;
+            }
+        }
+
+
+        $group->subGroups()->whereNotIn('id', $submittedSubgroupIds)->delete();
+
+        return redirect()->back()->with('success', 'Group updated successfully');
     }
 
     public function messageToOperator($fcm_token)
