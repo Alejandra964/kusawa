@@ -450,7 +450,7 @@
                     if (data == null) {
                         return "<span class='text-danger'>No Group</span>"
                     } else {
-                        return `<span class='font-weight-bold'>Group:${data.name}</span><br><span class='font-weight-bold'>Sub Group:${data.subgroup.name}</span>`
+                        return `<span class='font-weight-bold'>Group:${data.name}</span><br><span class='font-weight-bold'>Sub Group:${row.subgroup.name}</span>`
                     }
                 }
 
