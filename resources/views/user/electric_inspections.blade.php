@@ -134,7 +134,10 @@
                                     {{ __('messages.routine_inspections') }}
                                 </a>
                             <!-- Custom Inspections -->
-                                <a class="dropdown-item" href="{{ url('/custom/inspections') }}">
+                                <a class="dropdown-item" href="{{ url('/inspections/groups') }}">
+                                    Inspection Groups
+                                </a>
+<a class="dropdown-item" href="{{ url('/custom/inspections') }}">
                                     {{ __('messages.custom_inspections') }}
                                 </a>
                             </div>
@@ -263,32 +266,26 @@
                 <form class="form" id="addForm" action="{{ url('/update/inspection/questions') }}" method="POST">
                     @csrf
                     <div class="card-body">
-                        @if (count($questions) == 0)
-                            <div id="req_input" class="datainputs">
-                                <label>
-                                    <h4> {{ __('messages.write') }} {{ __('messages.question') }} </h4>
-                                </label>
-                                <input class="form-control form-control" name="questions[0][question]" required
-                                    placeholder="{{ __('messages.enter') }} {{ __('messages.question') }}" type="text">
-                            </div>
-                        @else
-                        <div id="req_input" class="datainputs">
-                            @foreach ($questions as $index => $value)
-                                <div class="required_inp">
-                                    <label>
-                                        <h4>{{ __('messages.add_question') }}</h4>
-                                    </label>
-                                    <input class="form-control form-control" required
-                                        placeholder="{{ __('messages.enter') }} {{ __('messages.question') }}"
-                                        name="questions[{{ $index }}][question]" type="text" value="{{ $value->question }}">
-                                    <input type="hidden" name="questions[{{ $index }}][id]" value="{{ $value->id }}">
-                                    <input type="button" class="inputRemove btn btn-primary"
-                                        style="height:40px; width: fit-content;" value="{{ __('messages.remove') }}" />
-                                </div>
-                                <br>
-                            @endforeach
+                        <div class="form-group">
+                            <label for="">Select Group</label>
+                            <select name="group" id="group" class="form-control">
+                                <option value="">-- Select Group --</option>
+                                @foreach ($groups as $item)
+                                    <option value="{{ $item->id }}"
+                                        data-subgroups="{{ json_encode($item->subGroups) }}">
+                                        {{ $item->name }}
+                                    </option>
+                                @endforeach
+                            </select>
                         </div>
-                        @endif
+                        <div class="form-group">
+                            <label for="">Select Sub Group</label>
+                            <select name="subgroup" id="subgroup" class="form-control">
+                            </select>
+                        </div>
+                        <div id="req_input" class="datainputs">
+                           
+                        </div> 
                 
                         <a href="javascript:void(0);" id="addmore" class="add_input border border-primary">
                             {{ __('messages.add') }} {{ __('messages.question') }}
@@ -359,6 +356,51 @@
     );
 });
 
+
+
+
+
+$(document).on('change', '#group', function() {
+            let group = $(this).val();
+
+            let subgroups = $("#group option:selected").attr('data-subgroups');
+            subgroups = JSON.parse(subgroups)
+
+            let select = '<option value="">-- Select sub group --</option>'
+            subgroups.forEach(element => {
+                select += ` <option value="${element.id}">${element.name}</option>`
+            });
+            $("#subgroup").html(select)
+        })
+
+
+        $(document).on('change', '#subgroup', function() {
+            let subgroup = $(this).val();
+
+            $.ajax({
+                url: "{{ url('get/inspection/question/electric') }}" + "/" + $("#group").val() + "/" +
+                    subgroup,
+                    success: function(data){
+                        let questions = ''
+                        data.questions.forEach((element, index) => {
+                            questions += `  <div class="required_inp">
+                                    <label>
+                                        <h4>{{ __('messages.add_question') }}</h4>
+                                    </label>
+                                    <input class="form-control form-control" required
+                                        placeholder="{{ __('messages.enter') }} {{ __('messages.question') }}"
+                                        name="questions[${index}][question]" type="text" value="${element.question}">
+                                    <input type="hidden" name="questions[${index}][id]" value="${element.id}">
+                                    <input type="button" class="inputRemove btn btn-primary"
+                                        style="height:40px; width: fit-content;" value="{{ __('messages.remove') }}" />
+                                </div>
+                                <br>`
+                            
+                        });
+                        $("#req_input").html(questions)
+                    }
+            })
+        })
 $('body').on('click', '.inputRemove', function () {
     $(this).parent('div.required_inp').remove()
 });

@@ -98,7 +98,10 @@
                                     {{ __('messages.routine_inspections') }}
                                 </a>
                             <!-- Custom Inspections -->
-                                <a class="dropdown-item" href="{{ url('/custom/inspections') }}">
+                                <a class="dropdown-item" href="{{ url('/inspections/groups') }}">
+                                    Inspection Groups
+                                </a>
+<a class="dropdown-item" href="{{ url('/custom/inspections') }}">
                                     {{ __('messages.custom_inspections') }}
                                 </a>
                             </div>

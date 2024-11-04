@@ -6,7 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Models\ForkliftInspection;
 use App\Models\CustomInspectionQuestions;
 use App\Models\Forklift;
+use App\Models\InspectionGroup;
 use App\Models\InspectionQuestion;
+use App\Models\InspectionSubGroup;
 use Illuminate\Http\Request;
 use Yajra\DataTables\DataTables;
 use Illuminate\Support\Facades\Auth;
@@ -39,29 +41,36 @@ class InspectionController extends Controller
         // dd($questions);
         return view('user/inspections', compact('questions'));
     }
+    public function groupQuestions($type, $group, $subgroup)
+    {
+        $questions = InspectionQuestion::where('company_id', Auth::user()->company_id)->where('type', $type)->where('group_id', $group)->where('sub_group_id', $subgroup)->get();
+        return response()->json(['questions' => $questions]);
+    }
     public function fuel(Request $request)
     {
         if ($request->ajax()) {
             $forklift_ids = Forklift::where('company_id', Auth::user()->company_id)->pluck('id');
             // dd($forklift_ids);
-            $users = ForkliftInspection::whereIn('forklift_id', $forklift_ids)->where('custom', 1)->where('forklift_type','fuel')->where('rotuine', 1)->with('forklift', 'operator', 'bad')->orderBy('created_at', 'desc')->get();
+            $users = ForkliftInspection::whereIn('forklift_id', $forklift_ids)->where('custom', 1)->where('forklift_type', 'fuel')->where('rotuine', 1)->with('forklift', 'operator', 'bad')->orderBy('created_at', 'desc')->get();
             return DataTables::of($users)->make(true);
         }
-        $questions = InspectionQuestion::where('company_id', Auth::user()->company_id)->where('type','fuel')->get();
+        $groups = InspectionGroup::where('company_id', Auth::user()->company_id)->with('subGroups')->get();
+        $questions = InspectionQuestion::where('company_id', Auth::user()->company_id)->where('type', 'fuel')->get();
         // dd($questions);
-        return view('user.fuel_inspections', compact('questions'));
+        return view('user.fuel_inspections', compact('questions', 'groups'));
     }
     public function electric(Request $request)
     {
         if ($request->ajax()) {
             $forklift_ids = Forklift::where('company_id', Auth::user()->company_id)->pluck('id');
             // dd($forklift_ids);
-            $users = ForkliftInspection::whereIn('forklift_id', $forklift_ids)->where('custom', 1)->where('forklift_type','electric')->where('rotuine', 1)->with('forklift', 'operator', 'bad')->orderBy('created_at', 'desc')->get();
+            $users = ForkliftInspection::whereIn('forklift_id', $forklift_ids)->where('custom', 1)->where('forklift_type', 'electric')->where('rotuine', 1)->with('forklift', 'operator', 'bad')->orderBy('created_at', 'desc')->get();
             return DataTables::of($users)->make(true);
         }
-        $questions = InspectionQuestion::where('company_id', Auth::user()->company_id)->where('type','electric')->get();
+        $groups = InspectionGroup::where('company_id', Auth::user()->company_id)->with('subGroups')->get();
+        $questions = InspectionQuestion::where('company_id', Auth::user()->company_id)->where('type', 'electric')->get();
         // dd($questions);
-        return view('user.electric_inspections', compact('questions'));
+        return view('user.electric_inspections', compact('questions', 'groups'));
     }
 
     public function details($id)
@@ -149,6 +158,78 @@ class InspectionController extends Controller
         }
         return false;
     }
+
+
+    public function groups(Request $request)
+    {
+        if ($request->ajax()) {
+            $groups = InspectionGroup::where('company_id', Auth::user()->company_id)->with('subGroups')->get();
+            return DataTables::of($groups)->make(true);
+        }
+        return view('user/inspection_groups');
+    }
+
+
+
+
+    public function groupCreate(Request $request)
+    {
+        $group = InspectionGroup::create([
+            'name' => $request->input('group_name'),
+            'company_id' => Auth::user()->company_id
+        ]);
+
+        foreach ($request->input('subgroups') as $subgroup) {
+            InspectionSubGroup::create([
+                'name' => $subgroup['name'],
+                'inspection_group_id' => $group->id
+            ]);
+        }
+
+        return redirect()->back()->with('success', "Group added successfully");
+    }
+
+
+    public function editGroup($id)
+    {
+        // Find the group with its subgroups
+        $group = InspectionGroup::with('subGroups')->findOrFail($id);
+
+        // Return the group data as JSON for frontend use
+        return response()->json($group);
+    }
+
+
+    public function groupUpdate(Request $request)
+    {
+
+        $group = InspectionGroup::findOrFail($request->input('group_id'));
+        $group->update(['name' => $request->input('group_name')]);
+
+        $submittedSubgroupIds = [];
+
+        foreach ($request->input('subgroups') as $subgroupData) {
+            if (isset($subgroupData['id'])) {
+
+                $subgroup = InspectionSubGroup::findOrFail($subgroupData['id']);
+                $subgroup->update(['name' => $subgroupData['name']]);
+                $submittedSubgroupIds[] = $subgroupData['id'];
+            } else {
+
+                $newSubgroup = InspectionSubGroup::create([
+                    'name' => $subgroupData['name'],
+                    'inspection_group_id' => $group->id,
+                ]);
+                $submittedSubgroupIds[] = $newSubgroup->id;
+            }
+        }
+
+
+        $group->subGroups()->whereNotIn('id', $submittedSubgroupIds)->delete();
+
+        return redirect()->back()->with('success', 'Group updated successfully');
+    }
+
     public function messageToOperator($fcm_token)
     {
         //dd(env('FIREBASE_SERVER_API_KEY')); 
@@ -189,7 +270,10 @@ class InspectionController extends Controller
     {
         // dd($request->all());
         if (!isset($request->questions)) {
-            InspectionQuestion::where('company_id', Auth::user()->company_id)->where('type',$request->ins_type)->delete();
+            InspectionQuestion::where('company_id', Auth::user()->company_id)
+                ->where('type', $request->ins_type)
+                ->where('group_id', $request->group)->where('sub_group_id', $request->subgroup)
+                ->delete();
             return redirect('inspections')->with('success', 'Questions deleted successfully');
         }
         $ids = [];
@@ -200,13 +284,17 @@ class InspectionController extends Controller
                 } else {
                     $question = new InspectionQuestion();
                 }
+                $question->group_id = $request->group;
+                $question->sub_group_id = $request->subgroup;
                 $question->type = $request->ins_type;
                 $question->question = $value['question'];
                 $question->company_id = Auth::user()->company_id;
                 $question->save();
                 array_push($ids, $question->id);
             }
-        InspectionQuestion::where('company_id', Auth::user()->company_id)->whereNotIn('id', $ids)->where('type',$request->ins_type)->delete();
+        InspectionQuestion::where('company_id', Auth::user()->company_id)->whereNotIn('id', $ids)->where('type', $request->ins_type)
+            ->where('group_id', $request->group)->where('sub_group_id', $request->subgroup)
+            ->delete();
         return redirect()->back()->with('success', 'Questions udpated successfully');
     }
 }

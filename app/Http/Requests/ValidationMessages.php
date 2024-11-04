@@ -43,4 +43,14 @@ class ValidationMessages
             'fcm_token.required' => "fcm token is required",
         ]);
     }
+
+    public function questionsGetValidationMessages(): array
+    {
+        return ([
+            'group_id.required' => "group id is required",
+            'sub_group_id.required' => "sub group id is required",
+            'type.required' => "type is required",
+            'type.in' => "type should be fuel or electric",
+        ]);
+    }
 }

@@ -114,41 +114,43 @@
                             <span class="mx-2 text-muted"></span>
                         </li>
                         <li class="nav-item dropdown">
-                            <a class="nav-link h-100 dropdown-toggle bg-primary text-light" data-toggle="dropdown" href="#"
-                                role="button" aria-haspopup="true" aria-expanded="false">
+                            <a class="nav-link h-100 dropdown-toggle bg-primary text-light" data-toggle="dropdown"
+                                href="#" role="button" aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.inspections') }}
                             </a>
                             <span class="mx-2 text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="16"
-                                height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0"
-                                stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M5 12h13M12 5l7 7-7 7" />
-                                                            </svg>{{ __('messages.type') }} 1</span>
+                                    height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M5 12h13M12 5l7 7-7 7" />
+                                </svg>{{ __('messages.type') }} 1</span>
 
                             <div class="dropdown-menu">
                                 <!-- Routine Inspections with Popover -->
                                 <a class="dropdown-item" href="#" id="routinePopover" data-toggle="popover"
-                                    data-html="true" 
+                                    data-html="true"
                                     data-content="
                                        <a class='text-center text-dark my-2' href='{{ url('/inspections/fuel') }}'>{{ __('messages.type') }} 1 </a><br>
                                        <a class='text-center text-dark my-2' href='{{ url('/inspections/electric') }}'>{{ __('messages.type') }} 2</a>
                                    ">
                                     {{ __('messages.routine_inspections') }}
                                 </a>
-                            <!-- Custom Inspections -->
+                                <!-- Custom Inspections -->
+                                <a class="dropdown-item" href="{{ url('/inspections/groups') }}">
+                                    Inspection Groups
+                                </a>
                                 <a class="dropdown-item" href="{{ url('/custom/inspections') }}">
                                     {{ __('messages.custom_inspections') }}
                                 </a>
                             </div>
                         </li>
                         <li class="nav-item dropdown">
-                            <a class="nav-link h-100 dropdown-toggle active "
-                                data-toggle="dropdown" href="#" role="button" aria-haspopup="true"
-                                aria-expanded="false">
+                            <a class="nav-link h-100 dropdown-toggle active " data-toggle="dropdown" href="#"
+                                role="button" aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.scoring') }}
                             </a>
                             <span class="mx-2 text-muted"></span>
 
-                              <div class="dropdown-menu">
+                            <div class="dropdown-menu">
                                 <a class="dropdown-item  " href="{{ url('weights') }}">
                                     {{ __('messages.weights') }}</a>
                                 <a class="dropdown-item" href="{{ url('limits') }}">
@@ -156,7 +158,7 @@
                                 <a class="dropdown-item" href="{{ url('parameters') }}">
                                     {{ __('messages.parameters') }}</a>
 
-                               
+
                             </div>
                         </li>
 
@@ -261,37 +263,31 @@
                 </button>
             </div>
             <div class="modal-body">
-                <form class="form" id="addForm" action="{{ url('/update/inspection/questions') }}" method="POST">
+                <form class="form" id="addForm" action="{{ url('/update/inspection/questions') }}"
+                    method="POST">
                     @csrf
                     <div class="card-body">
-                        @if (count($questions) == 0)
-                            <div id="req_input" class="datainputs">
-                                <label>
-                                    <h4> {{ __('messages.write') }} {{ __('messages.question') }} </h4>
-                                </label>
-                                <input class="form-control form-control" name="questions[0][question]" required
-                                    placeholder="{{ __('messages.enter') }} {{ __('messages.question') }}" type="text">
-                                    <input type="hidden" name="questions[0][id]" value="">
+                            <div class="form-group">
+                                <label for="">Select Group</label>
+                                <select name="group" id="group" class="form-control">
+                                    <option value="">-- Select Group --</option>
+                                    @foreach ($groups as $item)
+                                        <option value="{{ $item->id }}"
+                                            data-subgroups="{{ json_encode($item->subGroups) }}">
+                                            {{ $item->name }}
+                                        </option>
+                                    @endforeach
+                                </select>
                             </div>
-                        @else
-                        <div id="req_input" class="datainputs">
-                            @foreach ($questions as $index => $value)
-                                <div class="required_inp">
-                                    <label>
-                                        <h4>{{ __('messages.add_question') }}</h4>
-                                    </label>
-                                    <input class="form-control form-control" required
-                                        placeholder="{{ __('messages.enter') }} {{ __('messages.question') }}"
-                                        name="questions[{{ $index }}][question]" type="text" value="{{ $value->question }}">
-                                    <input type="hidden" name="questions[{{ $index }}][id]" value="{{ $value->id }}">
-                                    <input type="button" class="inputRemove btn btn-primary"
-                                        style="height:40px; width: fit-content;" value="{{ __('messages.remove') }}" />
-                                </div>
-                                <br>
-                            @endforeach
-                        </div>
-                        @endif
-                
+                            <div class="form-group">
+                                <label for="">Select Sub Group</label>
+                                <select name="subgroup" id="subgroup" class="form-control">
+                                </select>
+                            </div>
+                            <div id="req_input" class="datainputs">
+
+                            </div>
+
                         <a href="javascript:void(0);" id="addmore" class="add_input border border-primary">
                             {{ __('messages.add') }} {{ __('messages.question') }}
                         </a>
@@ -301,7 +297,7 @@
                         <input type="submit" class="btn btn-primary mr-2" value="{{ __('messages.submit') }}" />
                     </div>
                 </form>
-                
+
             </div>
 
         </div>
@@ -332,7 +328,7 @@
 
     $(document).ready(function() {
 
-        var questionNo = {{ json_decode(count($questions)  ) }};
+        var questionNo = {{ json_decode(count($questions)) }};
         // $("#addmore").click(function() {
         // $(document).on('click','#addmore',function(){
         //     questionNo++;
@@ -345,10 +341,10 @@
         //     $(this).parent('div.required_inp').remove()
         // });
 
-        $(document).on('click', '#addmore', function () {
-    questionNo++;
-    $("#req_input").append(
-        `<div class="required_inp">
+        $(document).on('click', '#addmore', function() {
+            questionNo++;
+            $("#req_input").append(
+                `<div class="required_inp">
             <label>
                 <h4>{{ __('messages.add_question') }}</h4>
             </label>
@@ -358,12 +354,55 @@
             <input type="button" class="inputRemove btn btn-primary" style="height:40px; width: fit-content;"
                 value="{{ __('messages.remove') }}" />
         </div>`
-    );
-});
+            );
+        });
 
-$('body').on('click', '.inputRemove', function () {
-    $(this).parent('div.required_inp').remove()
-});
+
+        $(document).on('change', '#group', function() {
+            let group = $(this).val();
+
+            let subgroups = $("#group option:selected").attr('data-subgroups');
+            subgroups = JSON.parse(subgroups)
+
+            let select = '<option value="">-- Select sub group --</option>'
+            subgroups.forEach(element => {
+                select += ` <option value="${element.id}">${element.name}</option>`
+            });
+            $("#subgroup").html(select)
+        })
+
+
+        $(document).on('change', '#subgroup', function() {
+            let subgroup = $(this).val();
+
+            $.ajax({
+                url: "{{ url('get/inspection/question/fuel') }}" + "/" + $("#group").val() + "/" +
+                    subgroup,
+                    success: function(data){
+                        let questions = ''
+                        data.questions.forEach((element, index) => {
+                            questions += `  <div class="required_inp">
+                                    <label>
+                                        <h4>{{ __('messages.add_question') }}</h4>
+                                    </label>
+                                    <input class="form-control form-control" required
+                                        placeholder="{{ __('messages.enter') }} {{ __('messages.question') }}"
+                                        name="questions[${index}][question]" type="text" value="${element.question}">
+                                    <input type="hidden" name="questions[${index}][id]" value="${element.id}">
+                                    <input type="button" class="inputRemove btn btn-primary"
+                                        style="height:40px; width: fit-content;" value="{{ __('messages.remove') }}" />
+                                </div>
+                                <br>`
+                            
+                        });
+                        $("#req_input").html(questions)
+                    }
+            })
+        })
+
+        $('body').on('click', '.inputRemove', function() {
+            $(this).parent('div.required_inp').remove()
+        });
         var table = $('#inspections_datatable').DataTable({
             paging: true,
             responsive: false,
@@ -408,9 +447,11 @@ $('body').on('click', '.inputRemove', function () {
                 data: 'bad',
                 title: '{{ __('messages.observations') }}',
                 render: function(data, type, row) {
-                    let html = '<span class="text-success">{{ __("messages.observation") }}</span>'
-                    if(data.length > 0){
-                        html = '<span class="text-danger">{{ __("messages.with_observation") }}</span>'
+                    let html =
+                        '<span class="text-success">{{ __('messages.observation') }}</span>'
+                    if (data.length > 0) {
+                        html =
+                            '<span class="text-danger">{{ __('messages.with_observation') }}</span>'
                     }
                     return html
                 }

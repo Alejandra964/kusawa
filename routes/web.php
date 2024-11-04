@@ -137,6 +137,13 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::get('custom/inspection/details/{id}', [AdminInspectionController::class, 'customInspectionDetails']);
   Route::get('/checklist/disable/{forklift}', [AdminInspectionController::class, 'disableChecklist']);
 
+  //Inspection Groups
+  Route::get('/inspections/groups', [AdminInspectionController::class, 'groups']);
+  Route::post('/save/inspection/group', [AdminInspectionController::class, 'groupCreate']);
+  Route::post('/update/inspection/group', [AdminInspectionController::class, 'groupUpdate']);  
+  Route::get('/edit/inspection/group/{id}', [AdminInspectionController::class, 'editGroup']);
+  Route::get('/get/inspection/question/{type}/{group}/{subgroup}', [AdminInspectionController::class, 'groupQuestions']);
+
 
   //Reports
   Route::get('operational/control', [AdminReportsController::class, 'control']);
@@ -305,6 +312,7 @@ Route::group(['middleware' => ['userauth']], function () {
   Route::get('/device/position/{id}', [UserForkliftsController::class, 'getPosiiton']);
   Route::get('/forklift/maintenances/{id}', [UserForkliftsController::class, 'allMaintenance']);
 
+  //Inspections
   Route::get('/inspections', [UserInspectionController::class, 'index']);
   Route::get('/inspection/details/{id}', [UserInspectionController::class, 'details']);
   Route::get('/inspections/fuel', [UserInspectionController::class, 'fuel']);
@@ -314,6 +322,14 @@ Route::group(['middleware' => ['userauth']], function () {
   Route::get('custom/inspection/details/{id}', [UserInspectionController::class, 'customInspectionDetails']);
   Route::get('/checklist/disable/{forklift}', [UserInspectionController::class, 'disableChecklist']);
   Route::post('/update/inspection/questions', [UserInspectionController::class, 'inspectionQuestions']);
+
+  //Inspection Groups
+  Route::get('/inspections/groups', [UserInspectionController::class, 'groups']);
+  Route::post('/save/inspection/group', [UserInspectionController::class, 'groupCreate']);
+  Route::post('/update/inspection/group', [UserInspectionController::class, 'groupUpdate']);  
+  Route::get('/edit/inspection/group/{id}', [UserInspectionController::class, 'editGroup']);
+  Route::get('/get/inspection/question/{type}/{group}/{subgroup}', [UserInspectionController::class, 'groupQuestions']);
+
 
   //Reports
 

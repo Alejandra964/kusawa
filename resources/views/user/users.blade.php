@@ -88,7 +88,6 @@
                             </a>
                             <span class="mx-2 text-muted"></span>
                             <div class="dropdown-menu">
-                                <!-- Routine Inspections with Popover -->
                                 <a class="dropdown-item" href="#" id="routinePopover" data-toggle="popover"
                                     data-html="true" 
                                     data-content="
@@ -97,8 +96,10 @@
                                    ">
                                     {{ __('messages.routine_inspections') }}
                                 </a>
-                            <!-- Custom Inspections -->
-                                <a class="dropdown-item" href="{{ url('/custom/inspections') }}">
+                                <a class="dropdown-item" href="{{ url('/inspections/groups') }}">
+                                    Inspection Groups
+                                </a>
+<a class="dropdown-item" href="{{ url('/custom/inspections') }}">
                                     {{ __('messages.custom_inspections') }}
                                 </a>
                             </div>

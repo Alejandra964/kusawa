@@ -26,6 +26,8 @@ class ValidationRules
             'forklift_type' => 'required|in:electric,fuel',
             'shift' => 'required',
             'shift_hours' => 'required',
+            'group_id' => 'required',
+            'sub_group_id' => 'required',
             'forklift_id' => 'required|exists:forklifts,id',
             'questions' => 'required|array'
         ];
@@ -34,6 +36,15 @@ class ValidationRules
     {
         return [
             'forklift_id' => 'required|exists:forklifts,id',
+        ];
+    }
+
+    public function questionsGetValidationRules(): array
+    {
+        return [
+            'group_id' => 'required',
+            'sub_group_id' => 'required',
+            'type' => 'required|in:fuel,electric',
         ];
     }
 }
