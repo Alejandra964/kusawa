@@ -49,7 +49,7 @@ class InspectionController extends Controller
         if ($request->ajax()) {
             $forklift_ids = Forklift::where('id','>',0)->pluck('id');
             // dd($forklift_ids);
-            $users = ForkliftInspection::whereIn('forklift_id', $forklift_ids)->where('custom', 1)->where('forklift_type','fuel')->where('rotuine', 1)->with('forklift', 'operator', 'bad')->orderBy('created_at', 'desc')->get();
+            $users = ForkliftInspection::whereIn('forklift_id', $forklift_ids)->where('custom', 1)->where('forklift_type','fuel')->where('rotuine', 1)->with('forklift', 'operator', 'bad','group','subgroup')->orderBy('created_at', 'desc')->get();
             return DataTables::of($users)->make(true);
         }
         return view('admin.fuel_inspections');
@@ -59,7 +59,7 @@ class InspectionController extends Controller
         if ($request->ajax()) {
             $forklift_ids = Forklift::where('id','>',0)->pluck('id');
             // dd($forklift_ids);
-            $users = ForkliftInspection::whereIn('forklift_id', $forklift_ids)->where('custom', 1)->where('forklift_type','electric')->where('rotuine', 1)->with('forklift', 'operator', 'bad')->orderBy('created_at', 'desc')->get();
+            $users = ForkliftInspection::whereIn('forklift_id', $forklift_ids)->where('custom', 1)->where('forklift_type','electric')->where('rotuine', 1)->with('forklift', 'operator', 'bad','group','subgroup')->orderBy('created_at', 'desc')->get();
             return DataTables::of($users)->make(true);
         }
         return view('admin.electric_inspections');

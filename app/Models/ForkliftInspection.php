@@ -25,12 +25,18 @@ class ForkliftInspection extends Model
     }
     public function bad()
     {
-        return $this->inspection()->where('condition','Bad');
+        return $this->inspection()->where('condition', 'Bad');
     }
     public function good()
     {
-        return $this->inspection()->where('condition','Good');
+        return $this->inspection()->where('condition', 'Good');
     }
-
-
+    public function group()
+    {
+        return $this->hasOne(InspectionGroup::class, 'id', 'group_id');
+    }
+    public function subgroup()
+    {
+        return $this->hasOne(InspectionSubGroup::class, 'id', 'sub_group_id');
+    }
 }

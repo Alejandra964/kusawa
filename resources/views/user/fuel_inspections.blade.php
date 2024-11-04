@@ -443,7 +443,19 @@
                     }
                 }
 
-            }, {
+            },{
+                data: 'group',
+                title: 'Group',
+                render: function(data, type, row) {
+                    if (data == null) {
+                        return "<span class='text-danger'>No Group</span>"
+                    } else {
+                        return `<span class='font-weight-bold'>Group:${data.name}</span><br><span class='font-weight-bold'>Sub Group:${data.subgroup.name}</span>`
+                    }
+                }
+
+            },
+             {
                 data: 'bad',
                 title: '{{ __('messages.observations') }}',
                 render: function(data, type, row) {
