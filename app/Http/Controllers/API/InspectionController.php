@@ -107,7 +107,7 @@ class InspectionController extends Controller
 
     public function rotuineInspectionQuestions(Request $request, Validate $validate)
     {
-         $validationErrors = $validate->validate($request, $this->rules->inspectionGetValidationRules(), $this->validationMessages->inspectionGetValidationMessages());
+         $validationErrors = $validate->validate($request, $this->rules->questionsGetValidationRules(), $this->validationMessages->inspectionGetValidationMessages());
         if ($validationErrors) {
             return (new ErrorResource($validationErrors))->response()->setStatusCode(400);
         }
