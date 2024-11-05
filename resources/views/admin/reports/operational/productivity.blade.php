@@ -781,7 +781,7 @@
                                         </tr>
                                         @php($total_utilization += $value->forklift->status == 'Maintenance' ? 0 : 100)
                                         @php($total_ignition += (int) $value->utilization)
-                                        @php($total_driving += (int) $value->drivingProductivity)
+                                        @php($total_driving += (float) $value->drivingProductivity)
                                         @php($total_idle += (int) $value->idle)
                                     @endforeach
                                     <tr class="font-weight-bold bg-secondary" style="font-size: large">
