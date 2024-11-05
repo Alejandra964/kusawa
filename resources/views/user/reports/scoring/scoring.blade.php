@@ -964,11 +964,9 @@
                                                 }
                                             }
 
-                                            // Daily Inspection Score
                                             $daily_inspection =
-                                                $value->daily_inspection == null ? $weights['daily_checklist'] ?? 0 : 0;
+                                                $value->daily_inspection == null ? (0 -  ($weights['daily_checklist'] ?? 0)) : ($weights['daily_checklist'] ?? 0);
 
-                                            // Calculating scores for different metrics with checks for weights and limits
                                             $brakingScore = isset($weights['hardBraking'], $limits['hardBraking'])
                                                 ? calculateScore(
                                                     $value->braking,
@@ -1032,7 +1030,6 @@
                                                 )
                                                 : 0;
 
-                                            // Total Score Calculation
                                             $score = number_format(
                                                 100 -
                                                     ($impactScore +
@@ -1041,10 +1038,8 @@
                                                         $idleScore +
                                                         $accelerationScore +
                                                         $corneringScore) +
-                                                    ($daily_inspection != 0
-                                                        ? $daily_inspection
-                                                        : 0 - $weights['daily_checklist']) +
-                                                    ($document != 0 ? $document : 0 - $weights['documentation']),
+                                                    ($daily_inspection) +
+                                                    ($document),
                                                 2,
                                             );
                                         @endphp
