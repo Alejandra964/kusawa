@@ -1040,9 +1040,9 @@
                                                         $accelerationScore +
                                                         $corneringScore) +
                                                     ($daily_inspection != 0
-                                                        ? $daily_inspection
-                                                        : 0 - $weights['daily_checklist']) +
-                                                    ($document != 0 ? $document : 0 - $weights['documentation']),
+                                                        ? 0
+                                                        : (0 - $weights['daily_checklist'])) +
+                                                    ($document != 0 ? 0 : (0 - $weights['documentation'])),
                                                 2,
                                             );
                                         @endphp
