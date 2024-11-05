@@ -42,8 +42,8 @@ class ValidationRules
     public function questionsGetValidationRules(): array
     {
         return [
-            'group_id' => 'required',
-            'sub_group_id' => 'required',
+            // 'group_id' => 'required',
+            // 'sub_group_id' => 'required',
             'type' => 'required|in:fuel,electric',
         ];
     }
