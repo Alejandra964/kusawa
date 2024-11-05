@@ -965,7 +965,7 @@
                                             }
 
                                             $daily_inspection =
-                                                $value->daily_inspection == null ? (0 -  ($weights['daily_checklist'] ?? 0)) : ($weights['daily_checklist'] ?? 0);
+                                                $value->daily_inspection == null ? $weights['daily_checklist'] ?? 0 : 0;
 
                                             $brakingScore = isset($weights['hardBraking'], $limits['hardBraking'])
                                                 ? calculateScore(
@@ -1030,6 +1030,7 @@
                                                 )
                                                 : 0;
 
+                                            // Total Score Calculation
                                             $score = number_format(
                                                 100 -
                                                     ($impactScore +
@@ -1038,8 +1039,10 @@
                                                         $idleScore +
                                                         $accelerationScore +
                                                         $corneringScore) +
-                                                    ($daily_inspection) +
-                                                    ($document),
+                                                    ($daily_inspection != 0
+                                                        ? $daily_inspection
+                                                        : 0 - $weights['daily_checklist']) +
+                                                    ($document != 0 ? $document : 0 - $weights['documentation']),
                                                 2,
                                             );
                                         @endphp
