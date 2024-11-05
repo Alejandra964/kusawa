@@ -87,7 +87,7 @@ class InspectionController extends Controller
         $forkliftInspection->shift = $request->shift;
         $forkliftInspection->shift_hours = $request->shift_hours;
         if($request->forklift_type == 'fuel'){
-            $request->forklift_type = 
+            // $request->forklift_type = 
             $forkliftInspection->forklift_type = 'electric';
         }else{
             $forkliftInspection->forklift_type = 'fuel';
