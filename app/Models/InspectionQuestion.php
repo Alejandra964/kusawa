@@ -8,4 +8,11 @@ use Illuminate\Database\Eloquent\Model;
 class InspectionQuestion extends Model
 {
     use HasFactory;
+
+    public function group(){
+        return $this->hasOne(InspectionGroup::class,'id','group_id');
+    }
+    public function subgroup(){
+        return $this->hasOne(InspectionSubGroup::class,'id','sub_group_id');
+    }
 }

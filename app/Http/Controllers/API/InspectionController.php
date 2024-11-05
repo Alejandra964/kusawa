@@ -87,8 +87,8 @@ class InspectionController extends Controller
         $forkliftInspection->shift = $request->shift;
         $forkliftInspection->shift_hours = $request->shift_hours;
         $forkliftInspection->forklift_type = $request->forklift_type;
-        $forkliftInspection->group_id = $request->group_id;
-        $forkliftInspection->sub_group_id = $request->sub_group_id;
+        // $forkliftInspection->group_id = $request->group_id;
+        // $forkliftInspection->sub_group_id = $request->sub_group_id;
         $forkliftInspection->submitted = 1;
         $forkliftInspection->custom = 1;
         $forkliftInspection->rotuine = 1;
@@ -113,17 +113,33 @@ class InspectionController extends Controller
         }
         try {
             $inspections = InspectionQuestion::where('company_id',  $request->user()->company_id)->where('type',$request->type)
-            ->where('group_id',$request->group_id)
-            ->where('sub_group_id',$request->sub_group_id)
+            // ->where('group_id',$request->group_id)
+            // ->where('sub_group_id',$request->sub_group_id)
+            // ->with('group','subgroup')
             ->get();
+            
+            $groups = InspectionGroup::with('subGroups')->get();
 
             $responseArray = [];
-            foreach ($inspections as $key => $inspection) {
-                $response = new stdClass();
-                // $response->id = $inspection->id;
-                $response->created_at = $inspection->created_at->format('d-M-Y');
-                $responseArray[$key] = $inspection->question;
+            
+            foreach($groups as $g){
+                $responseArray[$g->name] = [];
+                foreach($g->subgroups as $sub){
+                    $responseArray[$g->name][$sub->name] = [];
+                    foreach ($inspections as $key => $inspection) {
+                        if($inspection->sub_group_id == $sub->id){
+                            $responseArray[$g->name][$sub->name][] = $inspection;
+
+                        }
+
+                    }
+                }
+
             }
+                // $response = new stdClass();
+                // // $response->id = $inspection->id;
+                // $response->created_at = $inspection->created_at->format('d-M-Y');
+                // $responseArray[$key] = $inspection->question;
             return $this->apiJsonResponse(200, "Success", $responseArray, "");
         } catch (\Throwable $e) {
             return $this->apiJsonResponse(400, "Something went wrong", '', $e->getMessage());
