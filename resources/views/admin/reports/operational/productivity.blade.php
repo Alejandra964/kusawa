@@ -793,8 +793,8 @@
                                         <th>{{ number_format($total_utilization / (($counter == 0 ? 1 : $counter)), 0) }}% </th>
                                         <th>{{ number_format($total_idle / (($counter == 0 ? 1 : $counter)), 0) }}</th>
                                         <th>{{ number_format($total_ignition / (($counter == 0 ? 1 : $counter)), 0) }}%</th>
-                                        <th>{{ number_format($total_driving / (($counter == 0 ? 1 : $counter)), 2) }} km</th>
-                                        <th>0 kg</th>
+                                        <th>{{ number_format($total_driving,1) }} km
+                                            <th>0 kg</th>
                                     </tr>
                                 </tbody>
                             </table>
