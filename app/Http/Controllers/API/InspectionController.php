@@ -86,7 +86,13 @@ class InspectionController extends Controller
         $forkliftInspection->forklift_id = $request->forklift_id;
         $forkliftInspection->shift = $request->shift;
         $forkliftInspection->shift_hours = $request->shift_hours;
-        $forkliftInspection->forklift_type = $request->forklift_type;
+        if($request->forklift_type == 'fuel'){
+            $request->forklift_type = 
+            $forkliftInspection->forklift_type = 'electric';
+        }else{
+            $forkliftInspection->forklift_type = 'fuel';
+        }
+        // $forkliftInspection->forklift_type = $request->forklift_type;
         // $forkliftInspection->group_id = $request->group_id;
         // $forkliftInspection->sub_group_id = $request->sub_group_id;
         $forkliftInspection->submitted = 1;
