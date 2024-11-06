@@ -192,7 +192,7 @@
                             <div class="card-body">
                                 <div class="row">
 
-                                    <h3 class="col-md-12 text-center">{{ __('messages.distribution_of_checklists') }}
+                                    <h3 class="col-md-12 text-center">{{ __('messages.operator_scoring') }}
                                         <span id="avg_operator"></span>
                                     </h3>
                                     <div class="mb-2 col-md-12" style="height: 300px;overflow:auto">
@@ -409,12 +409,11 @@
                         'score': data.response[i].score
                     })
                 }
-                console.log(array);
                 const sortedData = array.sort((a, b) => b.score - a.score);
-                let total = 0;
+                let total = 0.0;
                 let i = 0
                 for (; i < sortedData.length; i++) {
-                    total += sortedData[i].score
+                    total += parseFloat(sortedData[i].score)
                     html += ' <tr><td>' + sortedData[i].name + '</td><td>' + sortedData[i].score + '</td></tr>'
                 }
                 $("#operator_score_body").html(html)

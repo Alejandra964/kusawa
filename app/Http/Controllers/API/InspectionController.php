@@ -102,7 +102,7 @@ class InspectionController extends Controller
             $question->condition = $item['condition'];
             $question->save();
         } 
-        return $this->apiJsonResponse(200, "Success", "", "");
+        return $this->apiJsonResponse(200, "Inspection Added Successfuly", "", "");
     }
 
     public function rotuineInspectionQuestions(Request $request, Validate $validate)

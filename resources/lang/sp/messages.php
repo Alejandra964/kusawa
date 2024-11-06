@@ -176,6 +176,7 @@ return [
     'operational' => ' Operativos',
     'documents' => ' Documentos',
     'scoring' => ' Calificación',
+    'operator_scoring' => 'Calificación Operadores',
     'control' => 'Control',
     'maintainance' => 'Mantenimiento',
     'security' => 'Seguridad',

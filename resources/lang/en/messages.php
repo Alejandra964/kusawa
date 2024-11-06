@@ -174,6 +174,7 @@ return [
     'operational' => ' Operational',
     'documents' => ' Documents',
     'scoring' => ' Scoring',
+    'operator_scoring' => 'Operator Scoring',
     'performance' => 'Performance',
     'control' => 'Control',
     'maintainance' => 'Maintenance',
