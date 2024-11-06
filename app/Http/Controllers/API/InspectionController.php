@@ -86,13 +86,7 @@ class InspectionController extends Controller
         $forkliftInspection->forklift_id = $request->forklift_id;
         $forkliftInspection->shift = $request->shift;
         $forkliftInspection->shift_hours = $request->shift_hours;
-        if($request->forklift_type == 'fuel'){
-            // $request->forklift_type = 
-            $forkliftInspection->forklift_type = 'electric';
-        }else{
-            $forkliftInspection->forklift_type = 'fuel';
-        }
-        // $forkliftInspection->forklift_type = $request->forklift_type;
+        $forkliftInspection->forklift_type = $request->forklift_type;
         // $forkliftInspection->group_id = $request->group_id;
         // $forkliftInspection->sub_group_id = $request->sub_group_id;
         $forkliftInspection->submitted = 1;
@@ -164,7 +158,7 @@ class InspectionController extends Controller
     public function getAllForklifts(Request $request)
     {
         try {
-            $forklift = Forklift::where('warehouse_id',$request->user()->warehouse_id)->get();
+            $forklift = Forklift::where('company_id',$request->user()->company_id)->get();
             return $this->apiJsonResponse(200, "Success", $forklift, "");
         } catch (\Throwable $e) {
             return $this->apiJsonResponse(400, "Something went wrong", '', $e->getMessage());
