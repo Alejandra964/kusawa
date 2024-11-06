@@ -158,7 +158,7 @@
                                 </div>
                             </div>
                             <div class="card p-2 mt-3 col-md-12">
-                                <h4>{{ __('messages.distribution_by_engine') }}</h4>
+                                <h4>{{ __('messages.distribution_by_availability') }}</h4>
                                 <div class=" row">
                                     <div class=" col-md-12">
                                         {{-- <p style="font-weight:bold"> Off</p> --}}
@@ -910,10 +910,10 @@
                     if (property == "moving")
                         labels.push("{{ __('messages.working') }}");
                     if (property == "idle")
-                        labels.push("{{ __('messages.idling') }}");
-                    if (property == "maintenance_on")
-                        labels.push("{{ __('messages.maintenance') }}");
-                    values.push(data[0][property]);
+                        labels.push("{{ __('messages.status_idling') }}");
+                    // if (property == "maintenance_on")
+                    //     labels.push("{{ __('messages.maintenance') }}");
+                    // values.push(data[0][property]);
                 }
 
                 // Get the canvas element
@@ -978,9 +978,9 @@
 
                 for (let property in data[1]) {
                     if (property == "moving_off")
-                        labels.push("{{ __('messages.transfer') }}");
+                        labels.push("{{ __('messages.transit') }}");
                     if (property == "stopped")
-                        labels.push("{{ __('messages.shutdown') }}");
+                        labels.push("{{ __('messages.available') }}");
                     if (property == "maintenance_off")
                         labels.push("{{ __('messages.maintenance') }}");
                     values.push(data[1][property]);
