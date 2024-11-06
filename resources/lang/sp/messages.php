@@ -462,7 +462,8 @@ return [
     'number_of_observations'  => 'Número de Observaciones',
 
     'distribution_of_checklists'  => 'Distribución de Observaciones',
-    'distribution_by_engine'  => 'Distribución por Estado del Motor',
+    'distribution_by_engine'  => 'Distribución por Estado de Trabajo',
+    'distribution_by_availability'  => 'Distribución por Disponibilidad',
     'number_of_hours_at_idle'  => 'Número de Horas en Ralenti',
     'hours_at_idle'  => 'Horas en Ralenti',
     'hours_remaining_for_preventive'  => 'Horas Restantes para Mantenimiento Preventivo',

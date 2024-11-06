@@ -30,6 +30,7 @@ class StatsController extends Controller
 
     function convertStringToPattern($input)
     {
+        return $input;
         // Check if the input string has an even length
         if (strlen($input) % 2 !== 0) {
             return "Input string must have an even number of characters.";
