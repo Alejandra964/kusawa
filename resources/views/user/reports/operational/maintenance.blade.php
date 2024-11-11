@@ -1290,7 +1290,7 @@
                 $("#fork_temperature").html(response.temperature.length);
                 $("#fork_oil").html(response.oil.length);
                 $("#fork_transmission").html(response.transmission.length);
-                $("#preventive_maintenance").html(response.maintenance);
+                // $("#preventive_maintenance").html(response.maintenance);
 
                 $("#temp_alarms_div").on('click', function() {
 

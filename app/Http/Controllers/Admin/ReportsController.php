@@ -577,7 +577,148 @@ class ReportsController extends Controller
         $to = explode("T", $to)[0];
         return view('admin.reports.operational.productivity', compact('response', 'forklift', 'from', 'to'));
     }
+    public function productivityUtilization(Request $request)
+    {
+        // if ($request->ajax()) {
+        // $forklift  = Forklift::where('id', '>', 0)->where('device_id', '!=', null)->with('device', 'company', 'warehouse', 'operator')->paginate($request->input('perPage', 10));;
+        $forklift = Forklift::select('forklifts.*', DB::raw('operator_names.operator_names'))
+            ->where('device_id', $request->forklift_id)
+            // ->where('device_id', '!=', 'Not assigned')
+            ->leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names FROM forklifts LEFT JOIN users ON FIND_IN_SET(users.id, forklifts.operator_id) > 0 GROUP BY forklifts.id) as operator_names'), 'forklifts.id', '=', 'operator_names.id')
+            ->with('device', 'company', 'warehouse')
+            ->paginate($request->input('perPage', 10));
+        $device_ids = '';
+        $operators = User::where('type', 'Forklift Operator')->with('shift')->get();
+        $data =  $this->TcDeviceService->positions();
+        $response = [];
+        $device_array = [];
+        $found_position = 0;
+        $device_array  = [];
+        foreach ($forklift as $key => $value) {
+            if ($value->device != null) {
+                foreach ($data as $val) {
+                    if ($value->device->tc_device_id == $val->deviceId) {
+                        $found_position = 1;
+                        $device_ids .= "deviceId=" . $val->deviceId . "&";
+                        array_push($device_array, $val->deviceId);
+                        $object = new stdClass();
+                        $object->forklift = $value;
+                        $object->position = $val;
+                        $object->forklift->current_operator = '';
+                        $object->forklift->shift = null;
+                        $shift_hours = 0;
+                        foreach ($operators as $operator) {
+                            if (isset($val->attributes->driverUniqueId)) {
+                                $result = $this->convertStringToPattern($val->attributes->driverUniqueId);
+                                if ($operator->ibutton_key == $result) {
+                                    $object->forklift->current_operator = $operator->name;
+                                    $shift_hours += $operator->shift != null ? $operator->shift->hours : 0;
+                                }
+                            }
+                        }
+                        $object->forklift->shift = $shift_hours;
+                        if (strtotime($val->serverTime) <= strtotime('-1 hour')) {
+                            $object->position->status = "in_active";
+                        } elseif ($val->attributes->motion == 1) {
+                            $object->position->status = "moving";
+                        } else if (isset($val->attributes->ignition) && $val->attributes->ignition == 1 && $val->attributes->motion == 0  && (strtotime($val->serverTime) >= strtotime('-1 hour'))) {
+                            $object->position->status = "idle";
+                        } else if ((!isset($val->attributes->motion) || (isset($val->attributes->motion) && $val->attributes->motion == 0)) && (!isset($val->attributes->ignition) || (isset($val->attributes->ignition) && $val->attributes->ignition == 0)) && (strtotime($val->serverTime) >= strtotime('-1 hour'))) {
+                            $object->position->status = "stopped";
+                        }
+                        array_push($device_array, $object->position->deviceId);
+                        array_push($response, $object);
+                        break;
+                    }
+                }
+                if ($found_position == 0) {
+                    $object = new stdClass();
+                    $object->forklift = $value;
+                    $object->position = null;
+                    // dd($object);
+                    array_push($response, $object);
+                } else {
+                    $found_position = 0;
+                }
+            } else {
+                $object = new stdClass();
+                $object->forklift = $value;
+                $object->position = null;
+                // dd($object);
+                array_push($response, $object);
+            }
+        }
+        $device_ids = substr($device_ids, 0, -1);
+        if (isset($request->from)) {
+            $from = date('Y-m-d',strtotime($request->from)) . 'T04:00:00Z';
+            $to = date('Y-m-d',strtotime($request->to)) . 'T23:59:59Z';
+        } else {
+            $current_date = date('Y-m-d', strtotime('now'));
+            $from = $current_date . 'T04:00:00Z';
+            $to = $current_date . 'T23:59:59Z';
+        }
+        // dd($from);
+        $data =  $this->TcDeviceService->alarms($device_ids, $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
+        // $summary = $this->TcDeviceService->summary($device_ids, $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
+        // $movingTime = $this->TcDeviceService->io499($device_array, date('Y-m-d 04:00:00', strtotime($from)), date('Y-m-d', strtotime($to . " +1 day")) . " 04:00:00");
+        $trips = $this->TcDeviceService->trips($device_ids, $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
+        // dd($summary);
 
+        $dateTime1 = new DateTime($from);
+        $dateTime2 = new DateTime($to);
+
+        $interval = $dateTime1->diff($dateTime2);
+
+        $daysDifference = $interval->days + 1;
+        // dd($daysDifference);
+
+        foreach ($response as $key => $value) {
+            // if($value->forklift->shift != null){
+
+            //     dd($value);
+            // }
+            $shift_hours = (int) ($value->forklift->shift != 0 ? $value->forklift->shift : 8);
+
+            $response[$key]->braking  = 0;
+            $response[$key]->impacts  = 0;
+            $response[$key]->idle  = 0;
+            $response[$key]->accelerations  = 0;
+            foreach ($data as $val) {
+                if ($value->position != null) {
+                    if ($value->position->deviceId == $val['deviceId']) {
+                        $response[$key]->braking  = $val['hardBreaking'];
+                        $response[$key]->impacts  = $val['impacts'];
+                        $response[$key]->accelerations  = $val['harshAcceleration'];
+                        $response[$key]->idle  = $val['idle'];
+                    }
+                }
+            }
+
+            $response[$key]->drivingProductivity = 0;
+            $response[$key]->movingTime = 0;
+            $response[$key]->utilization = 0;
+            $response[$key]->ignitionTime = 0;
+
+
+            if ($value->position != null) {
+                foreach ($trips as $t => $trip) {
+                    // dd($trip);
+                    if ($t == $value->position->deviceId) {
+                        $response[$key]->ignitionTime = (float) $trip['totalDuration'];
+                        $response[$key]->movingTime = $trip['totalDuration'];
+                        $shift_hours = ($trip['totalDuration'] / $daysDifference) > 8 ? 16 : $shift_hours;
+                        $response[$key]->utilization = $trip['totalDuration'] * 100 / ($shift_hours * $daysDifference);
+                        $response[$key]->utilization = $response[$key]->utilization > 100 ? 100 : $response[$key]->utilization;
+                        $response[$key]->drivingProductivity = $trip['totalDistance'];
+                    }
+                }
+            }
+        }
+
+        $from = explode("T", $from)[0];
+        $to = explode("T", $to)[0];
+        return response()->json(['response'=>$response]);
+    }
 
     public function security(Request $request)
     {

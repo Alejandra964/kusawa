@@ -39,22 +39,24 @@
 
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
 
-    <style> .multiselect-container.dropdown-menu {
-        height: 450px;
-        overflow-y: scroll;
-    }
+    <style>
+        .multiselect-container.dropdown-menu {
+            height: 450px;
+            overflow-y: scroll;
+        }
 
-    th:nth-child(2),
-    td:nth-child(2) {
-        position: sticky;
-        left: 0;
-        background-color: white;
-        z-index: 1;
-    }
+        th:nth-child(2),
+        td:nth-child(2) {
+            position: sticky;
+            left: 0;
+            background-color: white;
+            z-index: 1;
+        }
 
-    .dataTables_wrapper {
-        overflow-x: scroll;
-    }</style>
+        .dataTables_wrapper {
+            overflow-x: scroll;
+        }
+    </style>
 
 </head>
 <div class="sec-header">
@@ -272,6 +274,7 @@
                             </div>
                         </div>
                         <input type="hidden" id="tc_device_id" value="0">
+                        <input type="hidden" id="forklift_id" value="0">
                         <div id="kt_card_widget_13_chart" class="row table-responsive p-0 m-0 mb-3">
                             <table class="table table-bordered">
                                 <thead>
@@ -721,7 +724,7 @@
 
                                     @php($counter = 0)
                                     @foreach ($response as $key => $value)
-                                    @php($counter++)
+                                        @php($counter++)
                                         <tr class="forklifts" data="{{ json_encode($value) }}"
                                             style="cursor:pointer">
 
@@ -788,13 +791,15 @@
                                         <th></th>
                                         <th></th>
                                         <th></th>
-                                        <th>TOTAL&nbsp;{{ ($counter == 0 ? 1 : $counter) }}&nbsp;EQUIPOS</th>
+                                        <th>TOTAL&nbsp;{{ $counter == 0 ? 1 : $counter }}&nbsp;EQUIPOS</th>
                                         <th class="text-left"> </th>
-                                        <th>{{ number_format($total_utilization / (($counter == 0 ? 1 : $counter)), 0) }}% </th>
-                                        <th>{{ number_format($total_idle / (($counter == 0 ? 1 : $counter)), 0) }}</th>
-                                        <th>{{ number_format($total_ignition / (($counter == 0 ? 1 : $counter)), 0) }}%</th>
-                                        <th>{{ number_format($total_driving,1) }} km
-                                            <th>0 kg</th>
+                                        <th>{{ number_format($total_utilization / ($counter == 0 ? 1 : $counter), 0) }}%
+                                        </th>
+                                        <th>{{ number_format($total_idle / ($counter == 0 ? 1 : $counter), 0) }}</th>
+                                        <th>{{ number_format($total_ignition / ($counter == 0 ? 1 : $counter), 0) }}%
+                                        </th>
+                                        <th>{{ number_format($total_driving, 1) }} km
+                                        <th>0 kg</th>
                                     </tr>
                                 </tbody>
                             </table>
@@ -1044,7 +1049,7 @@
         var weekDate = moment(weekValue, 'YYYY-WW');
         var fromWeekDate = weekDate.startOf('isoWeek').format('DD/MM/YYYY');
         var toWeekDate = weekDate.endOf('isoWeek').format('DD/MM/YYYY');
-        ajaxCall(fromWeekDate, toWeekDate);
+        // ajaxCall(fromWeekDate, toWeekDate);
 
     }
 
@@ -1053,19 +1058,86 @@
         // Send the AJAX request
         $.ajax({
             type: "POST",
-            url: "{{ url('admin/get/alarms') }}",
+            url: "{{ url('admin/operational/productivity/utilization') }}",
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
             data: {
-                deviceId: $("#tc_device_id").val(),
+                forklift_id: $("#forklift_id").val(),
                 // type: type,
                 from: from,
                 to: to
             },
-            success: function(response) {
+            success: function(data) {
                 // Do something with the response
-                $("#fork_alarms").html(response);
+                console.log(data);
+                data = data.response[0]
+                console.log(data);
+                
+                utilization = data.utilization
+                drivingProductivity = data.drivingProductivity
+
+
+
+                var progressData = [{
+                        containerId: "progress_one",
+                        headingId: "heading_one",
+                        value: parseInt(utilization)
+                    },
+                    // {
+                    //     containerId: "progress_two",
+                    //     headingId: "heading_two",
+                    //     value: parseInt(drivingProductivity)
+                    // }
+                ];
+
+                $.each(progressData, function(index, data) {
+                    var $container = $("#" + data.containerId);
+                    var $bar = $container.find(".bar");
+                    var $val = $container.find("#" + data.headingId);
+                    // var perc = parseInt($val.text(), 10);
+                    var perc = data.value
+
+                    console.log();
+                    $({
+                        p: 0
+                    }).animate({
+                        p: perc
+                    }, {
+                        duration: 3000,
+                        easing: "swing",
+                        step: function(p) {
+                            $bar.css({
+                                transform: "rotate(" + (45 + p * 1.8) + "deg)",
+                                // 100% = 180°, so: ° = % * 1.8
+                                // 45 is to add the needed rotation to have the green borders at the bottom
+                            });
+                            $val.text(Math.round(p));
+                        }
+                    });
+                });
+
+                if (data.position != null) {
+                    let serverTime = new Date(data.position.serverTime);
+                    last_time =
+                        `${serverTime.getDate()}-${serverTime.getMonth()+1}-${serverTime.getFullYear()} ${serverTime.getHours()}:${serverTime.getMinutes()}:${serverTime.getSeconds()}`;
+                    braking = typeof data.braking !== 'undefined' ? data.braking : 0;
+                    accelerations = typeof data.accelerations !== 'undefined' ? data.accelerations : 0;
+                    // contact = typeof data.position.attributes.ignition !== 'undefined' ? data.position.attributes
+                    //     .ignition : "Off";
+                    speed = (data.position.speed * 1.852).toFixed(2)
+                    motion = data.position.attributes.motion ? "Machine in Motion" : "Machine Stopped"
+                }
+
+                if (data.forklift.warehouse != null) {
+                    address = data.forklift.warehouse.name
+                }
+
+                $("#forklift_id").val(data.forklift.id)
+
+                $("#engine_on").html((data.ignitionTime).toFixed(1));
+                $("#heading_two").html(data.drivingProductivity.toFixed(2));
+
             },
             error: function() {
                 // Handle errors
@@ -1163,6 +1235,7 @@
             address = data.forklift.warehouse.name
         }
 
+        $("#forklift_id").val(data.forklift.id)
         if (data.forklift.device != null) {
             $("#tc_device_id").val(data.forklift.device.tc_device_id)
         }

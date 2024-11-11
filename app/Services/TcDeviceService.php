@@ -461,9 +461,9 @@ class TcDeviceService
         $data = $device_ids . '&from=' . $from . '&to=' . $to . "&type=alarm";
         // dd($data);
         $events = static::curl('/api/reports/events?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
+        // dd($events);
         $events = json_decode($events->response);
         $device_array = [];
-        // dd($events);
         // print_r($events);die();
         // $data['harshAcceleration'] = 0;
         $i = 0;
