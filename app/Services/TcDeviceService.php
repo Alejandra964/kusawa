@@ -201,7 +201,7 @@ class TcDeviceService
 
     public function all_alarms($device_ids, $from, $to)
     {
-        // dd($device_ids);
+        // dd($to);
         $sessionId = session('cookie');
         // $current_date = date('Y-m-d', strtotime('now'));
         // $from = $current_date . 'T04:00:00Z';
@@ -255,11 +255,11 @@ class TcDeviceService
             // }
         }
         foreach ($data['alarms'] as &$value) {
-            $value->eventtime  = date('d-m-Y H:i:s', strtotime($value->eventtime . " -4 hours"));
+            $value->eventtime  = date('m/d/Y H:i:s', strtotime($value->eventtime . " -4 hours"));
             $value->attributes = json_decode($value->attributes);
         }
         foreach ($data['activities'] as &$value) {
-            $value->eventtime  = date('d-m-Y H:i:s', strtotime($value->eventtime . " -4 hours"));
+            $value->eventtime  = date('m/d/Y H:i:s', strtotime($value->eventtime . " -4 hours"));
             $value->attributes = json_decode($value->attributes);
         }
         // dd($data);
