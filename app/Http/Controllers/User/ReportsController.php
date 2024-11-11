@@ -167,7 +167,7 @@ class ReportsController extends Controller
         $to_date = date('Y-m-d', strtotime($request->to . "+1 day"));
         $from = $from_date . 'T04:00:00Z';
         $to = $to_date . 'T04:00:59Z';
-        $data =  $this->TcDeviceService->all_alarms($request->deviceId, $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
+        $data =  $this->TcDeviceService->all_alarms($request->deviceId, $from, $to);
         // dd($data);
 
         $operators = User::where('type', 'Forklift Operator')->get();

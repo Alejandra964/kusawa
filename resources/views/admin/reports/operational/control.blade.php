@@ -43,16 +43,17 @@
 
 
     <style>
-         .multiselect-container.dropdown-menu {
-        height: 450px;
-        overflow-y: scroll;
-    }
+        .multiselect-container.dropdown-menu {
+            height: 450px;
+            overflow-y: scroll;
+        }
 
-    th:nth-child(2), td:nth-child(2){
+        th:nth-child(2),
+        td:nth-child(2) {
             position: sticky;
             left: 0;
-            background-color: white; 
-            z-index: 1; 
+            background-color: white;
+            z-index: 1;
         }
 
         .dataTables_wrapper {
@@ -137,69 +138,75 @@
             {{-- <ul class="navbar-nav ml-auto">
               <!-- Navbar Search -->
               <li class="nav-item"> --}}
-                <div class="pagination-links text-center">
-                    <span>
-                        {{ __('messages.showing_entries', ['from' => $forklift->firstItem(), 'to' => $forklift->lastItem(), 'total' => $forklift->total()]) }}
-                    </span>
-                
-                    <!-- Custom "Show Records" Form -->
-                    <form method="GET" action="{{ request()->url() }}" id="recordsPerPageForm" class="d-inline-block">
-                        <label for="recordsPerPage">Show:</label>
-                        <select id="recordsPerPage" name="perPage" class="form-control d-inline-block w-auto" onchange="this.form.submit()">
-                            <!-- Options for records per page -->
-                            <option value="10" {{ request()->input('perPage') == 10 ? 'selected' : '' }}>10</option>
-                            <option value="25" {{ request()->input('perPage') == 25 ? 'selected' : '' }}>25</option>
-                            <option value="50" {{ request()->input('perPage') == 50 ? 'selected' : '' }}>50</option>
-                            <option value="100" {{ request()->input('perPage') == 100 ? 'selected' : '' }}>100</option>
-                        </select>
-                
-                        <!-- Ensure other parameters like current page or filters are passed through -->
-                        <input type="hidden" name="page" value="1">
-                        <input type="hidden" name="from" value="{{ $from }}">
-                        <input type="hidden" name="to" value="{{ $to }}">
-                    </form>
-                
-                    <ul class="pagination justify-content-center mt-3">
-                        {{-- Previous Page Link --}}
-                        @if ($forklift->onFirstPage())
-                            <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.previous')">
-                                <span class="page-link" aria-hidden="true">&lsaquo;</span>
-                            </li>
+            <div class="pagination-links text-center">
+                <span>
+                    {{ __('messages.showing_entries', ['from' => $forklift->firstItem(), 'to' => $forklift->lastItem(), 'total' => $forklift->total()]) }}
+                </span>
+
+                <!-- Custom "Show Records" Form -->
+                <form method="GET" action="{{ request()->url() }}" id="recordsPerPageForm"
+                    class="d-inline-block">
+                    <label for="recordsPerPage">Show:</label>
+                    <select id="recordsPerPage" name="perPage" class="form-control d-inline-block w-auto"
+                        onchange="this.form.submit()">
+                        <!-- Options for records per page -->
+                        <option value="10" {{ request()->input('perPage') == 10 ? 'selected' : '' }}>10</option>
+                        <option value="25" {{ request()->input('perPage') == 25 ? 'selected' : '' }}>25</option>
+                        <option value="50" {{ request()->input('perPage') == 50 ? 'selected' : '' }}>50</option>
+                        <option value="100" {{ request()->input('perPage') == 100 ? 'selected' : '' }}>100</option>
+                    </select>
+
+                    <!-- Ensure other parameters like current page or filters are passed through -->
+                    <input type="hidden" name="page" value="1">
+                    <input type="hidden" name="from" value="{{ $from }}">
+                    <input type="hidden" name="to" value="{{ $to }}">
+                </form>
+
+                <ul class="pagination justify-content-center mt-3">
+                    {{-- Previous Page Link --}}
+                    @if ($forklift->onFirstPage())
+                        <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.previous')">
+                            <span class="page-link" aria-hidden="true">&lsaquo;</span>
+                        </li>
+                    @else
+                        <li class="page-item">
+                            <a class="page-link"
+                                href="{{ $forklift->previousPageUrl() . '&perPage=' . request()->input('perPage') }}"
+                                rel="prev" aria-label="@lang('pagination.previous')">&lsaquo;</a>
+                        </li>
+                    @endif
+
+                    @foreach ($forklift->getUrlRange(1, $forklift->lastPage()) as $page => $url)
+                        @if ($page == $forklift->currentPage())
+                            <li class="page-item active" aria-current="page"><span
+                                    class="page-link">{{ $page }}</span></li>
                         @else
                             <li class="page-item">
-                                <a class="page-link" href="{{ $forklift->previousPageUrl() . "&perPage=" . request()->input('perPage') }}"
-                                   rel="prev" aria-label="@lang('pagination.previous')">&lsaquo;</a>
+                                <a class="page-link"
+                                    href="{{ $url . '&perPage=' . request()->input('perPage') }}">{{ $page }}</a>
                             </li>
                         @endif
-                
-                        @foreach ($forklift->getUrlRange(1, $forklift->lastPage()) as $page => $url)
-                            @if ($page == $forklift->currentPage())
-                                <li class="page-item active" aria-current="page"><span class="page-link">{{ $page }}</span></li>
-                            @else
-                                <li class="page-item">
-                                    <a class="page-link" href="{{ $url . "&perPage=" . request()->input('perPage') }}">{{ $page }}</a>
-                                </li>
-                            @endif
-                        @endforeach
-                
-                        {{-- Next Page Link --}}
-                        @if ($forklift->hasMorePages())
-                            <li class="page-item">
-                                <a class="page-link" href="{{ $forklift->nextPageUrl() . "&perPage=" . request()->input('perPage') }}"
-                                   rel="next" aria-label="@lang('pagination.next')">&rsaquo;</a>
-                            </li>
-                        @else
-                            <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.next')">
-                                <span class="page-link" aria-hidden="true">&rsaquo;</span>
-                            </li>
-                        @endif
-                    </ul>
-                
-                    <span>
-                        {{ __('messages.page_no', ['current' => $forklift->currentPage(), 'total' => $forklift->lastPage()]) }}
-                    </span>
-                </div>
-                
+                    @endforeach
+
+                    {{-- Next Page Link --}}
+                    @if ($forklift->hasMorePages())
+                        <li class="page-item">
+                            <a class="page-link"
+                                href="{{ $forklift->nextPageUrl() . '&perPage=' . request()->input('perPage') }}"
+                                rel="next" aria-label="@lang('pagination.next')">&rsaquo;</a>
+                        </li>
+                    @else
+                        <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.next')">
+                            <span class="page-link" aria-hidden="true">&rsaquo;</span>
+                        </li>
+                    @endif
+                </ul>
+
+                <span>
+                    {{ __('messages.page_no', ['current' => $forklift->currentPage(), 'total' => $forklift->lastPage()]) }}
+                </span>
+            </div>
+
 
 
             {{-- </li>
@@ -234,7 +241,8 @@
                         <input class="col-md-4 form-control" name="to" value="{{ $to }}"
                             type="date">
                         <div class="col-md-1">
-                            <button type="submit" class="btn btn-sm btn-primary">{{ __('messages.search') }}</button>
+                            <button type="submit"
+                                class="btn btn-sm btn-primary">{{ __('messages.search') }}</button>
                         </div>
 
                     </div>
@@ -1406,7 +1414,8 @@
                 </button>
             </div>
             <div class="modal-body">
-                <div class="form-group row mt-3 col-sm-12 my-3 mx-auto" id="plabackControls" style="display: none">
+                <div class="form-group row mt-3 col-sm-12 my-3 mx-auto" id="plabackControls"
+                    style="display: none">
                     <div class="row">
                         <table class="table text-center">
                             <thead>
@@ -1487,9 +1496,9 @@
                 </thead>
                 <tbody id="activities_table_body">
                     <tr>
-                        <td >-</td>
-                        <td >-</td>
-                        <td >-</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>-</td>
                     </tr>
                 </tbody>
             </table>
@@ -1503,7 +1512,6 @@
 
 @php($today = date('Y-m-d', strtotime('now')))
 <script>
-
     var activity_table;
     $(document).ready(function() {
 
@@ -1544,7 +1552,10 @@
             language: {
                 "sInfo": "@lang('messages.showing_entries', ['from' => '_START_', 'to' => '_END_', 'total' => '_TOTAL_'])"
             },
-            "lengthMenu": [ [10, 25, 50, 100], [10, 25, 50, 100] ]  ,
+            "lengthMenu": [
+                [10, 25, 50, 100],
+                [10, 25, 50, 100]
+            ],
             dom: 'Bfrtip',
             buttons: [{
                     extend: 'pdfHtml5',
@@ -1880,7 +1891,8 @@
             } else {
                 activity_table.clear();
                 for (let i = 0; i < alarms.length; i++) {
-                    if (alarms[i] && alarms[i].eventtime && alarms[i].attributes && alarms[i].attributes.alarm) {
+                    if (alarms[i] && alarms[i].eventtime && alarms[i].attributes && alarms[i].attributes
+                        .alarm) {
                         var formattedDate = (alarms[i].eventtime.slice(' ')[0]).trim();
 
                         let type = '';
@@ -1898,7 +1910,8 @@
                                 type = "{{ __('messages.excessive_idling') }}";
                                 break;
                             case "OverSpeed":
-                                type = "{{ __('messages.overspeed') }}" + ": " + (alarms[i].speed * 1.85).toFixed(1) + " kph";
+                                type = "{{ __('messages.overspeed') }}" + ": " + (alarms[i].speed * 1.85)
+                                    .toFixed(1) + " kph";
                                 break;
                             case "crash detection":
                                 type = "{{ __('messages.impact') }}";
@@ -1994,15 +2007,15 @@
                 url: "{{ url('admin/device/position') }}" + "/" + device,
                 method: "GET",
                 success: function(data) {
-                    if(data.length > 0){
+                    if (data.length > 0) {
                         data = data[0]
                         let serverTime = new Date(data.serverTime);
-    
+
                         let last_time =
                             `${serverTime.getDate()}-${serverTime.getMonth()+1}-${serverTime.getFullYear()} ${serverTime.getHours()}:${serverTime.getMinutes()}:${serverTime.getSeconds()}`;
                         let speed = (data.speed * 1.852).toFixed(2)
-    
-    
+
+
                         if (typeof data.attributes.motion !== "undefined" && data
                             .attributes.motion ==
                             true) {
@@ -2014,8 +2027,8 @@
                         } else {
                             $("#fork_state").html('{{ __('messages.machine_stop') }}');
                         }
-    
-    
+
+
                         if (typeof data.attributes.ignition !== "undefined" && data
                             .attributes.ignition ==
                             true) {
@@ -2027,10 +2040,10 @@
                         } else {
                             $("#contact").html('{{ __('messages.off') }}');
                         }
-    
+
                         $("#fork_last_time").html(last_time)
                         $("#fork_speed").html(speed + "  kph");
-                    }else{
+                    } else {
                         $("#fork_last_time").html("N/A")
                         $("#fork_speed").html("N/A");
                         $("#fork_state").html("N/A");

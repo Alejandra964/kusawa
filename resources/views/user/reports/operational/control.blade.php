@@ -1492,7 +1492,7 @@
                         if (doc && doc.content && doc.content[0] && doc.content[0].table && doc
                             .content[0].table.body) {
                             var promptString =
-                            '{{ __('messages.date_range_report_export') }}';
+                                '{{ __('messages.date_range_report_export') }}';
 
                             var userRange = window.prompt(promptString, '');
 
@@ -1504,7 +1504,7 @@
                                         var rowDate = row[0].text;
                                         return (rowDate >= startDate && rowDate <=
                                             endDate) || (rowDate.includes(startDate) &&
-                                                rowDate.includes(endDate));
+                                            rowDate.includes(endDate));
                                     });
 
                                 doc.content[0].table.body.unshift(customHeader);
@@ -1544,7 +1544,7 @@
                             // Filter table rows based on the entered date range
                             var filteredData = dt.rows().data().filter(function(row) {
                                 var rowDate = row[
-                                0]; // Assuming the date is in the first column
+                                    0]; // Assuming the date is in the first column
                                 return (rowDate >= startDate && rowDate <= endDate) || (
                                     rowDate.includes(startDate) && rowDate.includes(
                                         endDate));
