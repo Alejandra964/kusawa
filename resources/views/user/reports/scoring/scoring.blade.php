@@ -960,12 +960,15 @@
                                                     if ($expiryDate !== null && strtotime($expiryDate) < $currentDate) {
                                                         $document = 0;
                                                         break;
+
                                                     }
                                                 }
                                             }
 
                                             $daily_inspection =
                                                 $value->daily_inspection == null ? $weights['daily_checklist'] ?? 0 : 0;
+
+                                            $daily_inspection_score = $value->daily_inspection == null ? 0 : 1;
 
                                             $brakingScore = isset($weights['hardBraking'], $limits['hardBraking'])
                                                 ? calculateScore(
@@ -1089,7 +1092,7 @@
                                             <td>{{ $brakingScore }}</td>
                                             <td>{{ $corneringScore }}</td>
                                             <td>{{ $accelerationScore }}</td>
-                                            <td>{{ $daily_inspection }}</td>
+                                            <td>{{ $daily_inspection_score }}</td>
                                             <td>{{ $document }}</td>
 
                                         </tr>
