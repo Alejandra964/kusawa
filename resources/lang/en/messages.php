@@ -445,8 +445,8 @@ return [
     'from' => 'From',
     'to' => 'To',
 
-    'good_items' => 'Items with problems',
-    'bad_items' => 'Items without problems',
+    'good_items' => 'Items without problems',
+    'bad_items' => 'Items with problems',
     'bad' => 'Bad',
     'good' => 'Good',
 

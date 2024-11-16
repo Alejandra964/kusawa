@@ -354,17 +354,17 @@
 
 
                             </div>
-                            <div class="col-lg-4 three-tabs spanflx  p-0">
-                                <p class="fw-600">{{ __('messages.good_items') }}</p>
-                                <span class="text-muted">
-                                    <span id="good_items">
-                                    </span>
-                                </span>
-                            </div>
                             <div class="col-lg-4 three-tabs spanflx p-0">
                                 <p class="fw-600">{{ __('messages.bad_items') }}</p>
                                 <span class="text-muted">
                                     <span id="bad_items">
+                                    </span>
+                                </span>
+                            </div>
+                            <div class="col-lg-4 three-tabs spanflx  p-0">
+                                <p class="fw-600">{{ __('messages.good_items') }}</p>
+                                <span class="text-muted">
+                                    <span id="good_items">
                                     </span>
                                 </span>
                             </div>
@@ -1258,13 +1258,13 @@
         }
 
         if (data.forklift.daily_observed != null) {
-            let total = data.forklift.daily_observed.bad.length + data.forklift.daily_observed.good.length
-            if (total != 0) {
-                percent = (data.forklift.daily_observed.good.length * 100 / total).toFixed(0)
-            } else {
-                percent = 0
-            }
-            $("#good_percentage").html(percent + "%");
+            // let total = data.forklift.daily_observed.bad.length + data.forklift.daily_observed.good.length
+            // if (total != 0) {
+            //     percent = (data.forklift.daily_observed.good.length * 100 / total).toFixed(0)
+            // } else {
+            //     percent = 0
+            // }
+            // $("#good_percentage").html(percent + "%");
 
             $("#fork_checklist").html(htmlYes)
             $("#good_items").html(data.forklift.daily_observed.good.length);
@@ -1274,6 +1274,8 @@
             $("#good_items").html(0);
             $("#bad_items").html(0);
         }
+        $("#good_percentage").html(data.forklift.inspections_count);
+
 
 
         if (today_navigate != from_navigate) {

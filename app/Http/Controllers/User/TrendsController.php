@@ -416,21 +416,21 @@ class TrendsController extends Controller
                 ->whereIn('forklift_id', $forklifts)
                 ->where('created_at', '<', $to)
                 ->where('preventive', 0)
-                ->groupBy('forklift_id')
+                // ->groupBy('forklift_id')
                 ->count();
 
             $preventive_1_count = Maintenance::where('created_at', '>', $from)
                 ->whereIn('forklift_id', $forklifts)
                 ->where('created_at', '<', $to)
                 ->where('preventive', 1)
-                ->groupBy('forklift_id')
+                // ->groupBy('forklift_id')
                 ->count();
 
             $preventive_2_count = Maintenance::where('created_at', '>', $from)
                 ->whereIn('forklift_id', $forklifts)
                 ->where('created_at', '<', $to)
                 ->where('preventive', 2)
-                ->groupBy('forklift_id')
+                // ->groupBy('forklift_id')
                 ->count();
 
             $countArray[$monthNames[$month->month - 1]] = [$preventive_0_count, $preventive_1_count, $preventive_2_count];

@@ -911,7 +911,7 @@ class StatsController extends Controller
         if (isset($request->warehouse_id)) {
             $operator = $operator->where('warehouse_id', $request->warehouse_id);
         }
-        $operator = $operator->paginate($request->input('perPage', 10));;
+        $operator = $operator->get();
         $forklift = Forklift::where('company_id', Auth::user()->company_id)->with('device')->get();
         $device_ids = [];
         $operators_ids = [];
@@ -1122,9 +1122,9 @@ class StatsController extends Controller
             } else {
                 $value->total_idle += $value->idle;
             }
-        }
+        // }
 
-        foreach ($response as $key => &$value) {
+        // foreach ($response as $key => &$value) {
 
             $document = $weights['documentation'] ?? 5;
             if (
@@ -1150,11 +1150,11 @@ class StatsController extends Controller
                 }
             }
 
-            // Daily Inspection Score
             $daily_inspection =
-                $value->daily_inspection == null ? $weights['daily_checklist'] ?? 0 : 0;
+                $value->daily_inspection == null ? ($weights['daily_checklist'] ?? 0) : 0;
 
-            // Calculating scores for different metrics with checks for weights and limits
+            $daily_inspection_score = $value->daily_inspection == null ? 0 : 1;
+
             $brakingScore = isset($weights['hardBraking'], $limits['hardBraking'])
                 ? $this->calculateScore(
                     $value->braking,
@@ -1218,6 +1218,7 @@ class StatsController extends Controller
                 )
                 : 0;
 
+                // dd($daily_inspection);
             // Total Score Calculation
             $score = number_format(
                 100 -
@@ -1241,8 +1242,6 @@ class StatsController extends Controller
             } else {
                 $data['defficient']++;
             }
-
-
 
             $value->score = $score;
         }
@@ -1355,6 +1354,7 @@ class StatsController extends Controller
 
             if ($timeDifference > 0) {
                 $engineHours = $timeDifference / 3600;
+                $engineHours = $engineHours < 1 ? 1 : $engineHours;
                 $valuePerHour = $metric / $engineHours;
                 $valueLimit = $valuePerHour - $limit;
                 $valueLimit = $valueLimit < 0 ? 0 : $valueLimit;

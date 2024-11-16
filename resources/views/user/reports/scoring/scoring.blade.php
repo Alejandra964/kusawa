@@ -1033,6 +1033,7 @@
                                                 )
                                                 : 0;
 
+                // dd($daily_inspection);
                                             // Total Score Calculation
                                             $score = number_format(
                                                 100 -
