@@ -1266,11 +1266,11 @@ class ReportsController extends Controller
         // $device_ids = substr($device_ids, 0, -1);
         if (isset($request->from)) {
             $from = $request->from . 'T04:00:00Z';
-            $to = date('Y-m-d',strtotime($request->to . "+1 day")) . 'T04:00:00Z';
+            $to = date('Y-m-d', strtotime($request->to . "+1 day")) . 'T04:00:00Z';
         } else {
             $current_date = date('Y-m-d', strtotime('now'));
             $from = $current_date . 'T04:00:00Z';
-            $to = date('Y-m-d',strtotime($current_date . "+1 day")) . 'T04:00:00Z';
+            $to = date('Y-m-d', strtotime($current_date . "+1 day")) . 'T04:00:00Z';
             // $to = $current_date . 'T23:59:59Z';
 
         }
@@ -1284,7 +1284,7 @@ class ReportsController extends Controller
         $inspections = ForkliftInspection::whereIn('operator_id', $operators_ids)
             ->whereBetween('created_at', [$from, $to])
             ->selectRaw('operator_id, count(*) as count')
-            ->groupBy('operator_id')
+            // ->groupBy('operator_id')
             ->get();
 
         $data =  $this->TcDeviceService->operatorAlarms($device_ids, $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
@@ -1306,11 +1306,15 @@ class ReportsController extends Controller
 
 
             $response[$key]->daily_inspection = $difference;
+            $op_fork_array = [];
+            $ins_count = 0;
             foreach ($inspections as $ins) {
                 if ($ins->operator_id == $value->id) {
-                    // $response[$key]->daily_inspection = ($difference - $ins->count) / $difference;
-                    $response[$key]->daily_inspection = ($difference - $ins->count) > 0 ? 1 : 0;
-
+                    if (!in_array($ins->forklift_id, $op_fork_array))
+                        $op_fork_array[] = $ins->forklift_id;
+                
+                    $ins_count++;
+                    $response[$key]->daily_inspection = $ins_count > 0 ? round(($ins_count / count($op_fork_array)),2) : 0;
                 }
             }
             foreach ($data as $d) {
