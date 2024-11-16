@@ -1348,7 +1348,7 @@ class ReportsController extends Controller
             $response[$key]->daily_inspection = $difference;
             foreach ($inspections as $ins) {
                 if ($ins->operator_id == $value->id) {
-                    $response[$key]->daily_inspection = $difference - $ins->count;
+                    $response[$key]->daily_inspection = ($difference - $ins->count) > 0 ? 1 : 0;
                 }
             }
             foreach ($data as $d) {

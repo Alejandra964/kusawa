@@ -44,7 +44,7 @@ class Forklift extends Model
 
     public function daily_checklist()
     {
-        return $this->hasOne(ForkliftInspection::class)->where('rotuine', 1)->where('created_at', '>=', date('Y-m-d', strtotime('-4 hours')));
+        return $this->hasOne(ForkliftInspection::class)->where('rotuine', 1)->where('created_at', '>=', date('Y-m-d', strtotime('now')));
     }
 
     public function daily_observed()
