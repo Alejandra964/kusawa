@@ -965,8 +965,8 @@
                                                 }
                                             }
 
-                                            $daily_inspection =
-                                                $value->daily_inspection == 0 ? $weights['daily_checklist'] ?? 0 : 0;
+                                            // $daily_inspection =
+                                            //     $value->daily_inspection == 0 ? $weights['daily_checklist'] ?? 0 : 0;
 
                                             // $daily_inspection_score = $value->daily_inspection == null ? 0 : 1;
 
@@ -1043,7 +1043,7 @@
                                                         $idleScore +
                                                         $accelerationScore +
                                                         $corneringScore) +
-                                                    ( $weights['daily_checklist'] -$daily_inspection ) +
+                                                    ( ($value->daily_inspection * $weights['daily_checklist']) - $weights['daily_checklist'] ) +
                                                     ($document != 0 ? 0 : (0 - $weights['documentation'])),
                                                 2,
                                             );
