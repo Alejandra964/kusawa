@@ -582,7 +582,7 @@ class ReportsController extends Controller
         // if ($request->ajax()) {
         // $forklift  = Forklift::where('id', '>', 0)->where('device_id', '!=', null)->with('device', 'company', 'warehouse', 'operator')->paginate($request->input('perPage', 10));;
         $forklift = Forklift::select('forklifts.*', DB::raw('operator_names.operator_names'))
-            ->where('device_id', $request->forklift_id)
+            ->where('forklifts.id', $request->forklift_id)
             // ->where('device_id', '!=', 'Not assigned')
             ->leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names FROM forklifts LEFT JOIN users ON FIND_IN_SET(users.id, forklifts.operator_id) > 0 GROUP BY forklifts.id) as operator_names'), 'forklifts.id', '=', 'operator_names.id')
             ->with('device', 'company', 'warehouse')
@@ -722,16 +722,29 @@ class ReportsController extends Controller
 
     public function security(Request $request)
     {
+
+        if (isset($request->from)) {
+            $from = $request->from . 'T04:00:00Z';
+            $to = $request->to . 'T23:59:59Z';
+        } else {
+            $current_date = date('Y-m-d', strtotime('now'));
+            $from = $current_date . 'T04:00:00Z';
+            $to = $current_date . 'T23:59:59Z';
+        }
         // if ($request->ajax()) {
         // $forklift  = Forklift::where('id', '>', 0)->where('device_id', '!=', null)->with('device', 'company', 'warehouse', 'operator', 'daily_checklist', 'pending_maintenance')->paginate($request->input('perPage', 10));;
-        $forklift = Forklift::where('forklifts.id', '>', 0)
-            // ->where('device_id', '!=', null)
-            // ->where('device_id', '!=', 'Not assigned')
+        // $forklift = Forklift::where('forklifts.id', '>', 0)
+        //     ->leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names FROM forklifts LEFT JOIN users ON FIND_IN_SET(users.id, forklifts.operator_id) > 0 GROUP BY forklifts.id) as operator_names'), 'forklifts.id', '=', 'operator_names.id')
+        //     ->with('device', 'company', 'warehouse', 'daily_checklist', 'daily_observed', 'daily_observed.bad', 'daily_observed.good', 'pending_maintenance')->paginate($request->input('perPage', 10));
+        
+            $forklift = Forklift::where('forklifts.id', '>', 0)
             ->leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names FROM forklifts LEFT JOIN users ON FIND_IN_SET(users.id, forklifts.operator_id) > 0 GROUP BY forklifts.id) as operator_names'), 'forklifts.id', '=', 'operator_names.id')
-            // ->leftJoin('users', function ($join) {
-            //     $join->on(DB::raw("FIND_IN_SET(users.id, forklifts.operator_id)"), '>', DB::raw("'0'"));
-            // })
-            ->with('device', 'company', 'warehouse', 'daily_checklist', 'daily_observed', 'daily_observed.bad', 'daily_observed.good', 'pending_maintenance')->paginate($request->input('perPage', 10));
+            ->withCount(['inspections as inspections_count' => function ($query) use ($from, $to) {
+                $query->whereBetween('created_at', [$from, $to]);
+            }])
+            ->with('device', 'company', 'warehouse', 'daily_checklist', 'daily_observed', 'daily_observed.bad', 'daily_observed.good', 'pending_maintenance')
+            ->paginate($request->input('perPage', 10));
+        // dd($forklift);
         $device_ids = '';
         $data =  $this->TcDeviceService->positions();
         $operators = User::where('type', 'Forklift Operator')->get();
@@ -789,14 +802,6 @@ class ReportsController extends Controller
             }
         }
         $device_ids = substr($device_ids, 0, -1);
-        if (isset($request->from)) {
-            $from = $request->from . 'T04:00:00Z';
-            $to = $request->to . 'T23:59:59Z';
-        } else {
-            $current_date = date('Y-m-d', strtotime('now'));
-            $from = $current_date . 'T04:00:00Z';
-            $to = $current_date . 'T23:59:59Z';
-        }
         $data =  $this->TcDeviceService->alarms($device_ids, $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
 
         foreach ($response as $key => $value) {
@@ -1274,18 +1279,13 @@ class ReportsController extends Controller
         // Calculate the difference in days
         $difference = $fromDate->diff($toDate)->days + 1;
 
-        // dd($difference);
         $inspections = ForkliftInspection::whereIn('operator_id', $operators_ids)
             ->whereBetween('created_at', [$from, $to])
             ->selectRaw('operator_id, count(*) as count')
             ->groupBy('operator_id')
             ->get();
-        // dd($inspections);
-
-
 
         $data =  $this->TcDeviceService->operatorAlarms($device_ids, $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
-        // dd($data);
 
         foreach ($operator as $key => $value) {
             $response[$key] = $value;
@@ -1306,7 +1306,7 @@ class ReportsController extends Controller
             $response[$key]->daily_inspection = $difference;
             foreach ($inspections as $ins) {
                 if ($ins->operator_id == $value->id) {
-                    $response[$key]->daily_inspection = $difference - $ins->count;
+                    $response[$key]->daily_inspection = ($difference - $ins->count) / $difference;
                 }
             }
             foreach ($data as $d) {

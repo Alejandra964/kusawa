@@ -421,8 +421,8 @@ return [
     'electric' => 'Eléctrico',
     'internal_combustion' => 'Gasolina',
 
-    'good_items' => 'Items sin problemas',
-    'bad_items' => 'Items con problemas',
+    'good_items' => 'Items con problemas',
+    'bad_items' => 'Items sin problemas',
     'bad' => 'Malo',
     'good' => 'Bueno',
 

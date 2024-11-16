@@ -354,19 +354,19 @@ class TrendsController extends Controller
             $preventive_0_count = Maintenance::where('created_at', '>', $from)
                 ->where('created_at', '<', $to)
                 ->where('preventive', 0)
-                ->groupBy('forklift_id')
+                // ->groupBy('forklift_id')
                 ->count();
 
             $preventive_1_count = Maintenance::where('created_at', '>', $from)
                 ->where('created_at', '<', $to)
                 ->where('preventive', 1)
-                ->groupBy('forklift_id')
+                // ->groupBy('forklift_id')
                 ->count();
 
             $preventive_2_count = Maintenance::where('created_at', '>', $from)
                 ->where('created_at', '<', $to)
                 ->where('preventive', 2)
-                ->groupBy('forklift_id')
+                // ->groupBy('forklift_id')
                 ->count();
 
 

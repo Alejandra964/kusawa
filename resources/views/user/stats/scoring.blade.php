@@ -408,6 +408,9 @@
                 let total = 0.0;
                 let i = 0
                 for (; i < sortedData.length; i++) {
+                    if(i == 9){
+                        break;
+                    }
                     total += parseFloat(sortedData[i].score)
                     html += ' <tr><td>' + sortedData[i].name + '</td><td>' + sortedData[i].score + '</td></tr>'
                 }
