@@ -988,26 +988,26 @@ class StatsController extends Controller
         // $device_ids = substr($device_ids, 0, -1);
         if (isset($request->from)) {
             $from = $request->from . 'T04:00:00Z';
-            $to = $request->to . 'T23:59:59Z';
+            $to = date('Y-m-d', strtotime($request->to . "+1 day")) . 'T04:00:00Z';
         } else {
             $current_date = date('Y-m-d', strtotime('now'));
             $from = $current_date . 'T04:00:00Z';
-            $to = $current_date . 'T23:59:59Z';
-        }
+            $to = date('Y-m-d', strtotime($current_date . "+1 day")) . 'T04:00:00Z';
+            // $to = $current_date . 'T23:59:59Z';
 
+        }
         $fromDate = new DateTime($request->from);
         $toDate = new DateTime($request->to);
 
         // Calculate the difference in days
         $difference = $fromDate->diff($toDate)->days + 1;
 
-        // dd($difference);
+        
         $inspections = ForkliftInspection::whereIn('operator_id', $operators_ids)
             ->whereBetween('created_at', [$from, $to])
-            ->selectRaw('operator_id, count(*) as count')
-            ->groupBy('operator_id')
+            // ->selectRaw('operator_id, count(*) as count')
+            // ->groupBy('operator_id')
             ->get();
-        // dd($inspections);
 
 
 
@@ -1031,11 +1031,18 @@ class StatsController extends Controller
 
 
             $response[$key]->daily_inspection = $difference;
+            $op_fork_array = [];
+            $ins_count = 0;
             foreach ($inspections as $ins) {
                 if ($ins->operator_id == $value->id) {
-                    $response[$key]->daily_inspection = $difference - $ins->count;
+                    if (!in_array($ins->forklift_id, $op_fork_array))
+                        $op_fork_array[] = $ins->forklift_id;
+                
+                    $ins_count++;
+                    $response[$key]->daily_inspection = $ins_count > 0 ? round(($ins_count / count($op_fork_array)),2) : 0;
                 }
             }
+
             foreach ($data as $d) {
                 foreach ($d['hardBreaking'] as $val) {
                     // dd($val);
@@ -1209,8 +1216,8 @@ class StatsController extends Controller
             }
 
             // Daily Inspection Score
-            $daily_inspection =
-                $value->daily_inspection == null ? $weights['daily_checklist'] ?? 0 : 0;
+            // $daily_inspection =
+            //     $value->daily_inspection == null ? $weights['daily_checklist'] ?? 0 : 0;
 
             // Calculating scores for different metrics with checks for weights and limits
             $brakingScore = isset($weights['hardBraking'], $limits['hardBraking'])
@@ -1285,9 +1292,7 @@ class StatsController extends Controller
                         $idleScore +
                         $accelerationScore +
                         $corneringScore) +
-                    ($daily_inspection != 0
-                        ? 0
-                        : (0 - $weights['daily_checklist'])) +
+                        ( ($value->daily_inspection * $weights['daily_checklist']) - $weights['daily_checklist'] ) +
                     ($document != 0 ? 0 : (0 - $weights['documentation'])),
                 2,
             );
