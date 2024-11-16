@@ -1321,7 +1321,7 @@ class ReportsController extends Controller
         // dd($difference);
         $inspections = ForkliftInspection::whereIn('operator_id', $operators_ids)
             ->whereBetween('created_at', [$from, $to])
-            ->selectRaw('operator_id, count(*) as count')
+            // ->selectRaw('operator_id, count(*) as count')
             // ->groupBy('operator_id')
             ->get();
         // dd($inspections);
