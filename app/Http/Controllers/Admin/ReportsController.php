@@ -650,8 +650,8 @@ class ReportsController extends Controller
         }
         $device_ids = substr($device_ids, 0, -1);
         if (isset($request->from)) {
-            $from = date('Y-m-d',strtotime($request->from)) . 'T04:00:00Z';
-            $to = date('Y-m-d',strtotime($request->to)) . 'T23:59:59Z';
+            $from = date('Y-m-d', strtotime($request->from)) . 'T04:00:00Z';
+            $to = date('Y-m-d', strtotime($request->to)) . 'T23:59:59Z';
         } else {
             $current_date = date('Y-m-d', strtotime('now'));
             $from = $current_date . 'T04:00:00Z';
@@ -717,7 +717,7 @@ class ReportsController extends Controller
 
         $from = explode("T", $from)[0];
         $to = explode("T", $to)[0];
-        return response()->json(['response'=>$response]);
+        return response()->json(['response' => $response]);
     }
 
     public function security(Request $request)
@@ -736,8 +736,8 @@ class ReportsController extends Controller
         // $forklift = Forklift::where('forklifts.id', '>', 0)
         //     ->leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names FROM forklifts LEFT JOIN users ON FIND_IN_SET(users.id, forklifts.operator_id) > 0 GROUP BY forklifts.id) as operator_names'), 'forklifts.id', '=', 'operator_names.id')
         //     ->with('device', 'company', 'warehouse', 'daily_checklist', 'daily_observed', 'daily_observed.bad', 'daily_observed.good', 'pending_maintenance')->paginate($request->input('perPage', 10));
-        
-            $forklift = Forklift::where('forklifts.id', '>', 0)
+
+        $forklift = Forklift::where('forklifts.id', '>', 0)
             ->leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names FROM forklifts LEFT JOIN users ON FIND_IN_SET(users.id, forklifts.operator_id) > 0 GROUP BY forklifts.id) as operator_names'), 'forklifts.id', '=', 'operator_names.id')
             ->withCount(['inspections as inspections_count' => function ($query) use ($from, $to) {
                 $query->whereBetween('created_at', [$from, $to]);

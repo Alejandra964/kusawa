@@ -240,10 +240,6 @@ class ReportsController extends Controller
             // ->where('device_id', '!=', null)
             // ->where('device_id', '!=', 'Not assigned')
             ->with('device',  'pending_maintenance', 'daily_observed', 'daily_observed.bad', 'general_hours', 'company', 'warehouse')
-            ->withCount(['total_inspections', 'observed_inspections', 'completed_corrective' => function ($query) use ($from, $to) {
-                $query->where('completed_at', '>=', $from)
-                    ->where('completed_at', '<=', $to);
-            }])
             ->paginate($request->input('perPage', 10));
         // dd($forklift);
         $device_ids = '';
@@ -596,9 +592,6 @@ class ReportsController extends Controller
             ->where('forklifts.id', $request->forklift_id)
         // ->where('device_id', '!=', 'Not assigned')
             ->leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names FROM forklifts LEFT JOIN users ON FIND_IN_SET(users.id, forklifts.operator_id) > 0 GROUP BY forklifts.id) as operator_names'), 'forklifts.id', '=', 'operator_names.id')
-            ->withCount(['inspections as inspections_count' => function ($query) use ($from, $to) {
-                $query->whereBetween('created_at', [$from, $to]);
-            }])
             ->with('device', 'company', 'warehouse')
             ->paginate($request->input('perPage', 10));
         $device_ids = '';
@@ -771,9 +764,10 @@ class ReportsController extends Controller
             // ->where('device_id', '!=', null)
             // ->where('device_id', '!=', 'Not assigned')
             ->leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names FROM forklifts LEFT JOIN users ON FIND_IN_SET(users.id, forklifts.operator_id) > 0 GROUP BY forklifts.id) as operator_names'), 'forklifts.id', '=', 'operator_names.id')
-            // ->leftJoin('users', function ($join) {
-            //     $join->on(DB::raw("FIND_IN_SET(users.id, forklifts.operator_id)"), '>', DB::raw("'0'"));
-            // })
+            ->withCount(['total_inspections', 'observed_inspections', 'completed_corrective' => function ($query) use ($from, $to) {
+                $query->where('completed_at', '>=', $from)
+                    ->where('completed_at', '<=', $to);
+            }])
             ->with('device', 'company', 'warehouse', 'daily_checklist', 'daily_observed', 'daily_observed.bad', 'daily_observed.good', 'pending_maintenance')->paginate($request->input('perPage', 10));
         $device_ids = '';
         $operators = User::where('company_id', Auth::user()->company_id)->where('type', 'Forklift Operator')->get();
