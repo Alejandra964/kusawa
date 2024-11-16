@@ -1347,7 +1347,7 @@ class ReportsController extends Controller
             $idle_event  = [];
 
 
-            $response[$key]->daily_inspection = $difference;
+            $response[$key]->daily_inspection = 0;
             $op_fork_array = [];
             $ins_count = 0;
             foreach ($inspections as $ins) {
@@ -1359,6 +1359,7 @@ class ReportsController extends Controller
                     $response[$key]->daily_inspection = $ins_count > 0 ? round(($ins_count / count($op_fork_array)),2) : 0;
                 }
             }
+            $response[$key]->daily_inspection  = $response[$key]->daily_inspection > 1 ? 1 : 0;
             foreach ($data as $d) {
                 foreach ($d['hardBreaking'] as $val) {
                     // dd($val);
