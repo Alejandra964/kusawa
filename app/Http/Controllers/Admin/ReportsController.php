@@ -1239,6 +1239,7 @@ class ReportsController extends Controller
         // dd($this->convertStringToPattern('95000001A1CE2E01'));
         // dd(md5('12345678'));
         // if ($request->ajax()) {
+            // $warehouses = $operator = User::where('type', "Forklift Operator")->where('id',49);
         $warehouses = $operator = User::where('type', "Forklift Operator");
         $warehouses =  $warehouses->pluck('warehouse_id')->toArray();
         $warehouses = Warehouse::whereIn('id', $warehouses)->get();
@@ -1281,15 +1282,18 @@ class ReportsController extends Controller
         // Calculate the difference in days
         $difference = $fromDate->diff($toDate)->days + 1;
 
+        // $inspections = ForkliftInspection::whereIn('operator_id', [49])
         $inspections = ForkliftInspection::whereIn('operator_id', $operators_ids)
             ->whereBetween('created_at', [$from, $to])
             // ->selectRaw('operator_id, count(*) as count')
             // ->groupBy('operator_id')
             ->get();
+            // dd($inspections);
 
         $data =  $this->TcDeviceService->operatorAlarms($device_ids, $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
 
         foreach ($operator as $key => $value) {
+            // dd($value);
             $response[$key] = $value;
             $response[$key]->braking  = 0;
             $braking_event  = [];
@@ -1305,7 +1309,7 @@ class ReportsController extends Controller
             $idle_event  = [];
 
 
-            $response[$key]->daily_inspection = $difference;
+            // $response[$key]->daily_inspection = $difference;
             $op_fork_array = [];
             $ins_count = 0;
             foreach ($inspections as $ins) {
@@ -1314,10 +1318,11 @@ class ReportsController extends Controller
                         $op_fork_array[] = $ins->forklift_id;
                 
                     $ins_count++;
-                    $response[$key]->daily_inspection = $ins_count > 0 ? round(($ins_count / count($op_fork_array)),2) : 0;
                 }
             }
-            $response[$key]->daily_inspection  = $response[$key]->daily_inspection > 1 ? 1 : 0;
+            
+            $response[$key]->daily_inspection = $ins_count > 0 ? round(($ins_count / count($op_fork_array)),2) : 0;
+            $response[$key]->daily_inspection  = $response[$key]->daily_inspection > 1 ? 1 : $response[$key]->daily_inspection;
             foreach ($data as $d) {
                 foreach ($d['hardBreaking'] as $val) {
                     // dd($val);
@@ -1465,9 +1470,7 @@ class ReportsController extends Controller
             }
         }
 
-        // dd($response);
-
-
+        // dd($response[0] , $inspections);
         return view('admin.reports.scoring.scoring', compact('response', 'operator', 'from', 'to', 'weights', 'limits', 'parameters', 'warehouses', 'warehouse_id'));
     }
 }
