@@ -1086,8 +1086,8 @@ class ReportsController extends Controller
         // dd($difference);
         $inspections = ForkliftInspection::whereIn('operator_id', $operators_ids)
             ->whereBetween('created_at', [$from, $to])
-            ->selectRaw('operator_id, count(*) as count')
-            ->groupBy('operator_id')
+            // ->selectRaw('operator_id, count(*) as count')
+            // ->groupBy('operator_id')
             ->get();
         // dd($inspections);
 
@@ -1102,9 +1102,11 @@ class ReportsController extends Controller
             $response[$key]->idle  = 0;
 
             $response[$key]->daily_inspection = $difference;
+            $response[$key]->total_inspection = 0;
             foreach ($inspections as $ins) {
                 if ($ins->operator_id == $value->id) {
                     $response[$key]->daily_inspection = $difference - $ins->count;
+                    $response[$key]->total_inspection++;
                 }
             }
 

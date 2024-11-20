@@ -258,15 +258,15 @@
                                     <span id="operator_score">0</span>
                                 </span>
                                 <h4 class="fw-600">{{ __('messages.scoring') }}</h4>
-                                <span class="text-muted">
+                                {{-- <span class="text-muted">
                                     <span id="score">
                                         <div style="border-radius:50%;width:20px;  height:20px; background: #6f8e84">
                                         </div>
                                     </span>
-                                </span>
+                                </span> --}}
                             </div>
                             <div class="col-lg-7 three-tabs spanflx p-0 ">
-                                <table style="font-size: 13px;font-weight: bold;height: 115px;">
+                                {{-- <table style="font-size: 13px;font-weight: bold;height: 115px;">
                                     <tbody>
                                         <tr>
                                             <td class="text-center">{{ __('messages.optimum') }}</td>
@@ -300,9 +300,9 @@
                                             </td>
                                         </tr>
 
-                                        <!-- Add more rows as needed -->
+                                        
                                     </tbody>
-                                </table>
+                                </table> --}}
                             </div>
 
                         </div>
@@ -333,7 +333,7 @@
                                                 <span style="color:white">{{ __('messages.company') }}</span>
                                             </div>
                                         </th>
-                                        <th class="th-lg" scope="col">
+                                        {{-- <th class="th-lg" scope="col">
                                             <div>
                                                 <svg fill="#ffff" height="20px" width="20px" version="1.1"
                                                     id="Capa_1" xmlns="http://www.w3.org/2000/svg"
@@ -362,7 +362,7 @@
                                                 </svg>
                                                 <span style="color:white">{{ __('messages.scoring') }}</span>
                                             </div>
-                                        </th>
+                                        </th> --}}
                                         <th class="th-lg" scope="col">
                                             <div>
                                                 <svg width="16" height="25" viewBox="0 0 16 25"
@@ -758,7 +758,7 @@
                                                     -
                                                 @endif
                                             </td>
-                                            <td>
+                                            {{-- <td>
                                                 @if ($score < 2)
                                                     <div
                                                         style="border-radius:50%;width:20px;margin-left:10px; height:20px; background: #6f8e84">
@@ -772,14 +772,14 @@
                                                         style="border-radius:50%;width:20px;margin-left:10px; height:20px; background: #d70504">
                                                     </div>
                                                 @endif
-                                            </td>
+                                            </td> --}}
                                             <td>{{ $value->name }}</td>
                                             <td>{{ $value->operator_id }}</td>
                                             <td>{{ $value->impacts }}</td>
                                             <td>{{ $value->idle }}</td>
                                             <td>{{ $value->speed }}</td>
                                             <td>{{ $value->braking }}</td>
-                                            <td>{{ $daily_inspection }}</td>
+                                            <td>{{ $value->total_inspection }}</td>
                                             <td>{{ $document }}</td>
 
                                         </tr>
@@ -862,16 +862,16 @@
         $(this).css("background-color", "#cfe4fd");
         var data = JSON.parse($(this).attr('data'));
         var score = $(this).attr('score');
-        if (score < 2) {
-            $("#score").html(
-                '<div style="border-radius:50%;width:20px;  height:20px; background: #6f8e84"></div>"')
-        } else if (score < 6) {
-            $("#score").html(
-                '<div style="border-radius:50%;width:20px;  height:20px; background: #f9c95b"></div>"')
-        } else {
-            $("#score").html(
-                '<div style="border-radius:50%;width:20px;  height:20px; background: #d70504"></div>"')
-        }
+        // if (score < 2) {
+        //     $("#score").html(
+        //         '<div style="border-radius:50%;width:20px;  height:20px; background: #6f8e84"></div>"')
+        // } else if (score < 6) {
+        //     $("#score").html(
+        //         '<div style="border-radius:50%;width:20px;  height:20px; background: #f9c95b"></div>"')
+        // } else {
+        //     $("#score").html(
+        //         '<div style="border-radius:50%;width:20px;  height:20px; background: #d70504"></div>"')
+        // }
         $("#operator_name").html(data.name)
         $("#operator_phone").html(data.phone)
         $("#operator_address").html(data.address)
