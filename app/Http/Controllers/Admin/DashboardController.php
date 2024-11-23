@@ -89,7 +89,7 @@ class DashboardController extends Controller
         $newArray = [];
         $total_summary = 0.0;
         foreach ($originalArray as $item) {
-            $fromHour = $item->from;
+            $fromHour = $item->to;
             $newArray[$fromHour] = [];
             if ($item->summary === null) {
                 foreach ($newArray[$fromHour] as $deviceId => $duration) {
@@ -133,8 +133,12 @@ class DashboardController extends Controller
                     }
                 }
             }
-        }
-        // dd($newArray2);
+        } 
+        $newIndex = "00";
+        $newArray2 = [
+            $newIndex => array_fill_keys(array_keys($newArray2['03 am']), "0.0")
+        ] + $newArray2; 
+ 
         $response['report'] = $newArray2;
         $response['hours'] = $total_summary;
         return $response;
@@ -260,11 +264,11 @@ class DashboardController extends Controller
                         // $object->forklift = $value;
                         // $object->position = $val;
                         $current_engine_hours = isset($val->attributes->io449) ? round($val->attributes->io449 / 3600) : 0;
-                        if($value->pending_maintenance !=null){
+                        if ($value->pending_maintenance != null) {
                             $hours = $value->pending_maintenance->engine_hours + $value->pending_maintenance->hours;
-                            if($current_engine_hours > $hours){
+                            if ($current_engine_hours > $hours) {
                                 $response['expired']++;
-                            }else{
+                            } else {
                                 $response['up_to_date']++;
                             }
                         }
@@ -273,7 +277,7 @@ class DashboardController extends Controller
                         // break;
                     }
                 }
-            } 
+            }
         }
         // dd($response[0]->forklift);
         return $response;

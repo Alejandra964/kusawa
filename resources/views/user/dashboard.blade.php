@@ -66,7 +66,8 @@
                         <div class="card h-md-100" dir="ltr" style="height: 450px;">
                             <div class="card-body d-flex flex-column">
                                 <div class="mb-2">
-                                    <p style="font-weight: bold;font-size: 17px;">{{ __('messages.working_hours') }} <span id="working_hours"></span> </p>
+                                    <p style="font-weight: bold;font-size: 17px;">{{ __('messages.working_hours') }}
+                                        <span id="working_hours"></span> </p>
                                     <div class="py-9 text-center">
                                         <div id="area-chart">
                                             <div class="spinner"></div>
@@ -80,7 +81,8 @@
                         <div class="card card-sides overflow-hidden h-md-50 mb-1" style="height:225px;">
                             <div class="card-body d-flex justify-content-between flex-column px-0 pb-0">
                                 <div class="mb-4 px-9">
-                                    <p style="font-weight: bold;font-size: 17px;">{{ __('messages.working_hours_displacement') }}</p>
+                                    <p style="font-weight: bold;font-size: 17px;">
+                                        {{ __('messages.working_hours_displacement') }}</p>
                                 </div>
                                 <div id="kt_card_widget_13_chart"
                                     class="d-flex justify-content-center align-items-center min-h-auto pb-2"
@@ -993,25 +995,22 @@
                 $("#area-chart").html('')
                 console.log(data);
 
-                $("#working_hours").html( " ("+ data.hours.toFixed(1) + ") ")
-
-                var originalData =   data.report
-
+                $("#working_hours").html(" (" + data.hours.toFixed(1) + ") ")
+                var originalData = data.report
                 var categories = Object.keys(originalData);
+                console.log(categories);
+
                 var series = [];
                 var colors = [];
 
-
-                for (var forklift in originalData["12 am"]) {
+                for (var forklift in originalData["03 am"]) {
                     var entityData = {
                         name: forklift,
                         data: []
                     };
 
-
                     var color = '#' + (Math.random().toString(16) + '000000').slice(2, 8);
                     colors.push(color);
-
 
                     for (var hour in originalData) {
                         var value = originalData[hour][forklift];
@@ -1020,12 +1019,11 @@
 
                     series.push(entityData);
                 }
-
+                console.log(series);
                 var options1 = {
                     chart: {
-                        height: 300,
-                        // width: 280,
-                        type: "line", // Use "line" type for a line chart
+                        height: 350, // Adjust the height if needed
+                        type: "line",
                         toolbar: {
                             show: false
                         },
@@ -1033,22 +1031,28 @@
                             enabled: false
                         }
                     },
+                    stroke: {
+                        curve: "smooth",
+                        width: 2
+                    },
                     dataLabels: {
                         enabled: false
                     },
                     series: series,
-                    scales: {
-        y: {
-            ticks: {
-                padding: 10, // Adjust the padding as needed
-            }
-        }
-    },
                     xaxis: {
                         title: {
                             text: '{{ __('messages.shift_hours') }}'
                         },
                         categories: categories,
+                        labels: {
+                            rotate: -45, // Rotate labels to prevent overlap
+                            style: {
+                                fontSize: "10px", // Adjust font size for readability
+                                colors: "#333" // Optional: Set a color for better visibility
+                            },
+                            // offsetY: 20,
+                        },
+                        tickPlacement: 'on' // Ensure ticks align with categories
                     },
                     yaxis: {
                         title: {
@@ -1056,13 +1060,23 @@
                         },
                         labels: {
                             formatter: function(value) {
-                                return value;
+                                return value.toFixed(1); // Keep one decimal for clarity
                             }
                         },
-                        tickAmount: 2,
+                        reversed: false, // Ensure normal orientation of Y-axis
+                        min: 0, // Adjust as needed
+                        max: 3, // Adjust as needed
+                        tickAmount: 3, // Ensure ticks are evenly spaced
                     },
-                    colors: ['#6b869b', '#e44d25'] // Add more colors if needed
+                    grid: {
+                        show: true, // Ensure grid lines are visible for context
+                        padding: {
+                            bottom: 30 // Add padding at the bottom to prevent labels from overlapping
+                        }
+                    },
+                    colors: colors
                 };
+
 
                 var chart1 = new ApexCharts(document.querySelector("#area-chart"), options1);
                 chart1.render();
@@ -1208,7 +1222,8 @@
 
 
         $.ajax({
-            url: "{{ url('stats/productivity/gross/utilization') }}" + "/" + new Date().toJSON().slice(0, 10) + "/" +
+            url: "{{ url('stats/productivity/gross/utilization') }}" + "/" + new Date().toJSON().slice(0, 10) +
+                "/" +
                 new Date().toJSON().slice(0, 10),
             method: "GET",
             dataType: "json",
