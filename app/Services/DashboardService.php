@@ -200,37 +200,7 @@ class DashboardService
     public function shifts($device_ids)
     {
         $sessionId = Session('cookie');
-
-
-        // $device = static::curl('/api/devices?all=true', 'GET', $sessionId, '', array());
-        // $devices = json_decode($device->response);
-
-        // $device_ids = '';
-        // foreach ($devices as $key => $value) {
-        //     $device_ids .= 'deviceId=' . $value->id;
-        //     if ($key < (count($devices) - 1)) {
-        //         $device_ids .= "&";
-        //     }
-        // }
-        // $from = date('Y-m-d', strtotime('now'));
-        // $from = date('Y-m-d H:i:s', strtotime('-3 hours' . $from));
-        // $current_time = time();
-        // $report = [];
-        // for ($i = 0; $i < 8; $i++) {
-        //     $from = date('Y-m-d H:i:s', strtotime('+3 hours'  . $from));
-        //     $to = date('Y-m-d H:i:s', strtotime('+3 hours'  . $from));
-        //     if (strtotime($from) > $current_time) {
-        //         break;
-        //     }
-        //     $from_time = str_replace(' ', 'T', $from) . "Z";
-        //     $to_time = str_replace(' ', 'T', $to) . "Z";
-        //     $data = $device_ids . '&from=' . $from_time . '&to=' . $to_time;
-        //     $summary = static::curl('/api/reports/summary?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
-        //     $summary = json_decode($summary->response);
-        //     // dd($summary);
-        //     array_push($report, $summary);
-        // }
-
+ 
         $from = date('Y-m-d 00:00:00', strtotime('today')); // Start of the current day
         $current_time = time();
         $report = [];
@@ -248,9 +218,9 @@ class DashboardService
             $to_time = str_replace(' ', 'T', date("Y-m-d H:i:s", strtotime('+4 hours' . $to))) . "Z";
             $data = $device_ids . '&from=' . $from_time . '&to=' . $to_time;
 
-            // Assuming you have a curl method similar to the one you used
             $summary = static::curl('/api/reports/summary?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
             $summary = json_decode($summary->response);
+            // dd($summary);
 
             $object = new stdClass();
             if ($summary != null) {
@@ -266,9 +236,9 @@ class DashboardService
             array_push($report, $object);
             $from = $to;
         }
-        // $response['report'] = $report;
-        // $response['hours'] = $total_summary;
+       
 
+        // dd($report);
         return $report;
     }
 }

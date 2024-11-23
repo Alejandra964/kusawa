@@ -122,7 +122,9 @@
                                 <!--begin::Heading-->
                                 <div class="mb-2">
                                     <!--begin::Title-->
-                                    <p style="font-weight: bold;font-size: 17px;">{{ __('messages.working_hours') }}  <span id="working_hours"></span> </p>
+                                    <p style="font-weight: bold;font-size: 17px;">{{ __('messages.working_hours') }}
+                                        <span id="working_hours"></span>
+                                    </p>
                                     <!--end::Title-->
 
                                     <!--begin::Illustration-->
@@ -156,11 +158,12 @@
                                 <!--begin::Statistics-->
                                 <div class="mb-4 px-9">
                                     <!--begin::Statistics-->
-                                     
+
                                     <!--end::Statistics-->
 
                                     <!--begin::Description-->
-                                    <p style="font-weight: bold;font-size: 17px;">{{ __('messages.working_hours_displacement') }}</p>
+                                    <p style="font-weight: bold;font-size: 17px;">
+                                        {{ __('messages.working_hours_displacement') }}</p>
                                     <!--end::Description-->
                                 </div>
                                 <!--end::Statistics-->
@@ -169,7 +172,7 @@
                                 <div id="kt_card_widget_13_chart"
                                     class="d-flex justify-content-center align-items-center min-h-auto pb-2"
                                     style="height: 100px; min-height: 140px; ">
-                                    
+
                                     <img src="{{ asset('assets/media/icons/Forklift icon.png') }}"
                                         style="width: 100px; max-width: 100%;" alt="Forklift icon">
 
@@ -220,7 +223,7 @@
                             <!--end::Title-->
 
                             <!--begin::Users group-->
-                            
+
                             <!--end::Users group-->
                         </div>
                         <!--end::Card body-->
@@ -1135,13 +1138,15 @@
                 $("#area-chart").html('')
                 console.log(data);
 
-                $("#working_hours").html( " ("+ data.hours.toFixed(1) + ") ")
-                var originalData =   data.report
+                $("#working_hours").html(" (" + data.hours.toFixed(1) + ") ")
+                var originalData = data.report
                 var categories = Object.keys(originalData);
+                console.log(categories);
+
                 var series = [];
                 var colors = [];
 
-                for (var forklift in originalData["12 am"]) {
+                for (var forklift in originalData["03 am"]) {
                     var entityData = {
                         name: forklift,
                         data: []
@@ -1157,10 +1162,10 @@
 
                     series.push(entityData);
                 }
-
+                console.log(series);
                 var options1 = {
                     chart: {
-                        height: 280,
+                        height: 350, // Adjust the height if needed
                         type: "line",
                         toolbar: {
                             show: false
@@ -1168,6 +1173,10 @@
                         zoom: {
                             enabled: false
                         }
+                    },
+                    stroke: {
+                        curve: "smooth",
+                        width: 2
                     },
                     dataLabels: {
                         enabled: false
@@ -1178,6 +1187,15 @@
                             text: '{{ __('messages.shift_hours') }}'
                         },
                         categories: categories,
+                        labels: {
+                            rotate: -45, // Rotate labels to prevent overlap
+                            style: {
+                                fontSize: "10px", // Adjust font size for readability
+                                colors: "#333" // Optional: Set a color for better visibility
+                            },
+                            // offsetY: 20,
+                        },
+                        tickPlacement: 'on' // Ensure ticks align with categories
                     },
                     yaxis: {
                         title: {
@@ -1185,10 +1203,19 @@
                         },
                         labels: {
                             formatter: function(value) {
-                                return value;
+                                return value.toFixed(1); // Keep one decimal for clarity
                             }
                         },
-                        tickAmount: 2,
+                        reversed: false, // Ensure normal orientation of Y-axis
+                        min: 0, // Adjust as needed
+                        max: 3, // Adjust as needed
+                        tickAmount: 3, // Ensure ticks are evenly spaced
+                    },
+                    grid: {
+                        show: true, // Ensure grid lines are visible for context
+                        padding: {
+                            bottom: 30 // Add padding at the bottom to prevent labels from overlapping
+                        }
                     },
                     colors: colors
                 };
@@ -1340,7 +1367,8 @@
 
     function inactivity() {
         $.ajax({
-            url: "{{ url('admin/stats/productivity/gross/utilization') }}" + "/" + new Date().toJSON().slice(0, 10) +
+            url: "{{ url('admin/stats/productivity/gross/utilization') }}" + "/" + new Date().toJSON().slice(0,
+                    10) +
                 "/" + new Date().toJSON().slice(0, 10),
             method: "GET",
             dataType: "json",

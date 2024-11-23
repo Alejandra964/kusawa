@@ -682,7 +682,7 @@ class StatsController extends Controller
         //     $moving += (int) $val['movingTime'];
         // }
         $percent_utilization = 0;
-        $counter = 0;
+        $counter = 1;
         foreach ($trips as $t => $trip) {
             $counter++;
             // dd($trip);
