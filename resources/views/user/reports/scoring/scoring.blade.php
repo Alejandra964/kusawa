@@ -910,7 +910,7 @@
                                 <tbody class="text-left">
                                     @php
 
-                                        function calculateScore($metric, $events, $limit, $weight, $total)
+                                        function calculateScore($metric, $events = [], $limit, $weight, $total)
                                         {
                                             if ($metric > 0 && count($events) > 0 && $weight > 0) {
                                                 $start = json_decode($events[0]->p_attributes)->io449 ?? 0;
