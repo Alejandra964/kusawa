@@ -1426,6 +1426,7 @@ class ReportsController extends Controller
             $response[$key]->accelerations_event = $accelerations_event;
             $response[$key]->cornering_event = $cornering_event;
             $response[$key]->idle_event = $idle_event;
+            $response[$key]->speed_event = $speed_event;
         }
 
         $from = explode("T", $from)[0];
@@ -1511,7 +1512,7 @@ class ReportsController extends Controller
                 $value->total_idle += $value->idle;
             }
         }
-        // dd($response[5], $response[5]->accelerations_event);
+        // dd($response[3]);
 
         return view('user.reports.scoring.scoring', compact('response', 'operator', 'from', 'to', 'weights', 'limits', 'parameters', 'warehouses', 'warehouse_id'));
     }

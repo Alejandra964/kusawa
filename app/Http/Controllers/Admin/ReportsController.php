@@ -1388,6 +1388,7 @@ class ReportsController extends Controller
             $response[$key]->accelerations_event = $accelerations_event;
             $response[$key]->cornering_event = $cornering_event;
             $response[$key]->idle_event = $idle_event;
+            $response[$key]->speed_event = $speed_event;
         }
 
         $from = explode("T", $from)[0];
