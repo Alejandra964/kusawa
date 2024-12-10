@@ -1278,6 +1278,7 @@ class ReportsController extends Controller
 
     public function scoring_scoring(Request $request)
     {
+        ini_set('memory_limit', '512M');
 
         // dd($this->convertStringToPattern('95000001A1CE2E01'));
         // dd(md5('12345678'));
