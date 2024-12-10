@@ -143,6 +143,9 @@ return [
         // 'store'  => 'redis',
     ],
 
+    'max_execution_time' => 300, // Increase execution time if needed
+    'memory_limit' => '512M',
+
     /*
     |--------------------------------------------------------------------------
     | Autoloaded Service Providers
