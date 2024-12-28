@@ -1070,11 +1070,12 @@ class ReportsController extends Controller
         // $device_ids = substr($device_ids, 0, -1);
         if (isset($request->from)) {
             $from = $request->from . 'T04:00:00Z';
-            $to = $request->to . 'T23:59:59Z';
+            $to = date('Y-m-d', strtotime($request->to . "+1 day")) . 'T04:00:00Z';
         } else {
             $current_date = date('Y-m-d', strtotime('now'));
             $from = $current_date . 'T04:00:00Z';
-            $to = $current_date . 'T23:59:59Z';
+            $to = date('Y-m-d', strtotime($current_date . "+1 day")) . 'T04:00:00Z';
+            // $to = $current_date . 'T23:59:59Z';
         }
 
         $fromDate = new DateTime($request->from);
@@ -1154,7 +1155,8 @@ class ReportsController extends Controller
         // dd($response);  
         $from = explode("T", $from)[0];
         $to = explode("T", $to)[0];
-        // dd($response);
+        $to = date('Y-m-d',strtotime($to . ' -1 day'));
+        // dd($response[3]);
         return view('admin.reports.scoring.operator', compact('response', 'operator', 'from', 'to'));
     }
 
@@ -1472,8 +1474,9 @@ class ReportsController extends Controller
                 $value->total_idle += $value->idle;
             }
         }
+        $to = date('Y-m-d',strtotime($to . ' -1 day'));
 
-        // dd($response[0] , $inspections);
+        // dd($response[3]);
         return view('admin.reports.scoring.scoring', compact('response', 'operator', 'from', 'to', 'weights', 'limits', 'parameters', 'warehouses', 'warehouse_id'));
     }
 }
