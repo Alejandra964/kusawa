@@ -293,7 +293,7 @@
                 <div class="card">
                     <div class="card-header pb-0">
                         <input type="hidden" id="forklift_id">
-                        <h4 class="card-title">{{ __('messages.forklifts') }} ID: <span id="fork_id"> -
+                        <h4 class="card-title">{{ __('messages.equipment') }} ID: <span id="fork_id"> -
                             </span></h4>
                     </div>
                     <div class="card-body p-0">

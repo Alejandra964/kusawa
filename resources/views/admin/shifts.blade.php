@@ -38,8 +38,8 @@
                     <ul class="nav align-items-center">
 
                         <li class="nav-item dropdown">
-                            <a class="nav-link h-100 dropdown-toggle  " data-toggle="dropdown" href="#"
-                                role="button" aria-haspopup="true" aria-expanded="false">
+                            <a class="nav-link h-100 dropdown-toggle  " data-toggle="dropdown" href="#" role="button"
+                                aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.users') }}
                             </a>
                             <span class="mx-2 text-muted"></span>
@@ -49,9 +49,10 @@
                                     {{ __('messages.user_managment') }}</a>
                                 <a class="dropdown-item " href="{{ url('admin/operators') }}">
                                     {{ __('messages.operator') }}</a>
-                                {{-- <a class="dropdown-item" href="{{ url('admin/operational/productivity') }}">{{__('messages.productivity')}}</a>
-                                <a class="dropdown-item "
-                                    href="{{ url('admin/operational/security') }}">{{ __('messages.security') }}</a> --}}
+                                {{-- <a class="dropdown-item"
+                                    href="{{ url('admin/operational/productivity') }}">{{__('messages.productivity')}}</a>
+                                <a class="dropdown-item " href="{{ url('admin/operational/security') }}">{{
+                                    __('messages.security') }}</a> --}}
                             </div>
                         </li>
                         <li class="nav-item">
@@ -70,8 +71,7 @@
 
                         </li>
                         <li class="nav-item ">
-                            <a class="nav-link" href="{{ url('admin/warehouses') }}" role="button"
-                                aria-haspopup="true">
+                            <a class="nav-link" href="{{ url('admin/warehouses') }}" role="button" aria-haspopup="true">
                                 {!! __('messages.warehouse') !!}
                             </a>
                             <span class="mx-2 text-muted"></span>
@@ -98,22 +98,21 @@
 
                         </li>
                         <li class="nav-item dropdown">
-                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#"
-                                role="button" aria-haspopup="true" aria-expanded="false">
+                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#" role="button"
+                                aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.inspections') }}
                             </a>
                             <span class="mx-2 text-muted"></span>
                             <div class="dropdown-menu">
                                 <!-- Routine Inspections with Popover -->
                                 <a class="dropdown-item" href="#" id="routinePopover" data-toggle="popover"
-                                    data-html="true" 
-                                    data-content="
+                                    data-html="true" data-content="
                                        <a class='text-center text-dark my-2' href='{{ url('admin/inspections/fuel') }}'>{{ __('messages.type') }} 1</a><br>
                                        <a class='text-center text-dark my-2' href='{{ url('admin/inspections/electric') }}'>{{ __('messages.type') }} 2</a>
                                    ">
                                     {{ __('messages.routine_inspections') }}
                                 </a>
-                            <!-- Custom Inspections -->
+                                <!-- Custom Inspections -->
                                 <a class="dropdown-item" href="{{ url('admin/inspections/groups') }}">
                                     Inspection Groups
                                 </a>
@@ -179,7 +178,8 @@
                 <div class="card-header flex-wrap border-0 pt-6 pb-0">
                     <div class="card-title">
                         <h3 class="card-label">{{ __('messages.shifts') }}</h3>
-                        {{-- <span class="d-block text-muted pt-2 font-size-sm">User management made easy</span></h3> --}}
+                        {{-- <span class="d-block text-muted pt-2 font-size-sm">User management made easy</span></h3>
+                        --}}
                     </div>
                     <div class="card-toolbar">
                         <!--begin::Button-->
@@ -236,7 +236,8 @@
                                         <!--end::Svg Icon-->
                                     </span>
                                     <div class="text-inverse-danger font-weight-bolder font-size-h5 mb-2 mt-5">
-                                        {{ $data['totalShifts'] }}</div>
+                                        {{ $data['totalShifts'] }}
+                                    </div>
                                     <div class="font-weight-bold text-inverse-danger font-size-sm">
                                         Total {{ __('messages.shifts') }}
                                     </div>
@@ -246,9 +247,8 @@
                         <!--end::Body-->
                         <!--end::Stats Widget 13-->
                     </div>
-                    <table class="table table-separate table-head-custom table-checkable" id="shifts_datatable">
-
-                    </table>
+                    <table class="table table-separate table-head-custom table-checkable" id="shifts_datatable"></table>
+                    <div id="hour_value" style="position: relative; left: 433px; top: -52px;"></div>
                     <!--end: Datatable-->
                 </div>
                 <!--end::Body-->
@@ -273,15 +273,13 @@
                 </button>
             </div>
             <div class="modal-body">
-                <form class="form" action="{{ url('admin/create/shift') }}" method="POST"
-                    enctype="multipart/form-data">
+                <form class="form" action="{{ url('admin/create/shift') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     <div class="card-body">
 
                         <div class="form-group">
                             <label>{{ __('messages.assign_company') }}:</label>
-                            <select class="form-control " placeholder="ENtefsdg" name="company_id"
-                                id="forklift_create">
+                            <select class="form-control " placeholder="ENtefsdg" name="company_id" id="forklift_create">
                                 {{-- <option value="" selected hidden>{{ __('messages.not_assigned') }}</option> --}}
                                 @foreach ($data['companies'] as $key => $value)
                                     <option value="{{ $value->id }}">{{ $value->name }}</option>
@@ -290,20 +288,19 @@
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.shift_name') }}:</label>
-                            <input type="text" name="name" class="form-control " value="{{ old('name') }}"
-                                required />
+                            <input type="text" name="name" class="form-control " value="{{ old('name') }}" required />
                         </div>
                         <div class="form-group row">
                             <div class="col-md-6 pr-1">
                                 <label for="hour1">{{ __('messages.start_time') }}</label>
-                                <input type="time" class="form-control" onchange="calculateHours()"
-                                    name="start" id="hour1">
+                                <input type="time" class="form-control" onchange="calculateHours()" name="start"
+                                    id="hour1">
 
                             </div>
                             <div class="col-md-6 pl-1">
                                 <label for="hour2">{{ __('messages.end_time') }}</label>
-                                <input type="time" class="form-control" onchange="calculateHours()"
-                                    name="end" id="hour2">
+                                <input type="time" class="form-control" onchange="calculateHours()" name="end"
+                                    id="hour2">
 
                             </div>
 
@@ -353,23 +350,22 @@
 
                         <div class="form-group">
                             <label>{{ __("messages.shift_name") }}:</label>
-                            <input type="text" name="name" id="name"
-                                class="form-control form-control-solid" value="Loading..." required
-                                placeholder="Loading..." />
+                            <input type="text" name="name" id="name" class="form-control form-control-solid"
+                                value="Loading..." required placeholder="Loading..." />
                         </div>
 
                         <div class="form-group row">
                             <div class="col-md-6 pr-1">
                                 <label for="hour1edit">{{ __("messages.start_time") }}</label>
-                                <input type="time" class="form-control" onchange="calculateHoursEdit()"
-                                    name="start" id="hour1edit">
+                                <input type="time" class="form-control" onchange="calculateHoursEdit()" name="start"
+                                    id="hour1edit">
 
 
                             </div>
                             <div class="col-md-6 pl-1">
                                 <label for="hour2edit">{{ __("messages.end_time") }}</label>
-                                <input type="time" class="form-control" onchange="calculateHoursEdit()"
-                                    name="end" id="hour2edit">
+                                <input type="time" class="form-control" onchange="calculateHoursEdit()" name="end"
+                                    id="hour2edit">
 
                             </div>
 
@@ -485,16 +481,15 @@
 
     $("#users_main_menu").addClass("menu-item-active");
 
-    $(document).on('click', '.edit-shift', function() {
+    $(document).on('click', '.edit-shift', function () {
         let shift = $(this).attr('shift_id');
-        // $("input[type=checkbox]").removeAttr('checked')
         $.ajax({
             url: "{{ url('admin/get/shift') }}" + "/" + shift,
             method: "GET",
-            beforeSend: function() {
+            beforeSend: function () {
                 $("#shiftEditModal").modal('show');
             },
-            success: function(data) {
+            success: function (data) {
                 $("#shift_id").val(data.id)
                 $("#name").val(data.name)
                 $("#email").val(data.email)
@@ -507,16 +502,15 @@
         });
 
     });
-    $(document).on('click', '.delete-shift', function() {
+    $(document).on('click', '.delete-shift', function () {
         let shift = $(this).attr('shift_id');
         $("#deleteUrl").attr('href', "{{ url('admin/delete/shift') }}" + "/" + shift);
         $("#shiftDeleteModal").modal('show');
     });
 
-    $(document).ready(function() {
+    $(document).ready(function () {
         var table = $('#shifts_datatable').DataTable({
             paging: true,
-            // pageLength : parseInt(vv),
             responsive: false,
             processing: false,
             serverSide: false,
@@ -525,113 +519,111 @@
                 url: "{{ url('admin/shifts') }}"
             },
 
-            columns: [{
-                "data": "id",
-                "title": "#",
-                render: function(data, type, row, meta) {
-                    return meta.row + meta.settings._iDisplayStart + 1;
-                }
-            }, {
-                data: 'name',
-                title: '{{ __('messages.name') }}',
-            }, {
-                data: 'company',
-                title: '{{ __('messages.companies') }}',
-                render: function(data, type, row) {
-                    if (data == null) {
-                        return "<span class='text-danger'>Not Assigned</span>"
-                    } else {
-                        return data.name
+            columns: [
+                {
+                    "data": "id",
+                    "title": "#",
+                    render: function (data, type, row, meta) {
+                        return meta.row + meta.settings._iDisplayStart + 1;
+                    }
+                },
+                {
+                    data: 'name',
+                    title: '{{ __("messages.name") }}',
+                },
+                {
+                    data: 'company',
+                    title: '{{ __("messages.companies") }}',
+                    render: function (data, type, row) {
+                        if (data == null) {
+                            return "<span class='text-danger'>Not Assigned</span>";
+                        } else {
+                            return data.name;
+                        }
+                    }
+                },
+                {
+                    data: 'hours',
+                    title: '{{ __("messages.hours") }}'
+                },
+                {
+                    data: 'start',
+                    title: '{{ __("messages.start_hour") }}'
+                },
+                {
+                    data: 'end',
+                    title: '{{ __("messages.end_hour") }}'
+                },
+                {
+                    data: "id",
+                    title: '{{ __("messages.action") }}',
+                    width: 150,
+                    render: function (data, type, row) {
+                        let html = '';
+                        html += '<div class="row">';
+                        html += '<a href="javascript:;" shift_id=' + data +
+                            ' class="edit-shift btn btn-sm btn-clean btn-icon mr-2" title="{{ __("messages.edit_details") }}">	                            <span class="svg-icon svg-icon-md">	                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">	                                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">	                                        <rect x="0" y="0" width="24" height="24"></rect>	                                        <path d="M8,17.9148182 L8,5.96685884 C8,5.56391781 8.16211443,5.17792052 8.44982609,4.89581508 L10.965708,2.42895648 C11.5426798,1.86322723 12.4640974,1.85620921 13.0496196,2.41308426 L15.5337377,4.77566479 C15.8314604,5.0588212 16,5.45170806 16,5.86258077 L16,17.9148182 C16,18.7432453 15.3284271,19.4148182 14.5,19.4148182 L9.5,19.4148182 C8.67157288,19.4148182 8,18.7432453 8,17.9148182 Z" fill="#000000" fill-rule="nonzero" transform="translate(12.000000, 10.707409) rotate(-135.000000) translate(-12.000000, -10.707409) "></path>	                                        <rect fill="#000000" opacity="0.3" x="5" y="20" width="15" height="2" rx="1"></rect>	                                    </g>	                                </svg>	                            </span>	                        </a>';
+                        html += '&nbsp;<a href="javascript:;" shift_id=' + data +
+                            ' class="delete-shift btn btn-sm btn-clean btn-icon" title="{{ __("messages.delete") }}">	                            <span class="svg-icon svg-icon-md">	                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">	                                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">	                                        <rect x="0" y="0" width="24" height="24"></rect>	                                        <path d="M6,8 L6,20.5 C6,21.3284271 6.67157288,22 7.5,22 L16.5,22 C17.3284271,22 18,21.3284271 18,20.5 L18,8 L6,8 Z" fill="#000000" fill-rule="nonzero"></path>	                                        <path d="M14,4.5 L14,4 C14,3.44771525 13.5522847,3 13,3 L11,3 C10.4477153,3 10,3.44771525 10,4 L10,4.5 L5.5,4.5 C5.22385763,4.5 5,4.72385763 5,5 L5,5.5 C5,5.77614237 5.22385763,6 5.5,6 L18.5,6 C18.7761424,6 19,5.77614237 19,5.5 L19,5 C19,4.72385763 18.7761424,4.5 18.5,4.5 L14,4.5 Z" fill="#000000" opacity="0.3"></path>	                                    </g>	                                </svg>	                            </span>	                        </a>';
+                        html += '</div>';
+                        return html;
                     }
                 }
+            ],
 
-            },{
-                data: 'hours',
-                title: '{{ __("messages.hours") }}'
-            },{
-                data: 'start',
-                title: '{{ __("messages.start_hour") }}'
-            },{
-                data: 'end',
-                title: '{{ __("messages.end_hour") }}'
-            },{
-                data: "id",
-                title: '{{ __('messages.action') }}',
-                width: 150,
-                render: function(data, type, row) {
-                    let html = ''
-                    html += '<div class="row">'
-                    html += '<a href="javascript:;" shift_id=' + data +
-                        ' class="edit-shift btn btn-sm btn-clean btn-icon mr-2" title="{{  __("messages.edit_details") }}">	                            <span class="svg-icon svg-icon-md">	                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">	                                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">	                                        <rect x="0" y="0" width="24" height="24"></rect>	                                        <path d="M8,17.9148182 L8,5.96685884 C8,5.56391781 8.16211443,5.17792052 8.44982609,4.89581508 L10.965708,2.42895648 C11.5426798,1.86322723 12.4640974,1.85620921 13.0496196,2.41308426 L15.5337377,4.77566479 C15.8314604,5.0588212 16,5.45170806 16,5.86258077 L16,17.9148182 C16,18.7432453 15.3284271,19.4148182 14.5,19.4148182 L9.5,19.4148182 C8.67157288,19.4148182 8,18.7432453 8,17.9148182 Z" fill="#000000" fill-rule="nonzero" transform="translate(12.000000, 10.707409) rotate(-135.000000) translate(-12.000000, -10.707409) "></path>	                                        <rect fill="#000000" opacity="0.3" x="5" y="20" width="15" height="2" rx="1"></rect>	                                    </g>	                                </svg>	                            </span>	                        </a>'
-                    html += '&nbsp;<a href="javascript:;" shift_id=' + data +
-                        ' class="delete-shift btn btn-sm btn-clean btn-icon" title={{  __("messages.delete") }}>	                            <span class="svg-icon svg-icon-md">	                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">	                                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">	                                        <rect x="0" y="0" width="24" height="24"></rect>	                                        <path d="M6,8 L6,20.5 C6,21.3284271 6.67157288,22 7.5,22 L16.5,22 C17.3284271,22 18,21.3284271 18,20.5 L18,8 L6,8 Z" fill="#000000" fill-rule="nonzero"></path>	                                        <path d="M14,4.5 L14,4 C14,3.44771525 13.5522847,3 13,3 L11,3 C10.4477153,3 10,3.44771525 10,4 L10,4.5 L5.5,4.5 C5.22385763,4.5 5,4.72385763 5,5 L5,5.5 C5,5.77614237 5.22385763,6 5.5,6 L18.5,6 C18.7761424,6 19,5.77614237 19,5.5 L19,5 C19,4.72385763 18.7761424,4.5 18.5,4.5 L14,4.5 Z" fill="#000000" opacity="0.3"></path>	                                    </g>	                                </svg>	                            </span>	                        </a>'
+            autoWidth: true,
 
-
-
-                    html += '</div>'
-                    return html;
-                }
-            }],
-
-            "autoWidth": true,
-
-            "lengthMenu": [
+            lengthMenu: [
                 [10, 25, 50, -1],
                 [10, 25, 50, "All"]
             ],
+
             language: {
                 "sInfo": "@lang('messages.showing_entries', ['from' => '_START_', 'to' => '_END_', 'total' => '_TOTAL_'])"
             },
+
             dom: 'Bfrtip',
+
             buttons: [
-                // {
-                //     extend: 'pdfHtml5',
-                //     text: '{{ __('messages.export') }}',
-                //     title: $('h3').text(),
-                //     orientation: 'landscape',
-                //     pageSize: 'LEGAL',
-                //     exportOptions: {
-                //         columns: ':visible:not(:nth-child(2)):not(:last-child):not(:first-child)'
-
-                //     },
-                //     customize: function(doc) {
-                //         doc.content[1].table.widths = Array(doc.content[1].table.body[0]
-                //             .length + 1).join('*').split('');
-                //         doc.defaultStyle.alignment = 'center';
-                //         doc.styles.tableHeader.alignment = 'center';
-
-                //     },
-
-                // },
                 {
                     extend: 'print',
-                    text: '{{ __('messages.print_pdf') }}',
+                    text: '{{ __("messages.print_pdf") }}',
                     title: $('h3').text(),
-                    // pageSize: 'LEGAL',
                     exportOptions: {
-                        columns: ':visible:not(:nth-child(2)):visible:not(:nth-child(13)):visible:not(:nth-child(14)):visible:not(:nth-child(15)):not(:last-child):not(:first-child)',
-                    },
-                }, {
+                        columns: ':visible:not(:last-child):not(:first-child)'
+                    }
+                },
+                {
                     extend: 'excel',
-                    text: '{{ __('messages.Excel') }}',
+                    text: '{{ __("messages.Excel") }}',
                     title: $('h3').text(),
                     exportOptions: {
-                        columns: ':visible:not(:nth-child(2)):visible:not(:nth-child(13)):visible:not(:nth-child(14)):visible:not(:nth-child(15)):not(:last-child):not(:first-child)',
-
+                        columns: ':visible:not(:last-child):not(:first-child)'
                     }
                 },
                 {
                     extend: 'copy',
-                    text: '{{ __('messages.Copy') }}',
+                    text: '{{ __("messages.Copy") }}',
                     title: $('h3').text(),
                     exportOptions: {
-                        columns: ':visible:not(:nth-child(2)):visible:not(:nth-child(13)):visible:not(:nth-child(14)):visible:not(:nth-child(15)):not(:last-child):not(:first-child)',
-
+                        columns: ':visible:not(:last-child):not(:first-child)'
                     }
                 }
-
             ],
 
+            footerCallback: function (row, data, start, end, display) {
+                var api = this.api();
+
+                var total = api
+                    .column(3, { page: 'current' })
+                    .data()
+                    .reduce(function (a, b) {
+                        return parseFloat(a) + parseFloat(b);
+                    }, 0);
+                $('#hour_value').html('<b>Total: ' + total.toFixed(2) + '</b>');
+                // $(api.column(3).footer()).html('Total: ' + total.toFixed(2));
+            }
         });
     });
+
 </script>

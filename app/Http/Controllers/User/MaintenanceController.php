@@ -25,40 +25,25 @@ class MaintenanceController extends Controller
     {
         if ($request->ajax()) {
             $forklifts = Forklift::where('company_id',Auth::user()->company_id)->pluck('id');
-            $data = Maintenance::whereIn('forklift_id',$forklifts)->with('forklift')->orderBy('created_at', 'DESC')->get();
-            $response  = $this->TcDeviceService->positions();
-            foreach($data as &$value){
-                foreach($response as $val){
-                    if($value->forklift->device != null){
-                        if($value->forklift->device->tc_device_id == $val->deviceId){
-                            $value->current_engine_hours = isset($val->attributes->io449) ? round($val->attributes->io449 / 3600) : 0;
-                            $remaining = $value->current_engine_hours - $value->engine_hours;
-                            $value->hours = $value->hours - $remaining;
-                        }
-                    }
-                }
-            }
+            $data = MaintenanceParameter::whereIn('forklift_id',$forklifts)->with('forklift')->orderBy('created_at', 'DESC')->get();
             return DataTables::of($data)->addIndexColumn()->make(true);
         }
         $forklift_ids = Forklift::where('company_id', Auth::user()->company_id)->pluck('id');
         $pending = Maintenance::whereIn('forklift_id', $forklift_ids)->where('completed_at', null)->count();
         $performed = Maintenance::whereIn('forklift_id', $forklift_ids)->where('completed_at', '!=', null)->count();
         $forklifts = Forklift::where('company_id', Auth::user()->company_id)->with('parameter')->get();
-        // dd($forklifts);
-        // $data['preventive_hours'] = MaintenanceParameter::where('key', 'preventive_hours')->first();
-        // $data['general_hours'] = MaintenanceParameter::where('key', 'general_hours')->first();
-        // $data['odometer'] = MaintenanceParameter::where('key', 'odometer')->first();
         return view('user.maintenance', compact('forklifts', 'pending', 'performed'));
     }
 
+    public function getParameter($id) {
+        $data = MaintenanceParameter::where('id', $id)->with('forklift')->first();
+        return $data;
+    }
     public function parameters(Request $request)
     {
-        // dd($request->all());
         $parameter = MaintenanceParameter::where('forklift_id', $request->forklift_id)->first();
         if ($parameter == null) {
             $parameter = new MaintenanceParameter();
-            // $parameter->key = 'preventive_hours';
-            // $preventive->company_id = Auth::user()->company_id;
             $parameter->forklift_id = $request->forklift_id;
         }
         $parameter->preventive_hours = $request->preventive_hours;
@@ -72,7 +57,7 @@ class MaintenanceController extends Controller
 
     public function create(Request $request)
     {
-        // dd($request->all());
+        dd($request->all());
         // date_default_timezone_set('UTC');
 
         // date_default_timezone_set('UTC');

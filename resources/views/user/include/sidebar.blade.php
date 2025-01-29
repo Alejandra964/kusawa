@@ -131,10 +131,10 @@
     <script type="text/javascript">
         var url = "{{ route('User.LangChange') }}";
 
-        window.languageChange = function(e) {
+        window.languageChange = function (e) {
             window.location.href = url + "?lang=" + e.value;
         }
-        
+
     </script>
 
 </head>
@@ -194,8 +194,8 @@
                     <!--begin::Logo-->
                     <a href="{{ url('/dashboard') }}" class="brand-logo">
                         {{-- <h3 class=" font-weigth-bold">Wito X-LPG<h3> --}}
-                        <img class="w-100 p-8" alt="Logo"
-                            src="{{ asset('/assets/media/logos/geoliftec-logo.png') }}" />
+                                <img class="w-100 p-8" alt="Logo"
+                                    src="{{ asset('/assets/media/logos/geoliftec-logo.png') }}" />
 
                     </a>
                     <button class="brand-toggle btn btn-sm px-0" id="kt_aside_toggle">
@@ -255,16 +255,15 @@
                                 <h4 class="menu-text ">{{ __('messages.options') }}</h4>
                                 <i class="menu-icon ki ki-bold-more-hor icon-md"></i>
                             </li>
-                            @if (auth()->user()->type == 'Admin')
-                                <li class="menu-item menu-item-submenu" id="users_main_menu"><a
-                                        href="{{ url('users') }}" class="menu-link">
+                            @if (auth()->user()->type == 'admin')
+                                <li class="menu-item menu-item-submenu" id="users_main_menu"><a href="{{ url('users') }}"
+                                        class="menu-link">
                                         <span class="svg-icon menu-icon">
                                             <!--begin::Svg Icon | path:/metronic/theme/html/demo1/dist/assets/media/svg/icons/Design/Bucket.svg-->
                                             <svg xmlns="http://www.w3.org/2000/svg"
-                                                xmlns:xlink="http://www.w3.org/1999/xlink" width="24px"
-                                                height="24px" viewBox="0 0 24 24" version="1.1">
-                                                <g stroke="none" stroke-width="1" fill="#FFFFFF"
-                                                    fill-rule="evenodd">
+                                                xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px"
+                                                viewBox="0 0 24 24" version="1.1">
+                                                <g stroke="none" stroke-width="1" fill="#FFFFFF" fill-rule="evenodd">
                                                     <rect x="0" y="0" width="24" height="24">
                                                     </rect>
 
@@ -281,70 +280,296 @@
 
                                 </li>
                             @endif
-                            <li class="menu-item menu-item-submenu" id="reports_menu" aria-haspopup="true"><a
-                                    href="{{ url('operational/control') }}" class="menu-link">
-                                    <span class="svg-icon menu-icon ">
+                            <li class="menu-item menu-item-submenu" id="real_time_main_menu" aria-haspopup="true"
+                                data-menu-toggle="hover">
+                                <a href="javascript:;" class="menu-link menu-toggle">
+                                    <span class="svg-icon menu-icon">
+                                        <!-- Svg Icon for Real Time -->
                                         <svg xmlns="http://www.w3.org/2000/svg"
                                             xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px"
                                             viewBox="0 0 24 24" version="1.1">
-                                            <g stroke="none" stroke-width="1" fill="#FFFFFF" fill-rule="evenodd">
-                                                <rect x="0" y="0" width="24" height="24">
-                                                </rect>
+                                            <g stroke="none" stroke-width="1" fill="#fff" fill-rule="evenodd">
+                                                <polygon points="0 0 24 0 24 24 0 24" />
                                                 <path
-                                                    d="M5,5 L19,5 C19.5522847,5 20,5.44771525 20,6 C20,6.55228475 19.5522847,7 19,7 L5,7 C4.44771525,7 4,6.55228475 4,6 C4,5.44771525 4.44771525,5 5,5 Z M5,13 L19,13 C19.5522847,13 20,13.4477153 20,14 C20,14.5522847 19.5522847,15 19,15 L5,15 C4.44771525,15 4,14.5522847 4,14 C4,13.4477153 4.44771525,13 5,13 Z"
-                                                    fill="#000000" opacity="0.3"></path>
-                                                <path
-                                                    d="M11,9 L19,9 C19.5522847,9 20,9.44771525 20,10 C20,10.5522847 19.5522847,11 19,11 L11,11 C10.4477153,11 10,10.5522847 10,10 C10,9.44771525 10.4477153,9 11,9 Z M11,17 L19,17 C19.5522847,17 20,17.4477153 20,18 C20,18.5522847 19.5522847,19 19,19 L11,19 C10.4477153,19 10,18.5522847 10,18 C10,17.4477153 10.4477153,17 11,17 Z"
-                                                    fill="#000000"></path>
-                                            </g>
-                                        </svg>
-                                        <!--end::Svg Icon-->
-                                    </span>
-                                    <span class="menu-text">&nbsp;&nbsp;{{ __('messages.dashboard') }}</span></a>
-
-                            </li>
-                            <li class="menu-item menu-item-submenu" id="stats_main_menu" aria-haspopup="true"><a
-                                    href="{{ url('stats/checklists') }}" class="menu-link">
-                                    <span class="svg-icon menu-icon">
-                                        <svg xmlns="http://www.w3.org/2000/svg"
-                                            xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px"
-                                            viewBox="0 0 24 24" version="1.1">
-                                            <g stroke="none" stroke-width="1" fill="#ffffff" fill-rule="evenodd">
-                                                <rect x="0" y="0" width="24" height="24" />
-                                                <rect fill="#000000" opacity="0.3" x="12" y="7" width="10"
-                                                    height="2" rx="1" />
-                                                <path
-                                                    d="M2,9 C1.44771525,9 1,8.55228475 1,8 C1,7.44771525 1.44771525,7 2,7 L7.35012691,7 C8.14050434,7 8.85674733,7.46546704 9.17775001,8.18772307 L12.6498731,16 L22,16 C22.5522847,16 23,16.4477153 23,17 C23,17.5522847 22.5522847,18 22,18 L12.6498731,18 C11.8594957,18 11.1432527,17.534533 10.82225,16.8122769 L7.35012691,9 L2,9 Z"
-                                                    fill="#000000" fill-rule="nonzero" />
-                                            </g>
-                                        </svg>
-                                        <!--end::Svg Icon-->
-                                    </span>
-                                    <span class="menu-text">&nbsp;{{ __('messages.reports') }}</a>
-
-                            </li>
-                            <li class="menu-item menu-item-submenu" id="trends_main_menu"><a
-                                    href="{{ url('trends/checklists') }}" class="menu-link">
-                                    <span class="svg-icon menu-icon">
-                                        <!--begin::Svg Icon | path:/var/www/preview.keenthemes.com/metronic/releases/2021-05-14-112058/theme/html/demo8/dist/../src/media/svg/icons/Shopping/Chart-line2.svg--><svg
-                                            xmlns="http://www.w3.org/2000/svg"
-                                            xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px"
-                                            viewBox="0 0 24 24" version="1.1">
-                                            <g stroke="none" stroke-width="1" fill="#FFFFFF" fill-rule="evenodd">
-                                                <rect x="0" y="0" width="24" height="24" />
-                                                <path
-                                                    d="M5,19 L20,19 C20.5522847,19 21,19.4477153 21,20 C21,20.5522847 20.5522847,21 20,21 L4,21 C3.44771525,21 3,20.5522847 3,20 L3,4 C3,3.44771525 3.44771525,3 4,3 C4.55228475,3 5,3.44771525 5,4 L5,19 Z"
+                                                    d="M12,3 C16.9705627,3 21,7.02943725 21,12 C21,16.9705627 16.9705627,21 12,21 C7.02943725,21 3,16.9705627 3,12 C3,7.02943725 7.02943725,3 12,3 Z M12,5 C8.6862915,5 6,7.6862915 6,11 C6,14.3137085 8.6862915,17 12,17 C15.3137085,17 18,14.3137085 18,11 C18,7.6862915 15.3137085,5 12,5 Z"
                                                     fill="#000000" fill-rule="nonzero" />
                                                 <path
-                                                    d="M8.7295372,14.6839411 C8.35180695,15.0868534 7.71897114,15.1072675 7.31605887,14.7295372 C6.9131466,14.3518069 6.89273254,13.7189711 7.2704628,13.3160589 L11.0204628,9.31605887 C11.3857725,8.92639521 11.9928179,8.89260288 12.3991193,9.23931335 L15.358855,11.7649545 L19.2151172,6.88035571 C19.5573373,6.44687693 20.1861655,6.37289714 20.6196443,6.71511723 C21.0531231,7.05733733 21.1271029,7.68616551 20.7848828,8.11964429 L16.2848828,13.8196443 C15.9333973,14.2648593 15.2823707,14.3288915 14.8508807,13.9606866 L11.8268294,11.3801628 L8.7295372,14.6839411 Z"
-                                                    fill="#000000" fill-rule="nonzero" opacity="0.3"
-                                                    transform="translate(14.000019, 10.749981) scale(1, -1) translate(-14.000019, -10.749981) " />
+                                                    d="M12,8 C13.6568542,8 15,9.34314575 15,11 C15,12.6568542 13.6568542,14 12,14 C10.3431458,14 9,12.6568542 9,11 C9,9.34314575 10.3431458,8 12,8 Z"
+                                                    fill="#000000" opacity="0.3" />
                                             </g>
                                         </svg>
-                                        <!--end::Svg Icon-->
                                     </span>
-                                    <span class="menu-text">&nbsp;{{ __('messages.trends') }}</span></a>
+                                    <span class="menu-text">{{__('messages.real_time')}}</span>
+                                    <i class="menu-arrow"></i>
+                                </a>
+                                <div class="menu-submenu">
+                                    <ul class="menu-subnav">
+                                        <li class="menu-item menu-item-submenu" id="reports_menu" aria-haspopup="true"
+                                            data-menu-toggle="hover">
+                                            <a href="javascript:;" class="menu-link menu-toggle">
+                                                <span class="menu-text">{{ __('messages.dashboard') }}</span>
+                                                <i class="menu-arrow"></i>
+                                            </a>
+                                            <div class="menu-submenu">
+                                                <ul class="menu-subnav">
+                                                    <li class="menu-item menu-item-submenu" id="operational_menu"
+                                                        aria-haspopup="true" data-menu-toggle="hover">
+                                                        <a href="javascript:;" class="menu-link menu-toggle">
+                                                            <span
+                                                                class="menu-text">&nbsp;{{ __('messages.operational') }}</span>
+                                                            <i class="menu-arrow"></i>
+                                                        </a>
+                                                        <div class="menu-submenu">
+                                                            <ul class="menu-subnav">
+                                                                <li class="menu-item">
+                                                                    <a href="{{ url('admin/operational/control') }}"
+                                                                        class="menu-link">
+                                                                        <span
+                                                                            class="menu-text">&nbsp;{{__('messages.control')}}</span>
+                                                                    </a>
+                                                                </li>
+                                                                <li class="menu-item">
+                                                                    <a href="javascript:void(0);" class="menu-link">
+                                                                        <span
+                                                                            class="menu-text">&nbsp;{{__('messages.maintenance')}}</span>
+                                                                    </a>
+                                                                </li>
+                                                                <li class="menu-item">
+                                                                    <a href="javascript:void(0);" class="menu-link">
+                                                                        <span
+                                                                            class="menu-text">&nbsp;{{__('messages.productivity')}}</span>
+                                                                    </a>
+                                                                </li>
+                                                                <li class="menu-item">
+                                                                    <a href="javascript:void(0);" class="menu-link">
+                                                                        <span
+                                                                            class="menu-text">&nbsp;{{__('messages.security')}}</span>
+                                                                    </a>
+                                                                </li>
+                                                            </ul>
+                                                        </div>
+                                                    </li>
+                                                    <li class="menu-item menu-item-submenu" id="documents_menu"
+                                                        aria-haspopup="true" data-menu-toggle="hover">
+                                                        <a href="javascript:;" class="menu-link menu-toggle">
+                                                            <span
+                                                                class="menu-text">&nbsp;{{ __('messages.documents') }}</span>
+                                                            <i class="menu-arrow"></i>
+                                                        </a>
+                                                        <div class="menu-submenu">
+                                                            <ul class="menu-subnav">
+                                                                <li class="menu-item">
+                                                                    <a href="javascript:void(0);" class="menu-link">
+                                                                        <span
+                                                                            class="menu-text">&nbsp;{{__('messages.forklifts')}}</span>
+                                                                    </a>
+                                                                </li>
+                                                                <li class="menu-item">
+                                                                    <a href="javascript:void(0);" class="menu-link">
+                                                                        <span
+                                                                            class="menu-text">&nbsp;{{__('messages.operator')}}</span>
+                                                                    </a>
+                                                                </li>
+                                                                <li class="menu-item">
+                                                                    <a href="javascript:void(0);" class="menu-link">
+                                                                        <span
+                                                                            class="menu-text">&nbsp;{{__('messages.warehouse')}}</span>
+                                                                    </a>
+                                                                </li>
+                                                            </ul>
+                                                        </div>
+                                                    </li>
+                                                    <li class="menu-item menu-item-submenu" id="performance_menu"
+                                                        aria-haspopup="true" data-menu-toggle="hover">
+                                                        <a href="javascript:void(0);" class="menu-link menu-toggle">
+                                                            <span
+                                                                class="menu-text">&nbsp;{{ __('messages.performance') }}</span>
+                                                            <i class="menu-arrow"></i>
+                                                        </a>
+                                                        <div class="menu-submenu">
+                                                            <ul class="menu-subnav">
+                                                                <li class="menu-item">
+                                                                    <a href="javascript:void(0);" class="menu-link">
+                                                                        <span
+                                                                            class="menu-text">&nbsp;{{__('messages.forklifts')}}</span>
+                                                                    </a>
+                                                                </li>
+                                                                <li class="menu-item">
+                                                                    <a href="javascript:void(0);" class="menu-link">
+                                                                        <span
+                                                                            class="menu-text">&nbsp;{{__('messages.operator')}}</span>
+                                                                    </a>
+                                                                </li>
+                                                                <li class="menu-item">
+                                                                    <a href="javascript:void(0);" class="menu-link">
+                                                                        <span
+                                                                            class="menu-text">&nbsp;{{__('messages.warehouse')}}</span>
+                                                                    </a>
+                                                                </li>
+                                                            </ul>
+                                                        </div>
+                                                    </li>
+                                                    <li class="menu-item menu-item-submenu" id="scoring_menu"
+                                                        aria-haspopup="true" data-menu-toggle="hover">
+                                                        <a href="javascript:;" class="menu-link menu-toggle">
+                                                            <span
+                                                                class="menu-text">&nbsp;{{ __('messages.scoring') }}</span>
+                                                            <i class="menu-arrow"></i>
+                                                        </a>
+                                                        <div class="menu-submenu">
+                                                            <ul class="menu-subnav">
+                                                                <li class="menu-item">
+                                                                    <a href="javascript:void(0);" class="menu-link">
+                                                                        <span
+                                                                            class="menu-text">&nbsp;{{__('messages.forklifts')}}</span>
+                                                                    </a>
+                                                                </li>
+                                                                <li class="menu-item">
+                                                                    <a href="javascript:void(0);" class="menu-link">
+                                                                        <span
+                                                                            class="menu-text">&nbsp;{{__('messages.operator')}}</span>
+                                                                    </a>
+                                                                </li>
+                                                                <li class="menu-item">
+                                                                    <a href="javascript:void(0);" class="menu-link">
+                                                                        <span
+                                                                            class="menu-text">&nbsp;{{__('messages.by_warehouse')}}</span>
+                                                                    </a>
+                                                                </li>
+                                                            </ul>
+                                                        </div>
+                                                    </li>
+                                                    <li class="menu-item" id="GeoliftCheck_menu">
+                                                        <a href="javascript:void(0);" class=" menu-link">
+                                                            <span
+                                                                class="menu-text">&nbsp;{{ __('messages.checklist') }}</span>
+                                                        </a>
+                                                    </li>
+                                                    <li class="menu-item" id="GeoliftCare_menu">
+                                                        <a href="javascript:void(0);" class=" menu-link">
+                                                            <span
+                                                                class="menu-text">&nbsp;{{ __('messages.GeoliftCare') }}</span>
+                                                        </a>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </li>
 
+                                        <li class="menu-item menu-item-submenu" id="stats_main_menu"
+                                            aria-haspopup="true" data-menu-toggle="hover">
+                                            <a href="#" class="menu-link menu-toggle">
+                                                <span class="menu-text">&nbsp;{{ __('messages.reports') }}</span>
+                                                <i class="menu-arrow"></i>
+                                            </a>
+                                            <div class="menu-submenu">
+                                                <ul class="menu-subnav">
+                                                    <li class="menu-item" aria-haspopup="true">
+                                                        <a href="javascript:void(0);" class="menu-link">
+                                                            <span
+                                                                class="menu-text">&nbsp;{{ __('messages.checklist') }}</span>
+                                                        </a>
+                                                    </li>
+                                                    <li class="menu-item" aria-haspopup="true">
+                                                        <a href="javascript:void(0);" class="menu-link">
+                                                            <span
+                                                                class="menu-text">&nbsp;{{ __('messages.control') }}</span>
+                                                        </a>
+                                                    </li>
+                                                    <li class="menu-item" aria-haspopup="true">
+                                                        <a href="javascript:void(0);" class="menu-link">
+                                                            <span
+                                                                class="menu-text">&nbsp;{{ __('messages.maintenance') }}</span>
+                                                        </a>
+                                                    </li>
+                                                    <li class="menu-item" aria-haspopup="true">
+                                                        <a href="javascript:void(0);" class="menu-link">
+                                                            <span
+                                                                class="menu-text">&nbsp;{{ __('messages.productivity') }}</span>
+                                                        </a>
+                                                    </li>
+                                                    <li class="menu-item" aria-haspopup="true">
+                                                        <a href="javascript:void(0);" class="menu-link">
+                                                            <span
+                                                                class="menu-text">&nbsp;{{ __('messages.security') }}</span>
+                                                        </a>
+                                                    </li>
+                                                    <li class="menu-item" aria-haspopup="true">
+                                                        <a href="javascript:void(0);" class="menu-link">
+                                                            <span
+                                                                class="menu-text">&nbsp;{{ __('messages.scoring') }}</span>
+                                                        </a>
+                                                    </li>
+                                                    <li class="menu-item" aria-haspopup="true">
+                                                        <a href="javascript:void(0);" class="menu-link">
+                                                            <span
+                                                                class="menu-text">&nbsp;{{ __('messages.documents') }}</span>
+                                                        </a>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </li>
+
+                                        <li class="menu-item menu-item-submenu" id="maintenance_performed_menu"
+                                            aria-haspopup="true" data-menu-toggle="hover">
+                                            <a href="{{ url('real/time/maintenance/performed') }}"
+                                                class="menu-link">
+                                                <span
+                                                    class="menu-text">&nbsp;{{ __('messages.maintenance_performed') }}</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </li>
+
+
+                            <li class="menu-item menu-item-submenu" id="historical_main_menu" aria-haspopup="true"
+                                data-menu-toggle="hover">
+                                <a href="javascript:void(0);" class="menu-link menu-toggle">
+                                    <span class="svg-icon menu-icon">
+                                        <!--begin::Svg Icon | History -->
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px"
+                                            viewBox="0 0 24 24" version="1.1">
+                                            <g stroke="none" stroke-width="1" fill="#FFFFFF" fill-rule="evenodd">
+                                                <rect x="0" y="0" width="24" height="24" />
+                                                <path
+                                                    d="M13,3 C18.5228475,3 23,7.4771525 23,13 C23,18.5228475 18.5228475,23 13,23 C7.4771525,23 3,18.5228475 3,13 C3,12.4477153 3.44771525,12 4,12 C4.55228475,12 5,12.4477153 5,13 C5,17.418278 8.581722,21 13,21 C17.418278,21 21,17.418278 21,13 C21,8.581722 17.418278,5 13,5 C11.0670034,5 9.31472081,5.68653056 8.05025253,6.81818182 L9,7.81818182 C9.39052429,8.20870611 9.39052429,8.84139389 9,9.23191818 C8.60947571,9.62244247 7.97678793,9.62244247 7.58626364,9.23191818 L4.41473636,6.06039091 C4.02421207,5.66986662 4.02421207,5.03717884 4.41473636,4.64665455 L7.58626364,1.47512727 C7.97678793,1.08460298 8.60947571,1.08460298 9,1.47512727 C9.39052429,1.86565156 9.39052429,2.49833934 9,2.88886364 L8.06497525,3.79271081 C9.66192342,2.41004145 11.726567,1.54545455 14,1.54545455 C19.5228475,1.54545455 24,6.02260704 24,11.5454545 C24,17.068302 19.5228475,21.5454545 14,21.5454545 C8.4771525,21.5454545 4,17.068302 4,11.5454545 C4,11.0659932 3.71012298,10.6363636 3.28125,10.5454545 C2.85237702,10.4545455 2.4771525,10.7720201 2.4771525,11.1818182 C2.4771525,17.2904762 6.70952381,22.4545455 13,22.4545455 C19.2904762,22.4545455 23.5228475,17.2904762 23.5228475,11.1818182 C23.5228475,5.07316022 19.2904762,0 13,0 C6.70952381,0 2.4771525,5.07316022 2.4771525,11.1818182 C2.4771525,11.5906364 2.14898944,12 1.71871605,12 C1.28844266,12 1,11.7125593 1,11.2822159 C1,4.6742558 6.69428571,0 13,0 C19.3057143,0 24,4.6742558 24,11.2822159 C24,17.890176 19.3057143,22.7272727 13,22.7272727 C6.69428571,22.7272727 2,17.890176 2,11.2822159 C2,10.8528622 1.71012298,10.5454545 1.28125,10.5454545 C0.852377023,10.5454545 0.4771525,10.7720201 0.4771525,11.1818182"
+                                                    fill="#000000" opacity="0.3" />
+                                            </g>
+                                        </svg>
+                                    </span>
+                                    <span class="menu-text">{{__('messages.historical')}}</span>
+                                    <i class="menu-arrow"></i>
+                                </a>
+                                <div class="menu-submenu">
+                                    <ul class="menu-subnav">
+                                        <li class="menu-item" id="reports_menu">
+                                            <a href="{{ url('admin/operational/control') }}" class="menu-link">
+                                                <span class="menu-text">&nbsp;{{ __('messages.dashboard') }}</span>
+                                            </a>
+                                        </li>
+
+                                        <li class="menu-item menu-item-submenu" id="stats_main_menu"><a
+                                                href="{{ url('admin/stats/checklists') }}" class="menu-link">
+                                                <span class="menu-text">&nbsp;{{ __('messages.reports') }}</a>
+                                        </li>
+
+                                        <li class="menu-item menu-item-submenu" id="trends_main_menu">
+                                            <a href="{{ url('admin/trends/checklists') }}" class="menu-link">
+                                                <span class="menu-text">&nbsp;{{ __("messages.trends") }}</span>
+                                            </a>
+                                        </li>
+
+                                        <li class="menu-item menu-item-submenu"
+                                            id="historical_maintenance_performed_menu" aria-haspopup="true"
+                                            data-menu-toggle="hover">
+                                            <a href="{{ url('historical/maintenance/performed') }}"
+                                                class="menu-link">
+                                                <span
+                                                    class="menu-text">&nbsp;{{ __('messages.maintenance_performed') }}</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
                             </li>
                         </ul>
                         <!--end::Menu Nav-->

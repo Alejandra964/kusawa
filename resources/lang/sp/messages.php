@@ -590,4 +590,17 @@ return [
     "October" => "Oct",
     "November" => "Nov",
     "December" => "Dic",
+    "real_time" => "Tiempo Real",
+    "historical" => "Histórico",
+    "previous_periods" => "Períodos Anteriores",
+    "GeoliftCare" => "GeoLiftCare",
+    "by_warehouse" => "Por Área de Operación",
+    "equipment" => "Equipo",
+    "delete_maintenance" => "Eliminar Mantenimiento",
+    "start_date" => "Fecha de Inicio",
+    "end_date" => "Fecha de Fin",
+    "maintenance_technician" => "Técnico de Mantenimiento",
+    "total_technicians" => "Total Técnicos",
+    "add_technicians" => "Agregar Técnico",
+    "technician" => "Técnico"
 ];

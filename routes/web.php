@@ -19,6 +19,14 @@ use App\Http\Controllers\Admin\ParameterController as AdminParameterController;
 use App\Http\Controllers\Admin\WeightController as AdminWeightController;
 
 
+// new controllers RealTime Admin
+use App\Http\Controllers\Admin\RealTime\DashboardController as AdminRealTimeDashboardController;
+use App\Http\Controllers\Admin\RealTime\MaintenanceController as AdminRealTimeMaintenanceController;
+
+// new controllers RealTime User
+use App\Http\Controllers\User\RealTime\MaintenanceController as UserRealTimeMaintenanceController;
+
+
 use App\Http\Controllers\User\DashboardController as UserDashboardController;
 use App\Http\Controllers\User\UserController;
 use App\Http\Controllers\User\WarehouseController as UserWarehouseController;
@@ -98,6 +106,9 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::get('/get/company/shifts/{id}', [AdminShiftsController::class, 'companyShifts']);
   Route::post('/change/user/shift', [AdminUsersController::class, 'changeShift']);
 
+  Route::get('maintenance/technician', [AdminUsersController::class, 'maintenanceTechnician']);
+  Route::post('create/maintenance/technician', [AdminUsersController::class, 'createTechnician']);
+
   // Warehouse
   Route::get('/warehouses', [AdminWarehouseController::class, 'index']);
   Route::post('/create/warehouse', [AdminWarehouseController::class, 'create']);
@@ -122,7 +133,7 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::get('/get/company/operators/{id}', [AdminCompaniesController::class, 'companyOperators']);
   Route::put('/forklift-status/{id}', [AdminForkliftsController::class, 'changeStatus']);
   Route::get('/forklifts/positions', [AdminForkliftsController::class, 'positions']);
-  Route::get('/device/position/{id}', [AdminForkliftsController::class, 'getPosiiton']); 
+  Route::get('/device/position/{id}', [AdminForkliftsController::class, 'getPosiiton']);
   Route::post('/update/forklift/status', [AdminForkliftsController::class, 'changeAvailability']);
   Route::get('/forklift/maintenances/{id}', [AdminForkliftsController::class, 'allMaintenance']);
 
@@ -140,13 +151,16 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   //Inspection Groups
   Route::get('/inspections/groups', [AdminInspectionController::class, 'groups']);
   Route::post('/save/inspection/group', [AdminInspectionController::class, 'groupCreate']);
-  Route::post('/update/inspection/group', [AdminInspectionController::class, 'groupUpdate']);  
+  Route::post('/update/inspection/group', [AdminInspectionController::class, 'groupUpdate']);
   Route::get('/edit/inspection/group/{id}', [AdminInspectionController::class, 'editGroup']);
   Route::get('/get/inspection/question/{type}/{group}/{subgroup}', [AdminInspectionController::class, 'groupQuestions']);
 
 
-  //Reports
-  Route::get('operational/control', [AdminReportsController::class, 'control']);
+
+  // Real time (dashboard)
+  // Route::get('operational/control', [AdminReportsController::class, 'control']);
+  Route::get('operational/control', [AdminRealTimeDashboardController::class, 'control']);
+
   Route::get('operational/maintenance', [AdminReportsController::class, 'maintenance']);
   Route::post('get/maintenance/count', [AdminReportsController::class, 'maintenanceCount']);
   Route::get('immobilize/forklift/{id}/{type}', [AdminReportsController::class, 'immobilize']);
@@ -168,6 +182,7 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
 
   //Maintenance
   Route::get('/maintenance', [AdminMaintenanceController::class, 'index']);
+  Route::get('/get/maintenance/parameter/{id}', [AdminMaintenanceController::class, 'getParameters']);
   Route::post('/maintenance/parameters/update', [AdminMaintenanceController::class, 'parameters']);
   Route::post('/create/maintenance', [AdminMaintenanceController::class, 'create']);
   Route::get('/get/maintenance/{id}', [AdminMaintenanceController::class, 'get']);
@@ -192,11 +207,11 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::get('/trends/maintenance', [AdminTrendsController::class, 'maintenance']);
   Route::get('/trends/maintenance/total', [AdminTrendsController::class, 'totalMaintenance']);
   Route::get('/trends/maintenance/next', [AdminTrendsController::class, 'nextMaintenance']);
-  
-  
+
+
   Route::get('/trends/security', [AdminTrendsController::class, 'security']);
   Route::get('/trends/security/operator', [AdminTrendsController::class, 'operator']);
-  
+
   Route::get('/trends/productivity', [AdminTrendsController::class, 'productivity']);
   Route::get('/trends/productivity/ignition', [AdminTrendsController::class, 'ignitionProductivity']);
   Route::get('/trends/productivity/idle', [AdminTrendsController::class, 'idleProductivity']);
@@ -235,7 +250,7 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::get('/stats/productivity/inactivity/{from}/{to}', [AdminStatsController::class, 'inactivity']);
   Route::get('/stats/productivity/gross/utilization/{from}/{to}', [AdminStatsController::class, 'grossUtilization']);
   Route::get('/stats/productivity/idle/events/{from}/{to}', [AdminStatsController::class, 'idlingEvents']);
-  
+
   Route::get('/stats/scoring', [AdminStatsController::class, 'scoring']);
   Route::get('/stats/scoring/forklift', [AdminStatsController::class, 'forklift_scoring']);
   Route::get('/stats/scoring/operator/{from}/{to}', [AdminStatsController::class, 'operator_scoring']);
@@ -245,19 +260,19 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::get('/stats/documents/operator', [AdminStatsController::class, 'operator_documents']);
 
 
-   //Weights
-   Route::get('weights', [AdminWeightController::class, 'index']);
-   Route::post('update/weight', [AdminWeightController::class, 'update']);
- 
-   //Parameters
-   Route::get('parameters', [AdminParameterController::class, 'index']);
-   Route::post('update/parameter', [AdminParameterController::class, 'update']);
- 
-   //Limits
-   Route::get('limits', [AdminLimitsController::class, 'index']);
-   Route::post('update/limit', [AdminLimitsController::class, 'update']);
+  //Weights
+  Route::get('weights', [AdminWeightController::class, 'index']);
+  Route::post('update/weight', [AdminWeightController::class, 'update']);
 
-   
+  //Parameters
+  Route::get('parameters', [AdminParameterController::class, 'index']);
+  Route::post('update/parameter', [AdminParameterController::class, 'update']);
+
+  //Limits
+  Route::get('limits', [AdminLimitsController::class, 'index']);
+  Route::post('update/limit', [AdminLimitsController::class, 'update']);
+
+
   //Shifts
   Route::get('/shifts', [AdminShiftsController::class, 'index']);
   Route::post('create/shift', [AdminShiftsController::class, 'create']);
@@ -265,6 +280,15 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::post('/update/shift', [AdminShiftsController::class, 'update']);
   Route::get('/delete/shift/{id}', [AdminShiftsController::class, 'delete']);
 
+
+
+  // Real Time & historical (maintenance)
+  Route::get('/real/time/maintenance/performed', [AdminRealTimeMaintenanceController::class, 'maintenancePerformed']);
+  Route::post('/real/time/maintenance/performed/update', [AdminRealTimeMaintenanceController::class, 'update']);
+  Route::get('/real/time/maintenance/performed/delete/{id}', [AdminRealTimeMaintenanceController::class, 'delete']);
+  Route::post('/real/time/maintenance/performed/update/status', [AdminRealTimeMaintenanceController::class, 'updateStatus']);
+  Route::post('/real/time/maintenance/performed/create', [AdminRealTimeMaintenanceController::class, 'create']);
+  Route::get('/historical/maintenance/performed', [AdminRealTimeMaintenanceController::class, 'historicalMaintenancePerformed']);
 
 });
 
@@ -293,6 +317,9 @@ Route::group(['middleware' => ['userauth']], function () {
   Route::post('/update/operator', [UserController::class, 'updateOperator']);
   Route::get('/get/company/shifts', [UserShiftsController::class, 'companyShifts']);
   Route::post('/change/user/shift', [UserController::class, 'changeShift']);
+
+  Route::get('/maintenance/technician', [UserController::class, 'maintenanceTechnician']);
+  Route::post('/create/technicians', [UserController::class, 'createTechnician']);
 
   Route::get('/warehouses', [UserWarehouseController::class, 'index']);
   Route::post('/create/warehouse', [UserWarehouseController::class, 'create']);
@@ -327,7 +354,7 @@ Route::group(['middleware' => ['userauth']], function () {
   //Inspection Groups
   Route::get('/inspections/groups', [UserInspectionController::class, 'groups']);
   Route::post('/save/inspection/group', [UserInspectionController::class, 'groupCreate']);
-  Route::post('/update/inspection/group', [UserInspectionController::class, 'groupUpdate']);  
+  Route::post('/update/inspection/group', [UserInspectionController::class, 'groupUpdate']);
   Route::get('/edit/inspection/group/{id}', [UserInspectionController::class, 'editGroup']);
   Route::get('/get/inspection/question/{type}/{group}/{subgroup}', [UserInspectionController::class, 'groupQuestions']);
 
@@ -368,6 +395,7 @@ Route::group(['middleware' => ['userauth']], function () {
 
   //Maintenance
   Route::get('/maintenance', [UserMaintenanceController::class, 'index']);
+  Route::get('/get/maintenance/parameters/{id}', [UserMaintenanceController::class, 'getParameter']);
   Route::post('/maintenance/parameters/update', [UserMaintenanceController::class, 'parameters']);
   Route::post('/create/maintenance', [UserMaintenanceController::class, 'create']);
   Route::get('/get/maintenance/{id}', [UserMaintenanceController::class, 'get']);
@@ -432,7 +460,7 @@ Route::group(['middleware' => ['userauth']], function () {
   Route::get('/stats/productivity/inactivity/{from}/{to}', [UserStatsController::class, 'inactivity']);
   Route::get('/stats/productivity/gross/utilization/{from}/{to}', [UserStatsController::class, 'grossUtilization']);
   Route::get('/stats/productivity/idle/events/{from}/{to}', [UserStatsController::class, 'idlingEvents']);
-    
+
   Route::get('/stats/scoring', [UserStatsController::class, 'scoring']);
   Route::get('/stats/scoring/forklift', [UserStatsController::class, 'forklift_scoring']);
   Route::get('/stats/scoring/operator/{from}/{to}', [UserStatsController::class, 'operator_scoring']);
@@ -449,4 +477,13 @@ Route::group(['middleware' => ['userauth']], function () {
   Route::post('/update/shift', [UserShiftsController::class, 'update']);
   Route::get('/delete/shift/{id}', [UserShiftsController::class, 'delete']);
 
+
+  // Real Time & historical (maintenance)
+  Route::get('/real/time/maintenance/performed', [UserRealTimeMaintenanceController::class, 'maintenancePerformed']);
+  Route::post('/real/time/maintenance/performed/create', [UserRealTimeMaintenanceController::class, 'create']);
+  Route::post('/real/time/maintenance/performed/update', [UserRealTimeMaintenanceController::class, 'update']);
+  Route::get('/real/time/maintenance/performed/get/maintenance/{id}', [UserRealTimeMaintenanceController::class, 'get']);
+  Route::get('/real/time/maintenance/performed/delete/{id}', [UserRealTimeMaintenanceController::class, 'delete']);
+  Route::post('/real/time/maintenance/performed/update/status', [UserRealTimeMaintenanceController::class, 'updateStatus']);
+  Route::get('/historical/maintenance/performed', [UserRealTimeMaintenanceController::class, 'historicalMaintenancePerformed']);
 });

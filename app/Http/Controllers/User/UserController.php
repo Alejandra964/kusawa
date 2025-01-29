@@ -40,6 +40,7 @@ class UserController extends Controller
             $users = User::where('type', '!=', 'superadmin')
                 ->where('type', '!=', 'Forklift Operator')
                 ->where('type', '!=', 'Admin')
+                ->where('type', '!=', 'Technician')
                 ->where('company_id', Auth::user()->company_id)
                 // ->where('id', '!=', Auth::user()->id)
                 ->get();
@@ -50,7 +51,7 @@ class UserController extends Controller
         }
         $companies = Company::get();
         $types = User::userTypes();
-        $totalUsers = User::whereNotIn('type', ['Forklift Operator','superadmin'])
+        $totalUsers = User::whereNotIn('type', ['Forklift Operator', 'superadmin'])
             ->where('company_id', Auth::user()->company_id)
             ->count();
         $totalAdmins = User::where('type', 'Admin')
@@ -124,13 +125,13 @@ class UserController extends Controller
         if ($request->ajax()) {
             $users = User::where('type', 'Forklift Operator')
                 ->where('company_id', Auth::user()->company_id)
-                ->with('company','warehouse')->get();
+                ->with('company', 'warehouse')->get();
             return DataTables::of($users)->editColumn('image', function ($img) {
                 $path = URL::asset('assets/media/user-profile-images/' . $img->image);
                 return "<img src='" . $path . "' height='120' width='120'>";
             })->escapeColumns([])->make(true);
         }
-        $warehouses = Warehouse::where('company_id',Auth::user()->company_id)->get();
+        $warehouses = Warehouse::where('company_id', Auth::user()->company_id)->get();
         $totalOperators = User::where('type', 'Forklift Operator')
             ->where('company_id', Auth::user()->company_id)
             ->count();
@@ -162,23 +163,23 @@ class UserController extends Controller
             $user->warehouse_id = $request->warehouse_id;
 
 
-            if($request->id_expiry != null)
-            $user->id_expiry = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->id_expiry)));
-            if($request->id_issue != null)
-            $user->id_renew = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->id_issue)));
-            
-    
-            if($request->license_expiry != null)
-            $user->license_expiry = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->license_expiry)));
-            if($request->license_issue != null)
-            $user->license_renew = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->license_issue)));
-    
-    
-            if($request->training_expiry != null)
-            $user->training_expiry = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->training_expiry)));
-            if($request->training_issue != null)
-            $user->training_renew = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->training_issue)));
-    
+            if ($request->id_expiry != null)
+                $user->id_expiry = date('Y-m-d H:i:s', strtotime(str_replace('/', '-', $request->id_expiry)));
+            if ($request->id_issue != null)
+                $user->id_renew = date('Y-m-d H:i:s', strtotime(str_replace('/', '-', $request->id_issue)));
+
+
+            if ($request->license_expiry != null)
+                $user->license_expiry = date('Y-m-d H:i:s', strtotime(str_replace('/', '-', $request->license_expiry)));
+            if ($request->license_issue != null)
+                $user->license_renew = date('Y-m-d H:i:s', strtotime(str_replace('/', '-', $request->license_issue)));
+
+
+            if ($request->training_expiry != null)
+                $user->training_expiry = date('Y-m-d H:i:s', strtotime(str_replace('/', '-', $request->training_expiry)));
+            if ($request->training_issue != null)
+                $user->training_renew = date('Y-m-d H:i:s', strtotime(str_replace('/', '-', $request->training_issue)));
+
 
 
             if ($request->file('profile_avatar')) {
@@ -210,7 +211,7 @@ class UserController extends Controller
                 $image = time() . '' . rand(10, 10000) . '.' . $request->file('training_image')->getClientOriginalExtension();
                 $request->training_image->move(public_path('assets/media/user-profile-images'), $image);
                 $user->training_uploaded_at = Carbon::now();
-                $user->training_image  = $image;
+                $user->training_image = $image;
                 // $user->training_renew = Carbon::now();
                 // if($request->training_expiry != null)
                 // $user->training_expiry = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->training_expiry)));
@@ -245,22 +246,22 @@ class UserController extends Controller
         $user->company_id = Auth::user()->company_id;
 
 
-        if($request->id_expiry != null)
-        $user->id_expiry = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->id_expiry)));
-        if($request->id_issue != null)
-        $user->id_renew = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->id_issue)));
-        
-
-        if($request->license_expiry != null)
-        $user->license_expiry = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->license_expiry)));
-        if($request->license_issue != null)
-        $user->license_renew = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->license_issue)));
+        if ($request->id_expiry != null)
+            $user->id_expiry = date('Y-m-d H:i:s', strtotime(str_replace('/', '-', $request->id_expiry)));
+        if ($request->id_issue != null)
+            $user->id_renew = date('Y-m-d H:i:s', strtotime(str_replace('/', '-', $request->id_issue)));
 
 
-        if($request->training_expiry != null)
-        $user->training_expiry = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->training_expiry)));
-        if($request->training_issue != null)
-        $user->training_renew = date('Y-m-d H:i:s',strtotime(str_replace('/', '-', $request->training_issue)));
+        if ($request->license_expiry != null)
+            $user->license_expiry = date('Y-m-d H:i:s', strtotime(str_replace('/', '-', $request->license_expiry)));
+        if ($request->license_issue != null)
+            $user->license_renew = date('Y-m-d H:i:s', strtotime(str_replace('/', '-', $request->license_issue)));
+
+
+        if ($request->training_expiry != null)
+            $user->training_expiry = date('Y-m-d H:i:s', strtotime(str_replace('/', '-', $request->training_expiry)));
+        if ($request->training_issue != null)
+            $user->training_renew = date('Y-m-d H:i:s', strtotime(str_replace('/', '-', $request->training_issue)));
 
 
         if ($request->file('profile_avatar')) {
@@ -287,7 +288,7 @@ class UserController extends Controller
         if ($request->file('training_image')) {
             $image = time() . '' . rand(10, 10000) . '.' . $request->file('training_image')->getClientOriginalExtension();
             $request->training_image->move(public_path('assets/media/user-profile-images'), $image);
-            $user->training_image  = $image;          
+            $user->training_image = $image;
             if ($user->training_uploaded_at == null) {
                 $user->training_uploaded_at = Carbon::now();
             }
@@ -411,6 +412,60 @@ class UserController extends Controller
         $user->shift_id = $request->shift_id;
         $user->save();
         return redirect('/operators')->with('success', $user->name . '\'s shift updated successfully successfully.');
-        
+
+    }
+
+    public function maintenanceTechnician(Request $request)
+    {
+        if ($request->ajax()) {
+            $users = User::where('type', 'Technician')
+                ->where('company_id', Auth::user()->company_id)
+                ->get();
+            return DataTables::of($users)->editColumn('image', function ($img) {
+                $path = URL::asset('assets/media/user-profile-images/' . $img->image);
+                return "<img src='" . $path . "' height='120' width='120'>";
+            })->escapeColumns([])->make(true);
+        }
+        $warehouses = Warehouse::where('company_id', Auth::user()->company_id)->get();
+        $totalTechnicians = User::where('type', 'Technician')
+            ->where('company_id', Auth::user()->company_id)
+            ->count();
+        return view('user/maintenance_technician', compact('warehouses', 'totalTechnicians'));
+    }
+
+    public function createTechnician(Request $request)
+    {
+        $user = User::where('email', $request->email)->first();
+        if (isset($user->id)) {
+            return redirect()->back()->with('error', 'Email already exists.');
+        }
+        $tc_user_id = $this->TcUserService->createTcUser($request);
+        if ($tc_user_id) {
+            $user = new User();
+            $user->name = $request->name;
+            $user->tc_user_id = $tc_user_id;
+            $user->email = $request->email;
+            $user->password = Hash::make($request->password);
+            $user->phone = $request->phone;
+            $user->address = $request->address;
+            $user->type = $request->type;
+            if ($request->file('profile_avatar')) {
+                $image = time() . '' . rand(10, 10000) . '.' . $request->file('profile_avatar')->getClientOriginalExtension();
+                $request->profile_avatar->move(public_path('assets/media/user-profile-images'), $image);
+                $user->image = $image;
+            } else {
+                $user->image = 'default.jpg';
+            }
+            $user->company_id = Auth::user()->company_id;
+            if ($user->save()) {
+                return redirect()->back()->with('success', 'User created successfully.');
+            }
+        }
+        return redirect()->back()->with('error', 'Something went wrong.');
+    }
+
+    public function getTechnician($id)
+    {
+        return User::find($id);
     }
 }

@@ -38,8 +38,8 @@
                     <ul class="nav align-items-center">
 
                         <li class="nav-item dropdown">
-                            <a class="nav-link h-100 dropdown-toggle  " data-toggle="dropdown" href="#"
-                                role="button" aria-haspopup="true" aria-expanded="false">
+                            <a class="nav-link h-100 dropdown-toggle  " data-toggle="dropdown" href="#" role="button"
+                                aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.users') }}
                             </a>
                             <span class="mx-2 text-muted"></span>
@@ -49,9 +49,10 @@
                                     {{ __('messages.user_managment') }}</a>
                                 <a class="dropdown-item " href="{{ url('/operators') }}">
                                     {{ __('messages.operator') }}</a>
-                                {{-- <a class="dropdown-item" href="{{ url('/operational/productivity') }}">{{__('messages.productivity')}}</a>
-                                <a class="dropdown-item "
-                                    href="{{ url('/operational/security') }}">{{ __('messages.security') }}</a> --}}
+                                {{-- <a class="dropdown-item"
+                                    href="{{ url('/operational/productivity') }}">{{__('messages.productivity')}}</a>
+                                <a class="dropdown-item " href="{{ url('/operational/security') }}">{{
+                                    __('messages.security') }}</a> --}}
                             </div>
                         </li>
                         <li class="nav-item">
@@ -83,39 +84,37 @@
 
                         </li>
                         <li class="nav-item dropdown">
-                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#"
-                                role="button" aria-haspopup="true" aria-expanded="false">
+                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#" role="button"
+                                aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.inspections') }}
                             </a>
                             <span class="mx-2 text-muted"></span>
                             <div class="dropdown-menu">
                                 <!-- Routine Inspections with Popover -->
                                 <a class="dropdown-item" href="#" id="routinePopover" data-toggle="popover"
-                                    data-html="true" 
-                                    data-content="
+                                    data-html="true" data-content="
                                        <a class='text-center text-dark my-2' href='{{ url('/inspections/fuel') }}'>{{ __('messages.type') }} 1 </a><br>
                                        <a class='text-center text-dark my-2' href='{{ url('/inspections/electric') }}'>{{ __('messages.type') }} 2</a>
                                    ">
                                     {{ __('messages.routine_inspections') }}
                                 </a>
-                            <!-- Custom Inspections -->
+                                <!-- Custom Inspections -->
                                 <a class="dropdown-item" href="{{ url('/inspections/groups') }}">
                                     Inspection Groups
                                 </a>
-<a class="dropdown-item" href="{{ url('/custom/inspections') }}">
+                                <a class="dropdown-item" href="{{ url('/custom/inspections') }}">
                                     {{ __('messages.custom_inspections') }}
                                 </a>
                             </div>
                         </li>
                         <li class="nav-item dropdown">
-                            <a class="nav-link h-100 dropdown-toggle active "
-                                data-toggle="dropdown" href="#" role="button" aria-haspopup="true"
-                                aria-expanded="false">
+                            <a class="nav-link h-100 dropdown-toggle active " data-toggle="dropdown" href="#"
+                                role="button" aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.scoring') }}
                             </a>
                             <span class="mx-2 text-muted"></span>
 
-                              <div class="dropdown-menu">
+                            <div class="dropdown-menu">
                                 <a class="dropdown-item  " href="{{ url('weights') }}">
                                     {{ __('messages.weights') }}</a>
                                 <a class="dropdown-item" href="{{ url('limits') }}">
@@ -123,7 +122,7 @@
                                 <a class="dropdown-item" href="{{ url('parameters') }}">
                                     {{ __('messages.parameters') }}</a>
 
-                               
+
                             </div>
                         </li>
 
@@ -165,7 +164,8 @@
                 <div class="card-header flex-wrap border-0 pt-6 pb-0">
                     <div class="card-title">
                         <h3 class="card-label">{{ __('messages.shifts') }}</h3>
-                        {{-- <span class="d-block text-muted pt-2 font-size-sm">User management made easy</span></h3> --}}
+                        {{-- <span class="d-block text-muted pt-2 font-size-sm">User management made easy</span></h3>
+                        --}}
                     </div>
                     <div class="card-toolbar">
                         <!--begin::Button-->
@@ -222,7 +222,8 @@
                                         <!--end::Svg Icon-->
                                     </span>
                                     <div class="text-inverse-danger font-weight-bolder font-size-h5 mb-2 mt-5">
-                                        {{ $data['totalShifts'] }}</div>
+                                        {{ $data['totalShifts'] }}
+                                    </div>
                                     <div class="font-weight-bold text-inverse-danger font-size-sm">
                                         Total {{ __('messages.shifts') }}
                                     </div>
@@ -232,9 +233,8 @@
                         <!--end::Body-->
                         <!--end::Stats Widget 13-->
                     </div>
-                    <table class="table table-separate table-head-custom table-checkable" id="shifts_datatable">
-
-                    </table>
+                    <table class="table table-separate table-head-custom table-checkable" id="shifts_datatable"></table>
+                    <div id="hour_value" style="position: relative; left: 433px; top: -52px;"></div>
                     <!--end: Datatable-->
                 </div>
                 <!--end::Body-->
@@ -259,28 +259,26 @@
                 </button>
             </div>
             <div class="modal-body">
-                <form class="form" action="{{ url('/create/shift') }}" method="POST"
-                    enctype="multipart/form-data">
+                <form class="form" action="{{ url('/create/shift') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     <div class="card-body">
 
 
                         <div class="form-group">
                             <label>{{ __('messages.shift_name') }}:</label>
-                            <input type="text" name="name" class="form-control " value="{{ old('name') }}"
-                                required />
+                            <input type="text" name="name" class="form-control " value="{{ old('name') }}" required />
                         </div>
                         <div class="form-group row">
                             <div class="col-md-6 pr-1">
                                 <label for="hour1">{{ __('messages.start_time') }}</label>
-                                <input type="time" class="form-control" onchange="calculateHours()"
-                                    name="start" id="hour1">
+                                <input type="time" class="form-control" onchange="calculateHours()" name="start"
+                                    id="hour1">
 
                             </div>
                             <div class="col-md-6 pl-1">
                                 <label for="hour2">{{ __('messages.end_time') }}</label>
-                                <input type="time" class="form-control" onchange="calculateHours()"
-                                    name="end" id="hour2">
+                                <input type="time" class="form-control" onchange="calculateHours()" name="end"
+                                    id="hour2">
 
                             </div>
 
@@ -319,23 +317,22 @@
 
                         <div class="form-group">
                             <label>{{ __('messages.shift_name') }}:</label>
-                            <input type="text" name="name" id="name"
-                                class="form-control form-control-solid" value="Loading..." required
-                                placeholder="Loading..." />
+                            <input type="text" name="name" id="name" class="form-control form-control-solid"
+                                value="Loading..." required placeholder="Loading..." />
                         </div>
 
                         <div class="form-group row">
                             <div class="col-md-6 pr-1">
                                 <label for="hour1edit">{{ __('messages.start_time') }}</label>
-                                <input type="time" class="form-control" onchange="calculateHoursEdit()"
-                                    name="start" id="hour1edit">
+                                <input type="time" class="form-control" onchange="calculateHoursEdit()" name="start"
+                                    id="hour1edit">
 
 
                             </div>
                             <div class="col-md-6 pl-1">
                                 <label for="hour2edit">{{ __('messages.end_time') }}</label>
-                                <input type="time" class="form-control" onchange="calculateHoursEdit()"
-                                    name="end" id="hour2edit">
+                                <input type="time" class="form-control" onchange="calculateHoursEdit()" name="end"
+                                    id="hour2edit">
 
                             </div>
 
@@ -447,16 +444,16 @@
 
     $("#users_main_menu").addClass("menu-item-active");
 
-    $(document).on('click', '.edit-shift', function() {
+    $(document).on('click', '.edit-shift', function () {
         let shift = $(this).attr('shift_id');
         // $("input[type=checkbox]").removeAttr('checked')
         $.ajax({
             url: "{{ url('/get/shift') }}" + "/" + shift,
             method: "GET",
-            beforeSend: function() {
+            beforeSend: function () {
                 $("#shiftEditModal").modal('show');
             },
-            success: function(data) {
+            success: function (data) {
                 $("#shift_id").val(data.id)
                 $("#name").val(data.name)
                 $("#email").val(data.email)
@@ -469,13 +466,13 @@
         });
 
     });
-    $(document).on('click', '.delete-shift', function() {
+    $(document).on('click', '.delete-shift', function () {
         let shift = $(this).attr('shift_id');
         $("#deleteUrl").attr('href', "{{ url('/delete/shift') }}" + "/" + shift);
         $("#shiftDeleteModal").modal('show');
     });
 
-    $(document).ready(function() {
+    $(document).ready(function () {
         var table = $('#shifts_datatable').DataTable({
             paging: true,
             // pageLength : parseInt(vv),
@@ -490,7 +487,7 @@
             columns: [{
                 "data": "id",
                 "title": "#",
-                render: function(data, type, row, meta) {
+                render: function (data, type, row, meta) {
                     return meta.row + meta.settings._iDisplayStart + 1;
                 }
             }, {
@@ -499,7 +496,7 @@
             }, {
                 data: 'company',
                 title: '{{ __('messages.companies') }}',
-                render: function(data, type, row) {
+                render: function (data, type, row) {
                     if (data == null) {
                         return "<span class='text-danger'>Not Assigned</span>"
                     } else {
@@ -520,7 +517,7 @@
                 data: "id",
                 title: '{{ __('messages.action') }}',
                 width: 150,
-                render: function(data, type, row) {
+                render: function (data, type, row) {
                     let html = ''
                     html += '<div class="row">'
                     html += '<a href="javascript:;" shift_id=' + data +
@@ -593,7 +590,18 @@
                 }
 
             ],
+            footerCallback: function (row, data, start, end, display) {
+                var api = this.api();
 
+                var total = api
+                    .column(3, { page: 'current' })
+                    .data()
+                    .reduce(function (a, b) {
+                        return parseFloat(a) + parseFloat(b);
+                    }, 0);
+                $('#hour_value').html('<b>Total: ' + total.toFixed(2) + '</b>');
+                // $(api.column(3).footer()).html('Total: ' + total.toFixed(2));
+            }
         });
     });
 

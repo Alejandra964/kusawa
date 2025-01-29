@@ -53,7 +53,6 @@ class ReportsController extends Controller
     {
         // dd($request->all());
         // date_default_timezone_set('UTC');
-
         $forklift = Forklift::
             // where('device_id', '!=', null)
             // ->where('device_id', '!=', 'Not assigned')
