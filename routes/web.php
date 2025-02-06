@@ -176,11 +176,11 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::get('operational/security', [AdminRealTimeDashboardController::class, 'operationalSecurity']);
   Route::get('documents/forklifts', [AdminRealTimeDashboardController::class, 'documentForklift']);
   Route::get('documents/operator', [AdminRealTimeDashboardController::class, 'documentOperator']);
+  Route::get('documents/warehouse', [AdminRealTimeDashboardController::class, 'documentWarehouse']);
   Route::get('performance/equipments', [AdminRealTimeDashboardController::class, 'performanceEquipment']);
   Route::get('performance/operator', [AdminRealTimeDashboardController::class, 'performanceOperator']);
   Route::get('scoring/equipments', [AdminRealTimeDashboardController::class, 'scoringEquipment']);
   Route::get('scoring/operator', [AdminRealTimeDashboardController::class, 'scoringOperator']);
-  Route::get('geolift/Care', [AdminRealTimeDashboardController::class, 'geoliftCae']);
 
   Route::post('get/maintenance/count', [AdminReportsController::class, 'maintenanceCount']);
   Route::get('immobilize/forklift/{id}/{type}', [AdminReportsController::class, 'immobilize']);
@@ -428,7 +428,6 @@ Route::group(['middleware' => ['userauth']], function () {
   Route::get('performance/operator', [UserRealTimeDashboardController::class, 'performanceOperator']);
   Route::get('scoring/equipments', [UserRealTimeDashboardController::class, 'scoringEquipment']);
   Route::get('scoring/operator', [UserRealTimeDashboardController::class, 'scoringOperator']);
-  Route::get('geolift/Care', [UserRealTimeDashboardController::class, 'geoliftCae']);
 
   Route::post('get/maintenance/count', [UserReportsController::class, 'maintenanceCount']);
   Route::get('immobilize/forklift/{id}/{type}', [UserReportsController::class, 'immobilize']);

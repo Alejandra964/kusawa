@@ -599,6 +599,12 @@ class DashboardController extends Controller
         return view('admin.real_time.dashboard.documents.operator', compact('operator', 'operator'));
     }
 
+    public function documentWarehouse(Request $request)
+    {
+        $warehouse = User::where('type', "Forklift Operator")->with('company', 'warehouse')->paginate($request->input('perPage', 10));
+        return view('admin.real_time.dashboard.documents.operator', compact('operator', 'operator'));
+    }
+
     public function performanceEquipment(Request $request)
     {
         $current_date = date('Y-m-d');
@@ -878,12 +884,7 @@ class DashboardController extends Controller
                 array_push($response, $object);
             }
         }
-        // dd($response);
-
-        $from = explode("T", $from)[0];
-        $to = explode("T", $to)[0];
-        // dd($response);
-        return view('admin.real_time.dashboard.scoring.equipment', compact('response', 'forklift', 'from', 'to'));
+        return view('admin.real_time.dashboard.scoring.equipment', compact('response', 'forklift'));
     }
 
     public function scoringOperator(Request $request)

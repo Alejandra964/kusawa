@@ -1,5 +1,5 @@
-@include('admin.includes.sidebar')
-@include('admin.includes.header')
+@include('user.include.sidebar')
+@include('user.include.header')
 
 <head>
     <base href="">
@@ -841,4 +841,4 @@
         });
     </script>
 
-    @include('admin.includes.footer')
+    @include('user.include.footer')

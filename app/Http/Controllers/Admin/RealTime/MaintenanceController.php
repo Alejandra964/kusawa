@@ -22,7 +22,7 @@ class MaintenanceController extends Controller
     public function maintenancePerformed(Request $request)
     {
         if ($request->ajax()) {
-            $data = Maintenance::where('status', 0)->with('forklift', 'forklift.device')->orderBy('created_at', 'DESC')->get();
+            $data = Maintenance::where('status', 0)->with('forklift.company', 'forklift.device')->orderBy('created_at', 'DESC')->get();
             $response = $this->TcDeviceService->positions();
             foreach ($data as &$value) {
                 foreach ($response as $val) {
@@ -41,7 +41,7 @@ class MaintenanceController extends Controller
         $forklifts = Forklift::where('id', '>', 0)->with('parameter')->get();
         $pending = Maintenance::where('status', 0)->count();
         $performed = Maintenance::where('completed_at', '!=', null)->count();
-        return view('admin.real_time.maintenance', compact('forklifts', 'performed', 'pending'));
+        return view('admin.real_time.dashboard.geoliftcare', compact('forklifts', 'performed', 'pending'));
     }
 
     public function historicalMaintenancePerformed(Request $request)

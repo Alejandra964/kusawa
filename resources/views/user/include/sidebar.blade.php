@@ -477,7 +477,7 @@
                                                         </div>
                                                     </li>
                                                     <li class="menu-item" id="GeoliftCare_menu">
-                                                        <a href="{{ url('geolift/Care') }}" class=" menu-link">
+                                                        <a href="{{ url('/real/time/maintenance/performed') }}" class=" menu-link">
                                                             <span
                                                                 class="menu-text">&nbsp;{{ __('messages.GeoliftCare') }}</span>
                                                         </a>
@@ -540,13 +540,13 @@
                                             </div>
                                         </li>
 
-                                        <li class="menu-item menu-item-submenu" id="maintenance_performed_menu"
+                                        <!-- <li class="menu-item menu-item-submenu" id="maintenance_performed_menu"
                                             aria-haspopup="true" data-menu-toggle="hover">
                                             <a href="{{ url('real/time/maintenance/performed') }}" class="menu-link">
                                                 <span
                                                     class="menu-text">&nbsp;{{ __('messages.maintenance_performed') }}</span>
                                             </a>
-                                        </li>
+                                        </li> -->
                                     </ul>
                                 </div>
                             </li>

@@ -603,4 +603,6 @@ return [
     "exit_geofence" => "Exit Geofence",
     "nr_of_ignition" => "Nr of Ignition",
     "equipment_id" => "Equipment ID",
+    "hourmeter" => "Hour meter",
+    "maintenance_company" => "Maintenance Company"
 ];

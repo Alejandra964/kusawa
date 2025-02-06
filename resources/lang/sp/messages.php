@@ -608,4 +608,6 @@ return [
     "exit_geofence" => "Salida de Geocerca",
     "nr_of_ignition" => "Nr de Encendida de Motor",
     "equipment_id" => "ID Equipo",
+    "hourmeter" => "Horómetro",
+    "maintenance_company" => "Empresa Mantenimiento",
 ];

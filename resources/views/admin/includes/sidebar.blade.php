@@ -406,7 +406,7 @@
                                                                     </a>
                                                                 </li>
                                                                 <li class="menu-item">
-                                                                    <a href="javascript:void(0);" class="menu-link">
+                                                                    <a href="{{ url('admin/documents/warehouse') }}" class="menu-link">
                                                                         <span
                                                                             class="menu-text">&nbsp;{{__('messages.warehouse')}}</span>
                                                                     </a>
@@ -507,7 +507,7 @@
                                                         </div>
                                                     </li>
                                                     <li class="menu-item" id="GeoliftCare_menu">
-                                                        <a href="{{ url('admin/geolift/Care') }}" class="menu-link">
+                                                        <a href="{{ url('admin/real/time/maintenance/performed') }}" class="menu-link">
                                                             <span
                                                                 class="menu-text">{{ __('messages.GeoliftCare') }}</span>
                                                         </a>
@@ -575,14 +575,14 @@
                                             </div>
                                         </li>
 
-                                        <li class="menu-item menu-item-submenu" id="maintenance_performed_menu"
+                                        <!-- <li class="menu-item menu-item-submenu" id="maintenance_performed_menu"
                                             aria-haspopup="true" data-menu-toggle="hover">
                                             <a href="{{ url('admin/real/time/maintenance/performed') }}"
                                                 class="menu-link">
                                                 <span
                                                     class="menu-text">&nbsp;{{ __('messages.maintenance_performed') }}</span>
                                             </a>
-                                        </li>
+                                        </li> -->
                                     </ul>
                                 </div>
                             </li>

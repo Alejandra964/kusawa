@@ -25,7 +25,7 @@ class MaintenanceController extends Controller
     {
         if ($request->ajax()) {
             $forklifts = Forklift::where('company_id', Auth::user()->company_id)->pluck('id');
-            $data = Maintenance::whereIn('forklift_id', $forklifts)->where('status', 0)->with('forklift')->orderBy('created_at', 'DESC')->get();
+            $data = Maintenance::whereIn('forklift_id', $forklifts)->where('status', 0)->with('forklift.company')->orderBy('created_at', 'DESC')->get();
             $response = $this->TcDeviceService->positions();
             foreach ($data as &$value) {
                 foreach ($response as $val) {
@@ -44,7 +44,7 @@ class MaintenanceController extends Controller
         $pending = Maintenance::whereIn('forklift_id', $forklift_ids)->where('status', 0)->count();
         $performed = Maintenance::whereIn('forklift_id', $forklift_ids)->where('completed_at', '!=', null)->count();
         $forklifts = Forklift::where('company_id', Auth::user()->company_id)->with('parameter')->get();
-        return view('user.real_time.maintenance', compact('forklifts', 'pending', 'performed'));
+        return view('user.real_time.dashboard.geoliftcare', compact('forklifts', 'pending', 'performed'));
     }
 
     public function historicalMaintenancePerformed(Request $request)
