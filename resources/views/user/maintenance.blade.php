@@ -40,6 +40,8 @@
                                     {{ __('messages.user_managment') }}</a>
                                 <a class="dropdown-item" href="{{ url('operators') }}">
                                     {{ __('messages.operator') }}</a>
+                                <a class="dropdown-item" href="{{ url('maintenance/technician') }}">
+                                    {{ __('messages.maintenance_technician') }}</a>
                                 {{-- <a class="dropdown-item"
                                     href="{{ url('operational/productivity') }}">{{__('messages.productivity')}}</a>
                                 <a class="dropdown-item " href="{{ url('operational/security') }}">{{

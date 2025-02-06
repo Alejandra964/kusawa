@@ -22,9 +22,12 @@ use App\Http\Controllers\Admin\WeightController as AdminWeightController;
 // new controllers RealTime Admin
 use App\Http\Controllers\Admin\RealTime\DashboardController as AdminRealTimeDashboardController;
 use App\Http\Controllers\Admin\RealTime\MaintenanceController as AdminRealTimeMaintenanceController;
+use App\Http\Controllers\Admin\RealTime\ReportController as AdminRealTimeReportController;
 
 // new controllers RealTime User
+use App\Http\Controllers\User\RealTime\DashboardController as UserRealTimeDashboardController;
 use App\Http\Controllers\User\RealTime\MaintenanceController as UserRealTimeMaintenanceController;
+use App\Http\Controllers\User\RealTime\ReportController as UserRealTimeReportController;
 
 
 use App\Http\Controllers\User\DashboardController as UserDashboardController;
@@ -159,20 +162,31 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
 
   // Real time (dashboard)
   // Route::get('operational/control', [AdminReportsController::class, 'control']);
-  Route::get('operational/control', [AdminRealTimeDashboardController::class, 'control']);
+  // Route::get('operational/maintenance', [AdminReportsController::class, 'maintenance']);
+  // Route::get('operational/productivity', [AdminReportsController::class, 'productivity']);
+  // Route::get('operational/security', [AdminReportsController::class, 'security']);
+  // Route::get('documents/forklifts', [AdminReportsController::class, 'forklift']);
+  // Route::get('documents/operator', [AdminReportsController::class, 'operator']);
+  // Route::get('scoring/forklifts', [AdminReportsController::class, 'forklift_scoring']);
+  // Route::get('scoring/operator', [AdminReportsController::class, 'operator_scoring']);
 
-  Route::get('operational/maintenance', [AdminReportsController::class, 'maintenance']);
+  Route::get('operational/control', [AdminRealTimeDashboardController::class, 'operationControl']);
+  Route::get('operational/maintenance', [AdminRealTimeDashboardController::class, 'operationMaintenance']);
+  Route::get('operational/productivity', [AdminRealTimeDashboardController::class, 'operationalProductivity']);
+  Route::get('operational/security', [AdminRealTimeDashboardController::class, 'operationalSecurity']);
+  Route::get('documents/forklifts', [AdminRealTimeDashboardController::class, 'documentForklift']);
+  Route::get('documents/operator', [AdminRealTimeDashboardController::class, 'documentOperator']);
+  Route::get('performance/equipments', [AdminRealTimeDashboardController::class, 'performanceEquipment']);
+  Route::get('performance/operator', [AdminRealTimeDashboardController::class, 'performanceOperator']);
+  Route::get('scoring/equipments', [AdminRealTimeDashboardController::class, 'scoringEquipment']);
+  Route::get('scoring/operator', [AdminRealTimeDashboardController::class, 'scoringOperator']);
+  Route::get('geolift/Care', [AdminRealTimeDashboardController::class, 'geoliftCae']);
+
   Route::post('get/maintenance/count', [AdminReportsController::class, 'maintenanceCount']);
   Route::get('immobilize/forklift/{id}/{type}', [AdminReportsController::class, 'immobilize']);
-  Route::get('operational/productivity', [AdminReportsController::class, 'productivity']);
   Route::post('operational/productivity/utilization', [AdminReportsController::class, 'productivityUtilization']);
-  Route::get('operational/security', [AdminReportsController::class, 'security']);
   Route::post('/get/operator/checklists', [AdminReportsController::class, 'getChecklists']);
-  Route::get('documents/forklifts', [AdminReportsController::class, 'forklift']);
-  Route::get('documents/operator', [AdminReportsController::class, 'operator']);
   Route::get('scoring/scoring', [AdminReportsController::class, 'scoring_scoring']);
-  Route::get('scoring/operator', [AdminReportsController::class, 'operator_scoring']);
-  Route::get('scoring/forklifts', [AdminReportsController::class, 'forklift_scoring']);
 
   Route::get('get/path', [AdminReportsController::class, 'getDevicePath']);
   Route::get('get/device/path/ignition', [AdminReportsController::class, 'getDevicePathIgnition']);
@@ -220,44 +234,78 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
 
 
   //Stats
-  Route::get('/stats/checklists', [AdminStatsController::class, 'checklists']);
-  Route::get('/stats/checklists/count/{from}/{to}', [AdminStatsController::class, 'countChecklists']);
-  Route::get('/stats/checklists/distribution/{from}/{to}', [AdminStatsController::class, 'distribution']);
-  Route::get('/stats/checklists/remark/{from}/{to}', [AdminStatsController::class, 'remark']);
+  // Route::get('/stats/checklists', [AdminStatsController::class, 'checklists']);
+  // Route::get('/stats/checklists/count/{from}/{to}', [AdminStatsController::class, 'countChecklists']);
+  // Route::get('/stats/control', [AdminStatsController::class, 'control']);
+  // Route::get('/stats/checklists/distribution/{from}/{to}', [AdminStatsController::class, 'distribution']);
+  // Route::get('/stats/checklists/remark/{from}/{to}', [AdminStatsController::class, 'remark']);
+  // Route::get('/stats/control/status', [AdminStatsController::class, 'status']);
+  // Route::get('/stats/control/ignition', [AdminStatsController::class, 'ignition']);
+  // Route::get('/stats/working/hours/{from}/{to}', [AdminStatsController::class, 'working_hours']);
+  // Route::get('/stats/operator/idling/{from}/{to}', [AdminStatsController::class, 'idleEvents']);
+  // Route::get('/stats/events/locations/{from}/{to}', [AdminStatsController::class, 'eventsLocations']);
+  // Route::get('/stats/maintenance', [AdminStatsController::class, 'maintenance']);
+  // Route::get('/stats/maintenance/count/{from}/{to}', [AdminStatsController::class, 'maintenanceCount']);
+  // Route::get('/stats/maintenance/next/preventive', [AdminStatsController::class, 'nextPreventiveHours']);
+  // Route::get('/stats/maintenance/next/general', [AdminStatsController::class, 'nextGeneralHours']);
+  // Route::get('/stats/maintenance/odometer', [AdminStatsController::class, 'odometerMaintenance']);
+  // Route::get('/stats/maintenance/alarms/{from}/{to}', [AdminStatsController::class, 'alarms']);
+  // Route::get('/stats/maintenance/accumulated/hours', [AdminStatsController::class, 'accumulatedHours']);
+  // Route::get('/stats/productivity', [AdminStatsController::class, 'productivity']);
+  // Route::get('/stats/productivity/utilization/{from}/{to}', [AdminStatsController::class, 'utilization']);
+  // Route::get('/stats/productivity/inactivity/{from}/{to}', [AdminStatsController::class, 'inactivity']);
+  // Route::get('/stats/productivity/gross/utilization/{from}/{to}', [AdminStatsController::class, 'grossUtilization']);
+  // Route::get('/stats/productivity/idle/events/{from}/{to}', [AdminStatsController::class, 'idlingEvents']);
+  // Route::get('/stats/security', [AdminStatsController::class, 'security']);
+  // Route::get('/stats/security/operator', [AdminStatsController::class, 'operator']);
+  // Route::get('/stats/security/geofence/{from}/{to}', [AdminStatsController::class, 'geofence']);
+  // Route::get('/stats/security/impacts/{from}/{to}', [AdminStatsController::class, 'impacts']);
+  // Route::get('/stats/scoring', [AdminStatsController::class, 'scoring']);
+  // Route::get('/stats/scoring/forklift', [AdminStatsController::class, 'forklift_scoring']);
+  // Route::get('/stats/scoring/operator/{from}/{to}', [AdminStatsController::class, 'operator_scoring']);
+  // Route::get('/stats/documents', [AdminStatsController::class, 'documents']);
+  // Route::get('/stats/documents/forklift', [AdminStatsController::class, 'forklift_documents']);
+  // Route::get('/stats/documents/operator', [AdminStatsController::class, 'operator_documents']);
 
-  Route::get('/stats/control', [AdminStatsController::class, 'control']);
-  Route::get('/stats/events/locations/{from}/{to}', [AdminStatsController::class, 'eventsLocations']);
-  Route::get('/stats/operator/idling/{from}/{to}', [AdminStatsController::class, 'idleEvents']);
-  Route::get('/stats/working/hours/{from}/{to}', [AdminStatsController::class, 'working_hours']);
-  Route::get('/stats/control/status', [AdminStatsController::class, 'status']);
-  Route::get('/stats/control/ignition', [AdminStatsController::class, 'ignition']);
+  Route::get('/stats/checklists', [AdminRealTimeReportController::class, 'checklists']);
+  Route::get('/stats/checklists/count/{from}/{to}', [AdminRealTimeReportController::class, 'countChecklists']);
+  Route::get('/stats/checklists/distribution/{from}/{to}', [AdminRealTimeReportController::class, 'distribution']);
+  Route::get('/stats/checklists/remark/{from}/{to}', [AdminRealTimeReportController::class, 'remark']);
 
-  Route::get('/stats/maintenance', [AdminStatsController::class, 'maintenance']);
-  Route::get('/stats/maintenance/count/{from}/{to}', [AdminStatsController::class, 'maintenanceCount']);
-  Route::get('/stats/maintenance/next/preventive', [AdminStatsController::class, 'nextPreventiveHours']);
-  Route::get('/stats/maintenance/next/general', [AdminStatsController::class, 'nextGeneralHours']);
-  Route::get('/stats/maintenance/odometer', [AdminStatsController::class, 'odometerMaintenance']);
-  Route::get('/stats/maintenance/alarms/{from}/{to}', [AdminStatsController::class, 'alarms']);
-  Route::get('/stats/maintenance/accumulated/hours', [AdminStatsController::class, 'accumulatedHours']);
+  Route::get('/stats/control', [AdminRealTimeReportController::class, 'control']);
+  Route::get('/stats/control/status', [AdminRealTimeReportController::class, 'status']);
+  Route::get('/stats/control/ignition', [AdminRealTimeReportController::class, 'ignition']);
+  Route::get('/stats/working/hours/{from}/{to}', [AdminRealTimeReportController::class, 'working_hours']);
+  Route::get('/stats/operator/idling/{from}/{to}', [AdminRealTimeReportController::class, 'idleEvents']);
+  Route::get('/stats/events/locations/{from}/{to}', [AdminRealTimeReportController::class, 'eventsLocations']);
 
-  Route::get('/stats/security', [AdminStatsController::class, 'security']);
-  Route::get('/stats/security/operator', [AdminStatsController::class, 'operator']);
-  Route::get('/stats/security/geofence/{from}/{to}', [AdminStatsController::class, 'geofence']);
-  Route::get('/stats/security/impacts/{from}/{to}', [AdminStatsController::class, 'impacts']);
+  Route::get('/stats/maintenance', [AdminRealTimeReportController::class, 'maintenance']);
+  Route::get('/stats/maintenance/count/{from}/{to}', [AdminRealTimeReportController::class, 'maintenanceCount']);
+  Route::get('/stats/maintenance/next/preventive', [AdminRealTimeReportController::class, 'nextPreventiveHours']);
+  Route::get('/stats/maintenance/next/general', [AdminRealTimeReportController::class, 'nextGeneralHours']);
+  Route::get('/stats/maintenance/odometer', [AdminRealTimeReportController::class, 'odometerMaintenance']);
+  Route::get('/stats/maintenance/alarms/{from}/{to}', [AdminRealTimeReportController::class, 'alarms']);
+  Route::get('/stats/maintenance/accumulated/hours', [AdminRealTimeReportController::class, 'accumulatedHours']);
 
-  Route::get('/stats/productivity', [AdminStatsController::class, 'productivity']);
-  Route::get('/stats/productivity/utilization/{from}/{to}', [AdminStatsController::class, 'utilization']);
-  Route::get('/stats/productivity/inactivity/{from}/{to}', [AdminStatsController::class, 'inactivity']);
-  Route::get('/stats/productivity/gross/utilization/{from}/{to}', [AdminStatsController::class, 'grossUtilization']);
-  Route::get('/stats/productivity/idle/events/{from}/{to}', [AdminStatsController::class, 'idlingEvents']);
+  Route::get('/stats/productivity', [AdminRealTimeReportController::class, 'productivity']);
+  Route::get('/stats/productivity/utilization/{from}/{to}', [AdminRealTimeReportController::class, 'utilization']);
+  Route::get('/stats/productivity/inactivity/{from}/{to}', [AdminRealTimeReportController::class, 'inactivity']);
+  Route::get('/stats/productivity/gross/utilization/{from}/{to}', [AdminRealTimeReportController::class, 'grossUtilization']);
+  Route::get('/stats/productivity/idle/events/{from}/{to}', [AdminRealTimeReportController::class, 'idlingEvents']);
 
-  Route::get('/stats/scoring', [AdminStatsController::class, 'scoring']);
-  Route::get('/stats/scoring/forklift', [AdminStatsController::class, 'forklift_scoring']);
-  Route::get('/stats/scoring/operator/{from}/{to}', [AdminStatsController::class, 'operator_scoring']);
+  Route::get('/stats/security', [AdminRealTimeReportController::class, 'security']);
+  Route::get('/stats/security/operator', [AdminRealTimeReportController::class, 'operator']);
+  Route::get('/stats/security/geofence/{from}/{to}', [AdminRealTimeReportController::class, 'geofence']);
+  Route::get('/stats/security/impacts/{from}/{to}', [AdminRealTimeReportController::class, 'impacts']);
 
-  Route::get('/stats/documents', [AdminStatsController::class, 'documents']);
-  Route::get('/stats/documents/forklift', [AdminStatsController::class, 'forklift_documents']);
-  Route::get('/stats/documents/operator', [AdminStatsController::class, 'operator_documents']);
+
+  Route::get('/stats/scoring', [AdminRealTimeReportController::class, 'scoring']);
+  Route::get('/stats/scoring/forklift', [AdminRealTimeReportController::class, 'forklift_scoring']);
+  Route::get('/stats/scoring/operator/{from}/{to}', [AdminRealTimeReportController::class, 'operator_scoring']);
+
+  Route::get('/stats/documents', [AdminRealTimeReportController::class, 'documents']);
+  Route::get('/stats/documents/forklift', [AdminRealTimeReportController::class, 'forklift_documents']);
+  Route::get('/stats/documents/operator', [AdminRealTimeReportController::class, 'operator_documents']);
 
 
   //Weights
@@ -361,19 +409,32 @@ Route::group(['middleware' => ['userauth']], function () {
 
   //Reports
 
-  Route::get('operational/control', [UserReportsController::class, 'control']);
-  Route::get('operational/maintenance', [UserReportsController::class, 'maintenance']);
+  // Route::get('operational/control', [UserReportsController::class, 'control']);
+  // Route::get('operational/maintenance', [UserReportsController::class, 'maintenance']);
+  // Route::get('operational/productivity', [UserReportsController::class, 'productivity']);
+  // Route::get('operational/security', [UserReportsController::class, 'security']);
+  // Route::get('documents/forklifts', [UserReportsController::class, 'forklift']);
+  // Route::get('documents/operator', [UserReportsController::class, 'operator']);
+  // Route::get('scoring/forklifts', [UserReportsController::class, 'forklift_scoring']);
+  // Route::get('scoring/operator', [UserReportsController::class, 'operator_scoring']);
+
+  Route::get('operational/control', [UserRealTimeDashboardController::class, 'operationalControl']);
+  Route::get('operational/maintenance', [UserRealTimeDashboardController::class, 'operationalMaintenance']);
+  Route::get('operational/productivity', [UserRealTimeDashboardController::class, 'operationalProductivity']);
+  Route::get('operational/security', [UserRealTimeDashboardController::class, 'operationalSecurity']);
+  Route::get('documents/forklifts', [UserRealTimeDashboardController::class, 'documentForklift']);
+  Route::get('documents/operator', [UserRealTimeDashboardController::class, 'documentOperator']);
+  Route::get('performance/equipments', [UserRealTimeDashboardController::class, 'performanceEquipment']);
+  Route::get('performance/operator', [UserRealTimeDashboardController::class, 'performanceOperator']);
+  Route::get('scoring/equipments', [UserRealTimeDashboardController::class, 'scoringEquipment']);
+  Route::get('scoring/operator', [UserRealTimeDashboardController::class, 'scoringOperator']);
+  Route::get('geolift/Care', [UserRealTimeDashboardController::class, 'geoliftCae']);
+
   Route::post('get/maintenance/count', [UserReportsController::class, 'maintenanceCount']);
   Route::get('immobilize/forklift/{id}/{type}', [UserReportsController::class, 'immobilize']);
-  Route::get('operational/productivity', [UserReportsController::class, 'productivity']);
   Route::post('operational/productivity/utilization', [UserReportsController::class, 'productivityUtilization']);
-  Route::get('operational/security', [UserReportsController::class, 'security']);
   Route::post('/get/operator/checklists', [UserReportsController::class, 'getChecklists']);
-  Route::get('documents/forklifts', [UserReportsController::class, 'forklift']);
-  Route::get('documents/operator', [UserReportsController::class, 'operator']);
   Route::get('scoring/scoring', [UserReportsController::class, 'scoring_scoring']);
-  Route::get('scoring/operator', [UserReportsController::class, 'operator_scoring']);
-  Route::get('scoring/forklifts', [UserReportsController::class, 'forklift_scoring']);
 
   Route::get('get/device/path', [UserReportsController::class, 'getDevicePath']);
   Route::get('get/device/path/ignition', [UserReportsController::class, 'getDevicePathIgnition']);
@@ -430,44 +491,77 @@ Route::group(['middleware' => ['userauth']], function () {
   Route::get('/trends/productivity/activity', [UserTrendsController::class, 'activity']);
 
   //Stats
-  Route::get('/stats/checklists', [UserStatsController::class, 'checklists']);
-  Route::get('/stats/checklists/count/{from}/{to}', [UserStatsController::class, 'countChecklists']);
-  Route::get('/stats/checklists/distribution/{from}/{to}', [UserStatsController::class, 'distribution']);
-  Route::get('/stats/checklists/remark/{from}/{to}', [UserStatsController::class, 'remark']);
+  // Route::get('/stats/checklists', [UserStatsController::class, 'checklists']);
+  // Route::get('/stats/checklists/count/{from}/{to}', [UserStatsController::class, 'countChecklists']);
+  // Route::get('/stats/checklists/distribution/{from}/{to}', [UserStatsController::class, 'distribution']);
+  // Route::get('/stats/checklists/remark/{from}/{to}', [UserStatsController::class, 'remark']);
+  // Route::get('/stats/control', [UserStatsController::class, 'control']);
+  // Route::get('/stats/events/locations/{from}/{to}', [UserStatsController::class, 'eventsLocations']);
+  // Route::get('/stats/operator/idling/{from}/{to}', [UserStatsController::class, 'idleEvents']);
+  // Route::get('/stats/working/hours/{from}/{to}', [UserStatsController::class, 'working_hours']);
+  // Route::get('/stats/control/status', [UserStatsController::class, 'status']);
+  // Route::get('/stats/control/ignition', [UserStatsController::class, 'ignition']);
+  // Route::get('/stats/maintenance', [UserStatsController::class, 'maintenance']);
+  // Route::get('/stats/maintenance/count/{from}/{to}', [UserStatsController::class, 'maintenanceCount']);
+  // Route::get('/stats/maintenance/next/preventive', [UserStatsController::class, 'nextPreventiveHours']);
+  // Route::get('/stats/maintenance/next/general', [UserStatsController::class, 'nextGeneralHours']);
+  // Route::get('/stats/maintenance/odometer', [UserStatsController::class, 'odometerMaintenance']);
+  // Route::get('/stats/maintenance/alarms/{from}/{to}', [UserStatsController::class, 'alarms']);
+  // Route::get('/stats/maintenance/accumulated/hours', [UserStatsController::class, 'accumulatedHours']);
+  // Route::get('/stats/productivity', [UserStatsController::class, 'productivity']);
+  // Route::get('/stats/productivity/utilization/{from}/{to}', [UserStatsController::class, 'utilization']);
+  // Route::get('/stats/productivity/inactivity/{from}/{to}', [UserStatsController::class, 'inactivity']);
+  // Route::get('/stats/productivity/gross/utilization/{from}/{to}', [UserStatsController::class, 'grossUtilization']);
+  // Route::get('/stats/productivity/idle/events/{from}/{to}', [UserStatsController::class, 'idlingEvents']);
+  // Route::get('/stats/security', [UserStatsController::class, 'security']);
+  // Route::get('/stats/security/operator', [UserStatsController::class, 'operator']);
+  // Route::get('/stats/security/geofence/{from}/{to}', [UserStatsController::class, 'geofence']);
+  // Route::get('/stats/security/impacts/{from}/{to}', [UserStatsController::class, 'impacts']);
+  // Route::get('/stats/scoring', [UserStatsController::class, 'scoring']);
+  // Route::get('/stats/scoring/forklift', [UserStatsController::class, 'forklift_scoring']);
+  // Route::get('/stats/scoring/operator/{from}/{to}', [UserStatsController::class, 'operator_scoring']);
+  // Route::get('/stats/documents', [UserStatsController::class, 'documents']);
+  // Route::get('/stats/documents/forklift', [UserStatsController::class, 'forklift_documents']);
+  // Route::get('/stats/documents/operator', [UserStatsController::class, 'operator_documents']);
 
-  Route::get('/stats/control', [UserStatsController::class, 'control']);
-  Route::get('/stats/events/locations/{from}/{to}', [UserStatsController::class, 'eventsLocations']);
-  Route::get('/stats/operator/idling/{from}/{to}', [UserStatsController::class, 'idleEvents']);
-  Route::get('/stats/working/hours/{from}/{to}', [UserStatsController::class, 'working_hours']);
-  Route::get('/stats/control/status', [UserStatsController::class, 'status']);
-  Route::get('/stats/control/ignition', [UserStatsController::class, 'ignition']);
+  Route::get('/stats/checklists', [UserRealTimeReportController::class, 'checklists']);
+  Route::get('/stats/checklists/count/{from}/{to}', [UserRealTimeReportController::class, 'countChecklists']);
+  Route::get('/stats/checklists/distribution/{from}/{to}', [UserRealTimeReportController::class, 'distribution']);
+  Route::get('/stats/checklists/remark/{from}/{to}', [UserRealTimeReportController::class, 'remark']);
 
-  Route::get('/stats/maintenance', [UserStatsController::class, 'maintenance']);
-  Route::get('/stats/maintenance/count/{from}/{to}', [UserStatsController::class, 'maintenanceCount']);
-  Route::get('/stats/maintenance/next/preventive', [UserStatsController::class, 'nextPreventiveHours']);
-  Route::get('/stats/maintenance/next/general', [UserStatsController::class, 'nextGeneralHours']);
-  Route::get('/stats/maintenance/odometer', [UserStatsController::class, 'odometerMaintenance']);
-  Route::get('/stats/maintenance/alarms/{from}/{to}', [UserStatsController::class, 'alarms']);
-  Route::get('/stats/maintenance/accumulated/hours', [UserStatsController::class, 'accumulatedHours']);
+  Route::get('/stats/control', [UserRealTimeReportController::class, 'control']);
+  Route::get('/stats/events/locations/{from}/{to}', [UserRealTimeReportController::class, 'eventsLocations']);
+  Route::get('/stats/operator/idling/{from}/{to}', [UserRealTimeReportController::class, 'idleEvents']);
+  Route::get('/stats/working/hours/{from}/{to}', [UserRealTimeReportController::class, 'working_hours']);
+  Route::get('/stats/control/status', [UserRealTimeReportController::class, 'status']);
+  Route::get('/stats/control/ignition', [UserRealTimeReportController::class, 'ignition']);
 
-  Route::get('/stats/security', [UserStatsController::class, 'security']);
-  Route::get('/stats/security/operator', [UserStatsController::class, 'operator']);
-  Route::get('/stats/security/geofence/{from}/{to}', [UserStatsController::class, 'geofence']);
-  Route::get('/stats/security/impacts/{from}/{to}', [UserStatsController::class, 'impacts']);
+  Route::get('/stats/maintenance', [UserRealTimeReportController::class, 'maintenance']);
+  Route::get('/stats/maintenance/count/{from}/{to}', [UserRealTimeReportController::class, 'maintenanceCount']);
+  Route::get('/stats/maintenance/next/preventive', [UserRealTimeReportController::class, 'nextPreventiveHours']);
+  Route::get('/stats/maintenance/next/general', [UserRealTimeReportController::class, 'nextGeneralHours']);
+  Route::get('/stats/maintenance/odometer', [UserRealTimeReportController::class, 'odometerMaintenance']);
+  Route::get('/stats/maintenance/alarms/{from}/{to}', [UserRealTimeReportController::class, 'alarms']);
+  Route::get('/stats/maintenance/accumulated/hours', [UserRealTimeReportController::class, 'accumulatedHours']);
 
-  Route::get('/stats/productivity', [UserStatsController::class, 'productivity']);
-  Route::get('/stats/productivity/utilization/{from}/{to}', [UserStatsController::class, 'utilization']);
-  Route::get('/stats/productivity/inactivity/{from}/{to}', [UserStatsController::class, 'inactivity']);
-  Route::get('/stats/productivity/gross/utilization/{from}/{to}', [UserStatsController::class, 'grossUtilization']);
-  Route::get('/stats/productivity/idle/events/{from}/{to}', [UserStatsController::class, 'idlingEvents']);
+  Route::get('/stats/security', [UserRealTimeReportController::class, 'security']);
+  Route::get('/stats/security/operator', [UserRealTimeReportController::class, 'operator']);
+  Route::get('/stats/security/geofence/{from}/{to}', [UserRealTimeReportController::class, 'geofence']);
+  Route::get('/stats/security/impacts/{from}/{to}', [UserRealTimeReportController::class, 'impacts']);
 
-  Route::get('/stats/scoring', [UserStatsController::class, 'scoring']);
-  Route::get('/stats/scoring/forklift', [UserStatsController::class, 'forklift_scoring']);
-  Route::get('/stats/scoring/operator/{from}/{to}', [UserStatsController::class, 'operator_scoring']);
+  Route::get('/stats/productivity', [UserRealTimeReportController::class, 'productivity']);
+  Route::get('/stats/productivity/utilization/{from}/{to}', [UserRealTimeReportController::class, 'utilization']);
+  Route::get('/stats/productivity/inactivity/{from}/{to}', [UserRealTimeReportController::class, 'inactivity']);
+  Route::get('/stats/productivity/gross/utilization/{from}/{to}', [UserRealTimeReportController::class, 'grossUtilization']);
+  Route::get('/stats/productivity/idle/events/{from}/{to}', [UserRealTimeReportController::class, 'idlingEvents']);
 
-  Route::get('/stats/documents', [UserStatsController::class, 'documents']);
-  Route::get('/stats/documents/forklift', [UserStatsController::class, 'forklift_documents']);
-  Route::get('/stats/documents/operator', [UserStatsController::class, 'operator_documents']);
+  Route::get('/stats/scoring', [UserRealTimeReportController::class, 'scoring']);
+  Route::get('/stats/scoring/forklift', [UserRealTimeReportController::class, 'forklift_scoring']);
+  Route::get('/stats/scoring/operator/{from}/{to}', [UserRealTimeReportController::class, 'operator_scoring']);
+
+  Route::get('/stats/documents', [UserRealTimeReportController::class, 'documents']);
+  Route::get('/stats/documents/forklift', [UserRealTimeReportController::class, 'forklift_documents']);
+  Route::get('/stats/documents/operator', [UserRealTimeReportController::class, 'operator_documents']);
 
 
   //Shifts

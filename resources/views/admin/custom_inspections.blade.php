@@ -66,7 +66,7 @@
                 <div id="kt_header_menu" class="d-flex h-100 align-items-center">
                     <!--begin::Header Nav-->
                     <ul class="nav align-items-center">
-    
+
                         <li class="nav-item dropdown">
                             <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#" role="button"
                                 aria-haspopup="true" aria-expanded="false">
@@ -79,9 +79,12 @@
                                     {{ __('messages.user_managment') }}</a>
                                 <a class="dropdown-item" href="{{ url('admin/operators') }}">
                                     {{ __('messages.operator') }}</a>
-                                {{-- <a class="dropdown-item" href="{{ url('operational/productivity') }}">{{__('messages.productivity')}}</a>
-                                <a class="dropdown-item "
-                                    href="{{ url('operational/security') }}">{{ __('messages.security') }}</a> --}}
+                                <a class="dropdown-item" href="{{ url('admin/maintenance/technician') }}">
+                                    {{ __('messages.maintenance_technician') }}</a>
+                                {{-- <a class="dropdown-item"
+                                    href="{{ url('operational/productivity') }}">{{__('messages.productivity')}}</a>
+                                <a class="dropdown-item " href="{{ url('operational/security') }}">{{
+                                    __('messages.security') }}</a> --}}
                             </div>
                         </li>
                         <li class="nav-item  ">
@@ -103,7 +106,7 @@
                                 {!! __('messages.warehouse') !!}
                             </a>
                             <span class="mx-2 text-muted"></span>
-                            
+
                         </li>
                         <li class="nav-item ">
                             <a class="nav-link  mx-2  rounded-0" href="{{ url('admin/forklifts') }}" role="button"
@@ -112,41 +115,45 @@
                             </a>
                             <span class="mx-2 text-muted"></span>
                         </li>
-                                                
+
                         <li class="nav-item ">
-                            <a class="nav-link" href="{{ url('admin/devices') }}" role="button"
-                                aria-haspopup="true">
+                            <a class="nav-link" href="{{ url('admin/devices') }}" role="button" aria-haspopup="true">
                                 {{ __('messages.devices') }}
                             </a>
                             <span class="mx-2 text-muted"></span>
                         </li>
                         <li class="nav-item ">
-                            <a class="nav-link" href="{{ url('admin/maintenance') }}" role="button" aria-haspopup="true">
+                            <a class="nav-link" href="{{ url('admin/maintenance') }}" role="button"
+                                aria-haspopup="true">
                                 {{ __('messages.maintenance') }}
                             </a>
                             <span class="mx-2 text-muted"></span>
-                            
+
                         </li>
                         <li class="nav-item dropdown">
                             <a class="nav-link h-100 dropdown-toggle bg-primary text-light" data-toggle="dropdown"
                                 href="#" role="button" aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.inspections') }}
                             </a>
-                            <span class="mx-2 text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="16"
-                                    height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0"
+                            <span class="mx-2 text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                    viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0"
                                     stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M5 12h13M12 5l7 7-7 7" />
                                 </svg>{{ __('messages.custom_inspections') }}</span>
                             <div class="dropdown-menu">
                                 <!-- Routine Inspections with Popover -->
-                                <a class="dropdown-item" href="#" id="routinePopover" data-toggle="popover"
-                                    data-html="true"
-                                    data-content="
+                                <!-- <a class="dropdown-item" href="#" id="routinePopover" data-toggle="popover"
+                                    data-html="true" data-content="
                                        <a class='text-center text-dark my-2' href='{{ url('admin/inspections/fuel') }}'>{{ __('messages.type') }} 1</a><br>
                                        <a class='text-center text-dark my-2' href='{{ url('admin/inspections/electric') }}'>{{ __('messages.type') }} 2</a>
                                    ">
                                     {{ __('messages.routine_inspections') }}
+                                </a> -->
+
+                                <a class="dropdown-item" href="{{ url('admin/inspections/groups') }}">
+                                    Inspection Groups
                                 </a>
+
                                 <!-- Custom Inspections -->
                                 <a class="dropdown-item active" href="{{ url('admin/custom/inspections') }}">
                                     {{ __('messages.custom_inspections') }}
@@ -154,12 +161,12 @@
                             </div>
                         </li>
                         <li class="nav-item dropdown">
-                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#"
-                                role="button" aria-haspopup="true" aria-expanded="false">
+                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#" role="button"
+                                aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.scoring') }}
                             </a>
                             <span class="mx-2 text-muted"></span>
-                           
+
 
                             <div class="dropdown-menu">
                                 <a class="dropdown-item  " href="{{ url('admin/weights') }}">
@@ -179,7 +186,7 @@
             </div>
             <!--end::Header Menu Wrapper-->
             <!--begin::Topbar-->
-            
+
             <!--end::Topbar-->
         </div>
         <!--end::Container-->
@@ -253,7 +260,8 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="warehouseAddModalLabel">{{ __('messages.add') }}
-                    {{ __('messages.inspections') }} {{ __('messages.question') }}</h5>
+                    {{ __('messages.inspections') }} {{ __('messages.question') }}
+                </h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <i aria-hidden="true" class="ki ki-close"></i>
                 </button>
@@ -282,8 +290,7 @@
                                 placeholder="{{ __('messages.enter') }} {{ __('messages.question') }}" type="text">
                         </div>
 
-                        <a href="#" id="addmore"
-                            class="add_input border border-primary">{{ __('messages.add') }}
+                        <a href="#" id="addmore" class="add_input border border-primary">{{ __('messages.add') }}
                             {{ __('messages.question') }}</a>
 
                     </div>
@@ -300,7 +307,8 @@
 @include('admin.includes.footer')
 
 <script src="{{ asset('/assets/plugins/custom/datatables/datatables.bundle.js?v=7.0.5') }}"></script>
-{{-- <script src="{{ asset('/assets/js/pages/crud/datatables/basic/paginations.js?v=7.0.5') }}"></script> --}}
+{{--
+<script src="{{ asset('/assets/js/pages/crud/datatables/basic/paginations.js?v=7.0.5') }}"></script> --}}
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.8.0/dist/leaflet.css"
     integrity="sha512-hoalWLoI8r4UszCkZ5kL8vayOGVae1oxXe/2A4AO6J9+580uKHDO3JdHb7NzwwzK5xr/Fs0W40kiNHxM9vyTtQ=="
     crossorigin="" />
@@ -308,9 +316,9 @@
     integrity="sha512-BB3hKbKWOc9Ez/TAwyWxNXeoV9c1v6FIeYiBieIWkpLjauysF18NzgR1MBNBXf8/KABdlkX68nAhlwcDFLGPCQ=="
     crossorigin=""></script>
 
-    
+
 <link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.16/css/bootstrap-multiselect.css">
+    href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.16/css/bootstrap-multiselect.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.16/js/bootstrap-multiselect.min.js">
 </script>
 
@@ -323,7 +331,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.16/css/bo
     $("#inspections_main_menu").addClass("menu-item-open");
     $("#inspections_sub_menu").attr('style', "");
 
-    $(document).ready(function() {
+    $(document).ready(function () {
 
         $('#operator_select_option_id').multiselect({
             buttonWidth: '100%', // Minimum width
@@ -340,22 +348,22 @@ href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.16/css/bo
         });
 
         var questionNo = 1;
-        $("#addmore").click(function() {
+        $("#addmore").click(function () {
             questionNo++;
             $("#req_input").append(
                 '<div class="required_inp"><label><h4>{{ __('messages.add_question') }} {{ __('messages.question') }}</h4></label><input class="form-control form-control" required placeholder=" {{ __('messages.enter') }} {{ __('messages.question') }}" name="question[]" type="text">' +
                 '<input type="button" class="inputRemove btn btn-primary" style="height:40px; width: fit-content;" value="{{ __('messages.remove') }}"/></div>'
-                );
+            );
         });
-        $('body').on('click', '.inputRemove', function() {
+        $('body').on('click', '.inputRemove', function () {
             $(this).parent('div.required_inp').remove()
         });
     });
 
     $("#users_main_menu").addClass("menu-item-active");
 
-    
-    $(document).ready(function() {
+
+    $(document).ready(function () {
         var table = $('#inspections_datatable').DataTable({
             paging: true,
             responsive: false,
@@ -363,7 +371,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.16/css/bo
             serverSide: false,
             columnDefs: [{
                 orderable: false,
-                targets: [0,1,2,3,4]
+                targets: [0, 1, 2, 3, 4]
             }],
             ajax: {
                 url: "{{ url('admin/custom/inspections') }}"
@@ -371,13 +379,13 @@ href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.16/css/bo
             columns: [{
                 "data": "id",
                 "title": "#",
-                render: function(data, type, row, meta) {
+                render: function (data, type, row, meta) {
                     return meta.row + meta.settings._iDisplayStart + 1;
                 }
             }, {
                 data: 'forklift_id',
                 title: '{{ __('messages.forklift_re') }}',
-                render: function(data, type, row) {
+                render: function (data, type, row) {
                     if (row.forklift == null) {
                         return "<span class='text-danger'>Not Assigned</span>"
                     } else {
@@ -387,7 +395,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.16/css/bo
             }, {
                 data: 'operator_id',
                 title: '{{ __('messages.operator') }}',
-                render: function(data, type, row) {
+                render: function (data, type, row) {
                     if (row.operator == null) {
                         return "<span class='text-danger'>Not Assigned</span>"
                     } else {
@@ -398,7 +406,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.16/css/bo
             }, {
                 data: 'created_at',
                 title: '{{ __('messages.time') }}',
-                render: function(data, type, row) {
+                render: function (data, type, row) {
                     const dateString = data;
                     const date = new Date(dateString);
 
@@ -412,10 +420,10 @@ href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.16/css/bo
                     return formattedDate;
                 }
 
-            },{
+            }, {
                 data: 'operator_id',
                 title: '{{ __('messages.status') }}',
-                render: function(data, type, row) {
+                render: function (data, type, row) {
                     if (row.submitted == 0) {
                         return "<span class='text-danger'>Pending</span>"
                     } else {
@@ -425,11 +433,11 @@ href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.16/css/bo
             }, {
                 data: 'bad',
                 title: '{{ __('messages.observations') }}',
-                render: function(data, type, row) {
+                render: function (data, type, row) {
                     let html = '-'
                     if (row.submitted != 0)
                         html =
-                        '<span class="text-success">{{ __('messages.observation') }}</span>'
+                            '<span class="text-success">{{ __('messages.observation') }}</span>'
                     if (data.length > 0) {
                         html =
                             '<span class="text-danger">{{ __('messages.with_observation') }}</span>'
@@ -440,7 +448,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.16/css/bo
                 data: "id",
                 title: "{{ __('messages.operator') }}",
                 width: 150,
-                render: function(data, type, row) {
+                render: function (data, type, row) {
                     let url = "{{ url('admin/custom/inspection/details') }}" + "/" + data;
                     html = '<a href="' + url +
                         '" class="btn btn-sm btn-clean btn-icon" title="View Details"><span class="svg-icon svg-icon-primary svg-icon-2x"><!--begin::Svg Icon | path:C:\wamp64\www\keenthemes\themes\metronic\theme\html\demo1\dist/../src/media/svg/icons\General\Visible.svg--><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1"> <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">        <rect x="0" y="0" width="24" height="24"/>        <path d="M3,12 C3,12 5.45454545,6 12,6 C16.9090909,6 21,12 21,12 C21,12 16.9090909,18 12,18 C5.45454545,18 3,12 3,12 Z" fill="#000000" fill-rule="nonzero" opacity="0.3"/>        <path d="M12,15 C10.3431458,15 9,13.6568542 9,12 C9,10.3431458 10.3431458,9 12,9 C13.6568542,9 15,10.3431458 15,12 C15,13.6568542 13.6568542,15 12,15 Z" fill="#000000" opacity="0.3"/>    </g></svg><!--end::Svg Icon--></span> </a>'
@@ -461,45 +469,45 @@ href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.16/css/bo
             },
             dom: 'Bfrtip',
             buttons: [{
-                    extend: 'pdfHtml5',
-                    text: '{{ __('messages.export') }} ',
-                    title: $('h3').text(),
-                    orientation: 'landscape',
-                    pageSize: 'LEGAL',
-                    exportOptions: {
-                        columns: ':visible:not(:last-child):not(:first-child)'
-                    },
-                    customize: function(doc) {
-                        doc.content[1].table.widths = Array(doc.content[1].table.body[0]
-                            .length + 1).join('*').split('');
-                        doc.defaultStyle.alignment = 'center';
-                        doc.styles.tableHeader.alignment = 'center';
-
-                    },
-
-                }, {
-                    extend: 'print',
-                    text: '{{ __('messages.print_pdf') }}',
-                    title: $('h3').text(),
-                    exportOptions: {
-                        columns: ':visible:not(:last-child):not(:first-child)',
-                    },
-                }, {
-                    extend: 'excel',
-                    text: '{{ __('messages.Excel') }}',
-                    title: $('h3').text(),
-                    exportOptions: {
-                        columns: ':visible:not(:last-child):not(:first-child)'
-                    }
+                extend: 'pdfHtml5',
+                text: '{{ __('messages.export') }} ',
+                title: $('h3').text(),
+                orientation: 'landscape',
+                pageSize: 'LEGAL',
+                exportOptions: {
+                    columns: ':visible:not(:last-child):not(:first-child)'
                 },
-                {
-                    extend: 'copy',
-                    text: '{{ __('messages.Copy') }}',
-                    title: $('h3').text(),
-                    exportOptions: {
-                        columns: ':visible:not(:last-child):not(:first-child)'
-                    }
+                customize: function (doc) {
+                    doc.content[1].table.widths = Array(doc.content[1].table.body[0]
+                        .length + 1).join('*').split('');
+                    doc.defaultStyle.alignment = 'center';
+                    doc.styles.tableHeader.alignment = 'center';
+
+                },
+
+            }, {
+                extend: 'print',
+                text: '{{ __('messages.print_pdf') }}',
+                title: $('h3').text(),
+                exportOptions: {
+                    columns: ':visible:not(:last-child):not(:first-child)',
+                },
+            }, {
+                extend: 'excel',
+                text: '{{ __('messages.Excel') }}',
+                title: $('h3').text(),
+                exportOptions: {
+                    columns: ':visible:not(:last-child):not(:first-child)'
                 }
+            },
+            {
+                extend: 'copy',
+                text: '{{ __('messages.Copy') }}',
+                title: $('h3').text(),
+                exportOptions: {
+                    columns: ':visible:not(:last-child):not(:first-child)'
+                }
+            }
 
             ],
 

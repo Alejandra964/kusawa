@@ -29,8 +29,8 @@
                     <ul class="nav align-items-center">
 
                         <li class="nav-item dropdown">
-                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#"
-                                role="button" aria-haspopup="true" aria-expanded="false">
+                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#" role="button"
+                                aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.users') }}
                             </a>
                             <span class="mx-2 text-muted"></span>
@@ -40,9 +40,12 @@
                                     {{ __('messages.user_managment') }}</a>
                                 <a class="dropdown-item" href="{{ url('operators') }}">
                                     {{ __('messages.operator') }}</a>
-                                {{-- <a class="dropdown-item" href="{{ url('operational/productivity') }}">{{__('messages.productivity')}}</a>
-                                <a class="dropdown-item "
-                                    href="{{ url('operational/security') }}">{{ __('messages.security') }}</a> --}}
+                                <a class="dropdown-item" href="{{ url('maintenance/technician') }}">
+                                    {{ __('messages.maintenance_technician') }}</a>
+                                {{-- <a class="dropdown-item"
+                                    href="{{ url('operational/productivity') }}">{{__('messages.productivity')}}</a>
+                                <a class="dropdown-item " href="{{ url('operational/security') }}">{{
+                                    __('messages.security') }}</a> --}}
                             </div>
                         </li>
                         {{-- text-white mx-2 bg-primary rounded-0 --}}
@@ -78,16 +81,15 @@
                                 href="#" role="button" aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.inspections') }}
                             </a>
-                            <span class="mx-2 text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="16"
-                                    height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0"
+                            <span class="mx-2 text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                    viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0"
                                     stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M5 12h13M12 5l7 7-7 7" />
                                 </svg>{{ __('messages.view') }}</span>
                             <div class="dropdown-menu">
                                 <!-- Routine Inspections with Popover -->
                                 <a class="dropdown-item" href="#" id="routinePopover" data-toggle="popover"
-                                    data-html="true"
-                                    data-content="
+                                    data-html="true" data-content="
                                        <a class='text-center text-dark my-2' href='{{ url('/inspections/fuel') }}'>{{ __('messages.type') }} 1 </a><br>
                                        <a class='text-center text-dark my-2' href='{{ url('/inspections/electric') }}'>{{ __('messages.type') }} 2</a>
                                    ">
@@ -97,7 +99,7 @@
                                 <a class="dropdown-item" href="{{ url('/inspections/groups') }}">
                                     Inspection Groups
                                 </a>
-<a class="dropdown-item" href="{{ url('/custom/inspections') }}">
+                                <a class="dropdown-item" href="{{ url('/custom/inspections') }}">
                                     {{ __('messages.custom_inspections') }}
                                 </a>
                             </div>
@@ -160,7 +162,8 @@
                 <div class="card-header flex-wrap border-0 pt-6 pb-0">
                     <div class="card-title">
                         <h3 class="card-label">{{ __('messages.inspection_details') }}
-                            {{-- <span class="d-block text-muted pt-2 font-size-sm">Warehouse management made easy</span> --}}
+                            {{-- <span class="d-block text-muted pt-2 font-size-sm">Warehouse management made
+                                easy</span> --}}
                         </h3>
                     </div>
                     <div class="card-toolbar">
@@ -178,13 +181,13 @@
 
                         <div class="col-xl-3">
                             <!--begin::Stats Widget 13-->
-                            <a href="#" class="card card-custom  card-stretch gutter-b"
-                                style="background: #6b869b">
+                            <a href="#" class="card card-custom  card-stretch gutter-b" style="background: #6b869b">
                                 <!--begin::Body-->
                                 <div class="card-body">
 
                                     <div class="text-inverse-danger font-weight-bolder font-size-h5 mb-2 mt-5">
-                                        {{ __('messages.operator') }}</div>
+                                        {{ __('messages.operator') }}
+                                    </div>
                                     <div class="font-weight-bold text-inverse-danger font-size-sm">
                                         {{ $detail['operator']->name }}
                                     </div>
@@ -196,13 +199,13 @@
 
                         <div class="col-xl-3">
                             <!--begin::Stats Widget 13-->
-                            <a href="#" class="card card-custom   card-stretch gutter-b"
-                                style="background: #8db1cc">
+                            <a href="#" class="card card-custom   card-stretch gutter-b" style="background: #8db1cc">
                                 <!--begin::Body-->
                                 <div class="card-body">
 
                                     <div class="text-inverse-danger font-weight-bolder font-size-h5 mb-2 mt-5">
-                                        {{ __('messages.forklift_re') }}</div>
+                                        {{ __('messages.forklift_re') }}
+                                    </div>
                                     <div class="font-weight-bold text-inverse-danger font-size-sm">
                                         {{ $detail['forklift']->reg_no }}
                                     </div>
@@ -266,7 +269,8 @@
 <!--end::Content-->
 @include('user.include.footer')
 
-{{-- <script src="{{ asset('/assets/js/pages/crud/datatables/basic/paginations.js?v=7.0.5') }}"></script> --}}
+{{--
+<script src="{{ asset('/assets/js/pages/crud/datatables/basic/paginations.js?v=7.0.5') }}"></script> --}}
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.8.0/dist/leaflet.css"
     integrity="sha512-hoalWLoI8r4UszCkZ5kL8vayOGVae1oxXe/2A4AO6J9+580uKHDO3JdHb7NzwwzK5xr/Fs0W40kiNHxM9vyTtQ=="
     crossorigin="" />
@@ -282,7 +286,7 @@
 
 
 
-    $(document).ready(function() {
+    $(document).ready(function () {
         var table = $('#inspections_datatable').DataTable({
             "autoWidth": false,
 
@@ -295,45 +299,45 @@
             },
             dom: 'Bfrtip',
             buttons: [{
-                    extend: 'pdfHtml5',
-                    text: '{{ __('messages.export') }} ',
-                    title: $('h3').text(),
-                    orientation: 'landscape',
-                    pageSize: 'LEGAL',
-                    exportOptions: {
-                        columns: ':visible:not(:last-child):not(:first-child)'
-                    },
-                    customize: function(doc) {
-                        doc.content[1].table.widths = Array(doc.content[1].table.body[0]
-                            .length + 1).join('*').split('');
-                        doc.defaultStyle.alignment = 'center';
-                        doc.styles.tableHeader.alignment = 'center';
-
-                    },
-
-                }, {
-                    extend: 'print',
-                    text: '{{ __('messages.print_pdf') }}',
-                    title: $('h3').text(),
-                    exportOptions: {
-                        columns: ':visible:not(:last-child):not(:first-child)',
-                    },
-                }, {
-                    extend: 'excel',
-                    text: '{{ __('messages.Excel') }}',
-                    title: $('h3').text(),
-                    exportOptions: {
-                        columns: ':visible:not(:last-child):not(:first-child)'
-                    }
+                extend: 'pdfHtml5',
+                text: '{{ __('messages.export') }} ',
+                title: $('h3').text(),
+                orientation: 'landscape',
+                pageSize: 'LEGAL',
+                exportOptions: {
+                    columns: ':visible:not(:last-child):not(:first-child)'
                 },
-                {
-                    extend: 'copy',
-                    text: '{{ __('messages.Copy') }}',
-                    title: $('h3').text(),
-                    exportOptions: {
-                        columns: ':visible:not(:last-child):not(:first-child)'
-                    }
+                customize: function (doc) {
+                    doc.content[1].table.widths = Array(doc.content[1].table.body[0]
+                        .length + 1).join('*').split('');
+                    doc.defaultStyle.alignment = 'center';
+                    doc.styles.tableHeader.alignment = 'center';
+
+                },
+
+            }, {
+                extend: 'print',
+                text: '{{ __('messages.print_pdf') }}',
+                title: $('h3').text(),
+                exportOptions: {
+                    columns: ':visible:not(:last-child):not(:first-child)',
+                },
+            }, {
+                extend: 'excel',
+                text: '{{ __('messages.Excel') }}',
+                title: $('h3').text(),
+                exportOptions: {
+                    columns: ':visible:not(:last-child):not(:first-child)'
                 }
+            },
+            {
+                extend: 'copy',
+                text: '{{ __('messages.Copy') }}',
+                title: $('h3').text(),
+                exportOptions: {
+                    columns: ':visible:not(:last-child):not(:first-child)'
+                }
+            }
 
             ],
         });

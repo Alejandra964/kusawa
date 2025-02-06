@@ -3,12 +3,14 @@
 namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
+use App\Models\Company;
 use App\Models\ForkliftInspection;
 use App\Models\CustomInspectionQuestions;
 use App\Models\Forklift;
 use App\Models\InspectionGroup;
 use App\Models\InspectionQuestion;
 use App\Models\InspectionSubGroup;
+use App\Models\Warehouse;
 use Illuminate\Http\Request;
 use Yajra\DataTables\DataTables;
 use Illuminate\Support\Facades\Auth;
@@ -49,28 +51,55 @@ class InspectionController extends Controller
     public function fuel(Request $request)
     {
         if ($request->ajax()) {
-            $forklift_ids = Forklift::where('company_id', Auth::user()->company_id)->pluck('id');
-            // dd($forklift_ids);
-            $users = ForkliftInspection::whereIn('forklift_id', $forklift_ids)->where('custom', 1)->where('forklift_type', 'fuel')->where('rotuine', 1)->with('forklift', 'operator', 'bad','group','subgroup')->orderBy('created_at', 'desc')->get();
-            return DataTables::of($users)->make(true);
+            $forklift_ids = Forklift::where('company_id', Auth::user()->company_id)
+                ->when($request->company_id && $request->company_id != 0, function ($query) use ($request) {
+                    return $query->where('company_id', $request->company_id);
+                })
+                ->pluck('id');
+
+            $inspections = ForkliftInspection::whereIn('forklift_id', $forklift_ids)
+                ->where([
+                    ['custom', 1],
+                    ['forklift_type', 'fuel'],
+                    ['rotuine', 1]
+                ])
+                ->with(['forklift.warehouse', 'operator', 'bad', 'group', 'subgroup'])
+                ->orderByDesc('created_at')
+                ->get();
+
+            return DataTables::of($inspections)->make(true);
         }
-        $groups = InspectionGroup::where('company_id', Auth::user()->company_id)->with('subGroups')->get();
-        $questions = InspectionQuestion::where('company_id', Auth::user()->company_id)->where('type', 'fuel')->get();
-        // dd($questions);
-        return view('user.fuel_inspections', compact('questions', 'groups'));
+
+        // Fetch necessary data for the view
+        $groups = InspectionGroup::where('company_id', Auth::user()->company_id)
+            ->with('subGroups')
+            ->get();
+
+        $questions = InspectionQuestion::where('company_id', Auth::user()->company_id)
+            ->where('type', 'fuel')
+            ->get();
+
+        $warehouses = Warehouse::where('company_id', Auth::user()->company_id)->get();
+
+        return view('user.real_time.dashboard.geoliftcheck.fuel_inspections', compact('questions', 'groups', 'warehouses'));
     }
     public function electric(Request $request)
     {
         if ($request->ajax()) {
-            $forklift_ids = Forklift::where('company_id', Auth::user()->company_id)->pluck('id');
-            // dd($forklift_ids);
-            $users = ForkliftInspection::whereIn('forklift_id', $forklift_ids)->where('custom', 1)->where('forklift_type', 'electric')->where('rotuine', 1)->with('forklift', 'operator', 'bad','group','subgroup')->orderBy('created_at', 'desc')->get();
+            $forklift_ids = Forklift::where('company_id', Auth::user()->company_id)
+                ->when($request->company_id && $request->company_id != 0, function ($query) use ($request) {
+                    return $query->where('company_id', $request->company_id);
+                })
+                ->pluck('id');
+
+            $users = ForkliftInspection::whereIn('forklift_id', $forklift_ids)->where('custom', 1)->where('forklift_type', 'electric')->where('rotuine', 1)->with('forklift.warehouse', 'operator', 'bad', 'group', 'subgroup')->orderBy('created_at', 'desc')->get();
             return DataTables::of($users)->make(true);
         }
         $groups = InspectionGroup::where('company_id', Auth::user()->company_id)->with('subGroups')->get();
         $questions = InspectionQuestion::where('company_id', Auth::user()->company_id)->where('type', 'electric')->get();
-        // dd($questions);
-        return view('user.electric_inspections', compact('questions', 'groups'));
+        $warehouses = Warehouse::where('company_id', Auth::user()->company_id)->get();
+
+        return view('user.real_time.dashboard.geoliftcheck.electric_inspections', compact('questions', 'groups', 'warehouses'));
     }
 
     public function details($id)
@@ -78,7 +107,7 @@ class InspectionController extends Controller
         $detail = ForkliftInspection::where('id', $id)->with('forklift', 'operator')->first();
         $questions = CustomInspectionQuestions::where('inspection_id', $id)->get();
         // dd($questions);
-        return view('user/inspection_detail', compact('detail', 'questions'));
+        return view('user.real_time.dashboard.geoliftcheck.inspection_detail', compact('detail', 'questions'));
     }
 
     public function customInspections(Request $request)

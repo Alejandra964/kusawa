@@ -40,6 +40,8 @@
                                     {{ __('messages.user_managment') }}</a>
                                 <a class="dropdown-item" href="{{ url('admin/operators') }}">
                                     {{ __('messages.operator') }}</a>
+                                <a class="dropdown-item" href="{{ url('admin/maintenance/technician') }}">
+                                    {{ __('messages.maintenance_technician') }}</a>
                                 {{-- <a class="dropdown-item"
                                     href="{{ url('admin/operational/productivity') }}">{{__('messages.productivity')}}</a>
                                 <a class="dropdown-item " href="{{ url('admin/operational/security') }}">{{
@@ -95,13 +97,13 @@
 
                             <div class="dropdown-menu">
                                 <!-- Routine Inspections with Popover -->
-                                <a class="dropdown-item" href="#" id="routinePopover" data-toggle="popover"
+                                <!-- <a class="dropdown-item" href="#" id="routinePopover" data-toggle="popover"
                                     data-html="true" data-content="
                                        <a class='text-center text-dark my-2' href='{{ url('admin/inspections/fuel') }}'>{{ __('messages.type') }} 1</a><br>
                                        <a class='text-center text-dark my-2' href='{{ url('admin/inspections/electric') }}'>{{ __('messages.type') }} 2</a>
                                    ">
                                     {{ __('messages.routine_inspections') }}
-                                </a>
+                                </a> -->
                                 <!-- Custom Inspections -->
                                 <a class="dropdown-item" href="{{ url('admin/inspections/groups') }}">
                                     Inspection Groups

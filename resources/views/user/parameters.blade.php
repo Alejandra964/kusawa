@@ -38,8 +38,8 @@
                     <ul class="nav align-items-center">
 
                         <li class="nav-item dropdown">
-                            <a class="nav-link h-100 dropdown-toggle  " data-toggle="dropdown" href="#"
-                                role="button" aria-haspopup="true" aria-expanded="false">
+                            <a class="nav-link h-100 dropdown-toggle  " data-toggle="dropdown" href="#" role="button"
+                                aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.users') }}
                             </a>
                             <span class="mx-2 text-muted"></span>
@@ -49,9 +49,12 @@
                                     {{ __('messages.user_managment') }}</a>
                                 <a class="dropdown-item " href="{{ url('/operators') }}">
                                     {{ __('messages.operator') }}</a>
-                                {{-- <a class="dropdown-item" href="{{ url('/operational/productivity') }}">{{__('messages.productivity')}}</a>
-                                <a class="dropdown-item "
-                                    href="{{ url('/operational/security') }}">{{ __('messages.security') }}</a> --}}
+                                <a class="dropdown-item" href="{{ url('maintenance/technician') }}">
+                                    {{ __('messages.maintenance_technician') }}</a>
+                                {{-- <a class="dropdown-item"
+                                    href="{{ url('/operational/productivity') }}">{{__('messages.productivity')}}</a>
+                                <a class="dropdown-item " href="{{ url('/operational/security') }}">{{
+                                    __('messages.security') }}</a> --}}
                             </div>
                         </li>
                         <li class="nav-item">
@@ -83,16 +86,15 @@
 
                         </li>
                         <li class="nav-item dropdown">
-                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#"
-                                role="button" aria-haspopup="true" aria-expanded="false">
+                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#" role="button"
+                                aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.inspections') }}
                             </a>
                             <span class="mx-2 text-muted"></span>
                             <div class="dropdown-menu">
                                 <!-- Routine Inspections with Popover -->
                                 <a class="dropdown-item" href="#" id="routinePopover" data-toggle="popover"
-                                    data-html="true"
-                                    data-content="
+                                    data-html="true" data-content="
                                        <a class='text-center text-dark my-2' href='{{ url('/inspections/fuel') }}'>{{ __('messages.type') }} 1 </a><br>
                                        <a class='text-center text-dark my-2' href='{{ url('/inspections/electric') }}'>{{ __('messages.type') }} 2</a>
                                    ">
@@ -102,7 +104,7 @@
                                 <a class="dropdown-item" href="{{ url('/inspections/groups') }}">
                                     Inspection Groups
                                 </a>
-<a class="dropdown-item" href="{{ url('/custom/inspections') }}">
+                                <a class="dropdown-item" href="{{ url('/custom/inspections') }}">
                                     {{ __('messages.custom_inspections') }}
                                 </a>
                             </div>
@@ -113,8 +115,8 @@
                                 aria-expanded="false">
                                 {{ __('messages.scoring') }}
                             </a>
-                            <span class="mx-2 text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="16"
-                                    height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0"
+                            <span class="mx-2 text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                    viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0"
                                     stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M5 12h13M12 5l7 7-7 7" />
                                 </svg>{{ __('messages.parameters') }}</span>
@@ -170,13 +172,13 @@
                 <div class="card-header flex-wrap border-0 pt-6 pb-0">
                     <div class="card-title">
                         <h3 class="card-label">{{ __('messages.parameters') }}</h3>
-                        {{-- <span class="d-block text-muted pt-2 font-size-sm">User management made easy</span></h3> --}}
+                        {{-- <span class="d-block text-muted pt-2 font-size-sm">User management made easy</span></h3>
+                        --}}
                     </div>
                     <div class="card-toolbar">
                         <!--begin::Button-->
 
-                        <button data-toggle="modal" data-target="#editModal"
-                            class="btn btn-primary font-weight-bolder">
+                        <button data-toggle="modal" data-target="#editModal" class="btn btn-primary font-weight-bolder">
                             <span class="svg-icon svg-icon-md">
                                 <!--begin::Svg Icon | path:assets/media/svg/icons/Design/Flatten.svg-->
                                 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
@@ -218,8 +220,7 @@
 </div>
 
 <!-- Modal-->
-<div class="modal fade" id="editModal" tabindex="-1" role="dialog" aria-labelledby="editModalLabel"
-    aria-hidden="true">
+<div class="modal fade" id="editModal" tabindex="-1" role="dialog" aria-labelledby="editModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
@@ -229,8 +230,8 @@
                 </button>
             </div>
             <div class="modal-body">
-                <form class="form" action="{{ url('/update/parameter') }}" method="POST"
-                    enctype="multipart/form-data" id="shiftForm">
+                <form class="form" action="{{ url('/update/parameter') }}" method="POST" enctype="multipart/form-data"
+                    id="shiftForm">
                     @csrf
                     <div class="card-body row">
 
@@ -273,12 +274,12 @@
     $("#users_main_menu").addClass("menu-item-active");
 
 
-    document.addEventListener('DOMContentLoaded', function() {
+    document.addEventListener('DOMContentLoaded', function () {
         const form = document.getElementById('shiftForm'); // Select the form
         const paramModelOperator = document.getElementById('parameter_model_operator');
         const paramSafeOperator = document.getElementById('parameter_safe_operator');
 
-        form.addEventListener('submit', function(e) {
+        form.addEventListener('submit', function (e) {
             // Get the values from the inputs
             const modelValue = parseFloat(paramModelOperator.value);
             const safeValue = parseFloat(paramSafeOperator.value);
@@ -298,7 +299,7 @@
         parameter_risky_operator: "{{ __('messages.parameter_risky_operator') }}",
     }
 
-    $(document).ready(function() {
+    $(document).ready(function () {
         var table = $('#shifts_datatable').DataTable({
             paging: true,
             // pageLength : parseInt(vv),
@@ -313,19 +314,19 @@
             columns: [{
                 "data": "id",
                 "title": "#",
-                render: function(data, type, row, meta) {
+                render: function (data, type, row, meta) {
                     return meta.row + meta.settings._iDisplayStart + 1;
                 }
             }, {
                 data: 'name',
                 title: '{{ __('messages.name') }}',
-                render: function(data) {
+                render: function (data) {
                     return types[data]
                 }
             }, {
                 data: 'value',
                 title: '{{ __('messages.parameter') }}',
-                render: function(data, type, row, meta) {
+                render: function (data, type, row, meta) {
                     // Assuming 'row' contains all the necessary values
                     if (row.name == "parameter_model_operator") {
                         // Save the value of parameter_model_operator for later use
@@ -342,7 +343,7 @@
                     }
                 }
 
-            }, ],
+            },],
 
             "autoWidth": true,
 

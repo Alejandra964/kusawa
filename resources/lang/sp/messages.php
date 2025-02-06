@@ -602,5 +602,10 @@ return [
     "maintenance_technician" => "Técnico de Mantenimiento",
     "total_technicians" => "Total Técnicos",
     "add_technicians" => "Agregar Técnico",
-    "technician" => "Técnico"
+    "technician" => "Técnico",
+    "harsh_cornering" => "Giro Brusco",
+    "last_time_checklist" => "Última vez que se realizó la inspección",
+    "exit_geofence" => "Salida de Geocerca",
+    "nr_of_ignition" => "Nr de Encendida de Motor",
+    "equipment_id" => "ID Equipo",
 ];

@@ -37,8 +37,8 @@
                     <ul class="nav align-items-center">
 
                         <li class="nav-item dropdown">
-                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#"
-                                role="button" aria-haspopup="true" aria-expanded="false">
+                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#" role="button"
+                                aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.users') }}
                             </a>
 
@@ -47,9 +47,12 @@
                                     {{ __('messages.user_managment') }}</a>
                                 <a class="dropdown-item" href="{{ url('operators') }}">
                                     {{ __('messages.operator') }}</a>
-                                {{-- <a class="dropdown-item" href="{{ url('operational/productivity') }}">{{__('messages.productivity')}}</a>
-                                <a class="dropdown-item "
-                                    href="{{ url('operational/security') }}">{{ __('messages.security') }}</a> --}}
+                                <a class="dropdown-item" href="{{ url('maintenance/technician') }}">
+                                    {{ __('messages.maintenance_technician') }}</a>
+                                {{-- <a class="dropdown-item"
+                                    href="{{ url('operational/productivity') }}">{{__('messages.productivity')}}</a>
+                                <a class="dropdown-item " href="{{ url('operational/security') }}">{{
+                                    __('messages.security') }}</a> --}}
                             </div>
                         </li>
                         {{-- text-white mx-2 bg-primary rounded-0 --}}
@@ -78,15 +81,14 @@
                             </a>
                         </li>
                         <li class="nav-item dropdown">
-                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#"
-                                role="button" aria-haspopup="true" aria-expanded="false">
+                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#" role="button"
+                                aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.inspections') }}
                             </a>
                             <div class="dropdown-menu">
                                 <!-- Routine Inspections with Popover -->
                                 <a class="dropdown-item" href="#" id="routinePopover" data-toggle="popover"
-                                    data-html="true"
-                                    data-content="
+                                    data-html="true" data-content="
                                        <a class='text-center text-dark my-2' href='{{ url('/inspections/fuel') }}'>{{ __('messages.type') }} 1 </a><br>
                                        <a class='text-center text-dark my-2' href='{{ url('/inspections/electric') }}'>{{ __('messages.type') }} 2</a>
                                    ">
@@ -96,7 +98,7 @@
                                 <a class="dropdown-item" href="{{ url('/inspections/groups') }}">
                                     Inspection Groups
                                 </a>
-<a class="dropdown-item" href="{{ url('/custom/inspections') }}">
+                                <a class="dropdown-item" href="{{ url('/custom/inspections') }}">
                                     {{ __('messages.custom_inspections') }}
                                 </a>
                             </div>
@@ -198,8 +200,8 @@
 
 <!-- Modal-->
 
-<div class="modal fade" id="forkliftEditModal" tabindex="-1" role="dialog"
-    aria-labelledby="forkliftEditModalLabel" aria-hidden="true">
+<div class="modal fade" id="forkliftEditModal" tabindex="-1" role="dialog" aria-labelledby="forkliftEditModalLabel"
+    aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
@@ -218,18 +220,17 @@
                     <div class="card-body">
                         <div class="form-group">
                             <label>{{ __('messages.make') }}</label>
-                            <input type="text" name="make" id="make"
-                                class="form-control form-control-solid" required />
+                            <input type="text" name="make" id="make" class="form-control form-control-solid" required />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.model') }}</label>
-                            <input type="model" name="model" id="model"
-                                class="form-control form-control-solid" required />
+                            <input type="model" name="model" id="model" class="form-control form-control-solid"
+                                required />
                         </div>
                         <div class="form-group">
                             <label>Serie:</label>
-                            <input type="Text" name="serie" id="serie"
-                                class="form-control form-control-solid" required />
+                            <input type="Text" name="serie" id="serie" class="form-control form-control-solid"
+                                required />
                         </div>
 
                         <div class="form-group">
@@ -244,29 +245,27 @@
 
                         <div class="form-group">
                             <label>{{ __('messages.registration_date') }}</label>
-                            <input type="date" name="reg_date" id="reg_date"
-                                class="form-control form-control-solid" required />
+                            <input type="date" name="reg_date" id="reg_date" class="form-control form-control-solid"
+                                required />
                         </div>
 
                         <div class="form-group">
                             <label>{{ __('messages.registration') }}#</label>
-                            <input type="Text" name="reg_no" id="reg_no"
-                                class="form-control form-control-solid" required />
+                            <input type="Text" name="reg_no" id="reg_no" class="form-control form-control-solid"
+                                required />
                         </div>
                         <div class="form-group">
                             <label>B-SISA:</label>
-                            <input type="Text" name="b_sisa" id="b_sisa"
-                                class="form-control form-control-solid" required />
+                            <input type="Text" name="b_sisa" id="b_sisa" class="form-control form-control-solid"
+                                required />
                         </div>
                         <div class="form-group">
                             <label>DUI (Declaración Única de Importación):</label>
-                            <input type="Text" name="dui" id="dui"
-                                class="form-control form-control-solid" required />
+                            <input type="Text" name="dui" id="dui" class="form-control form-control-solid" required />
                         </div>
                         <div class="form-group">
                             <label>FRM (Formulario de Registro de Maquinaria):</label>
-                            <input type="Text" name="frm" id="frm"
-                                class="form-control form-control-solid" required />
+                            <input type="Text" name="frm" id="frm" class="form-control form-control-solid" required />
                         </div>
 
                         <div class="form-group">
@@ -282,7 +281,7 @@
                                 multiple>
                                 <option value="" disabled>{{ __('messages.not_assigned') }}</option>
                                 {{-- @foreach ($drivers as $key => $value)
-                                    <option value="{{ $value->id }}">{{ $value->name }}</option>
+                                <option value="{{ $value->id }}">{{ $value->name }}</option>
                                 @endforeach --}}
                             </select>
                         </div>
@@ -297,12 +296,13 @@
                         </div>
 
                         <div class="form-group row">
-                            <label class="col-xl-3 col-lg-3 col-form-label">{!! __('messages.gas_certificate') !!}</label>
+                            <label
+                                class="col-xl-3 col-lg-3 col-form-label">{!! __('messages.gas_certificate') !!}</label>
                             {{-- <input class="form-control" type="file" name="gas_certificate"> --}}
                             <label class="custom-file-upload"
                                 style="border: 1px solid #ccc; padding: 6px 12px; cursor: pointer;    margin-left: 50px;">
-                                <input class="form-control" type="file" name="gas_certificate"
-                                    style="display: none;" onchange="updateFileName(this, 'gas-certificate');">
+                                <input class="form-control" type="file" name="gas_certificate" style="display: none;"
+                                    onchange="updateFileName(this, 'gas-certificate');">
                                 <span id="file-name-gas-certificate"
                                     style="display: inline-block;">{{ __('messages.no_file_chosen') }}</span>
                                 <span style="display: none;">{{ __('messages.choose_file') }}</span>
@@ -322,7 +322,8 @@
                                 class="form-control form-control-solid" />
                         </div>
                         <div class="form-group row">
-                            <label class="col-xl-3 col-lg-3 col-form-label">{!! __('messages.ability_certificate') !!}</label>
+                            <label
+                                class="col-xl-3 col-lg-3 col-form-label">{!! __('messages.ability_certificate') !!}</label>
                             {{-- <input class="form-control" type="file" name="ability_certificate"> --}}
                             <label class="custom-file-upload"
                                 style="border: 1px solid #ccc; padding: 6px 12px; cursor: pointer;">
@@ -358,8 +359,8 @@
 </div>
 
 
-<div class="modal fade" id="forkliftStatusModal" tabindex="-1" role="dialog"
-    aria-labelledby="forkliftStatusModalLabel" aria-hidden="true">
+<div class="modal fade" id="forkliftStatusModal" tabindex="-1" role="dialog" aria-labelledby="forkliftStatusModalLabel"
+    aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
@@ -385,8 +386,7 @@
                 </div>
                 <div class="modal-footer">
                     <input type="hidden" id="forkliftId" name="forklift_id" />
-                    <input type="submit" class="btn btn-primary font-weight-bold"
-                        value="{{ __('messages.submit') }}" />
+                    <input type="submit" class="btn btn-primary font-weight-bold" value="{{ __('messages.submit') }}" />
                     <button type="button" class="btn btn-light-primary font-weight-bold"
                         data-dismiss="modal">{{ __('messages.cancel') }}</button>
                 </div>
@@ -401,7 +401,8 @@
 @include('user.include.footer')
 
 <script src="{{ asset('/assets/plugins/custom/datatables/datatables.bundle.js?v=7.0.5') }}"></script>
-{{-- <script src="{{ asset('/assets/js/pages/crud/datatables/basic/paginations.js?v=7.0.5') }}"></script> --}}
+{{--
+<script src="{{ asset('/assets/js/pages/crud/datatables/basic/paginations.js?v=7.0.5') }}"></script> --}}
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.8.0/dist/leaflet.css"
     integrity="sha512-hoalWLoI8r4UszCkZ5kL8vayOGVae1oxXe/2A4AO6J9+580uKHDO3JdHb7NzwwzK5xr/Fs0W40kiNHxM9vyTtQ=="
@@ -473,9 +474,9 @@
     }).addTo(leaflet);
     var Stadia_AlidadeSmoothDark = L.tileLayer(
         'https://tiles.stadiamaps.com/tiles/alidade_smooth_dark/{z}/{x}/{y}{r}.png?api_key=d289f31a-a71d-4025-9b8d-c4716090f011', {
-            // 'Stadia-Auth':'d289f31a-a71d-4025-9b8d-c4716090f011',
-            attribution: '© <a href="https://stadiamaps.com/">Stadia Maps</a>, © <a href="https://openmaptiles.org/">OpenMapTiles</a> © <a href="http://openstreetmap.org">OpenStreetMap</a> contributors'
-        });
+        // 'Stadia-Auth':'d289f31a-a71d-4025-9b8d-c4716090f011',
+        attribution: '© <a href="https://stadiamaps.com/">Stadia Maps</a>, © <a href="https://openmaptiles.org/">OpenMapTiles</a> © <a href="http://openstreetmap.org">OpenStreetMap</a> contributors'
+    });
     var osm = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"),
         mqi = L.tileLayer("https://{s}.mqcdn.com/tiles/1.0.0/sat/{z}/{x}/{y}.png", {
             subdomains: ['otile1', 'otile2', 'otile3', 'otile4']
@@ -509,7 +510,7 @@
     };
     L.control.layers(baseMaps).addTo(leaflet);
 
-    setInterval(function() {
+    setInterval(function () {
         allPositions();
     }, 5000);
     var markers = [];
@@ -522,7 +523,7 @@
             url: "{{ url('/forklifts/positions') }}",
             method: "GET",
             data: "json",
-            success: function(data) {
+            success: function (data) {
                 var leafletDriverIcon = L.divIcon({
                     html: `<span class="svg-icon svg-icon-danger svg-icon-3x"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><rect x="0" y="24" width="24" height="0"/><path d="M5,10.5 C5,6 8,3 12.5,3 C17,3 20,6.75 20,10.5 C20,12.8325623 17.8236613,16.03566 13.470984,20.1092932 C12.9154018,20.6292577 12.0585054,20.6508331 11.4774555,20.1594925 C7.15915182,16.5078313 5,13.2880005 5,10.5 Z M12.5,12 C13.8807119,12 15,10.8807119 15,9.5 C15,8.11928813 13.8807119,7 12.5,7 C11.1192881,7 10,8.11928813 10,9.5 C10,10.8807119 11.1192881,12 12.5,12 Z" fill="#F64E60" fill-rule="nonzero"/></g></svg></span>`,
                     // icon: caricon,
@@ -588,13 +589,13 @@
     }
 
     // Class definition
-    var KTProfile = function() {
+    var KTProfile = function () {
         // Elements
         var avatar;
         var offcanvas;
         var logo;
         // Private functions
-        var _initAside = function() {
+        var _initAside = function () {
             // Mobile offcanvas for mobile mode
             offcanvas = new KTOffcanvas('kt_profile_aside', {
                 overlay: true,
@@ -604,32 +605,32 @@
             });
         }
 
-        var _initForm = function() {
+        var _initForm = function () {
             avatar = new KTImageInput('kt_profile_avatar');
             logo = new KTImageInput('kt_profile_avatar1');
         }
 
         return {
             // public functions
-            init: function() {
+            init: function () {
                 _initAside();
                 _initForm();
             }
         };
     }();
-    jQuery(document).ready(function() {
+    jQuery(document).ready(function () {
         KTProfile.init();
     });
     $("#users_main_menu").addClass("menu-item-active");
-    $(document).on('click', '.edit-forklift', function() {
+    $(document).on('click', '.edit-forklift', function () {
         let user = $(this).attr('forklift_id');
         $.ajax({
             url: "{{ url('get/forklift') }}" + "/" + user,
             method: "GET",
-            beforeSend: function() {
+            beforeSend: function () {
                 $("#forkliftEditModal").modal('show');
             },
-            success: function(data) {
+            success: function (data) {
 
                 $("#hidden_forklift_id").val(data['forklift'].id);
                 var options = '';
@@ -749,7 +750,7 @@
             }
         });
     });
-    $(document).on('click', '.edit-status', function() {
+    $(document).on('click', '.edit-status', function () {
         let id = $(this).attr('forklift_id')
         let status = $(this).attr('status')
         $("#forkliftId").val(id)
@@ -757,7 +758,7 @@
         $("#forkliftStatusModal").modal('show');
     });
 
-    $(document).on('change', '.switch', function() {
+    $(document).on('change', '.switch', function () {
         var id = $(this).attr('forklift_id');
         $(this).is(':checked')
 
@@ -777,16 +778,16 @@
                 _token: '{{ csrf_token() }}'
             },
             url: "{{ url('/forklift-status') }}" + "/" + id,
-            success: function(response) {
+            success: function (response) {
                 toastr.success(response)
             },
-            error: function(err) {
+            error: function (err) {
                 console.log(err);
             }
         });
     });
 
-    $(document).ready(function() {
+    $(document).ready(function () {
 
         $('#operator_id').multiselect({
             buttonWidth: '100%', // Minimum width
@@ -817,205 +818,205 @@
             },
 
             columns: [{
-                    "data": "id",
-                    "title": "#",
-                    render: function(data, type, row, meta) {
-                        return meta.row + meta.settings._iDisplayStart + 1;
-                    }
-                }, {
-                    data: 'reg_no',
-                    title: '{!! __('messages.forklift_id') !!}'
+                "data": "id",
+                "title": "#",
+                render: function (data, type, row, meta) {
+                    return meta.row + meta.settings._iDisplayStart + 1;
+                }
+            }, {
+                data: 'reg_no',
+                title: '{!! __('messages.forklift_id') !!}'
 
-                }, {
-                    data: 'make',
-                    title: '{{ __('messages.make') }}',
-                    render: function(data, type, row) {
-                        return data.replace(/ /g, '\u00A0');
-                    }
+            }, {
+                data: 'make',
+                title: '{{ __('messages.make') }}',
+                render: function (data, type, row) {
+                    return data.replace(/ /g, '\u00A0');
+                }
 
-                }, {
-                    data: 'model',
-                    title: '{{ __('messages.model') }}',
-                    render: function(data, type, row) {
-                        return data.replace(/ /g, '\u00A0');
-                    }
-                }, {
-                    data: 'electric',
-                    title: '{{ __('messages.type') }}',
-                    render: function(data, type, row) {
-                        if (data == 0) {
-                            return "Type 1"
-                        } else {
-                            return "Type 2"
-                        }
-                    }
-                }, {
-                    data: 'serie',
-                    title: 'SERIE'
-                }, {
-                    data: 'warehouse_id',
-                    title: '{!! __('messages.warehouse') !!}',
-                    render: function(data, type, row) {
-                        if (row.warehouse == null) {
-                            return "<span class=''>Not&nbsp;Assigned</span>"
-                        } else {
-                            return row.warehouse.name.replace(/ /g, '\u00A0');
-                        }
-                    }
-                },
-                {
-                    data: 'status',
-                    title: '{{ __('messages.availability') }}',
-                    render: function(data, type, row) {
-                        if (data == "Available") {
-                            return "{{ __('messages.available') }}"
-                        }
-                        if (data == "Maintenance") {
-                            return "{{ __('messages.status_maintenance') }}"
-                        }
-                        if (data == "Overdue") {
-                            return "{{ __('messages.overdue') }}"
-                        }
-                        if (data == "Deposit") {
-                            return "{{ __('messages.deposit') }}"
-                        }
-                        if (data == "Transit") {
-                            return "{{ __('messages.transit') }}"
-                        }
-                        return "-"
-                    }
-                },
-                {
-                    data: 'operator_names',
-                    title: '{{ __('messages.operator') }}',
-                    render: function(data, type, row) {
-                        let html = ''
-                        if (data != null) {
-                            for (let i = 0; i < data.length; i++) {
-                                html += data[i]
-
-                                if (i < data.length - 1) {
-                                    html += ", "
-                                }
-                            }
-                            return html
-                        }
-                        return 'Not Assigned'
-                    }
-                },
-                {
-                    data: 'b_sisa',
-                    title: 'BSISA',
-                },
-                {
-                    data: 'dui',
-                    title: 'DUI',
-                },
-                {
-                    data: 'frm',
-                    title: 'FRM',
-                },
-                {
-                    data: 'gas_certificate',
-                    title: '{!! __('messages.gas_certificate') !!}',
-                    render: function(data, type, row) {
-                        if (data != null) {
-                            let url = "{{ asset('assets/media/forklift-document-images') }}" +
-                                "/" +
-                                data
-                            let html = "<a class='btn btn-primary' href='" + url +
-                                "' download target='_blank'>{{ __('messages.download') }}</a>"
-                            if (row.gas_certificate_renew != null) {
-                                let date = row.gas_certificate_renew.split(' ')[0];
-                                html += "<br><br>{{ __('messages.issue') }}: " + date.split(
-                                    '-')[2] + "/" + date.split('-')[1] + "/" + date.split(
-                                    '-')[0];
-                            }
-                            if (row.gas_certificate_expiry != null) {
-                                let date = row.gas_certificate_expiry.split(' ')[0];
-                                html += "<br><br>{{ __('messages.expiry') }}: " + date.split(
-                                    '-')[2] + "/" + date.split('-')[1] + "/" + date.split(
-                                    '-')[0];
-                            }
-                            return html
-                        }
-                        return "Not Found"
-                    }
-
-                },
-                {
-
-                    data: 'ability_certificate',
-                    title: '{!! __('messages.ability_certificate') !!}',
-                    render: function(data, type, row) {
-                        if (data != null) {
-                            let url = "{{ asset('assets/media/forklift-document-images') }}" +
-                                "/" +
-                                data
-                            let html = "<a class='btn btn-primary' href='" + url +
-                                "' download target='_blank'>{{ __('messages.download') }}</a>"
-                            if (row.ability_certificate_renew != null) {
-                                let date = row.ability_certificate_renew.split(' ')[0]
-                                html += "<br><br>{{ __('messages.issue') }}: " + date.split(
-                                    '-')[2] + "/" + date.split('-')[1] + "/" + date.split(
-                                    '-')[0];;
-                            }
-                            if (row.ability_certificate_expiry != null) {
-                                let date = row.ability_certificate_expiry.split(' ')[0]
-                                html += "<br><br>{{ __('messages.expiry') }}: " + date.split(
-                                    '-')[2] + "/" + date.split('-')[1] + "/" + date.split(
-                                    '-')[0];;
-                            }
-                            return html
-                        }
-                        return "Not Found"
-                    }
-
-                },
-                {
-                    data: 'reg_date',
-                    title: '{!! __('messages.reg_date') !!}',
-                    render: function(data, type, row) {
-                        let date = data.split(' ')[0]
-                        let html = date.split('-')[2] + "/" + date.split('-')[1] + "/" + date
-                            .split('-')[0];
-                        return html
-                    }
-
-                },
-                {
-                    data: "id",
-                    title: '{{ __('messages.action') }}',
-                    width: 150,
-                    render: function(data, type, row) {
-                        let permission_icon =
-                            "{{ asset('/assets/media/svg/icons/Communication/Shield-user.svg') }}"
-                        let html = ''
-                        html += '<div class="row">'
-                        html += '<a href="javascript:;" forklift_id=' + data +
-                            ' class="edit-forklift btn btn-sm btn-clean btn-icon mr-2" title="{{ __('messages.edit_details') }}">	                            <span class="svg-icon svg-icon-md">	                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">	                                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">	                                        <rect x="0" y="0" width="24" height="24"></rect>	                                        <path d="M8,17.9148182 L8,5.96685884 C8,5.56391781 8.16211443,5.17792052 8.44982609,4.89581508 L10.965708,2.42895648 C11.5426798,1.86322723 12.4640974,1.85620921 13.0496196,2.41308426 L15.5337377,4.77566479 C15.8314604,5.0588212 16,5.45170806 16,5.86258077 L16,17.9148182 C16,18.7432453 15.3284271,19.4148182 14.5,19.4148182 L9.5,19.4148182 C8.67157288,19.4148182 8,18.7432453 8,17.9148182 Z" fill="#000000" fill-rule="nonzero" transform="translate(12.000000, 10.707409) rotate(-135.000000) translate(-12.000000, -10.707409) "></path>	                                        <rect fill="#000000" opacity="0.3" x="5" y="20" width="15" height="2" rx="1"></rect>	                                    </g>	                                </svg>	                            </span></a>'
-
-                        if (row.disabled == 1) {
-                            html +=
-                                ' &nbsp;<a class="switch switch-sm switch-danger " title="blocked" forklift_id="' +
-                                data +
-                                '" href="javascript:;" > <label> <input class="forklift-status" type="checkbox" checked="checked" name="status" /> <span></span> </label> </a> '
-                        } else {
-                            html += ' &nbsp;<a  forklift_id="' + data +
-                                '" title="un-blocked" class="switch switch-sm" href="javascript:;" > <label> <input class="forklift-status" type="checkbox"   name="status" /> <span></span> </label> </a>'
-                            html += '&nbsp;<a href="javascript:;" forklift_id=' + data +
-                                '  status=' + row.status +
-                                ' class="edit-status btn btn-sm btn-clean btn-icon" title="{{ __('messages.update_status') }}">	 <span class="svg-icon svg-icon-primary svg-icon-2x"><!--begin::Svg Icon | path:C:\wamp64\www\keenthemes\themes\metronic\theme\html\demo1\dist/../src/media/svg/icons\Shopping\Settings.svg--><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">        <rect opacity="0.200000003" x="0" y="0" width="24" height="24"/>        <path d="M4.5,7 L9.5,7 C10.3284271,7 11,7.67157288 11,8.5 C11,9.32842712 10.3284271,10 9.5,10 L4.5,10 C3.67157288,10 3,9.32842712 3,8.5 C3,7.67157288 3.67157288,7 4.5,7 Z M13.5,15 L18.5,15 C19.3284271,15 20,15.6715729 20,16.5 C20,17.3284271 19.3284271,18 18.5,18 L13.5,18 C12.6715729,18 12,17.3284271 12,16.5 C12,15.6715729 12.6715729,15 13.5,15 Z" fill="#000000" opacity="0.3"/>        <path d="M17,11 C15.3431458,11 14,9.65685425 14,8 C14,6.34314575 15.3431458,5 17,5 C18.6568542,5 20,6.34314575 20,8 C20,9.65685425 18.6568542,11 17,11 Z M6,19 C4.34314575,19 3,17.6568542 3,16 C3,14.3431458 4.34314575,13 6,13 C7.65685425,13 9,14.3431458 9,16 C9,17.6568542 7.65685425,19 6,19 Z" fill="#000000"/>    </g></svg><!--end::Svg Icon--></span>	                        </a>'
-
-                            let url = "{{ url('/forklift/maintenances') }}" + "/" + data
-                            html += '&nbsp;<a href="' + url +
-                                '" class="all-maintenance btn btn-sm btn-clean btn-icon" title="{{ __('messages.update_status') }}"> <span class="svg-icon svg-icon-primary svg-icon-2x"><!--begin::Svg Icon | path:C:\wamp64\www\keenthemes\themes\metronic\theme\html\demo1\dist/../src/media/svg/icons\General\Settings-2.svg--><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1"> <g stroke="#ffffff" stroke-width="1" fill="none" fill-rule="evenodd"> <rect x="0" y="0" width="24" height="24" /> <path d="M5,8.6862915 L5,5 L8.6862915,5 L11.5857864,2.10050506 L14.4852814,5 L19,5 L19,9.51471863 L21.4852814,12 L19,14.4852814 L19,19 L14.4852814,19 L11.5857864,21.8994949 L8.6862915,19 L5,19 L5,15.3137085 L1.6862915,12 L5,8.6862915 Z M12,15 C13.6568542,15 15,13.6568542 15,12 C15,10.3431458 13.6568542,9 12,9 C10.3431458,9 9,10.3431458 9,12 C9,13.6568542 10.3431458,15 12,15 Z" fill="#000000" /></g> </svg><!--end::Svg Icon--></span></a>'
-
-                        }
-                        html += '</div>'
-                        return html;
+            }, {
+                data: 'model',
+                title: '{{ __('messages.model') }}',
+                render: function (data, type, row) {
+                    return data.replace(/ /g, '\u00A0');
+                }
+            }, {
+                data: 'electric',
+                title: '{{ __('messages.type') }}',
+                render: function (data, type, row) {
+                    if (data == 0) {
+                        return "Type 1"
+                    } else {
+                        return "Type 2"
                     }
                 }
+            }, {
+                data: 'serie',
+                title: 'SERIE'
+            }, {
+                data: 'warehouse_id',
+                title: '{!! __('messages.warehouse') !!}',
+                render: function (data, type, row) {
+                    if (row.warehouse == null) {
+                        return "<span class=''>Not&nbsp;Assigned</span>"
+                    } else {
+                        return row.warehouse.name.replace(/ /g, '\u00A0');
+                    }
+                }
+            },
+            {
+                data: 'status',
+                title: '{{ __('messages.availability') }}',
+                render: function (data, type, row) {
+                    if (data == "Available") {
+                        return "{{ __('messages.available') }}"
+                    }
+                    if (data == "Maintenance") {
+                        return "{{ __('messages.status_maintenance') }}"
+                    }
+                    if (data == "Overdue") {
+                        return "{{ __('messages.overdue') }}"
+                    }
+                    if (data == "Deposit") {
+                        return "{{ __('messages.deposit') }}"
+                    }
+                    if (data == "Transit") {
+                        return "{{ __('messages.transit') }}"
+                    }
+                    return "-"
+                }
+            },
+            {
+                data: 'operator_names',
+                title: '{{ __('messages.operator') }}',
+                render: function (data, type, row) {
+                    let html = ''
+                    if (data != null) {
+                        for (let i = 0; i < data.length; i++) {
+                            html += data[i]
+
+                            if (i < data.length - 1) {
+                                html += ", "
+                            }
+                        }
+                        return html
+                    }
+                    return 'Not Assigned'
+                }
+            },
+            {
+                data: 'b_sisa',
+                title: 'BSISA',
+            },
+            {
+                data: 'dui',
+                title: 'DUI',
+            },
+            {
+                data: 'frm',
+                title: 'FRM',
+            },
+            {
+                data: 'gas_certificate',
+                title: '{!! __('messages.gas_certificate') !!}',
+                render: function (data, type, row) {
+                    if (data != null) {
+                        let url = "{{ asset('assets/media/forklift-document-images') }}" +
+                            "/" +
+                            data
+                        let html = "<a class='btn btn-primary' href='" + url +
+                            "' download target='_blank'>{{ __('messages.download') }}</a>"
+                        if (row.gas_certificate_renew != null) {
+                            let date = row.gas_certificate_renew.split(' ')[0];
+                            html += "<br><br>{{ __('messages.issue') }}: " + date.split(
+                                '-')[2] + "/" + date.split('-')[1] + "/" + date.split(
+                                    '-')[0];
+                        }
+                        if (row.gas_certificate_expiry != null) {
+                            let date = row.gas_certificate_expiry.split(' ')[0];
+                            html += "<br><br>{{ __('messages.expiry') }}: " + date.split(
+                                '-')[2] + "/" + date.split('-')[1] + "/" + date.split(
+                                    '-')[0];
+                        }
+                        return html
+                    }
+                    return "Not Found"
+                }
+
+            },
+            {
+
+                data: 'ability_certificate',
+                title: '{!! __('messages.ability_certificate') !!}',
+                render: function (data, type, row) {
+                    if (data != null) {
+                        let url = "{{ asset('assets/media/forklift-document-images') }}" +
+                            "/" +
+                            data
+                        let html = "<a class='btn btn-primary' href='" + url +
+                            "' download target='_blank'>{{ __('messages.download') }}</a>"
+                        if (row.ability_certificate_renew != null) {
+                            let date = row.ability_certificate_renew.split(' ')[0]
+                            html += "<br><br>{{ __('messages.issue') }}: " + date.split(
+                                '-')[2] + "/" + date.split('-')[1] + "/" + date.split(
+                                    '-')[0];;
+                        }
+                        if (row.ability_certificate_expiry != null) {
+                            let date = row.ability_certificate_expiry.split(' ')[0]
+                            html += "<br><br>{{ __('messages.expiry') }}: " + date.split(
+                                '-')[2] + "/" + date.split('-')[1] + "/" + date.split(
+                                    '-')[0];;
+                        }
+                        return html
+                    }
+                    return "Not Found"
+                }
+
+            },
+            {
+                data: 'reg_date',
+                title: '{!! __('messages.reg_date') !!}',
+                render: function (data, type, row) {
+                    let date = data.split(' ')[0]
+                    let html = date.split('-')[2] + "/" + date.split('-')[1] + "/" + date
+                        .split('-')[0];
+                    return html
+                }
+
+            },
+            {
+                data: "id",
+                title: '{{ __('messages.action') }}',
+                width: 150,
+                render: function (data, type, row) {
+                    let permission_icon =
+                        "{{ asset('/assets/media/svg/icons/Communication/Shield-user.svg') }}"
+                    let html = ''
+                    html += '<div class="row">'
+                    html += '<a href="javascript:;" forklift_id=' + data +
+                        ' class="edit-forklift btn btn-sm btn-clean btn-icon mr-2" title="{{ __('messages.edit_details') }}">	                            <span class="svg-icon svg-icon-md">	                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">	                                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">	                                        <rect x="0" y="0" width="24" height="24"></rect>	                                        <path d="M8,17.9148182 L8,5.96685884 C8,5.56391781 8.16211443,5.17792052 8.44982609,4.89581508 L10.965708,2.42895648 C11.5426798,1.86322723 12.4640974,1.85620921 13.0496196,2.41308426 L15.5337377,4.77566479 C15.8314604,5.0588212 16,5.45170806 16,5.86258077 L16,17.9148182 C16,18.7432453 15.3284271,19.4148182 14.5,19.4148182 L9.5,19.4148182 C8.67157288,19.4148182 8,18.7432453 8,17.9148182 Z" fill="#000000" fill-rule="nonzero" transform="translate(12.000000, 10.707409) rotate(-135.000000) translate(-12.000000, -10.707409) "></path>	                                        <rect fill="#000000" opacity="0.3" x="5" y="20" width="15" height="2" rx="1"></rect>	                                    </g>	                                </svg>	                            </span></a>'
+
+                    if (row.disabled == 1) {
+                        html +=
+                            ' &nbsp;<a class="switch switch-sm switch-danger " title="blocked" forklift_id="' +
+                            data +
+                            '" href="javascript:;" > <label> <input class="forklift-status" type="checkbox" checked="checked" name="status" /> <span></span> </label> </a> '
+                    } else {
+                        html += ' &nbsp;<a  forklift_id="' + data +
+                            '" title="un-blocked" class="switch switch-sm" href="javascript:;" > <label> <input class="forklift-status" type="checkbox"   name="status" /> <span></span> </label> </a>'
+                        html += '&nbsp;<a href="javascript:;" forklift_id=' + data +
+                            '  status=' + row.status +
+                            ' class="edit-status btn btn-sm btn-clean btn-icon" title="{{ __('messages.update_status') }}">	 <span class="svg-icon svg-icon-primary svg-icon-2x"><!--begin::Svg Icon | path:C:\wamp64\www\keenthemes\themes\metronic\theme\html\demo1\dist/../src/media/svg/icons\Shopping\Settings.svg--><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">        <rect opacity="0.200000003" x="0" y="0" width="24" height="24"/>        <path d="M4.5,7 L9.5,7 C10.3284271,7 11,7.67157288 11,8.5 C11,9.32842712 10.3284271,10 9.5,10 L4.5,10 C3.67157288,10 3,9.32842712 3,8.5 C3,7.67157288 3.67157288,7 4.5,7 Z M13.5,15 L18.5,15 C19.3284271,15 20,15.6715729 20,16.5 C20,17.3284271 19.3284271,18 18.5,18 L13.5,18 C12.6715729,18 12,17.3284271 12,16.5 C12,15.6715729 12.6715729,15 13.5,15 Z" fill="#000000" opacity="0.3"/>        <path d="M17,11 C15.3431458,11 14,9.65685425 14,8 C14,6.34314575 15.3431458,5 17,5 C18.6568542,5 20,6.34314575 20,8 C20,9.65685425 18.6568542,11 17,11 Z M6,19 C4.34314575,19 3,17.6568542 3,16 C3,14.3431458 4.34314575,13 6,13 C7.65685425,13 9,14.3431458 9,16 C9,17.6568542 7.65685425,19 6,19 Z" fill="#000000"/>    </g></svg><!--end::Svg Icon--></span>	                        </a>'
+
+                        let url = "{{ url('/forklift/maintenances') }}" + "/" + data
+                        html += '&nbsp;<a href="' + url +
+                            '" class="all-maintenance btn btn-sm btn-clean btn-icon" title="{{ __('messages.update_status') }}"> <span class="svg-icon svg-icon-primary svg-icon-2x"><!--begin::Svg Icon | path:C:\wamp64\www\keenthemes\themes\metronic\theme\html\demo1\dist/../src/media/svg/icons\General\Settings-2.svg--><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1"> <g stroke="#ffffff" stroke-width="1" fill="none" fill-rule="evenodd"> <rect x="0" y="0" width="24" height="24" /> <path d="M5,8.6862915 L5,5 L8.6862915,5 L11.5857864,2.10050506 L14.4852814,5 L19,5 L19,9.51471863 L21.4852814,12 L19,14.4852814 L19,19 L14.4852814,19 L11.5857864,21.8994949 L8.6862915,19 L5,19 L5,15.3137085 L1.6862915,12 L5,8.6862915 Z M12,15 C13.6568542,15 15,13.6568542 15,12 C15,10.3431458 13.6568542,9 12,9 C10.3431458,9 9,10.3431458 9,12 C9,13.6568542 10.3431458,15 12,15 Z" fill="#000000" /></g> </svg><!--end::Svg Icon--></span></a>'
+
+                    }
+                    html += '</div>'
+                    return html;
+                }
+            }
             ],
 
             "autoWidth": false,
@@ -1029,30 +1030,30 @@
             },
             dom: 'Bfrtip',
             buttons: [{
-                    extend: 'print',
-                    text: '{{ __('messages.print_pdf') }}',
-                    title: $('h3').text(),
-                    // pageSize: 'LEGAL',
-                    exportOptions: {
-                        columns: ':not(:last-child):not(:first-child)'
+                extend: 'print',
+                text: '{{ __('messages.print_pdf') }}',
+                title: $('h3').text(),
+                // pageSize: 'LEGAL',
+                exportOptions: {
+                    columns: ':not(:last-child):not(:first-child)'
 
-                    },
-                }, {
-                    extend: 'excel',
-                    text: '{{ __('messages.Excel') }}',
-                    title: $('h3').text(),
-                    exportOptions: {
-                        columns: ':not(:last-child):not(:first-child)'
-                    }
                 },
-                {
-                    extend: 'copy',
-                    text: '{{ __('messages.Copy') }}',
-                    title: $('h3').text(),
-                    exportOptions: {
-                        columns: ':not(:last-child):not(:first-child)'
-                    }
+            }, {
+                extend: 'excel',
+                text: '{{ __('messages.Excel') }}',
+                title: $('h3').text(),
+                exportOptions: {
+                    columns: ':not(:last-child):not(:first-child)'
                 }
+            },
+            {
+                extend: 'copy',
+                text: '{{ __('messages.Copy') }}',
+                title: $('h3').text(),
+                exportOptions: {
+                    columns: ':not(:last-child):not(:first-child)'
+                }
+            }
 
             ],
 

@@ -1,0 +1,427 @@
+@include('admin/includes.sidebar')
+@include('admin/includes.header')
+
+<head>
+    <style>
+        .spinner {
+            margin: 75px auto;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 5px solid #ccc;
+            border-top-color: #333;
+            animation: spinner 1s ease-in-out infinite;
+        }
+
+
+
+        .spinner::before {
+
+            display: none;
+
+        }
+
+
+
+        @keyframes spinner {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<div id="kt_app_content " class="app-content  flex-column-fluid pt-0">
+
+    <div id="kt_app_content_container" class="app-container  container-xxl ">
+        <div class="row gy-5 g-xl-10">
+            <div class="col-md-12 col-xl-12 mb-5 mb-xl-10">
+
+                <div class="row">
+                    <div class="mb-2 col-md-6">
+                        <div class="card h-md-100 text-center" dir="ltr" style="min-height: 400px;">
+                            <div class="card-body row">
+                                <h3 class="col-md-12">{{ __('messages.checklist') }}</h3>
+                                {{-- <div class=" row"> --}}
+                                    <div class="mb-2 col-md-6">
+                                        <p class="fs-4 bold-20"> {{ __('messages.checklists_comments') }}</p>
+                                        <h2 class="p-5" style="color:#6f8e84" id="no_comments_count"> 0</h2>
+
+                                    </div>
+
+                                    <div class="mb-2 col-md-6">
+                                        <p class="fs-4 bold-20">{{ __('messages.observed_checklist') }}</p>
+                                        <h2 class="p-5" style="color:#d70504" id="observed_count"> 0</h2>
+
+
+                                    </div>
+                                    {{--
+                                </div> --}}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-2 col-md-6">
+                        <div class="card h-md-100" dir="ltr" style="min-height: 400px;">
+                            <div class="card-body">
+                                <div class="row">
+
+                                    <h3 class="col-md-12 text-center">
+                                        {{ __('messages.distribution_of_checklists') }}
+                                    </h3>
+                                    <div class="mb-2 col-md-12">
+                                        <table id="observation_table" class="table text-center cursor-pointer mt-5">
+                                            <thead>
+                                                <tr>
+                                                    <th>{{ __('messages.remark') }}</th>
+                                                    <th>{{ __('messages.cases') }}</th>
+                                                    <th>%</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="observation_body">
+                                            </tbody>
+                                        </table>
+
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-2 mt-5 col-md-12">
+                        <div class="card h-md-100 " dir="ltr" style="min-height: 400px;">
+                            <div class="card-body row">
+                                <h3 class="text-center col-md-12">{{ __('messages.checklist_remark') }}</h3>
+                                {{-- <div class="row"> --}}
+
+                                    <div class="mb-2 col-md-6">
+                                        <canvas id="myChart" height="500" width="500"></canvas>
+                                    </div>
+                                    <div class="mb-2 col-md-6">
+                                        <canvas id="radarChart" height="500" width="500"></canvas>
+                                    </div>
+                                    {{--
+                                </div> --}}
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="hidden">
+    <input type="hidden" id="from" value="{{ now()->startOfDay()->format('Y-m-d') }}">
+    <input type="hidden" id="to" value="{{ now()->addDay()->endOfDay()->format('Y-m-d') }}">
+</div>
+
+<div class="modal fade p-5" id="observationModal" tabindex="-1" role="dialog" aria-labelledby="activitiesModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog " role="document">
+        <div class="modal-content">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true" style="    float: right;margin: 5px;">&times;</span>
+            </button>
+            <table class="table text-center mt-5">
+                <thead>
+                    <tr>
+                        <th>{{ __('messages.remark') }}</th>
+                        <th>{{ __('messages.cases') }}</th>
+                        <th>%</th>
+                    </tr>
+                </thead>
+                <tbody id="all_observation_body"></tbody>
+            </table>
+
+        </div>
+    </div>
+</div>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+<script type="text/javascript">
+    $("#real_time_main_menu").addClass("menu-item-open");
+    $("#stats_main_menu").addClass("menu-item-open");
+    $("#stats_checklists_menu").addClass("menu-item-active");
+
+    countChecklists()
+
+    function countChecklists() {
+        $.ajax({
+            url: "{{ url('admin/stats/checklists/count') }}" + "/" + $("#from").val() + "/" + $("#to").val(),
+            method: "GET",
+            dataType: "json",
+            success: function (data) {
+
+                $("#no_comments_count").html(data.no_comments)
+                $("#observed_count").html(data.observed)
+            }
+        });
+
+    }
+
+    distribution()
+
+    function distribution() {
+        $.ajax({
+            url: "{{ url('/admin/stats/checklists/distribution') }}" + "/" + $("#from").val() + "/" + $("#to")
+                .val(),
+            method: "GET",
+            dataType: "json",
+            success: function (data) {
+                var observations = data.observations
+                const questionCounts = observations.reduce((acc, observation) => {
+                    const {
+                        question
+                    } = observation;
+                    acc[question] = (acc[question] || 0) + 1;
+                    return acc;
+                }, {});
+                const questionStatistics = Object.keys(questionCounts).map(question => {
+                    const occurrences = questionCounts[question];
+                    const percentage = (occurrences / observations.length) * 100;
+                    return {
+                        question,
+                        occurrences,
+                        percentage: percentage.toFixed(2) + '%'
+                    };
+                });
+                questionStatistics.sort((a, b) => b.occurrences - a.occurrences);
+                var html = ''
+                var all_cases = observations.length;
+                var remaining_cases = 0;
+                let display = 0;
+                for (let i = 0; i < questionStatistics.length; i++) {
+                    if (i < 3) {
+                        display += questionStatistics[i].occurrences
+                        html += '<tr>'
+                        html += '<td>' + questionStatistics[i].question + '</td>'
+                        html += '<td>' + questionStatistics[i].occurrences + '</td>'
+                        html += '<td>' + questionStatistics[i].percentage + '</td>'
+                        html += '</tr>'
+
+                    } else {
+                        remaining_cases += observations.length - display
+                        break;
+                    }
+                }
+                html += '<tr>'
+                html += '<td>{{ __('messages.other') }}</td>'
+                html += '<td>' + remaining_cases + '</td>'
+                html += '<td>' + (all_cases != 0 ? ((remaining_cases / all_cases) * 100)
+                    .toFixed(0) : 0) + '%</td>'
+                html += '</tr>'
+
+                html += '<tr>'
+                html += '<th>TOTAL</th>'
+                html += '<th>' + all_cases + '</th>'
+                html += '<th>100%</th>'
+                html += '</tr>'
+
+                $("#observation_body").html(html)
+
+                $("#observation_table").on('click', function () {
+                    var columnCounts = {};
+                    let html = ''
+                    for (var i = 0; i < questionStatistics.length; i++) {
+                        var observation = questionStatistics[i];
+                        html += '<tr>'
+                        html += '<th>' + observation.question + '</th>'
+                        html += '<td>' + observation.occurrences + '</td>'
+                        html += '<td>' + observation.percentage +
+                            '</td>'
+                        html += '</tr>'
+                    }
+                    html += '<tr>'
+                    html += '<th>TOTAL</th>'
+                    html += '<th>' + observations.length + '</th>'
+                    html += '<th>100%</th>'
+                    html += '</tr>'
+                    $("#all_observation_body").html(html)
+                    $("#observationModal").modal('show')
+                });
+            }
+        });
+
+    }
+
+
+
+
+
+    remark()
+
+    var radarChart = false
+    var myChart = false; // Initialize the chart variable
+
+
+    function remark() {
+        $.ajax({
+            url: "{{ url('admin/stats/checklists/remark') }}" + "/" + $("#from").val() + "/" + $("#to").val(),
+            method: "GET",
+            dataType: "json",
+            success: function (data) {
+
+
+                // console.log(data);
+                var labels = [];
+                var values = [];
+
+
+                for (let property in data) {
+                    // if (property == 'radiator_level')
+                    //     labels.push("{{ __('messages.radiator_level') }}");
+                    // if (property == 'engine_oil')
+                    //     labels.push("{{ __('messages.engine_oil') }}");
+                    // if (property == 'hydraulic_oil')
+                    //     labels.push("{{ __('messages.hydraulic_oil') }}");
+                    // if (property == 'brake_fluid')
+                    //     labels.push("{{ __('messages.brake_fluid') }}");
+                    // if (property == 'battery_electrolyte')
+                    //     labels.push("{{ __('messages.battery_electrolyte') }}");
+                    // if (property == 'fuel')
+                    //     labels.push("{{ __('messages.fuel') }}");
+                    // if (property == 'leaks')
+                    //     labels.push("{{ __('messages.leaks') }}");
+                    // if (property == 'mast_chains')
+                    //     labels.push("{{ __('messages.mast_chains') }}");
+                    // if (property == 'hydraulic_drive')
+                    //     labels.push("{{ __('messages.hydraulic_drive') }}");
+                    // if (property == 'hydraulic_hoses')
+                    //     labels.push("{{ __('messages.hydraulic_hoses') }}");
+                    // if (property == 'mirrors')
+                    //     labels.push("{{ __('messages.mirrors') }}");
+                    // if (property == 'pedals')
+                    //     labels.push("{{ __('messages.pedals') }}");
+                    // if (property == 'tires')
+                    //     labels.push("{{ __('messages.tires') }}");
+                    // if (property == 'forks')
+                    //     labels.push("{{ __('messages.forks') }}");
+                    // if (property == 'retro_horn')
+                    //     labels.push("{{ __('messages.retro_horns') }}");
+                    // if (property == 'flasher_beacon')
+                    labels.push(property);
+                    values.push(data[property]);
+                }
+
+                // console.log(labels);
+                // console.log(values);
+
+
+
+                // Get the canvas element
+                var ctx = document.getElementById('myChart').getContext('2d');
+
+                // Create the chart
+                if (!myChart) {
+                    myChart = new Chart(ctx, {
+                        type: 'bar',
+                        data: {
+                            labels: labels,
+                            datasets: [{
+                                data: values,
+                                label: "{{ __('messages.number_of_cases') }}",
+                                backgroundColor: '#f9c95b',
+                            }]
+                        },
+                        options: {
+                            indexAxis: 'y',
+                            responsive: false,
+                            plugins: {
+                                tooltip: {
+                                    callbacks: {
+                                        label: function (context) {
+                                            return context.label + ": " + context.parsed.x;
+                                        }
+                                    }
+                                }
+                            },
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    grid: {
+                                        display: false
+                                    },
+                                    title: {
+                                        display: true,
+                                        text: "{{ __('messages.observations') }}"
+                                    }
+                                },
+                                x: {
+                                    grid: {
+                                        display: false
+                                    },
+                                    title: {
+                                        display: true,
+                                        text: "{{ __('messages.number_of_cases') }}"
+                                    },
+                                    ticks: {
+                                        precision: 0 // Display integer values on the x-axis
+                                    }
+                                },
+                            },
+
+                        }
+                    });
+                } else {
+                    myChart.data.datasets[0].data = values; // Replace with your updated data
+                    myChart.data.labels = labels; // Replace with your updated data
+                    myChart.update();
+                }
+
+
+                var radarCanvas = document.getElementById("radarChart");
+
+                // Radar chart data
+                var data = {
+                    labels: labels,
+                    datasets: [{
+                        label: "{{ __('messages.number_of_cases') }}",
+                        data: values, // Add your data values here
+                        backgroundColor: "#8c6d73", // Set the background color
+                        borderColor: "#8c6d73", // Set the border color
+                        pointBackgroundColor: "#8c6d73", // Set the point background color
+                        pointBorderColor: "#fff", // Set the point border color
+                        pointHoverBackgroundColor: "#fff", // Set the point hover background color
+                        pointHoverBorderColor: "#8c6d73", // Set the point hover border color
+                    },],
+                };
+
+                // Radar chart options
+                var options = {
+                    scale: {
+                        ticks: {
+                            beginAtZero: true,
+                            min: 0,
+                            max: 100,
+                            stepSize: 20,
+                        },
+                    },
+                };
+
+
+                if (radarChart) {
+                    // Chart already exists, update data
+                    radarChart.data.datasets[0].data = values; // Replace with your updated data
+                    radarChart.data.labels = labels; // Replace with your updated labels
+                    radarChart.update();
+                } else {
+                    // Create the radar chart
+                    radarChart = new Chart(radarCanvas, {
+                        type: "radar",
+                        data: data,
+                        options: options,
+                    });
+                }
+            }
+        });
+
+    }
+</script>
+
+@include('admin.includes.footer')

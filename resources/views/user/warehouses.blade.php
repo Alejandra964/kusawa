@@ -38,9 +38,12 @@
                                     {{ __('messages.user_managment') }}</a>
                                 <a class="dropdown-item" href="{{ url('operators') }}">
                                     {{ __('messages.operator') }}</a>
-                                {{-- <a class="dropdown-item" href="{{ url('operational/productivity') }}">{{__('messages.productivity')}}</a>
-                                <a class="dropdown-item "
-                                    href="{{ url('operational/security') }}">{{ __('messages.security') }}</a> --}}
+                                <a class="dropdown-item" href="{{ url('maintenance/technician') }}">
+                                    {{ __('messages.maintenance_technician') }}</a>
+                                {{-- <a class="dropdown-item"
+                                    href="{{ url('operational/productivity') }}">{{__('messages.productivity')}}</a>
+                                <a class="dropdown-item " href="{{ url('operational/security') }}">{{
+                                    __('messages.security') }}</a> --}}
                             </div>
                         </li>
                         {{-- text-white mx-2 bg-primary rounded-0 --}}
@@ -52,14 +55,14 @@
 
                         </li>
                         <li class="nav-item ">
-                            <a class="nav-link text-white mx-2 bg-primary rounded-0" href="{{ url('warehouses') }}" role="button" aria-haspopup="true">
+                            <a class="nav-link text-white mx-2 bg-primary rounded-0" href="{{ url('warehouses') }}"
+                                role="button" aria-haspopup="true">
                                 {!! __('messages.warehouse') !!}
                             </a>
 
                         </li>
                         <li class="nav-item ">
-                            <a class="nav-link" href="{{ url('forklifts') }}" role="button"
-                                aria-haspopup="true">
+                            <a class="nav-link" href="{{ url('forklifts') }}" role="button" aria-haspopup="true">
                                 {{ __('messages.forklifts') }}
                             </a>
                         </li>
@@ -69,38 +72,36 @@
                             </a>
                         </li>
                         <li class="nav-item dropdown">
-                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#"
-                                role="button" aria-haspopup="true" aria-expanded="false">
+                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#" role="button"
+                                aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.inspections') }}
                             </a>
-                           
+
                             <div class="dropdown-menu">
                                 <!-- Routine Inspections with Popover -->
                                 <a class="dropdown-item" href="#" id="routinePopover" data-toggle="popover"
-                                    data-html="true" 
-                                    data-content="
+                                    data-html="true" data-content="
                                        <a class='text-center text-dark my-2' href='{{ url('/inspections/fuel') }}'>{{ __('messages.type') }} 1 </a><br>
                                        <a class='text-center text-dark my-2' href='{{ url('/inspections/electric') }}'>{{ __('messages.type') }} 2</a>
                                    ">
                                     {{ __('messages.routine_inspections') }}
                                 </a>
-                            <!-- Custom Inspections -->
+                                <!-- Custom Inspections -->
                                 <a class="dropdown-item" href="{{ url('/inspections/groups') }}">
                                     Inspection Groups
                                 </a>
-<a class="dropdown-item" href="{{ url('/custom/inspections') }}">
+                                <a class="dropdown-item" href="{{ url('/custom/inspections') }}">
                                     {{ __('messages.custom_inspections') }}
                                 </a>
                             </div>
                         </li>
                         <li class="nav-item dropdown">
-                            <a class="nav-link h-100 dropdown-toggle active "
-                                data-toggle="dropdown" href="#" role="button" aria-haspopup="true"
-                                aria-expanded="false">
+                            <a class="nav-link h-100 dropdown-toggle active " data-toggle="dropdown" href="#"
+                                role="button" aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.scoring') }}
                             </a>
 
-                              <div class="dropdown-menu">
+                            <div class="dropdown-menu">
                                 <a class="dropdown-item  " href="{{ url('weights') }}">
                                     {{ __('messages.weights') }}</a>
                                 <a class="dropdown-item" href="{{ url('limits') }}">
@@ -108,7 +109,7 @@
                                 <a class="dropdown-item" href="{{ url('parameters') }}">
                                     {{ __('messages.parameters') }}</a>
 
-                               
+
                             </div>
                         </li>
                     </ul>
@@ -150,7 +151,8 @@
                 <div class="card-header flex-wrap border-0 pt-6 pb-0">
                     <div class="card-title">
                         <h3 class="card-label">{!! __('messages.warehouse') !!}
-                            {{-- <span class="d-block text-muted pt-2 font-size-sm">Warehouse management made easy</span> --}}
+                            {{-- <span class="d-block text-muted pt-2 font-size-sm">Warehouse management made
+                                easy</span> --}}
                         </h3>
                     </div>
                     <div class="card-toolbar">
@@ -185,8 +187,7 @@
                     <div class="row">
                         <div class="col-xl-4">
                             <!--begin::Stats Widget 13-->
-                            <a href="#" class="card card-custom  card-stretch gutter-b"
-                                style="background: #6b869b">
+                            <a href="#" class="card card-custom  card-stretch gutter-b" style="background: #6b869b">
                                 <!--begin::Body-->
                                 <div class="card-body">
                                     <span class="svg-icon svg-icon-2x svg-icon-white">
@@ -204,7 +205,8 @@
                                         <!--end::Svg Icon-->
                                     </span>
                                     <div class="text-inverse-danger font-weight-bolder font-size-h5 mb-2 mt-5">
-                                        {{ $totalWarehouses }}</div>
+                                        {{ $totalWarehouses }}
+                                    </div>
                                     <div class="font-weight-bold text-inverse-danger font-size-sm">
                                         {{ __('messages.total_warehouse') }}
                                     </div>
@@ -251,20 +253,18 @@
 
                         <div class="form-group">
                             <label>{{ __('messages.warehouse_name') }}:</label>
-                            <input type="text" name="name" id="warehouseName"
-                                class="form-control form-control-solid" required placeholder="Enter full name" />
+                            <input type="text" name="name" id="warehouseName" class="form-control form-control-solid"
+                                required placeholder="Enter full name" />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.city') }}:</label>
-                            <input type="text" name="city" id="city"
-                                class="form-control form-control-solid" required
+                            <input type="text" name="city" id="city" class="form-control form-control-solid" required
                                 placeholder="{{ __('messages.city') }}" />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.address') }}:</label>
-                            <input type="text" name="address" id="address"
-                                class="form-control form-control-solid" required
-                                placeholder="{{ __('messages.address') }}" />
+                            <input type="text" name="address" id="address" class="form-control form-control-solid"
+                                required placeholder="{{ __('messages.address') }}" />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.geofence') }}:</label>
@@ -314,7 +314,8 @@
 @include('user.include.footer')
 
 <script src="{{ asset('/assets/plugins/custom/datatables/datatables.bundle.js?v=7.0.5') }}"></script>
-{{-- <script src="{{ asset('/assets/js/pages/crud/datatables/basic/paginations.js?v=7.0.5') }}"></script> --}}
+{{--
+<script src="{{ asset('/assets/js/pages/crud/datatables/basic/paginations.js?v=7.0.5') }}"></script> --}}
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.8.0/dist/leaflet.css"
     integrity="sha512-hoalWLoI8r4UszCkZ5kL8vayOGVae1oxXe/2A4AO6J9+580uKHDO3JdHb7NzwwzK5xr/Fs0W40kiNHxM9vyTtQ=="
     crossorigin="" />
@@ -337,9 +338,9 @@
     }).addTo(leaflet);
     var Stadia_AlidadeSmoothDark = L.tileLayer(
         'https://tiles.stadiamaps.com/tiles/alidade_smooth_dark/{z}/{x}/{y}{r}.png?api_key=d289f31a-a71d-4025-9b8d-c4716090f011', {
-            // 'Stadia-Auth':'d289f31a-a71d-4025-9b8d-c4716090f011',
-            attribution: '© <a href="https://stadiamaps.com/">Stadia Maps</a>, © <a href="https://openmaptiles.org/">OpenMapTiles</a> © <a href="http://openstreetmap.org">OpenStreetMap</a> contributors'
-        });
+        // 'Stadia-Auth':'d289f31a-a71d-4025-9b8d-c4716090f011',
+        attribution: '© <a href="https://stadiamaps.com/">Stadia Maps</a>, © <a href="https://openmaptiles.org/">OpenMapTiles</a> © <a href="http://openstreetmap.org">OpenStreetMap</a> contributors'
+    });
     var osm = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"),
         mqi = L.tileLayer("https://{s}.mqcdn.com/tiles/1.0.0/sat/{z}/{x}/{y}.png", {
             subdomains: ['otile1', 'otile2', 'otile3', 'otile4']
@@ -375,26 +376,26 @@
     var rad, markers = [];
     var polygon, polyline;
     var mp, first_point;
-    $("#warehouseAddModal").on('shown.bs.modal', function(e) {
+    $("#warehouseAddModal").on('shown.bs.modal', function (e) {
         $("#addForm")[0].reset()
         refreshMap();
     });
-    $(document).on('click', '#add-warehouse', function() {
+    $(document).on('click', '#add-warehouse', function () {
         $("#warehouseAddModalLabel").html('{{ __('messages.add_warehouse') }}')
         $("#addForm").attr('action', "{{ url('/create/warehouse') }}")
     });
-    $(document).on('click', '.edit-warehouse', function() {
+    $(document).on('click', '.edit-warehouse', function () {
         $("#warehouseAddModal").modal('show');
         let warehouse_id = $(this).attr('warehouse_id');
         $.ajax({
             url: "{{ url('get/warehouse') }}" + "/" + warehouse_id,
             method: "GET",
-            beforeSend: function() {
+            beforeSend: function () {
                 $("#warehouseAddModalLabel").html("{{ __('messages.edit_warehouse') }}")
                 $("#addForm").attr('action', "{{ url('/update/warehouse') }}")
             },
-            success: function(data) {
-                setTimeout(function() {
+            success: function (data) {
+                setTimeout(function () {
                     $("#warehouseName").val(data.name)
                     $("#warehouse_id").val(data.id)
                     $("#geofence_id").val(data.geofence_id)
@@ -413,8 +414,8 @@
             }
         });
     });
-    leaflet.on("click", function(e) {
-        leaflet.eachLayer(function(layer) {
+    leaflet.on("click", function (e) {
+        leaflet.eachLayer(function (layer) {
             if (layer == polygon)
                 leaflet.removeLayer(polygon);
         });
@@ -433,7 +434,7 @@
         $("#geofence_area").val(selectedLatLong + first_point + "))");
         console.log(selectedLatLong);
     });
-    $("#form_submit").click(function() {
+    $("#form_submit").click(function () {
         if ($("#selectCompany").val() == '' || $("#warehouseName").val() == '') {
             sweetAlert("Error", "All the feild are mandatory to fill", "error");
         } else if ($("#geofence_area").val() == '') {
@@ -442,21 +443,21 @@
             $("#addForm").submit()
         }
     });
-    $("#geo_reset").click(function() {
+    $("#geo_reset").click(function () {
         $("#geofence_area").val('');
         selectedLatLong = '';
         latlngs = [];
-        leaflet.eachLayer(function(layer) {
+        leaflet.eachLayer(function (layer) {
             leaflet.removeLayer(layer);
         });
         leafletTitleLayer.addTo(leaflet);
     });
-    $(document).on('click', '.delete-warehouse', function() {
+    $(document).on('click', '.delete-warehouse', function () {
         let warehouse_id = $(this).attr('warehouse_id');
         $("#deleteUrl").attr('href', "{{ url('warehouse/delete') }}" + "/" + warehouse_id);
         $("#warehouseDeleteModal").modal('show');
     });
-    $(document).ready(function() {
+    $(document).ready(function () {
         var table = $('#warehouse_datatable').DataTable({
             paging: true,
             responsive: false,
@@ -468,7 +469,7 @@
             columns: [{
                 "data": "id",
                 "title": "#",
-                render: function(data, type, row, meta) {
+                render: function (data, type, row, meta) {
                     return meta.row + meta.settings._iDisplayStart + 1;
                 }
             }, {
@@ -480,7 +481,7 @@
             }, {
                 data: 'Comapny',
                 title: '{{ __('messages.companies') }}',
-                render: function(data, type, row) {
+                render: function (data, type, row) {
                     if (row.company == null) {
                         return "<span class='text-danger'>Not Assigned</span>"
                     } else {
@@ -494,7 +495,7 @@
                 data: "id",
                 title: "{{ __('messages.action') }}",
                 width: 150,
-                render: function(data, type, row) {
+                render: function (data, type, row) {
                     let permission_icon =
                         '{{ asset('/assets/media/svg/icons/Communication/Shield-user.svg') }}'
                     let html = ''
@@ -517,63 +518,63 @@
             },
             dom: 'Bfrtip',
             buttons: [{
-                    extend: 'pdfHtml5',
-                    text: 'Export PDF',
-                    title: $('h3').text(),
-                    orientation: 'landscape',
-                    pageSize: 'LEGAL',
-                    exportOptions: {
-                        modifier: {
-                            page: 'current'
-                        },
-                        columns: ':not(:last-child):not(:first-child)'
+                extend: 'pdfHtml5',
+                text: 'Export PDF',
+                title: $('h3').text(),
+                orientation: 'landscape',
+                pageSize: 'LEGAL',
+                exportOptions: {
+                    modifier: {
+                        page: 'current'
                     },
-                    customize: function(doc) {
-                        doc.content[1].table.widths = Array(doc.content[1].table.body[0]
-                            .length + 1).join('*').split('');
-                        doc.defaultStyle.alignment = 'left';
-                        doc.styles.tableHeader.alignment = 'left';
-                    },
-                }, {
-                    extend: 'print',
-                    text: '{{ __('messages.print_pdf') }}',
-                    title: $('h3').text(),
-                    // pageSize: 'LEGAL',
-                    exportOptions: {
-                        modifier: {
-                            page: 'current'
-                        },
-                        columns: ':not(:last-child):not(:first-child)'
-                    },
-                }, {
-                    extend: 'excel',
-                    text: '{{ __('messages.Excel') }}',
-                    title: $('h3').text(),
-                    exportOptions: {
-                        modifier: {
-                            page: 'current'
-                        },
-                        columns: ':not(:last-child):not(:first-child)'
-                    }
+                    columns: ':not(:last-child):not(:first-child)'
                 },
-                {
-                    extend: 'copy',
-                    text: '{{ __('messages.Copy') }}',
-                    title: $('h3').text(),
-                    exportOptions: {
-                        modifier: {
-                            page: 'current'
-                        },
-                        columns: ':not(:last-child):not(:first-child)'
-                    }
+                customize: function (doc) {
+                    doc.content[1].table.widths = Array(doc.content[1].table.body[0]
+                        .length + 1).join('*').split('');
+                    doc.defaultStyle.alignment = 'left';
+                    doc.styles.tableHeader.alignment = 'left';
+                },
+            }, {
+                extend: 'print',
+                text: '{{ __('messages.print_pdf') }}',
+                title: $('h3').text(),
+                // pageSize: 'LEGAL',
+                exportOptions: {
+                    modifier: {
+                        page: 'current'
+                    },
+                    columns: ':not(:last-child):not(:first-child)'
+                },
+            }, {
+                extend: 'excel',
+                text: '{{ __('messages.Excel') }}',
+                title: $('h3').text(),
+                exportOptions: {
+                    modifier: {
+                        page: 'current'
+                    },
+                    columns: ':not(:last-child):not(:first-child)'
                 }
+            },
+            {
+                extend: 'copy',
+                text: '{{ __('messages.Copy') }}',
+                title: $('h3').text(),
+                exportOptions: {
+                    modifier: {
+                        page: 'current'
+                    },
+                    columns: ':not(:last-child):not(:first-child)'
+                }
+            }
             ],
         });
     });
     function refreshMap() {
         latlngs = [];
         selectedLatLong = ''
-        leaflet.eachLayer(function(layer) {
+        leaflet.eachLayer(function (layer) {
             leaflet.removeLayer(layer);
         });
         leafletTitleLayer.addTo(leaflet);

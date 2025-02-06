@@ -598,4 +598,9 @@ return [
     "total_technicians" => "Total Technicians",
     "add_technicians" => "Add Technicians",
     "technician" => "Technician",
+    "harsh_cornering" => "Harsh Cornering",
+    "last_time_checklist" => "Last Time Checklist",
+    "exit_geofence" => "Exit Geofence",
+    "nr_of_ignition" => "Nr of Ignition",
+    "equipment_id" => "Equipment ID",
 ];

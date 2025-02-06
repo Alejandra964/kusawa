@@ -27,14 +27,14 @@ class TcDeviceService
 
     public function adminLogin()
     {
-        $adminEmail =  Config::get('constants.Constants.adminEmail');
+        $adminEmail = Config::get('constants.Constants.adminEmail');
         $adminPassword = Config::get('constants.Constants.adminPassword');
         $data = 'email=' . $adminEmail . '&password=' . $adminPassword;
         $response = static::curl('/api/session', 'POST', '', $data, array(Config::get('constants.Constants.urlEncoded')));
         $res = json_decode($response->response);
         // dd($response);
         if (!isset($res->id))
-        return redirect()->back()->with('error', 'Internet Connection error not found.');
+            return redirect()->back()->with('error', 'Internet Connection error not found.');
         session(['tc_id' => $res->id]);
     }
     public function getDeviceByID($device_id)
@@ -75,7 +75,7 @@ class TcDeviceService
     public function delete($id)
     {
         $sessionId = Session('cookie');
-        $deleted =  static::curl('/api/devices/' . $id, 'DELETE', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
+        $deleted = static::curl('/api/devices/' . $id, 'DELETE', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
         if ($deleted->responseCode == 204) {
             return response()->json(['result' => true]);
         }
@@ -89,8 +89,8 @@ class TcDeviceService
         $tc_device = new stdClass();
         $tc_device->id = $id;
         $tc_device->phone = $request->phone;
-        $tc_device->name =  $request->name;
-        $tc_device->uniqueId =  $request->unique_identifier;
+        $tc_device->name = $request->name;
+        $tc_device->uniqueId = $request->unique_identifier;
         return self::curl('/api/devices/' . $request->device_id, 'PUT', $sessionId, json_encode($tc_device), array('Content-Type: application/json', 'Accept: application/json'));
     }
 
@@ -98,7 +98,7 @@ class TcDeviceService
     {
         $this->adminLogin();
         $sessionId = session('cookie');
-        $data =  self::curl('/api/positions', 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
+        $data = self::curl('/api/positions', 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
         $data = json_decode($data->response);
         // dd("HI");
         // dd($data);
@@ -116,7 +116,7 @@ class TcDeviceService
     {
         $sessionId = session('cookie');
         // $tc_device = new stdClass();
-        $data =  self::curl('/api/positions?' . $device, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
+        $data = self::curl('/api/positions?' . $device, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
         // dd($data);
         return json_decode($data->response);
     }
@@ -126,7 +126,7 @@ class TcDeviceService
         // $tc_device = new stdClass();
         $data = $device . '&from=' . $from . '&to=' . $to;
 
-        $data =  self::curl('/api/positions?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
+        $data = self::curl('/api/positions?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
         $data = json_decode($data->response);
         $latlongs = [];
         foreach ($data as $value) {
@@ -174,7 +174,8 @@ class TcDeviceService
         $events = json_decode($events->response);
         $latlongs = [];
         if (count($events) == 0) {
-            return date('Y-m-d H:i:s', strtotime('now'));;
+            return date('Y-m-d H:i:s', strtotime('now'));
+            ;
         }
         $from_date = date('Y-m-d H:i:s', strtotime($events[count($events) - 1]->eventTime));
         return $from_date;
@@ -219,8 +220,8 @@ class TcDeviceService
         // $data = $device_ids . '&from=' . $from . '&to=' . $to;
         // $events = static::curl('/api/reports/events?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
         // $events = json_decode($events->response);
-        $events =  DB::connection('server_db')->table('tc_events')
-            ->select('tc_events.*', 'tc_positions.latitude',  'tc_positions.speed', 'tc_positions.longitude', 'tc_positions.attributes as p_attributes')
+        $events = DB::connection('server_db')->table('tc_events')
+            ->select('tc_events.*', 'tc_positions.latitude', 'tc_positions.speed', 'tc_positions.longitude', 'tc_positions.attributes as p_attributes')
             ->where('tc_events.eventtime', '>=', $from)
             ->where('tc_events.eventtime', '<=', $to)
             ->whereIn('tc_events.deviceid', [$device_ids])
@@ -255,11 +256,11 @@ class TcDeviceService
             // }
         }
         foreach ($data['alarms'] as &$value) {
-            $value->eventtime  = date('m/d/Y H:i:s', strtotime($value->eventtime . " -4 hours"));
+            $value->eventtime = date('m/d/Y H:i:s', strtotime($value->eventtime . " -4 hours"));
             $value->attributes = json_decode($value->attributes);
         }
         foreach ($data['activities'] as &$value) {
-            $value->eventtime  = date('m/d/Y H:i:s', strtotime($value->eventtime . " -4 hours"));
+            $value->eventtime = date('m/d/Y H:i:s', strtotime($value->eventtime . " -4 hours"));
             $value->attributes = json_decode($value->attributes);
         }
         // dd($data);
@@ -299,7 +300,7 @@ class TcDeviceService
                                     $long = true;
                                     $response[$key]['latitude'] = $latlng;
                                     $response[$key]['latLongs'][$latlngArrayIndex][0] = $latlng;
-                                    $response[$key]['latLongs'][$latlngArrayIndex][0] = (float)$response[$key]['latLongs'][$latlngArrayIndex][0];
+                                    $response[$key]['latLongs'][$latlngArrayIndex][0] = (float) $response[$key]['latLongs'][$latlngArrayIndex][0];
                                     $latlng = '';
                                 } else {
                                     $latlng = $latlng . $innerValue;
@@ -311,19 +312,19 @@ class TcDeviceService
                                     $long = false;
                                     $response[$key]['longitude'] = $latlng;
                                     $response[$key]['latLongs'][$latlngArrayIndex][1] = $latlng;
-                                    $response[$key]['latLongs'][$latlngArrayIndex][1] = (float)$response[$key]['latLongs'][$latlngArrayIndex][1];
+                                    $response[$key]['latLongs'][$latlngArrayIndex][1] = (float) $response[$key]['latLongs'][$latlngArrayIndex][1];
                                     $latlng = '';
                                     $latlngArrayIndex++;
                                 } else {
                                     $latlng = $latlng . $innerValue;
                                 }
                             }
-                        } else if ($innerValue == '(' ||  $innerValue == ')') {
+                        } else if ($innerValue == '(' || $innerValue == ')') {
                             $round_bracket++;
                             if ($innerValue == ')') {
                                 $response[$key]['longitude'] = $latlng;
                                 $response[$key]['latLongs'][$latlngArrayIndex][1] = $latlng;
-                                $response[$key]['latLongs'][$latlngArrayIndex][1] = (float)$response[$key]['latLongs'][$latlngArrayIndex][1];
+                                $response[$key]['latLongs'][$latlngArrayIndex][1] = (float) $response[$key]['latLongs'][$latlngArrayIndex][1];
                             }
                             if ($round_bracket == 2) {
                                 $lat = true;
@@ -333,9 +334,9 @@ class TcDeviceService
                 }
             }
 
-            $response[$key]['radius'] = (float)$response[$key]['radius'];
-            $response[$key]['longitude'] = (float)$response[$key]['longitude'];
-            $response[$key]['latitude'] = (float)$response[$key]['latitude'];
+            $response[$key]['radius'] = (float) $response[$key]['radius'];
+            $response[$key]['longitude'] = (float) $response[$key]['longitude'];
+            $response[$key]['latitude'] = (float) $response[$key]['latitude'];
             $response[$key]['name'] = $value->name;
             // $response[$key]['geofence'] = $value->geofence;
             // $response[$key]['company_id'] = $value->company_id;
@@ -358,8 +359,8 @@ class TcDeviceService
         // $data = $device_ids . '&from=' . $from . '&to=' . $to . '&type=alarm';
         // $events = static::curl('/api/reports/events?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
 
-        $events =  DB::connection('server_db')->table('tc_events')
-            ->select('tc_events.*', 'tc_positions.latitude',  'tc_positions.speed', 'tc_positions.longitude', 'tc_positions.attributes as p_attributes')
+        $events = DB::connection('server_db')->table('tc_events')
+            ->select('tc_events.*', 'tc_positions.latitude', 'tc_positions.speed', 'tc_positions.longitude', 'tc_positions.attributes as p_attributes')
             ->where('tc_events.eventtime', '>=', $from)
             ->where('tc_events.eventtime', '<=', $to)
             ->whereIn('tc_events.deviceid', $device_ids)
@@ -456,6 +457,7 @@ class TcDeviceService
     }
     public function alarms($device_ids, $from, $to)
     {
+
         $sessionId = session('cookie');
         $events = [];
         $data = $device_ids . '&from=' . $from . '&to=' . $to . "&type=alarm";
@@ -470,7 +472,7 @@ class TcDeviceService
         $data = [];
         foreach ($events as $key => $event) {
             if ($key == 0) {
-                $data[$i]['deviceId']  = $event->deviceId;
+                $data[$i]['deviceId'] = $event->deviceId;
                 array_push($device_array, $event->deviceId);
                 $data[$i]['hardBreaking'] = 0;
                 $data[$i]['harshAcceleration'] = 0;
@@ -480,6 +482,7 @@ class TcDeviceService
                 $data[$i]['idle'] = 0;
                 $data[$i]['OverSpeed'] = 0;
                 $data[$i]['impacts'] = 0;
+                $data[$i]['harshCornering'] = 0;
             }
 
             if ($event->type == 'alarm' && $event->attributes->alarm == "hardBraking") {
@@ -506,9 +509,12 @@ class TcDeviceService
             if ($event->type == 'alarm' && $event->attributes->alarm == "Idle") {
                 $data[$i]['idle']++;
             }
+            if ($event->type == 'alarm' && $event->attributes->alarm == "hardCornering") {
+                $data[$i]['harshCornering']++;
+            }
             if ($key > 0 && !in_array($event->deviceId, $device_array)) {
                 $i++;
-                $data[$i]['deviceId']  = $event->deviceId;
+                $data[$i]['deviceId'] = $event->deviceId;
                 $data[$i]['hardBreaking'] = 0;
                 $data[$i]['harshAcceleration'] = 0;
                 $data[$i]['transmission'] = 0;
@@ -517,16 +523,56 @@ class TcDeviceService
                 $data[$i]['OverSpeed'] = 0;
                 $data[$i]['temperature'] = 0;
                 $data[$i]['impacts'] = 0;
+                $data[$i]['harshCornering'] = 0;
                 array_push($device_array, $event->deviceId);
             }
         }
+
         return $data;
     }
+
+    public function getExitGeofence($device_id, $from, $to)
+    {
+        preg_match_all('/\d+/', $device_id, $matches);
+        $device_ids_array = $matches[0];
+        $events = DB::connection('server_db')->table('tc_events')
+            ->whereIn('deviceid', $device_ids_array)
+            ->whereBetween('eventtime', [$from, $to])
+            ->whereIn('type', ['geofenceExit'])
+            ->get();
+        return $events;
+    }
+
+    public function getIgnitionOn($device_id, $from, $to)
+    {
+        preg_match_all('/\d+/', $device_id, $matches);
+        $device_ids_array = $matches[0];
+        $events = DB::connection('server_db')->table('tc_events')
+            ->whereIn('deviceid', $device_ids_array)
+            ->whereBetween('eventtime', [$from, $to])
+            ->whereIn('type', ['ignitionOn'])
+            ->get();
+        return $events;
+    }
+
+    public function getPositionAtTime($deviceId, $time)
+    {
+        $position = DB::connection('server_db')->table('tc_positions')
+            ->where('deviceid', $deviceId)
+            ->where('servertime', '<=', $time)
+            ->orderBy('servertime', 'desc')
+            ->first();
+        if ($position) {
+            return $position;
+        }
+        return null;
+    }
+
     public function operatorAlarms($device_ids, $from, $to)
     {
         $sessionId = session('cookie');
         $events = [];
-        $events =  DB::connection('server_db')->table('tc_events')
+        $events = DB::connection('server_db')->table('tc_events')
             ->select('tc_events.*', 'tc_positions.attributes as p_attributes')
             ->where('tc_events.type', 'alarm')
             ->where('tc_events.eventtime', '>=', $from)
@@ -541,7 +587,7 @@ class TcDeviceService
         $data = [];
         foreach ($events as $key => $event) {
             if ($key == 0) {
-                $data[$i]['deviceId']  = $event->deviceid;
+                $data[$i]['deviceId'] = $event->deviceid;
                 array_push($device_array, $event->deviceid);
                 $data[$i]['hardBreaking'] = [];
                 $data[$i]['hardCornering'] = [];
@@ -583,7 +629,7 @@ class TcDeviceService
             }
             if ($key > 0 && !in_array($event->deviceid, $device_array)) {
                 $i++;
-                $data[$i]['deviceId']  = $event->deviceid;
+                $data[$i]['deviceId'] = $event->deviceid;
                 $data[$i]['hardBreaking'] = [];
                 $data[$i]['hardCornering'] = [];
                 $data[$i]['harshAcceleration'] = [];
@@ -624,7 +670,7 @@ class TcDeviceService
         foreach ($events as $key => $event) {
 
             if ($key == 0) {
-                $data[$i]['deviceId']  = $event->deviceId;
+                $data[$i]['deviceId'] = $event->deviceId;
                 array_push($device_array, $event->deviceId);
                 $data[$i]['temperature'] = 0;
                 $data[$i]['oil'] = 0;
@@ -657,7 +703,7 @@ class TcDeviceService
             }
             if ($key > 0 && !in_array($event->deviceId, $device_array)) {
                 $i++;
-                $data[$i]['deviceId']  = $event->deviceId;
+                $data[$i]['deviceId'] = $event->deviceId;
                 $data[$i]['temperature'] = 0;
                 $data[$i]['oil'] = 0;
                 $data[$i]['transmission'] = 0;
@@ -1074,7 +1120,7 @@ class TcDeviceService
 
     public function idleTime($device_id, $from, $to)
     {
-        $events =  DB::connection('server_db')->table('tc_events')
+        $events = DB::connection('server_db')->table('tc_events')
             // ->select('tc_events.*', 'tc_positions.latitude', 'tc_positions.longitude', 'tc_positions.attributes as p_attributes')
             ->where('tc_events.eventtime', '>=', $from)
             ->where('tc_events.eventtime', '<=', $to)
