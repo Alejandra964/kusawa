@@ -405,7 +405,7 @@
                                                                             class="menu-text">&nbsp;{{__('messages.operator')}}</span>
                                                                     </a>
                                                                 </li>
-                                                                <li class="menu-item">
+                                                                <li class="menu-item" id="document_warehouse_menu">
                                                                     <a href="{{ url('admin/documents/warehouse') }}" class="menu-link">
                                                                         <span
                                                                             class="menu-text">&nbsp;{{__('messages.warehouse')}}</span>
@@ -437,8 +437,8 @@
                                                                             class="menu-text">&nbsp;{{__('messages.operator')}}</span>
                                                                     </a>
                                                                 </li>
-                                                                <li class="menu-item">
-                                                                    <a href="javascript:void(0);" class="menu-link">
+                                                                <li class="menu-item" id="performance_warehouse_menu">
+                                                                    <a href="{{ url('admin/performance/warehouse') }}" class="menu-link">
                                                                         <span
                                                                             class="menu-text">&nbsp;{{__('messages.warehouse')}}</span>
                                                                     </a>
@@ -469,8 +469,8 @@
                                                                             class="menu-text">&nbsp;{{__('messages.operator')}}</span>
                                                                     </a>
                                                                 </li>
-                                                                <li class="menu-item">
-                                                                    <a href="javascript:void(0);" class="menu-link">
+                                                                <li class="menu-item" id="scoring_warehouse_menu">
+                                                                    <a href="{{ url('admin/scoring/warehouse') }}" class="menu-link">
                                                                         <span
                                                                             class="menu-text">&nbsp;{{__('messages.by_warehouse')}}</span>
                                                                     </a>

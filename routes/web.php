@@ -179,8 +179,10 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::get('documents/warehouse', [AdminRealTimeDashboardController::class, 'documentWarehouse']);
   Route::get('performance/equipments', [AdminRealTimeDashboardController::class, 'performanceEquipment']);
   Route::get('performance/operator', [AdminRealTimeDashboardController::class, 'performanceOperator']);
+  Route::get('performance/warehouse', [AdminRealTimeDashboardController::class, 'performanceWarehouse']);
   Route::get('scoring/equipments', [AdminRealTimeDashboardController::class, 'scoringEquipment']);
   Route::get('scoring/operator', [AdminRealTimeDashboardController::class, 'scoringOperator']);
+  Route::get('scoring/warehouse', [AdminRealTimeDashboardController::class, 'scoringWarehouse']);
 
   Route::post('get/maintenance/count', [AdminReportsController::class, 'maintenanceCount']);
   Route::get('immobilize/forklift/{id}/{type}', [AdminReportsController::class, 'immobilize']);
@@ -424,10 +426,13 @@ Route::group(['middleware' => ['userauth']], function () {
   Route::get('operational/security', [UserRealTimeDashboardController::class, 'operationalSecurity']);
   Route::get('documents/forklifts', [UserRealTimeDashboardController::class, 'documentForklift']);
   Route::get('documents/operator', [UserRealTimeDashboardController::class, 'documentOperator']);
+  Route::get('documents/warehouse', [UserRealTimeDashboardController::class, 'documentWarehouse']);
   Route::get('performance/equipments', [UserRealTimeDashboardController::class, 'performanceEquipment']);
   Route::get('performance/operator', [UserRealTimeDashboardController::class, 'performanceOperator']);
+  Route::get('performance/warehouse', [UserRealTimeDashboardController::class, 'performanceWarehouse']);
   Route::get('scoring/equipments', [UserRealTimeDashboardController::class, 'scoringEquipment']);
   Route::get('scoring/operator', [UserRealTimeDashboardController::class, 'scoringOperator']);
+  Route::get('scoring/warehouse', [UserRealTimeDashboardController::class, 'scoringWarehouse']);
 
   Route::post('get/maintenance/count', [UserReportsController::class, 'maintenanceCount']);
   Route::get('immobilize/forklift/{id}/{type}', [UserReportsController::class, 'immobilize']);

@@ -375,8 +375,9 @@
                                                                             class="menu-text">&nbsp;{{__('messages.operator')}}</span>
                                                                     </a>
                                                                 </li>
-                                                                <li class="menu-item">
-                                                                    <a href="javascript:void(0);" class="menu-link">
+                                                                <li class="menu-item" id="document_warehouse_menu">
+                                                                    <a href="{{ url('documents/warehouse') }}"
+                                                                        class="menu-link">
                                                                         <span
                                                                             class="menu-text">&nbsp;{{__('messages.warehouse')}}</span>
                                                                     </a>
@@ -407,8 +408,9 @@
                                                                             class="menu-text">&nbsp;{{__('messages.operator')}}</span>
                                                                     </a>
                                                                 </li>
-                                                                <li class="menu-item">
-                                                                    <a href="javascript:void(0);" class="menu-link">
+                                                                <li class="menu-item" id="performance_warehouse_menu">
+                                                                    <a href="{{ url('performance/warehouse') }}"
+                                                                        class="menu-link">
                                                                         <span
                                                                             class="menu-text">&nbsp;{{__('messages.warehouse')}}</span>
                                                                     </a>
@@ -439,8 +441,9 @@
                                                                             class="menu-text">&nbsp;{{__('messages.operator')}}</span>
                                                                     </a>
                                                                 </li>
-                                                                <li class="menu-item">
-                                                                    <a href="javascript:void(0);" class="menu-link">
+                                                                <li class="menu-item" id="scoring_warehouse_menu">
+                                                                    <a href="{{ url('scoring/warehouse') }}"
+                                                                        class="menu-link">
                                                                         <span
                                                                             class="menu-text">&nbsp;{{__('messages.by_warehouse')}}</span>
                                                                     </a>
@@ -477,7 +480,8 @@
                                                         </div>
                                                     </li>
                                                     <li class="menu-item" id="GeoliftCare_menu">
-                                                        <a href="{{ url('/real/time/maintenance/performed') }}" class=" menu-link">
+                                                        <a href="{{ url('/real/time/maintenance/performed') }}"
+                                                            class=" menu-link">
                                                             <span
                                                                 class="menu-text">&nbsp;{{ __('messages.GeoliftCare') }}</span>
                                                         </a>
@@ -494,7 +498,8 @@
                                             </a>
                                             <div class="menu-submenu">
                                                 <ul class="menu-subnav">
-                                                    <li class="menu-item" aria-haspopup="true" id="stats_checklists_menu">
+                                                    <li class="menu-item" aria-haspopup="true"
+                                                        id="stats_checklists_menu">
                                                         <a href="{{ url('stats/checklists') }}" class="menu-link">
                                                             <span
                                                                 class="menu-text">&nbsp;{{ __('messages.checklist') }}</span>
@@ -506,13 +511,15 @@
                                                                 class="menu-text">&nbsp;{{ __('messages.control') }}</span>
                                                         </a>
                                                     </li>
-                                                    <li class="menu-item" aria-haspopup="true" id="stats_maintenance_menu">
+                                                    <li class="menu-item" aria-haspopup="true"
+                                                        id="stats_maintenance_menu">
                                                         <a href="{{ url('stats/maintenance') }}" class="menu-link">
                                                             <span
                                                                 class="menu-text">&nbsp;{{ __('messages.maintenance') }}</span>
                                                         </a>
                                                     </li>
-                                                    <li class="menu-item" aria-haspopup="true" id="stats_productivity_menu">
+                                                    <li class="menu-item" aria-haspopup="true"
+                                                        id="stats_productivity_menu">
                                                         <a href="{{ url('stats/productivity') }}" class="menu-link">
                                                             <span
                                                                 class="menu-text">&nbsp;{{ __('messages.productivity') }}</span>
