@@ -788,15 +788,11 @@
 
                                         <td>{{ $value->forklift->reg_no }}</td>
 
-                                        <td>{{ $value->movement_hours ? number_format($value->movement_hours, 2) : '-' }}
-                                        </td>
+                                        <td>{{ $value->movement_hours ? number_format($value->movement_hours, 2) : '-' }}</td>
 
-                                        <td>{{ $value->working_hours ? number_format($value->working_hours, 2) : '-' }}
-                                        </td>
+                                        <td>{{ $value->working_hours ? number_format($value->working_hours, 2) : '-' }}</td>
 
-                                        <td>
-                                            {{ $value->forklift->warehouse != null ? $value->forklift->warehouse->name : '-' }}
-                                        </td>
+                                        <td>{{ $value->forklift->warehouse != null ? $value->forklift->warehouse->name : '-' }}</td>
 
                                         <td>
                                             @if ($value->position != null)
@@ -806,8 +802,7 @@
                                             @endif
                                         </td>
 
-                                        <td>{{ $value->forklift->current_operator != '' ? $value->forklift->current_operator : 'Not Assigned' }}
-                                        </td>
+                                        <td>{{ $value->forklift->current_operator != '' ? $value->forklift->current_operator : 'Not Assigned' }}</td>
 
                                         <td>{{ $value->forklift->status == 'Maintenance' ? '0' : '100' }}%</td>
 
@@ -825,6 +820,8 @@
                                     @php($total_idle += (int) $value->idle)
                                     @endforeach
                                     <tr class="font-weight-bold bg-secondary" style="font-size: large">
+                                        <th></th>
+                                        <th></th>
                                         <th></th>
                                         <th></th>
                                         <th></th>

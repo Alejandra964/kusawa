@@ -826,6 +826,8 @@
                                         <th></th>
                                         <th></th>
                                         <th></th>
+                                        <th></th>
+                                        <th></th>
                                         <th>TOTAL&nbsp;{{ $counter == 0 ? 1 : $counter }}&nbsp;EQUIPOS</th>
                                         <th class="text-left"> </th>
                                         <th>{{ number_format($total_utilization / ($counter == 0 ? 1 : $counter), 0) }}%

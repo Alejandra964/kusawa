@@ -132,7 +132,7 @@ class DashboardController extends Controller
                 }
             }
         }
-           // dd($response);
+        // dd($response);
         return view('admin.real_time.dashboard.operational.control', compact('response', 'forklift', 'warehouses', 'warehouse_id'));
     }
 

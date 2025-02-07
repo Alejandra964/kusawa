@@ -335,7 +335,7 @@
                                                                             class="menu-text">&nbsp;{{__('messages.maintenance')}}</span>
                                                                     </a>
                                                                 </li>
-                                                                <li class="menu-item">
+                                                                <li class="menu-item" id="productivity_menu">
                                                                     <a href="{{ url('operational/productivity') }}"
                                                                         class="menu-link">
                                                                         <span
