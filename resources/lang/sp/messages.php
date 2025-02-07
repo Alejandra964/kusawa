@@ -610,4 +610,7 @@ return [
     "equipment_id" => "ID Equipo",
     "hourmeter" => "Horómetro",
     "maintenance_company" => "Empresa Mantenimiento",
+    "movement_hours" => "Horas en movimiento",
+    "forklift_type" => "Tipo de montacargas",
+    "created_at" => "Creado en",
 ];

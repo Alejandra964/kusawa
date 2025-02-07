@@ -604,5 +604,8 @@ return [
     "nr_of_ignition" => "Nr of Ignition",
     "equipment_id" => "Equipment ID",
     "hourmeter" => "Hour meter",
-    "maintenance_company" => "Maintenance Company"
+    "maintenance_company" => "Maintenance Company",
+    "movement_hours" => "Movement Hours",
+    "forklift_type" => "Forklift Type",
+    "created_at" => "Created At",
 ];

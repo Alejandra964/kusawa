@@ -54,7 +54,7 @@ class DashboardController extends Controller
     {
         $forkliftQuery = Forklift::where('forklifts.company_id', Auth::user()->company_id)
             ->leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names FROM forklifts LEFT JOIN users ON FIND_IN_SET(users.id, forklifts.operator_id) > 0 GROUP BY forklifts.id) as operator_names'), 'forklifts.id', '=', 'operator_names.id')
-            ->with('device', 'company', 'warehouse', 'daily_observed.bad');
+            ->with('device', 'company', 'warehouse', 'daily_observed.bad', 'last_time_checklist');
 
         $warehouses = User::where('type', "Forklift Operator")->pluck('warehouse_id')->toArray();
         $warehouses = Warehouse::whereIn('id', $warehouses)->get();
@@ -94,13 +94,6 @@ class DashboardController extends Controller
                                 $object->forklift->current_operator = $operators[$result]->name;
                             }
                         }
-
-                        $start_position = $this->TcDeviceService->getPositionAtTime($val->deviceId, $from);
-                        $attributes = json_decode($start_position->attributes);
-                        if (isset($val->attributes->io449) && isset($attributes->io449)) {
-                            $object->working_hours = ($val->attributes->io449 - $attributes->io449) / 3600;
-                        }
-
                         $object->position->status = $this->determineStatus($val);
                         break;
                     }
@@ -113,6 +106,7 @@ class DashboardController extends Controller
         $device_ids_str = implode('&deviceId=', $device_ids);
         $data = $this->TcDeviceService->alarms($device_ids_str, $from, $to);
         $events = $this->TcDeviceService->getExitGeofence($device_ids_str, $from, $to);
+        $summary = $this->TcDeviceService->summary($device_ids_str, $from, $to);
 
         foreach ($response as $object) {
             $object->totalExitGeofence = 0;
@@ -130,6 +124,13 @@ class DashboardController extends Controller
                     $object->overspeed = $val['OverSpeed'];
                     $object->idle = $val['idle'];
                     $object->cornering = $val['harshCornering'];
+                }
+            }
+
+            $object->working_hours = 0;
+            foreach ($summary as $val) {
+                if ($object->position && $object->position->deviceId == $val->deviceId) {
+                    $object->working_hours = $val->engineHours / (3600 * 1000);
                 }
             }
         }
@@ -302,9 +303,9 @@ class DashboardController extends Controller
                         $start_position = $this->TcDeviceService->getPositionAtTime($val->deviceId, $from);
                         $attributes = json_decode($start_position->attributes);
                         if (isset($val->attributes->io449) && isset($attributes->io449)) {
-                            $object->working_hours = ($val->attributes->io449 - $attributes->io449) / 3600;
+                            $object->movement_hours = ($val->attributes->io449 - $attributes->io449) / 3600;
                         } else {
-                            $object->working_hours = 0;
+                            $object->movement_hours = 0;
                         }
 
                         if (strtotime($val->serverTime) <= strtotime('-1 hour')) {
@@ -330,7 +331,7 @@ class DashboardController extends Controller
                     $object = new stdClass();
                     $object->forklift = $value;
                     $object->position = null;
-                    $object->working_hours = 0;
+                    $object->movement_hours = 0;
                     array_push($response, $object);
                 } else {
                     $found_position = 0;
@@ -339,7 +340,7 @@ class DashboardController extends Controller
                 $object = new stdClass();
                 $object->forklift = $value;
                 $object->position = null;
-                $object->working_hours = 0;
+                $object->movement_hours = 0;
                 array_push($response, $object);
             }
         }
@@ -348,6 +349,7 @@ class DashboardController extends Controller
 
         $data = $this->TcDeviceService->alarms($device_ids, $from, $to);
         $trips = $this->TcDeviceService->trips($device_ids, $from, $to);
+        $summary = $this->TcDeviceService->summary($device_ids, $from, $to);
 
         foreach ($response as $key => $value) {
             $shift_hours = (int) ($value->forklift->shift != 0 ? $value->forklift->shift : 8);
@@ -380,6 +382,13 @@ class DashboardController extends Controller
                         $response[$key]->utilization = min($response[$key]->utilization, 100);
                         $response[$key]->drivingProductivity = $trip['totalDistance'];
                     }
+                }
+            }
+
+            $response[$key]->working_hours = 0;
+            foreach ($summary as $val) {
+                if ($value->position != null && $value->position->deviceId == $val->deviceId) {
+                    $response[$key]->working_hours = $val->engineHours / (3600 * 1000);
                 }
             }
         }
@@ -1142,7 +1151,7 @@ class DashboardController extends Controller
 
             $response[$key]->daily_inspection = $difference;
             $response[$key]->total_inspection = 0;
-            
+
             foreach ($data as $d) {
                 foreach ($d['hardBreaking'] as $val) {
                     $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);

@@ -609,7 +609,7 @@
                                                 <span style="color:white"> {{ __('messages.working_hours') }}</span>
                                             </div>
                                         </th>
-                                        
+
                                         <th class="th-lg" scope="col">
                                             <div><svg width="22" height="23" viewBox="0 0 22 23" fill="none"
                                                     xmlns="http://www.w3.org/2000/svg">
@@ -1300,7 +1300,8 @@
                                                 @endif
                                             </td>
 
-                                            <td>{{ $value->working_hours ? number_format($value->working_hours, 2) : '-' }}</td>
+                                            <td>{{ $value->working_hours ? number_format($value->working_hours, 2) : '-' }}
+                                            </td>
 
                                             @if ($value->position != null)
                                                 <td deviceId="{{ $value->position->deviceId }}" class="fork_loc">
@@ -1334,9 +1335,10 @@
                                             <td>{{ isset($value->accelerations) ? $value->accelerations : 0 }}</td>
                                             <td>{{ isset($value->overspeed) ? $value->overspeed : 0 }}</td>
                                             <td>{{ isset($value->cornering) ? $value->cornering : 0 }}</td>
-                                            <td>{{ isset($value->forklift->daily_observed) ? count($value->forklift->daily_observed->bad) : 0 }}</td>
+                                            <td>{{ isset($value->forklift->daily_observed) ? count($value->forklift->daily_observed->bad) : 0 }}
+                                            </td>
                                             <td> <span class="svg-icon svg-icon-primary svg-icon-2x checklist-data"
-                                                    data-checklist='@json($value->forklift->daily_checklist ?? [])'><!--begin::Svg Icon | path:C:\wamp64\www\keenthemes\themes\metronic\theme\html\demo1\dist/../src/media/svg/icons\Text\Bullet-list.svg--><svg
+                                                    data-checklist='@json($value->forklift->last_time_checklist ?? [])'><!--begin::Svg Icon | path:C:\wamp64\www\keenthemes\themes\metronic\theme\html\demo1\dist/../src/media/svg/icons\Text\Bullet-list.svg--><svg
                                                         xmlns="http://www.w3.org/2000/svg"
                                                         xmlns:xlink="http://www.w3.org/1999/xlink" width="24px"
                                                         height="24px" viewBox="0 0 24 24" version="1.1">
@@ -1443,26 +1445,25 @@
                 <table id="checklist_table" class="table table-striped text-center">
                     <thead>
                         <tr>
-                            <th>checklist_name</th>
-                            <th>checklist_status</th>
-                            <th>checklist_date</th>
-                            <th>checklist_time</th>
+                            <th>{{__('messages.forklift_type')}}</th>
+                            <th>{{__('messages.shift_hours')}}</th>
+                            <th>{{__('messages.shift')}}</th>
+                            <th>{{__('messages.created_at')}}</th>
                         </tr>
                     </thead>
                     <tbody id="checklist_table_body">
-                        <tr>
+                        <!-- <tr>
                             <td>-</td>
                             <td>-</td>
                             <td>-</td>
                             <td>-</td>
-                        </tr>
+                        </tr> -->
                     </tbody>
                 </table>
             </div>
         </div>
     </div>
 </div>
-
 
 <div class="modal fade p-5" id="activitiesModal" tabindex="-1" role="dialog" aria-labelledby="activitiesModalLabel"
     aria-hidden="true">
@@ -2430,14 +2431,38 @@
 
     $(document).on('click', '.checklist-data', function () {
         let checklist = $(this).attr('data-checklist');
+
         try {
             checklist = JSON.parse(checklist);
-            console.log(checklist);
+            let tableBody = $('#checklist_table_body');
+            tableBody.empty();
+
+            if (checklist.length > 0) {
+                checklist.forEach(data => {
+                    let createdAt = new Date(data.created_at).toLocaleString();
+                    let shiftHours = data.shift_hours || '-';
+                    let forkliftType = data.forklift_type || '-';
+                    let shift = data.shift || '-';
+
+                    let row = `<tr>
+                                <td>${forkliftType}</td>
+                                <td>${shiftHours}</td>
+                                <td>${shift}</td>
+                                <td>${createdAt}</td>
+                            </tr>`;
+
+                    tableBody.append(row);
+                });
+            } else {
+                tableBody.append('<tr><td colspan="4" class="text-center text-danger"><strong>No Checklists Available</strong></td></tr>');
+            }
+
         } catch (e) {
             console.error("Invalid JSON data:", checklist);
+            $('#checklist_table_body').html('<tr><td colspan="4" class="text-center text-danger">Error loading data</td></tr>');
         }
-        $('#checkListModal').modal('show');
 
+        $('#checkListModal').modal('show');
     });
 </script>
 
