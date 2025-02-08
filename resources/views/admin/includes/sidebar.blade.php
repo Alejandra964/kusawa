@@ -424,10 +424,10 @@
                                                         <div class="menu-submenu">
                                                             <ul class="menu-subnav">
                                                                 <li class="menu-item" id="performance_equipment_menu">
-                                                                    <a href="{{ url('admin/performance/equipments') }}"
+                                                                    <a href="{{ url('admin/performance/forklifts') }}"
                                                                         class="menu-link">
                                                                         <span
-                                                                            class="menu-text">&nbsp;{{__('messages.equipment')}}</span>
+                                                                            class="menu-text">&nbsp;{{__('messages.forklifts')}}</span>
                                                                     </a>
                                                                 </li>
                                                                 <li class="menu-item" id="performance_operator_menu">
@@ -456,10 +456,10 @@
                                                         <div class="menu-submenu">
                                                             <ul class="menu-subnav">
                                                                 <li class="menu-item" id="scoring_equipment_menu">
-                                                                    <a href="{{ url('admin/scoring/equipments') }}"
+                                                                    <a href="{{ url('admin/scoring/forklifts') }}"
                                                                         class="menu-link">
                                                                         <span
-                                                                            class="menu-text">&nbsp;{{__('messages.equipment')}}</span>
+                                                                            class="menu-text">&nbsp;{{__('messages.forklifts')}}</span>
                                                                     </a>
                                                                 </li>
                                                                 <li class="menu-item" id="scoring_operator_menu">

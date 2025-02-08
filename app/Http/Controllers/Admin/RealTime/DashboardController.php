@@ -56,6 +56,7 @@ class DashboardController extends Controller
 
         $warehouses = User::where('type', "Forklift Operator")->pluck('warehouse_id')->toArray();
         $warehouses = Warehouse::whereIn('id', $warehouses)->get();
+
         $warehouse_id = $request->warehouse_id ?? 0;
         if ($warehouse_id != 0) {
             $forkliftQuery->where('warehouse_id', $warehouse_id);
@@ -132,7 +133,78 @@ class DashboardController extends Controller
                 }
             }
         }
-        // dd($response);
+
+        if ($request->has('by_warehouse')) {
+            $groupedResponse = [];
+            foreach ($response as $item) {
+                $warehouseName = $item->forklift->warehouse ? $item->forklift->warehouse->name : 'No Warehouse';
+
+                if (!isset($groupedResponse[$warehouseName])) {
+                    $groupedResponse[$warehouseName] = [
+                        'warehouse' => $warehouseName,
+                        'totalExitGeofence' => 0,
+                        'working_hours' => 0,
+                        'idle' => 0,
+                        'braking' => 0,
+                        'accelerations' => 0,
+                        'overspeed' => 0,
+                        'cornering' => 0,
+                        'impacts' => 0,
+                        'equipment_count' => 0,
+                        'operator_ids' => [],
+                        'nr_checklist' => 0,
+                    ];
+                }
+
+                // Sum equipment count
+                $groupedResponse[$warehouseName]['equipment_count'] += 1;
+
+                // Collect operator IDs for unique count
+                $operatorIds = explode(',', $item->forklift->operator_id ?? '');
+                $operatorIds = array_filter($operatorIds);
+                foreach ($operatorIds as $opId) {
+                    $groupedResponse[$warehouseName]['operator_ids'][] = $opId;
+                }
+
+                $groupedResponse[$warehouseName]['nr_checklist'] += $item->forklift->total_inspections_count ?? 0;
+
+                $groupedResponse[$warehouseName]['totalExitGeofence'] += $item->totalExitGeofence ?? 0;
+                $groupedResponse[$warehouseName]['working_hours'] += $item->working_hours ?? 0;
+                $groupedResponse[$warehouseName]['idle'] += $item->idle ?? 0;
+                $groupedResponse[$warehouseName]['braking'] += $item->braking ?? 0;
+                $groupedResponse[$warehouseName]['accelerations'] += $item->accelerations ?? 0;
+                $groupedResponse[$warehouseName]['overspeed'] += $item->overspeed ?? 0;
+                $groupedResponse[$warehouseName]['cornering'] += $item->cornering ?? 0;
+                $groupedResponse[$warehouseName]['impacts'] += $item->impacts ?? 0;
+            }
+
+            foreach ($groupedResponse as $key => $data) {
+                $operatorIds = $data['operator_ids'];
+                $groupedResponse[$key]['operator_count'] = count(array_unique($operatorIds));
+                unset($groupedResponse[$key]['operator_ids']);
+            }
+
+            $groupedResponse = array_values($groupedResponse);
+
+            $perPage = $request->input('perPage', 10);
+            $currentPage = $request->input('page', 1);
+            $offset = ($currentPage - 1) * $perPage;
+            $paginatedData = array_slice($groupedResponse, $offset, $perPage);
+
+            $response = new \Illuminate\Pagination\LengthAwarePaginator(
+                $paginatedData,
+                count($groupedResponse),
+                $perPage,
+                $currentPage,
+                [
+                    'path' => $request->url(),
+                    'query' => $request->query(),
+                ]
+            );
+
+            return view('admin.real_time.bywarehouse.operational.control', compact('response', 'forklift', 'warehouses', 'warehouse_id'));
+        }
+
         return view('admin.real_time.dashboard.operational.control', compact('response', 'forklift', 'warehouses', 'warehouse_id'));
     }
 
@@ -209,7 +281,7 @@ class DashboardController extends Controller
 
         $data = $this->TcDeviceService->maintenanceAlarmsCount($device_ids, $current_date . 'T04:00:00Z', date('Y-m-d', strtotime($current_date . " +1 day")) . "T04:00:00Z");
         $events = $this->TcDeviceService->getIgnitionOn($device_ids, $from, $to);
-        // dd($events);
+
         foreach ($response as $value) {
             $value->temperature = 0;
             $value->oil = 0;
@@ -230,7 +302,57 @@ class DashboardController extends Controller
                 }
             }
         }
-        // dd($response);
+
+        if ($request->has('by_warehouse')) {
+            $groupedResponse = [];
+            foreach ($response as $item) {
+                $warehouseName = $item->forklift->warehouse ? $item->forklift->warehouse->name : 'No Warehouse';
+                if (!isset($groupedResponse[$warehouseName])) {
+                    $groupedResponse[$warehouseName] = [
+                        'warehouse' => $warehouseName,
+                        'ignitionCount' => 0,
+                        'temperature' => 0,
+                        'oil' => 0,
+                        'transmission' => 0,
+                        'completed_corrective_count' => 0,
+                        'daily_observed_bad_count' => 0,
+                        'total_inspections_count' => 0,
+                        'observed_inspections_count' => 0,
+                        'equipment_count' => 0,
+                    ];
+                }
+                $groupedResponse[$warehouseName]['equipment_count'] += 1;
+                $groupedResponse[$warehouseName]['ignitionCount'] += $item->ignitionCount ?? 0;
+                $groupedResponse[$warehouseName]['temperature'] += $item->temperature ?? 0;
+                $groupedResponse[$warehouseName]['oil'] += $item->oil ?? 0;
+                $groupedResponse[$warehouseName]['transmission'] += $item->transmission ?? 0;
+                $groupedResponse[$warehouseName]['completed_corrective_count'] += $item->forklift->completed_corrective_count ?? 0;
+                $groupedResponse[$warehouseName]['daily_observed_bad_count'] += isset($item->forklift->daily_observed) ? count($item->forklift->daily_observed->bad) : 0;
+                $groupedResponse[$warehouseName]['total_inspections_count'] += $item->forklift->total_inspections_count ?? 0;
+                $groupedResponse[$warehouseName]['observed_inspections_count'] += $item->forklift->observed_inspections_count ?? 0;
+            }
+
+            $groupedResponse = array_values($groupedResponse);
+
+            $perPage = $request->input('perPage', 10);
+            $currentPage = $request->input('page', 1);
+            $offset = ($currentPage - 1) * $perPage;
+            $paginatedData = array_slice($groupedResponse, $offset, $perPage);
+
+            $response = new \Illuminate\Pagination\LengthAwarePaginator(
+                $paginatedData,
+                count($groupedResponse),
+                $perPage,
+                $currentPage,
+                [
+                    'path' => $request->url(),
+                    'query' => $request->query(),
+                ]
+            );
+
+            return view('admin.real_time.bywarehouse.operational.maintenance', compact('response', 'forklift', 'warehouses', 'warehouse_id'));
+        }
+
         return view('admin.real_time.dashboard.operational.maintenance', compact('response', 'forklift', 'warehouses', 'warehouse_id'));
     }
 
@@ -353,7 +475,7 @@ class DashboardController extends Controller
         $data = $this->TcDeviceService->alarms($device_ids, $from, $to);
         $trips = $this->TcDeviceService->trips($device_ids, $from, $to);
         $summary = $this->TcDeviceService->summary($device_ids, $from, $to);
-        // dd($summary);
+
         foreach ($response as $key => $value) {
             $shift_hours = (int) ($value->forklift->shift != 0 ? $value->forklift->shift : 8);
 
@@ -395,12 +517,71 @@ class DashboardController extends Controller
                 }
             }
         }
+
+        if ($request->has('by_warehouse')) {
+            $groupedResponse = [];
+            foreach ($response as $item) {
+                $warehouseName = $item->forklift->warehouse ? $item->forklift->warehouse->name : 'No Warehouse';
+
+                if (!isset($groupedResponse[$warehouseName])) {
+                    $groupedResponse[$warehouseName] = [
+                        'warehouse' => $warehouseName,
+                        'total_equipments' => 0,
+                        'total_utilization' => 0,
+                        'total_idle' => 0,
+                        'total_ignition' => 0,
+                        'total_working_hours' => 0,
+                        'total_movement_hours' => 0,
+                        'total_load_weight' => 0,
+                        'total_idle_alarms' => 0,
+                    ];
+                }
+
+                $groupedResponse[$warehouseName]['total_equipments'] += 1;
+                $groupedResponse[$warehouseName]['total_utilization'] += $item->forklift->status == 'Maintenance' ? 0 : 100;
+                $groupedResponse[$warehouseName]['total_idle'] += (int) $item->idle;
+                $groupedResponse[$warehouseName]['total_ignition'] += (int) $item->utilization;
+                $groupedResponse[$warehouseName]['total_working_hours'] += $item->working_hours ?? 0;
+                $groupedResponse[$warehouseName]['total_movement_hours'] += $item->movement_hours ?? 0;
+                $groupedResponse[$warehouseName]['total_load_weight'] += $item->load_weight ?? 0;
+                $groupedResponse[$warehouseName]['total_idle_alarms'] += $item->idle_alarms ?? 0;
+            }
+
+            // Calculate averages and totals
+            foreach ($groupedResponse as &$warehouse) {
+                $warehouse['average_working_productivity'] = $warehouse['total_working_hours'] / ($warehouse['total_movement_hours'] ?: 1);
+                $warehouse['average_driving_productivity'] = $warehouse['total_movement_hours'] / ($warehouse['total_working_hours'] ?: 1);
+                $warehouse['average_load_productivity'] = $warehouse['total_load_weight'] / ($warehouse['total_working_hours'] ?: 1);
+                $warehouse['average_potential_use'] = $warehouse['total_working_hours'] / 24;
+                $warehouse['total_idle_alarms'] = $warehouse['total_idle_alarms']; // Already in minutes
+            }
+
+            $groupedResponse = array_values($groupedResponse);
+
+            $perPage = $request->input('perPage', 10);
+            $currentPage = $request->input('page', 1);
+            $offset = ($currentPage - 1) * $perPage;
+            $paginatedData = array_slice($groupedResponse, $offset, $perPage);
+
+            $response = new \Illuminate\Pagination\LengthAwarePaginator(
+                $paginatedData,
+                count($groupedResponse),
+                $perPage,
+                $currentPage,
+                [
+                    'path' => $request->url(),
+                    'query' => $request->query(),
+                ]
+            );
+
+            return view('admin.real_time.bywarehouse.operational.productivity', compact('response', 'forklift', 'warehouses', 'warehouse_id'));
+        }
+
         return view('admin.real_time.dashboard.operational.productivity', compact('response', 'forklift', 'warehouses', 'warehouse_id'));
     }
 
     public function operationalSecurity(Request $request)
     {
-
         $current_date = date('Y-m-d');
         $from = new DateTime($current_date . 'T04:00:00Z');
         $to = new DateTime($current_date . 'T23:59:59Z');
@@ -437,6 +618,7 @@ class DashboardController extends Controller
         $response = [];
         $found_position = 0;
         $device_array = [];
+
         foreach ($forklift as $key => $value) {
             if ($value->device != null) {
                 foreach ($data as $val) {
@@ -474,7 +656,6 @@ class DashboardController extends Controller
                     $object = new stdClass();
                     $object->forklift = $value;
                     $object->position = null;
-                    // dd($object);
                     array_push($response, $object);
                 } else {
                     $found_position = 0;
@@ -483,7 +664,6 @@ class DashboardController extends Controller
                 $object = new stdClass();
                 $object->forklift = $value;
                 $object->position = null;
-                // dd($object);
                 array_push($response, $object);
             }
         }
@@ -493,7 +673,6 @@ class DashboardController extends Controller
         $events = $this->TcDeviceService->getExitGeofence($device_ids, $from, $to);
 
         foreach ($response as $key => $value) {
-
             $value->totalExitGeofence = 0;
             foreach ($events as $event) {
                 if ($value->position && $value->position->deviceId == $event->deviceid) {
@@ -515,7 +694,58 @@ class DashboardController extends Controller
                 }
             }
         }
-        // dd($response);
+
+        if ($request->has('by_warehouse')) {
+            $groupedResponse = [];
+            foreach ($response as $item) {
+                $warehouseName = $item->forklift->warehouse ? $item->forklift->warehouse->name : 'No Warehouse';
+                if (!isset($groupedResponse[$warehouseName])) {
+                    $groupedResponse[$warehouseName] = [
+                        'warehouse' => $warehouseName,
+                        'totalExitGeofence' => 0,
+                        'daily_checklist_count' => 0,
+                        'daily_observed_good_count' => 0,
+                        'daily_observed_bad_count' => 0,
+                        'braking' => 0,
+                        'impacts' => 0,
+                        'accelerations' => 0,
+                        'total_equipments' => 0,
+                    ];
+                }
+                $groupedResponse[$warehouseName]['total_equipments'] += 1;
+                $groupedResponse[$warehouseName]['totalExitGeofence'] += $item->totalExitGeofence ?? 0;
+                $groupedResponse[$warehouseName]['daily_checklist_count'] += $item->forklift->daily_checklist != null ? 1 : 0;
+                $groupedResponse[$warehouseName]['daily_observed_good_count'] += isset($item->forklift->daily_observed) ? count($item->forklift->daily_observed->good) : 0;
+                $groupedResponse[$warehouseName]['daily_observed_bad_count'] += isset($item->forklift->daily_observed) ? count($item->forklift->daily_observed->bad) : 0;
+                $groupedResponse[$warehouseName]['braking'] += $item->braking ?? 0;
+                $groupedResponse[$warehouseName]['impacts'] += $item->impacts ?? 0;
+                $groupedResponse[$warehouseName]['accelerations'] += $item->accelerations ?? 0;
+            }
+
+            // Convert grouped data to array for pagination
+            $groupedResponse = array_values($groupedResponse);
+
+            // Paginate the grouped data
+            $perPage = $request->input('perPage', 10);
+            $currentPage = $request->input('page', 1);
+            $offset = ($currentPage - 1) * $perPage;
+            $paginatedData = array_slice($groupedResponse, $offset, $perPage);
+
+            $response = new \Illuminate\Pagination\LengthAwarePaginator(
+                $paginatedData,
+                count($groupedResponse),
+                $perPage,
+                $currentPage,
+                [
+                    'path' => $request->url(),
+                    'query' => $request->query(),
+                ]
+            );
+
+            // Return the view with the grouped and paginated data
+            return view('admin.real_time.bywarehouse.operational.security', compact('response', 'forklift', 'warehouses', 'warehouse_id'));
+        }
+
         return view('admin.real_time.dashboard.operational.security', compact('response', 'forklift', 'warehouses', 'warehouse_id'));
     }
 
@@ -613,7 +843,7 @@ class DashboardController extends Controller
         return view('admin.real_time.dashboard.documents.warehouse', compact('warehouse'));
     }
 
-    public function performanceEquipment(Request $request)
+    public function performanceForklift(Request $request)
     {
         $current_date = date('Y-m-d');
         $from = new DateTime($current_date . 'T04:00:00Z');
@@ -937,7 +1167,7 @@ class DashboardController extends Controller
         return view('admin.real_time.dashboard.performance.warehouse', compact('response', 'warehouse'));
     }
 
-    public function scoringEquipment(Request $request)
+    public function scoringForklift(Request $request)
     {
         $current_date = date('Y-m-d');
         $from = date('Y-m-d\TH:i:s\Z', strtotime('-4 hours', strtotime($current_date . 'T00:00:00Z')));
@@ -1117,8 +1347,18 @@ class DashboardController extends Controller
 
     public function scoringWarehouse(Request $request)
     {
-        $warehouse = Warehouse::with('company')->paginate($request->input('perPage', 10));
+        $warehouseQuery = User::with('company', 'warehouse');
         $forklift = Forklift::where('id', '>', 0)->with('device', 'warehouse')->get();
+
+        $warehouses = User::where('type', "Forklift Operator");
+        $warehouses = $warehouses->pluck('warehouse_id')->toArray();
+        $warehouses = Warehouse::whereIn('id', $warehouses)->get();
+        $warehouse_id = 0;
+        if (isset($request->warehouse_id) && $request->warehouse_id != 0) {
+            $warehouse_id = $request->warehouse_id;
+            $warehouseQuery->where('warehouse_id', $warehouse_id);
+        }
+        $warehouse = $warehouseQuery->paginate($request->input('perPage', 10));
 
         $device_ids = [];
         $warehouse_ids = [];
@@ -1208,7 +1448,7 @@ class DashboardController extends Controller
             }
         }
 
-        return view('admin.real_time.dashboard.scoring.warehouse', compact('response', 'warehouse'));
+        return view('admin.real_time.dashboard.scoring.warehouse', compact('response', 'warehouse', 'warehouses', 'warehouse_id'));
     }
 
     public function geoliftCae(Request $request)
