@@ -743,11 +743,21 @@ class DashboardController extends Controller
 
     public function documentForklift(Request $request)
     {
-        $forklift = Forklift::select('forklifts.*', DB::raw('operator_names.operator_names'))
+        $forkliftQuery = Forklift::select('forklifts.*', DB::raw('operator_names.operator_names'))
             ->where('company_id', Auth::user()->company_id)
             ->leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names FROM forklifts LEFT JOIN users ON FIND_IN_SET(users.id, forklifts.operator_id) > 0 GROUP BY forklifts.id) as operator_names'), 'forklifts.id', '=', 'operator_names.id')
-            ->with('device', 'company', 'warehouse')
-            ->paginate($request->input('perPage', 10));
+            ->with('device', 'company', 'warehouse');
+
+        $warehouses = User::where('type', "Forklift Operator");
+        $warehouses = $warehouses->pluck('warehouse_id')->toArray();
+        $warehouses = Warehouse::whereIn('id', $warehouses)->get();
+        $warehouse_id = 0;
+        if (isset($request->warehouse_id) && $request->warehouse_id != 0) {
+            $warehouse_id = $request->warehouse_id;
+            $forkliftQuery->where('warehouse_id', $warehouse_id);
+        }
+        $forklift = $forkliftQuery->paginate($request->input('perPage', 10));
+
         $device_ids = '';
         $data = $this->TcDeviceService->positions();
         $response = [];
@@ -819,13 +829,23 @@ class DashboardController extends Controller
             }
         }
 
-        return view('user.real_time.dashboard.documents.forklift', compact('response', 'forklift'));
+        return view('user.real_time.dashboard.documents.forklift', compact('response', 'forklift', 'warehouses', 'warehouse_id'));
     }
 
     public function documentOperator(Request $request)
     {
-        $operator = User::where('type', "Forklift Operator")->where('company_id', Auth::user()->company_id)->with('company', 'warehouse')->paginate($request->input('perPage', 10));
-        return view('user.real_time.dashboard.documents.operator', compact('operator'));
+        $operatorQuery = User::where('type', "Forklift Operator")->where('company_id', Auth::user()->company_id)->with('company', 'warehouse');
+
+        $warehouses = User::where('type', "Forklift Operator");
+        $warehouses = $warehouses->pluck('warehouse_id')->toArray();
+        $warehouses = Warehouse::whereIn('id', $warehouses)->get();
+        $warehouse_id = 0;
+        if (isset($request->warehouse_id) && $request->warehouse_id != 0) {
+            $warehouse_id = $request->warehouse_id;
+            $operatorQuery->where('warehouse_id', $warehouse_id);
+        }
+        $operator = $operatorQuery->paginate($request->input('perPage', 10));
+        return view('user.real_time.dashboard.documents.operator', compact('operator', 'warehouses', 'warehouse_id'));
     }
 
     public function documentWarehouse(Request $request)
@@ -846,10 +866,19 @@ class DashboardController extends Controller
         $from = $from->format('Y-m-d\TH:i:s\Z');
         $to = $to->format('Y-m-d\TH:i:s\Z');
 
-        $forklift = Forklift::where('company_id', Auth::user()->company_id)
+        $forkliftQuery = Forklift::where('company_id', Auth::user()->company_id)
             ->with('pending_maintenance', 'general_hours')
-            ->withCount('expired_general', 'expired_preventive', 'expired_corrective')
-            ->paginate($request->input('perPage', 10));
+            ->withCount('expired_general', 'expired_preventive', 'expired_corrective');
+
+        $warehouses = User::where('type', "Forklift Operator");
+        $warehouses = $warehouses->pluck('warehouse_id')->toArray();
+        $warehouses = Warehouse::whereIn('id', $warehouses)->get();
+        $warehouse_id = 0;
+        if (isset($request->warehouse_id) && $request->warehouse_id != 0) {
+            $warehouse_id = $request->warehouse_id;
+            $forkliftQuery->where('warehouse_id', $warehouse_id);
+        }
+        $forklift = $forkliftQuery->paginate($request->input('perPage', 10));
 
         $device_ids = '';
         $data = $this->TcDeviceService->positions();
@@ -927,7 +956,7 @@ class DashboardController extends Controller
                 }
             }
         }
-        return view('user.real_time.dashboard.performance.equipment', compact('response', 'forklift'));
+        return view('user.real_time.dashboard.performance.equipment', compact('response', 'forklift', 'warehouses', 'warehouse_id'));
     }
 
     public function performanceOperator(Request $request)
@@ -1174,10 +1203,21 @@ class DashboardController extends Controller
         $from = date('Y-m-d\TH:i:s\Z', strtotime('-4 hours', strtotime($current_date . 'T00:00:00Z')));
         $to = date('Y-m-d\TH:i:s\Z', strtotime('-4 hours', strtotime($current_date . 'T23:59:59Z')));
 
-        $forklift = Forklift::where('company_id', Auth::user()->company_id)
+        $forkliftQuery = Forklift::where('company_id', Auth::user()->company_id)
             ->with('pending_maintenance', 'general_hours')
-            ->withCount('expired_general', 'expired_preventive', 'expired_corrective')
-            ->paginate($request->input('perPage', 10));
+            ->withCount('expired_general', 'expired_preventive', 'expired_corrective');
+
+
+        $warehouses = User::where('type', "Forklift Operator");
+        $warehouses = $warehouses->pluck('warehouse_id')->toArray();
+        $warehouses = Warehouse::whereIn('id', $warehouses)->get();
+        $warehouse_id = 0;
+        if (isset($request->warehouse_id) && $request->warehouse_id != 0) {
+            $warehouse_id = $request->warehouse_id;
+            $forkliftQuery->where('warehouse_id', $warehouse_id);
+        }
+        $forklift = $forkliftQuery->paginate($request->input('perPage', 10));
+
         $device_ids = '';
         $data = $this->TcDeviceService->positions();
         $response = [];
@@ -1223,7 +1263,7 @@ class DashboardController extends Controller
                 array_push($response, $object);
             }
         }
-        return view('user.real_time.dashboard.scoring.equipment', compact('response', 'forklift'));
+        return view('user.real_time.dashboard.scoring.equipment', compact('response', 'forklift', 'warehouses', 'warehouse_id'));
     }
 
     public function scoringOperator(Request $request)
@@ -1436,7 +1476,7 @@ class DashboardController extends Controller
                 }
             }
         }
-        
+
         return view('user.real_time.dashboard.scoring.warehouse', compact('response', 'warehouse', 'warehouses', 'warehouse_id'));
     }
 }

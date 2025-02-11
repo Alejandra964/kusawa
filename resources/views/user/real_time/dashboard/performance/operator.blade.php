@@ -36,6 +36,17 @@
     <link href="{{ asset('/assets/css/themes/layout/aside/light.css?v=7.0.5') }}" rel="stylesheet" type="text/css" />
     <!--end::Layout Themes-->
     <link rel="shortcut icon" href="{{ asset('/assets/media/logos/geoliftec-title-logo.png') }}" />
+
+    <style>
+        th:nth-child(2),
+        td:nth-child(2) {
+            position: sticky;
+            left: 0;
+            background-color: white;
+            z-index: 1;
+        }
+    </style>
+
 </head>
 <div id="kt_app_content " class="app-content  flex-column-fluid pt-0">
     <!--begin::Content container-->
