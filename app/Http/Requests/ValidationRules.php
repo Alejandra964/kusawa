@@ -12,7 +12,7 @@ class ValidationRules
             'password' => 'required',
         ];
     }
-    
+
     public function driverFcmTokenUpdateValidationRules(): array
     {
         return [
@@ -45,6 +45,104 @@ class ValidationRules
             // 'group_id' => 'required',
             // 'sub_group_id' => 'required',
             'type' => 'required|in:fuel,electric',
+        ];
+    }
+
+    public function technicianLogInValidationRules(): array
+    {
+        return [
+            'email' => 'required|exists:users,email,type,Technician',
+            'password' => 'required',
+        ];
+    }
+
+    public function updateProfileValidationRules(): array
+    {
+        return [
+            'name' => "required",
+            'phone' => "required",
+            'address' => "required",
+            'email' => "required",
+        ];
+    }
+
+    public function updatePasswordValidationRules(): array
+    {
+        return [
+            'old_password' => "required",
+            'password' => "required",
+        ];
+    }
+
+    public function maintenanceCreateValidationRules(): array
+    {
+        return [
+            'equipment_id' => "required",
+            'hour_meter' => "required",
+            'maintenance_type' => "required",
+            'maintenance_reason' => "required",
+            'maintenance_workplace' => "required",
+            'start_date' => "required",
+            'end_date' => "required",
+            'start_time' => "required",
+            'end_time' => "required",
+            'effective_work_hour' => "required",
+            'operational_equipment' => "required",
+            'maintenance_company' => "required",
+            'preformed_repair' => "required",
+            'spare_part' => "required",
+            'last_required_repair' => "required",
+            'required_repair' => "required",
+            'observation' => "required",
+        ];
+    }
+
+    public function maintenanceUpdateValidationRules(): array
+    {
+        return [
+            'equipment_id' => "required",
+            'hour_meter' => "required",
+            'maintenance_type' => "required",
+            'maintenance_reason' => "required",
+            'maintenance_workplace' => "required",
+            'start_date' => "required",
+            'end_date' => "required",
+            'start_time' => "required",
+            'end_time' => "required",
+            'effective_work_hour' => "required",
+            'operational_equipment' => "required",
+            'maintenance_company' => "required",
+            'preformed_repair' => "required",
+            'spare_part' => "required",
+            'last_required_repair' => "required",
+            'required_repair' => "required",
+            'observation' => "required",
+        ];
+    }
+
+    public function scanValidationRules(): array
+    {
+        return [
+            'equipment_id' => "required",
+        ];
+    }
+    public function maintenanceDeleteValidationRules(): array
+    {
+        return [
+            'equipment_id' => "required",
+        ];
+    }
+    public function maintenanceCompleteValidationRules(): array
+    {
+        return [
+            'equipment_id' => "required",
+        ];
+    }
+
+    public function maintenanceGetValidationRules(): array
+    {
+        return [
+            'equipment_id' => "required",
         ];
     }
 }

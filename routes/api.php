@@ -5,6 +5,10 @@ use App\Http\Controllers\API\InspectionController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
+
+use App\Http\Controllers\API\Technician\AuthenticationController as TechnicianAuthenticationController;
+use App\Http\Controllers\API\Technician\MaintenanceController as TechnicianMaintenanceController;
+
 /*
 |--------------------------------------------------------------------------
 | API Routes
@@ -17,6 +21,7 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::post('/login', [AuthenticationController::class, 'login']);
+Route::post('/technician/login', [TechnicianAuthenticationController::class, 'login']);
 
 Route::middleware('auth:api')->group(function () {
     Route::get('/logout', [AuthenticationController::class, 'logout']);
@@ -31,7 +36,22 @@ Route::middleware('auth:api')->group(function () {
     Route::get('get/custom/inspections', [InspectionController::class, 'customInspections']);
     Route::get('get/custom/inspection/details/{id}', [InspectionController::class, 'customInspectionsDetails']);
     Route::post('store/custom/inspection/details', [InspectionController::class, 'storeCustomInspectionsDetails']);
-    Route::post('update/fcm/token', [AuthenticationController::class, 'updateFcmToken']);
-    
-    
+    Route::post('update/fcm/token', [AuthenticationController::class, 'updassteFcmToken']);
+});
+
+//  Technicians Route
+Route::middleware('auth:api')->prefix('technician')->group(function () {
+    Route::get('/get/profile', [TechnicianAuthenticationController::class, 'profile']); 
+    Route::post('/update/profile', [TechnicianAuthenticationController::class, 'updateProfile']); 
+    Route::post('/update/password', [TechnicianAuthenticationController::class, 'updatePassword']); 
+    Route::get('/logout', [TechnicianAuthenticationController::class, 'logout']);
+
+
+    // Maintenance
+    Route::get('/get/maintenance', [TechnicianMaintenanceController::class, 'get']); 
+    Route::post('/create/maintenance', [TechnicianMaintenanceController::class, 'create']); 
+    Route::post('/update/maintenance', [TechnicianMaintenanceController::class, 'update']); 
+    Route::get('/delete/maintenance', [TechnicianMaintenanceController::class, 'delete']); 
+    Route::get('/complete/maintenance', [TechnicianMaintenanceController::class, 'complete']); 
+
 });

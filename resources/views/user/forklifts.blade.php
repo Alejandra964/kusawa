@@ -823,11 +823,15 @@
                 render: function (data, type, row, meta) {
                     return meta.row + meta.settings._iDisplayStart + 1;
                 }
-            }, {
+            },
+            {
                 data: 'reg_no',
-                title: '{!! __('messages.forklift_id') !!}'
-
-            }, {
+                title: '{{ __('messages.registration') }}',
+                render: function (data, type, row) {
+                    return `<a href="javascript:void(0);" id="print_qr" qr_data="${data}">${data}</a>`;
+                }
+            },
+            {
                 data: 'make',
                 title: '{{ __('messages.make') }}',
                 render: function (data, type, row) {
