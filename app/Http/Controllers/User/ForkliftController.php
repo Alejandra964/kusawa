@@ -10,6 +10,7 @@ use App\Models\Device;
 use App\Models\Forklift;
 use App\Models\Maintenance;
 use App\Models\Warehouse;
+use SimpleSoftwareIO\QrCode\Facades\QrCode;
 use Yajra\DataTables\DataTables;
 use URL;
 use App\Services\GeofenceService;
@@ -48,10 +49,15 @@ class ForkliftController extends Controller
                 } else {
                     $forklifts[$key]->operator_names = [];
                 }
+
+                $qrCode = QrCode::size(100)->generate($value->reg_no);
+                $forklifts[$key]->qr_code = $qrCode;
             }
             return DataTables::of($forklifts)->editColumn('logo', function ($img) {
                 $path = URL::asset('assets/media/company-profile-images/' . $img->logo);
                 return "<img src='" . $path . "' height='120' width='120'>";
+            })->editColumn('reg_no', function ($forklift) {
+                return $forklift->qr_code;
             })->escapeColumns([])->make(true);
         }
         $companies = Company::get();

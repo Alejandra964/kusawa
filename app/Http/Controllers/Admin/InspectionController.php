@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Company;
 use App\Models\CustomInspectionQuestions;
 use App\Models\Forklift;
 use App\Models\ForkliftInspection;
@@ -32,7 +33,7 @@ class InspectionController extends Controller
     public function index(Request $request)
     {
         if ($request->ajax()) {
-            $users = ForkliftInspection::where('custom', 1)->where('rotuine', 1)->with('forklift', 'operator','bad')->orderBy('created_at','desc')->get();
+            $users = ForkliftInspection::where('custom', 1)->where('rotuine', 1)->with('forklift', 'operator', 'bad')->orderBy('created_at', 'desc')->get();
             return DataTables::of($users)->make(true);
         }
         return view('admin/inspections');
@@ -47,35 +48,52 @@ class InspectionController extends Controller
     public function fuel(Request $request)
     {
         if ($request->ajax()) {
-            $forklift_ids = Forklift::where('id','>',0)->pluck('id');
-            // dd($forklift_ids);
-            $users = ForkliftInspection::whereIn('forklift_id', $forklift_ids)->where('custom', 1)->where('forklift_type','fuel')->where('rotuine', 1)->with('forklift', 'operator', 'bad','group','subgroup')->orderBy('created_at', 'desc')->get();
+            if ($request->company_id && $request->company_id != 0) {
+                $forklift_ids = Forklift::where('company_id', $request->company_id)->pluck('id');
+            } else {
+                $forklift_ids = Forklift::where('id', '>', 0)->pluck('id');
+            }
+
+            $users = ForkliftInspection::whereIn('forklift_id', $forklift_ids)
+                ->where('custom', 1)
+                ->where('forklift_type', 'fuel')
+                ->where('rotuine', 1)
+                ->with('forklift.company', 'operator', 'bad', 'group', 'subgroup')
+                ->orderBy('created_at', 'desc')
+                ->get();
+
             return DataTables::of($users)->make(true);
         }
-        return view('admin.fuel_inspections');
+
+        $companies = Company::all();
+        return view('admin.real_time.dashboard.geoliftcheck.fuel_inspections', compact('companies'));
     }
     public function electric(Request $request)
     {
         if ($request->ajax()) {
-            $forklift_ids = Forklift::where('id','>',0)->pluck('id');
-            // dd($forklift_ids);
-            $users = ForkliftInspection::whereIn('forklift_id', $forklift_ids)->where('custom', 1)->where('forklift_type','electric')->where('rotuine', 1)->with('forklift', 'operator', 'bad','group','subgroup')->orderBy('created_at', 'desc')->get();
+            if ($request->company_id && $request->company_id != 0) {
+                $forklift_ids = Forklift::where('company_id', $request->company_id)->pluck('id');
+            } else {
+                $forklift_ids = Forklift::where('id', '>', 0)->pluck('id');
+            }
+            $users = ForkliftInspection::whereIn('forklift_id', $forklift_ids)->where('custom', 1)->where('forklift_type', 'electric')->where('rotuine', 1)->with('forklift.company', 'operator', 'bad', 'group', 'subgroup')->orderBy('created_at', 'desc')->get();
             return DataTables::of($users)->make(true);
         }
-        return view('admin.electric_inspections');
+        $companies = Company::all();
+        return view('admin.real_time.dashboard.geoliftcheck.electric_inspections', compact('companies'));
     }
 
     public function details($id)
     {
         $detail = ForkliftInspection::where('id', $id)->with('forklift', 'operator')->first();
         $questions = CustomInspectionQuestions::where('inspection_id', $id)->get();
-        return view('admin/inspection_detail', compact('detail','questions'));
+        return view('admin.real_time.dashboard.geoliftcheck.inspection_detail', compact('detail', 'questions'));
     }
 
     public function customInspections(Request $request)
     {
         if ($request->ajax()) {
-            $users = ForkliftInspection::where('custom', 1)->where('rotuine', 0)->with('forklift', 'operator','bad')->orderBy('created_at','desc')->get();
+            $users = ForkliftInspection::where('custom', 1)->where('rotuine', 0)->with('forklift', 'operator', 'bad')->orderBy('created_at', 'desc')->get();
             return DataTables::of($users)->make(true);
         }
         // $operatorIds = Forklift::pluck('operator_id');
@@ -115,7 +133,7 @@ class InspectionController extends Controller
 
             if (in_array($operator, $operatorIdsArray)) {
                 $user = User::find($operator);
-                if ($user->fcm_token != null) {    
+                if ($user->fcm_token != null) {
                     $this->messageToOperator($user->fcm_token);
                 }
             }
@@ -137,8 +155,8 @@ class InspectionController extends Controller
     }
     public function disableChecklist($forklift)
     {
-        $inspection = ForkliftInspection::where('forklift_id', $forklift)->where('created_at', '>=', date('Y-m-d', strtotime('now')))->where('custom',null)->first();
-        if($inspection != null){
+        $inspection = ForkliftInspection::where('forklift_id', $forklift)->where('created_at', '>=', date('Y-m-d', strtotime('now')))->where('custom', null)->first();
+        if ($inspection != null) {
             return $inspection->delete();
         }
         return false;

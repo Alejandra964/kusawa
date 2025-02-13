@@ -237,7 +237,7 @@
             <div class="col-lg-4 mb-5">
                 <div class="card">
                     <div class="card-header pb-0">
-                        <h4 class="card-title">{{ __('messages.forklifts') }} ID: <span id="fork_id"> -
+                        <h4 class="card-title">{{ __('messages.equipment') }} ID: <span id="fork_id"> -
                             </span></h4>
                     </div>
                     <div class="card-body p-0">

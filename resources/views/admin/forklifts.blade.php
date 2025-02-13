@@ -38,8 +38,8 @@
                     <ul class="nav align-items-center">
 
                         <li class="nav-item dropdown">
-                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#"
-                                role="button" aria-haspopup="true" aria-expanded="false">
+                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#" role="button"
+                                aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.users') }}
                             </a>
 
@@ -48,9 +48,12 @@
                                     {{ __('messages.user_managment') }}</a>
                                 <a class="dropdown-item" href="{{ url('admin/operators') }}">
                                     {{ __('messages.operator') }}</a>
-                                {{-- <a class="dropdown-item" href="{{ url('admin/operational/productivity') }}">{{__('messages.productivity')}}</a>
-                                <a class="dropdown-item "
-                                    href="{{ url('admin/operational/security') }}">{{ __('messages.security') }}</a> --}}
+                                <a class="dropdown-item" href="{{ url('admin/maintenance/technician') }}">
+                                    {{ __('messages.maintenance_technician') }}</a>
+                                {{-- <a class="dropdown-item"
+                                    href="{{ url('admin/operational/productivity') }}">{{__('messages.productivity')}}</a>
+                                <a class="dropdown-item " href="{{ url('admin/operational/security') }}">{{
+                                    __('messages.security') }}</a> --}}
                             </div>
                         </li>
                         <li class="nav-item  ">
@@ -68,15 +71,14 @@
                         </li>
                         {{-- text-white mx-2 bg-primary rounded-0 --}}
                         <li class="nav-item ">
-                            <a class="nav-link" href="{{ url('admin/warehouses') }}" role="button"
-                                aria-haspopup="true">
+                            <a class="nav-link" href="{{ url('admin/warehouses') }}" role="button" aria-haspopup="true">
                                 {!! __('messages.warehouse') !!}
                             </a>
 
                         </li>
                         <li class="nav-item ">
-                            <a class="nav-link text-white mx-2 bg-primary rounded-0"
-                                href="{{ url('admin/forklifts') }}" role="button" aria-haspopup="true">
+                            <a class="nav-link text-white mx-2 bg-primary rounded-0" href="{{ url('admin/forklifts') }}"
+                                role="button" aria-haspopup="true">
                                 {{ __('messages.forklifts') }}
                             </a>
                         </li>
@@ -93,21 +95,21 @@
                             </a>
                         </li>
                         <li class="nav-item dropdown">
-                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#"
-                                role="button" aria-haspopup="true" aria-expanded="false">
+                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#" role="button"
+                                aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.inspections') }}
-                            </a> 
+                            </a>
                             <div class="dropdown-menu">
                                 <!-- Routine Inspections with Popover -->
-                                <a class="dropdown-item" href="#" id="routinePopover" data-toggle="popover"
+                                <!-- <a class="dropdown-item" href="#" id="routinePopover" data-toggle="popover"
                                     data-html="true" 
                                     data-content="
                                        <a class='text-center text-dark my-2' href='{{ url('admin/inspections/fuel') }}'>{{ __('messages.type') }} 1</a><br>
                                        <a class='text-center text-dark my-2' href='{{ url('admin/inspections/electric') }}'>{{ __('messages.type') }} 2</a>
                                    ">
                                     {{ __('messages.routine_inspections') }}
-                                </a>
-                            <!-- Custom Inspections -->
+                                </a> -->
+                                <!-- Custom Inspections -->
                                 <a class="dropdown-item" href="{{ url('admin/inspections/groups') }}">
                                     Inspection Groups
                                 </a>
@@ -335,7 +337,7 @@
                                 <option value="" disabled>-- {{ __('messages.select_company_first') }} ---
                                 </option>
                                 {{-- @foreach ($drivers as $key => $value)
-                                    <option value="{{ $value->id }}">{{ $value->name }}</option>
+                                <option value="{{ $value->id }}">{{ $value->name }}</option>
                                 @endforeach --}}
                             </select>
                         </div>
@@ -350,7 +352,8 @@
                         </div>
 
                         <div class="form-group row">
-                            <label class="col-xl-3 col-lg-3 col-form-label">{!! __('messages.gas_certificate') !!}</label>
+                            <label
+                                class="col-xl-3 col-lg-3 col-form-label">{!! __('messages.gas_certificate') !!}</label>
                             <div class="form-group row">
                                 {{-- <input class="form-control" type="file" style="height: auto;"
                                     name="gas_certificate"> --}}
@@ -378,7 +381,8 @@
                                 class="form-control form-control-solid" />
                         </div>
                         <div class="form-group row">
-                            <label class="col-xl-3 col-lg-3 col-form-label">{!! __('messages.ability_certificate') !!}</label>
+                            <label
+                                class="col-xl-3 col-lg-3 col-form-label">{!! __('messages.ability_certificate') !!}</label>
                             <div class="form-group row">
                                 {{-- <input class="form-control" type="file" style="height: auto;"
                                     name="ability_certificate"> --}}
@@ -407,15 +411,15 @@
                                 class="form-control form-control-solid" />
                         </div>
                         {{-- <div class="form-group row">
-                            <label
-                                class="col-xl-3 col-lg-3 col-form-label">{!! __('messages.equipment_certificate') !!}</label>
+                            <label class="col-xl-3 col-lg-3 col-form-label">{!! __('messages.equipment_certificate')
+                                !!}</label>
                             <div class="form-group row">
                                 <label class="custom-file-upload"
                                     style="border: 1px solid #ccc; padding: 6px 12px; cursor: pointer;">
                                     <input class="form-control" type="file" name="equipment_certificate"
                                         style="display: none;" onchange="updateFileName(this, 'equipment-create');">
-                                    <span id="file-name-equipment-create"
-                                        style="display: inline-block;">{{ __('messages.no_file_chosen') }}</span>
+                                    <span id="file-name-equipment-create" style="display: inline-block;">{{
+                                        __('messages.no_file_chosen') }}</span>
                                     <span style="display: none;">{{ __('messages.choose_file') }}</span>
                                 </label>
 
@@ -438,8 +442,8 @@
         </div>
     </div>
 </div>
-<div class="modal fade" id="forkliftEditModal" tabindex="-1" role="dialog"
-    aria-labelledby="forkliftEditModalLabel" aria-hidden="true">
+<div class="modal fade" id="forkliftEditModal" tabindex="-1" role="dialog" aria-labelledby="forkliftEditModalLabel"
+    aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
@@ -456,18 +460,17 @@
                     <div class="card-body">
                         <div class="form-group">
                             <label>{{ __('messages.make') }}</label>
-                            <input type="text" name="make" id="make"
-                                class="form-control form-control-solid" required />
+                            <input type="text" name="make" id="make" class="form-control form-control-solid" required />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.model') }}</label>
-                            <input type="model" name="model" id="model"
-                                class="form-control form-control-solid" required />
+                            <input type="model" name="model" id="model" class="form-control form-control-solid"
+                                required />
                         </div>
                         <div class="form-group">
                             <label>Serie:</label>
-                            <input type="Text" name="serie" id="serie"
-                                class="form-control form-control-solid" required />
+                            <input type="Text" name="serie" id="serie" class="form-control form-control-solid"
+                                required />
                         </div>
 
                         <div class="form-group">
@@ -482,29 +485,27 @@
 
                         <div class="form-group">
                             <label>{{ __('messages.registration_date') }}</label>
-                            <input type="date" name="reg_date" id="reg_date"
-                                class="form-control form-control-solid" required />
+                            <input type="date" name="reg_date" id="reg_date" class="form-control form-control-solid"
+                                required />
                         </div>
 
                         <div class="form-group">
                             <label>{{ __('messages.registration') }}#</label>
-                            <input type="Text" name="reg_no" id="reg_no"
-                                class="form-control form-control-solid" required />
+                            <input type="Text" name="reg_no" id="reg_no" class="form-control form-control-solid"
+                                required />
                         </div>
                         <div class="form-group">
                             <label>B-SISA:</label>
-                            <input type="Text" name="b_sisa" id="b_sisa"
-                                class="form-control form-control-solid" required />
+                            <input type="Text" name="b_sisa" id="b_sisa" class="form-control form-control-solid"
+                                required />
                         </div>
                         <div class="form-group">
                             <label>DUI (Declaración Única de Importación):</label>
-                            <input type="Text" name="dui" id="dui"
-                                class="form-control form-control-solid" required />
+                            <input type="Text" name="dui" id="dui" class="form-control form-control-solid" required />
                         </div>
                         <div class="form-group">
                             <label>FRM (Formulario de Registro de Maquinaria):</label>
-                            <input type="Text" name="frm" id="frm"
-                                class="form-control form-control-solid" required />
+                            <input type="Text" name="frm" id="frm" class="form-control form-control-solid" required />
                         </div>
 
                         <div class="form-group">
@@ -540,7 +541,7 @@
                                 multiple>
                                 <option value="" disabled>{{ __('messages.not_assigned') }}</option>
                                 {{-- @foreach ($drivers as $key => $value)
-                                    <option value="{{ $value->id }}">{{ $value->name }}</option>
+                                <option value="{{ $value->id }}">{{ $value->name }}</option>
                                 @endforeach --}}
                             </select>
                         </div>
@@ -555,12 +556,13 @@
                         </div>
 
                         <div class="form-group row">
-                            <label class="col-xl-3 col-lg-3 col-form-label">{!! __('messages.gas_certificate') !!}</label>
+                            <label
+                                class="col-xl-3 col-lg-3 col-form-label">{!! __('messages.gas_certificate') !!}</label>
                             {{-- <input class="form-control" type="file" name="gas_certificate"> --}}
                             <label class="custom-file-upload"
                                 style="border: 1px solid #ccc; padding: 6px 12px; cursor: pointer;    margin-left: 50px;">
-                                <input class="form-control" type="file" name="gas_certificate"
-                                    style="display: none;" onchange="updateFileName(this, 'gas-certificate');">
+                                <input class="form-control" type="file" name="gas_certificate" style="display: none;"
+                                    onchange="updateFileName(this, 'gas-certificate');">
                                 <span id="file-name-gas-certificate"
                                     style="display: inline-block;">{{ __('messages.no_file_chosen') }}</span>
                                 <span style="display: none;">{{ __('messages.choose_file') }}</span>
@@ -580,7 +582,8 @@
                                 class="form-control form-control-solid" />
                         </div>
                         <div class="form-group row">
-                            <label class="col-xl-3 col-lg-3 col-form-label">{!! __('messages.ability_certificate') !!}</label>
+                            <label
+                                class="col-xl-3 col-lg-3 col-form-label">{!! __('messages.ability_certificate') !!}</label>
                             {{-- <input class="form-control" type="file" name="ability_certificate"> --}}
                             <label class="custom-file-upload"
                                 style="border: 1px solid #ccc; padding: 6px 12px; cursor: pointer;">
@@ -603,14 +606,14 @@
                                 class="form-control form-control-solid" />
                         </div>
                         {{-- <div class="form-group row">
-                            <label
-                                class="col-xl-3 col-lg-3 col-form-label">{!! __('messages.equipment_certificate') !!}</label>
+                            <label class="col-xl-3 col-lg-3 col-form-label">{!! __('messages.equipment_certificate')
+                                !!}</label>
                             <label class="custom-file-upload"
                                 style="border: 1px solid #ccc; padding: 6px 12px; cursor: pointer;">
                                 <input class="form-control" type="file" name="equipment_certificate"
                                     style="display: none;" onchange="updateFileName(this, 'equipment');">
-                                <span id="file-name-equipment"
-                                    style="display: inline-block;">{{ __('messages.no_file_chosen') }}</span>
+                                <span id="file-name-equipment" style="display: inline-block;">{{
+                                    __('messages.no_file_chosen') }}</span>
                                 <span style="display: none;">{{ __('messages.choose_file') }}</span>
                             </label>
 
@@ -634,8 +637,8 @@
     </div>
 </div>
 
-<div class="modal fade" id="forkliftDeleteModal" tabindex="-1" role="dialog"
-    aria-labelledby="forkliftDeleteModalLabel" aria-hidden="true">
+<div class="modal fade" id="forkliftDeleteModal" tabindex="-1" role="dialog" aria-labelledby="forkliftDeleteModalLabel"
+    aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
@@ -657,8 +660,8 @@
 </div>
 
 
-<div class="modal fade" id="forkliftStatusModal" tabindex="-1" role="dialog"
-    aria-labelledby="forkliftStatusModalLabel" aria-hidden="true">
+<div class="modal fade" id="forkliftStatusModal" tabindex="-1" role="dialog" aria-labelledby="forkliftStatusModalLabel"
+    aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
@@ -699,7 +702,8 @@
 @include('admin.includes.footer')
 
 <script src="{{ asset('/assets/plugins/custom/datatables/datatables.bundle.js?v=7.0.5') }}"></script>
-{{-- <script src="{{ asset('/assets/js/pages/crud/datatables/basic/paginations.js?v=7.0.5') }}"></script> --}}
+{{--
+<script src="{{ asset('/assets/js/pages/crud/datatables/basic/paginations.js?v=7.0.5') }}"></script> --}}
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.8.0/dist/leaflet.css"
     integrity="sha512-hoalWLoI8r4UszCkZ5kL8vayOGVae1oxXe/2A4AO6J9+580uKHDO3JdHb7NzwwzK5xr/Fs0W40kiNHxM9vyTtQ=="
@@ -812,9 +816,9 @@
     }).addTo(leaflet);
     var Stadia_AlidadeSmoothDark = L.tileLayer(
         'https://tiles.stadiamaps.com/tiles/alidade_smooth_dark/{z}/{x}/{y}{r}.png?api_key=d289f31a-a71d-4025-9b8d-c4716090f011', {
-            // 'Stadia-Auth':'d289f31a-a71d-4025-9b8d-c4716090f011',
-            attribution: '© <a href="https://stadiamaps.com/">Stadia Maps</a>, © <a href="https://openmaptiles.org/">OpenMapTiles</a> © <a href="http://openstreetmap.org">OpenStreetMap</a> contributors'
-        });
+        // 'Stadia-Auth':'d289f31a-a71d-4025-9b8d-c4716090f011',
+        attribution: '© <a href="https://stadiamaps.com/">Stadia Maps</a>, © <a href="https://openmaptiles.org/">OpenMapTiles</a> © <a href="http://openstreetmap.org">OpenStreetMap</a> contributors'
+    });
     var osm = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"),
         mqi = L.tileLayer("https://{s}.mqcdn.com/tiles/1.0.0/sat/{z}/{x}/{y}.png", {
             subdomains: ['otile1', 'otile2', 'otile3', 'otile4']
@@ -848,7 +852,7 @@
     };
     L.control.layers(baseMaps).addTo(leaflet);
 
-    setInterval(function() {
+    setInterval(function () {
         allPositions();
     }, 5000);
     var markers = [];
@@ -861,7 +865,7 @@
             url: "{{ url('/admin/forklifts/positions') }}",
             method: "GET",
             data: "json",
-            success: function(data) {
+            success: function (data) {
                 var leafletDriverIcon = L.divIcon({
                     html: `<span class="svg-icon svg-icon-danger svg-icon-3x"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><rect x="0" y="24" width="24" height="0"/><path d="M5,10.5 C5,6 8,3 12.5,3 C17,3 20,6.75 20,10.5 C20,12.8325623 17.8236613,16.03566 13.470984,20.1092932 C12.9154018,20.6292577 12.0585054,20.6508331 11.4774555,20.1594925 C7.15915182,16.5078313 5,13.2880005 5,10.5 Z M12.5,12 C13.8807119,12 15,10.8807119 15,9.5 C15,8.11928813 13.8807119,7 12.5,7 C11.1192881,7 10,8.11928813 10,9.5 C10,10.8807119 11.1192881,12 12.5,12 Z" fill="#F64E60" fill-rule="nonzero"/></g></svg></span>`,
                     // icon: caricon,
@@ -886,7 +890,7 @@
                     }
                     // console.log(data);
                     if (markers[i]) {
-                        
+
                         markers[i].setLatLng(coordinates);
                         $("#driver_marker" + data.id).html("<b>Company:</b> " + data.company +
                             "<br>" +
@@ -934,12 +938,12 @@
 
     $("#users_main_menu").addClass("menu-item-active");
 
-    $('#forklift_create').on('change', function() {
+    $('#forklift_create').on('change', function () {
         var value = this.value;
         $.ajax({
             url: "{{ url('admin/get/company/warehouses') }}" + "/" + value,
             method: "GET",
-            success: function(response) {
+            success: function (response) {
                 var options = '';
                 if (response.length == 0) {
                     options += '<option> No Warehouse Available </option>';
@@ -961,7 +965,7 @@
         $.ajax({
             url: "{{ url('admin/get/company/operators') }}" + "/" + value,
             method: "GET",
-            success: function(response) {
+            success: function (response) {
                 var options = '';
                 if (response.length == 0) {
                     options += '<option disabled> No Operator Available </option>';
@@ -983,7 +987,7 @@
 
     });
 
-    $(document).on('click', '.edit-status', function() {
+    $(document).on('click', '.edit-status', function () {
         let id = $(this).attr('forklift_id')
         let status = $(this).attr('status')
         $("#forkliftId").val(id)
@@ -991,12 +995,12 @@
         $("#forkliftStatusModal").modal('show');
     });
 
-    $('#company_id').on('change', function() {
+    $('#company_id').on('change', function () {
         var value = this.value;
         $.ajax({
             url: "{{ url('admin/get/company/warehouses') }}" + "/" + value,
             method: "GET",
-            success: function(response) {
+            success: function (response) {
                 var options = '';
                 if (response.length == 0) {
                     options += '<option value=""> No Warehouse Available </option>';
@@ -1016,7 +1020,7 @@
         $.ajax({
             url: "{{ url('admin/get/company/operators') }}" + "/" + value,
             method: "GET",
-            success: function(response) {
+            success: function (response) {
                 var options = '';
                 if (response.length == 0) {
                     options += '<option disabled> No Operator Available </option>';
@@ -1039,17 +1043,17 @@
     });
 
 
-    $(document).on('click', '.edit-forklift', function() {
+    $(document).on('click', '.edit-forklift', function () {
         let user = $(this).attr('forklift_id');
         // $("input[type=checkbox]").removeAttr('checked')
 
         $.ajax({
             url: "{{ url('admin/get/forklift') }}" + "/" + user,
             method: "GET",
-            beforeSend: function() {
+            beforeSend: function () {
                 $("#forkliftEditModal").modal('show');
             },
-            success: function(data) {
+            success: function (data) {
 
                 $("#hidden_forklift_id").val(data['forklift'].id);
                 var options = '';
@@ -1183,7 +1187,7 @@
 
     });
 
-    $(document).on('change', '.switch', function() {
+    $(document).on('change', '.switch', function () {
         var id = $(this).attr('forklift_id');
         $(this).is(':checked')
 
@@ -1203,16 +1207,16 @@
                 _token: '{{ csrf_token() }}'
             },
             url: "{{ url('/admin/forklift-status') }}" + "/" + id,
-            success: function(response) {
+            success: function (response) {
                 toastr.success(response)
             },
-            error: function(err) {
+            error: function (err) {
                 console.log(err);
             }
         });
     });
 
-    $(document).ready(function() {
+    $(document).ready(function () {
 
         $('#operator_id_create').multiselect({
             buttonWidth: '100%', // Minimum width
@@ -1259,13 +1263,13 @@
             columns: [{
                 "data": "id",
                 "title": "#",
-                render: function(data, type, row, meta) {
+                render: function (data, type, row, meta) {
                     return meta.row + meta.settings._iDisplayStart + 1;
                 }
             }, {
                 data: 'company_id',
                 title: '{{ __('messages.companies') }}',
-                render: function(data, type, row) {
+                render: function (data, type, row) {
                     if (row.company == null) {
                         return "<span class=''>Not&nbsp;Assigned</span>"
                     } else {
@@ -1275,7 +1279,7 @@
             }, {
                 data: 'warehouse_id',
                 title: '{!! __('messages.warehouse') !!}',
-                render: function(data, type, row) {
+                render: function (data, type, row) {
                     if (row.warehouse == null) {
                         return "<span class=''>Not&nbsp;Assigned</span>"
                     } else {
@@ -1285,23 +1289,23 @@
             }, {
                 data: 'make',
                 title: '{{ __('messages.make') }}',
-                render: function(data, type, row) {
+                render: function (data, type, row) {
                     return data.replace(/ /g, '\u00A0');
                 }
 
             }, {
                 data: 'model',
                 title: '{{ __('messages.model') }}',
-                render: function(data, type, row) {
+                render: function (data, type, row) {
                     return data.replace(/ /g, '\u00A0');
                 }
             }, {
                 data: 'electric',
                 title: '{{ __('messages.type') }}',
-                render: function(data, type, row) {
+                render: function (data, type, row) {
                     if (data == 0) {
                         return "Type 1"
-                    } else  {
+                    } else {
                         return "Type 2"
                     }
                 }
@@ -1311,7 +1315,7 @@
             }, {
                 data: 'device_id',
                 title: '{{ __('messages.devices') }}',
-                render: function(data, type, row) {
+                render: function (data, type, row) {
                     if (row.device == null) {
                         return "<span class=''>Not Assigned</span>"
                     } else {
@@ -1321,21 +1325,25 @@
             }, {
                 data: 'reg_date',
                 title: '{!! __('messages.reg_date') !!}',
-                render: function(data, type, row) {
+                render: function (data, type, row) {
                     let date = data.split(' ')[0]
                     let html = date.split('-')[2] + "/" + date.split('-')[1] + "/" + date
                         .split('-')[0];
                     return html
                 }
 
-            }, {
+            },
+            {
                 data: 'reg_no',
-                title: '{{ __('messages.registration') }}'
-
-            }, {
+                title: '{{ __('messages.registration') }}',
+                render: function (data, type, row) {
+                    return `<a href="javascript:void(0);" id="print_qr" qr_data="${data}">${data}</a>`;
+                }
+            },
+            {
                 data: 'operator_names',
                 title: '{{ __('messages.operator') }}',
-                render: function(data, type, row) {
+                render: function (data, type, row) {
                     let html = ''
                     if (data != null) {
                         for (let i = 0; i < data.length; i++) {
@@ -1362,7 +1370,7 @@
             }, {
                 data: 'rented',
                 title: '{!! __('messages.status_of_assets') !!}',
-                render: function(data, type, row) {
+                render: function (data, type, row) {
                     if (data == 1) {
                         return "{{ __('messages.rented') }}"
                     } else {
@@ -1373,7 +1381,7 @@
             }, {
                 data: 'status',
                 title: '{{ __('messages.availability') }}',
-                render: function(data, type, row) {
+                render: function (data, type, row) {
                     if (data == "Available") {
                         return "{{ __('messages.available') }}"
                     }
@@ -1395,7 +1403,7 @@
             }, {
                 data: 'gas_certificate',
                 title: '{!! __('messages.gas_certificate') !!}',
-                render: function(data, type, row) {
+                render: function (data, type, row) {
                     if (data != null) {
                         let url = "{{ asset('assets/media/forklift-document-images') }}" +
                             "/" +
@@ -1407,13 +1415,13 @@
                             let date = row.gas_certificate_renew.split(' ')[0];
                             html += "<br><br>{{ __('messages.issue') }}: " + date.split(
                                 '-')[2] + "/" + date.split('-')[1] + "/" + date.split(
-                                '-')[0];
+                                    '-')[0];
                         }
                         if (row.gas_certificate_expiry != null) {
                             let date = row.gas_certificate_expiry.split(' ')[0];
                             html += "<br><br>{{ __('messages.expiry') }}: " + date.split(
                                 '-')[2] + "/" + date.split('-')[1] + "/" + date.split(
-                                '-')[0];
+                                    '-')[0];
                         }
                         return html
                     }
@@ -1424,7 +1432,7 @@
 
                 data: 'ability_certificate',
                 title: '{!! __('messages.ability_certificate') !!}',
-                render: function(data, type, row) {
+                render: function (data, type, row) {
                     if (data != null) {
                         let url = "{{ asset('assets/media/forklift-document-images') }}" +
                             "/" +
@@ -1436,13 +1444,13 @@
                             let date = row.ability_certificate_renew.split(' ')[0]
                             html += "<br><br>{{ __('messages.issue') }}: " + date.split(
                                 '-')[2] + "/" + date.split('-')[1] + "/" + date.split(
-                                '-')[0];;
+                                    '-')[0];;
                         }
                         if (row.ability_certificate_expiry != null) {
                             let date = row.ability_certificate_expiry.split(' ')[0];
                             html += "<br><br>{{ __('messages.expiry') }}: " + date.split(
                                 '-')[2] + "/" + date.split('-')[1] + "/" + date.split(
-                                '-')[0];
+                                    '-')[0];
                         }
                         return html
                     }
@@ -1453,7 +1461,7 @@
                 data: "id",
                 title: '{{ __('messages.action') }}',
                 width: 150,
-                render: function(data, type, row) {
+                render: function (data, type, row) {
                     let permission_icon =
                         "{{ asset('/assets/media/svg/icons/Communication/Shield-user.svg') }}"
                     let html = ''
@@ -1544,4 +1552,21 @@
 
         });
     });
+
+    // $(document).on('click', '#print_qr', function () {
+    //     let qrData = $(this).attr('qr_data');
+    //     console.log(qrData);
+
+    //     if (!qrData) return;
+
+    //     let qrImage = `<div id='qr-print-section'><img src='/generate-qr?data=${qrData}'></div>`;
+    //     console.log(qrImage);
+
+    //     let printWindow = window.open('', '', 'width=600,height=400');
+    //     printWindow.document.write('<html><head><title>Print QR Code</title></head><body>');
+    //     printWindow.document.write(qrImage);
+    //     printWindow.document.write('</body></html>');
+    //     printWindow.document.close();
+    //     printWindow.print();
+    // });
 </script>

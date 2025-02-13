@@ -29,7 +29,7 @@
                 <div id="kt_header_menu" class="d-flex h-100 align-items-center">
                     <!--begin::Header Nav-->
                     <ul class="nav align-items-center">
-    
+
                         <li class="nav-item dropdown">
                             <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#" role="button"
                                 aria-haspopup="true" aria-expanded="false">
@@ -41,9 +41,12 @@
                                     {{ __('messages.user_managment') }}</a>
                                 <a class="dropdown-item" href="{{ url('admin/operators') }}">
                                     {{ __('messages.operator') }}</a>
-                                {{-- <a class="dropdown-item" href="{{ url('admin/operational/productivity') }}">{{__('messages.productivity')}}</a>
-                                <a class="dropdown-item "
-                                    href="{{ url('admin/operational/security') }}">{{ __('messages.security') }}</a> --}}
+                                <a class="dropdown-item" href="{{ url('admin/maintenance/technician') }}">
+                                    {{ __('messages.maintenance_technician') }}</a>
+                                {{-- <a class="dropdown-item"
+                                    href="{{ url('admin/operational/productivity') }}">{{__('messages.productivity')}}</a>
+                                <a class="dropdown-item " href="{{ url('admin/operational/security') }}">{{
+                                    __('messages.security') }}</a> --}}
                             </div>
                         </li>
                         <li class="nav-item  ">
@@ -54,7 +57,8 @@
 
                         </li>
                         <li class="nav-item ">
-                            <a class="nav-link bg-primary text-white" href="{{ url('admin/companies') }}" role="button" aria-haspopup="true">
+                            <a class="nav-link bg-primary text-white" href="{{ url('admin/companies') }}" role="button"
+                                aria-haspopup="true">
                                 {!! __('messages.companies') !!}
                             </a>
                             {{-- <span class="mx-2 text-muted"></span> --}}
@@ -63,47 +67,46 @@
 
                         {{-- text-white mx-2 bg-primary rounded-0 --}}
                         <li class="nav-item ">
-                            <a class="nav-link mx-2 rounded-0" href="{{ url('admin/warehouses') }}" role="button" aria-haspopup="true">
+                            <a class="nav-link mx-2 rounded-0" href="{{ url('admin/warehouses') }}" role="button"
+                                aria-haspopup="true">
                                 {!! __('messages.warehouse') !!}
                             </a>
-                            
+
                         </li>
                         <li class="nav-item ">
-                            <a class="nav-link" href="{{ url('admin/forklifts') }}" role="button"
-                                aria-haspopup="true">
+                            <a class="nav-link" href="{{ url('admin/forklifts') }}" role="button" aria-haspopup="true">
                                 {{ __('messages.forklifts') }}
                             </a>
                         </li>
                         <li class="nav-item ">
-                            <a class="nav-link" href="{{ url('admin/devices') }}" role="button"
-                                aria-haspopup="true">
+                            <a class="nav-link" href="{{ url('admin/devices') }}" role="button" aria-haspopup="true">
                                 {{ __('messages.devices') }}
                             </a>
                             {{-- <span class="mx-2 text-muted"></span> --}}
                         </li>
                         <li class="nav-item ">
-                            <a class="nav-link" href="{{ url('admin/maintenance') }}" role="button" aria-haspopup="true">
+                            <a class="nav-link" href="{{ url('admin/maintenance') }}" role="button"
+                                aria-haspopup="true">
                                 {{ __('messages.maintenance') }}
                             </a>
-                            
+
                         </li>
                         <li class="nav-item dropdown">
-                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#"
-                                role="button" aria-haspopup="true" aria-expanded="false">
+                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#" role="button"
+                                aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.inspections') }}
                             </a>
-                           
+
                             <div class="dropdown-menu">
                                 <!-- Routine Inspections with Popover -->
-                                <a class="dropdown-item" href="#" id="routinePopover" data-toggle="popover"
-                                    data-html="true" 
-                                    data-content="
+                                <!-- <a class="dropdown-item" href="#" id="routinePopover" data-toggle="popover"
+                                    data-html="true" data-content="
                                        <a class='text-center text-dark my-2' href='{{ url('admin/inspections/fuel') }}'>{{ __('messages.type') }} 1</a><br>
                                        <a class='text-center text-dark my-2' href='{{ url('admin/inspections/electric') }}'>{{ __('messages.type') }} 2</a>
                                    ">
                                     {{ __('messages.routine_inspections') }}
-                                </a>
-                            <!-- Custom Inspections -->
+                                </a> -->
+                                <!-- Custom Inspections -->
                                 <a class="dropdown-item" href="{{ url('admin/inspections/groups') }}">
                                     Inspection Groups
                                 </a>
@@ -136,7 +139,7 @@
             </div>
             <!--end::Header Menu Wrapper-->
             <!--begin::Topbar-->
-            
+
             <!--end::Topbar-->
         </div>
         <!--end::Container-->
@@ -207,8 +210,7 @@
                     <div class="row">
                         <div class="col-xl-4">
                             <!--begin::Stats Widget 13-->
-                            <a href="#" class="card card-custom  card-stretch gutter-b"
-                                style="background: #6b869b">
+                            <a href="#" class="card card-custom  card-stretch gutter-b" style="background: #6b869b">
                                 <!--begin::Body-->
                                 <div class="card-body">
                                     <span class="svg-icon svg-icon-2x svg-icon-white">
@@ -220,8 +222,7 @@
                                                 <path
                                                     d="M13.5,21 L13.5,18 C13.5,17.4477153 13.0522847,17 12.5,17 L11.5,17 C10.9477153,17 10.5,17.4477153 10.5,18 L10.5,21 L5,21 L5,4 C5,2.8954305 5.8954305,2 7,2 L17,2 C18.1045695,2 19,2.8954305 19,4 L19,21 L13.5,21 Z M9,4 C8.44771525,4 8,4.44771525 8,5 L8,6 C8,6.55228475 8.44771525,7 9,7 L10,7 C10.5522847,7 11,6.55228475 11,6 L11,5 C11,4.44771525 10.5522847,4 10,4 L9,4 Z M14,4 C13.4477153,4 13,4.44771525 13,5 L13,6 C13,6.55228475 13.4477153,7 14,7 L15,7 C15.5522847,7 16,6.55228475 16,6 L16,5 C16,4.44771525 15.5522847,4 15,4 L14,4 Z M9,8 C8.44771525,8 8,8.44771525 8,9 L8,10 C8,10.5522847 8.44771525,11 9,11 L10,11 C10.5522847,11 11,10.5522847 11,10 L11,9 C11,8.44771525 10.5522847,8 10,8 L9,8 Z M9,12 C8.44771525,12 8,12.4477153 8,13 L8,14 C8,14.5522847 8.44771525,15 9,15 L10,15 C10.5522847,15 11,14.5522847 11,14 L11,13 C11,12.4477153 10.5522847,12 10,12 L9,12 Z M14,12 C13.4477153,12 13,12.4477153 13,13 L13,14 C13,14.5522847 13.4477153,15 14,15 L15,15 C15.5522847,15 16,14.5522847 16,14 L16,13 C16,12.4477153 15.5522847,12 15,12 L14,12 Z"
                                                     fill="#000000" />
-                                                <rect fill="#FFFFFF" x="13" y="8" width="3"
-                                                    height="3" rx="1" />
+                                                <rect fill="#FFFFFF" x="13" y="8" width="3" height="3" rx="1" />
                                                 <path
                                                     d="M4,21 L20,21 C20.5522847,21 21,21.4477153 21,22 L21,22.4 C21,22.7313708 20.7313708,23 20.4,23 L3.6,23 C3.26862915,23 3,22.7313708 3,22.4 L3,22 C3,21.4477153 3.44771525,21 4,21 Z"
                                                     fill="#000000" opacity="0.3" />
@@ -230,7 +231,8 @@
                                         <!--end::Svg Icon-->
                                     </span>
                                     <div class="text-inverse-danger font-weight-bolder font-size-h5 mb-2 mt-5">
-                                        {{ $totalCompanies }}</div>
+                                        {{ $totalCompanies }}
+                                    </div>
                                     <div class="font-weight-bold text-inverse-danger font-size-sm">
                                         {{ __('messages.total_companies') }}
                                     </div>
@@ -299,7 +301,8 @@
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.address') }}:</label>
-                            <textarea name="address" class="form-control form-control-solid" required placeholder="Enter Address"></textarea>
+                            <textarea name="address" class="form-control form-control-solid" required
+                                placeholder="Enter Address"></textarea>
                         </div>
                         <div class="form-group row">
                             <label class="col-xl-3 col-lg-3 col-form-label">{{ __('messages.logo') }}</label>
@@ -367,25 +370,23 @@
                         <input type="hidden" name="user_id" id="user_id" />
                         <div class="form-group">
                             <label>{{ __('messages.company_name') }}:</label>
-                            <input type="text" name="name" id="name"
-                                class="form-control form-control-solid" value="Loading..." required
-                                placeholder="Loading..." />
+                            <input type="text" name="name" id="name" class="form-control form-control-solid"
+                                value="Loading..." required placeholder="Loading..." />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.email_address') }}:</label>
-                            <input type="email" name="email" id="email"
-                                class="form-control form-control-solid" value="Loading..." required
-                                placeholder="Loading..." />
+                            <input type="email" name="email" id="email" class="form-control form-control-solid"
+                                value="Loading..." required placeholder="Loading..." />
                         </div>
                         <div class="form-group">
                             <label>{!! __('messages.phone') !!}:</label>
-                            <input type="text" name="phone" id="phone"
-                                class="form-control form-control-solid" value="Loading..." required
-                                placeholder="Loading..." />
+                            <input type="text" name="phone" id="phone" class="form-control form-control-solid"
+                                value="Loading..." required placeholder="Loading..." />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.address') }}:</label>
-                            <textarea name="address" id="address" class="form-control form-control-solid" required placeholder="Loading..."></textarea>
+                            <textarea name="address" id="address" class="form-control form-control-solid" required
+                                placeholder="Loading..."></textarea>
                         </div>
                         <div class="form-group row">
                             <label class="col-xl-3 col-lg-3 col-form-label">{{ __('messages.logo') }}</label>
@@ -462,19 +463,20 @@
 @include('admin.includes.footer')
 
 <script src="{{ asset('/assets/plugins/custom/datatables/datatables.bundle.js?v=7.0.5') }}"></script>
-{{-- <script src="{{ asset('/assets/js/pages/crud/datatables/basic/paginations.js?v=7.0.5') }}"></script> --}}
+{{--
+<script src="{{ asset('/assets/js/pages/crud/datatables/basic/paginations.js?v=7.0.5') }}"></script> --}}
 
 <script>
     "use strict";
 
     // Class definition
-    var KTProfile = function() {
+    var KTProfile = function () {
         // Elements
         var avatar;
         var offcanvas;
         var logo;
         // Private functions
-        var _initAside = function() {
+        var _initAside = function () {
             // Mobile offcanvas for mobile mode
             offcanvas = new KTOffcanvas('kt_profile_aside', {
                 overlay: true,
@@ -484,35 +486,35 @@
             });
         }
 
-        var _initForm = function() {
+        var _initForm = function () {
             avatar = new KTImageInput('kt_profile_avatar');
             logo = new KTImageInput('kt_profile_avatar1');
         }
 
         return {
             // public functions
-            init: function() {
+            init: function () {
                 _initAside();
                 _initForm();
             }
         };
     }();
 
-    jQuery(document).ready(function() {
+    jQuery(document).ready(function () {
         KTProfile.init();
     });
     $("#users_main_menu").addClass("menu-item-active");
 
-    $(document).on('click', '.edit-user', function() {
+    $(document).on('click', '.edit-user', function () {
         let user = $(this).attr('user_id');
         // $("input[type=checkbox]").removeAttr('checked')
         $.ajax({
             url: "{{ url('admin/get/company') }}" + "/" + user,
             method: "GET",
-            beforeSend: function() {
+            beforeSend: function () {
                 $("#userEditModal").modal('show');
             },
-            success: function(data) {
+            success: function (data) {
                 $("#user_id").val(data.id)
                 $("#name").val(data.name)
                 $("#email").val(data.email)
@@ -527,17 +529,17 @@
         });
 
     });
-    $(document).on('click', '.delete-user', function() {
+    $(document).on('click', '.delete-user', function () {
         let user = $(this).attr('user_id');
         $("#deleteUrl").attr('href', "{{ url('user/delete') }}" + "/" + user);
         $("#userDeleteModal").modal('show');
     });
-    $(document).on('click', '.change-pass', function() {
+    $(document).on('click', '.change-pass', function () {
         let user = $(this).attr('user_id');
         $("#changePassUser").val(user);
         $("#passChangeModal").modal('show');
     });
-    $(document).ready(function() {
+    $(document).ready(function () {
         var table = $('#users_datatable').DataTable({
             paging: true,
             // pageLength : parseInt(vv),
@@ -552,7 +554,7 @@
             columns: [{
                 "data": "id",
                 "title": "#",
-                render: function(data, type, row, meta) {
+                render: function (data, type, row, meta) {
                     return meta.row + meta.settings._iDisplayStart + 1;
                 }
             }, {
@@ -577,7 +579,7 @@
                 data: "id",
                 title: "{{ __('messages.action') }}",
                 width: 150,
-                render: function(data, type, row) {
+                render: function (data, type, row) {
                     let permission_icon =
                         '{{ asset('/assets/media/svg/icons/Communication/Shield-user.svg') }}'
                     let html = ''
@@ -628,7 +630,7 @@
                     },
                     columns: ':visible:not(:nth-child(2)):not(:last-child):not(:first-child)'
                 },
-                customize: function(doc) {
+                customize: function (doc) {
                     doc.content[1].table.widths = Array(doc.content[1].table.body[0]
                         .length + 1).join('*').split('');
                     doc.defaultStyle.alignment = 'center';
@@ -673,7 +675,7 @@
 
 
         });
-        $(document).on('change', '.switch', function() {
+        $(document).on('change', '.switch', function () {
             var id = $(this).attr('user_id');
             if ($(this).find('[class*="block-customer"]').is(':checked')) {
                 console.log("Add")
@@ -691,10 +693,10 @@
                     _token: '{{ csrf_token() }}'
                 },
                 url: "{{ url('/admin/company-status') }}" + "/" + id,
-                success: function(response) {
+                success: function (response) {
                     toastr.success(response)
                 },
-                error: function(err) {
+                error: function (err) {
                     console.log(err);
                 }
             })

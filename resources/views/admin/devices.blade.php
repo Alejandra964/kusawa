@@ -29,22 +29,29 @@
                 <div id="kt_header_menu" class="d-flex h-100 align-items-center">
                     <!--begin::Header Nav-->
                     <ul class="nav align-items-center">
-    
+
                         <li class="nav-item dropdown">
                             <a class="nav-link h-100 dropdown-toggle " data-toggle="dropdown" href="#" role="button"
                                 aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.users') }}
                             </a>
-                            {{-- <span class="mx-2 text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>{{ __('messages.user_managment') }}</span> --}}
+                            {{-- <span class="mx-2 text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="16"
+                                    height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M5 12h13M12 5l7 7-7 7" />
+                                </svg>{{ __('messages.user_managment') }}</span> --}}
 
                             <div class="dropdown-menu">
                                 <a class="dropdown-item " href="{{ url('admin/users') }}">
                                     {{ __('messages.user_managment') }}</a>
                                 <a class="dropdown-item" href="{{ url('admin/operators') }}">
                                     {{ __('messages.operator') }}</a>
-                                {{-- <a class="dropdown-item" href="{{ url('admin/operational/productivity') }}">{{__('messages.productivity')}}</a>
-                                <a class="dropdown-item "
-                                    href="{{ url('admin/operational/security') }}">{{ __('messages.security') }}</a> --}}
+                                <a class="dropdown-item" href="{{ url('admin/maintenance/technician') }}">
+                                    {{ __('messages.maintenance_technician') }}</a>
+                                {{-- <a class="dropdown-item"
+                                    href="{{ url('admin/operational/productivity') }}">{{__('messages.productivity')}}</a>
+                                <a class="dropdown-item " href="{{ url('admin/operational/security') }}">{{
+                                    __('messages.security') }}</a> --}}
                             </div>
                         </li>
                         <li class="nav-item  ">
@@ -65,46 +72,45 @@
                                 {!! __('messages.warehouse') !!}
                             </a>
                             {{-- <span class="mx-2 text-muted"></span> --}}
-                            
+
                         </li>
                         <li class="nav-item ">
-                            <a class="nav-link" href="{{ url('admin/forklifts') }}" role="button"
-                                aria-haspopup="true">
+                            <a class="nav-link" href="{{ url('admin/forklifts') }}" role="button" aria-haspopup="true">
                                 {{ __('messages.forklifts') }}
                             </a>
                             {{-- <span class="mx-2 text-muted"></span> --}}
                         </li>
                         <li class="nav-item ">
-                            <a class="nav-link text-white mx-2 bg-primary" href="{{ url('admin/devices') }}" role="button"
-                                aria-haspopup="true">
+                            <a class="nav-link text-white mx-2 bg-primary" href="{{ url('admin/devices') }}"
+                                role="button" aria-haspopup="true">
                                 {{ __('messages.devices') }}
                             </a>
                             {{-- <span class="mx-2 text-muted"></span> --}}
                         </li>
                         <li class="nav-item ">
-                            <a class="nav-link" href="{{ url('admin/maintenance') }}" role="button" aria-haspopup="true">
+                            <a class="nav-link" href="{{ url('admin/maintenance') }}" role="button"
+                                aria-haspopup="true">
                                 {{ __('messages.maintenance') }}
                             </a>
                             {{-- <span class="mx-2 text-muted"></span> --}}
-                            
+
                         </li>
                         <li class="nav-item dropdown">
-                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#"
-                                role="button" aria-haspopup="true" aria-expanded="false">
+                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#" role="button"
+                                aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.inspections') }}
                             </a>
-                           
+
                             <div class="dropdown-menu">
                                 <!-- Routine Inspections with Popover -->
-                                <a class="dropdown-item" href="#" id="routinePopover" data-toggle="popover"
-                                    data-html="true" 
-                                    data-content="
+                                <!-- <a class="dropdown-item" href="#" id="routinePopover" data-toggle="popover"
+                                    data-html="true" data-content="
                                        <a class='text-center text-dark my-2' href='{{ url('admin/inspections/fuel') }}'>{{ __('messages.type') }} 1</a><br>
                                        <a class='text-center text-dark my-2' href='{{ url('admin/inspections/electric') }}'>{{ __('messages.type') }} 2</a>
                                    ">
                                     {{ __('messages.routine_inspections') }}
-                                </a>
-                            <!-- Custom Inspections -->
+                                </a> -->
+                                <!-- Custom Inspections -->
                                 <a class="dropdown-item" href="{{ url('admin/inspections/groups') }}">
                                     Inspection Groups
                                 </a>
@@ -118,7 +124,7 @@
                                 role="button" aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.scoring') }}
                             </a>
-                           
+
 
                             <div class="dropdown-menu">
                                 <a class="dropdown-item  " href="{{ url('admin/weights') }}">
@@ -138,7 +144,7 @@
             </div>
             <!--end::Header Menu Wrapper-->
             <!--begin::Topbar-->
-            
+
             <!--end::Topbar-->
         </div>
         <!--end::Container-->
@@ -235,8 +241,8 @@
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.unique_id') }}:</label>
-                            <input type="text" name="unique_identifier" class="form-control form-control-solid"
-                                required placeholder="Enter unique identifier" />
+                            <input type="text" name="unique_identifier" class="form-control form-control-solid" required
+                                placeholder="Enter unique identifier" />
                         </div>
                         <div class="form-group">
                             <label>{!! __('messages.registered_telephone') !!}:</label>
@@ -245,7 +251,7 @@
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.carrier') }}:</label>
-                            <select class="form-control form-control-solid"  name="carrier">
+                            <select class="form-control form-control-solid" name="carrier">
                                 <option value="TIGO">TIGO</option>
                                 <option value="ENTEL">ENTEL</option>
                                 <option value="VIVA">VIVA</option>
@@ -284,9 +290,8 @@
                         <input type="hidden" name="device_id" id="device_id" />
                         <div class="form-group">
                             <label>{{ __('messages.device_name') }}:</label>
-                            <input type="text" name="name" id="name"
-                                class="form-control form-control-solid" value="Loading..." required
-                                placeholder="Loading..." />
+                            <input type="text" name="name" id="name" class="form-control form-control-solid"
+                                value="Loading..." required placeholder="Loading..." />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.unique_id') }}:</label>
@@ -296,13 +301,12 @@
                         </div>
                         <div class="form-group">
                             <label>{!! __('messages.joining_date') !!}:</label>
-                            <input type="text" name="phone" id="phone"
-                                class="form-control form-control-solid" value="Loading..." required
-                                placeholder="Loading..." />
+                            <input type="text" name="phone" id="phone" class="form-control form-control-solid"
+                                value="Loading..." required placeholder="Loading..." />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.carrier') }}:</label>
-                            <select class="form-control form-control-solid" id="carrier"  name="carrier">
+                            <select class="form-control form-control-solid" id="carrier" name="carrier">
                                 <option value="TIGO">TIGO</option>
                                 <option value="ENTEL">ENTEL</option>
                                 <option value="VIVA">VIVA</option>
@@ -351,19 +355,20 @@
 @include('admin.includes.footer')
 
 <script src="{{ asset('/assets/plugins/custom/datatables/datatables.bundle.js?v=7.0.5') }}"></script>
-{{-- <script src="{{ asset('/assets/js/pages/crud/datatables/basic/paginations.js?v=7.0.5') }}"></script> --}}
+{{--
+<script src="{{ asset('/assets/js/pages/crud/datatables/basic/paginations.js?v=7.0.5') }}"></script> --}}
 
 <script>
     "use strict";
     // $('#userAddModal').modal('show');
     // Class definition
-    var KTProfile = function() {
+    var KTProfile = function () {
         // Elements
         var avatar;
         var offcanvas;
         var logo;
         // Private functions
-        var _initAside = function() {
+        var _initAside = function () {
             // Mobile offcanvas for mobile mode
             offcanvas = new KTOffcanvas('kt_profile_aside', {
                 overlay: true,
@@ -373,35 +378,35 @@
             });
         }
 
-        var _initForm = function() {
+        var _initForm = function () {
             avatar = new KTImageInput('kt_profile_avatar');
             logo = new KTImageInput('kt_profile_avatar1');
         }
 
         return {
             // public functions
-            init: function() {
+            init: function () {
                 _initAside();
                 _initForm();
             }
         };
     }();
 
-    jQuery(document).ready(function() {
+    jQuery(document).ready(function () {
         KTProfile.init();
     });
     $("#device_menu").addClass("menu-item-active");
 
-    $(document).on('click', '.edit-user', function() {
+    $(document).on('click', '.edit-user', function () {
         let user = $(this).attr('device_id');
         // $("input[type=checkbox]").removeAttr('checked')
         $.ajax({
             url: "{{ url('admin/get/device') }}" + "/" + user,
             method: "GET",
-            beforeSend: function() {
+            beforeSend: function () {
                 $("#userEditModal").modal('show');
             },
-            success: function(data) {
+            success: function (data) {
                 $("#device_id").val(data.id)
                 $("#name").val(data.name)
                 $("#phone").val(data.device_contact)
@@ -411,13 +416,13 @@
         });
 
     });
-    $(document).on('click', '.delete-user', function() {
+    $(document).on('click', '.delete-user', function () {
         let user = $(this).attr('device_id');
         $("#deleteUrl").attr('href', "{{ url('user/delete') }}" + "/" + user);
         $("#userDeleteModal").modal('show');
     });
 
-    $(document).ready(function() {
+    $(document).ready(function () {
         var table = $('#users_datatable').DataTable({
             paging: true,
             // pageLength : parseInt(vv),
@@ -432,7 +437,7 @@
             columns: [{
                 "data": "id",
                 "title": "#",
-                render: function(data, type, row, meta) {
+                render: function (data, type, row, meta) {
                     return meta.row + meta.settings._iDisplayStart + 1;
                 }
             }, {
@@ -452,7 +457,7 @@
                 data: "id",
                 title: '{{ __('messages.action') }}',
                 width: 150,
-                render: function(data, type, row) {
+                render: function (data, type, row) {
                     let permission_icon =
                         '{{ asset('/assets/media/svg/icons/Communication/Shield-user.svg') }}'
                     let html = ''
@@ -486,46 +491,46 @@
             },
             dom: 'Bfrtip',
             buttons: [{
-                    extend: 'pdfHtml5',
-                    text: '{{ __('messages.export') }}',
-                    title: $('h3').text(),
-                    orientation: 'landscape',
-                    pageSize: 'LEGAL',
-                    exportOptions: {
-                        columns: ':visible:not(:last-child)'
-                    },
-                    customize: function(doc) {
-                        doc.content[1].table.widths = Array(doc.content[1].table.body[0]
-                            .length + 1).join('*').split('');
-                        doc.defaultStyle.alignment = 'center';
-                        doc.styles.tableHeader.alignment = 'center';
-
-                    },
-
-                }, {
-                    extend: 'print',
-                    text: '{{ __('messages.print_pdf') }}',
-                    title: $('h3').text(),
-                    // pageSize: 'LEGAL',
-                    exportOptions: {
-                        columns: ':visible:not(:last-child)',
-                    },
-                }, {
-                    extend: 'excel',
-                    text: '{{ __('messages.Excel') }}',
-                    title: $('h3').text(),
-                    exportOptions: {
-                        columns: ':visible:not(:last-child)'
-                    }
+                extend: 'pdfHtml5',
+                text: '{{ __('messages.export') }}',
+                title: $('h3').text(),
+                orientation: 'landscape',
+                pageSize: 'LEGAL',
+                exportOptions: {
+                    columns: ':visible:not(:last-child)'
                 },
-                {
-                    extend: 'copy',
-                    text: '{{ __('messages.Copy') }}',
-                    title: $('h3').text(),
-                    exportOptions: {
-                        columns: ':visible:not(:last-child)'
-                    }
+                customize: function (doc) {
+                    doc.content[1].table.widths = Array(doc.content[1].table.body[0]
+                        .length + 1).join('*').split('');
+                    doc.defaultStyle.alignment = 'center';
+                    doc.styles.tableHeader.alignment = 'center';
+
+                },
+
+            }, {
+                extend: 'print',
+                text: '{{ __('messages.print_pdf') }}',
+                title: $('h3').text(),
+                // pageSize: 'LEGAL',
+                exportOptions: {
+                    columns: ':visible:not(:last-child)',
+                },
+            }, {
+                extend: 'excel',
+                text: '{{ __('messages.Excel') }}',
+                title: $('h3').text(),
+                exportOptions: {
+                    columns: ':visible:not(:last-child)'
                 }
+            },
+            {
+                extend: 'copy',
+                text: '{{ __('messages.Copy') }}',
+                title: $('h3').text(),
+                exportOptions: {
+                    columns: ':visible:not(:last-child)'
+                }
+            }
 
             ],
 

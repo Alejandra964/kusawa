@@ -30,8 +30,8 @@
                     <ul class="nav align-items-center">
 
                         <li class="nav-item dropdown">
-                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#"
-                                role="button" aria-haspopup="true" aria-expanded="false">
+                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#" role="button"
+                                aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.users') }}
                             </a>
 
@@ -40,9 +40,12 @@
                                     {{ __('messages.user_managment') }}</a>
                                 <a class="dropdown-item" href="{{ url('admin/operators') }}">
                                     {{ __('messages.operator') }}</a>
-                                {{-- <a class="dropdown-item" href="{{ url('admin/operational/productivity') }}">{{__('messages.productivity')}}</a>
-                                <a class="dropdown-item "
-                                    href="{{ url('admin/operational/security') }}">{{ __('messages.security') }}</a> --}}
+                                <a class="dropdown-item" href="{{ url('admin/maintenance/technician') }}">
+                                    {{ __('messages.maintenance_technician') }}</a>
+                                {{-- <a class="dropdown-item"
+                                    href="{{ url('admin/operational/productivity') }}">{{__('messages.productivity')}}</a>
+                                <a class="dropdown-item " href="{{ url('admin/operational/security') }}">{{
+                                    __('messages.security') }}</a> --}}
                             </div>
                         </li>
                         <li class="nav-item  ">
@@ -62,8 +65,7 @@
 
                         {{-- text-white mx-2 bg-primary rounded-0 --}}
                         <li class="nav-item ">
-                            <a class="nav-link" href="{{ url('admin/warehouses') }}" role="button"
-                                aria-haspopup="true">
+                            <a class="nav-link" href="{{ url('admin/warehouses') }}" role="button" aria-haspopup="true">
                                 {!! __('messages.warehouse') !!}
                             </a>
 
@@ -88,22 +90,21 @@
 
                         </li>
                         <li class="nav-item dropdown">
-                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#"
-                                role="button" aria-haspopup="true" aria-expanded="false">
+                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#" role="button"
+                                aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.inspections') }}
                             </a>
-                           
+
                             <div class="dropdown-menu">
                                 <!-- Routine Inspections with Popover -->
-                                <a class="dropdown-item" href="#" id="routinePopover" data-toggle="popover"
-                                    data-html="true" 
-                                    data-content="
+                                <!-- <a class="dropdown-item" href="#" id="routinePopover" data-toggle="popover"
+                                    data-html="true" data-content="
                                        <a class='text-center text-dark my-2' href='{{ url('admin/inspections/fuel') }}'>{{ __('messages.type') }} 1</a><br>
                                        <a class='text-center text-dark my-2' href='{{ url('admin/inspections/electric') }}'>{{ __('messages.type') }} 2</a>
                                    ">
                                     {{ __('messages.routine_inspections') }}
-                                </a>
-                            <!-- Custom Inspections -->
+                                </a> -->
+                                <!-- Custom Inspections -->
                                 <a class="dropdown-item" href="{{ url('admin/inspections/groups') }}">
                                     Inspection Groups
                                 </a>
@@ -117,7 +118,7 @@
                                 role="button" aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.scoring') }}
                             </a>
-                           
+
 
                             <div class="dropdown-menu">
                                 <a class="dropdown-item  " href="{{ url('admin/weights') }}">
@@ -175,10 +176,9 @@
                     <div class="card-toolbar">
                         <!--begin::Button-->
 
-                        <button data-toggle="modal" data-target="#maintenanceParameter" class="btn font-weight-bolder"
+                        <!-- <button data-toggle="modal" data-target="#maintenanceParameter" class="btn font-weight-bolder"
                             style="background:#f9c95b">
                             <span class="svg-icon svg-icon-md">
-                                <!--begin::Svg Icon | path:assets/media/svg/icons/Design/Flatten.svg-->
                                 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
                                     width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
                                     <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
@@ -190,14 +190,12 @@
                                             fill="#000000" opacity="0.3"></path>
                                     </g>
                                 </svg>
-                                <!--end::Svg Icon-->
                             </span> {{ __('messages.maintenance_parameters') }}
-                        </button>
+                        </button> -->
                         &nbsp;
-                        <button data-toggle="modal" data-target="#maintenanceAddModal"
+                        <!-- <button data-toggle="modal" data-target="#maintenanceAddModal"
                             class="btn btn-primary font-weight-bolder">
                             <span class="svg-icon svg-icon-md">
-                                <!--begin::Svg Icon | path:assets/media/svg/icons/Design/Flatten.svg-->
                                 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
                                     width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
                                     <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
@@ -209,12 +207,8 @@
                                             fill="#000000" opacity="0.3"></path>
                                     </g>
                                 </svg>
-                                <!--end::Svg Icon-->
                             </span> {{ __('messages.maintenance_performed') }}
-                        </button>
-
-
-                        <!--end::Button-->
+                        </button> -->
                     </div>
                 </div>
                 <!--end::Header-->
@@ -224,8 +218,7 @@
 
                         <div class="col-xl-3">
                             <!--begin::Stats Widget 13-->
-                            <a href="#" class="card card-custom  card-stretch gutter-b"
-                                style="background: #6b869b">
+                            <a href="#" class="card card-custom  card-stretch gutter-b" style="background: #6b869b">
                                 <!--begin::Body-->
                                 <div class="card-body">
                                     <span class="svg-icon svg-icon-primary svg-icon-2x">
@@ -243,7 +236,8 @@
                                         <!--end::Svg Icon-->
                                     </span>
                                     <div class="text-inverse-danger font-weight-bolder font-size-h5 mb-2 mt-5">
-                                        {{ $performed }}</div>
+                                        {{ $performed }}
+                                    </div>
                                     <div class="font-weight-bold text-inverse-danger font-size-sm">
                                         {{ __('messages.total_performed') }}
                                     </div>
@@ -255,8 +249,7 @@
 
                         <div class="col-xl-3">
                             <!--begin::Stats Widget 13-->
-                            <a href="#" class="card card-custom   card-stretch gutter-b"
-                                style="background: #8db1cc">
+                            <a href="#" class="card card-custom   card-stretch gutter-b" style="background: #8db1cc">
                                 <!--begin::Body-->
                                 <div class="card-body">
                                     <span class="svg-icon svg-icon-primary svg-icon-2x">
@@ -274,7 +267,8 @@
                                         <!--end::Svg Icon-->
                                     </span>
                                     <div class="text-inverse-danger font-weight-bolder font-size-h5 mb-2 mt-5">
-                                        {{ $pending }}</div>
+                                        {{ $pending }}
+                                    </div>
                                     <div class="font-weight-bold text-inverse-danger font-size-sm">
                                         {{ __('messages.total_pending') }}
                                     </div>
@@ -308,8 +302,8 @@
 </div>
 
 <!-- Modal-->
-<div class="modal fade" id="maintenanceAddModal" tabindex="-1" role="dialog"
-    aria-labelledby="maintenanceAddModalLabel" aria-hidden="true">
+<div class="modal fade" id="maintenanceAddModal" tabindex="-1" role="dialog" aria-labelledby="maintenanceAddModalLabel"
+    aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
@@ -341,7 +335,7 @@
                                 <option value="0" selected>{{ __('messages.general') }}</option>
                                 <option value="1">{{ __('messages.preventive') }}</option>
                                 <option value="2">{{ __('messages.corrective') }}</option>
-    
+
                             </select>
                         </div>
                         <div class="form-group ">
@@ -357,7 +351,8 @@
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.description') }}</label>
-                            <textarea name="description" rows="4" class="form-control form-control-solid" cols="40"></textarea>
+                            <textarea name="description" rows="4" class="form-control form-control-solid"
+                                cols="40"></textarea>
 
                         </div>
 
@@ -373,7 +368,8 @@
         </div>
     </div>
 </div>
-<div class="modal fade" id="maintenanceEditModal" tabindex="-1" role="dialog"
+
+<!-- <div class="modal fade" id="maintenanceEditModal" tabindex="-1" role="dialog"
     aria-labelledby="maintenanceEditModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
@@ -404,8 +400,7 @@
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.select_type') }}:</label>
-                            <select class="form-control form-control-solid" name="preventive" id="preventive"
-                                required>
+                            <select class="form-control form-control-solid" name="preventive" id="preventive" required>
                                 <option value="0" selected>{{ __('messages.general') }}</option>
                                 <option value="1">{{ __('messages.preventive') }}</option>
                                 <option value="2">{{ __('messages.corrective') }}</option>
@@ -419,13 +414,13 @@
                         </div>
                         <div class="form-group ">
                             <label>{{ __('messages.maintenance_date') }}:</label>
-                            <input type="date" name="date" id="date" required
-                                placeholder="Enter maintenance date..." class="form-control form-control-solid" />
+                            <input type="date" name="date" id="date" required placeholder="Enter maintenance date..."
+                                class="form-control form-control-solid" />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.description') }}</label>
-                            <textarea name="description" id="description" rows="4" class="form-control form-control-solid"
-                                cols="40"></textarea>
+                            <textarea name="description" id="description" rows="4"
+                                class="form-control form-control-solid" cols="40"></textarea>
 
                         </div>
                     </div>
@@ -441,7 +436,7 @@
 
         </div>
     </div>
-</div>
+</div> -->
 
 
 
@@ -481,7 +476,8 @@
                     </div>
                     <div class="form-group">
                         <label>{{ __('messages.description') }}</label>
-                        <textarea name="description" rows="4" class="form-control form-control-solid" cols="40"></textarea>
+                        <textarea name="description" rows="4" class="form-control form-control-solid"
+                            cols="40"></textarea>
                     </div> --}}
 
                     <p>{{ __('messages.sure_complete_maintenance') }}</p>
@@ -490,7 +486,8 @@
                 <div class="modal-footer">
                     <input type="hidden" name="status" value="1" />
                     <input type="hidden" id="maintenanceId" name="maintenance_id" />
-                    <input type="submit" class="btn btn-primary font-weight-bold" value="{{ __('messages.complete') }}" />
+                    <input type="submit" class="btn btn-primary font-weight-bold"
+                        value="{{ __('messages.complete') }}" />
                     <button type="button" class="btn btn-light-primary font-weight-bold"
                         data-dismiss="modal">{{ __('messages.no') }}</button>
                 </div>
@@ -538,19 +535,21 @@
             <form action="{{ url('admin/maintenance/parameters/update') }}" method="POST">
                 @csrf
                 <div class="modal-body">
+                    <input type="hidden" name="forklift_id" id="forklift_id" />
                     <div class="form-group">
-                        <label>{{ __('messages.select_forklift') }}:</label>
-                        <select class="form-control form-control-solid" name="forklift_id" id="forklift_parameter"
+                        <label>{{ __('messages.forklifts') }}:</label>
+                        <input name="forklift" id="get_forklifts" type="text" readonly
+                            class="form-control form-control-solid" />
+                        <!-- <select class="form-control form-control-solid" name="forklift_id" id="forklift_parameter"
                             required>
-                            <option value="" selected hidden>-- {{ __('messages.select_forklift') }} --
+                            <option value="" selected hidden>-- {{ __('messages.forklifts') }} --
                             </option>
                             @foreach ($forklifts as $key => $value)
-                                <option value="{{ $value->id }}"
-                                    parameter="{{ json_encode($value->parameter) }}">
+                                <option value="{{ $value->id }}" parameter="{{ json_encode($value->parameter) }}">
                                     {{ $value->reg_no . ' -- ' . $value->make . ' ' . $value->model . ' - ' }}
                                 </option>
                             @endforeach
-                        </select>
+                        </select> -->
                     </div>
                     <div class="form-group">
                         <label>{{ __('messages.general_hours') }}</label>
@@ -564,7 +563,8 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button class="btn btn-primary font-weight-bold" type="submit">{{ (__('messages.update')) }}</button>
+                    <button class="btn btn-primary font-weight-bold"
+                        type="submit">{{ (__('messages.update')) }}</button>
                     <button type="button" class="btn btn-light-primary font-weight-bold"
                         data-dismiss="modal">{{ __('messages.cancel') }}</button>
                 </div>
@@ -577,20 +577,21 @@
 @include('admin.includes.footer')
 
 <script src="{{ asset('/assets/plugins/custom/datatables/datatables.bundle.js?v=7.0.5') }}"></script>
-{{-- <script src="{{ asset('/assets/js/pages/crud/datatables/basic/paginations.js?v=7.0.5') }}"></script> --}}
+{{--
+<script src="{{ asset('/assets/js/pages/crud/datatables/basic/paginations.js?v=7.0.5') }}"></script> --}}
 
 <script>
     "use strict";
 
 
     // Class definition
-    var KTProfile = function() {
+    var KTProfile = function () {
         // Elements
         var avatar;
         var offcanvas;
         var logo;
         // Private functions
-        var _initAside = function() {
+        var _initAside = function () {
             // Mobile offcanvas for mobile mode
             offcanvas = new KTOffcanvas('kt_profile_aside', {
                 overlay: true,
@@ -600,21 +601,21 @@
             });
         }
 
-        var _initForm = function() {
+        var _initForm = function () {
             avatar = new KTImageInput('kt_profile_avatar');
             logo = new KTImageInput('kt_profile_avatar1');
         }
 
         return {
             // public functions
-            init: function() {
+            init: function () {
                 _initAside();
                 _initForm();
             }
         };
     }();
 
-    jQuery(document).ready(function() {
+    jQuery(document).ready(function () {
         KTProfile.init();
 
 
@@ -624,7 +625,7 @@
 
     $("#users_main_menu").addClass("menu-item-active");
 
-    $(".type-maintenance").change(function() {
+    $(".type-maintenance").change(function () {
         if ($(this).val() == "Distance") {
             $(".odometer").css("display", "block");
             $(".maintenance-duration").css("display", "none");
@@ -634,7 +635,7 @@
         }
     });
 
-    $(document).on('click', '.edit-status', function() {
+    $(document).on('click', '.edit-status', function () {
         let id = $(this).attr('maintenance_id')
         let status = $(this).attr('status')
         $("#maintenanceId").val(id)
@@ -643,34 +644,25 @@
     });
 
 
-    $(document).on('click', '.edit-maintenance', function() {
+    $(document).on('click', '.edit-maintenance', function () {
         let maintenance_id = $(this).attr('maintenance_id');
-        // $("input[type=checkbox]").removeAttr('checked')
-
         $.ajax({
-            url: "{{ url('admin/get/maintenance') }}" + "/" + maintenance_id,
+            url: "{{ url('admin/get/maintenance/parameter') }}" + "/" + maintenance_id,
             method: "GET",
-            beforeSend: function() {
-                $("#maintenanceEditModal").modal('show');
+            beforeSend: function () {
+                $("#maintenanceParameter").modal('show');
             },
-            success: function(data) {
-
-                $("#editForm")[0].reset();
-
-                console.log(data);
-                let date = data.maintenance_at != null ? data.maintenance_at.split(' ')[0] : '';
-
-                $("#hidden_maintenance_id").val(data.id);
-                $("#forklift_id").val(data.forklift_id)
-                $("#duration").val(data.days)
-                $("#date").val(date)
-                $("#description").val(data.description)
-                $("#preventive").val(data.preventive)
+            success: function (data) {
+                
+                $('#forklift_id').val(data.forklift_id)
+                $('#get_forklifts').val(data.forklift.reg_no + ' - ' + data.forklift.make + ' ' + data.forklift.model)
+                $("#general_hours").val(data.general_hours)
+                $("#preventive_hours").val(data.preventive_hours)
             }
         });
     });
 
-    $("#forklift_parameter").on('change', function() {
+    $("#forklift_parameter").on('change', function () {
         let parameter = $("#forklift_parameter option:selected").attr('parameter')
         // console.log(parameter);
         if (parameter == 'null') {
@@ -685,7 +677,7 @@
     });
 
 
-    $(document).on('click', '.delete-maintenance', function() {
+    $(document).on('click', '.delete-maintenance', function () {
         let maintenance = $(this).attr('maintenance_id');
         $("#deleteUrl").attr('href', "{{ url('admin/delete/maintenance') }}" + "/" + maintenance);
         $("#maintenanceDeleteModal").modal('show');
@@ -693,7 +685,7 @@
 
 
 
-    $(document).ready(function() {
+    $(document).ready(function () {
         var table = $('#maintenance_datatable').DataTable({
             paging: true,
             // pageLength : parseInt(vv),
@@ -708,112 +700,35 @@
             columns: [{
                 "data": "id",
                 "title": "#",
-                render: function(data, type, row, meta) {
+                render: function (data, type, row, meta) {
                     return meta.row + meta.settings._iDisplayStart + 1;
                 }
-            }, {
+            },
+            {
                 data: 'forklift',
                 title: '{{ __("messages.forklifts") }}',
-                render: function(data, type, row) {
-                    return data.make + " " + data.model + " - " + data.reg_no
+                render: function(data, row) {
+                    return data.reg_no + ' - ' + data.make + ' ' + data.model
                 }
-            },  {
-                data: 'maintenance_at',
-                title: '{{ __("messages.maintenance_date") }}',
-                render: function(data, type, row) {
-                    if(row.completed_at != null){
-                        let date = row.completed_at != null ? row
-                            .completed_at.split(' ')[0] : '';
-                        return date;
-                    }else if (row.maintenance_at) {
-                        let date = row.maintenance_at != null ? row
-                            .maintenance_at.split(' ')[0] : '';
-
-                        return date;
-                    }
-                    return '-';
-                }
-            }, {
-                data: 'current_engine_hours',
-                title: '{{ __("messages.odometer") }}',
-                render:function(data,type,row){
-                    if(data != null ){
-                        return data
-                    }
-                    return 0
-                }
-
-            }, {
-                data: 'hours',
-                title: '{{ __("messages.parameter") }}',
-                render: function(data, type, row) {
-
-                    // if(data.type == "")
-                    if (row.status == 1) {
-                        return "<span class='badge badge-success'>{{ __('messages.completed') }}</span>"
-                    } else if (row.type == "Time" && row.preventive != 2) {
-                        if (row.expiry_status =='expired') {
-                            return "<span class='badge badge-danger'>{{ __('messages.expire') }}</span>"
-                        }
-                        return "{{ __('messages.hrs_remaining') }}" + ":<span class='badge badge-warning'>" + data +
-                            "</span>"
-                    } else {
-                        return "-"
-                    }
-                }
-
-            },  {
-                data: 'preventive',
-                title: '{{ __("messages.type") }}',
-                render: function(data, type, row) {
-                    if (data == 1) {
-                        return "<span class=''>{{ __('messages.preventive') }}</span>"
-                    } else if (data == 2) {
-                        return "<span class=''>{{ __('messages.corrective') }}</span>"
-                    } else {
-                        return "<span class=''>{{ __('messages.general') }}</span>"
-                    }
-                }
-            }, {
-                data: 'description',
-                title: '{{ __("messages.description") }}',
-            }, {
-                data: 'status',
-                title: '{{ __("messages.status") }}',
-                render: function(data, type, row) {
-
-                    if (data == 1) {
-                        return "<span class='badge badge-success'>{{ __('messages.completed') }}</span>"
-                    } else if (row.expiry_status == 'expired') {
-                        return "<span class='badge badge-danger'>{{ __('messages.expire') }}</span>"
-                    } else {
-                        return "<span class='badge badge-warning'>{{ __('messages.pending') }}</span>"
-                    }
-                }
-
-            }, {
+            },
+            {
+                data: 'preventive_hours',
+                title: '{{ __("messages.preventive_hours") }}',
+            },
+            {
+                data: 'general_hours',
+                title: '{{ __("messages.general_hours") }}',
+            },
+            {
                 data: "id",
                 title: '{{ __('messages.action') }}',
                 width: 150,
-                render: function(data, type, row) {
-                    // let permission_icon =
-                    //     "{{ asset('/assets/media/svg/icons/Communication/Shield-user.svg') }}"
+                render: function (data, type, row) {
                     let html = ''
-                    if (row.status == 0) {
-                        html += '<div class="row">'
-                        html += '<a href="javascript:;" maintenance_id=' + data +
-                            ' class="edit-maintenance btn btn-sm btn-clean btn-icon mr-2" title="{{  __("messages.edit_details") }}">	                            <span class="svg-icon svg-icon-md">	                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">	                                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">	                                        <rect x="0" y="0" width="24" height="24"></rect>	                                        <path d="M8,17.9148182 L8,5.96685884 C8,5.56391781 8.16211443,5.17792052 8.44982609,4.89581508 L10.965708,2.42895648 C11.5426798,1.86322723 12.4640974,1.85620921 13.0496196,2.41308426 L15.5337377,4.77566479 C15.8314604,5.0588212 16,5.45170806 16,5.86258077 L16,17.9148182 C16,18.7432453 15.3284271,19.4148182 14.5,19.4148182 L9.5,19.4148182 C8.67157288,19.4148182 8,18.7432453 8,17.9148182 Z" fill="#000000" fill-rule="nonzero" transform="translate(12.000000, 10.707409) rotate(-135.000000) translate(-12.000000, -10.707409) "></path>	                                        <rect fill="#000000" opacity="0.3" x="5" y="20" width="15" height="2" rx="1"></rect>	                                    </g>	                                </svg>	                            </span></a>'
-                        // console.log(row.blocked);
-                        html += '&nbsp;<a href="javascript:;" maintenance_id=' + data +
-                            ' class="delete-maintenance btn btn-sm btn-clean btn-icon" title={{  __("messages.delete") }}>	                            <span class="svg-icon svg-icon-md">	                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">	                                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">	                                        <rect x="0" y="0" width="24" height="24"></rect>	                                        <path d="M6,8 L6,20.5 C6,21.3284271 6.67157288,22 7.5,22 L16.5,22 C17.3284271,22 18,21.3284271 18,20.5 L18,8 L6,8 Z" fill="#000000" fill-rule="nonzero"></path>	                                        <path d="M14,4.5 L14,4 C14,3.44771525 13.5522847,3 13,3 L11,3 C10.4477153,3 10,3.44771525 10,4 L10,4.5 L5.5,4.5 C5.22385763,4.5 5,4.72385763 5,5 L5,5.5 C5,5.77614237 5.22385763,6 5.5,6 L18.5,6 C18.7761424,6 19,5.77614237 19,5.5 L19,5 C19,4.72385763 18.7761424,4.5 18.5,4.5 L14,4.5 Z" fill="#000000" opacity="0.3"></path>	                                    </g>	                                </svg>	                            </span>	                        </a>'
-                        html += '&nbsp;<a href="javascript:;" maintenance_id=' + data +
-                            '  status=' + row.status +
-                            ' class="edit-status btn btn-sm btn-clean btn-icon" title="{{ __("messages.update_status") }}">	                           <span class="svg-icon svg-icon-primary svg-icon-2x"><!--begin::Svg Icon | path:C:\wamp64\www\keenthemes\themes\metronic\theme\html\demo1\dist/../src/media/svg/icons\Shopping\Settings.svg--><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">        <rect opacity="0.200000003" x="0" y="0" width="24" height="24"/>        <path d="M4.5,7 L9.5,7 C10.3284271,7 11,7.67157288 11,8.5 C11,9.32842712 10.3284271,10 9.5,10 L4.5,10 C3.67157288,10 3,9.32842712 3,8.5 C3,7.67157288 3.67157288,7 4.5,7 Z M13.5,15 L18.5,15 C19.3284271,15 20,15.6715729 20,16.5 C20,17.3284271 19.3284271,18 18.5,18 L13.5,18 C12.6715729,18 12,17.3284271 12,16.5 C12,15.6715729 12.6715729,15 13.5,15 Z" fill="#000000" opacity="0.3"/>        <path d="M17,11 C15.3431458,11 14,9.65685425 14,8 C14,6.34314575 15.3431458,5 17,5 C18.6568542,5 20,6.34314575 20,8 C20,9.65685425 18.6568542,11 17,11 Z M6,19 C4.34314575,19 3,17.6568542 3,16 C3,14.3431458 4.34314575,13 6,13 C7.65685425,13 9,14.3431458 9,16 C9,17.6568542 7.65685425,19 6,19 Z" fill="#000000"/>    </g></svg><!--end::Svg Icon--></span>	                        </a'
-
-
-                        html += '</div>'
-
-                    }
+                    html += '<div class="row">'
+                    html += '<a href="javascript:;" maintenance_id=' + data +
+                        ' class="edit-maintenance btn btn-sm btn-clean btn-icon mr-2" title="{{  __("messages.edit_details") }}">	                            <span class="svg-icon svg-icon-md">	                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">	                                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">	                                        <rect x="0" y="0" width="24" height="24"></rect>	                                        <path d="M8,17.9148182 L8,5.96685884 C8,5.56391781 8.16211443,5.17792052 8.44982609,4.89581508 L10.965708,2.42895648 C11.5426798,1.86322723 12.4640974,1.85620921 13.0496196,2.41308426 L15.5337377,4.77566479 C15.8314604,5.0588212 16,5.45170806 16,5.86258077 L16,17.9148182 C16,18.7432453 15.3284271,19.4148182 14.5,19.4148182 L9.5,19.4148182 C8.67157288,19.4148182 8,18.7432453 8,17.9148182 Z" fill="#000000" fill-rule="nonzero" transform="translate(12.000000, 10.707409) rotate(-135.000000) translate(-12.000000, -10.707409) "></path>	                                        <rect fill="#000000" opacity="0.3" x="5" y="20" width="15" height="2" rx="1"></rect>	                                    </g>	                                </svg>	                            </span></a>'
+                    html += '</div>'
                     return html;
                 }
             }],
@@ -829,46 +744,46 @@
             },
             dom: 'Bfrtip',
             buttons: [{
-                    extend: 'pdfHtml5',
-                    text: '{{ __('messages.export') }}',
-                    title: $('h3').text(),
-                    orientation: 'landscape',
-                    pageSize: 'LEGAL',
-                    exportOptions: {
-                        columns: ':visible:not(:last-child):not(:first-child)'
-                    },
-                    customize: function(doc) {
-                        doc.content[1].table.widths = Array(doc.content[1].table.body[0]
-                            .length + 1).join('*').split('');
-                        doc.defaultStyle.alignment = 'center';
-                        doc.styles.tableHeader.alignment = 'center';
-
-                    },
-
-                }, {
-                    extend: 'print',
-                    text: '{{ __('messages.print_pdf') }}',
-                    title: $('h3').text(),
-                    // pageSize: 'LEGAL',
-                    exportOptions: {
-                        columns: ':visible:not(:last-child):not(:first-child)',
-                    },
-                }, {
-                    extend: 'excel',
-                    text: '{{ __('messages.Excel') }}',
-                    title: $('h3').text(),
-                    exportOptions: {
-                        columns: ':visible:not(:last-child):not(:first-child)'
-                    }
+                extend: 'pdfHtml5',
+                text: '{{ __('messages.export') }}',
+                title: $('h3').text(),
+                orientation: 'landscape',
+                pageSize: 'LEGAL',
+                exportOptions: {
+                    columns: ':visible:not(:last-child):not(:first-child)'
                 },
-                {
-                    extend: 'copy',
-                    text: '{{ __('messages.Copy') }}',
-                    title: $('h3').text(),
-                    exportOptions: {
-                        columns: ':visible:not(:last-child):not(:first-child)'
-                    }
+                customize: function (doc) {
+                    doc.content[1].table.widths = Array(doc.content[1].table.body[0]
+                        .length + 1).join('*').split('');
+                    doc.defaultStyle.alignment = 'center';
+                    doc.styles.tableHeader.alignment = 'center';
+
+                },
+
+            }, {
+                extend: 'print',
+                text: '{{ __('messages.print_pdf') }}',
+                title: $('h3').text(),
+                // pageSize: 'LEGAL',
+                exportOptions: {
+                    columns: ':visible:not(:last-child):not(:first-child)',
+                },
+            }, {
+                extend: 'excel',
+                text: '{{ __('messages.Excel') }}',
+                title: $('h3').text(),
+                exportOptions: {
+                    columns: ':visible:not(:last-child):not(:first-child)'
                 }
+            },
+            {
+                extend: 'copy',
+                text: '{{ __('messages.Copy') }}',
+                title: $('h3').text(),
+                exportOptions: {
+                    columns: ':visible:not(:last-child):not(:first-child)'
+                }
+            }
 
             ],
 

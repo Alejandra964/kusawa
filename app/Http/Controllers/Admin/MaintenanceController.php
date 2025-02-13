@@ -24,19 +24,8 @@ class MaintenanceController extends Controller
     public function index(Request $request)
     {
         if ($request->ajax()) {
-            $data = Maintenance::where('id', '>', 0)->with('forklift','forklift.device')->orderBy('created_at', 'DESC')->get();
-            $response  = $this->TcDeviceService->positions();
-            foreach($data as &$value){
-                foreach($response as $val){
-                    if($value->forklift->device != null){
-                        if($value->forklift->device->tc_device_id == $val->deviceId){
-                            $value->current_engine_hours = isset($val->attributes->io449) ? round($val->attributes->io449 / 3600) : 0;
-                            $remaining = $value->current_engine_hours - $value->engine_hours;
-                            $value->hours = $value->hours - $remaining;
-                        }
-                    }
-                }
-            }
+            $data = MaintenanceParameter::where('id', '>', 0)->with('forklift')->orderBy('created_at', 'DESC')->get();
+            // dd($data);
             return DataTables::of($data)->addIndexColumn()->make(true);
         }
 
@@ -68,11 +57,11 @@ class MaintenanceController extends Controller
 
         $position = $this->TcDeviceService->devicePosition("deviceId=" . $device);
         // dd($position);
-        if(isset($position[0]->attributes->io449)){
+        if (isset($position[0]->attributes->io449)) {
             $engineHours = $position[0]->attributes->io449;
             $engineHours = floor($engineHours / 3600);
-        }else{
-            $engineHours = 0;            
+        } else {
+            $engineHours = 0;
         }
         // dd(floor($engineHours));
 
@@ -82,18 +71,18 @@ class MaintenanceController extends Controller
         if ($request->preventive == 1) {
             $data->hours = $parameter->preventive_hours;
             $data->engine_hours = $engineHours;
+            $data->status = 0;
         } elseif ($request->preventive == 0) {
             $data->hours = $parameter->general_hours;
             $data->engine_hours = $engineHours;
+            $data->status = 0;
+        } elseif ($request->preventive == 2) {
+            $data->status = 1;
         }
         $data->maintenance_at = date('Y-m-d H:i:s', strtotime($request->date));
         $data->type = "Time";
         $data->description = $request->description;
         $data->days = $request->duration;
-        $data->status = 0;
-        // dd($data);
-
-
         // dd($data);
         if ($data->save()) {
             return redirect('maintenance')->with('success', 'Maintenance added successfully.');
@@ -101,10 +90,13 @@ class MaintenanceController extends Controller
         return redirect()->back()->with('error', 'Something went wrong.');
     }
 
+    public function getParameters($id) {
+        $data = MaintenanceParameter::where('id', $id)->with('forklift')->first();
+        return $data;
+    }
 
     public function parameters(Request $request)
     {
-        // dd($request->all());
         $parameter = MaintenanceParameter::where('forklift_id', $request->forklift_id)->first();
         if ($parameter == null) {
             $parameter = new MaintenanceParameter();
@@ -140,12 +132,12 @@ class MaintenanceController extends Controller
             } else {
                 $device = $device->device->tc_device_id;
             }
-    
+
             $position = $this->TcDeviceService->devicePosition("deviceId=" . $device);
             $engineHours = $position[0]->attributes->io449;
             $engineHours = floor($engineHours / 3600);
             // dd(floor($engineHours));
-    
+
             $maintenance = new Maintenance();
             $maintenance->forklift_id = $data->forklift_id;
             $maintenance->preventive = $data->preventive;
@@ -162,7 +154,7 @@ class MaintenanceController extends Controller
             $maintenance->days = $data->duration;
             $maintenance->status = 0;
             $maintenance->save();
-    
+
             return redirect('admin/maintenance')->with('success', 'Maintenance completed successfully.');
         }
         return redirect()->back()->with('error', 'Something went wrong.');
@@ -185,7 +177,7 @@ class MaintenanceController extends Controller
         }
 
         $position = $this->TcDeviceService->devicePosition("deviceId=" . $device);
-        $engineHours = isset($position[0]->attributes->io449) ? round($position[0]->attributes->io449 / 3600) :  0;
+        $engineHours = isset($position[0]->attributes->io449) ? round($position[0]->attributes->io449 / 3600) : 0;
         $engineHours = floor($engineHours / 3600);
         // dd(floor($engineHours));
 
@@ -203,7 +195,6 @@ class MaintenanceController extends Controller
         // $data->type = "Time";
         $data->description = $request->description;
         $data->days = $request->duration;
-        // $data->status = 0;
         if ($data->save()) {
             return redirect()->back()->with('success', 'Maintenance updated successfully.');
         }
@@ -214,13 +205,13 @@ class MaintenanceController extends Controller
 
     public function get($id)
     {
-        $data  = Maintenance::find($id);
+        $data = Maintenance::find($id);
         return $data;
     }
 
     public function delete($id)
     {
-        $data  = Maintenance::find($id);
+        $data = Maintenance::find($id);
         if ($data != null) {
             if ($data->delete()) {
                 return redirect()->back()->with('success', 'Maintenance deleted successfully.');

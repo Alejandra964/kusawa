@@ -10,6 +10,7 @@ use App\Models\Device;
 use App\Models\Forklift;
 use App\Models\Maintenance;
 use App\Models\Warehouse;
+use SimpleSoftwareIO\QrCode\Facades\QrCode;
 use Yajra\DataTables\DataTables;
 use URL;
 use App\Services\GeofenceService;
@@ -34,22 +35,34 @@ class ForkliftController extends Controller
     public function index(Request $request)
     {
         if ($request->ajax()) {
-            $forklifts = Forklift::with('company', 'device',  'warehouse')->get();
+            $forklifts = Forklift::with('company', 'device', 'warehouse')->get();
             foreach ($forklifts as $key => $value) {
                 if ($value->operator_id != null) {
                     $operatorIds = explode(',', $value->operator_id);
                     $operatorNames = DB::table('users')
-                        ->whereIn('id',  $operatorIds)
+                        ->whereIn('id', $operatorIds)
                         ->pluck('name')
                         ->toArray();
                     $forklifts[$key]->operator_names = $operatorNames;
                 }
+
+                // Generate QR code for reg_no
+                $qrCode = QrCode::size(100)->generate($value->reg_no);
+                $forklifts[$key]->qr_code = $qrCode;
             }
-            return DataTables::of($forklifts)->editColumn('logo', function ($img) {
-                $path = URL::asset('assets/media/company-profile-images/' . $img->logo);
-                return "<img src='" . $path . "' height='120' width='120'>";
-            })->escapeColumns([])->make(true);
+
+            return DataTables::of($forklifts)
+                ->editColumn('logo', function ($img) {
+                    $path = URL::asset('assets/media/company-profile-images/' . $img->logo);
+                    return "<img src='" . $path . "' height='120' width='120'>";
+                })
+                ->editColumn('reg_no', function ($forklift) {
+                    return $forklift->qr_code;
+                })
+                ->escapeColumns([])
+                ->make(true);
         }
+
         $companies = Company::get();
         $devices = Device::whereDoesntHave('forklift')->get();
 
@@ -59,7 +72,7 @@ class ForkliftController extends Controller
 
         $drivers = User::where('type', 'Forklift Operator')
             ->whereNotIn('operator_id', $operatorIds)
-                ->get();
+            ->get();
 
         return view('admin/forklifts', compact('companies', 'drivers', 'devices'));
     }
@@ -78,7 +91,7 @@ class ForkliftController extends Controller
                 }
             }
         }
-        if (!empty($request->device_id)  && !empty($request->warehouse_id)) {
+        if (!empty($request->device_id) && !empty($request->warehouse_id)) {
             $newWarehouse = Warehouse::find($request->warehouse_id);
             if ($newWarehouse != null)
                 $this->GeofenceService->assignGeofence($newDevice->tc_device_id, $newWarehouse->geofence_id);
@@ -97,7 +110,7 @@ class ForkliftController extends Controller
         $forklift->b_sisa = $request->b_sisa;
         $forklift->dui = $request->dui;
         $forklift->frm = $request->frm;
-        if (isset($request->operator_id)  && !empty($request->operator_id)) {
+        if (isset($request->operator_id) && !empty($request->operator_id)) {
             $forklift->operator_id = implode(',', $request->operator_id);
         }
         if ($request->file('gas_certificate')) {
@@ -204,7 +217,7 @@ class ForkliftController extends Controller
         if ($oldDevice && $oldWarehouse) {
             $this->GeofenceService->unAssignGeofence($oldDevice->tc_device_id, $oldWarehouse->geofence_id);
         }
-        if (!empty($request->device_id)  && !empty($request->warehouse_id)) {
+        if (!empty($request->device_id) && !empty($request->warehouse_id)) {
             $newWarehouse = Warehouse::find($request->warehouse_id);
             if ($newWarehouse != null)
 
@@ -221,7 +234,7 @@ class ForkliftController extends Controller
             // dd($newlyAddedOperatorIds);
             if (!empty($request->device_id) && count($newlyAddedOperatorIds) != 0) {
                 foreach ($newlyAddedOperatorIds as $newlyAddedOperatorId) {
-                    if($newlyAddedOperatorId != null){
+                    if ($newlyAddedOperatorId != null) {
                         $newOperator = User::find($newlyAddedOperatorId);
                         $this->TcUserService->assginDeviceToTcUser($newOperator->tc_user_id, $newDevice->tc_device_id);
                     }

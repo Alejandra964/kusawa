@@ -47,6 +47,11 @@ class Forklift extends Model
         return $this->hasOne(ForkliftInspection::class)->where('rotuine', 1)->where('created_at', '>=', date('Y-m-d', strtotime('now')));
     }
 
+    public function last_time_checklist()
+    {
+        return $this->hasMany(ForkliftInspection::class)->where('rotuine', 1)->where('created_at', '>=', date('Y-m-d', strtotime('now')));
+    }
+
     public function daily_observed()
     {
         return $this->hasOne(ForkliftInspection::class, 'forklift_id')

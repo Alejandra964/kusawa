@@ -26,7 +26,7 @@
                 <div id="kt_header_menu" class="d-flex h-100 align-items-center">
                     <!--begin::Header Nav-->
                     <ul class="nav align-items-center">
-    
+
                         <li class="nav-item dropdown">
                             <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#" role="button"
                                 aria-haspopup="true" aria-expanded="false">
@@ -39,9 +39,12 @@
                                     {{ __('messages.user_managment') }}</a>
                                 <a class="dropdown-item" href="{{ url('admin/operators') }}">
                                     {{ __('messages.operator') }}</a>
-                                {{-- <a class="dropdown-item" href="{{ url('admin/operational/productivity') }}">{{__('messages.productivity')}}</a>
-                                <a class="dropdown-item "
-                                    href="{{ url('admin/operational/security') }}">{{ __('messages.security') }}</a> --}}
+                                <a class="dropdown-item" href="{{ url('admin/maintenance/technician') }}">
+                                    {{ __('messages.maintenance_technician') }}</a>
+                                {{-- <a class="dropdown-item"
+                                    href="{{ url('admin/operational/productivity') }}">{{__('messages.productivity')}}</a>
+                                <a class="dropdown-item " href="{{ url('admin/operational/security') }}">{{
+                                    __('messages.security') }}</a> --}}
                             </div>
                         </li>
                         <li class="nav-item  ">
@@ -52,59 +55,63 @@
 
                         </li>
                         <li class="nav-item ">
-                            <a class="nav-link text-white mx-2 bg-primary" href="{{ url('admin/companies') }}" role="button" aria-haspopup="true">
+                            <a class="nav-link text-white mx-2 bg-primary" href="{{ url('admin/companies') }}"
+                                role="button" aria-haspopup="true">
                                 {!! __('messages.companies') !!}
                             </a>
-                            <span class="mx-2 text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>{{ __('messages.view') }}</span>
+                            <span class="mx-2 text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                    viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M5 12h13M12 5l7 7-7 7" />
+                                </svg>{{ __('messages.view') }}</span>
                         </li>
 
                         {{-- text-white mx-2 bg-primary rounded-0 --}}
                         <li class="nav-item ">
-                            <a class="nav-link mx-2 rounded-0" href="{{ url('admin/warehouses') }}" role="button" aria-haspopup="true">
+                            <a class="nav-link mx-2 rounded-0" href="{{ url('admin/warehouses') }}" role="button"
+                                aria-haspopup="true">
                                 {!! __('messages.warehouse') !!}
                             </a>
                             <span class="mx-2 text-muted"></span>
-                            
+
                         </li>
                         <li class="nav-item ">
-                            <a class="nav-link" href="{{ url('admin/forklifts') }}" role="button"
-                                aria-haspopup="true">
+                            <a class="nav-link" href="{{ url('admin/forklifts') }}" role="button" aria-haspopup="true">
                                 {{ __('messages.forklifts') }}
                             </a>
                             <span class="mx-2 text-muted"></span>
 
                         </li>
                         <li class="nav-item ">
-                            <a class="nav-link" href="{{ url('admin/devices') }}" role="button"
-                                aria-haspopup="true">
+                            <a class="nav-link" href="{{ url('admin/devices') }}" role="button" aria-haspopup="true">
                                 {{ __('messages.devices') }}
                             </a>
                             <span class="mx-2 text-muted"></span>
                         </li>
                         <li class="nav-item ">
-                            <a class="nav-link" href="{{ url('admin/maintenance') }}" role="button" aria-haspopup="true">
+                            <a class="nav-link" href="{{ url('admin/maintenance') }}" role="button"
+                                aria-haspopup="true">
                                 {{ __('messages.maintenance') }}
                             </a>
                             <span class="mx-2 text-muted"></span>
-                            
+
                         </li>
                         <li class="nav-item dropdown">
-                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#"
-                                role="button" aria-haspopup="true" aria-expanded="false">
+                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#" role="button"
+                                aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.inspections') }}
                             </a>
                             <span class="mx-2 text-muted"></span>
                             <div class="dropdown-menu">
                                 <!-- Routine Inspections with Popover -->
-                                <a class="dropdown-item" href="#" id="routinePopover" data-toggle="popover"
-                                    data-html="true" 
-                                    data-content="
+                                <!-- <a class="dropdown-item" href="#" id="routinePopover" data-toggle="popover"
+                                    data-html="true" data-content="
                                        <a class='text-center text-dark my-2' href='{{ url('admin/inspections/fuel') }}'>{{ __('messages.type') }} 1</a><br>
                                        <a class='text-center text-dark my-2' href='{{ url('admin/inspections/electric') }}'>{{ __('messages.type') }} 2</a>
                                    ">
                                     {{ __('messages.routine_inspections') }}
-                                </a>
-                            <!-- Custom Inspections -->
+                                </a> -->
+                                <!-- Custom Inspections -->
                                 <a class="dropdown-item" href="{{ url('admin/inspections/groups') }}">
                                     Inspection Groups
                                 </a>
@@ -138,7 +145,7 @@
             </div>
             <!--end::Header Menu Wrapper-->
             <!--begin::Topbar-->
-            
+
             <!--end::Topbar-->
         </div>
         <!--end::Container-->
@@ -187,8 +194,7 @@
 
                         <div class="col-xl-3">
                             <!--begin::Stats Widget 13-->
-                            <a href="#" class="card card-custom  card-stretch gutter-b"
-                                style="background: #6b869b">
+                            <a href="#" class="card card-custom  card-stretch gutter-b" style="background: #6b869b">
                                 <!--begin::Body-->
                                 <div class="card-body">
                                     <span class="svg-icon svg-icon-2x svg-icon-white">
@@ -209,7 +215,8 @@
                                         <!--end::Svg Icon-->
                                     </span>
                                     <div class="text-inverse-danger font-weight-bolder font-size-h5 mb-2 mt-5">
-                                        {{ $totalUsers }}</div>
+                                        {{ $totalUsers }}
+                                    </div>
                                     <div class="font-weight-bold text-inverse-danger font-size-sm">
                                         {{ __('messages.total_users') }}
                                     </div>
@@ -221,8 +228,7 @@
 
                         <div class="col-xl-3">
                             <!--begin::Stats Widget 13-->
-                            <a href="#" class="card card-custom   card-stretch gutter-b"
-                                style="background: #8db1cc">
+                            <a href="#" class="card card-custom   card-stretch gutter-b" style="background: #8db1cc">
                                 <!--begin::Body-->
                                 <div class="card-body">
                                     <span class="svg-icon svg-icon-2x svg-icon-white">
@@ -243,7 +249,8 @@
                                         <!--end::Svg Icon-->
                                     </span>
                                     <div class="text-inverse-danger font-weight-bolder font-size-h5 mb-2 mt-5">
-                                        {{ $totalAdmins }}</div>
+                                        {{ $totalAdmins }}
+                                    </div>
                                     <div class="font-weight-bold text-inverse-danger font-size-sm">
                                         {{ __('messages.total_admin') }}
                                     </div>
@@ -254,8 +261,7 @@
                         </div>
                         <div class="col-xl-3">
                             <!--begin::Stats Widget 13-->
-                            <a href="#" class="card card-custom  card-stretch gutter-b "
-                                style="background: #2d6e66">
+                            <a href="#" class="card card-custom  card-stretch gutter-b " style="background: #2d6e66">
                                 <!--begin::Body-->
                                 <div class="card-body">
                                     <span class="svg-icon svg-icon-2x svg-icon-white">
@@ -276,7 +282,8 @@
                                         <!--end::Svg Icon-->
                                     </span>
                                     <div class="text-inverse-danger font-weight-bolder font-size-h5 mb-2 mt-5">
-                                        {{ $totalManagers }}</div>
+                                        {{ $totalManagers }}
+                                    </div>
                                     <div class="font-weight-bold text-inverse-danger font-size-sm">
                                         {{ __('messages.total_manager') }}
                                     </div>
@@ -287,8 +294,7 @@
                         </div>
                         <div class="col-xl-3">
                             <!--begin::Stats Widget 13-->
-                            <a href="#" class="card card-custom card-stretch gutter-b"
-                                style="background: #d7d29f ">
+                            <a href="#" class="card card-custom card-stretch gutter-b" style="background: #d7d29f ">
                                 <!--begin::Body-->
                                 <div class="card-body">
                                     <span class="svg-icon svg-icon-2x svg-icon-white">
@@ -309,7 +315,8 @@
                                         <!--end::Svg Icon-->
                                     </span>
                                     <div class="text-inverse-danger font-weight-bolder font-size-h5 mb-2 mt-5">
-                                        {{ $totalOperators }}</div>
+                                        {{ $totalOperators }}
+                                    </div>
                                     <div class="font-weight-bold text-inverse-danger font-size-sm">
                                         {{ __('messages.total_operators') }}
                                     </div>
@@ -321,8 +328,7 @@
 
                         <div class="col-xl-3">
                             <!--begin::Stats Widget 13-->
-                            <a href="#" class="card card-custom card-stretch gutter-b"
-                                style="background: #8c6d73">
+                            <a href="#" class="card card-custom card-stretch gutter-b" style="background: #8c6d73">
                                 <!--begin::Body-->
                                 <div class="card-body">
                                     <span class="svg-icon svg-icon-2x svg-icon-white">
@@ -340,7 +346,8 @@
                                         <!--end::Svg Icon-->
                                     </span>
                                     <div class="text-inverse-danger font-weight-bolder font-size-h5 mb-2 mt-5">
-                                        {{ $totalWarehouses }}</div>
+                                        {{ $totalWarehouses }}
+                                    </div>
                                     <div class="font-weight-bold text-inverse-danger font-size-sm">
                                         {{ __('messages.total_warehouse') }}
                                     </div>
@@ -352,8 +359,7 @@
 
                         <div class="col-xl-3">
                             <!--begin::Stats Widget 13-->
-                            <a href="#" class="card card-custom  card-stretch gutter-b "
-                                style="background: #9e9d9e ">
+                            <a href="#" class="card card-custom  card-stretch gutter-b " style="background: #9e9d9e ">
                                 <!--begin::Body-->
                                 <div class="card-body">
                                     <span class="svg-icon svg-icon-2x svg-icon-white">
@@ -372,7 +378,8 @@
                                         <!--end::Svg Icon-->
                                     </span>
                                     <div class="text-inverse-danger font-weight-bolder font-size-h5 mb-2 mt-5">
-                                        {{ $totalForklifts }}</div>
+                                        {{ $totalForklifts }}
+                                    </div>
                                     <div class="font-weight-bold text-inverse-danger font-size-sm">
                                         {{ __('messages.total_forklifts') }}
                                     </div>
@@ -386,9 +393,8 @@
 
                     <div class="navbar navbar-expand-lg navbar-light">
                         <h3 class="card-label"> {{ __('messages.companies') }} {{ __('messages.users') }}</h3>
-                        <button class="navbar-toggler" type="button" data-toggle="collapse"
-                            data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
-                            aria-label="Toggle navigation">
+                        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+                            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                             <span class="navbar-toggler-icon"></span>
                         </button>
                         <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
@@ -399,14 +405,11 @@
                                         <span class="svg-icon svg-icon-md">
                                             <!--begin::Svg Icon | path:assets/media/svg/icons/Design/Flatten.svg-->
                                             <svg xmlns="http://www.w3.org/2000/svg"
-                                                xmlns:xlink="http://www.w3.org/1999/xlink" width="24px"
-                                                height="24px" viewBox="0 0 24 24" version="1.1">
-                                                <g stroke="none" stroke-width="1" fill="none"
-                                                    fill-rule="evenodd">
-                                                    <rect x="0" y="0" width="24"
-                                                        height="24"></rect>
-                                                    <circle fill="#000000" cx="9" cy="15"
-                                                        r="6"></circle>
+                                                xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px"
+                                                viewBox="0 0 24 24" version="1.1">
+                                                <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                                    <rect x="0" y="0" width="24" height="24"></rect>
+                                                    <circle fill="#000000" cx="9" cy="15" r="6"></circle>
                                                     <path
                                                         d="M8.8012943,7.00241953 C9.83837775,5.20768121 11.7781543,4 14,4 C17.3137085,4 20,6.6862915 20,10 C20,12.2218457 18.7923188,14.1616223 16.9975805,15.1987057 C16.9991904,15.1326658 17,15.0664274 17,15 C17,10.581722 13.418278,7 9,7 C8.93357256,7 8.86733422,7.00080962 8.8012943,7.00241953 Z"
                                                         fill="#000000" opacity="0.3"></path>
@@ -434,9 +437,8 @@
 
                     <div class="navbar navbar-expand-lg navbar-light">
                         <h3 class="card-label"> {{ __('messages.companies') }} {!! __('messages.warehouse') !!}</h3>
-                        <button class="navbar-toggler" type="button" data-toggle="collapse"
-                            data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
-                            aria-label="Toggle navigation">
+                        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+                            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                             <span class="navbar-toggler-icon"></span>
                         </button>
                         <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
@@ -447,14 +449,11 @@
                                         <span class="svg-icon svg-icon-md">
                                             <!--begin::Svg Icon | path:assets/media/svg/icons/Design/Flatten.svg-->
                                             <svg xmlns="http://www.w3.org/2000/svg"
-                                                xmlns:xlink="http://www.w3.org/1999/xlink" width="24px"
-                                                height="24px" viewBox="0 0 24 24" version="1.1">
-                                                <g stroke="none" stroke-width="1" fill="none"
-                                                    fill-rule="evenodd">
-                                                    <rect x="0" y="0" width="24"
-                                                        height="24"></rect>
-                                                    <circle fill="#000000" cx="9" cy="15"
-                                                        r="6"></circle>
+                                                xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px"
+                                                viewBox="0 0 24 24" version="1.1">
+                                                <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                                    <rect x="0" y="0" width="24" height="24"></rect>
+                                                    <circle fill="#000000" cx="9" cy="15" r="6"></circle>
                                                     <path
                                                         d="M8.8012943,7.00241953 C9.83837775,5.20768121 11.7781543,4 14,4 C17.3137085,4 20,6.6862915 20,10 C20,12.2218457 18.7923188,14.1616223 16.9975805,15.1987057 C16.9991904,15.1326658 17,15.0664274 17,15 C17,10.581722 13.418278,7 9,7 C8.93357256,7 8.86733422,7.00080962 8.8012943,7.00241953 Z"
                                                         fill="#000000" opacity="0.3"></path>
@@ -482,27 +481,23 @@
 
                     <div class="navbar navbar-expand-lg navbar-light">
                         <h3 class="card-label"> {{ __('messages.companies') }} {{ __('messages.forklifts') }}</h3>
-                        <button class="navbar-toggler" type="button" data-toggle="collapse"
-                            data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
-                            aria-label="Toggle navigation">
+                        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+                            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                             <span class="navbar-toggler-icon"></span>
                         </button>
                         <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
                             <ul class="navbar-nav">
                                 <li class="nav-item">
-                                    <button data-toggle="modal"id="forkliftAddButton" data-target="#forkliftAddModal"
+                                    <button data-toggle="modal" id="forkliftAddButton" data-target="#forkliftAddModal"
                                         class="btn btn-primary font-weight-bolder">
                                         <span class="svg-icon svg-icon-md">
                                             <!--begin::Svg Icon | path:assets/media/svg/icons/Design/Flatten.svg-->
                                             <svg xmlns="http://www.w3.org/2000/svg"
-                                                xmlns:xlink="http://www.w3.org/1999/xlink" width="24px"
-                                                height="24px" viewBox="0 0 24 24" version="1.1">
-                                                <g stroke="none" stroke-width="1" fill="none"
-                                                    fill-rule="evenodd">
-                                                    <rect x="0" y="0" width="24"
-                                                        height="24"></rect>
-                                                    <circle fill="#000000" cx="9" cy="15"
-                                                        r="6"></circle>
+                                                xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px"
+                                                viewBox="0 0 24 24" version="1.1">
+                                                <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                                    <rect x="0" y="0" width="24" height="24"></rect>
+                                                    <circle fill="#000000" cx="9" cy="15" r="6"></circle>
                                                     <path
                                                         d="M8.8012943,7.00241953 C9.83837775,5.20768121 11.7781543,4 14,4 C17.3137085,4 20,6.6862915 20,10 C20,12.2218457 18.7923188,14.1616223 16.9975805,15.1987057 C16.9991904,15.1326658 17,15.0664274 17,15 C17,10.581722 13.418278,7 9,7 C8.93357256,7 8.86733422,7.00080962 8.8012943,7.00241953 Z"
                                                         fill="#000000" opacity="0.3"></path>
@@ -547,8 +542,7 @@
                 </button>
             </div>
             <div class="modal-body">
-                <form class="form" action="{{ url('admin/create/user') }}" method="POST"
-                    enctype="multipart/form-data">
+                <form class="form" action="{{ url('admin/create/user') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     <div class="card-body">
                         <div class="form-group">
@@ -561,8 +555,8 @@
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.password') }}:</label>
-                            <input type="password" minlength="8" name="password"
-                                class="form-control form-control-solid" required />
+                            <input type="password" minlength="8" name="password" class="form-control form-control-solid"
+                                required />
                         </div>
                         <div class="form-group">
                             <label>{!! __('messages.phone') !!}:</label>
@@ -570,8 +564,10 @@
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.address') }}:</label>
-                            {{-- <input type="text" name="address" class="form-control form-control-solid" required placeholder="Entere address" /> --}}
-                            <textarea name="address" id="address" class="form-control form-control-solid" required></textarea>
+                            {{-- <input type="text" name="address" class="form-control form-control-solid" required
+                                placeholder="Entere address" /> --}}
+                            <textarea name="address" id="address" class="form-control form-control-solid"
+                                required></textarea>
                         </div>
                         <div class="form-group row">
                             <label class="col-xl-3 col-lg-3 col-form-label">{!! __('messages.image') !!}</label>
@@ -655,26 +651,23 @@
                         <input type="hidden" name="user_id" id="user_id" />
                         <div class="form-group">
                             <label>{{ __('messages.full_name') }}:</label>
-                            <input type="text" name="name" id="name"
-                                class="form-control form-control-solid" value="Loading..." required
-                                placeholder="Loading..." />
+                            <input type="text" name="name" id="name" class="form-control form-control-solid"
+                                value="Loading..." required placeholder="Loading..." />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.email_address') }}:</label>
-                            <input type="email" name="email" id="email"
-                                class="form-control form-control-solid" value="Loading..." required
-                                placeholder="Loading..." />
+                            <input type="email" name="email" id="email" class="form-control form-control-solid"
+                                value="Loading..." required placeholder="Loading..." />
                         </div>
                         <div class="form-group">
                             <label>{!! __('messages.phone') !!}:</label>
-                            <input type="text" name="phone" id="phone"
-                                class="form-control form-control-solid" value="Loading..." required
-                                placeholder="Loading..." />
+                            <input type="text" name="phone" id="phone" class="form-control form-control-solid"
+                                value="Loading..." required placeholder="Loading..." />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.address') }}:</label>
-                            <textarea name="address" id="edit_user_address" class="form-control form-control-solid" value="Loading..." required
-                                placeholder="Loading..."></textarea>
+                            <textarea name="address" id="edit_user_address" class="form-control form-control-solid"
+                                value="Loading..." required placeholder="Loading..."></textarea>
                         </div>
                         <div class="col-lg-9 col-xl-6">
                             <div class="image-input image-input-outline logo" id="kt_profile_avatar1"
@@ -690,10 +683,15 @@
                                     <input type="file" name="profile_avatar" accept=".png, .jpg, .jpeg">
                                     <input type="hidden" name="profile_avatar_remove">
                                 </label>
-                                {{-- <span class="btn btn-xs btn-icon btn-circle btn-white btn-hover-text-primary btn-shadow" data-action="cancel" data-toggle="tooltip" title="" data-original-title="Cancel avatar">
+                                {{-- <span
+                                    class="btn btn-xs btn-icon btn-circle btn-white btn-hover-text-primary btn-shadow"
+                                    data-action="cancel" data-toggle="tooltip" title=""
+                                    data-original-title="Cancel avatar">
                                     <i class="ki ki-bold-close icon-xs text-muted"></i>
                                 </span>
-                                <span class="btn btn-xs btn-icon btn-circle btn-white btn-hover-text-primary btn-shadow" data-action="remove" data-toggle="tooltip" title="" data-original-title="Remove avatar">
+                                <span class="btn btn-xs btn-icon btn-circle btn-white btn-hover-text-primary btn-shadow"
+                                    data-action="remove" data-toggle="tooltip" title=""
+                                    data-original-title="Remove avatar">
                                     <i class="ki ki-bold-close icon-xs text-muted"></i>
                                 </span> --}}
                             </div>
@@ -802,8 +800,8 @@
 
 
 <!-- Modal-->
-<div class="modal fade" id="warehouseAddModal" tabindex="-1" role="dialog"
-    aria-labelledby="warehouseAddModalLabel" aria-hidden="true">
+<div class="modal fade" id="warehouseAddModal" tabindex="-1" role="dialog" aria-labelledby="warehouseAddModalLabel"
+    aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
@@ -824,8 +822,8 @@
                         </div>
                         <div class="form-group">
                             <label>{!! __('messages.warehouse') !!} {{ __('messages.name') }}:</label>
-                            <input type="text" name="name" id="warehouseName"
-                                class="form-control form-control-solid" required />
+                            <input type="text" name="name" id="warehouseName" class="form-control form-control-solid"
+                                required />
                         </div>
 
                         <div class="form-group">
@@ -924,8 +922,7 @@
 
                         <div class="form-group">
                             <label>{{ __('messages.assign_warehouse') }}:</label>
-                            <select class="form-control form-control-solid" name="warehouse_id"
-                                id="warehouse_create">
+                            <select class="form-control form-control-solid" name="warehouse_id" id="warehouse_create">
                                 <option value="">--- Select Company First ---</option>
                             </select>
                         </div>
@@ -944,8 +941,7 @@
                         <div class="form-group">
                             <label>{{ __('messages.assign_operator') }}:</label>
 
-                            <select class="form-control form-control-solid" id="operator_id_create"
-                                name="operator_id">
+                            <select class="form-control form-control-solid" id="operator_id_create" name="operator_id">
                                 <option value="">Not Assigned</option>
                             </select>
                         </div>
@@ -961,8 +957,8 @@
         </div>
     </div>
 </div>
-<div class="modal fade" id="forkliftEditModal" tabindex="-1" role="dialog"
-    aria-labelledby="forkliftEditModalLabel" aria-hidden="true">
+<div class="modal fade" id="forkliftEditModal" tabindex="-1" role="dialog" aria-labelledby="forkliftEditModalLabel"
+    aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
@@ -972,32 +968,31 @@
                 </button>
             </div>
             <div class="modal-body">
-                <form class="form" id="editFormForklift" action="{{ url('admin/update/forklift') }}"
-                    method="POST" enctype="multipart/form-data">
+                <form class="form" id="editFormForklift" action="{{ url('admin/update/forklift') }}" method="POST"
+                    enctype="multipart/form-data">
                     @csrf
                     <input type="hidden" name="hidden_id" id="hidden_forklift_id" />
                     <div class="card-body">
                         <div class="form-group">
                             <label>{{ __('messages.make') }}</label>
-                            <input type="text" name="make" id="make"
-                                class="form-control form-control-solid" required />
+                            <input type="text" name="make" id="make" class="form-control form-control-solid" required />
                         </div>
                         <div class="form-group">
                             <label>{{ __('messages.model') }}</label>
-                            <input type="model" name="model" id="model"
-                                class="form-control form-control-solid" required />
+                            <input type="model" name="model" id="model" class="form-control form-control-solid"
+                                required />
                         </div>
 
                         <div class="form-group">
                             <label>{{ __('messages.registration_date') }}</label>
-                            <input type="date" name="reg_date" id="reg_date"
-                                class="form-control form-control-solid" required />
+                            <input type="date" name="reg_date" id="reg_date" class="form-control form-control-solid"
+                                required />
                         </div>
 
                         <div class="form-group">
                             <label>{{ __('messages.registration') }}#</label>
-                            <input type="Text" name="reg_no" id="reg_no"
-                                class="form-control form-control-solid" required />
+                            <input type="Text" name="reg_no" id="reg_no" class="form-control form-control-solid"
+                                required />
                         </div>
 
                         <div class="form-group" style="display:none">
@@ -1053,7 +1048,8 @@
 @include('admin.includes.footer')
 
 <script src="{{ asset('/assets/plugins/custom/datatables/datatables.bundle.js?v=7.0.5') }}"></script>
-{{-- <script src="{{ asset('/assets/js/pages/crud/datatables/basic/paginations.js?v=7.0.5') }}"></script> --}}
+{{--
+<script src="{{ asset('/assets/js/pages/crud/datatables/basic/paginations.js?v=7.0.5') }}"></script> --}}
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.8.0/dist/leaflet.css"
     integrity="sha512-hoalWLoI8r4UszCkZ5kL8vayOGVae1oxXe/2A4AO6J9+580uKHDO3JdHb7NzwwzK5xr/Fs0W40kiNHxM9vyTtQ=="
     crossorigin="" />
@@ -1067,27 +1063,27 @@
 <script>
     "use strict";
 
-    $("#change_password_button").on('click', function() {
+    $("#change_password_button").on('click', function () {
         let password = $("#password").val()
         let confirm_password = $("#confirm_password").val()
         if (password.length < 8) {
             sweetAlert("Error", "Password must be atleast 8 characters long.", "error");
 
-        }else if (password != confirm_password) {
+        } else if (password != confirm_password) {
             sweetAlert("Error", "Password donot match.", "error");
 
-        }else{
+        } else {
             $("#changePasswordForm").submit()
         }
     })
     // Class definition
-    var KTProfile = function() {
+    var KTProfile = function () {
         // Elements
         var avatar;
         var offcanvas;
         var logo;
         // Private functions
-        var _initAside = function() {
+        var _initAside = function () {
             // Mobile offcanvas for mobile mode
             offcanvas = new KTOffcanvas('kt_profile_aside', {
                 overlay: true,
@@ -1097,46 +1093,46 @@
             });
         }
 
-        var _initForm = function() {
+        var _initForm = function () {
             avatar = new KTImageInput('kt_profile_avatar');
             logo = new KTImageInput('kt_profile_avatar1');
         }
 
         return {
             // public functions
-            init: function() {
+            init: function () {
                 _initAside();
                 _initForm();
             }
         };
     }();
 
-    jQuery(document).ready(function() {
+    jQuery(document).ready(function () {
         KTProfile.init();
     });
     $("#users_main_menu").addClass("menu-item-active");
 
-    $(document).on('click', '.delete-user', function() {
+    $(document).on('click', '.delete-user', function () {
         let user = $(this).attr('user_id');
         $("#deleteUrl").attr('href', "{{ url('user/delete') }}" + "/" + user);
         $("#userDeleteModal").modal('show');
     });
-    $(document).on('click', '.change-pass', function() {
+    $(document).on('click', '.change-pass', function () {
         let user = $(this).attr('user_id');
         $("#changePassUser").val(user);
         $("#passChangeModal").modal('show');
     });
 
-    $(document).on('click', '.edit-user', function() {
+    $(document).on('click', '.edit-user', function () {
         let user = $(this).attr('user_id');
         // $("input[type=checkbox]").removeAttr('checked')
         $.ajax({
             url: "{{ url('admin/get/user') }}" + "/" + user,
             method: "GET",
-            beforeSend: function() {
+            beforeSend: function () {
                 $("#userEditModal").modal('show');
             },
-            success: function(data) {
+            success: function (data) {
                 $("#user_id").val(data.id)
                 $("#name").val(data.name)
                 $("#email").val(data.email)
@@ -1150,19 +1146,19 @@
         });
 
     });
-    $(document).on('click', '.delete-user', function() {
+    $(document).on('click', '.delete-user', function () {
         let user = $(this).attr('user_id');
         $("#deleteUrl").attr('href', "{{ url('admin/user/delete') }}" + "/" + user);
         $("#userDeleteModal").modal('show');
     });
-    $(document).on('click', '.change-pass', function() {
+    $(document).on('click', '.change-pass', function () {
         let user = $(this).attr('user_id');
         $("#changePassUser").val(user);
         $("#passChangeModal").modal('show');
     });
 
 
-    $(document).ready(function() {
+    $(document).ready(function () {
         var table = $('#users_datatable').DataTable({
             paging: true,
             // pageLength : parseInt(vv),
@@ -1177,7 +1173,7 @@
             columns: [{
                 "data": "id",
                 "title": "#",
-                render: function(data, type, row, meta) {
+                render: function (data, type, row, meta) {
                     return meta.row + meta.settings._iDisplayStart + 1;
                 }
             }, {
@@ -1204,7 +1200,7 @@
             }, {
                 data: 'id',
                 title: '{{ __('messages.companies') }}',
-                render: function(data, type, row) {
+                render: function (data, type, row) {
                     if (row.company == null) {
                         return "<span class='text-danger'>Not Assigned</span>"
                     } else {
@@ -1216,7 +1212,7 @@
                 data: "id",
                 title: "{{ __('messages.action') }}",
                 width: 150,
-                render: function(data, type, row) {
+                render: function (data, type, row) {
                     let permission_icon =
                         '{{ asset('/assets/media/svg/icons/Communication/Shield-user.svg') }}'
                     let html = ''
@@ -1252,51 +1248,51 @@
             ],
             dom: 'Bfrtip',
             buttons: [{
-                    extend: 'pdfHtml5',
-                    text: '{{ __('messages.export') }}',
-                    title: $('h3').text(),
-                    orientation: 'landscape',
-                    pageSize: 'LEGAL',
-                    exportOptions: {
-                        columns: ':visible:not(:last-child)'
-                    },
-                    customize: function(doc) {
-                        doc.content[1].table.widths = Array(doc.content[1].table.body[0]
-                            .length + 1).join('*').split('');
-                        doc.defaultStyle.alignment = 'center';
-                        doc.styles.tableHeader.alignment = 'center';
-
-                    },
-
-                }, {
-                    extend: 'print',
-                    text: '{{ __('messages.print_pdf') }}',
-                    title: $('h3').text(),
-                    // pageSize: 'LEGAL',
-                    exportOptions: {
-                        columns: ':visible:not(:last-child)',
-                    },
-                }, {
-                    extend: 'excel',
-                    text: '{{ __('messages.Excel') }}',
-                    title: $('h3').text(),
-                    exportOptions: {
-                        columns: ':visible:not(:last-child)'
-                    }
+                extend: 'pdfHtml5',
+                text: '{{ __('messages.export') }}',
+                title: $('h3').text(),
+                orientation: 'landscape',
+                pageSize: 'LEGAL',
+                exportOptions: {
+                    columns: ':visible:not(:last-child)'
                 },
-                {
-                    extend: 'copy',
-                    text: '{{ __('messages.Copy') }}',
-                    title: $('h3').text(),
-                    exportOptions: {
-                        columns: ':visible:not(:last-child)'
-                    }
+                customize: function (doc) {
+                    doc.content[1].table.widths = Array(doc.content[1].table.body[0]
+                        .length + 1).join('*').split('');
+                    doc.defaultStyle.alignment = 'center';
+                    doc.styles.tableHeader.alignment = 'center';
+
+                },
+
+            }, {
+                extend: 'print',
+                text: '{{ __('messages.print_pdf') }}',
+                title: $('h3').text(),
+                // pageSize: 'LEGAL',
+                exportOptions: {
+                    columns: ':visible:not(:last-child)',
+                },
+            }, {
+                extend: 'excel',
+                text: '{{ __('messages.Excel') }}',
+                title: $('h3').text(),
+                exportOptions: {
+                    columns: ':visible:not(:last-child)'
                 }
+            },
+            {
+                extend: 'copy',
+                text: '{{ __('messages.Copy') }}',
+                title: $('h3').text(),
+                exportOptions: {
+                    columns: ':visible:not(:last-child)'
+                }
+            }
 
             ],
 
         });
-        $(document).on('change', '.switch-user', function() {
+        $(document).on('change', '.switch-user', function () {
             var id = $(this).attr('user_id');
             if ($(this).find('[class*="block-customer"]').is(':checked')) {
                 console.log("Add")
@@ -1315,10 +1311,10 @@
                     _token: '{{ csrf_token() }}'
                 },
                 url: "{{ url('/admin/user-status') }}" + "/" + id,
-                success: function(response) {
+                success: function (response) {
                     toastr.success(response)
                 },
-                error: function(err) {
+                error: function (err) {
                     console.log(err);
                 }
             })
@@ -1339,9 +1335,9 @@
     }).addTo(leaflet);
     var Stadia_AlidadeSmoothDark = L.tileLayer(
         'https://tiles.stadiamaps.com/tiles/alidade_smooth_dark/{z}/{x}/{y}{r}.png?api_key=d289f31a-a71d-4025-9b8d-c4716090f011', {
-            // 'Stadia-Auth':'d289f31a-a71d-4025-9b8d-c4716090f011',
-            attribution: '© <a href="https://stadiamaps.com/">Stadia Maps</a>, © <a href="https://openmaptiles.org/">OpenMapTiles</a> © <a href="http://openstreetmap.org">OpenStreetMap</a> contributors'
-        });
+        // 'Stadia-Auth':'d289f31a-a71d-4025-9b8d-c4716090f011',
+        attribution: '© <a href="https://stadiamaps.com/">Stadia Maps</a>, © <a href="https://openmaptiles.org/">OpenMapTiles</a> © <a href="http://openstreetmap.org">OpenStreetMap</a> contributors'
+    });
     var osm = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"),
         mqi = L.tileLayer("https://{s}.mqcdn.com/tiles/1.0.0/sat/{z}/{x}/{y}.png", {
             subdomains: ['otile1', 'otile2', 'otile3', 'otile4']
@@ -1382,25 +1378,25 @@
     var polygon, polyline;
     var mp, first_point;
 
-    $("#warehouseAddModal").on('shown.bs.modal', function(e) {
+    $("#warehouseAddModal").on('shown.bs.modal', function (e) {
         $("#addForm")[0].reset()
         refreshMap();
     });
-    $(document).on('click', '#add-warehouse', function() {
+    $(document).on('click', '#add-warehouse', function () {
         $("#warehouseAddModalLabel").html("Add Warehouse")
         $("#addForm").attr('action', "{{ url('/admin/create/warehouse') }}")
     });
-    $(document).on('click', '.edit-warehouse', function() {
+    $(document).on('click', '.edit-warehouse', function () {
         let warehouse_id = $(this).attr('warehouse_id');
         $.ajax({
             url: "{{ url('admin/get/warehouse') }}" + "/" + warehouse_id,
             method: "GET",
-            beforeSend: function() {
+            beforeSend: function () {
                 $("#warehouseAddModalLabel").html("Edit Warehouse")
                 $("#addForm").attr('action', "{{ url('/admin/update/warehouse') }}")
                 $("#warehouseAddModal").modal('show');
             },
-            success: function(data) {
+            success: function (data) {
                 $("#warehouseName").val(data.name)
                 $("#selectCompany").val(data.company_id)
                 $("#warehouse_id").val(data.id)
@@ -1423,8 +1419,8 @@
     });
 
 
-    leaflet.on("click", function(e) {
-        leaflet.eachLayer(function(layer) {
+    leaflet.on("click", function (e) {
+        leaflet.eachLayer(function (layer) {
             if (layer == polygon)
                 leaflet.removeLayer(polygon);
         });
@@ -1453,7 +1449,7 @@
     function refreshMap() {
         latlngs = [];
         selectedLatLong = ''
-        leaflet.eachLayer(function(layer) {
+        leaflet.eachLayer(function (layer) {
             leaflet.removeLayer(layer);
         });
         leafletTitleLayer.addTo(leaflet);
@@ -1463,7 +1459,7 @@
     }
 
 
-    $("#form_submit").click(function() {
+    $("#form_submit").click(function () {
         if ($("#selectCompany").val() == '' || $("#warehouseName").val() == '') {
             sweetAlert("Error", "All the feild are mandatory to fill", "error");
         } else if ($("#geofence_area").val() == '') {
@@ -1475,11 +1471,11 @@
 
 
 
-    $("#forkliftAddButton").click(function() {
+    $("#forkliftAddButton").click(function () {
         $.ajax({
             url: "{{ url('/admin/company/') }}" + "/" + {{ $company->id }} + "/warehouses",
             method: "GET",
-            success: function(response) {
+            success: function (response) {
                 var options = '';
                 if (response.length == 0 && selctedOption == null) {
                     options += '<option> No Warehouse Available </option>';
@@ -1498,7 +1494,7 @@
         $.ajax({
             url: "{{ url('admin/get/company/operators') }}" + "/" + {{ $company->id }},
             method: "GET",
-            success: function(response) {
+            success: function (response) {
                 var options = '';
                 if (response.length == 0) {
                     options += '<option> No Operator Available </option>';
@@ -1520,11 +1516,11 @@
 
 
 
-    $("#geo_reset").click(function() {
+    $("#geo_reset").click(function () {
         $("#geofence_area").val('');
         selectedLatLong = '';
         latlngs = [];
-        leaflet.eachLayer(function(layer) {
+        leaflet.eachLayer(function (layer) {
             leaflet.removeLayer(layer);
         });
         leafletTitleLayer.addTo(leaflet);
@@ -1533,12 +1529,12 @@
     });
 
 
-    $(document).on('click', '.delete-warehouse', function() {
+    $(document).on('click', '.delete-warehouse', function () {
         let warehouse_id = $(this).attr('warehouse_id');
         $("#deleteUrl").attr('href', "{{ url('admin/warehouse/delete') }}" + "/" + warehouse_id);
         $("#warehouseDeleteModal").modal('show');
     });
-    $(document).ready(function() {
+    $(document).ready(function () {
         var table = $('#warehouse_datatable').DataTable({
             paging: true,
             // pageLength : parseInt(vv),
@@ -1553,7 +1549,7 @@
             columns: [{
                 "data": "id",
                 "title": "#",
-                render: function(data, type, row, meta) {
+                render: function (data, type, row, meta) {
                     return meta.row + meta.settings._iDisplayStart + 1;
                 }
             }, {
@@ -1562,7 +1558,7 @@
             }, {
                 data: 'Comapny',
                 title: '{{ __('messages.companies') }}',
-                render: function(data, type, row) {
+                render: function (data, type, row) {
                     if (row.company == null) {
                         return "<span class='text-danger'>Not Assigned</span>"
                     } else {
@@ -1574,7 +1570,7 @@
                 data: "id",
                 title: '{{ __('messages.action') }}',
                 width: 150,
-                render: function(data, type, row) {
+                render: function (data, type, row) {
                     let permission_icon =
                         '{{ asset('/assets/media/svg/icons/Communication/Shield-user.svg') }}'
                     let html = ''
@@ -1597,46 +1593,46 @@
             ],
             dom: 'Bfrtip',
             buttons: [{
-                    extend: 'pdfHtml5',
-                    text: 'Export PDF',
-                    title: $('h3').text(),
-                    orientation: 'landscape',
-                    pageSize: 'LEGAL',
-                    exportOptions: {
-                        columns: ':visible:not(:last-child)'
-                    },
-                    customize: function(doc) {
-                        doc.content[1].table.widths = Array(doc.content[1].table.body[0]
-                            .length + 1).join('*').split('');
-                        doc.defaultStyle.alignment = 'center';
-                        doc.styles.tableHeader.alignment = 'center';
-
-                    },
-
-                }, {
-                    extend: 'print',
-                    text: '{{ __('messages.print_pdf') }}',
-                    title: $('h3').text(),
-                    // pageSize: 'LEGAL',
-                    exportOptions: {
-                        columns: ':visible:not(:last-child)',
-                    },
-                }, {
-                    extend: 'excel',
-                    text: '{{ __('messages.Excel') }}',
-                    title: $('h3').text(),
-                    exportOptions: {
-                        columns: ':visible:not(:last-child)'
-                    }
+                extend: 'pdfHtml5',
+                text: 'Export PDF',
+                title: $('h3').text(),
+                orientation: 'landscape',
+                pageSize: 'LEGAL',
+                exportOptions: {
+                    columns: ':visible:not(:last-child)'
                 },
-                {
-                    extend: 'copy',
-                    text: '{{ __('messages.Copy') }}',
-                    title: $('h3').text(),
-                    exportOptions: {
-                        columns: ':visible:not(:last-child)'
-                    }
+                customize: function (doc) {
+                    doc.content[1].table.widths = Array(doc.content[1].table.body[0]
+                        .length + 1).join('*').split('');
+                    doc.defaultStyle.alignment = 'center';
+                    doc.styles.tableHeader.alignment = 'center';
+
+                },
+
+            }, {
+                extend: 'print',
+                text: '{{ __('messages.print_pdf') }}',
+                title: $('h3').text(),
+                // pageSize: 'LEGAL',
+                exportOptions: {
+                    columns: ':visible:not(:last-child)',
+                },
+            }, {
+                extend: 'excel',
+                text: '{{ __('messages.Excel') }}',
+                title: $('h3').text(),
+                exportOptions: {
+                    columns: ':visible:not(:last-child)'
                 }
+            },
+            {
+                extend: 'copy',
+                text: '{{ __('messages.Copy') }}',
+                title: $('h3').text(),
+                exportOptions: {
+                    columns: ':visible:not(:last-child)'
+                }
+            }
 
             ],
 
@@ -1644,12 +1640,12 @@
     });
 
 
-    $('#forklift_company').on('change', function() {
+    $('#forklift_company').on('change', function () {
         var value = this.value;
         $.ajax({
             url: "{{ url('admin/get/company/warehouses') }}" + "/" + value,
             method: "GET",
-            success: function(response) {
+            success: function (response) {
                 var options = '';
                 if (response.length == 0 && selctedOption == null) {
                     options += '<option> No Warehouse Available </option>';
@@ -1668,16 +1664,16 @@
     });
 
 
-    $(document).on('click', '.edit-forklift', function() {
+    $(document).on('click', '.edit-forklift', function () {
         let user = $(this).attr('forklift_id');
         // $("input[type=checkbox]").removeAttr('checked')
         $.ajax({
             url: "{{ url('admin/get/forklift') }}" + "/" + user,
             method: "GET",
-            beforeSend: function() {
+            beforeSend: function () {
                 $("#forkliftEditModal").modal('show');
             },
-            success: function(data) {
+            success: function (data) {
 
                 $("#hidden_forklift_id").val(data['forklift'].id);
                 var options = '';
@@ -1745,7 +1741,7 @@
     //     $("#forkliftDeleteModal").modal('show');
     // });
 
-    $(document).on('change', '.switch-forklift', function() {
+    $(document).on('change', '.switch-forklift', function () {
         var id = $(this).attr('forklift_id');
         $(this).is(':checked')
 
@@ -1765,16 +1761,16 @@
                 _token: '{{ csrf_token() }}'
             },
             url: "{{ url('/admin/forklift-status') }}" + "/" + id,
-            success: function(response) {
+            success: function (response) {
                 toastr.success(response)
             },
-            error: function(err) {
+            error: function (err) {
                 console.log(err);
             }
         });
     });
 
-    $(document).ready(function() {
+    $(document).ready(function () {
         var table = $('#forklift_datatable').DataTable({
             paging: true,
             // pageLength : parseInt(vv),
@@ -1789,7 +1785,7 @@
             columns: [{
                 "data": "id",
                 "title": "#",
-                render: function(data, type, row, meta) {
+                render: function (data, type, row, meta) {
                     return meta.row + meta.settings._iDisplayStart + 1;
                 }
             }, {
@@ -1806,7 +1802,7 @@
             }, {
                 data: 'device_id',
                 title: '{{ __('messages.devices') }}',
-                render: function(data, type, row) {
+                render: function (data, type, row) {
                     if (row.device == null) {
                         return "<span class=''>Not Assigned</span>"
                     } else {
@@ -1816,7 +1812,7 @@
             }, {
                 data: 'warehouse_id',
                 title: '{!! __('messages.warehouse') !!}',
-                render: function(data, type, row) {
+                render: function (data, type, row) {
                     if (row.warehouse == null) {
                         return "<span class=''>Not Assigned</span>"
                     } else {
@@ -1830,7 +1826,7 @@
             }, {
                 data: 'company_id',
                 title: '{{ __('messages.companies') }}',
-                render: function(data, type, row) {
+                render: function (data, type, row) {
                     if (row.company == null) {
                         return "<span class=''>Not Assigned</span>"
                     } else {
@@ -1841,7 +1837,7 @@
             }, {
                 data: 'operator_names',
                 title: '{{ __('messages.operator') }}',
-                render: function(data, type, row) {
+                render: function (data, type, row) {
                     let html = ''
                     if (row.operator_id != null) {
                         for (let i = 0; i < data.length; i++) {
@@ -1860,7 +1856,7 @@
                 data: "id",
                 title: '{{ __('messages.action') }}',
                 width: 150,
-                render: function(data, type, row) {
+                render: function (data, type, row) {
                     let permission_icon =
                         '{{ asset('/assets/media/svg/icons/Communication/Shield-user.svg') }}'
                     let html = ''
@@ -1890,46 +1886,46 @@
             ],
             dom: 'Bfrtip',
             buttons: [{
-                    extend: 'pdfHtml5',
-                    text: '{{ __('messages.export') }}',
-                    title: $('h3').text(),
-                    orientation: 'landscape',
-                    pageSize: 'LEGAL',
-                    exportOptions: {
-                        columns: ':visible:not(:last-child)'
-                    },
-                    customize: function(doc) {
-                        doc.content[1].table.widths = Array(doc.content[1].table.body[0]
-                            .length + 1).join('*').split('');
-                        doc.defaultStyle.alignment = 'center';
-                        doc.styles.tableHeader.alignment = 'center';
-
-                    },
-
-                }, {
-                    extend: 'print',
-                    text: '{{ __('messages.print_pdf') }}',
-                    title: $('h3').text(),
-                    // pageSize: 'LEGAL',
-                    exportOptions: {
-                        columns: ':visible:not(:last-child)',
-                    },
-                }, {
-                    extend: 'excel',
-                    text: '{{ __('messages.Excel') }}',
-                    title: $('h3').text(),
-                    exportOptions: {
-                        columns: ':visible:not(:last-child)'
-                    }
+                extend: 'pdfHtml5',
+                text: '{{ __('messages.export') }}',
+                title: $('h3').text(),
+                orientation: 'landscape',
+                pageSize: 'LEGAL',
+                exportOptions: {
+                    columns: ':visible:not(:last-child)'
                 },
-                {
-                    extend: 'copy',
-                    text: '{{ __('messages.Copy') }}',
-                    title: $('h3').text(),
-                    exportOptions: {
-                        columns: ':visible:not(:last-child)'
-                    }
+                customize: function (doc) {
+                    doc.content[1].table.widths = Array(doc.content[1].table.body[0]
+                        .length + 1).join('*').split('');
+                    doc.defaultStyle.alignment = 'center';
+                    doc.styles.tableHeader.alignment = 'center';
+
+                },
+
+            }, {
+                extend: 'print',
+                text: '{{ __('messages.print_pdf') }}',
+                title: $('h3').text(),
+                // pageSize: 'LEGAL',
+                exportOptions: {
+                    columns: ':visible:not(:last-child)',
+                },
+            }, {
+                extend: 'excel',
+                text: '{{ __('messages.Excel') }}',
+                title: $('h3').text(),
+                exportOptions: {
+                    columns: ':visible:not(:last-child)'
                 }
+            },
+            {
+                extend: 'copy',
+                text: '{{ __('messages.Copy') }}',
+                title: $('h3').text(),
+                exportOptions: {
+                    columns: ':visible:not(:last-child)'
+                }
+            }
 
             ],
 
