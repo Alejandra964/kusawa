@@ -78,6 +78,7 @@ class ValidationRules
     {
         return [
             'equipment_id' => "required",
+            'preventive' => "required",
             'hour_meter' => "required",
             'maintenance_type' => "required",
             'maintenance_reason' => "required",
@@ -94,13 +95,17 @@ class ValidationRules
             'last_required_repair' => "required",
             'required_repair' => "required",
             'observation' => "required",
+            'description' => "required",
+            'duration' => "required",
         ];
     }
 
     public function maintenanceUpdateValidationRules(): array
     {
         return [
+            'maintenance_id' => "required",
             'equipment_id' => "required",
+            'preventive' => "required",
             'hour_meter' => "required",
             'maintenance_type' => "required",
             'maintenance_reason' => "required",
@@ -117,32 +122,35 @@ class ValidationRules
             'last_required_repair' => "required",
             'required_repair' => "required",
             'observation' => "required",
+            'description' => "required",
+            'duration' => "required",
         ];
     }
 
     public function scanValidationRules(): array
     {
         return [
-            'equipment_id' => "required",
+            'maintenance_id' => "required",
         ];
     }
     public function maintenanceDeleteValidationRules(): array
     {
         return [
-            'equipment_id' => "required",
+            'maintenance_id' => "required",
         ];
     }
     public function maintenanceCompleteValidationRules(): array
     {
         return [
-            'equipment_id' => "required",
+            'maintenance_id' => "required",
+            'technician_comment' => "required", 
         ];
     }
 
     public function maintenanceGetValidationRules(): array
     {
         return [
-            'equipment_id' => "required",
+            'maintenance_id' => "required",
         ];
     }
 }

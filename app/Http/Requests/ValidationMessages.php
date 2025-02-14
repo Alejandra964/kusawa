@@ -85,7 +85,8 @@ class ValidationMessages
     public function maintenanceCreateValidationMessages(): array
     {
         return ([
-            'equipment_id' => "equipment_id is required",
+            'equipment_id' => "equipment id is required",
+            'preventive' => "preventive is required",
             'hour_meter' => "hour meter is required",
             'maintenance_type' => "maintenance type is required",
             'maintenance_reason' => "maintenance reason is required",
@@ -102,13 +103,17 @@ class ValidationMessages
             'last_required_repair' => "last required repair is required", 
             'required_repair' => "required repair is required",
             'observation' => "observation is required",
+            'description' => "description is required",
+            'duration' => "description is required",
         ]);
     }
 
     public function maintenanceUpdateValidationMessages(): array
     {
         return ([
-            'equipment_id' => "equipment_id is required",
+            'maintenance_id' => "maintenance id is required",
+            'equipment_id' => "equipment id is required",
+            'preventive' => "preventive is required",
             'hour_meter' => "hour meter is required",
             'maintenance_type' => "maintenance type is required",
             'maintenance_reason' => "maintenance reason is required",
@@ -125,34 +130,37 @@ class ValidationMessages
             'last_required_repair' => "last required repair is required", 
             'required_repair' => "required repair is required",
             'observation' => "observation is required",
+            'description' => "description is required",
+            'duration' => "description is required",
         ]);
     }
 
     public function scanValidationMessages(): array
     {
         return ([
-            'equipment_id' => "equipment_id is required",
+            'maintenance_id' => "maintenance id is required",
         ]);
     }
 
     public function maintenanceDeleteValidationMessages(): array
     {
         return ([
-            'equipment_id' => "equipment_id is required",
+            'maintenance_id' => "maintenance id is required",
         ]);
     }
 
     public function maintenanceCompleteValidationMessages(): array
     {
         return ([
-            'equipment_id' => "equipment_id is required",
+            'maintenance_id' => "maintenance id is required",
+            'technician_comment' => "comment is required"
         ]);
     }
 
     public function maintenanceGetValidationMessages(): array
     {
         return ([
-            'equipment_id' => "equipment_id is required",
+            'maintenance_id' => "maintenance id is required",
         ]);
     }
 }
