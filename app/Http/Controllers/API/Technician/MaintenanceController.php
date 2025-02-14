@@ -7,20 +7,25 @@ use App\Http\Requests\Validate;
 use App\Http\Requests\ValidationMessages;
 use App\Http\Requests\ValidationRules;
 use App\Http\Resources\ErrorResource;
+use App\Models\Forklift;
 use App\Models\Maintenance;
+use App\Models\MaintenanceParameter;
+use App\Services\TcDeviceService;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use stdClass;
 use URL;
 
 class MaintenanceController extends Controller
 {
-    protected $rules;
-    protected $validationMessages;
+    protected $validationMessages, $TcDeviceService, $rules;
 
-    public function __construct(ValidationRules $rules, ValidationMessages $validationMessages)
+
+    public function __construct(TcDeviceService $TcDeviceService, ValidationRules $rules, ValidationMessages $validationMessages)
     {
         $this->rules = $rules;
         $this->validationMessages = $validationMessages;
+        $this->TcDeviceService = $TcDeviceService;
     }
 
     public function noTokenFound()
@@ -50,7 +55,7 @@ class MaintenanceController extends Controller
             return (new ErrorResource($validationErrors))->response()->setStatusCode(400);
         }
         try {
-            $maintenance = Maintenance::where('technician', $request->user()->id)->where('forklift_id', $request->equipment_ids)->first();
+            $maintenance = Maintenance::where('id', $request->maintenance_id)->first();
             $maintenance->image = URL::asset($maintenance->image);
 
             if (!$maintenance) {
@@ -70,15 +75,51 @@ class MaintenanceController extends Controller
             return (new ErrorResource($validationErrors))->response()->setStatusCode(400);
         }
         try {
+
+            $parameter = MaintenanceParameter::where('forklift_id', $request->equipment_id)->first();
+            if ($request->preventive != 2 && $parameter == null) {
+                return $this->apiJsonResponse(400, "No parammeter found for selected forklift", "", "");
+            }
+
+            $device = Forklift::where('id', $request->equipment_id)->with('device')->first();
+            if ($device->device == null) {
+                return $this->apiJsonResponse(400, "No device attached to selected forklift", "", "");
+            } else {
+                $device = $device->device->tc_device_id;
+            }
+
+            $position = $this->TcDeviceService->devicePosition("deviceId=" . $device);
+            // dd($position);
+            if (isset($position[0]->attributes->io449)) {
+                $engineHours = $position[0]->attributes->io449;
+                $engineHours = floor($engineHours / 3600);
+            } else {
+                $engineHours = 0;
+            }
+
             $maintenance = new Maintenance();
             $maintenance->technician = $request->user()->id;
             $maintenance->forklift_id = $request->equipment_id;
+
+            $maintenance->preventive = $request->preventive;
+            if ($request->preventive == 1) {
+                $maintenance->hours = $parameter->preventive_hours;
+                $maintenance->engine_hours = $engineHours;
+                $maintenance->status = 0;
+            } elseif ($request->preventive == 0) {
+                $maintenance->hours = $parameter->general_hours;
+                $maintenance->engine_hours = $engineHours;
+                $maintenance->status = 0;
+            } elseif ($request->preventive == 2) {
+                $maintenance->status = 1;
+            }
+
+            $maintenance->end_date = date('Y-m-d H:i:s', strtotime($request->end_date));
+            $maintenance->start_date = date('Y-m-d H:i:s', strtotime($request->start_date));
             $maintenance->hour_meter = $request->hour_meter;
             $maintenance->type = $request->maintenance_type;
             $maintenance->reason = $request->maintenance_reason;
             $maintenance->workplace = $request->maintenance_workplace;
-            $maintenance->start_date = $request->start_date;
-            $maintenance->end_date = $request->end_date;
             $maintenance->start_time = $request->start_time;
             $maintenance->end_time = $request->end_time;
             $maintenance->effective_work_hour = $request->effective_work_hour;
@@ -89,7 +130,8 @@ class MaintenanceController extends Controller
             $maintenance->last_required_repair = $request->last_required_repair;
             $maintenance->required_repair = $request->required_repair;
             $maintenance->observation = $request->observation;
-            $maintenance->status = 0;
+            $maintenance->description = $request->description;
+            $maintenance->days = $request->duration;
             if ($request->image) {
                 $base64image = $request->input('image');
                 if ($base64image) {
@@ -97,13 +139,13 @@ class MaintenanceController extends Controller
                     $imageData = base64_decode($base64image);
                     if ($imageData !== false) {
                         $filename = uniqid() . '.jpg';
-                        $savePath = public_path('assets/media/user-profile-images');
+                        $savePath = public_path('assets/media/storage');
                         if (!file_exists($savePath)) {
                             mkdir($savePath, 0777, true);
                         }
                         $fullPath = $savePath . '/' . $filename;
                         file_put_contents($fullPath, $imageData);
-                        $maintenance->image = 'assets/media/user-profile-images/' . $filename;
+                        $maintenance->image = 'assets/media/storage/' . $filename;
                     }
                 }
             }
@@ -121,17 +163,42 @@ class MaintenanceController extends Controller
             return (new ErrorResource($validationErrors))->response()->setStatusCode(400);
         }
         try {
-            $maintenance = Maintenance::where('technician', $request->user()->id)->where('forklift_id', $request->equipment_id)->first();
+
+            $parameter = MaintenanceParameter::where('forklift_id', $request->equipment_id)->first();
+            if ($request->preventive != 2 && $parameter == null) {
+                return $this->apiJsonResponse(400, "No parammeter found for selected forklift", "", "");
+            }
+
+            $device = Forklift::where('id', $request->equipment_id)->with('device')->first();
+            if ($device->device == null) {
+                return $this->apiJsonResponse(400, "No device attached to selected forklift", "", "");
+            } else {
+                $device = $device->device->tc_device_id;
+            }
+
+            $position = $this->TcDeviceService->devicePosition("deviceId=" . $device);
+            $engineHours = isset($position[0]->attributes->io449) ? round($position[0]->attributes->io449 / 3600) : 0;
+            $engineHours = floor($engineHours / 3600);
+
+            $maintenance = Maintenance::find($request->maintenance_id);
             if (!$maintenance) {
                 return $this->apiJsonResponse(200, "No record found", "", "");
             }
             // dd($maintenance);
+            $maintenance->preventive = $request->preventive;
+            if ($request->preventive == 1) {
+                $maintenance->hours = $parameter->preventive_hours;
+                $maintenance->engine_hours = $engineHours;
+            } elseif ($request->preventive == 0) {
+                $maintenance->hours = $parameter->general_hours;
+                $maintenance->engine_hours = $engineHours;
+            }
             $maintenance->hour_meter = $request->hour_meter;
             $maintenance->type = $request->maintenance_type;
             $maintenance->reason = $request->maintenance_reason;
             $maintenance->workplace = $request->maintenance_workplace;
-            $maintenance->start_date = $request->start_date;
-            $maintenance->end_date = $request->end_date;
+            $maintenance->start_date = date('Y-m-d H:i:s', strtotime($request->start_date));
+            $maintenance->end_date = date('Y-m-d H:i:s', strtotime($request->end_date));
             $maintenance->start_time = $request->start_time;
             $maintenance->end_time = $request->end_time;
             $maintenance->effective_work_hour = $request->effective_work_hour;
@@ -142,7 +209,8 @@ class MaintenanceController extends Controller
             $maintenance->last_required_repair = $request->last_required_repair;
             $maintenance->required_repair = $request->required_repair;
             $maintenance->observation = $request->observation;
-            $maintenance->status = 0;
+            $maintenance->description = $request->description;
+            $maintenance->days = $request->duration;
             if ($request->image) {
                 $base64image = $request->input('image');
                 if ($base64image) {
@@ -150,13 +218,13 @@ class MaintenanceController extends Controller
                     $imageData = base64_decode($base64image);
                     if ($imageData !== false) {
                         $filename = uniqid() . '.jpg';
-                        $savePath = public_path('assets/media/user-profile-images');
+                        $savePath = public_path('assets/media/storage');
                         if (!file_exists($savePath)) {
                             mkdir($savePath, 0777, true);
                         }
                         $fullPath = $savePath . '/' . $filename;
                         file_put_contents($fullPath, $imageData);
-                        $maintenance->image = 'assets/media/user-profile-images/' . $filename;
+                        $maintenance->image = 'assets/media/storage/' . $filename;
                     }
                 }
             }
@@ -174,7 +242,7 @@ class MaintenanceController extends Controller
             return (new ErrorResource($validationErrors))->response()->setStatusCode(400);
         }
         try {
-            $maintenance = Maintenance::where('technician', $request->user()->id)->where('forklift_id', $request->equipment_id)->first();
+            $maintenance = Maintenance::where('id', $request->maintenance_id)->first();
             if (!$maintenance) {
                 return $this->apiJsonResponse(200, "No record found", "", "");
             }
@@ -192,7 +260,7 @@ class MaintenanceController extends Controller
             return (new ErrorResource($validationErrors))->response()->setStatusCode(400);
         }
         try {
-            $maintenance = Maintenance::where('forklift_id', $request->equipment_id)->first();
+            $maintenance = Maintenance::where('id', $request->maintenance_id)->first();
             if (!$maintenance) {
                 return $this->apiJsonResponse(200, "No record found", "", "");
             }
@@ -209,8 +277,10 @@ class MaintenanceController extends Controller
             return (new ErrorResource($validationErrors))->response()->setStatusCode(400);
         }
         try {
-            $maintenance = Maintenance::where('technician', $request->user()->id)->where('forklift_id', $request->equipment_id)->first();
+            $maintenance = Maintenance::where('id', $request->maintenance_id)->first();
             $maintenance->status = 1;
+            $maintenance->completed_at = Carbon::now()->subHours(4);
+            $maintenance->technician_comment = $request->technician_comment;
             $maintenance->save();
             return $this->apiJsonResponse(200, "maintenance complete successfully", "", "");
         } catch (\Throwable $e) {
