@@ -114,8 +114,8 @@ class MaintenanceController extends Controller
                 $maintenance->status = 1;
             }
 
-            $data->end_date = date('Y-m-d H:i:s', strtotime($request->end_date));
-            $data->start_date = date('Y-m-d H:i:s', strtotime($request->start_date));
+            $maintenance->end_date = date('Y-m-d H:i:s', strtotime($request->end_date));
+            $maintenance->start_date = date('Y-m-d H:i:s', strtotime($request->start_date));
             $maintenance->hour_meter = $request->hour_meter;
             $maintenance->type = $request->maintenance_type;
             $maintenance->reason = $request->maintenance_reason;
@@ -209,8 +209,8 @@ class MaintenanceController extends Controller
             $maintenance->last_required_repair = $request->last_required_repair;
             $maintenance->required_repair = $request->required_repair;
             $maintenance->observation = $request->observation;
-            $data->description = $request->description;
-            $data->days = $request->duration;
+            $maintenance->description = $request->description;
+            $maintenance->days = $request->duration;
             if ($request->image) {
                 $base64image = $request->input('image');
                 if ($base64image) {
