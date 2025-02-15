@@ -140,7 +140,7 @@ class MaintenanceController extends Controller
                 $maintenance->hours = $parameter->preventive_hours;
                 $maintenance->engine_hours = $engineHours;
                 $maintenance->preventive = 1;
-                $maintenance->status = 0;
+                $maintenance->status = 1;
             } elseif ($request->maintenance_type == 'general') {
                 $maintenance->hours = $parameter->general_hours;
                 $maintenance->engine_hours = $engineHours;

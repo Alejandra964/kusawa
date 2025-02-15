@@ -600,13 +600,21 @@
                 render: function (data, type, row, meta) {
                     return meta.row + meta.settings._iDisplayStart + 1;
                 }
-            }, {
+            },
+            {
                 data: 'forklift',
                 title: '{{ __("messages.equipment") }}',
                 render: function (data, type, row) {
                     console.log(row);
 
                     return data.make + " " + data.model + " - " + data.reg_no
+                }
+            },
+            {
+                data: 'user',
+                title: '{{ __("messages.technician") }}',
+                render: function (data, type, row) {
+                    return data ? data.name : '<span class="text-danger">Not Assigned</span>';
                 }
             },
             {
@@ -630,8 +638,8 @@
                 title: '{{ __("messages.start_hour") }}',
                 render: function (data, type, row) {
                     if (row.start_date) {
-                        let time = row.start_date.split(' ')[1]; 
-                        let formattedTime = time.substring(0, 5); 
+                        let time = row.start_date.split(' ')[1];
+                        let formattedTime = time.substring(0, 5);
                         return formattedTime;
                     }
                     return '';
@@ -651,8 +659,8 @@
                 title: '{{ __("messages.end_hour") }}',
                 render: function (data, type, row) {
                     if (row.end_date) {
-                        let time = row.end_date.split(' ')[1]; 
-                        let formattedTime = time.substring(0, 5); 
+                        let time = row.end_date.split(' ')[1];
+                        let formattedTime = time.substring(0, 5);
                         return formattedTime;
                     }
                     return '';
@@ -675,6 +683,20 @@
             {
                 data: 'observation',
                 title: '{{ __("messages.observations") }}',
+                render: function (data, type, row) {
+                    return data ?? '-';
+                }
+            },
+            {
+                data: 'reason',
+                title: '{{ __("messages.reason") }}',
+                render: function (data, type, row) {
+                    return data ?? '-';
+                }
+            },
+            {
+                data: 'workplace',
+                title: '{{ __("messages.workplace") }}',
                 render: function (data, type, row) {
                     return data ?? '-';
                 }
