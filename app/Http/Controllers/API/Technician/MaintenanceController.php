@@ -80,6 +80,28 @@ class MaintenanceController extends Controller
         }
     }
 
+    public function getAll(Request $request, Validate $validate)
+    {
+        try {
+            $maintenances = Maintenance::where('technician', $request->user()->id)->get();
+            
+            if ($maintenances->isEmpty()) {
+                return $this->apiJsonResponse(200, "No record found", "", "");
+            }
+
+            foreach($maintenances as $maintenance) {
+                if($maintenance->image) {
+                    $maintenance->image = URL::asset($maintenance->image);
+                }
+            }
+
+
+            return $this->apiJsonResponseError(200, "Data Found", $maintenances, "");
+        } catch (\Throwable $e) {
+            return $this->apiJsonResponseError(400, "Something went wrong", '', $e->getMessage());
+        }
+    }
+
     public function create(Request $request, Validate $validate)
     {
         $validationErrors = $validate->validate($request, $this->rules->maintenanceCreateValidationRules(), $this->validationMessages->maintenanceCreateValidationMessages());
