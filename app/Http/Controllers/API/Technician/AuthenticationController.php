@@ -48,6 +48,16 @@ class AuthenticationController extends Controller
         return response()->json($response, $response->status_code);
     }
 
+    public function apiJsonResponseError($code, $message, $data, $error)
+    {
+        $response = new stdClass();
+        $response->status_code = $code;
+        $response->message = $message;
+        $response->errors = $error;
+        $response->data = $data;
+        return response()->json($response, $response->status_code);
+    }
+
     public function login(Request $request, Validate $validate)
     {
         $validationErrors = $validate->validate($request, $this->rules->technicianLogInValidationRules(), $this->validationMessages->technicianLogInValidationMessages());
@@ -67,11 +77,11 @@ class AuthenticationController extends Controller
                 $data = new stdClass();
                 $data->bearer_token = $user->createToken('TechnicianLoginAuth')->accessToken;
                 $data->user_id = $user->id;
-                return $this->apiJsonResponse(200, "Successfully Login", $data, '');
+                return $this->apiJsonResponseError(200, "Successfully Login", $data, '');
             }
             return $this->apiJsonResponse(400, "wrong password", '', '');
         } catch (\Throwable $e) {
-            return $this->apiJsonResponse(400, "Something went wrong", '', $e->getMessage());
+            return $this->apiJsonResponseError(400, "Something went wrong", '', $e->getMessage());
         }
     }
 
@@ -80,9 +90,9 @@ class AuthenticationController extends Controller
         try {
             $user = User::where('id', $request->user()->id)->first();
             $user->image = URL::asset($request->user()->image);
-            return $this->apiJsonResponse(200, "Success", $user, "");
+            return $this->apiJsonResponseError(200, "Success", $user, "");
         } catch (\Throwable $e) {
-            return $this->apiJsonResponse(400, "Something went wrong", '', $e->getMessage());
+            return $this->apiJsonResponseError(400, "Something went wrong", '', $e->getMessage());
         }
     }
 
@@ -122,7 +132,7 @@ class AuthenticationController extends Controller
             $user->save();
             return $this->apiJsonResponse(200, "User update successfully", "", "");
         } catch (\Throwable $e) {
-            return $this->apiJsonResponse(400, "Something went wrong", '', $e->getMessage());
+            return $this->apiJsonResponseError(400, "Something went wrong", '', $e->getMessage());
         }
     }
 
@@ -141,7 +151,7 @@ class AuthenticationController extends Controller
             $user->save();
             return $this->apiJsonResponse(200, "password update successfully", "", "");
         } catch (\Throwable $e) {
-            return $this->apiJsonResponse(400, "Something went wrong", '', $e->getMessage());
+            return $this->apiJsonResponseError(400, "Something went wrong", '', $e->getMessage());
         }
     }
 
@@ -153,6 +163,6 @@ class AuthenticationController extends Controller
 
         $accessToken->revoke();
 
-        return $this->apiJsonResponse(200, "Success", '', "Logout Successfully");
+        return $this->apiJsonResponse(200, "Logout Successfully", '', "");
     }
 }
