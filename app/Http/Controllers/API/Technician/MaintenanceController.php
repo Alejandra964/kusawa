@@ -66,7 +66,9 @@ class MaintenanceController extends Controller
         }
         try {
             $maintenance = Maintenance::where('id', $request->maintenance_id)->first();
-            $maintenance->image = URL::asset($maintenance->image);
+            if($maintenance->image) {
+                $maintenance->image = URL::asset($maintenance->image);
+            }
 
             if (!$maintenance) {
                 return $this->apiJsonResponse(200, "No record found", "", "");
