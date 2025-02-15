@@ -14,4 +14,8 @@ class Maintenance extends Model
         return $this->belongsTo(Forklift::class);
     }
 
+    public function user()
+    {
+        return $this->hasOne(User::class, 'id', 'technician');
+    }
 }

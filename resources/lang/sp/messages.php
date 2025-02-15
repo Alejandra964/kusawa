@@ -614,4 +614,6 @@ return [
     "forklift_type" => "Tipo de montacargas",
     "created_at" => "Creado en",
     "print_qr" => "Imprimir QR",
+    "reason" => "razón",
+    "workplace" => "lugar de trabajo",
 ];

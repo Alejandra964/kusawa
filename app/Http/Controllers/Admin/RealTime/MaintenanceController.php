@@ -22,7 +22,7 @@ class MaintenanceController extends Controller
     public function maintenancePerformed(Request $request)
     {
         if ($request->ajax()) {
-            $data = Maintenance::where('status', 0)->with('forklift.company', 'forklift.device')->orderBy('created_at', 'DESC')->get();
+            $data = Maintenance::where('status', 0)->with('forklift.company', 'forklift.device', 'user')->orderBy('created_at', 'DESC')->get();
             $response = $this->TcDeviceService->positions();
             foreach ($data as &$value) {
                 foreach ($response as $val) {
