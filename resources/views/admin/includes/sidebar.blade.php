@@ -405,12 +405,12 @@
                                                                             class="menu-text">&nbsp;{{__('messages.operator')}}</span>
                                                                     </a>
                                                                 </li>
-                                                                <li class="menu-item" id="document_warehouse_menu">
+                                                                <!-- <li class="menu-item" id="document_warehouse_menu">
                                                                     <a href="{{ url('admin/documents/warehouse') }}" class="menu-link">
                                                                         <span
                                                                             class="menu-text">&nbsp;{{__('messages.warehouse')}}</span>
                                                                     </a>
-                                                                </li>
+                                                                </li> -->
                                                             </ul>
                                                         </div>
                                                     </li>
