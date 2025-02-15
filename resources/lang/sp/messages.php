@@ -613,7 +613,7 @@ return [
     "movement_hours" => "Horas en movimiento",
     "forklift_type" => "Tipo de montacargas",
     "created_at" => "Creado en",
-    "print_qr" => "Imprimir QR",
+    "print_selected_qr" => "Imprimir QR seleccionado",
     "reason" => "razón",
     "workplace" => "lugar de trabajo",
 ];

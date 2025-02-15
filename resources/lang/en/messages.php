@@ -608,7 +608,7 @@ return [
     "movement_hours" => "Movement Hours",
     "forklift_type" => "Forklift Type",
     "created_at" => "Created At",
-    "print_qr" => "print QR",
+    "print_selected_qr" => "Print Selected QR",
     "reason" => "Reason",
     "workplace" => "Workplace",
 ];

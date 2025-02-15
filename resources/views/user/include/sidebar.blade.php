@@ -559,11 +559,10 @@
                             </li>
 
 
-                            <li class="menu-item menu-item-submenu" id="historical_main_menu" aria-haspopup="true"
+                            <!-- <li class="menu-item menu-item-submenu" id="historical_main_menu" aria-haspopup="true"
                                 data-menu-toggle="hover">
                                 <a href="javascript:void(0);" class="menu-link menu-toggle">
                                     <span class="svg-icon menu-icon">
-                                        <!--begin::Svg Icon | History -->
                                         <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px"
                                             viewBox="0 0 24 24" version="1.1">
                                             <g stroke="none" stroke-width="1" fill="#FFFFFF" fill-rule="evenodd">
@@ -606,7 +605,7 @@
                                         </li>
                                     </ul>
                                 </div>
-                            </li>
+                            </li> -->
                         </ul>
                         <!--end::Menu Nav-->
                     </div>
