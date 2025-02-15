@@ -339,7 +339,7 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::post('/real/time/maintenance/performed/update/status', [AdminRealTimeMaintenanceController::class, 'updateStatus']);
   Route::post('/real/time/maintenance/performed/create', [AdminRealTimeMaintenanceController::class, 'create']);
   Route::get('/historical/maintenance/performed', [AdminRealTimeMaintenanceController::class, 'historicalMaintenancePerformed']);
-
+  Route::get('/print/QR/code', [AdminRealTimeMaintenanceController::class, 'print_qr']);
 });
 
 Route::group(['middleware' => ['userauth']], function () {
@@ -584,4 +584,5 @@ Route::group(['middleware' => ['userauth']], function () {
   Route::get('/real/time/maintenance/performed/delete/{id}', [UserRealTimeMaintenanceController::class, 'delete']);
   Route::post('/real/time/maintenance/performed/update/status', [UserRealTimeMaintenanceController::class, 'updateStatus']);
   Route::get('/historical/maintenance/performed', [UserRealTimeMaintenanceController::class, 'historicalMaintenancePerformed']);
+  Route::get('/print/QR/code', [UserRealTimeMaintenanceController::class, 'print_qr']);
 });

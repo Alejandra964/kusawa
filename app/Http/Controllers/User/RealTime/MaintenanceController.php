@@ -11,7 +11,8 @@ use Auth;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Yajra\DataTables\DataTables;
-
+use SimpleSoftwareIO\QrCode\Facades\QrCode;
+use Barryvdh\DomPDF\Facade\Pdf;
 class MaintenanceController extends Controller
 {
     protected $TcDeviceService;
@@ -259,5 +260,20 @@ class MaintenanceController extends Controller
             return redirect()->back()->with('error', 'Something went wrong.');
         }
         return redirect()->back()->with('error', 'Something went wrong.');
+    }
+
+    public function print_qr(Request $request)
+    {
+        $ids = explode(',', $request->ids);
+        $forklifts = Forklift::whereIn('id', $ids)->get();
+
+        foreach ($forklifts as $forklift) {
+            $qrCode = QrCode::size(150)->generate($forklift->reg_no);
+            $forklift->qr_code = 'data:image/png;base64,' . base64_encode($qrCode);
+        }
+
+        $pdf = PDF::loadView('user.printqr', compact('forklifts'));
+
+        return $pdf->stream('QrCode.pdf');
     }
 }

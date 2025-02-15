@@ -199,6 +199,24 @@
                     <div class="card-toolbar">
                         <!--begin::Button-->
 
+                        <button id="print_qr" class="btn btn-primary font-weight-bolder">
+                            <span class="svg-icon svg-icon-md">
+                                <!--begin::Svg Icon | path:assets/media/svg/icons/Design/Flatten.svg-->
+                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                                    width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
+                                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                        <rect x="0" y="0" width="24" height="24"></rect>
+                                        <circle fill="#000000" cx="9" cy="15" r="6">
+                                        </circle>
+                                        <path
+                                            d="M8.8012943,7.00241953 C9.83837775,5.20768121 11.7781543,4 14,4 C17.3137085,4 20,6.6862915 20,10 C20,12.2218457 18.7923188,14.1616223 16.9975805,15.1987057 C16.9991904,15.1326658 17,15.0664274 17,15 C17,10.581722 13.418278,7 9,7 C8.93357256,7 8.86733422,7.00080962 8.8012943,7.00241953 Z"
+                                            fill="#000000" opacity="0.3"></path>
+                                    </g>
+                                </svg>
+                                <!--end::Svg Icon-->
+                            </span>{{ __('messages.print_selected_qr') }}
+                        </button>
+                        &nbsp;&nbsp;&nbsp;
                         <button data-toggle="modal" data-target="#forkliftAddModal"
                             class="btn btn-primary font-weight-bolder">
                             <span class="svg-icon svg-icon-md">
@@ -1260,239 +1278,247 @@
                 url: "{{ url('/admin/forklifts') }}"
             },
 
-            columns: [{
-                "data": "id",
-                "title": "#",
-                render: function (data, type, row, meta) {
-                    return meta.row + meta.settings._iDisplayStart + 1;
-                }
-            }, {
-                data: 'company_id',
-                title: '{{ __('messages.companies') }}',
-                render: function (data, type, row) {
-                    if (row.company == null) {
-                        return "<span class=''>Not&nbsp;Assigned</span>"
-                    } else {
-                        return row.company.name.replace(/ /g, '\u00A0');
+            columns: [
+                {
+                    "data": "id",
+                    "title": "#",
+                    render: function (data, type, row, meta) {
+                        return meta.row + meta.settings._iDisplayStart + 1;
                     }
-                }
-            }, {
-                data: 'warehouse_id',
-                title: '{!! __('messages.warehouse') !!}',
-                render: function (data, type, row) {
-                    if (row.warehouse == null) {
-                        return "<span class=''>Not&nbsp;Assigned</span>"
-                    } else {
-                        return row.warehouse.name.replace(/ /g, '\u00A0');
+                },
+                {
+                    "data": "id",
+                    render: function (data, type, row, meta) {
+                        return '<input type="checkbox" name="qr_checkbox" value="' + data + '" />';
                     }
-                }
-            }, {
-                data: 'make',
-                title: '{{ __('messages.make') }}',
-                render: function (data, type, row) {
-                    return data.replace(/ /g, '\u00A0');
-                }
+                },
+                {
+                    data: 'company_id',
+                    title: '{{ __('messages.companies') }}',
+                    render: function (data, type, row) {
+                        if (row.company == null) {
+                            return "<span class=''>Not&nbsp;Assigned</span>"
+                        } else {
+                            return row.company.name.replace(/ /g, '\u00A0');
+                        }
+                    }
+                }, {
+                    data: 'warehouse_id',
+                    title: '{!! __('messages.warehouse') !!}',
+                    render: function (data, type, row) {
+                        if (row.warehouse == null) {
+                            return "<span class=''>Not&nbsp;Assigned</span>"
+                        } else {
+                            return row.warehouse.name.replace(/ /g, '\u00A0');
+                        }
+                    }
+                }, {
+                    data: 'make',
+                    title: '{{ __('messages.make') }}',
+                    render: function (data, type, row) {
+                        return data.replace(/ /g, '\u00A0');
+                    }
 
-            }, {
-                data: 'model',
-                title: '{{ __('messages.model') }}',
-                render: function (data, type, row) {
-                    return data.replace(/ /g, '\u00A0');
-                }
-            }, {
-                data: 'electric',
-                title: '{{ __('messages.type') }}',
-                render: function (data, type, row) {
-                    if (data == 0) {
-                        return "Type 1"
-                    } else {
-                        return "Type 2"
+                }, {
+                    data: 'model',
+                    title: '{{ __('messages.model') }}',
+                    render: function (data, type, row) {
+                        return data.replace(/ /g, '\u00A0');
                     }
-                }
-            }, {
-                data: 'serie',
-                title: 'SERIE'
-            }, {
-                data: 'device_id',
-                title: '{{ __('messages.devices') }}',
-                render: function (data, type, row) {
-                    if (row.device == null) {
-                        return "<span class=''>Not Assigned</span>"
-                    } else {
-                        return row.device.name
+                }, {
+                    data: 'electric',
+                    title: '{{ __('messages.type') }}',
+                    render: function (data, type, row) {
+                        if (data == 0) {
+                            return "Type 1"
+                        } else {
+                            return "Type 2"
+                        }
                     }
-                }
-            }, {
-                data: 'reg_date',
-                title: '{!! __('messages.reg_date') !!}',
-                render: function (data, type, row) {
-                    let date = data.split(' ')[0]
-                    let html = date.split('-')[2] + "/" + date.split('-')[1] + "/" + date
-                        .split('-')[0];
-                    return html
-                }
+                }, {
+                    data: 'serie',
+                    title: 'SERIE'
+                }, {
+                    data: 'device_id',
+                    title: '{{ __('messages.devices') }}',
+                    render: function (data, type, row) {
+                        if (row.device == null) {
+                            return "<span class=''>Not Assigned</span>"
+                        } else {
+                            return row.device.name
+                        }
+                    }
+                }, {
+                    data: 'reg_date',
+                    title: '{!! __('messages.reg_date') !!}',
+                    render: function (data, type, row) {
+                        let date = data.split(' ')[0]
+                        let html = date.split('-')[2] + "/" + date.split('-')[1] + "/" + date
+                            .split('-')[0];
+                        return html
+                    }
 
-            },
-            {
-                data: 'reg_no',
-                title: '{{ __('messages.registration') }}',
-                render: function (data, type, row) {
-                    return `<a href="javascript:void(0);" id="print_qr" qr_data="${data}">${data}</a>`;
-                }
-            },
-            {
-                data: 'operator_names',
-                title: '{{ __('messages.operator') }}',
-                render: function (data, type, row) {
-                    let html = ''
-                    if (data != null) {
-                        for (let i = 0; i < data.length; i++) {
-                            html += data[i]
+                },
+                {
+                    data: 'reg_no',
+                    title: '{{ __('messages.registration') }}',
+                    render: function (data, type, row) {
+                        return data;
+                    }
+                },
+                {
+                    data: 'operator_names',
+                    title: '{{ __('messages.operator') }}',
+                    render: function (data, type, row) {
+                        let html = ''
+                        if (data != null) {
+                            for (let i = 0; i < data.length; i++) {
+                                html += data[i]
 
-                            if (i < data.length - 1) {
-                                html += ", "
+                                if (i < data.length - 1) {
+                                    html += ", "
+                                }
                             }
+                            return html
                         }
-                        return html
+                        return 'Not Assigned'
                     }
-                    return 'Not Assigned'
-                }
 
-            }, {
-                data: 'b_sisa',
-                title: 'BSISA',
-            }, {
-                data: 'dui',
-                title: 'DUI',
-            }, {
-                data: 'frm',
-                title: 'FRM',
-            }, {
-                data: 'rented',
-                title: '{!! __('messages.status_of_assets') !!}',
-                render: function (data, type, row) {
-                    if (data == 1) {
-                        return "{{ __('messages.rented') }}"
-                    } else {
-                        return "{{ __('messages.owned') }}"
-                    }
-                }
-
-            }, {
-                data: 'status',
-                title: '{{ __('messages.availability') }}',
-                render: function (data, type, row) {
-                    if (data == "Available") {
-                        return "{{ __('messages.available') }}"
-                    }
-                    if (data == "Maintenance") {
-                        return "{{ __('messages.status_maintenance') }}"
-                    }
-                    if (data == "Overdue") {
-                        return "{{ __('messages.overdue') }}"
-                    }
-                    if (data == "Deposit") {
-                        return "{{ __('messages.deposit') }}"
-                    }
-                    if (data == "Transit") {
-                        return "{{ __('messages.transit') }}"
-                    }
-                    return "-"
-                }
-
-            }, {
-                data: 'gas_certificate',
-                title: '{!! __('messages.gas_certificate') !!}',
-                render: function (data, type, row) {
-                    if (data != null) {
-                        let url = "{{ asset('assets/media/forklift-document-images') }}" +
-                            "/" +
-                            data
-                        let html = "<a class='btn btn-primary' href='" + url +
-                            "' download target='_blank'>{{ __('messages.download') }}</a>"
-
-                        if (row.gas_certificate_renew != null) {
-                            let date = row.gas_certificate_renew.split(' ')[0];
-                            html += "<br><br>{{ __('messages.issue') }}: " + date.split(
-                                '-')[2] + "/" + date.split('-')[1] + "/" + date.split(
-                                    '-')[0];
+                }, {
+                    data: 'b_sisa',
+                    title: 'BSISA',
+                }, {
+                    data: 'dui',
+                    title: 'DUI',
+                }, {
+                    data: 'frm',
+                    title: 'FRM',
+                }, {
+                    data: 'rented',
+                    title: '{!! __('messages.status_of_assets') !!}',
+                    render: function (data, type, row) {
+                        if (data == 1) {
+                            return "{{ __('messages.rented') }}"
+                        } else {
+                            return "{{ __('messages.owned') }}"
                         }
-                        if (row.gas_certificate_expiry != null) {
-                            let date = row.gas_certificate_expiry.split(' ')[0];
-                            html += "<br><br>{{ __('messages.expiry') }}: " + date.split(
-                                '-')[2] + "/" + date.split('-')[1] + "/" + date.split(
-                                    '-')[0];
-                        }
-                        return html
                     }
-                    return "Not Found"
-                }
 
-            }, {
-
-                data: 'ability_certificate',
-                title: '{!! __('messages.ability_certificate') !!}',
-                render: function (data, type, row) {
-                    if (data != null) {
-                        let url = "{{ asset('assets/media/forklift-document-images') }}" +
-                            "/" +
-                            data
-                        let html = "<a class='btn btn-primary' href='" + url +
-                            "' download target='_blank'>{{ __('messages.download') }}</a>"
-
-                        if (row.ability_certificate_renew != null) {
-                            let date = row.ability_certificate_renew.split(' ')[0]
-                            html += "<br><br>{{ __('messages.issue') }}: " + date.split(
-                                '-')[2] + "/" + date.split('-')[1] + "/" + date.split(
-                                    '-')[0];;
+                }, {
+                    data: 'status',
+                    title: '{{ __('messages.availability') }}',
+                    render: function (data, type, row) {
+                        if (data == "Available") {
+                            return "{{ __('messages.available') }}"
                         }
-                        if (row.ability_certificate_expiry != null) {
-                            let date = row.ability_certificate_expiry.split(' ')[0];
-                            html += "<br><br>{{ __('messages.expiry') }}: " + date.split(
-                                '-')[2] + "/" + date.split('-')[1] + "/" + date.split(
-                                    '-')[0];
+                        if (data == "Maintenance") {
+                            return "{{ __('messages.status_maintenance') }}"
                         }
-                        return html
+                        if (data == "Overdue") {
+                            return "{{ __('messages.overdue') }}"
+                        }
+                        if (data == "Deposit") {
+                            return "{{ __('messages.deposit') }}"
+                        }
+                        if (data == "Transit") {
+                            return "{{ __('messages.transit') }}"
+                        }
+                        return "-"
                     }
-                    return "Not Found"
-                }
 
-            }, {
-                data: "id",
-                title: '{{ __('messages.action') }}',
-                width: 150,
-                render: function (data, type, row) {
-                    let permission_icon =
-                        "{{ asset('/assets/media/svg/icons/Communication/Shield-user.svg') }}"
-                    let html = ''
-                    html += '<div class="row">'
-                    html += '<a href="javascript:;" forklift_id=' + data +
-                        ' class="edit-forklift btn btn-sm btn-clean btn-icon mr-2" title="{{  __("messages.edit_details") }}">	                            <span class="svg-icon svg-icon-md">	                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">	                                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">	                                        <rect x="0" y="0" width="24" height="24"></rect>	                                        <path d="M8,17.9148182 L8,5.96685884 C8,5.56391781 8.16211443,5.17792052 8.44982609,4.89581508 L10.965708,2.42895648 C11.5426798,1.86322723 12.4640974,1.85620921 13.0496196,2.41308426 L15.5337377,4.77566479 C15.8314604,5.0588212 16,5.45170806 16,5.86258077 L16,17.9148182 C16,18.7432453 15.3284271,19.4148182 14.5,19.4148182 L9.5,19.4148182 C8.67157288,19.4148182 8,18.7432453 8,17.9148182 Z" fill="#000000" fill-rule="nonzero" transform="translate(12.000000, 10.707409) rotate(-135.000000) translate(-12.000000, -10.707409) "></path>	                                        <rect fill="#000000" opacity="0.3" x="5" y="20" width="15" height="2" rx="1"></rect>	                                    </g>	                                </svg>	                            </span></a>'
-                    // console.log(row.blocked);
+                }, {
+                    data: 'gas_certificate',
+                    title: '{!! __('messages.gas_certificate') !!}',
+                    render: function (data, type, row) {
+                        if (data != null) {
+                            let url = "{{ asset('assets/media/forklift-document-images') }}" +
+                                "/" +
+                                data
+                            let html = "<a class='btn btn-primary' href='" + url +
+                                "' download target='_blank'>{{ __('messages.download') }}</a>"
 
-                    if (row.disabled == 1) {
-                        html +=
-                            ' &nbsp;<a class="switch switch-sm switch-danger " title="blocked" forklift_id="' +
-                            data +
-                            '" href="javascript:;" > <label> <input class="forklift-status" type="checkbox" checked="checked" name="status" /> <span></span> </label> </a> '
-                    } else {
-                        html += ' &nbsp;<a  forklift_id="' + data +
-                            '" title="un-blocked" class="switch switch-sm" href="javascript:;" > <label> <input class="forklift-status" type="checkbox"   name="status" /> <span></span> </label> </a>'
+                            if (row.gas_certificate_renew != null) {
+                                let date = row.gas_certificate_renew.split(' ')[0];
+                                html += "<br><br>{{ __('messages.issue') }}: " + date.split(
+                                    '-')[2] + "/" + date.split('-')[1] + "/" + date.split(
+                                        '-')[0];
+                            }
+                            if (row.gas_certificate_expiry != null) {
+                                let date = row.gas_certificate_expiry.split(' ')[0];
+                                html += "<br><br>{{ __('messages.expiry') }}: " + date.split(
+                                    '-')[2] + "/" + date.split('-')[1] + "/" + date.split(
+                                        '-')[0];
+                            }
+                            return html
+                        }
+                        return "Not Found"
                     }
-                    html += '&nbsp;&nbsp;&nbsp;<a href="javascript:;" forklift_id=' + data +
-                        '  status=' + row.status +
-                        ' class="edit-status btn btn-sm btn-clean btn-icon" title="{{ __("messages.update_status") }}">	 <span class="svg-icon svg-icon-primary svg-icon-2x"><!--begin::Svg Icon | path:C:\wamp64\www\keenthemes\themes\metronic\theme\html\demo1\dist/../src/media/svg/icons\Shopping\Settings.svg--><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">        <rect opacity="0.200000003" x="0" y="0" width="24" height="24"/>        <path d="M4.5,7 L9.5,7 C10.3284271,7 11,7.67157288 11,8.5 C11,9.32842712 10.3284271,10 9.5,10 L4.5,10 C3.67157288,10 3,9.32842712 3,8.5 C3,7.67157288 3.67157288,7 4.5,7 Z M13.5,15 L18.5,15 C19.3284271,15 20,15.6715729 20,16.5 C20,17.3284271 19.3284271,18 18.5,18 L13.5,18 C12.6715729,18 12,17.3284271 12,16.5 C12,15.6715729 12.6715729,15 13.5,15 Z" fill="#000000" opacity="0.3"/>        <path d="M17,11 C15.3431458,11 14,9.65685425 14,8 C14,6.34314575 15.3431458,5 17,5 C18.6568542,5 20,6.34314575 20,8 C20,9.65685425 18.6568542,11 17,11 Z M6,19 C4.34314575,19 3,17.6568542 3,16 C3,14.3431458 4.34314575,13 6,13 C7.65685425,13 9,14.3431458 9,16 C9,17.6568542 7.65685425,19 6,19 Z" fill="#000000"/>    </g></svg><!--end::Svg Icon--></span>	                        </a>'
+
+                }, {
+
+                    data: 'ability_certificate',
+                    title: '{!! __('messages.ability_certificate') !!}',
+                    render: function (data, type, row) {
+                        if (data != null) {
+                            let url = "{{ asset('assets/media/forklift-document-images') }}" +
+                                "/" +
+                                data
+                            let html = "<a class='btn btn-primary' href='" + url +
+                                "' download target='_blank'>{{ __('messages.download') }}</a>"
+
+                            if (row.ability_certificate_renew != null) {
+                                let date = row.ability_certificate_renew.split(' ')[0]
+                                html += "<br><br>{{ __('messages.issue') }}: " + date.split(
+                                    '-')[2] + "/" + date.split('-')[1] + "/" + date.split(
+                                        '-')[0];;
+                            }
+                            if (row.ability_certificate_expiry != null) {
+                                let date = row.ability_certificate_expiry.split(' ')[0];
+                                html += "<br><br>{{ __('messages.expiry') }}: " + date.split(
+                                    '-')[2] + "/" + date.split('-')[1] + "/" + date.split(
+                                        '-')[0];
+                            }
+                            return html
+                        }
+                        return "Not Found"
+                    }
+
+                }, {
+                    data: "id",
+                    title: '{{ __('messages.action') }}',
+                    width: 150,
+                    render: function (data, type, row) {
+                        let permission_icon =
+                            "{{ asset('/assets/media/svg/icons/Communication/Shield-user.svg') }}"
+                        let html = ''
+                        html += '<div class="row">'
+                        html += '<a href="javascript:;" forklift_id=' + data +
+                            ' class="edit-forklift btn btn-sm btn-clean btn-icon mr-2" title="{{  __("messages.edit_details") }}">	                            <span class="svg-icon svg-icon-md">	                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">	                                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">	                                        <rect x="0" y="0" width="24" height="24"></rect>	                                        <path d="M8,17.9148182 L8,5.96685884 C8,5.56391781 8.16211443,5.17792052 8.44982609,4.89581508 L10.965708,2.42895648 C11.5426798,1.86322723 12.4640974,1.85620921 13.0496196,2.41308426 L15.5337377,4.77566479 C15.8314604,5.0588212 16,5.45170806 16,5.86258077 L16,17.9148182 C16,18.7432453 15.3284271,19.4148182 14.5,19.4148182 L9.5,19.4148182 C8.67157288,19.4148182 8,18.7432453 8,17.9148182 Z" fill="#000000" fill-rule="nonzero" transform="translate(12.000000, 10.707409) rotate(-135.000000) translate(-12.000000, -10.707409) "></path>	                                        <rect fill="#000000" opacity="0.3" x="5" y="20" width="15" height="2" rx="1"></rect>	                                    </g>	                                </svg>	                            </span></a>'
+                        // console.log(row.blocked);
+
+                        if (row.disabled == 1) {
+                            html +=
+                                ' &nbsp;<a class="switch switch-sm switch-danger " title="blocked" forklift_id="' +
+                                data +
+                                '" href="javascript:;" > <label> <input class="forklift-status" type="checkbox" checked="checked" name="status" /> <span></span> </label> </a> '
+                        } else {
+                            html += ' &nbsp;<a  forklift_id="' + data +
+                                '" title="un-blocked" class="switch switch-sm" href="javascript:;" > <label> <input class="forklift-status" type="checkbox"   name="status" /> <span></span> </label> </a>'
+                        }
+                        html += '&nbsp;&nbsp;&nbsp;<a href="javascript:;" forklift_id=' + data +
+                            '  status=' + row.status +
+                            ' class="edit-status btn btn-sm btn-clean btn-icon" title="{{ __("messages.update_status") }}">	 <span class="svg-icon svg-icon-primary svg-icon-2x"><!--begin::Svg Icon | path:C:\wamp64\www\keenthemes\themes\metronic\theme\html\demo1\dist/../src/media/svg/icons\Shopping\Settings.svg--><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">        <rect opacity="0.200000003" x="0" y="0" width="24" height="24"/>        <path d="M4.5,7 L9.5,7 C10.3284271,7 11,7.67157288 11,8.5 C11,9.32842712 10.3284271,10 9.5,10 L4.5,10 C3.67157288,10 3,9.32842712 3,8.5 C3,7.67157288 3.67157288,7 4.5,7 Z M13.5,15 L18.5,15 C19.3284271,15 20,15.6715729 20,16.5 C20,17.3284271 19.3284271,18 18.5,18 L13.5,18 C12.6715729,18 12,17.3284271 12,16.5 C12,15.6715729 12.6715729,15 13.5,15 Z" fill="#000000" opacity="0.3"/>        <path d="M17,11 C15.3431458,11 14,9.65685425 14,8 C14,6.34314575 15.3431458,5 17,5 C18.6568542,5 20,6.34314575 20,8 C20,9.65685425 18.6568542,11 17,11 Z M6,19 C4.34314575,19 3,17.6568542 3,16 C3,14.3431458 4.34314575,13 6,13 C7.65685425,13 9,14.3431458 9,16 C9,17.6568542 7.65685425,19 6,19 Z" fill="#000000"/>    </g></svg><!--end::Svg Icon--></span>	                        </a>'
 
 
-                    let url = "{{ url('admin/forklift/maintenances') }}" + "/" + data
-                    html += '&nbsp;<a href="' + url +
-                        '" class="all-maintenance btn btn-sm btn-clean btn-icon" title="{{ __("messages.update_status") }}"> <span class="svg-icon svg-icon-primary svg-icon-2x"><!--begin::Svg Icon | path:C:\wamp64\www\keenthemes\themes\metronic\theme\html\demo1\dist/../src/media/svg/icons\General\Settings-2.svg--><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1"> <g stroke="#ffffff" stroke-width="1" fill="none" fill-rule="evenodd"> <rect x="0" y="0" width="24" height="24" /> <path d="M5,8.6862915 L5,5 L8.6862915,5 L11.5857864,2.10050506 L14.4852814,5 L19,5 L19,9.51471863 L21.4852814,12 L19,14.4852814 L19,19 L14.4852814,19 L11.5857864,21.8994949 L8.6862915,19 L5,19 L5,15.3137085 L1.6862915,12 L5,8.6862915 Z M12,15 C13.6568542,15 15,13.6568542 15,12 C15,10.3431458 13.6568542,9 12,9 C10.3431458,9 9,10.3431458 9,12 C9,13.6568542 10.3431458,15 12,15 Z" fill="#000000" /></g> </svg><!--end::Svg Icon--></span></a>'
+                        let url = "{{ url('admin/forklift/maintenances') }}" + "/" + data
+                        html += '&nbsp;<a href="' + url +
+                            '" class="all-maintenance btn btn-sm btn-clean btn-icon" title="{{ __("messages.update_status") }}"> <span class="svg-icon svg-icon-primary svg-icon-2x"><!--begin::Svg Icon | path:C:\wamp64\www\keenthemes\themes\metronic\theme\html\demo1\dist/../src/media/svg/icons\General\Settings-2.svg--><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1"> <g stroke="#ffffff" stroke-width="1" fill="none" fill-rule="evenodd"> <rect x="0" y="0" width="24" height="24" /> <path d="M5,8.6862915 L5,5 L8.6862915,5 L11.5857864,2.10050506 L14.4852814,5 L19,5 L19,9.51471863 L21.4852814,12 L19,14.4852814 L19,19 L14.4852814,19 L11.5857864,21.8994949 L8.6862915,19 L5,19 L5,15.3137085 L1.6862915,12 L5,8.6862915 Z M12,15 C13.6568542,15 15,13.6568542 15,12 C15,10.3431458 13.6568542,9 12,9 C10.3431458,9 9,10.3431458 9,12 C9,13.6568542 10.3431458,15 12,15 Z" fill="#000000" /></g> </svg><!--end::Svg Icon--></span></a>'
 
 
-                    html += '</div>'
-                    return html;
-                }
-            }],
+                        html += '</div>'
+                        return html;
+                    }
+                }],
 
             "autoWidth": false,
 
@@ -1553,20 +1579,19 @@
         });
     });
 
-    // $(document).on('click', '#print_qr', function () {
-    //     let qrData = $(this).attr('qr_data');
-    //     console.log(qrData);
+    $(document).on('click', '#print_qr', function () {
+        var selectedIds = [];
 
-    //     if (!qrData) return;
+        $('input[name="qr_checkbox"]:checked').each(function () {
+            selectedIds.push($(this).val()); 
+        });
 
-    //     let qrImage = `<div id='qr-print-section'><img src='/generate-qr?data=${qrData}'></div>`;
-    //     console.log(qrImage);
-
-    //     let printWindow = window.open('', '', 'width=600,height=400');
-    //     printWindow.document.write('<html><head><title>Print QR Code</title></head><body>');
-    //     printWindow.document.write(qrImage);
-    //     printWindow.document.write('</body></html>');
-    //     printWindow.document.close();
-    //     printWindow.print();
-    // });
+        if (selectedIds.length > 0) {
+            var url = "/admin/print/QR/code?ids=" + selectedIds.join(",");
+            // console.log(url);
+            window.location.href = url; 
+        } else {
+            toastr.error("Please select at least one Forklift.");
+        }
+    });
 </script>
