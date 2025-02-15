@@ -67,100 +67,100 @@ class ValidationMessages
     public function updateProfileValidationMessages(): array
     {
         return ([
-            'name' => "name is required",
-            'phone' => "phone is required",
-            'address' => "address is required",
-            'email' => "email is required",
+            'name.required' => "name is required",
+            'phone.required' => "phone is required",
+            'address.required' => "address is required",
+            'email.required' => "email is required",
         ]);
     }
 
     public function updatePasswordValidationMessages(): array
     {
         return ([
-            'old_password' => "old password is required",
-            'password' => "password is required",
+            'old_password.required' => "old password is required",
+            'password.required' => "password is required",
         ]);
     }
 
     public function maintenanceCreateValidationMessages(): array
     {
         return ([
-            'equipment_id' => "equipment id is required",
-            'preventive' => "preventive is required",
-            'hour_meter' => "hour meter is required",
-            'maintenance_type' => "maintenance type is required",
-            'maintenance_reason' => "maintenance reason is required",
-            'maintenance_workplace' => "maintenance workplace is required",
-            'start_date' => "start date is required",
-            'end_date' => "end date is required",
-            'start_time' => "start time is required",
-            'end_time' => "end time is required",
-            'effective_work_hour ' => "effective work hour is required",
-            'operational_equipment' => "operational equipment is required",
-            'maintenance_company' => "maintenance company is required",
-            'preformed_repair' => "preformed repair is required",
-            'spare_part' => "spare part is required",
-            'last_required_repair' => "last required repair is required", 
-            'required_repair' => "required repair is required",
-            'observation' => "observation is required",
-            'description' => "description is required",
-            'duration' => "description is required",
+            'equipment_id.required' => "equipment id is required",
+            'hour_meter.required' => "hour meter is required",
+            'maintenance_type.required' => "maintenance type is required",
+            'maintenance_type.in' => "Maintenance type must be one of: corrective, preventive, general",
+            'maintenance_reason.required' => "maintenance reason is required",
+            'maintenance_workplace.required' => "maintenance workplace is required",
+            'start_date.required' => "start date is required",
+            'start_time.required' => "start time is required",
+            'last_required_repair.required' => "last required repair is required", 
+            'description.required' => "description is required",
+            'duration.required' => "duration is required",
+            // 'end_date.required' => "end date is required",
+            // 'end_time.required' => "end time is required",
+            // 'effective_work_hour .required' => "effective work hour is required",
+            // 'operational_equipment.required' => "operational equipment is required",
+            // 'maintenance_company.required' => "maintenance company is required",
+            // 'preformed_repair.required' => "preformed repair is required",
+            // 'spare_part.required' => "spare part is required",
+            // 'required_repair.required' => "required repair is required",
+            // 'observation.required' => "observation is required",
         ]);
     }
 
     public function maintenanceUpdateValidationMessages(): array
     {
         return ([
-            'maintenance_id' => "maintenance id is required",
-            'equipment_id' => "equipment id is required",
-            'preventive' => "preventive is required",
-            'hour_meter' => "hour meter is required",
-            'maintenance_type' => "maintenance type is required",
-            'maintenance_reason' => "maintenance reason is required",
-            'maintenance_workplace' => "maintenance workplace is required",
-            'start_date' => "start date is required",
-            'end_date' => "end date is required",
-            'start_time' => "start time is required",
-            'end_time' => "end time is required",
-            'effective_work_hour ' => "effective work hour is required",
-            'operational_equipment' => "operational equipment is required",
-            'maintenance_company' => "maintenance company is required",
-            'preformed_repair' => "preformed repair is required",
-            'spare_part' => "spare part is required",
-            'last_required_repair' => "last required repair is required", 
-            'required_repair' => "required repair is required",
-            'observation' => "observation is required",
-            'description' => "description is required",
-            'duration' => "description is required",
+            'maintenance_id.required' => "maintenance id is required",
+            'equipment_id.required' => "equipment id is required",
+            'hour_meter.required' => "hour meter is required",
+            'maintenance_type.required' => "maintenance type is required",
+            'maintenance_type.in' => "Maintenance type must be one of: corrective, preventive, general",
+            'maintenance_reason.required' => "maintenance reason is required",
+            'maintenance_workplace.required' => "maintenance workplace is required",
+            'start_date.required' => "start date is required",
+            'start_time.required' => "start time is required",
+            'last_required_repair.required' => "last required repair is required", 
+            'description.required' => "description is required",
+            'duration.required' => "duration is required",
+            // 'end_date.required' => "end date is required",
+            // 'end_time.required' => "end time is required",
+            // 'effective_work_hour .required' => "effective work hour is required",
+            // 'operational_equipment.required' => "operational equipment is required",
+            // 'maintenance_company.required' => "maintenance company is required",
+            // 'preformed_repair.required' => "preformed repair is required",
+            // 'spare_part.required' => "spare part is required",
+            // 'required_repair.required' => "required repair is required",
+            // 'observation.required' => "observation is required",
         ]);
     }
 
     public function scanValidationMessages(): array
     {
         return ([
-            'maintenance_id' => "maintenance id is required",
+            'reg_no.required' => "registration number is required",
         ]);
     }
 
     public function maintenanceDeleteValidationMessages(): array
     {
         return ([
-            'maintenance_id' => "maintenance id is required",
+            'maintenance_id.required' => "maintenance id is required",
         ]);
     }
 
     public function maintenanceCompleteValidationMessages(): array
     {
         return ([
-            'maintenance_id' => "maintenance id is required",
-            'technician_comment' => "comment is required"
+            'maintenance_id.required' => "maintenance id is required",
+            'technician_comment.required' => "comment is required"
         ]);
     }
 
     public function maintenanceGetValidationMessages(): array
     {
         return ([
-            'maintenance_id' => "maintenance id is required",
+            'maintenance_id.required' => "maintenance id is required",
         ]);
     }
 }

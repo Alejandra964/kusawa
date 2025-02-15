@@ -48,6 +48,16 @@ class MaintenanceController extends Controller
         return response()->json($response, $response->status_code);
     }
 
+    public function apiJsonResponseError($code, $message, $data, $error)
+    {
+        $response = new stdClass();
+        $response->status_code = $code;
+        $response->message = $message;
+        $response->errors = $error;
+        $response->data = $data;
+        return response()->json($response, $response->status_code);
+    }
+
     public function get(Request $request, Validate $validate)
     {
         $validationErrors = $validate->validate($request, $this->rules->maintenanceGetValidationRules(), $this->validationMessages->maintenanceGetValidationMessages());
@@ -62,9 +72,9 @@ class MaintenanceController extends Controller
                 return $this->apiJsonResponse(200, "No record found", "", "");
             }
 
-            return $this->apiJsonResponse(200, "Data Found", $maintenance, "");
+            return $this->apiJsonResponseError(200, "Data Found", $maintenance, "");
         } catch (\Throwable $e) {
-            return $this->apiJsonResponse(400, "Something went wrong", '', $e->getMessage());
+            return $this->apiJsonResponseError(400, "Something went wrong", '', $e->getMessage());
         }
     }
 
@@ -77,7 +87,7 @@ class MaintenanceController extends Controller
         try {
 
             $parameter = MaintenanceParameter::where('forklift_id', $request->equipment_id)->first();
-            if ($request->preventive != 2 && $parameter == null) {
+            if ($request->maintenance_type != 'corrective' && $parameter == null) {
                 return $this->apiJsonResponse(400, "No parammeter found for selected forklift", "", "");
             }
 
@@ -101,23 +111,26 @@ class MaintenanceController extends Controller
             $maintenance->technician = $request->user()->id;
             $maintenance->forklift_id = $request->equipment_id;
 
-            $maintenance->preventive = $request->preventive;
-            if ($request->preventive == 1) {
+            // $maintenance->preventive = $request->maintenance_type;
+            if ($request->maintenance_type == 'preventive') {
                 $maintenance->hours = $parameter->preventive_hours;
                 $maintenance->engine_hours = $engineHours;
+                $maintenance->preventive = 1;
                 $maintenance->status = 0;
-            } elseif ($request->preventive == 0) {
+            } elseif ($request->maintenance_type == 'general') {
                 $maintenance->hours = $parameter->general_hours;
                 $maintenance->engine_hours = $engineHours;
+                $maintenance->preventive = 0;
                 $maintenance->status = 0;
-            } elseif ($request->preventive == 2) {
+            } elseif ($request->maintenance_type == 'corrective') {
                 $maintenance->status = 1;
+                $maintenance->preventive = 2;
             }
 
             $maintenance->end_date = date('Y-m-d H:i:s', strtotime($request->end_date));
             $maintenance->start_date = date('Y-m-d H:i:s', strtotime($request->start_date));
             $maintenance->hour_meter = $request->hour_meter;
-            $maintenance->type = $request->maintenance_type;
+            $maintenance->type = 'Time';
             $maintenance->reason = $request->maintenance_reason;
             $maintenance->workplace = $request->maintenance_workplace;
             $maintenance->start_time = $request->start_time;
@@ -149,10 +162,11 @@ class MaintenanceController extends Controller
                     }
                 }
             }
+            // dd($maintenance);
             $maintenance->save();
             return $this->apiJsonResponse(200, "successfully created", "", "");
         } catch (\Throwable $e) {
-            return $this->apiJsonResponse(400, "Something went wrong", '', $e->getMessage());
+            return $this->apiJsonResponseError(400, "Something went wrong", '', $e->getMessage());
         }
     }
 
@@ -163,9 +177,9 @@ class MaintenanceController extends Controller
             return (new ErrorResource($validationErrors))->response()->setStatusCode(400);
         }
         try {
-
             $parameter = MaintenanceParameter::where('forklift_id', $request->equipment_id)->first();
-            if ($request->preventive != 2 && $parameter == null) {
+            // dd($parameter);
+            if ($request->maintenance_type != 'corrective' && $parameter == null) {
                 return $this->apiJsonResponse(400, "No parammeter found for selected forklift", "", "");
             }
 
@@ -185,16 +199,18 @@ class MaintenanceController extends Controller
                 return $this->apiJsonResponse(200, "No record found", "", "");
             }
             // dd($maintenance);
-            $maintenance->preventive = $request->preventive;
-            if ($request->preventive == 1) {
+            // $maintenance->preventive = $request->maintenance_type;
+            if ($request->maintenance_type == 'preventive') {
                 $maintenance->hours = $parameter->preventive_hours;
                 $maintenance->engine_hours = $engineHours;
-            } elseif ($request->preventive == 0) {
+                $maintenance->preventive = 1;
+            } elseif ($request->maintenance_type == 'general') {
                 $maintenance->hours = $parameter->general_hours;
                 $maintenance->engine_hours = $engineHours;
+                $maintenance->preventive = 0;
             }
             $maintenance->hour_meter = $request->hour_meter;
-            $maintenance->type = $request->maintenance_type;
+            $maintenance->type = 'Time';
             $maintenance->reason = $request->maintenance_reason;
             $maintenance->workplace = $request->maintenance_workplace;
             $maintenance->start_date = date('Y-m-d H:i:s', strtotime($request->start_date));
@@ -231,7 +247,7 @@ class MaintenanceController extends Controller
             $maintenance->save();
             return $this->apiJsonResponse(200, "successfully update", "", "");
         } catch (\Throwable $e) {
-            return $this->apiJsonResponse(400, "Something went wrong", '', $e->getMessage());
+            return $this->apiJsonResponseError(400, "Something went wrong", '', $e->getMessage());
         }
     }
 
@@ -249,24 +265,7 @@ class MaintenanceController extends Controller
             $maintenance->delete();
             return $this->apiJsonResponse(200, "successfully delete", "", "");
         } catch (\Throwable $e) {
-            return $this->apiJsonResponse(400, "Something went wrong", '', $e->getMessage());
-        }
-    }
-
-    public function scan(Request $request, Validate $validate)
-    {
-        $validationErrors = $validate->validate($request, $this->rules->scanValidationRules(), $this->validationMessages->scanValidationMessages());
-        if ($validationErrors) {
-            return (new ErrorResource($validationErrors))->response()->setStatusCode(400);
-        }
-        try {
-            $maintenance = Maintenance::where('id', $request->maintenance_id)->first();
-            if (!$maintenance) {
-                return $this->apiJsonResponse(200, "No record found", "", "");
-            }
-            return $this->apiJsonResponse(200, "record found", $maintenance, "");
-        } catch (\Throwable $e) {
-            return $this->apiJsonResponse(400, "Something went wrong", '', $e->getMessage());
+            return $this->apiJsonResponseError(400, "Something went wrong", '', $e->getMessage());
         }
     }
 
@@ -278,13 +277,56 @@ class MaintenanceController extends Controller
         }
         try {
             $maintenance = Maintenance::where('id', $request->maintenance_id)->first();
+            $maintenance->end_date = date('Y-m-d H:i:s', strtotime($request->end_date));
+            $maintenance->end_time = $request->end_time;
+            $maintenance->effective_work_hour = $request->effective_work_hour;
+            $maintenance->operational_eq = $request->operational_equipment;
+            $maintenance->maintenance_company = $request->maintenance_company;
+            $maintenance->performed_repair = $request->preformed_repair;
+            $maintenance->spare_part = $request->spare_part;
+            $maintenance->required_repair = $request->required_repair;
+            $maintenance->observation = $request->observation;
+            if ($request->image) {
+                $base64image = $request->input('image');
+                if ($base64image) {
+                    $base64image = preg_replace('#^data:image/[^;]+;base64,#', '', $base64image);
+                    $imageData = base64_decode($base64image);
+                    if ($imageData !== false) {
+                        $filename = uniqid() . '.jpg';
+                        $savePath = public_path('assets/media/storage');
+                        if (!file_exists($savePath)) {
+                            mkdir($savePath, 0777, true);
+                        }
+                        $fullPath = $savePath . '/' . $filename;
+                        file_put_contents($fullPath, $imageData);
+                        $maintenance->image = 'assets/media/storage/' . $filename;
+                    }
+                }
+            }
             $maintenance->status = 1;
             $maintenance->completed_at = Carbon::now()->subHours(4);
             $maintenance->technician_comment = $request->technician_comment;
             $maintenance->save();
             return $this->apiJsonResponse(200, "maintenance complete successfully", "", "");
         } catch (\Throwable $e) {
-            return $this->apiJsonResponse(400, "Something went wrong", '', $e->getMessage());
+            return $this->apiJsonResponseError(400, "Something went wrong", '', $e->getMessage());
+        }
+    }
+
+    public function scan(Request $request, Validate $validate)
+    {
+        $validationErrors = $validate->validate($request, $this->rules->scanValidationRules(), $this->validationMessages->scanValidationMessages());
+        if ($validationErrors) {
+            return (new ErrorResource($validationErrors))->response()->setStatusCode(400);
+        }
+        try {
+            $forklift = Forklift::where('reg_no', $request->reg_no)->first();
+            if (!$forklift) {
+                return $this->apiJsonResponse(200, "No record found", "", "");
+            }
+            return $this->apiJsonResponseError(200, "record found", $forklift, "");
+        } catch (\Throwable $e) {
+            return $this->apiJsonResponseError(400, "Something went wrong", '', $e->getMessage());
         }
     }
 }
