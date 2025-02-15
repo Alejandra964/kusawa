@@ -66,7 +66,7 @@ class MaintenanceController extends Controller
         }
         try {
             $maintenance = Maintenance::where('id', $request->maintenance_id)->first();
-            if($maintenance->image) {
+            if ($maintenance->image) {
                 $maintenance->image = URL::asset($maintenance->image);
             }
 
@@ -83,14 +83,14 @@ class MaintenanceController extends Controller
     public function getAll(Request $request, Validate $validate)
     {
         try {
-            $maintenances = Maintenance::where('technician', $request->user()->id)->get();
-            
+            $maintenances = Maintenance::where('technician', $request->user()->id)->with('forklift', 'user')->get();
+
             if ($maintenances->isEmpty()) {
                 return $this->apiJsonResponse(200, "No record found", "", "");
             }
 
-            foreach($maintenances as $maintenance) {
-                if($maintenance->image) {
+            foreach ($maintenances as $maintenance) {
+                if ($maintenance->image) {
                     $maintenance->image = URL::asset($maintenance->image);
                 }
             }
@@ -331,7 +331,44 @@ class MaintenanceController extends Controller
             $maintenance->completed_at = Carbon::now()->subHours(4);
             $maintenance->technician_comment = $request->technician_comment;
             $maintenance->save();
-            return $this->apiJsonResponse(200, "maintenance complete successfully", "", "");
+            
+            if ($maintenance->save()) {
+                $parameter = MaintenanceParameter::where('forklift_id', $maintenance->forklift_id)->first();
+
+                $device = Forklift::where('id', $maintenance->forklift_id)->with('device')->first();
+                if ($device->device == null) {
+                    return $this->apiJsonResponseError(200, "Maintenance completed successfully but no device is attached to the forklift. New maintenance cannot be created", "", "");
+                } else {
+                    $device = $device->device->tc_device_id;
+                }
+
+                $position = $this->TcDeviceService->devicePosition("deviceId=" . $device);
+                if (isset($position[0]->attributes->io449)) {
+                    $engineHours = $position[0]->attributes->io449;
+                    $engineHours = floor($engineHours / 3600);
+                } else {
+                    $engineHours = 0;
+                }
+                $newMaintenance = new Maintenance();
+                $newMaintenance->forklift_id = $maintenance->forklift_id;
+                $newMaintenance->preventive = $maintenance->preventive;
+                if ($maintenance->preventive == 1) {
+                    $newMaintenance->hours = $parameter->preventive_hours;
+                    $newMaintenance->engine_hours = $engineHours;
+                } elseif ($maintenance->preventive == 0) {
+                    $newMaintenance->hours = $parameter->general_hours;
+                    $newMaintenance->engine_hours = $engineHours;
+                }
+                $newMaintenance->maintenance_at = date('Y-m-d H:i:s', strtotime('now'));
+                $newMaintenance->type = "Time";
+                $newMaintenance->description = $maintenance->description;
+                $newMaintenance->days = $maintenance->duration;
+                $newMaintenance->status = 0;
+                $newMaintenance->save();
+                
+                return $this->apiJsonResponse(200, "maintenance completed successfully", "", "");
+            }
+            return $this->apiJsonResponse(400, "Something went wrong", "", "");
         } catch (\Throwable $e) {
             return $this->apiJsonResponseError(400, "Something went wrong", '', $e->getMessage());
         }
