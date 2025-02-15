@@ -89,7 +89,9 @@ class AuthenticationController extends Controller
     {
         try {
             $user = User::where('id', $request->user()->id)->first();
-            $user->image = URL::asset($request->user()->image);
+            if($user->image) {
+                $user->image = URL::asset($request->user()->image);
+            }
             return $this->apiJsonResponseError(200, "Success", $user, "");
         } catch (\Throwable $e) {
             return $this->apiJsonResponseError(400, "Something went wrong", '', $e->getMessage());
