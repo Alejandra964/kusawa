@@ -611,4 +611,10 @@ return [
     "print_selected_qr" => "Print Selected QR",
     "reason" => "Reason",
     "workplace" => "Workplace",
+    "post_query" => "Post Query",
+    "title" => "Title",
+    "check" => "Check", 
+    "check_post_query" => "Are you sure do you want to check this PostQuery",
+    "total_check" => "Total Check PostQuery",
+    "postQuery" => "PostQuery",
 ];

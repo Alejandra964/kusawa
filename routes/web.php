@@ -13,6 +13,7 @@ use App\Http\Controllers\Admin\MaintenanceController as AdminMaintenanceControll
 use App\Http\Controllers\Admin\TrendsController as AdminTrendsController;
 use App\Http\Controllers\Admin\StatsController as AdminStatsController;
 use App\Http\Controllers\Admin\InspectionController as AdminInspectionController;
+// use App\Http\Controllers\Admin\PostQueryController as AdminPostQueryController;
 use App\Http\Controllers\Admin\ShiftsController as AdminShiftsController;
 use App\Http\Controllers\Admin\LimitsController as AdminLimitsController;
 use App\Http\Controllers\Admin\ParameterController as AdminParameterController;
@@ -35,6 +36,7 @@ use App\Http\Controllers\User\UserController;
 use App\Http\Controllers\User\WarehouseController as UserWarehouseController;
 use App\Http\Controllers\User\ForkliftController as UserForkliftsController;
 use App\Http\Controllers\User\InspectionController as UserInspectionController;
+use App\Http\Controllers\User\PostQueryController as UserPostQueryController;
 use App\Http\Controllers\User\MaintenanceController as UserMaintenanceController;
 use App\Http\Controllers\User\ReportsController as UserReportsController;
 use App\Http\Controllers\User\TrendsController as UserTrendsController;
@@ -157,8 +159,6 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::post('/update/inspection/group', [AdminInspectionController::class, 'groupUpdate']);
   Route::get('/edit/inspection/group/{id}', [AdminInspectionController::class, 'editGroup']);
   Route::get('/get/inspection/question/{type}/{group}/{subgroup}', [AdminInspectionController::class, 'groupQuestions']);
-
-
 
   // Real time (dashboard)
   // Route::get('operational/control', [AdminReportsController::class, 'control']);
@@ -408,7 +408,9 @@ Route::group(['middleware' => ['userauth']], function () {
   Route::get('/edit/inspection/group/{id}', [UserInspectionController::class, 'editGroup']);
   Route::get('/get/inspection/question/{type}/{group}/{subgroup}', [UserInspectionController::class, 'groupQuestions']);
 
-
+  // post query 
+  Route::get('/post/query', [UserPostQueryController::class, 'postQuery']);
+  Route::post('/update/post/query/check', [UserPostQueryController::class, 'checkPostQuery']);
   //Reports
 
   // Route::get('operational/control', [UserReportsController::class, 'control']);

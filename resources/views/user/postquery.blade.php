@@ -1,0 +1,439 @@
+@include('user.include.sidebar')
+@include('user.include.header')
+<!--begin::Content-->
+<div class="content d-flex flex-column flex-column-fluid" id="kt_content">
+    <!--begin::Subheader-->
+    <div class="subheader py-2 py-lg-4 subheader-solid" id="kt_subheader">
+        <div class="container-fluid d-flex align-items-center justify-content-between flex-wrap flex-sm-nowrap">
+            <!--begin::Info-->
+            <div class="d-flex align-items-center flex-wrap mr-2">
+                <!--begin::Page Title-->
+                <h5 class="text-dark font-weight-bold mt-2 mb-2 mr-5">{{ __('messages.postQuery') }}</h5>
+                <!--end::Page Title-->
+                <!--begin::Actions-->
+                <div class="subheader-separator subheader-separator-ver mt-2 mb-2 mr-4 bg-gray-200"></div>
+
+                <!--end::Actions-->
+            </div>
+            <!--end::Info-->
+        </div>
+    </div>
+    <!--end::Subheader-->
+    <div class="sec-header mb-5">
+        <!--begin::Container-->
+        <div class="container-fluid row d-flex align-items-stretch justify-content-between p-5">
+            <!--begin::Header Menu Wrapper-->
+            <div class="col-md-9" id="kt_header_menu_wrapper">
+                <!--begin::Header Menu-->
+                <div id="kt_header_menu" class="d-flex h-100 align-items-center">
+                    <!--begin::Header Nav-->
+                    <ul class="nav align-items-center">
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#" role="button"
+                                aria-haspopup="true" aria-expanded="false">
+                                {{ __('messages.users') }}
+                            </a>
+
+                            <div class="dropdown-menu">
+                                <a class="dropdown-item " href="{{ url('users') }}">
+                                    {{ __('messages.user_managment') }}</a>
+                                <a class="dropdown-item" href="{{ url('operators') }}">
+                                    {{ __('messages.operator') }}</a>
+                                <a class="dropdown-item" href="{{ url('maintenance/technician') }}">
+                                    {{ __('messages.maintenance_technician') }}</a>
+                                {{-- <a class="dropdown-item"
+                                    href="{{ url('operational/productivity') }}">{{__('messages.productivity')}}</a>
+                                <a class="dropdown-item " href="{{ url('operational/security') }}">{{
+                                    __('messages.security') }}</a> --}}
+                            </div>
+                        </li>
+                        {{-- text-white mx-2 bg-primary rounded-0 --}}
+                        <li class="nav-item">
+                            <a class="nav-link " href="{{ url('/shifts') }}" role="button" aria-haspopup="true">
+                                {{ __('messages.shifts') }}
+                            </a>
+                            {{-- <span class="mx-2 text-muted"></span> --}}
+
+                        </li>
+                        <li class="nav-item ">
+                            <a class="nav-link" href="{{ url('warehouses') }}" role="button" aria-haspopup="true">
+                                {!! __('messages.warehouse') !!}
+                            </a>
+
+                        </li>
+                        <li class="nav-item ">
+                            <a class="nav-link mx-2  rounded-0" href="{{ url('forklifts') }}" role="button"
+                                aria-haspopup="true">
+                                {{ __('messages.forklifts') }}
+                            </a>
+                        </li>
+                        <li class="nav-item ">
+                            <a class="nav-link" href="{{ url('/maintenance') }}" role="button" aria-haspopup="true">
+                                {{ __('messages.maintenance') }}
+                            </a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#" role="button"
+                                aria-haspopup="true" aria-expanded="false">
+                                {{ __('messages.inspections') }}
+                            </a>
+                            <div class="dropdown-menu">
+                                <!-- Routine Inspections with Popover -->
+                                <!-- <a class="dropdown-item" href="#" id="routinePopover" data-toggle="popover"
+                                    data-html="true"
+                                    data-content="
+                                    <a class='text-center text-dark my-2' href='{{ url('/inspections/fuel') }}'>{{ __('messages.type') }} 1 </a><br>
+                                    <a class='text-center text-dark my-2' href='{{ url('/inspections/electric') }}'>{{ __('messages.type') }} 2</a>">
+                                    {{ __('messages.routine_inspections') }}
+                                </a> -->
+                                <!-- Custom Inspections -->
+                                <a class="dropdown-item" href="{{ url('/inspections/groups') }}">
+                                    Inspection Groups
+                                </a>
+                                <a class="dropdown-item" href="{{ url('/custom/inspections') }}">
+                                    {{ __('messages.custom_inspections') }}
+                                </a>
+                            </div>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link h-100 dropdown-toggle active " data-toggle="dropdown" href="#"
+                                role="button" aria-haspopup="true" aria-expanded="false">
+                                {{ __('messages.scoring') }}
+                            </a>
+
+                            <div class="dropdown-menu">
+                                <a class="dropdown-item  " href="{{ url('weights') }}">
+                                    {{ __('messages.weights') }}</a>
+                                <a class="dropdown-item" href="{{ url('limits') }}">
+                                    {{ __('messages.limits') }}</a>
+                                <a class="dropdown-item" href="{{ url('parameters') }}">
+                                    {{ __('messages.parameters') }}</a>
+                            </div>
+                        </li>
+                        <li class="nav-item ">
+                            <a class="nav-link mx-2  rounded-0 text-light bg-primary" href="{{ url('post/query') }}"
+                                role="button" aria-haspopup="true">
+                                {{ __('messages.post_query') }}
+                            </a>
+                        </li>
+                    </ul>
+                    <!--end::Header Nav-->
+                </div>
+                <!--end::Header Menu-->
+            </div>
+            <!--end::Header Menu Wrapper-->
+            <!--begin::Topbar-->
+
+            <!--end::Topbar-->
+        </div>
+        <!--end::Container-->
+    </div>
+    <!--begin::Entry-->
+    <div class="d-flex flex-column-fluid">
+        <!--begin::Container-->
+        <div class="container">
+            <!--begin::Dashboard-->
+            <div class="card card-custom">
+                <!--begin::Header-->
+                @if (session('success'))
+                    <div class="alert alert-success m-2">
+                        {{ session('success') }}
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                @endif
+
+                @if (session('error'))
+                    <div class="alert alert-danger m-2">
+                        {{ session('error') }}
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                @endif
+                <div class="card-body " style="overflow: auto;">
+                    <div class="row">
+
+                        <div class="col-xl-3">
+                            <a href="#" class="card card-custom  card-stretch gutter-b" style="background: #6b869b">
+                                <div class="card-body">
+                                    <div class="text-inverse-danger font-weight-bolder font-size-h5 mb-2 mt-5">
+                                        {{ $postQuery }}
+                                    </div>
+                                    <div class="font-weight-bold text-inverse-danger font-size-sm">
+                                        {{ __('messages.total_check') }}
+                                    </div>
+                                </div>
+                                <!--end::Body-->
+                            </a>
+                            <!--end::Stats Widget 13-->
+                        </div>
+                        <!--end::Body-->
+
+                        <!--end::Stats Widget 13-->
+
+
+                    </div>
+
+                    <!--begin: Datatable-->
+                    <table class="table table-separate table-head-custom table-checkable" id="maintenance_datatable">
+
+                    </table>
+                    <!--end: Datatable-->
+                </div>
+                <!--end::Body-->
+            </div>
+
+
+            <!--end::Dashboard-->
+        </div>
+        <!--end::Container-->
+    </div>
+    <!--end::Entry-->
+</div>
+
+
+<div class="modal fade" id="maintenanceStatusModal" tabindex="-1" role="dialog"
+    aria-labelledby="maintenanceStatusModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="maintenanceStatusModalLabel">{{ __('messages.check') }}</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <i aria-hidden="true" class="ki ki-close"></i>
+                </button>
+            </div>
+            <form action="{{ url('/update/post/query/check') }}" method="POST">
+                @csrf
+                <div class="modal-body">
+
+                    <p>{{ __('messages.check_post_query') }}</p>
+
+                </div>
+                <div class="modal-footer">
+                    <input type="hidden" id="postQueryId" name="postquery_id" />
+                    <input type="submit" class="btn btn-primary font-weight-bold"
+                        value="{{ __('messages.yes') }}" />
+                    <button type="button" class="btn btn-light-primary font-weight-bold"
+                        data-dismiss="modal">{{ __('messages.no') }}</button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+
+@include('user.include.footer')
+
+<script src="{{ asset('/assets/plugins/custom/datatables/datatables.bundle.js?v=7.0.5') }}"></script>
+
+<script>
+    "use strict";
+
+
+    // Class definition
+    var KTProfile = function () {
+        // Elements
+        var avatar;
+        var offcanvas;
+        var logo;
+        // Private functions
+        var _initAside = function () {
+            // Mobile offcanvas for mobile mode
+            offcanvas = new KTOffcanvas('kt_profile_aside', {
+                overlay: true,
+                baseClass: 'offcanvas-mobile',
+                //closeBy: 'kt_user_profile_aside_close',
+                toggleBy: 'kt_subheader_mobile_toggle'
+            });
+        }
+
+        var _initForm = function () {
+            avatar = new KTImageInput('kt_profile_avatar');
+            logo = new KTImageInput('kt_profile_avatar1');
+        }
+
+        return {
+            // public functions
+            init: function () {
+                _initAside();
+                _initForm();
+            }
+        };
+    }();
+
+    jQuery(document).ready(function () {
+        KTProfile.init();
+
+
+
+    });
+    $("#maintenance_menu").addClass("menu-item-active");
+    $("#users_main_menu").addClass("menu-item-active");
+
+
+
+
+    $(document).on('click', '.edit-status', function () {
+        let id = $(this).attr('maintenance_id')
+        let status = $(this).attr('status')
+        $("#maintenanceId").val(id)
+        $("#status").val(status)
+        $("#maintenanceStatusModal").modal('show');
+    });
+
+
+    $(document).on('click', '.edit-maintenance', function () {
+        let maintenance_id = $(this).attr('maintenance_id');
+        // $("input[type=checkbox]").removeAttr('checked')
+
+        $.ajax({
+            url: "{{ url('/get/maintenance/parameters') }}" + "/" + maintenance_id,
+            method: "GET",
+            beforeSend: function () {
+                $("#maintenanceParameter").modal('show');
+            },
+            success: function (data) {
+                $('#forklift_id').val(data.forklift_id)
+                $('#get_forklifts').val(data.forklift.reg_no + ' - ' + data.forklift.make + ' ' + data.forklift.model)
+                $("#general_hours").val(data.general_hours)
+                $("#preventive_hours").val(data.preventive_hours)
+
+            }
+        });
+
+    });
+
+
+    $(document).on('click', '.delete-maintenance', function () {
+        let maintenance = $(this).attr('maintenance_id');
+        $("#deleteUrl").attr('href', "{{ url('/delete/maintenance') }}" + "/" + maintenance);
+        $("#maintenanceDeleteModal").modal('show');
+    });
+
+
+
+    $("#forklift_parameter").on('change', function () {
+        let parameter = $("#forklift_parameter option:selected").attr('parameter')
+        // console.log(parameter);
+        if (parameter == 'null') {
+            $("#preventive_hours").val('')
+            $("#general_hours").val('')
+        } else {
+            parameter = JSON.parse(parameter)
+            console.log(parameter);
+            $("#preventive_hours").val(parameter.preventive_hours)
+            $("#general_hours").val(parameter.general_hours)
+        }
+    });
+
+    $(document).ready(function () {
+        var table = $('#maintenance_datatable').DataTable({
+            paging: true,
+            // pageLength : parseInt(vv),
+            responsive: false,
+            processing: false,
+            serverSide: false,
+
+            ajax: {
+                url: "{{ url('post/query') }}"
+            },
+
+            columns: [{
+                "data": "id",
+                "title": "#",
+                render: function (data, type, row, meta) {
+                    return meta.row + meta.settings._iDisplayStart + 1;
+                }
+            },
+            {
+                data: 'user',
+                title: '{{ __("messages.operators") }}',
+                render: function (data, type, row) {
+                    return data.name ?? '-';
+                }
+            },
+            {
+                data: 'title',
+                title: '{{ __("messages.title") }}',
+            },
+            {
+                data: 'description',
+                title: '{{ __("messages.description") }}',
+            },
+            {
+                data: "id",
+                title: '{{ __('messages.action') }}',
+                width: 150,
+                render: function (data, type, row) {
+                    let html = ''
+
+                    html += '&nbsp;<a href="javascript:;" query_id=' + data + ' class="check_query btn btn-sm btn-clean btn-icon" title="{{ __('messages.update_status') }}">	 <span class="svg-icon svg-icon-primary svg-icon-2x"><!--begin::Svg Icon | path:C:\wamp64\www\keenthemes\themes\metronic\theme\html\demo1\dist/../src/media/svg/icons\Shopping\Settings.svg--><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">        <rect opacity="0.200000003" x="0" y="0" width="24" height="24"/>        <path d="M4.5,7 L9.5,7 C10.3284271,7 11,7.67157288 11,8.5 C11,9.32842712 10.3284271,10 9.5,10 L4.5,10 C3.67157288,10 3,9.32842712 3,8.5 C3,7.67157288 3.67157288,7 4.5,7 Z M13.5,15 L18.5,15 C19.3284271,15 20,15.6715729 20,16.5 C20,17.3284271 19.3284271,18 18.5,18 L13.5,18 C12.6715729,18 12,17.3284271 12,16.5 C12,15.6715729 12.6715729,15 13.5,15 Z" fill="#000000" opacity="0.3"/>        <path d="M17,11 C15.3431458,11 14,9.65685425 14,8 C14,6.34314575 15.3431458,5 17,5 C18.6568542,5 20,6.34314575 20,8 C20,9.65685425 18.6568542,11 17,11 Z M6,19 C4.34314575,19 3,17.6568542 3,16 C3,14.3431458 4.34314575,13 6,13 C7.65685425,13 9,14.3431458 9,16 C9,17.6568542 7.65685425,19 6,19 Z" fill="#000000"/>    </g></svg><!--end::Svg Icon--></span>	                        </a>'
+                    return html;
+                }
+            }],
+
+            "autoWidth": false,
+
+            "lengthMenu": [
+                [10, 25, 50, -1],
+                [10, 25, 50, "All"]
+            ],
+            language: {
+                "sInfo": "@lang('messages.showing_entries', ['from' => '_START_', 'to' => '_END_', 'total' => '_TOTAL_'])"
+            },
+            dom: 'Bfrtip',
+            buttons: [{
+                extend: 'pdfHtml5',
+                text: '{{ __('messages.export') }}',
+                title: $('h3').text(),
+                orientation: 'landscape',
+                pageSize: 'LEGAL',
+                exportOptions: {
+                    columns: ':visible:not(:last-child):not(:first-child)'
+                },
+                customize: function (doc) {
+                    doc.content[1].table.widths = Array(doc.content[1].table.body[0]
+                        .length + 1).join('*').split('');
+                    doc.defaultStyle.alignment = 'center';
+                    doc.styles.tableHeader.alignment = 'center';
+
+                },
+
+            }, {
+                extend: 'print',
+                text: '{{ __('messages.print_pdf') }}',
+                title: $('h3').text(),
+                // pageSize: 'LEGAL',
+                exportOptions: {
+                    columns: ':visible:not(:last-child):not(:first-child)',
+                },
+            }, {
+                extend: 'excel',
+                text: '{{ __('messages.Excel') }}',
+                title: $('h3').text(),
+                exportOptions: {
+                    columns: ':visible:not(:last-child):not(:first-child)'
+                }
+            },
+            {
+                extend: 'copy',
+                text: '{{ __('messages.Copy') }}',
+                title: $('h3').text(),
+                exportOptions: {
+                    columns: ':visible:not(:last-child):not(:first-child)'
+                }
+            }
+            ],
+        });
+    });
+
+    $(document).on('click', '.check_query', function () {
+        let id = $(this).attr('query_id');
+        $("#postQueryId").val(id);
+        $('#maintenanceStatusModal').modal('show')
+    })
+</script>
