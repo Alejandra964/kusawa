@@ -163,4 +163,13 @@ class ValidationMessages
             'maintenance_id.required' => "maintenance id is required",
         ]);
     }
+
+    public function postQueryValidationMessages(): array
+    {
+        return ([
+            'emails.required' => "emails is required",
+            'title.required' => "title is required",
+            'description.required' => "description is required",
+        ]);
+    }
 }

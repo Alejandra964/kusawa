@@ -151,4 +151,13 @@ class ValidationRules
             'maintenance_id' => "required",
         ];
     }
+
+    public function postQueryValidationRules(): array
+    {
+        return [
+            'emails' => "required",
+            'title' => "required",
+            'description' => "required",
+        ];
+    }
 }
