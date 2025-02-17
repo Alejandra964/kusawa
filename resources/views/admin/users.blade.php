@@ -136,10 +136,17 @@
                                     {{ __('messages.limits') }}</a>
                                 <a class="dropdown-item" href="{{ url('admin/parameters') }}">
                                     {{ __('messages.parameters') }}</a>
-
-
                             </div>
+
                         </li>
+
+                        <!-- <li class="nav-item ">
+                            <a class="nav-link" href="{{ url('admin/post/query') }}" role="button" aria-haspopup="true">
+                                {!! __('messages.post_query') !!}
+                            </a>
+                            <span class="mx-2 text-muted"></span>
+
+                        </li> -->
                     </ul>
                     <!--end::Header Nav-->
                 </div>
@@ -785,7 +792,7 @@
                         return "{{__('messages.manager')}}"
                     if (data == "Technician")
                         return "{{__('messages.technician')}}"
-                }   
+                }
 
             }, {
                 data: 'email',

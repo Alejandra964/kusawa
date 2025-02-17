@@ -128,13 +128,12 @@
                                 </svg>{{ __('messages.custom_inspections') }}</span>
                             <div class="dropdown-menu">
                                 <!-- Routine Inspections with Popover -->
-                                <a class="dropdown-item" href="#" id="routinePopover" data-toggle="popover"
+                                <!-- <a class="dropdown-item" href="#" id="routinePopover" data-toggle="popover"
                                     data-html="true" data-content="
-                                       <a class='text-center text-dark my-2' href='{{ url('/inspections/fuel') }}'>{{ __('messages.type') }} 1 </a><br>
-                                       <a class='text-center text-dark my-2' href='{{ url('/inspections/electric') }}'>{{ __('messages.type') }} 2</a>
-                                   ">
+                                    <a class='text-center text-dark my-2' href='{{ url('/inspections/fuel') }}'>{{ __('messages.type') }} 1 </a><br>
+                                    <a class='text-center text-dark my-2' href='{{ url('/inspections/electric') }}'>{{ __('messages.type') }} 2</a>">
                                     {{ __('messages.routine_inspections') }}
-                                </a>
+                                </a> -->
                                 <!-- Custom Inspections -->
                                 <a class="dropdown-item" href="{{ url('/inspections/groups') }}">
                                     Inspection Groups
@@ -144,23 +143,27 @@
                                 </a>
                             </div>
                         </li>
-                        <li class="nav-item dropdown">
+                        <div class="nav-item dropdown">
                             <a class="nav-link h-100 dropdown-toggle active " data-toggle="dropdown" href="#"
                                 role="button" aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.scoring') }}
                             </a>
                             <span class="mx-2 text-muted"></span>
-
-                            <div class="dropdown-menu">
-                                <a class="dropdown-item  " href="{{ url('weights') }}">
-                                    {{ __('messages.weights') }}</a>
-                                <a class="dropdown-item" href="{{ url('limits') }}">
-                                    {{ __('messages.limits') }}</a>
-                                <a class="dropdown-item" href="{{ url('parameters') }}">
-                                    {{ __('messages.parameters') }}</a>
-
-
-                            </div>
+                        </div>
+                        <div class="dropdown-menu">
+                            <a class="dropdown-item  " href="{{ url('weights') }}">
+                                {{ __('messages.weights') }}</a>
+                            <a class="dropdown-item" href="{{ url('limits') }}">
+                                {{ __('messages.limits') }}</a>
+                            <a class="dropdown-item" href="{{ url('parameters') }}">
+                                {{ __('messages.parameters') }}</a>
+                        </div>
+                        </li>
+                        <li class="nav-item ">
+                            <a class="nav-link mx-2  rounded-0" href="{{ url('post/query') }}" role="button"
+                                aria-haspopup="true">
+                                {{ __('messages.post_query') }}
+                            </a>
                         </li>
                     </ul>
                     <!--end::Header Nav-->

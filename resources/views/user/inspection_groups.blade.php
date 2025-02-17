@@ -158,9 +158,13 @@
                                     {{ __('messages.limits') }}</a>
                                 <a class="dropdown-item" href="{{ url('parameters') }}">
                                     {{ __('messages.parameters') }}</a>
-
-
                             </div>
+                        </li>
+                        <li class="nav-item ">
+                            <a class="nav-link mx-2  rounded-0" href="{{ url('post/query') }}"
+                                role="button" aria-haspopup="true">
+                                {{ __('messages.post_query') }}
+                            </a>
                         </li>
                     </ul>
                     <!--end::Header Nav-->
