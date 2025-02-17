@@ -7,12 +7,15 @@ use App\Http\Requests\Validate;
 use App\Http\Requests\ValidationMessages;
 use App\Http\Requests\ValidationRules;
 use App\Http\Resources\ErrorResource;
+use App\Mail\PostQueryMail;
 use App\Models\Forklift;
 use App\Models\Maintenance;
 use App\Models\MaintenanceParameter;
+use App\Models\PostQuery;
 use App\Services\TcDeviceService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Mail;
 use stdClass;
 use URL;
 
@@ -386,6 +389,32 @@ class MaintenanceController extends Controller
                 return $this->apiJsonResponse(200, "No record found", "", "");
             }
             return $this->apiJsonResponseError(200, "record found", $forklift, "");
+        } catch (\Throwable $e) {
+            return $this->apiJsonResponseError(400, "Something went wrong", '', $e->getMessage());
+        }
+    }
+
+    public function postQuery(Request $request, Validate $validate)
+    {
+        $validationErrors = $validate->validate($request, $this->rules->postQueryValidationRules(), $this->validationMessages->postQueryValidationMessages());
+        if ($validationErrors) {
+            return (new ErrorResource($validationErrors))->response()->setStatusCode(400);
+        }
+        try {
+            $emails = array_filter(array_map('trim', explode(',', $request->input('emails'))));
+    
+            $postQuery = new PostQuery();
+                $postQuery->company_id = $request->user()->company_id; 
+                $postQuery->operator_id = $request->user()->id;               
+                $postQuery->title = $request->title;
+                $postQuery->description = $request->description;
+                $postQuery->Save();
+    
+            foreach ($emails as $email) {
+                Mail::to($email)->queue(new PostQueryMail($request->title, $request->description));
+            }
+            return $this->apiJsonResponseError(200, "Query submitted successfully", "", "");
+    
         } catch (\Throwable $e) {
             return $this->apiJsonResponseError(400, "Something went wrong", '', $e->getMessage());
         }

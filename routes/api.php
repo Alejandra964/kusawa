@@ -56,4 +56,5 @@ Route::middleware('auth:api')->prefix('technician')->group(function () {
     Route::post('/complete/maintenance', [TechnicianMaintenanceController::class, 'complete']); 
     Route::post('/scan/forklift', [TechnicianMaintenanceController::class, 'scan']); 
 
+    Route::post('/post/query', [TechnicianMaintenanceController::class, 'postQuery']); 
 });
