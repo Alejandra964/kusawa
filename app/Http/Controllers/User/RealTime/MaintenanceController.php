@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\User\RealTime;
 
 use App\Http\Controllers\Controller;
+use App\Models\CompanyEmail;
 use App\Models\Forklift;
 use App\Models\Maintenance;
 use App\Models\MaintenanceParameter;

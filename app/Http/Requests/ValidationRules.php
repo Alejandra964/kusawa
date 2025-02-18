@@ -155,7 +155,7 @@ class ValidationRules
     public function postQueryValidationRules(): array
     {
         return [
-            'emails' => "required",
+            // 'emails' => "required",
             'title' => "required",
             'description' => "required",
         ];

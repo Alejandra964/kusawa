@@ -617,4 +617,5 @@ return [
     "check_post_query" => "Are you sure do you want to check this PostQuery",
     "total_check" => "Total Check PostQuery",
     "postQuery" => "PostQuery",
+    "emails" => "Emails",
 ];

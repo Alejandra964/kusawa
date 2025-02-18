@@ -167,7 +167,7 @@ class ValidationMessages
     public function postQueryValidationMessages(): array
     {
         return ([
-            'emails.required' => "emails is required",
+            // 'emails.required' => "emails is required",
             'title.required' => "title is required",
             'description.required' => "description is required",
         ]);

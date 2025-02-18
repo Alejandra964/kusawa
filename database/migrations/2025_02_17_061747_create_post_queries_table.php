@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('post_queries', function (Blueprint $table) {
             $table->id();
-            $table->integer('company_id');
-            $table->integer('operator_id');
+            $table->integer('company_id')->nullable();
+            $table->integer('operator_id')->nullable();
             $table->string('title')->nullable();
             $table->text('description')->nullable();
             $table->integer('check')->default(0);
