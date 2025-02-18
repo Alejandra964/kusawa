@@ -50,7 +50,7 @@ Route::middleware('auth:api')->prefix('technician')->group(function () {
     // Maintenance
     Route::post('/get/maintenance', [TechnicianMaintenanceController::class, 'get']); 
     Route::get('/get/pending/maintenance', [TechnicianMaintenanceController::class, 'getPending']); 
-    Route::get('/get/Complete/maintenance', [TechnicianMaintenanceController::class, 'getComplete']); 
+    Route::get('/get/complete/maintenance', [TechnicianMaintenanceController::class, 'getComplete']); 
     Route::post('/create/maintenance', [TechnicianMaintenanceController::class, 'create']); 
     Route::post('/update/maintenance', [TechnicianMaintenanceController::class, 'update']); 
     Route::post('/delete/maintenance', [TechnicianMaintenanceController::class, 'delete']); 
