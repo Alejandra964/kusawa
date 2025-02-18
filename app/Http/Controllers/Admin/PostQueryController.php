@@ -14,11 +14,11 @@ class PostQueryController extends Controller
     public function postQuery(Request $request)
     {
         if ($request->ajax()) {
-            $postQuery = PostQuery::where('company_id', null)->with('user')->get();
+            $postQuery = PostQuery::with('user.company')->get();
             return DataTables::of($postQuery)->make(true);
         }
-        $postQuery = PostQuery::where('company_id', null)->count();
-        $emails = CompanyEmail::where('company_id', null)->pluck('emails')->toArray();
+        $postQuery = PostQuery::count();
+        $emails = CompanyEmail::pluck('emails')->toArray();
         return view('admin.postquery', compact('postQuery', 'emails'));
     }
     public function checkPostQuery(Request $request)

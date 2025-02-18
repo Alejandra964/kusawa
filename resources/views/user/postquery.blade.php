@@ -359,6 +359,13 @@
                 }
             },
             {
+                data: 'user',
+                title: '{{ __("messages.company") }}',
+                render: function (data, type, row) {
+                    return data.company ? data.company.name : '-';
+                }
+            },
+            {
                 data: 'title',
                 title: '{{ __("messages.title") }}',
             },

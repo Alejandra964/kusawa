@@ -218,11 +218,11 @@
                                 <!--end::Body-->
                             </a>
                         </div>
-                        <div class="col-xl-7"></div>
+                        <!-- <div class="col-xl-7"></div>
                         <div class="col-xl-2">
                             <button class="btn text-light emails-btn"
                                 style="background: #6b869b">{{ __('messages.emails') }}</button>
-                        </div>
+                        </div> -->
                     </div>
 
                     <!--begin: Datatable-->
@@ -372,6 +372,13 @@
                 title: '{{ __("messages.operators") }}',
                 render: function (data, type, row) {
                     return data.name ?? '-';
+                }
+            },
+            {
+                data: 'user',
+                title: '{{ __("messages.company") }}',
+                render: function (data, type, row) {
+                    return data.company ? data.company.name : '-';
                 }
             },
             {
