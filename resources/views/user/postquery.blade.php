@@ -1,5 +1,39 @@
 @include('user.include.sidebar')
 @include('user.include.header')
+
+<style>
+    #emailInputContainer {
+        border-bottom: 1px solid #13e1e1;
+        border-radius: 5px;
+        display: inline-block;
+        padding: 10px;
+        color: #555;
+        width: 80%;
+    }
+
+    .highlight-email {
+        background-color: #ffff99;
+        padding: 2px 5px;
+        border-radius: 3px;
+        margin: 2px;
+        display: inline-block;
+    }
+
+    .tag {
+        display: inline-block;
+        margin: 2px;
+        padding: 2px 5px;
+        background-color: #f1f1f1;
+        border-radius: 3px;
+    }
+
+    .remove {
+        cursor: pointer;
+        margin-left: 5px;
+        color: #ff0000;
+    }
+</style>
+
 <!--begin::Content-->
 <div class="content d-flex flex-column flex-column-fluid" id="kt_content">
     <!--begin::Subheader-->
@@ -155,7 +189,6 @@
                 @endif
                 <div class="card-body " style="overflow: auto;">
                     <div class="row">
-
                         <div class="col-xl-3">
                             <a href="#" class="card card-custom  card-stretch gutter-b" style="background: #6b869b">
                                 <div class="card-body">
@@ -168,13 +201,12 @@
                                 </div>
                                 <!--end::Body-->
                             </a>
-                            <!--end::Stats Widget 13-->
                         </div>
-                        <!--end::Body-->
-
-                        <!--end::Stats Widget 13-->
-
-
+                        <div class="col-xl-7"></div>
+                        <div class="col-xl-2">
+                            <button class="btn text-light emails-btn"
+                                style="background: #6b869b">{{ __('messages.emails') }}</button>
+                        </div>
                     </div>
 
                     <!--begin: Datatable-->
@@ -195,12 +227,12 @@
 </div>
 
 
-<div class="modal fade" id="maintenanceStatusModal" tabindex="-1" role="dialog"
-    aria-labelledby="maintenanceStatusModalLabel" aria-hidden="true">
+<div class="modal fade" id="checkPostQueryModal" tabindex="-1" role="dialog" aria-labelledby="checkPostQueryModalLabel"
+    aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="maintenanceStatusModalLabel">{{ __('messages.check') }}</h5>
+                <h5 class="modal-title" id="checkPostQueryModalLabel">{{ __('messages.check') }}</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <i aria-hidden="true" class="ki ki-close"></i>
                 </button>
@@ -214,8 +246,7 @@
                 </div>
                 <div class="modal-footer">
                     <input type="hidden" id="postQueryId" name="postquery_id" />
-                    <input type="submit" class="btn btn-primary font-weight-bold"
-                        value="{{ __('messages.yes') }}" />
+                    <input type="submit" class="btn btn-primary font-weight-bold" value="{{ __('messages.yes') }}" />
                     <button type="button" class="btn btn-light-primary font-weight-bold"
                         data-dismiss="modal">{{ __('messages.no') }}</button>
                 </div>
@@ -225,6 +256,33 @@
     </div>
 </div>
 
+<div class="modal fade" id="saveEmailsModal" tabindex="-1" role="dialog" aria-labelledby="saveEmailsModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="saveEmailsModalLabel">{{ __('messages.emails') }}</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <i aria-hidden="true" class="ki ki-close"></i>
+                </button>
+            </div>
+            <form action="{{ url('/save/operator/emails') }}" method="POST">
+                @csrf
+                <div class="modal-body">
+                    <div id="emailInputContainer" name="emailInputContainer" tabindex="0"
+                        data-emails="{{ json_encode($emails) }}"></div>
+                    <input type="hidden" name="emails" id="hiddenEmailsInput">
+                </div>
+                <div class="modal-footer">
+                    <input type="submit" class="btn btn-primary font-weight-bold" value="{{ __('messages.yes') }}" />
+                    <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">
+                        {{ __('messages.no') }}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
 
 @include('user.include.footer')
 
@@ -274,62 +332,6 @@
     $("#maintenance_menu").addClass("menu-item-active");
     $("#users_main_menu").addClass("menu-item-active");
 
-
-
-
-    $(document).on('click', '.edit-status', function () {
-        let id = $(this).attr('maintenance_id')
-        let status = $(this).attr('status')
-        $("#maintenanceId").val(id)
-        $("#status").val(status)
-        $("#maintenanceStatusModal").modal('show');
-    });
-
-
-    $(document).on('click', '.edit-maintenance', function () {
-        let maintenance_id = $(this).attr('maintenance_id');
-        // $("input[type=checkbox]").removeAttr('checked')
-
-        $.ajax({
-            url: "{{ url('/get/maintenance/parameters') }}" + "/" + maintenance_id,
-            method: "GET",
-            beforeSend: function () {
-                $("#maintenanceParameter").modal('show');
-            },
-            success: function (data) {
-                $('#forklift_id').val(data.forklift_id)
-                $('#get_forklifts').val(data.forklift.reg_no + ' - ' + data.forklift.make + ' ' + data.forklift.model)
-                $("#general_hours").val(data.general_hours)
-                $("#preventive_hours").val(data.preventive_hours)
-
-            }
-        });
-
-    });
-
-
-    $(document).on('click', '.delete-maintenance', function () {
-        let maintenance = $(this).attr('maintenance_id');
-        $("#deleteUrl").attr('href', "{{ url('/delete/maintenance') }}" + "/" + maintenance);
-        $("#maintenanceDeleteModal").modal('show');
-    });
-
-
-
-    $("#forklift_parameter").on('change', function () {
-        let parameter = $("#forklift_parameter option:selected").attr('parameter')
-        // console.log(parameter);
-        if (parameter == 'null') {
-            $("#preventive_hours").val('')
-            $("#general_hours").val('')
-        } else {
-            parameter = JSON.parse(parameter)
-            console.log(parameter);
-            $("#preventive_hours").val(parameter.preventive_hours)
-            $("#general_hours").val(parameter.general_hours)
-        }
-    });
-
     $(document).ready(function () {
         var table = $('#maintenance_datatable').DataTable({
             paging: true,
@@ -354,6 +356,13 @@
                 title: '{{ __("messages.operators") }}',
                 render: function (data, type, row) {
                     return data.name ?? '-';
+                }
+            },
+            {
+                data: 'user',
+                title: '{{ __("messages.company") }}',
+                render: function (data, type, row) {
+                    return data.company ? data.company.name : '-';
                 }
             },
             {
@@ -434,6 +443,100 @@
     $(document).on('click', '.check_query', function () {
         let id = $(this).attr('query_id');
         $("#postQueryId").val(id);
-        $('#maintenanceStatusModal').modal('show')
-    })
+        $('#checkPostQueryModal').modal('show')
+    });
+
+    $(document).on('click', '.emails-btn', function () {
+        $('#saveEmailsModal').modal('show')
+    });
+
+
+    document.addEventListener("DOMContentLoaded", function () {
+        const emailInputContainer = document.getElementById('emailInputContainer');
+        const form = document.querySelector('form');
+
+        if (!emailInputContainer) {
+            console.error("emailInputContainer is missing in the DOM.");
+            return;
+        }
+
+        let locationEmails = [];
+
+        const emailString = emailInputContainer.getAttribute('data-emails');
+
+        let cleanedString = emailString.replace(/[\[\]"]/g, '');
+
+        let emails = cleanedString.split(',').map(email => email.trim());
+
+        emails.forEach(email => {
+            const tag = createTag(email);
+            emailInputContainer.appendChild(tag);
+        });
+
+        function createTag(text) {
+            if (locationEmails.length >= 3) {
+                toastr.error("You can only add up to 3 emails.");
+                return;
+            }
+
+            const tag = document.createElement('span');
+            tag.classList.add('tag', 'highlight-email');
+            tag.innerText = text;
+
+            locationEmails.push(text);
+            updateHiddenInput();
+
+            const remove = document.createElement('span');
+            remove.classList.add('remove');
+            remove.innerText = " x";
+            tag.append(remove);
+
+            remove.addEventListener('click', () => {
+                const index = locationEmails.indexOf(text);
+                if (index !== -1) {
+                    locationEmails.splice(index, 1);
+                    updateHiddenInput();
+                }
+                tag.remove();
+            });
+
+            return tag;
+        }
+
+        function createNewInput(container) {
+            if (locationEmails.length >= 3) {
+                toastr.error("You can only add up to 3 emails.");
+                return;
+            }
+
+            const newInput = document.createElement('input');
+            newInput.setAttribute('type', 'email');
+            newInput.setAttribute('placeholder', 'Enter email');
+            newInput.classList.add('tempinput', 'form-control');
+            container.appendChild(newInput);
+            newInput.focus();
+
+            newInput.addEventListener('blur', () => {
+                const email = newInput.value.trim();
+                if (email.length > 0 && locationEmails.length < 3) {
+                    const tag = createTag(email);
+                    container.appendChild(tag);
+                }
+                newInput.remove();
+            });
+        }
+
+        function updateHiddenInput() {
+            const hiddenInput = document.getElementById('hiddenEmailsInput');
+            if (hiddenInput) {
+                hiddenInput.value = locationEmails.join(',');
+            }
+        }
+
+        emailInputContainer.addEventListener('click', () => createNewInput(emailInputContainer));
+
+        form.addEventListener('submit', function () {
+            updateHiddenInput();
+        });
+    });
 </script>

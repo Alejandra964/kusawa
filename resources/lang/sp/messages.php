@@ -622,4 +622,5 @@ return [
     "check_post_query" => "Estás seguro de que quieres comprobar este PostQuery?",
     "total_check" => "Consulta posterior de verificación total",
     "postQuery" => "postconsulta",
+    "emails" => "Correos electrónicos",
 ];

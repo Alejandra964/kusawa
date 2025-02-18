@@ -8,6 +8,7 @@ use App\Http\Requests\ValidationMessages;
 use App\Http\Requests\ValidationRules;
 use App\Http\Resources\ErrorResource;
 use App\Mail\PostQueryMail;
+use App\Models\CompanyEmail;
 use App\Models\Forklift;
 use App\Models\Maintenance;
 use App\Models\MaintenanceParameter;
@@ -356,7 +357,7 @@ class MaintenanceController extends Controller
             $maintenance->completed_at = Carbon::now()->subHours(4);
             $maintenance->technician_comment = $request->technician_comment;
             $maintenance->save();
-            
+
             if ($maintenance->save()) {
                 $parameter = MaintenanceParameter::where('forklift_id', $maintenance->forklift_id)->first();
 
@@ -390,7 +391,7 @@ class MaintenanceController extends Controller
                 $newMaintenance->days = $maintenance->duration;
                 $newMaintenance->status = 0;
                 $newMaintenance->save();
-                
+
                 return $this->apiJsonResponse(200, "maintenance completed successfully", "", "");
             }
             return $this->apiJsonResponse(400, "Something went wrong", "", "");
@@ -423,20 +424,21 @@ class MaintenanceController extends Controller
             return (new ErrorResource($validationErrors))->response()->setStatusCode(400);
         }
         try {
-            $emails = array_filter(array_map('trim', explode(',', $request->input('emails'))));
-    
+
+            $emails = CompanyEmail::where('company_id', $request->user()->company_id)->pluck('emails');
+            $separateEmails = explode(',', $emails[0]);
+
             $postQuery = new PostQuery();
-                $postQuery->company_id = $request->user()->company_id; 
-                $postQuery->operator_id = $request->user()->id;               
-                $postQuery->title = $request->title;
-                $postQuery->description = $request->description;
-                $postQuery->Save();
-    
-            foreach ($emails as $email) {
+            $postQuery->company_id = $request->user()->company_id;
+            $postQuery->operator_id = $request->user()->id;
+            $postQuery->title = $request->title;
+            $postQuery->description = $request->description;
+            $postQuery->Save();
+            foreach ($separateEmails as $email) {
                 Mail::to($email)->queue(new PostQueryMail($request->title, $request->description));
             }
             return $this->apiJsonResponseError(200, "Query submitted successfully", "", "");
-    
+
         } catch (\Throwable $e) {
             return $this->apiJsonResponseError(400, "Something went wrong", '', $e->getMessage());
         }

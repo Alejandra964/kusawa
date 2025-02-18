@@ -13,7 +13,7 @@ use App\Http\Controllers\Admin\MaintenanceController as AdminMaintenanceControll
 use App\Http\Controllers\Admin\TrendsController as AdminTrendsController;
 use App\Http\Controllers\Admin\StatsController as AdminStatsController;
 use App\Http\Controllers\Admin\InspectionController as AdminInspectionController;
-// use App\Http\Controllers\Admin\PostQueryController as AdminPostQueryController;
+use App\Http\Controllers\Admin\PostQueryController as AdminPostQueryController;
 use App\Http\Controllers\Admin\ShiftsController as AdminShiftsController;
 use App\Http\Controllers\Admin\LimitsController as AdminLimitsController;
 use App\Http\Controllers\Admin\ParameterController as AdminParameterController;
@@ -159,6 +159,11 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::post('/update/inspection/group', [AdminInspectionController::class, 'groupUpdate']);
   Route::get('/edit/inspection/group/{id}', [AdminInspectionController::class, 'editGroup']);
   Route::get('/get/inspection/question/{type}/{group}/{subgroup}', [AdminInspectionController::class, 'groupQuestions']);
+
+  // post query 
+  Route::get('/post/query', [AdminPostQueryController::class, 'postQuery']);
+  Route::post('/update/post/query/check', [AdminPostQueryController::class, 'checkPostQuery']);
+  Route::post('/save/operator/emails', [AdminPostQueryController::class, 'saveEmails']);
 
   // Real time (dashboard)
   // Route::get('operational/control', [AdminReportsController::class, 'control']);
@@ -411,6 +416,7 @@ Route::group(['middleware' => ['userauth']], function () {
   // post query 
   Route::get('/post/query', [UserPostQueryController::class, 'postQuery']);
   Route::post('/update/post/query/check', [UserPostQueryController::class, 'checkPostQuery']);
+  Route::post('/save/operator/emails', [UserPostQueryController::class, 'saveEmails']);
   //Reports
 
   // Route::get('operational/control', [UserReportsController::class, 'control']);
