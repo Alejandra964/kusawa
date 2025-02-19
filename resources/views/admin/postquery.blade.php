@@ -1,5 +1,5 @@
-@include('user.include.sidebar')
-@include('user.include.header')
+@include('admin.includes.sidebar')
+@include('admin.includes.header')
 
 <style>
     #emailInputContainer {
@@ -300,7 +300,7 @@
     </div>
 </div>
 
-@include('user.include.footer')
+@include('admin.includes.footer')
 
 <script src="{{ asset('/assets/plugins/custom/datatables/datatables.bundle.js?v=7.0.5') }}"></script>
 

@@ -41,10 +41,20 @@ class Forklift extends Model
     {
         return $this->belongsTo(Warehouse::class);
     }
-
+ 
+    public function events()
+    {
+        return $this->hasMany(ForkliftEvent::class,'id','forklift_id');
+    }
+ 
     public function daily_checklist()
     {
         return $this->hasOne(ForkliftInspection::class)->where('rotuine', 1)->where('created_at', '>=', date('Y-m-d', strtotime('now')));
+    }
+
+    public function inspections_completed_today()
+    {
+        return $this->hasMany(ForkliftInspection::class)->where('rotuine', 1)->where('created_at', '>=', date('Y-m-d', strtotime('now')));
     }
 
     public function last_time_checklist()

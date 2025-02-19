@@ -30,10 +30,8 @@ class DailySaveData extends Command
         $from = Carbon::yesterday()->startOfDay()->toDateTimeString();
         $to = Carbon::yesterday()->endOfDay()->toDateTimeString();
         
-        $forkliftIds = DB::table('events')
-            ->whereBetween('event_time', [$from, $to])
-            ->distinct('forklift_id')
-            ->pluck('forklift_id');
+        $forkliftIds = DB::table('forklifts')
+            ->pluck('id');
             
         foreach ($forkliftIds as $forkliftId) {
             $events = DB::table('events')
@@ -90,17 +88,20 @@ class DailySaveData extends Command
                         $geofenceExitCount++;
                         break;
                     case 'ignitionOff':
+                        break;
                     case 'ignitionOn':
                         $ignitionContactCount++;
                         break;
-                    case 'maintenance':
-                        if ($event->attributes->maintenance_type == 'corrective') {
-                            $correctiveMaintenanceCount++;
-                        } elseif ($event->attributes->maintenance_type == 'preventive') {
-                            $preventiveMaintenanceCount++;
-                        } else {
-                            $generalMaintenanceCount++;
-                        }
+                    // case 'maintenance':
+                    //     if ($event->attributes->maintenance_type == 'corrective') {
+                    //         $correctiveMaintenanceCount++;
+                    //     } elseif ($event->attributes->maintenance_type == 'preventive') {
+                    //         $preventiveMaintenanceCount++;
+                    //     } else {
+                    //         $generalMaintenanceCount++;
+                    //     }
+                    //     break;
+                    default:
                         break;
                 }
             }
@@ -148,6 +149,7 @@ class DailySaveData extends Command
      */
     private function calculateWorkingHours($events)
     {
+        //hours value will be used from position attributes
         $workingHours = 0;
         $ignitionOnTime = null;
 
@@ -172,6 +174,8 @@ class DailySaveData extends Command
     private function calculateDisplacementHours($events)
     {
         // Example logic: Sum of time differences when the forklift is moving
+
+        //IO449 VALUE WILL BE USED
         $displacementHours = 0;
         $lastMovementTime = null;
 
