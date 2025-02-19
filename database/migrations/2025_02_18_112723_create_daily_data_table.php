@@ -65,7 +65,7 @@ return new class extends Migration
             $table->decimal('displacement_hours', 8, 2)->default(0);
             $table->decimal('potential_utilization', 8, 2)->default(0);
             $table->integer('inspection_count')->default(0);
-            $table->integer('impact_count')->default(0);
+            $table->integer('impact_count')->default(0);    
             $table->integer('idling_count')->default(0);
             $table->integer('overspeed_count')->default(0);
             $table->integer('harsh_braking_count')->default(0);
