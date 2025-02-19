@@ -77,6 +77,7 @@ class AuthenticationController extends Controller
                 $data = new stdClass();
                 $data->bearer_token = $user->createToken('TechnicianLoginAuth')->accessToken;
                 $data->user_id = $user->id;
+                $data->created_at = $user->created_at;
                 return $this->apiJsonResponseError(200, "Successfully Login", $data, '');
             }
             return $this->apiJsonResponse(400, "wrong password", '', '');
