@@ -2,25 +2,25 @@
 
 namespace App\Console\Commands;
 
-use Illuminate\Console\Command;
-use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
+use DB;
+use Illuminate\Console\Command;
 
-class DailySaveData extends Command
+class DailyForkliftUsage extends Command
 {
     /**
      * The name and signature of the console command.
      *
      * @var string
      */
-    protected $signature = 'app:daily-save-data';
+    protected $signature = 'app:daily-forklift-usage';
 
     /**
      * The console command description.
      *
      * @var string
      */
-    protected $description = 'Save daily forklift usage data into the forklift_usages table';
+    protected $description = 'Command description';
 
     /**
      * Execute the console command.
@@ -29,10 +29,10 @@ class DailySaveData extends Command
     {
         $from = Carbon::yesterday()->startOfDay()->toDateTimeString();
         $to = Carbon::yesterday()->endOfDay()->toDateTimeString();
-        
+
         $forkliftIds = DB::table('forklifts')
             ->pluck('id');
-            
+
         foreach ($forkliftIds as $forkliftId) {
             $events = DB::table('events')
                 ->where('forklift_id', $forkliftId)
@@ -55,7 +55,8 @@ class DailySaveData extends Command
             $correctiveMaintenanceCount = 0;
             $preventiveMaintenanceCount = 0;
             $generalMaintenanceCount = 0;
-            
+
+
             foreach ($events as $event) {
                 if (!in_array($event->operator_id, $operatorIds)) {
                     $operatorIds[] = $event->operator_id;
@@ -64,7 +65,6 @@ class DailySaveData extends Command
                     $warehouseIds[] = $event->warehouse_id;
                 }
 
-                // Count specific events
                 switch ($event->event_type) {
                     case 'hardBraking':
                         $harshBrakingCount++;
@@ -92,15 +92,6 @@ class DailySaveData extends Command
                     case 'ignitionOn':
                         $ignitionContactCount++;
                         break;
-                    // case 'maintenance':
-                    //     if ($event->attributes->maintenance_type == 'corrective') {
-                    //         $correctiveMaintenanceCount++;
-                    //     } elseif ($event->attributes->maintenance_type == 'preventive') {
-                    //         $preventiveMaintenanceCount++;
-                    //     } else {
-                    //         $generalMaintenanceCount++;
-                    //     }
-                    //     break;
                     default:
                         break;
                 }
@@ -109,10 +100,10 @@ class DailySaveData extends Command
             $workingHours = $this->calculateWorkingHours($events);
             $displacementHours = $this->calculateDisplacementHours($events);
 
-            $potentialUtilization = ($workingHours / 24) * 100; 
+            $potentialUtilization = ($workingHours / 24) * 100;
 
             $productivity = $this->calculateProductivity($events);
-            
+
             DB::table('forklift_usages')->insert([
                 'forklift_id' => $forkliftId,
                 'operator_ids' => json_encode($operatorIds),
@@ -137,7 +128,6 @@ class DailySaveData extends Command
                 'updated_at' => now(),
             ]);
         }
-
         $this->info('Daily forklift usage data saved successfully.');
     }
 
@@ -149,20 +139,27 @@ class DailySaveData extends Command
      */
     private function calculateWorkingHours($events)
     {
-        //hours value will be used from position attributes
-        $workingHours = 0;
-        $ignitionOnTime = null;
-
-        foreach ($events as $event) {
-            if ($event->event_type == 'ignitionOn') {
-                $ignitionOnTime = $event->event_time;
-            } elseif ($event->event_type == 'ignitionOff' && $ignitionOnTime) {
-                $workingHours += Carbon::parse($event->event_time)->diffInHours($ignitionOnTime);
-                $ignitionOnTime = null;
-            }
+        if ($events->isEmpty()) {
+            return 0;
         }
 
-        return $workingHours;
+        $sortedEvents = $events->sortBy('event_time');
+
+        $firstEvent = $sortedEvents->first();
+        $lastEvent = $sortedEvents->last();
+
+        $firstPosition = json_decode($firstEvent->position);
+        $lastPosition = json_decode($lastEvent->position);
+
+        $firstAttributes = json_decode($firstPosition->attributes ?? '{}');
+        $lastAttributes = json_decode($lastPosition->attributes ?? '{}');
+
+        $startHours = $firstAttributes->hours ?? 0;
+        $endHours = $lastAttributes->hours ?? 0;
+
+        $workingHours = ($endHours - $startHours) / 3600000;
+
+        return max($workingHours, 0);
     }
 
     /**
@@ -173,23 +170,29 @@ class DailySaveData extends Command
      */
     private function calculateDisplacementHours($events)
     {
-        // Example logic: Sum of time differences when the forklift is moving
-
-        //IO449 VALUE WILL BE USED
-        $displacementHours = 0;
-        $lastMovementTime = null;
-
-        foreach ($events as $event) {
-            if ($event->event_type == 'movementStart') {
-                $lastMovementTime = $event->event_time;
-            } elseif ($event->event_type == 'movementEnd' && $lastMovementTime) {
-                $displacementHours += Carbon::parse($event->event_time)->diffInHours($lastMovementTime);
-                $lastMovementTime = null;
-            }
+        if ($events->isEmpty()) {
+            return 0;
         }
 
-        return $displacementHours;
+        $sortedEvents = $events->sortBy('event_time');
+
+        $firstEvent = $sortedEvents->first();
+        $lastEvent = $sortedEvents->last();
+
+        $firstPosition = json_decode($firstEvent->position);
+        $lastPosition = json_decode($lastEvent->position);
+
+        $firstAttributes = json_decode($firstPosition->attributes ?? '{}');
+        $lastAttributes = json_decode($lastPosition->attributes ?? '{}');
+
+        $startDisplacement = $firstAttributes->io449 ?? 0;
+        $endDisplacement = $lastAttributes->io449 ?? 0;
+
+        $displacementHours = ($endDisplacement - $startDisplacement) / 3600000;
+
+        return max($displacementHours, 0);
     }
+
 
     /**
      * Calculate productivity based on events.

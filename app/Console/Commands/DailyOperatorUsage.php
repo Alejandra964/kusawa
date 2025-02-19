@@ -34,14 +34,14 @@ class DailyOperatorUsage extends Command
         $eventCounts = DB::table('events')->whereBetween('event_time', [$fromDate, $toDate])
             ->selectRaw(
                 'operator_id, 
-                 COUNT(CASE WHEN event_type = "impact" THEN 1 END) as impact_count,
-                 COUNT(CASE WHEN event_type = "idling" THEN 1 END) as idling_count,
-                 COUNT(CASE WHEN event_type = "overspeed" THEN 1 END) as overspeed_count,
-                 COUNT(CASE WHEN event_type = "harsh_braking" THEN 1 END) as harsh_braking_count,
-                 COUNT(CASE WHEN event_type = "harsh_cornering" THEN 1 END) as harsh_cornering_count,
-                 COUNT(CASE WHEN event_type = "excessive_acceleration" THEN 1 END) as excessive_acceleration_count,
-                 COUNT(CASE WHEN event_type = "geofence_exit" THEN 1 END) as geofence_exit_count,
-                 COUNT(CASE WHEN event_type = "ignition_contact" THEN 1 END) as ignition_contact_count'
+                COUNT(CASE WHEN event_type = "impact" THEN 1 END) as impact_count,
+                COUNT(CASE WHEN event_type = "idling" THEN 1 END) as idling_count,
+                COUNT(CASE WHEN event_type = "overspeed" THEN 1 END) as overspeed_count,
+                COUNT(CASE WHEN event_type = "harsh_braking" THEN 1 END) as harsh_braking_count,
+                COUNT(CASE WHEN event_type = "harsh_cornering" THEN 1 END) as harsh_cornering_count,
+                COUNT(CASE WHEN event_type = "excessive_acceleration" THEN 1 END) as excessive_acceleration_count,
+                COUNT(CASE WHEN event_type = "geofence_exit" THEN 1 END) as geofence_exit_count,
+                COUNT(CASE WHEN event_type = "ignition_contact" THEN 1 END) as ignition_contact_count'
             )
             ->groupBy('operator_id')
             ->get()
