@@ -443,4 +443,17 @@ class MaintenanceController extends Controller
             return $this->apiJsonResponseError(400, "Something went wrong", '', $e->getMessage());
         }
     }
+
+    public function getPostQuery(Request $request) {
+        try {
+            $postQuery = PostQuery::where('company_id', $request->user()->company_id)->get();
+            if($postQuery->isEmpty()) {
+            return $this->apiJsonResponseError(200, "no record found", "", "");
+            }
+            return $this->apiJsonResponseError(200, "record found", $postQuery, "");
+
+        } catch (\Throwable $e) {
+            return $this->apiJsonResponseError(400, "Something went wrong", '', $e->getMessage());
+        }
+    }
 }
