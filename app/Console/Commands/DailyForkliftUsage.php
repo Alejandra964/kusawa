@@ -4,8 +4,9 @@ namespace App\Console\Commands;
 
 use App\Models\Maintenance;
 use Carbon\Carbon;
-use DB;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class DailyForkliftUsage extends Command
 {
@@ -28,112 +29,117 @@ class DailyForkliftUsage extends Command
      */
     public function handle()
     {
-        $from = Carbon::yesterday()->setHour(4)->setMinute(0)->setSecond(0);
-        $to = Carbon::now()->setHour(4)->setMinute(0)->setSecond(0);
 
-        $forkliftIds = DB::table('forklifts')
-            ->pluck('id');
+        try {
+            $from = Carbon::yesterday()->setHour(4)->setMinute(0)->setSecond(0);
+            $to = Carbon::now()->setHour(4)->setMinute(0)->setSecond(0);
 
-        foreach ($forkliftIds as $forkliftId) {
-            $events = DB::table('events')
-                ->where('forklift_id', $forkliftId)
-                ->whereBetween('event_time', [$from, $to])
-                ->get();
+            $forkliftIds = DB::table('forklifts')
+                ->pluck('id');
 
-            $operatorIds = [];
-            $warehouseIds = [];
-            $workingHours = 0;
-            $displacementHours = 0;
-            $inspectionCount = 0;
-            $impactCount = 0;
-            $idlingCount = 0;
-            $overspeedCount = 0;
-            $harshBrakingCount = 0;
-            $harshCorneringCount = 0;
-            $excessiveAccelerationCount = 0;
-            $geofenceExitCount = 0;
-            $ignitionContactCount = 0;
-            $correctiveMaintenanceCount = 0;
-            $preventiveMaintenanceCount = 0;
-            $generalMaintenanceCount = 0;
+            foreach ($forkliftIds as $forkliftId) {
+                $events = DB::table('events')
+                    ->where('forklift_id', $forkliftId)
+                    ->whereBetween('event_time', [$from, $to])
+                    ->get();
+
+                $operatorIds = [];
+                $warehouseIds = [];
+                $workingHours = 0;
+                $displacementHours = 0;
+                $inspectionCount = 0;
+                $impactCount = 0;
+                $idlingCount = 0;
+                $overspeedCount = 0;
+                $harshBrakingCount = 0;
+                $harshCorneringCount = 0;
+                $excessiveAccelerationCount = 0;
+                $geofenceExitCount = 0;
+                $ignitionContactCount = 0;
+                $correctiveMaintenanceCount = 0;
+                $preventiveMaintenanceCount = 0;
+                $generalMaintenanceCount = 0;
 
 
-            foreach ($events as $event) {
-                if (!in_array($event->operator_id, $operatorIds)) {
-                    $operatorIds[] = $event->operator_id;
+                foreach ($events as $event) {
+                    if (!in_array($event->operator_id, $operatorIds)) {
+                        $operatorIds[] = $event->operator_id;
+                    }
+                    if (!in_array($event->warehouse_id, $warehouseIds)) {
+                        $warehouseIds[] = $event->warehouse_id;
+                    }
+
+                    switch ($event->event_type) {
+                        case 'hardBraking':
+                            $harshBrakingCount++;
+                            break;
+                        case 'hardAcceleration':
+                            $excessiveAccelerationCount++;
+                            break;
+                        case 'crash detection':
+                            $impactCount++;
+                            break;
+                        case 'OverSpeed':
+                            $overspeedCount++;
+                            break;
+                        case 'Idle':
+                            $idlingCount++;
+                            break;
+                        case 'hardCornering':
+                            $harshCorneringCount++;
+                            break;
+                        case 'geofenceExit':
+                            $geofenceExitCount++;
+                            break;
+                        case 'ignitionOff':
+                            break;
+                        case 'ignitionOn':
+                            $ignitionContactCount++;
+                            break;
+                        default:
+                            break;
+                    }
                 }
-                if (!in_array($event->warehouse_id, $warehouseIds)) {
-                    $warehouseIds[] = $event->warehouse_id;
-                }
 
-                switch ($event->event_type) {
-                    case 'hardBraking':
-                        $harshBrakingCount++;
-                        break;
-                    case 'hardAcceleration':
-                        $excessiveAccelerationCount++;
-                        break;
-                    case 'crash detection':
-                        $impactCount++;
-                        break;
-                    case 'OverSpeed':
-                        $overspeedCount++;
-                        break;
-                    case 'Idle':
-                        $idlingCount++;
-                        break;
-                    case 'hardCornering':
-                        $harshCorneringCount++;
-                        break;
-                    case 'geofenceExit':
-                        $geofenceExitCount++;
-                        break;
-                    case 'ignitionOff':
-                        break;
-                    case 'ignitionOn':
-                        $ignitionContactCount++;
-                        break;
-                    default:
-                        break;
-                }
+                $workingHours = $this->calculateWorkingHours($events);
+                $displacementHours = $this->calculateDisplacementHours($events);
+                $generalMaintenanceCount = $this->calculateGeneralMaintenanceCount($events);
+
+                $potentialUtilization = ($workingHours / 24) * 100;
+
+                $productivity = $this->calculateProductivity($events);
+
+                DB::table('forklift_usages')->insert([
+                    'forklift_id' => $forkliftId,
+                    'operator_ids' => json_encode($operatorIds),
+                    'warehouse_ids' => json_encode($warehouseIds),
+                    'working_hours' => $workingHours,
+                    'displacement_hours' => $displacementHours,
+                    'potential_utilization' => $potentialUtilization,
+                    'inspection_count' => $inspectionCount,
+                    'impact_count' => $impactCount,
+                    'idling_count' => $idlingCount,
+                    'overspeed_count' => $overspeedCount,
+                    'harsh_braking_count' => $harshBrakingCount,
+                    'harsh_cornering_count' => $harshCorneringCount,
+                    'excessive_acceleration_count' => $excessiveAccelerationCount,
+                    'geofence_exit_count' => $geofenceExitCount,
+                    'ignition_contact_count' => $ignitionContactCount,
+                    'productivity' => $productivity,
+                    'corrective_maintenance_count' => $correctiveMaintenanceCount,
+                    'preventive_maintenance_count' => $preventiveMaintenanceCount,
+                    'general_maintenance_count' => $generalMaintenanceCount,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
             }
 
-            $workingHours = $this->calculateWorkingHours($events);
-            $displacementHours = $this->calculateDisplacementHours($events);
-            $generalMaintenanceCount = $this->calculateGeneralMaintenanceCount($events);
+            $this->aggregateWarehouseUsage();
 
-            $potentialUtilization = ($workingHours / 24) * 100;
-
-            $productivity = $this->calculateProductivity($events);
-
-            DB::table('forklift_usages')->insert([
-                'forklift_id' => $forkliftId,
-                'operator_ids' => json_encode($operatorIds),
-                'warehouse_ids' => json_encode($warehouseIds),
-                'working_hours' => $workingHours,
-                'displacement_hours' => $displacementHours,
-                'potential_utilization' => $potentialUtilization,
-                'inspection_count' => $inspectionCount,
-                'impact_count' => $impactCount,
-                'idling_count' => $idlingCount,
-                'overspeed_count' => $overspeedCount,
-                'harsh_braking_count' => $harshBrakingCount,
-                'harsh_cornering_count' => $harshCorneringCount,
-                'excessive_acceleration_count' => $excessiveAccelerationCount,
-                'geofence_exit_count' => $geofenceExitCount,
-                'ignition_contact_count' => $ignitionContactCount,
-                'productivity' => $productivity,
-                'corrective_maintenance_count' => $correctiveMaintenanceCount,
-                'preventive_maintenance_count' => $preventiveMaintenanceCount,
-                'general_maintenance_count' => $generalMaintenanceCount,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ]);
+            $this->info('Daily forklift usage data saved successfully.');
+        } catch (\Throwable $th) {
+            Log::error("Daily Forklift Usage Error: " .  $th->getMessage());
         }
-
-        $this->aggregateWarehouseUsage();
-
-        $this->info('Daily forklift usage data saved successfully.');
     }
 
     /**
