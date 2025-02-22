@@ -435,7 +435,7 @@ class MaintenanceController extends Controller
             $postQuery->Save();
 
             if($emails->isEmpty()) {
-                return $this->apiJsonResponseError(200, "Query submitted successfully", "", "");
+                return $this->apiJsonResponseError(200, "Query submitted successfully but there is no company email", "", "");
             }
             $separateEmails = explode(',', $emails[0]);
             foreach ($separateEmails as $email) {
