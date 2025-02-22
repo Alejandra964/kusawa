@@ -426,14 +426,18 @@ class MaintenanceController extends Controller
         try {
 
             $emails = CompanyEmail::where('company_id', $request->user()->company_id)->pluck('emails');
-            $separateEmails = explode(',', $emails[0]);
-
+            
             $postQuery = new PostQuery();
             $postQuery->company_id = $request->user()->company_id;
             $postQuery->operator_id = $request->user()->id;
             $postQuery->title = $request->title;
             $postQuery->description = $request->description;
             $postQuery->Save();
+
+            if($emails->isEmpty()) {
+                return $this->apiJsonResponseError(200, "Query submitted successfully", "", "");
+            }
+            $separateEmails = explode(',', $emails[0]);
             foreach ($separateEmails as $email) {
                 Mail::to($email)->queue(new PostQueryMail($request->title, $request->description));
             }
