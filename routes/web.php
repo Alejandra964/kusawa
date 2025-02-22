@@ -25,11 +25,20 @@ use App\Http\Controllers\Admin\RealTime\DashboardController as AdminRealTimeDash
 use App\Http\Controllers\Admin\RealTime\MaintenanceController as AdminRealTimeMaintenanceController;
 use App\Http\Controllers\Admin\RealTime\ReportController as AdminRealTimeReportController;
 
+// new controllers Historical Admin
+use App\Http\Controllers\Admin\Historical\DashboardController as AdminHistoricalDashboardController;
+use App\Http\Controllers\Admin\Historical\TrendsController as AdminHistoricalTrendsController;
+use App\Http\Controllers\Admin\Historical\ReportController as AdminHistoricalReportController;
+
 // new controllers RealTime User
 use App\Http\Controllers\User\RealTime\DashboardController as UserRealTimeDashboardController;
 use App\Http\Controllers\User\RealTime\MaintenanceController as UserRealTimeMaintenanceController;
 use App\Http\Controllers\User\RealTime\ReportController as UserRealTimeReportController;
 
+// new controllers Historical User
+use App\Http\Controllers\User\Historical\DashboardController as UserHistoricalDashboardController;
+use App\Http\Controllers\User\Historical\TrendsController as UserHistoricalTrendsController;
+use App\Http\Controllers\User\Historical\ReportController as UserHistoricalReportController;
 
 use App\Http\Controllers\User\DashboardController as UserDashboardController;
 use App\Http\Controllers\User\UserController;
@@ -62,10 +71,7 @@ Route::get('/', [LoginController::class, 'index']);
 Route::post('/login', [LoginController::class, 'login']);
 Route::get('/logout', [LoginController::class, 'logout']);
 
-
-// Route::get('/usertable', function () {
-//   return view('user.usertables');
-// });
+Route::get('/set/operator', [AdminHistoricalDashboardController::class, 'setOperatorId']);
 
 Route::get('change/language', [AdminDashboardController::class, 'lang_change']);
 
@@ -172,7 +178,7 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   // Route::get('operational/security', [AdminReportsController::class, 'security']);
   // Route::get('documents/forklifts', [AdminReportsController::class, 'forklift']);
   // Route::get('documents/operator', [AdminReportsController::class, 'operator']);
-  // Route::get('scoring/forklifts', [AdminReportsController::class, 'forklift_scoring']);
+  Route::get('scoring/forklifts', [AdminReportsController::class, 'forklift_scoring']);
   // Route::get('scoring/operator', [AdminReportsController::class, 'operator_scoring']);
 
   Route::get('operational/control', [AdminRealTimeDashboardController::class, 'operationControl']);
@@ -188,6 +194,26 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::get('scoring/forklifts', [AdminRealTimeDashboardController::class, 'scoringForklift']);
   Route::get('scoring/operator', [AdminRealTimeDashboardController::class, 'scoringOperator']);
   Route::get('scoring/warehouse', [AdminRealTimeDashboardController::class, 'scoringWarehouse']);
+
+
+  // historical dashboard
+  Route::get('historical/performance/forklifts', [AdminHistoricalDashboardController::class, 'performanceForklift']);
+  Route::get('historical/performance/operator', [AdminHistoricalDashboardController::class, 'performanceOperator']);
+  Route::get('historical/performance/warehouse', [AdminHistoricalDashboardController::class, 'performanceWarehouse']);
+
+  Route::get('historical/productivity/forklifts', [AdminHistoricalDashboardController::class, 'productivityForklift']);
+  Route::get('historical/productivity/operator', [AdminHistoricalDashboardController::class, 'productivityOperator']);
+  Route::get('historical/productivity/warehouse', [AdminHistoricalDashboardController::class, 'productivityWarehouse']);
+
+  Route::get('historical/maintenance/forklifts', [AdminHistoricalDashboardController::class, 'maintenanceForklift']);
+  Route::get('historical/maintenance/warehouse', [AdminHistoricalDashboardController::class, 'maintenanceWarehouse']);
+
+  Route::get('historical/scoring/forklifts', [AdminHistoricalDashboardController::class, 'scoringForklift']);
+  Route::get('historical/scoring/operator', [AdminHistoricalDashboardController::class, 'scoringOperator']);
+  Route::get('historical/scoring/warehouse', [AdminHistoricalDashboardController::class, 'scoringWarehouse']);
+
+  Route::get('/historical/inspections/fuel', [AdminHistoricalDashboardController::class, 'fuel']);
+  Route::get('/historical/inspections/electric', [AdminHistoricalDashboardController::class, 'electric']);
 
   Route::post('get/maintenance/count', [AdminReportsController::class, 'maintenanceCount']);
   Route::get('immobilize/forklift/{id}/{type}', [AdminReportsController::class, 'immobilize']);
@@ -212,11 +238,13 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::get('/delete/maintenance/{id}', [AdminMaintenanceController::class, 'delete']);
 
   // Trends
-  Route::get('/trends/checklists', [AdminTrendsController::class, 'checklists']);
+  // Route::get('/trends/checklists', [AdminTrendsController::class, 'checklists']);
   Route::get('/trends/checklists/observations', [AdminTrendsController::class, 'observations']);
   Route::get('/trends/checklists/observations/evolution', [AdminTrendsController::class, 'evolution']);
 
-  Route::get('/trends/control', [AdminTrendsController::class, 'control']);
+  Route::get('historical/trends/checklists', [AdminHistoricalTrendsController::class, 'checklists']);
+
+  // Route::get('/trends/control', [AdminTrendsController::class, 'control']);
   Route::get('/trends/control/accelerations', [AdminTrendsController::class, 'accelerations']);
   Route::get('/trends/control/geofences', [AdminTrendsController::class, 'geofences']);
   Route::get('/trends/control/braking', [AdminTrendsController::class, 'braking']);
@@ -225,20 +253,24 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::get('/trends/control/working/hours', [AdminTrendsController::class, 'working_hours']);
   Route::get('/trends/control/overspeed/count', [AdminTrendsController::class, 'overspeedCount']);
 
-  Route::get('/trends/maintenance', [AdminTrendsController::class, 'maintenance']);
+  Route::get('historical/trends/control', [AdminHistoricalTrendsController::class, 'control']);
+
+  // Route::get('/trends/maintenance', [AdminTrendsController::class, 'maintenance']);
   Route::get('/trends/maintenance/total', [AdminTrendsController::class, 'totalMaintenance']);
   Route::get('/trends/maintenance/next', [AdminTrendsController::class, 'nextMaintenance']);
 
+  Route::get('historical/trends/maintenance', [AdminHistoricalTrendsController::class, 'maintenance']);
 
   Route::get('/trends/security', [AdminTrendsController::class, 'security']);
   Route::get('/trends/security/operator', [AdminTrendsController::class, 'operator']);
 
-  Route::get('/trends/productivity', [AdminTrendsController::class, 'productivity']);
+  // Route::get('/trends/productivity', [AdminTrendsController::class, 'productivity']);
   Route::get('/trends/productivity/ignition', [AdminTrendsController::class, 'ignitionProductivity']);
   Route::get('/trends/productivity/idle', [AdminTrendsController::class, 'idleProductivity']);
   Route::get('/trends/productivity/activity', [AdminTrendsController::class, 'activity']);
   Route::get('/trends/productivity/distance', [AdminTrendsController::class, 'distance']);
 
+  Route::get('historical/trends/productivity', [AdminHistoricalTrendsController::class, 'productivity']);
 
   //Stats
   // Route::get('/stats/checklists', [AdminStatsController::class, 'checklists']);
@@ -273,6 +305,14 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   // Route::get('/stats/documents', [AdminStatsController::class, 'documents']);
   // Route::get('/stats/documents/forklift', [AdminStatsController::class, 'forklift_documents']);
   // Route::get('/stats/documents/operator', [AdminStatsController::class, 'operator_documents']);
+
+  Route::get('historical/stats/checklists', [AdminHistoricalReportController::class, 'checklists']);
+  Route::get('historical/stats/control', [AdminHistoricalReportController::class, 'control']);
+  Route::get('historical/stats/maintenance', [AdminHistoricalReportController::class, 'maintenance']);
+  Route::get('historical/stats/productivity', [AdminHistoricalReportController::class, 'productivity']);
+  Route::get('historical/stats/security', [AdminHistoricalReportController::class, 'security']);
+  Route::get('historical/stats/scoring', [AdminHistoricalReportController::class, 'scoring']);
+  Route::get('historical/stats/documents', [AdminHistoricalReportController::class, 'documents']);
 
   Route::get('/stats/checklists', [AdminRealTimeReportController::class, 'checklists']);
   Route::get('/stats/checklists/count/{from}/{to}', [AdminRealTimeReportController::class, 'countChecklists']);
@@ -442,6 +482,25 @@ Route::group(['middleware' => ['userauth']], function () {
   Route::get('scoring/operator', [UserRealTimeDashboardController::class, 'scoringOperator']);
   Route::get('scoring/warehouse', [UserRealTimeDashboardController::class, 'scoringWarehouse']);
 
+  //  historical dashboard
+  Route::get('historical/performance/forklifts', [UserHistoricalDashboardController::class, 'performanceForklift']);
+  Route::get('historical/performance/operator', [UserHistoricalDashboardController::class, 'performanceOperator']);
+  Route::get('historical/performance/warehouse', [UserHistoricalDashboardController::class, 'performanceWarehouse']);
+
+  Route::get('historical/productivity/forklifts', [UserHistoricalDashboardController::class, 'productivityForklift']);
+  Route::get('historical/productivity/operator', [UserHistoricalDashboardController::class, 'productivityOperator']);
+  Route::get('historical/productivity/warehouse', [UserHistoricalDashboardController::class, 'productivityWarehouse']);
+
+  Route::get('historical/maintenance/forklifts', [UserHistoricalDashboardController::class, 'maintenanceForklift']);
+  Route::get('historical/maintenance/warehouse', [UserHistoricalDashboardController::class, 'maintenanceWarehouse']);
+
+  Route::get('historical/scoring/forklifts', [UserHistoricalDashboardController::class, 'scoringForklift']);
+  Route::get('historical/scoring/operator', [UserHistoricalDashboardController::class, 'scoringOperator']);
+  Route::get('historical/scoring/warehouse', [UserHistoricalDashboardController::class, 'scoringWarehouse']);
+
+  Route::get('/historical/inspections/fuel', [UserHistoricalDashboardController::class, 'fuel']);
+  Route::get('/historical/inspections/electric', [UserHistoricalDashboardController::class, 'electric']);
+
   Route::post('get/maintenance/count', [UserReportsController::class, 'maintenanceCount']);
   Route::get('immobilize/forklift/{id}/{type}', [UserReportsController::class, 'immobilize']);
   Route::post('operational/productivity/utilization', [UserReportsController::class, 'productivityUtilization']);
@@ -477,11 +536,13 @@ Route::group(['middleware' => ['userauth']], function () {
   Route::get('/delete/maintenance/{id}', [UserMaintenanceController::class, 'delete']);
 
   // Trends
-  Route::get('/trends/checklists', [UserTrendsController::class, 'checklists']);
+  // Route::get('/trends/checklists', [UserTrendsController::class, 'checklists']);
   Route::get('/trends/checklists/observations', [UserTrendsController::class, 'observations']);
   Route::get('/trends/checklists/observations/evolution', [UserTrendsController::class, 'evolution']);
 
-  Route::get('/trends/control', [UserTrendsController::class, 'control']);
+  Route::get('historical/trends/checklists', [UserHistoricalTrendsController::class, 'checklists']);
+
+  // Route::get('/trends/control', [UserTrendsController::class, 'control']);
   Route::get('/trends/control/accelerations', [UserTrendsController::class, 'accelerations']);
   Route::get('/trends/control/geofences', [UserTrendsController::class, 'geofences']);
   Route::get('/trends/control/braking', [UserTrendsController::class, 'braking']);
@@ -490,17 +551,24 @@ Route::group(['middleware' => ['userauth']], function () {
   Route::get('/trends/control/ignition', [UserTrendsController::class, 'ignition']);
   Route::get('/trends/control/overspeed/count', [UserTrendsController::class, 'overspeedCount']);
 
-  Route::get('/trends/maintenance', [UserTrendsController::class, 'maintenance']);
+  Route::get('historical/trends/control', [UserHistoricalTrendsController::class, 'control']);
+
+
+  // Route::get('/trends/maintenance', [UserTrendsController::class, 'maintenance']);
   Route::get('/trends/maintenance/total', [UserTrendsController::class, 'totalMaintenance']);
   Route::get('/trends/maintenance/next', [UserTrendsController::class, 'nextMaintenance']);
+
+  Route::get('historical/trends/maintenance', [UserHistoricalTrendsController::class, 'maintenance']);
 
   Route::get('/trends/security', [UserTrendsController::class, 'security']);
   Route::get('/trends/security/operator', [UserTrendsController::class, 'operator']);
 
-  Route::get('/trends/productivity', [UserTrendsController::class, 'productivity']);
+  // Route::get('/trends/productivity', [UserTrendsController::class, 'productivity']);
   Route::get('/trends/productivity/ignition', [UserTrendsController::class, 'ignitionProductivity']);
   Route::get('/trends/productivity/idle', [UserTrendsController::class, 'idleProductivity']);
   Route::get('/trends/productivity/activity', [UserTrendsController::class, 'activity']);
+
+  Route::get('historical/trends/productivity', [UserHistoricalTrendsController::class, 'productivity']);
 
   //Stats
   // Route::get('/stats/checklists', [UserStatsController::class, 'checklists']);
@@ -535,6 +603,15 @@ Route::group(['middleware' => ['userauth']], function () {
   // Route::get('/stats/documents', [UserStatsController::class, 'documents']);
   // Route::get('/stats/documents/forklift', [UserStatsController::class, 'forklift_documents']);
   // Route::get('/stats/documents/operator', [UserStatsController::class, 'operator_documents']);
+
+
+  Route::get('historical/stats/checklists', [UserHistoricalReportController::class, 'checklists']);
+  Route::get('historical/stats/control', [UserHistoricalReportController::class, 'control']);
+  Route::get('historical/stats/maintenance', [UserHistoricalReportController::class, 'maintenance']);
+  Route::get('historical/stats/productivity', [UserHistoricalReportController::class, 'productivity']);
+  Route::get('historical/stats/security', [UserHistoricalReportController::class, 'security']);
+  Route::get('historical/stats/scoring', [UserHistoricalReportController::class, 'scoring']);
+  Route::get('historical/stats/documents', [UserHistoricalReportController::class, 'documents']);
 
   Route::get('/stats/checklists', [UserRealTimeReportController::class, 'checklists']);
   Route::get('/stats/checklists/count/{from}/{to}', [UserRealTimeReportController::class, 'countChecklists']);

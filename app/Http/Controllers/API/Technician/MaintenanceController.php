@@ -417,6 +417,7 @@ class MaintenanceController extends Controller
         }
     }
 
+    // post query
     public function postQuery(Request $request, Validate $validate)
     {
         $validationErrors = $validate->validate($request, $this->rules->postQueryValidationRules(), $this->validationMessages->postQueryValidationMessages());
@@ -424,9 +425,7 @@ class MaintenanceController extends Controller
             return (new ErrorResource($validationErrors))->response()->setStatusCode(400);
         }
         try {
-
             $emails = CompanyEmail::where('company_id', $request->user()->company_id)->pluck('emails');
-            
             $postQuery = new PostQuery();
             $postQuery->company_id = $request->user()->company_id;
             $postQuery->operator_id = $request->user()->id;
@@ -435,7 +434,7 @@ class MaintenanceController extends Controller
             $postQuery->Save();
 
             if($emails->isEmpty()) {
-                return $this->apiJsonResponseError(200, "Query submitted successfully but there is no company email", "", "");
+                return $this->apiJsonResponseError(200, "Query submitted successfully", "", "");
             }
             $separateEmails = explode(',', $emails[0]);
             foreach ($separateEmails as $email) {
