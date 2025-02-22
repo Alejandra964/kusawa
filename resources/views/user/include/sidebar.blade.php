@@ -255,7 +255,7 @@
                                 <h4 class="menu-text ">{{ __('messages.options') }}</h4>
                                 <i class="menu-icon ki ki-bold-more-hor icon-md"></i>
                             </li>
-                            @if (auth()->user()->type == 'admin')
+                            @if (auth()->user()->type == 'admin' || auth()->user()->type == 'Admin')
                                 <li class="menu-item menu-item-submenu" id="users_main_menu"><a href="{{ url('users') }}"
                                         class="menu-link">
                                         <span class="svg-icon menu-icon">
