@@ -68,7 +68,7 @@ class MaintenanceController extends Controller
         $forklifts = Forklift::where('id', '>', 0)->with('parameter')->get();
         $pending = Maintenance::where('status', 1)->count();
         $performed = Maintenance::where('completed_at', '!=', null)->count();
-        return view('admin.historical.maintenance', compact('forklifts', 'performed', 'pending'));
+        return view('admin.historical.dashboard.geoliftcare', compact('forklifts', 'performed', 'pending'));
     }
 
     public function update(Request $request)

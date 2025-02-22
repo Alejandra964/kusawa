@@ -110,6 +110,7 @@ class DailyOperatorUsage extends Command
                     'displacement_hours' => $displacementHours,
                     'productivity' => $productivity,
                     'potential_utilization' => $potentialUtilization,
+                    'usage_date' => $fromDate->toDateString(),
                     'updated_at' => now()
                 ];
             }
@@ -215,8 +216,13 @@ class DailyOperatorUsage extends Command
         $totalDistance = 0;
         foreach ($events as $event) {
             $position = json_decode($event->position);
-            if (isset($position->attributes->totalDistance)) {
-                $totalDistance += $position->attributes->totalDistance;
+
+            if ($position && isset($position->attributes)) {
+                $attributes = json_decode($position->attributes);
+
+                if (isset($attributes->totalDistance)) {
+                    $totalDistance += $attributes->totalDistance;
+                }
             }
         }
 

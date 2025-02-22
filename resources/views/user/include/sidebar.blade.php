@@ -559,7 +559,7 @@
                             </li>
 
 
-                            <!-- <li class="menu-item menu-item-submenu" id="historical_main_menu" aria-haspopup="true"
+                            <li class="menu-item menu-item-submenu" id="historical_main_menu" aria-haspopup="true"
                                 data-menu-toggle="hover">
                                 <a href="javascript:void(0);" class="menu-link menu-toggle">
                                     <span class="svg-icon menu-icon">
@@ -578,34 +578,301 @@
                                 </a>
                                 <div class="menu-submenu">
                                     <ul class="menu-subnav">
-                                        <li class="menu-item" id="reports_menu">
-                                            <a href="{{ url('admin/operational/control') }}" class="menu-link">
-                                                <span class="menu-text">&nbsp;{{ __('messages.dashboard') }}</span>
+                                        <li class="menu-item menu-item-submenu" id="historical_dashboard_toggle_menu"
+                                            aria-haspopup="true" data-menu-toggle="hover">
+                                            <a href="javascript:;" class="menu-link menu-toggle">
+                                                <span class="menu-text">{{ __('messages.dashboard') }}</span>
+                                                <i class="menu-arrow"></i>
                                             </a>
+                                            <div class="menu-submenu">
+                                                <ul class="menu-subnav">
+                                                    <li class="menu-item menu-item-submenu"
+                                                        id="historical_performance_menu" aria-haspopup="true"
+                                                        data-menu-toggle="hover">
+                                                        <a href="javascript:void(0);" class="menu-link menu-toggle">
+                                                            <span
+                                                                class="menu-text">&nbsp;{{ __('messages.performance') }}</span>
+                                                            <i class="menu-arrow"></i>
+                                                        </a>
+                                                        <div class="menu-submenu">
+                                                            <ul class="menu-subnav">
+                                                                <li class="menu-item"
+                                                                    id="historical_performance_equipment_menu">
+                                                                    <a href="{{ url('historical/performance/forklifts') }}"
+                                                                        class="menu-link">
+                                                                        <span
+                                                                            class="menu-text">&nbsp;{{__('messages.forklifts')}}</span>
+                                                                    </a>
+                                                                </li>
+                                                                <li class="menu-item"
+                                                                    id="historical_performance_operator_menu">
+                                                                    <a href="{{ url('historical/performance/operator') }}"
+                                                                        class="menu-link">
+                                                                        <span
+                                                                            class="menu-text">&nbsp;{{__('messages.operator')}}</span>
+                                                                    </a>
+                                                                </li>
+                                                                <li class="menu-item"
+                                                                    id="historical_performance_warehouse_menu">
+                                                                    <a href="{{ url('historical/performance/warehouse') }}"
+                                                                        class="menu-link">
+                                                                        <span
+                                                                            class="menu-text">&nbsp;{{__('messages.warehouse')}}</span>
+                                                                    </a>
+                                                                </li>
+                                                            </ul>
+                                                        </div>
+                                                    </li>
+
+                                                    <li class="menu-item menu-item-submenu"
+                                                        id="historical_productivity_menu" aria-haspopup="true"
+                                                        data-menu-toggle="hover">
+                                                        <a href="javascript:void(0);" class="menu-link menu-toggle">
+                                                            <span
+                                                                class="menu-text">&nbsp;{{ __('messages.productivity') }}</span>
+                                                            <i class="menu-arrow"></i>
+                                                        </a>
+                                                        <div class="menu-submenu">
+                                                            <ul class="menu-subnav">
+                                                                <li class="menu-item"
+                                                                    id="historical_productivity_forklift_menu">
+                                                                    <a href="{{ url('historical/productivity/forklifts') }}"
+                                                                        class="menu-link">
+                                                                        <span
+                                                                            class="menu-text">&nbsp;{{__('messages.forklifts')}}</span>
+                                                                    </a>
+                                                                </li>
+                                                                <li class="menu-item"
+                                                                    id="historical_productivity_operator_menu">
+                                                                    <a href="{{ url('historical/productivity/operator') }}"
+                                                                        class="menu-link">
+                                                                        <span
+                                                                            class="menu-text">&nbsp;{{__('messages.operator')}}</span>
+                                                                    </a>
+                                                                </li>
+                                                                <li class="menu-item"
+                                                                    id="historical_productivity_warehouse_menu">
+                                                                    <a href="{{ url('historical/productivity/warehouse') }}"
+                                                                        class="menu-link">
+                                                                        <span
+                                                                            class="menu-text">&nbsp;{{__('messages.warehouse')}}</span>
+                                                                    </a>
+                                                                </li>
+                                                            </ul>
+                                                        </div>
+                                                    </li>
+
+                                                    <li class="menu-item menu-item-submenu"
+                                                        id="historical_maintenance_menu" aria-haspopup="true"
+                                                        data-menu-toggle="hover">
+                                                        <a href="javascript:void(0);" class="menu-link menu-toggle">
+                                                            <span
+                                                                class="menu-text">&nbsp;{{ __('messages.maintenance') }}</span>
+                                                            <i class="menu-arrow"></i>
+                                                        </a>
+                                                        <div class="menu-submenu">
+                                                            <ul class="menu-subnav">
+                                                                <li class="menu-item"
+                                                                    id="historical_maintenance_forklift_menu">
+                                                                    <a href="{{ url('historical/maintenance/forklifts') }}"
+                                                                        class="menu-link">
+                                                                        <span
+                                                                            class="menu-text">&nbsp;{{__('messages.forklifts')}}</span>
+                                                                    </a>
+                                                                </li>
+                                                                <li class="menu-item"
+                                                                    id="historical_maintenance_warehouse_menu">
+                                                                    <a href="{{ url('historical/maintenance/warehouse') }}"
+                                                                        class="menu-link">
+                                                                        <span
+                                                                            class="menu-text">&nbsp;{{__('messages.warehouse')}}</span>
+                                                                    </a>
+                                                                </li>
+                                                            </ul>
+                                                        </div>
+                                                    </li>
+
+                                                    <li class="menu-item menu-item-submenu" id="historical_scoring_menu"
+                                                        aria-haspopup="true" data-menu-toggle="hover">
+                                                        <a href="javascript:void(0);" class="menu-link menu-toggle">
+                                                            <span
+                                                                class="menu-text">&nbsp;{{ __('messages.scoring') }}</span>
+                                                            <i class="menu-arrow"></i>
+                                                        </a>
+                                                        <div class="menu-submenu">
+                                                            <ul class="menu-subnav">
+                                                                <li class="menu-item"
+                                                                    id="historical_scoring_equipment_menu">
+                                                                    <a href="{{ url('historical/scoring/forklifts') }}"
+                                                                        class="menu-link">
+                                                                        <span
+                                                                            class="menu-text">&nbsp;{{__('messages.forklifts')}}</span>
+                                                                    </a>
+                                                                </li>
+                                                                <li class="menu-item"
+                                                                    id="historical_scoring_operator_menu">
+                                                                    <a href="{{ url('historical/scoring/operator') }}"
+                                                                        class="menu-link">
+                                                                        <span
+                                                                            class="menu-text">&nbsp;{{__('messages.operator')}}</span>
+                                                                    </a>
+                                                                </li>
+                                                                <li class="menu-item"
+                                                                    id="historical_scoring_warehouse_menu">
+                                                                    <a href="{{ url('historical/scoring/warehouse') }}"
+                                                                        class="menu-link">
+                                                                        <span
+                                                                            class="menu-text">&nbsp;{{__('messages.by_warehouse')}}</span>
+                                                                    </a>
+                                                                </li>
+                                                            </ul>
+                                                        </div>
+                                                    </li>
+                                                    <li class="menu-item menu-item-submenu" aria-haspopup="true"
+                                                        data-menu-toggle="hover" id="historical_geolift_menu">
+                                                        <a href="javascript:void(0);" class="menu-link menu-toggle">
+                                                            <span
+                                                                class="menu-text">{{ __('messages.checklist') }}</span>
+                                                            <i class="menu-arrow"></i>
+                                                        </a>
+                                                        <div class="menu-submenu">
+                                                            <ul class="menu-subnav">
+                                                                <li class="menu-item" id="historical_type1_menu">
+                                                                    <a href="{{ url('/historical/inspections/fuel') }}"
+                                                                        class="menu-link">
+                                                                        <span
+                                                                            class="menu-text">{{ __('messages.type') }}
+                                                                            1</span>
+                                                                    </a>
+                                                                </li>
+                                                                <li class="menu-item" id="historical_type2_menu">
+                                                                    <a href="{{ url('historical/inspections/electric') }}"
+                                                                        class="menu-link">
+                                                                        <span
+                                                                            class="menu-text">{{ __('messages.type') }}
+                                                                            2</span>
+                                                                    </a>
+                                                                </li>
+                                                            </ul>
+                                                        </div>
+                                                    </li>
+                                                    <li class="menu-item" id="historical_geoliftCare_menu">
+                                                        <a href="{{ url('historical/maintenance/performed') }}"
+                                                            class="menu-link">
+                                                            <span
+                                                                class="menu-text">{{ __('messages.GeoliftCare') }}</span>
+                                                        </a>
+                                                    </li>
+                                                </ul>
+                                            </div>
                                         </li>
 
-                                        <li class="menu-item menu-item-submenu" id="stats_main_menu"><a
-                                                href="{{ url('admin/stats/checklists') }}" class="menu-link">
-                                                <span class="menu-text">&nbsp;{{ __('messages.reports') }}</a>
+                                        <li class="menu-item menu-item-submenu" id="historical_stats_main_menu"
+                                            aria-haspopup="true" data-menu-toggle="hover">
+                                            <a href="#" class="menu-link menu-toggle">
+                                                <span class="menu-text">&nbsp;{{ __('messages.reports') }}</span>
+                                                <i class="menu-arrow"></i>
+                                            </a>
+                                            <div class="menu-submenu">
+                                                <ul class="menu-subnav">
+                                                    <li class="menu-item" aria-haspopup="true"
+                                                        id="historical_stats_checklists_menu">
+                                                        <a href="{{ url('historical/stats/checklists') }}" class="menu-link">
+                                                            <span
+                                                                class="menu-text">&nbsp;{{ __('messages.checklist') }}</span>
+                                                        </a>
+                                                    </li>
+                                                    <li class="menu-item" aria-haspopup="true" id="historical_stats_control_menu">
+                                                        <a href="{{ url('historical/stats/control') }}" class="menu-link">
+                                                            <span
+                                                                class="menu-text">&nbsp;{{ __('messages.control') }}</span>
+                                                        </a>
+                                                    </li>
+                                                    <li class="menu-item" aria-haspopup="true"
+                                                        id="historical_stats_maintenance_menu">
+                                                        <a href="{{ url('historical/stats/maintenance') }}"
+                                                            class="menu-link">
+                                                            <span
+                                                                class="menu-text">&nbsp;{{ __('messages.maintenance') }}</span>
+                                                        </a>
+                                                    </li>
+                                                    <li class="menu-item" aria-haspopup="true"
+                                                        id="historical_stats_productivity_menu">
+                                                        <a href="{{ url('historical/stats/productivity') }}"
+                                                            class="menu-link">
+                                                            <span
+                                                                class="menu-text">&nbsp;{{ __('messages.productivity') }}</span>
+                                                        </a>
+                                                    </li>
+                                                    <li class="menu-item" aria-haspopup="true" id="historical_stats_security_menu">
+                                                        <a href="{{ url('historical/stats/security') }}" class="menu-link">
+                                                            <span
+                                                                class="menu-text">&nbsp;{{ __('messages.security') }}</span>
+                                                        </a>
+                                                    </li>
+                                                    <li class="menu-item" aria-haspopup="true" id="historical_stats_scoring_menu">
+                                                        <a href="{{ url('historical/stats/scoring') }}" class="menu-link">
+                                                            <span
+                                                                class="menu-text">&nbsp;{{ __('messages.scoring') }}</span>
+                                                        </a>
+                                                    </li>
+                                                    <li class="menu-item" aria-haspopup="true" id="historical_stats_document_menu">
+                                                        <a href="{{ url('historical/stats/documents') }}" class="menu-link">
+                                                            <span
+                                                                class="menu-text">&nbsp;{{ __('messages.documents') }}</span>
+                                                        </a>
+                                                    </li>
+                                                </ul>
+                                            </div>
                                         </li>
 
-                                        <li class="menu-item menu-item-submenu" id="trends_main_menu">
-                                            <a href="{{ url('admin/trends/checklists') }}" class="menu-link">
-                                                <span class="menu-text">&nbsp;{{ __("messages.trends") }}</span>
+                                        <li class="menu-item menu-item-submenu" id="historical_trends_main_menu"
+                                            aria-haspopup="true" data-menu-toggle="hover">
+                                            <a href="#" class="menu-link menu-toggle">
+                                                <span class="menu-text">&nbsp;{{ __('messages.trends') }}</span>
+                                                <i class="menu-arrow"></i>
                                             </a>
-                                        </li>
+                                            <div class="menu-submenu">
+                                                <ul class="menu-subnav">
+                                                    <li class="menu-item" aria-haspopup="true"
+                                                        id="historical_geoliftcheck_menu">
+                                                        <a href="{{ url('historical/trends/checklists') }}"
+                                                            class="menu-link">
+                                                            <span
+                                                                class="menu-text">&nbsp;{{ __('messages.checklist') }}</span>
+                                                        </a>
+                                                    </li>
+                                                    <li class="menu-item" aria-haspopup="true"
+                                                        id="historical_trends_maintenance_menu">
+                                                        <a href="{{ url('historical/trends/maintenance') }}"
+                                                            class="menu-link">
+                                                            <span
+                                                                class="menu-text">&nbsp;{{ __('messages.maintenance') }}</span>
+                                                        </a>
+                                                    </li>
+                                                    <li class="menu-item" aria-haspopup="true"
+                                                        id="historical_trends_productivity_menu">
+                                                        <a href="{{ url('historical/trends/productivity') }}"
+                                                            class="menu-link">
+                                                            <span
+                                                                class="menu-text">&nbsp;{{ __('messages.productivity') }}</span>
+                                                        </a>
+                                                    </li>
 
-                                        <li class="menu-item menu-item-submenu"
-                                            id="historical_maintenance_performed_menu" aria-haspopup="true"
-                                            data-menu-toggle="hover">
-                                            <a href="{{ url('historical/maintenance/performed') }}" class="menu-link">
-                                                <span
-                                                    class="menu-text">&nbsp;{{ __('messages.maintenance_performed') }}</span>
-                                            </a>
+                                                    <li class="menu-item" aria-haspopup="true"
+                                                        id="historical_trends_warehouse_menu">
+                                                        <a href="{{ url('historical/trends/control') }}"
+                                                            class="menu-link">
+                                                            <span
+                                                                class="menu-text">&nbsp;{{ __('messages.by_warehouse') }}</span>
+                                                        </a>
+                                                    </li>
+                                                </ul>
+                                            </div>
                                         </li>
                                     </ul>
                                 </div>
-                            </li> -->
+                            </li>
                         </ul>
                         <!--end::Menu Nav-->
                     </div>

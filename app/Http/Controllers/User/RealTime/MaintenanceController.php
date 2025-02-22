@@ -72,7 +72,7 @@ class MaintenanceController extends Controller
         $pending = Maintenance::whereIn('forklift_id', $forklift_ids)->where('status', 1)->count();
         $performed = Maintenance::whereIn('forklift_id', $forklift_ids)->where('completed_at', '!=', null)->count();
         $forklifts = Forklift::where('company_id', Auth::user()->company_id)->with('parameter')->get();
-        return view('user.historical.maintenance', compact('forklifts', 'pending', 'performed'));
+        return view('user.historical.dashboard.geoliftcare', compact('forklifts', 'pending', 'performed'));
     }
     public function create(Request $request)
     {
