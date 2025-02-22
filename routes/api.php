@@ -37,6 +37,9 @@ Route::middleware('auth:api')->group(function () {
     Route::get('get/custom/inspection/details/{id}', [InspectionController::class, 'customInspectionsDetails']);
     Route::post('store/custom/inspection/details', [InspectionController::class, 'storeCustomInspectionsDetails']);
     Route::post('update/fcm/token', [AuthenticationController::class, 'updassteFcmToken']);
+    
+    Route::post('/post/query', [TechnicianMaintenanceController::class, 'postQuery']); 
+    Route::get('get/post/query', [TechnicianMaintenanceController::class, 'getPostQuery']); 
 });
 
 //  Technicians Route
@@ -56,7 +59,4 @@ Route::middleware('auth:api')->prefix('technician')->group(function () {
     Route::post('/delete/maintenance', [TechnicianMaintenanceController::class, 'delete']); 
     Route::post('/complete/maintenance', [TechnicianMaintenanceController::class, 'complete']); 
     Route::post('/scan/forklift', [TechnicianMaintenanceController::class, 'scan']); 
-
-    Route::post('/post/query', [TechnicianMaintenanceController::class, 'postQuery']); 
-    Route::get('get/post/query', [TechnicianMaintenanceController::class, 'getPostQuery']); 
 });
