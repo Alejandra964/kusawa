@@ -42,9 +42,9 @@ class DashboardController extends Controller
             ->select('forklift_usages.*', 'operator_names.operator_names', 'warehouse_names.warehouse_names')
             ->paginate($request->input('perPage', 10));
 
-        if ($request->by_warehouse) {
+        // if ($request->by_warehouse) {
 
-        }
+        // }
         return view('user.historical.dashboard.performance.forklift', compact('forklift', 'from', 'to'));
     }
 
