@@ -206,6 +206,15 @@
 
                                         </div>
                                     </form>
+                                    <div class="row mt-5">
+                                        <div class="col-md-9"></div>
+                                        <div class="col-md-2">
+                                            <a href="{{ request()->fullUrlWithQuery(['by_warehouse' => true]) }}"
+                                                class="btn text-light"
+                                                style="background-color:#6B869B; border-radius: 20px;">By
+                                                Warehouse</a>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                             <table id="forklift_table" class="table mb-0">
@@ -312,7 +321,7 @@
                                             </div>
                                         </th>
 
-                                        <th class="th-lg" scope="col">
+                                        <!-- <th class="th-lg" scope="col">
                                             <div>
                                                 <svg width="19" height="31" viewBox="0 0 19 31" fill="none"
                                                     xmlns="http://www.w3.org/2000/svg">
@@ -329,7 +338,7 @@
 
                                                 <span style="color:white">{{ __('messages.daily_inspection') }}</span>
                                             </div>
-                                        </th>
+                                        </th> -->
 
                                         <th class="th-lg" scope="col">
                                             <div>
@@ -400,7 +409,7 @@
 
                                                                             <td> {{ $value->general_maintenance_count }} </td>
 
-                                                                            <td>{{ $value->forklift->daily_checklist != null ? __('messages.yes') : __('messages.no') }}</td>
+                                                                            <!-- <td>{{ $value->forklift->daily_checklist != null ? __('messages.yes') : __('messages.no') }}</td> -->
 
                                                                             <td>{{ $value->ignition_contact_count ?? '-'}}</td>
 
