@@ -165,6 +165,15 @@
 
                                         </div>
                                     </form>
+                                    <div class="row mt-5">
+                                        <div class="col-md-9"></div>
+                                        <div class="col-md-2">
+                                            <a href="{{ request()->fullUrlWithQuery(['by_warehouse' => true]) }}"
+                                                class="btn text-light"
+                                                style="background-color:#6B869B; border-radius: 20px;">By
+                                                Warehouse</a>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                             <table id="forklift_table" class="table mb-0">
@@ -579,7 +588,8 @@
                                         <td>{{ $value->warehouse_names != null ? $value->warehouse_names : '-' }}
                                         </td>
 
-                                        <td>{{ $value->operator_names != '' ? $value->operator_names : 'Not Assigned' }}</td>
+                                        <td>{{ $value->operator_names != '' ? $value->operator_names : 'Not Assigned' }}
+                                        </td>
 
                                         <td>{{ $value->potential_utilization ?? '-' }}%</td>
 
@@ -602,7 +612,8 @@
                                         <th>{{ number_format($total_utilization / ($counter == 0 ? 1 : $counter), 0) }}%
                                         </th>
                                         <th>{{ number_format($total_idle / ($counter == 0 ? 1 : $counter), 0) }}</th>
-                                        <th>{{ number_format($total_ignition / ($counter == 0 ? 1 : $counter), 0) }}%</th>
+                                        <th>{{ number_format($total_ignition / ($counter == 0 ? 1 : $counter), 0) }}%
+                                        </th>
                                     </tr>
                                 </tbody>
                             </table>
@@ -611,7 +622,7 @@
                 </div>
             </div>
         </div>
-</div>
+    </div>
 </div>
 
 <div class="modal fade" id="mapModal" tabindex="-1" role="dialog" aria-labelledby="mapModalLabel" aria-hidden="true">

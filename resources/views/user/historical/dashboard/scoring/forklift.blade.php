@@ -227,6 +227,15 @@
 
                                         </div>
                                     </form>
+                                    <div class="row mt-5">
+                                        <div class="col-md-9"></div>
+                                        <div class="col-md-3">
+                                            <a href="{{ request()->fullUrlWithQuery(['by_warehouse' => true]) }}"
+                                                class="btn text-light"
+                                                style="background-color:#6B869B; border-radius: 20px;">By
+                                                Warehouse</a>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                             <table id="forklift_table" class="table mb-0">
@@ -938,18 +947,18 @@
 
                                                                             <td>{{ $value->general_maintenance_count }}</td>
                                                                             <td>{{ $value->corrective_maintenance_count }}</td>
-                                                                            <td>
-                                                                                @php
-                                                                                    echo $ability;
-                                                                                @endphp
-                                                                            </td>
-
+                                                                            
                                                                             <td>{{ $value->impact_count }}</td>
                                                                             <td>{{ $value->idling_count }}</td>
                                                                             <td>{{ $value->overspeed_count }}</td>
                                                                             <td>{{ $value->harsh_braking_count }}</td>
                                                                             <td>{{ $value->excessive_acceleration_count }}</td>
                                                                             <td>{{ $value->harsh_cornering_count }}</td>
+                                                                            <td>
+                                                                                @php
+                                                                                    echo $ability;
+                                                                                @endphp
+                                                                            </td>
                                                                             <td>{{ $value->inspection_count }}</td>
                                                                         </tr>
                                     @endforeach

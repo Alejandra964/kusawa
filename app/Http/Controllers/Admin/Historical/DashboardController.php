@@ -23,7 +23,7 @@ class DashboardController extends Controller
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
 
-        $forklift = ForkliftUsage::whereBetween('forklift_usages.usage_date', [$from, $to])
+        $query = ForkliftUsage::whereBetween('forklift_usages.usage_date', [$from, $to])
             ->with('forklift.daily_checklist')
             ->leftJoin('forklifts', 'forklift_usages.forklift_id', '=', 'forklifts.id')
             ->leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names 
@@ -34,9 +34,36 @@ class DashboardController extends Controller
                                 FROM forklift_usages 
                                 LEFT JOIN warehouses ON JSON_CONTAINS(forklift_usages.warehouse_ids, CAST(warehouses.id AS JSON)) 
                                 GROUP BY forklift_usages.forklift_id) as warehouse_names'), 'forklift_usages.forklift_id', '=', 'warehouse_names.forklift_id')
-            ->with('forklift', 'forklift.device', 'forklift.company', 'forklift.warehouse')
-            ->select('forklift_usages.*', 'operator_names.operator_names', 'warehouse_names.warehouse_names')
-            ->paginate($request->input('perPage', 10));
+            ->with('forklift', 'forklift.device', 'forklift.company', 'forklift.warehouse');
+
+        if ($request->by_warehouse) {
+            $forklift = $query->selectRaw('
+                warehouse_names.warehouse_names,
+                SUM(forklift_usages.working_hours) as working_hours,
+                SUM(forklift_usages.displacement_hours) as displacement_hours,
+                SUM(forklift_usages.potential_utilization) as potential_utilization,
+                SUM(forklift_usages.inspection_count) as inspection_count,
+                SUM(forklift_usages.impact_count) as impact_count,
+                SUM(forklift_usages.idling_count) as idling_count,
+                SUM(forklift_usages.overspeed_count) as overspeed_count,
+                SUM(forklift_usages.harsh_braking_count) as harsh_braking_count,
+                SUM(forklift_usages.harsh_cornering_count) as harsh_cornering_count,
+                SUM(forklift_usages.excessive_acceleration_count) as excessive_acceleration_count,
+                SUM(forklift_usages.geofence_exit_count) as geofence_exit_count,
+                SUM(forklift_usages.ignition_contact_count) as ignition_contact_count,
+                SUM(forklift_usages.productivity) as productivity,
+                SUM(forklift_usages.corrective_maintenance_count) as corrective_maintenance_count,
+                SUM(forklift_usages.preventive_maintenance_count) as preventive_maintenance_count,
+                SUM(forklift_usages.general_maintenance_count) as general_maintenance_count
+            ')
+                ->groupBy('warehouse_names.warehouse_names')
+                ->paginate($request->input('perPage', 10));
+
+            return view('admin.historical.dashboard.warehouse.performance.forklift', compact('forklift', 'from', 'to'));
+        } else {
+            $forklift = $query->select('forklift_usages.*', 'operator_names.operator_names', 'warehouse_names.warehouse_names')
+                ->paginate($request->input('perPage', 10));
+        }
         // dd($forklift);
         return view('admin.historical.dashboard.performance.forklift', compact('forklift', 'from', 'to'));
     }
@@ -46,15 +73,38 @@ class DashboardController extends Controller
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
 
-        $operator = OperatorUsage::whereBetween('operator_usages.usage_date', [$from, $to])
+        $query = OperatorUsage::whereBetween('operator_usages.usage_date', [$from, $to])
             ->leftJoin('users', 'operator_usages.operator_id', '=', 'users.id')
             ->leftJoin(DB::raw('(SELECT operator_usages.operator_id, GROUP_CONCAT(warehouses.name) as warehouse_names 
                                 FROM operator_usages 
                                 LEFT JOIN warehouses ON JSON_CONTAINS(operator_usages.warehouse_ids, CAST(warehouses.id AS JSON)) 
-                                GROUP BY operator_usages.operator_id) as warehouse_names'), 'operator_usages.operator_id', '=', 'warehouse_names.operator_id')
-            ->select('operator_usages.*', 'users.name', 'warehouse_names.warehouse_names')
-            ->paginate($request->input('perPage', 10));
-        // dd($operator);
+                                GROUP BY operator_usages.operator_id) as warehouse_names'), 'operator_usages.operator_id', '=', 'warehouse_names.operator_id');
+
+        if ($request->by_warehouse) {
+            $operator = $query->selectRaw('
+                warehouse_names.warehouse_names,
+                SUM(operator_usages.working_hours) as working_hours,
+                SUM(operator_usages.displacement_hours) as displacement_hours,
+                SUM(operator_usages.potential_utilization) as potential_utilization,
+                SUM(operator_usages.inspection_count) as inspection_count,
+                SUM(operator_usages.impact_count) as impact_count,
+                SUM(operator_usages.idling_count) as idling_count,
+                SUM(operator_usages.overspeed_count) as overspeed_count,
+                SUM(operator_usages.harsh_braking_count) as harsh_braking_count,
+                SUM(operator_usages.harsh_cornering_count) as harsh_cornering_count,
+                SUM(operator_usages.excessive_acceleration_count) as excessive_acceleration_count,
+                SUM(operator_usages.geofence_exit_count) as geofence_exit_count,
+                SUM(operator_usages.ignition_contact_count) as ignition_contact_count,
+                SUM(operator_usages.productivity) as productivity
+            ')
+                ->groupBy('warehouse_names.warehouse_names')
+                ->paginate($request->input('perPage', 10));
+            return view('admin.historical.dashboard.warehouse.performance.operator', compact('operator', 'from', 'to'));
+        } else {
+            $operator = $query->select('operator_usages.*', 'users.name', 'warehouse_names.warehouse_names')
+                ->paginate($request->input('perPage', 10));
+        }
+
         return view('admin.historical.dashboard.performance.operator', compact('operator', 'from', 'to'));
     }
 
@@ -63,8 +113,34 @@ class DashboardController extends Controller
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
 
-        $warehouse = WarehouseUsage::whereBetween('usage_date', [$from, $to])->with('warehouse')->paginate($request->input('perPage', 10));
-        // dd($warehouse);
+        $query = WarehouseUsage::whereBetween('usage_date', [$from, $to])
+            ->leftJoin('warehouses', 'warehouse_usages.warehouse_id', '=', 'warehouses.id');
+
+        if ($request->by_warehouse) {
+            $warehouse = $query->selectRaw('
+            warehouses.name as warehouse_name,
+            SUM(warehouse_usages.working_hours) as working_hours,
+            SUM(warehouse_usages.displacement_hours) as displacement_hours,
+            SUM(warehouse_usages.potential_utilization) as potential_utilization,
+            SUM(warehouse_usages.inspection_count) as inspection_count,
+            SUM(warehouse_usages.impact_count) as impact_count,
+            SUM(warehouse_usages.idling_count) as idling_count,
+            SUM(warehouse_usages.overspeed_count) as overspeed_count,
+            SUM(warehouse_usages.harsh_braking_count) as harsh_braking_count,
+            SUM(warehouse_usages.harsh_cornering_count) as harsh_cornering_count,
+            SUM(warehouse_usages.excessive_acceleration_count) as excessive_acceleration_count,
+            SUM(warehouse_usages.geofence_exit_count) as geofence_exit_count,
+            SUM(warehouse_usages.ignition_contact_count) as ignition_contact_count,
+            SUM(warehouse_usages.productivity) as productivity
+        ')
+                ->groupBy('warehouses.name')
+                ->paginate($request->input('perPage', 10));
+            // dd($warehouse);
+            return view('admin.historical.dashboard.warehouse.performance.warehouse', compact('warehouse', 'from', 'to'));
+        } else {
+            $warehouse = $query->with('warehouse')
+                ->paginate($request->input('perPage', 10));
+        }
         return view('admin.historical.dashboard.performance.warehouse', compact('warehouse', 'from', 'to'));
     }
 
@@ -73,7 +149,7 @@ class DashboardController extends Controller
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
 
-        $forklift = ForkliftUsage::whereBetween('forklift_usages.usage_date', [$from, $to])
+        $query = ForkliftUsage::whereBetween('forklift_usages.usage_date', [$from, $to])
             ->leftJoin('forklifts', 'forklift_usages.forklift_id', '=', 'forklifts.id')
             ->leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names 
                                 FROM forklifts 
@@ -83,10 +159,36 @@ class DashboardController extends Controller
                                 FROM forklift_usages 
                                 LEFT JOIN warehouses ON JSON_CONTAINS(forklift_usages.warehouse_ids, CAST(warehouses.id AS JSON)) 
                                 GROUP BY forklift_usages.forklift_id) as warehouse_names'), 'forklift_usages.forklift_id', '=', 'warehouse_names.forklift_id')
-            ->with('forklift', 'forklift.device', 'forklift.company', 'forklift.warehouse')
-            ->select('forklift_usages.*', 'operator_names.operator_names', 'warehouse_names.warehouse_names')
-            ->paginate($request->input('perPage', 10));
-        // dd($forklift);
+            ->with('forklift', 'forklift.device', 'forklift.company', 'forklift.warehouse');
+
+        if ($request->by_warehouse) {
+            $forklift = $query->selectRaw('
+                warehouse_names.warehouse_names,
+                SUM(forklift_usages.working_hours) as working_hours,
+                SUM(forklift_usages.displacement_hours) as displacement_hours,
+                SUM(forklift_usages.potential_utilization) as potential_utilization,
+                SUM(forklift_usages.inspection_count) as inspection_count,
+                SUM(forklift_usages.impact_count) as impact_count,
+                SUM(forklift_usages.idling_count) as idling_count,
+                SUM(forklift_usages.overspeed_count) as overspeed_count,
+                SUM(forklift_usages.harsh_braking_count) as harsh_braking_count,
+                SUM(forklift_usages.harsh_cornering_count) as harsh_cornering_count,
+                SUM(forklift_usages.excessive_acceleration_count) as excessive_acceleration_count,
+                SUM(forklift_usages.geofence_exit_count) as geofence_exit_count,
+                SUM(forklift_usages.ignition_contact_count) as ignition_contact_count,
+                SUM(forklift_usages.productivity) as productivity,
+                SUM(forklift_usages.corrective_maintenance_count) as corrective_maintenance_count,
+                SUM(forklift_usages.preventive_maintenance_count) as preventive_maintenance_count,
+                SUM(forklift_usages.general_maintenance_count) as general_maintenance_count
+            ')
+                ->groupBy('warehouse_names.warehouse_names')
+                ->paginate($request->input('perPage', 10));
+            return view('admin.historical.dashboard.warehouse.productivity.forklift', compact('forklift', 'from', 'to'));
+        } else {
+            $forklift = $query->select('forklift_usages.*', 'operator_names.operator_names', 'warehouse_names.warehouse_names')
+                ->paginate($request->input('perPage', 10));
+        }
+
         return view('admin.historical.dashboard.productivity.forklift', compact('forklift', 'from', 'to'));
     }
 
@@ -95,15 +197,38 @@ class DashboardController extends Controller
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
 
-        $operator = OperatorUsage::whereBetween('operator_usages.usage_date', [$from, $to])
+        $query = OperatorUsage::whereBetween('operator_usages.usage_date', [$from, $to])
             ->leftJoin('users', 'operator_usages.operator_id', '=', 'users.id')
             ->leftJoin(DB::raw('(SELECT operator_usages.operator_id, GROUP_CONCAT(warehouses.name) as warehouse_names 
                                 FROM operator_usages 
                                 LEFT JOIN warehouses ON JSON_CONTAINS(operator_usages.warehouse_ids, CAST(warehouses.id AS JSON)) 
-                                GROUP BY operator_usages.operator_id) as warehouse_names'), 'operator_usages.operator_id', '=', 'warehouse_names.operator_id')
-            ->select('operator_usages.*', 'users.name', 'warehouse_names.warehouse_names')
-            ->paginate($request->input('perPage', 10));
-        // dd($operator);
+                                GROUP BY operator_usages.operator_id) as warehouse_names'), 'operator_usages.operator_id', '=', 'warehouse_names.operator_id');
+
+        if ($request->by_warehouse) {
+            $operator = $query->selectRaw('
+                warehouse_names.warehouse_names,
+                SUM(operator_usages.working_hours) as working_hours,
+                SUM(operator_usages.displacement_hours) as displacement_hours,
+                SUM(operator_usages.potential_utilization) as potential_utilization,
+                SUM(operator_usages.inspection_count) as inspection_count,
+                SUM(operator_usages.impact_count) as impact_count,
+                SUM(operator_usages.idling_count) as idling_count,
+                SUM(operator_usages.overspeed_count) as overspeed_count,
+                SUM(operator_usages.harsh_braking_count) as harsh_braking_count,
+                SUM(operator_usages.harsh_cornering_count) as harsh_cornering_count,
+                SUM(operator_usages.excessive_acceleration_count) as excessive_acceleration_count,
+                SUM(operator_usages.geofence_exit_count) as geofence_exit_count,
+                SUM(operator_usages.ignition_contact_count) as ignition_contact_count,
+                SUM(operator_usages.productivity) as productivity
+            ')
+                ->groupBy('warehouse_names.warehouse_names')
+                ->paginate($request->input('perPage', 10));
+            return view('admin.historical.dashboard.warehouse.productivity.operator', compact('operator', 'from', 'to'));
+        } else {
+            $operator = $query->select('operator_usages.*', 'users.name', 'warehouse_names.warehouse_names')
+                ->paginate($request->input('perPage', 10));
+        }
+
         return view('admin.historical.dashboard.productivity.operator', compact('operator', 'from', 'to'));
     }
 
@@ -112,8 +237,34 @@ class DashboardController extends Controller
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
 
-        $warehouse = WarehouseUsage::whereBetween('usage_date', [$from, $to])->with('warehouse')->paginate($request->input('perPage', 10));
-        // dd($warehouse);
+        $query = WarehouseUsage::whereBetween('usage_date', [$from, $to])
+            ->leftJoin('warehouses', 'warehouse_usages.warehouse_id', '=', 'warehouses.id');
+
+        if ($request->by_warehouse) {
+            $warehouse = $query->selectRaw('
+                warehouses.name as warehouse_name,
+                SUM(warehouse_usages.working_hours) as working_hours,
+                SUM(warehouse_usages.displacement_hours) as displacement_hours,
+                SUM(warehouse_usages.potential_utilization) as potential_utilization,
+                SUM(warehouse_usages.inspection_count) as inspection_count,
+                SUM(warehouse_usages.impact_count) as impact_count,
+                SUM(warehouse_usages.idling_count) as idling_count,
+                SUM(warehouse_usages.overspeed_count) as overspeed_count,
+                SUM(warehouse_usages.harsh_braking_count) as harsh_braking_count,
+                SUM(warehouse_usages.harsh_cornering_count) as harsh_cornering_count,
+                SUM(warehouse_usages.excessive_acceleration_count) as excessive_acceleration_count,
+                SUM(warehouse_usages.geofence_exit_count) as geofence_exit_count,
+                SUM(warehouse_usages.ignition_contact_count) as ignition_contact_count,
+                SUM(warehouse_usages.productivity) as productivity
+            ')
+                ->groupBy('warehouses.name')
+                ->paginate($request->input('perPage', 10));
+            return view('admin.historical.dashboard.warehouse.productivity.warehouse', compact('warehouse', 'from', 'to'));
+        } else {
+            $warehouse = $query->with('warehouse')
+                ->paginate($request->input('perPage', 10));
+        }
+
         return view('admin.historical.dashboard.productivity.warehouse', compact('warehouse', 'from', 'to'));
     }
 
@@ -122,7 +273,7 @@ class DashboardController extends Controller
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
 
-        $forklift = ForkliftUsage::whereBetween('forklift_usages.usage_date', [$from, $to])
+        $query = ForkliftUsage::whereBetween('forklift_usages.usage_date', [$from, $to])
             ->leftJoin('forklifts', 'forklift_usages.forklift_id', '=', 'forklifts.id')
             ->leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names 
                                 FROM forklifts 
@@ -132,10 +283,36 @@ class DashboardController extends Controller
                                 FROM forklift_usages 
                                 LEFT JOIN warehouses ON JSON_CONTAINS(forklift_usages.warehouse_ids, CAST(warehouses.id AS JSON)) 
                                 GROUP BY forklift_usages.forklift_id) as warehouse_names'), 'forklift_usages.forklift_id', '=', 'warehouse_names.forklift_id')
-            ->with('forklift', 'forklift.device', 'forklift.company', 'forklift.warehouse')
-            ->select('forklift_usages.*', 'operator_names.operator_names', 'warehouse_names.warehouse_names')
-            ->paginate($request->input('perPage', 10));
-        // dd($forklift);
+            ->with('forklift', 'forklift.device', 'forklift.company', 'forklift.warehouse');
+
+        if ($request->by_warehouse) {
+            $forklift = $query->selectRaw('
+                warehouse_names.warehouse_names,
+                SUM(forklift_usages.working_hours) as working_hours,
+                SUM(forklift_usages.displacement_hours) as displacement_hours,
+                SUM(forklift_usages.potential_utilization) as potential_utilization,
+                SUM(forklift_usages.inspection_count) as inspection_count,
+                SUM(forklift_usages.impact_count) as impact_count,
+                SUM(forklift_usages.idling_count) as idling_count,
+                SUM(forklift_usages.overspeed_count) as overspeed_count,
+                SUM(forklift_usages.harsh_braking_count) as harsh_braking_count,
+                SUM(forklift_usages.harsh_cornering_count) as harsh_cornering_count,
+                SUM(forklift_usages.excessive_acceleration_count) as excessive_acceleration_count,
+                SUM(forklift_usages.geofence_exit_count) as geofence_exit_count,
+                SUM(forklift_usages.ignition_contact_count) as ignition_contact_count,
+                SUM(forklift_usages.productivity) as productivity,
+                SUM(forklift_usages.corrective_maintenance_count) as corrective_maintenance_count,
+                SUM(forklift_usages.preventive_maintenance_count) as preventive_maintenance_count,
+                SUM(forklift_usages.general_maintenance_count) as general_maintenance_count
+            ')
+                ->groupBy('warehouse_names.warehouse_names')
+                ->paginate($request->input('perPage', 10));
+            return view('admin.historical.dashboard.warehouse.maintenance.forklift', compact('forklift', 'from', 'to'));
+        } else {
+            $forklift = $query->select('forklift_usages.*', 'operator_names.operator_names', 'warehouse_names.warehouse_names')
+                ->paginate($request->input('perPage', 10));
+        }
+
         return view('admin.historical.dashboard.maintenance.forklift', compact('forklift', 'from', 'to'));
     }
 
@@ -154,7 +331,7 @@ class DashboardController extends Controller
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
 
-        $forklift = ForkliftUsage::whereBetween('forklift_usages.usage_date', [$from, $to])
+        $query = ForkliftUsage::whereBetween('forklift_usages.usage_date', [$from, $to])
             ->with('forklift.daily_checklist')
             ->leftJoin('forklifts', 'forklift_usages.forklift_id', '=', 'forklifts.id')
             ->leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names 
@@ -165,10 +342,36 @@ class DashboardController extends Controller
                                 FROM forklift_usages 
                                 LEFT JOIN warehouses ON JSON_CONTAINS(forklift_usages.warehouse_ids, CAST(warehouses.id AS JSON)) 
                                 GROUP BY forklift_usages.forklift_id) as warehouse_names'), 'forklift_usages.forklift_id', '=', 'warehouse_names.forklift_id')
-            ->with('forklift', 'forklift.device', 'forklift.company', 'forklift.warehouse')
-            ->select('forklift_usages.*', 'operator_names.operator_names', 'warehouse_names.warehouse_names')
-            ->paginate($request->input('perPage', 10));
-        // dd($forklift);
+            ->with('forklift', 'forklift.device', 'forklift.company', 'forklift.warehouse');
+
+        if ($request->by_warehouse) {
+            $forklift = $query->selectRaw('
+                warehouse_names.warehouse_names,
+                SUM(forklift_usages.working_hours) as working_hours,
+                SUM(forklift_usages.displacement_hours) as displacement_hours,
+                SUM(forklift_usages.potential_utilization) as potential_utilization,
+                SUM(forklift_usages.inspection_count) as inspection_count,
+                SUM(forklift_usages.impact_count) as impact_count,
+                SUM(forklift_usages.idling_count) as idling_count,
+                SUM(forklift_usages.overspeed_count) as overspeed_count,
+                SUM(forklift_usages.harsh_braking_count) as harsh_braking_count,
+                SUM(forklift_usages.harsh_cornering_count) as harsh_cornering_count,
+                SUM(forklift_usages.excessive_acceleration_count) as excessive_acceleration_count,
+                SUM(forklift_usages.geofence_exit_count) as geofence_exit_count,
+                SUM(forklift_usages.ignition_contact_count) as ignition_contact_count,
+                SUM(forklift_usages.productivity) as productivity,
+                SUM(forklift_usages.corrective_maintenance_count) as corrective_maintenance_count,
+                SUM(forklift_usages.preventive_maintenance_count) as preventive_maintenance_count,
+                SUM(forklift_usages.general_maintenance_count) as general_maintenance_count
+            ')
+                ->groupBy('warehouse_names.warehouse_names')
+                ->paginate($request->input('perPage', 10));
+            return view('admin.historical.dashboard.warehouse.scoring.forklift', compact('forklift', 'from', 'to'));
+        } else {
+            $forklift = $query->select('forklift_usages.*', 'operator_names.operator_names', 'warehouse_names.warehouse_names')
+                ->paginate($request->input('perPage', 10));
+        }
+
         return view('admin.historical.dashboard.scoring.forklift', compact('forklift', 'from', 'to'));
     }
 
@@ -177,15 +380,38 @@ class DashboardController extends Controller
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
 
-        $operator = OperatorUsage::whereBetween('operator_usages.usage_date', [$from, $to])
+        $query = OperatorUsage::whereBetween('operator_usages.usage_date', [$from, $to])
             ->leftJoin('users', 'operator_usages.operator_id', '=', 'users.id')
             ->leftJoin(DB::raw('(SELECT operator_usages.operator_id, GROUP_CONCAT(warehouses.name) as warehouse_names 
                                 FROM operator_usages 
                                 LEFT JOIN warehouses ON JSON_CONTAINS(operator_usages.warehouse_ids, CAST(warehouses.id AS JSON)) 
-                                GROUP BY operator_usages.operator_id) as warehouse_names'), 'operator_usages.operator_id', '=', 'warehouse_names.operator_id')
-            ->select('operator_usages.*', 'users.name', 'warehouse_names.warehouse_names')
-            ->paginate($request->input('perPage', 10));
-        // dd($operator);
+                                GROUP BY operator_usages.operator_id) as warehouse_names'), 'operator_usages.operator_id', '=', 'warehouse_names.operator_id');
+
+        if ($request->by_warehouse) {
+            $operator = $query->selectRaw('
+                warehouse_names.warehouse_names,
+                SUM(operator_usages.working_hours) as working_hours,
+                SUM(operator_usages.displacement_hours) as displacement_hours,
+                SUM(operator_usages.potential_utilization) as potential_utilization,
+                SUM(operator_usages.inspection_count) as inspection_count,
+                SUM(operator_usages.impact_count) as impact_count,
+                SUM(operator_usages.idling_count) as idling_count,
+                SUM(operator_usages.overspeed_count) as overspeed_count,
+                SUM(operator_usages.harsh_braking_count) as harsh_braking_count,
+                SUM(operator_usages.harsh_cornering_count) as harsh_cornering_count,
+                SUM(operator_usages.excessive_acceleration_count) as excessive_acceleration_count,
+                SUM(operator_usages.geofence_exit_count) as geofence_exit_count,
+                SUM(operator_usages.ignition_contact_count) as ignition_contact_count,
+                SUM(operator_usages.productivity) as productivity
+            ')
+                ->groupBy('warehouse_names.warehouse_names')
+                ->paginate($request->input('perPage', 10));
+            return view('admin.historical.dashboard.warehouse.scoring.operator', compact('operator', 'from', 'to'));
+        } else {
+            $operator = $query->select('operator_usages.*', 'users.name', 'warehouse_names.warehouse_names')
+                ->paginate($request->input('perPage', 10));
+        }
+
         return view('admin.historical.dashboard.scoring.operator', compact('operator', 'from', 'to'));
     }
 

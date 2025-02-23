@@ -129,7 +129,7 @@
                                             <label class="col-md-1" style="    margin-top: 10px;"
                                                 for="">{{ __('messages.from') }}:</label>
                                             <input class="col-md-4 form-control " name="from" type="date"
-                                            value="{{ $from }}">
+                                                value="{{ $from }}">
                                             {{--
                                         </div>
                                         <div class="row"> --}}
@@ -144,6 +144,15 @@
 
                                         </div>
                                     </form>
+                                    <!-- <div class="row mt-5">
+                                        <div class="col-md-9"></div>
+                                        <div class="col-md-2">
+                                            <a href="{{ request()->fullUrlWithQuery(['by_warehouse' => true]) }}"
+                                                class="btn text-light"
+                                                style="background-color:#6B869B; border-radius: 20px;">By
+                                                Warehouse</a>
+                                        </div>
+                                    </div> -->
                                 </div>
                             </div>
                             <table id="forklift_table" class="table mb-0">
@@ -614,7 +623,7 @@
                                 <tbody class="text-left">
                                     @foreach ($warehouse as $value)
                                         <tr class="forklifts" style="cursor:pointer">
-                                            <td>{{ $value->warehouse->name ?? '-' }}</td>
+                                            <td>{{ $value->warehouse_name ?? '-' }}</td>
                                             <td>{{ $value->working_hours }}</td>
                                             <td>{{ $value->impact_count }}</td>
                                             <td>{{ $value->idling_count }}</td>
