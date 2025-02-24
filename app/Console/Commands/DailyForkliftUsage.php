@@ -194,7 +194,7 @@ class DailyForkliftUsage extends Command
         $startDisplacement = $firstAttributes->io449 ?? 0;
         $endDisplacement = $lastAttributes->io449 ?? 0;
 
-        $displacementHours = ($endDisplacement - $startDisplacement) / 3600000;
+        $displacementHours = ($endDisplacement - $startDisplacement) / 3600;
 
         return max($displacementHours, 0);
     }
