@@ -671,37 +671,10 @@
                                     @foreach ($operator as $value)
                                                                         @php
                                                                             $document = 0;
-                                                                            if (
-                                                                                in_array(null, [
-                                                                                    $value->id_card,
-                                                                                    $value->license_image,
-                                                                                    $value->training_image,
-                                                                                ])
-                                                                            ) {
-                                                                                $document = 1;
-                                                                            } else {
-                                                                                $expiryDates = [
-                                                                                    $value->training_expiry,
-                                                                                    $value->id_expiry,
-                                                                                    $value->license_expiry,
-                                                                                ];
-                                                                                $currentDate = strtotime('now');
-                                                                                foreach ($expiryDates as $expiryDate) {
-                                                                                    if ($expiryDate !== null && strtotime($expiryDate) < $currentDate) {
-                                                                                        $document = 1;
-                                                                                        break;
-                                                                                    }
-                                                                                }
-                                                                            }
-                                                                            $score =
-                                                                                $value->impact_count +
-                                                                                $value->overspeed_count +
-                                                                                $value->harsh_braking_count +
-                                                                                $value->idling_count +
-                                                                                $document;
+                                                                            $score = $value['impact_count'] + $value['overspeed_count'] + $value['harsh_braking_count'] + $value['idling_count'];
+
                                                                         @endphp
-                                                                        <tr class="operators" data="{{ json_encode($value) }}" style="cursor:pointer"
-                                                                            score="{{ $score }}">
+                                                                        <tr class="operators" data="{{ json_encode($value) }}" style="cursor:pointer">
                                                                             </td>
                                                                             <td>
                                                                                 @if ($score < 2)
@@ -717,17 +690,16 @@
                                                                                     </div>
                                                                                 @endif
                                                                             </td>
-                                                                            <td>{{ $value->name }}</td>
-                                                                            <td>{{ $value->warehouse_names != null ? $value->warehouse_names : '-' }}</td>
-                                                                            <td>{{ $value->impact_count }}</td>
-                                                                            <td>{{ $value->idling_count }}</td>
-                                                                            <td>{{ $value->overspeed_count }}</td>
-                                                                            <td>{{ $value->harsh_cornering_count ?? 0 }}</td>
-                                                                            <td>{{ $value->excessive_acceleration_count ?? 0 }}</td>
-                                                                            <td>{{ $value->harsh_braking_count }}</td>
-                                                                            <td>{{ $value->inspection_count }}</td>
+                                                                            <td>{{ $value->name ?? '-' }}</td>
+                                                                            <td>{{ $value->warehouse_names ?? '-' }}</td>
+                                                                            <td>{{ $value['impact_count'] }}</td>
+                                                                            <td>{{ $value['idling_count'] }}</td>
+                                                                            <td>{{ $value['overspeed_count'] }}</td>
+                                                                            <td>{{ $value['harsh_cornering_count'] ?? 0 }}</td>
+                                                                            <td>{{ $value['excessive_acceleration_count'] ?? 0 }}</td>
+                                                                            <td>{{ $value['harsh_braking_count'] }}</td>
+                                                                            <td>{{ $value['inspection_count'] }}</td>
                                                                             <td>{{ $document }}</td>
-
                                                                         </tr>
                                     @endforeach
                                 </tbody>

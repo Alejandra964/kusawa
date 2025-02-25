@@ -358,18 +358,18 @@
                                     @foreach ($warehouse as $value)
                                                                         <tr class="forklifts" data="{{ json_encode($value) }}" style="cursor:pointer">
                                                                             <td>
-                                                                                {{ $value->warehouse_names != null ? $value->warehouse_names : '-' }}
+                                                                                {{ $value->warehouse->name ?? '-'  }}
                                                                             </td>
-                                                                            <td> {{ $value->preventive_maintenance_count ?? '-' }} </td>
+                                                                            <td> {{ $value['preventive_maintenance_count'] ?? '-' }} </td>
 
-                                                                            <td> {{ $value->general_maintenance_count ?? '-' }} </td>
+                                                                            <td> {{ $value['general_maintenance_count'] ?? '-' }} </td>
 
-                                                                            <td>{{ $value->ignition_contact_count ?? '-'}}</td>
+                                                                            <td>{{ $value['ignition_contact_count'] ?? '-'}}</td>
 
-                                                                            <td>{{ $value->inspection_count ?? 0 }}</td>
+                                                                            <td>{{ $value['inspection_count'] ?? 0 }}</td>
 
-                                                                            <td>{{ $value->total_inspections_count - $value->observed_inspections_count }}</td>
-                                                                        </tr>
+                                                                            <td>{{ ($value['total_inspections_count'] ?? 0) - ($value['observed_inspections_count'] ?? 0) }}</td>
+                                                                            </tr>
                                     @endforeach
                                 </tbody>
                             </table>

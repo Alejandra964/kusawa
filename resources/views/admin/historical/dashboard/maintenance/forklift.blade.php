@@ -401,21 +401,19 @@
                                 <tbody class="text-left">
                                     @foreach ($forklift as $value)
                                                                         <tr class="forklifts" data="{{ json_encode($value) }}" style="cursor:pointer">
-                                                                            <td>{{ $value->forklift->reg_no }}</td>
+                                                                            <td>{{ $value->forklift->reg_no ?? '-' }}</td>
                                                                             <td>
-                                                                                {{ $value->warehouse_names != null ? $value->warehouse_names : '-' }}
+                                                                                {{ $value->warehouse_names ?? '-' }}
                                                                             </td>
-                                                                            <td> {{ $value->preventive_maintenance_count }} </td>
+                                                                            <td> {{ $value['preventive_maintenance_count'] }} </td>
 
-                                                                            <td> {{ $value->general_maintenance_count }} </td>
+                                                                            <td> {{ $value['general_maintenance_count'] }} </td>
 
-                                                                            <!-- <td>{{ $value->forklift->daily_checklist != null ? __('messages.yes') : __('messages.no') }}</td> -->
+                                                                            <td>{{ $value['ignition_contact_count'] ?? '-'}}</td>
 
-                                                                            <td>{{ $value->ignition_contact_count ?? '-'}}</td>
+                                                                            <td>{{ $value['inspection_count'] ?? 0 }}</td>
 
-                                                                            <td>{{ $value->inspection_count ?? 0 }}</td>
-
-                                                                            <td>{{ $value->forklift->total_inspections_count - $value->forklift->observed_inspections_count }}</td>
+                                                                            <td>{{ isset($value->forklift) ? $value->forklift->total_inspections_count - $value->forklift->observed_inspections_count : '-' }}</td>
                                                                         </tr>
                                     @endforeach
                                 </tbody>

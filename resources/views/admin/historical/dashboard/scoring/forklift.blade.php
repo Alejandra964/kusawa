@@ -829,40 +829,6 @@
                                             </div>
                                         </th>
 
-                                        <th class="th-lg" scope="col">
-                                            <div>
-                                                <svg width="17" height="27" viewBox="0 0 17 27" fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg">
-                                                    <mask id="mask0_107_324" style="mask-type:luminance"
-                                                        maskUnits="userSpaceOnUse" x="0" y="0" width="17" height="27">
-                                                        <path d="M0 0H16.9661V27H0V0Z" fill="white" />
-                                                    </mask>
-                                                    <g mask="url(#mask0_107_324)">
-                                                        <path
-                                                            d="M10.2451 15.2786C12.1362 15.2235 13.7133 16.7097 13.7686 18.6033C13.7686 18.6344 13.7686 18.6656 13.7686 18.6992C13.7854 20.5905 12.2657 22.1365 10.3746 22.1533C8.48329 22.1676 6.93745 20.6481 6.92295 18.7568C6.92295 18.7375 6.92295 18.7185 6.92295 18.6992C6.92295 16.8487 8.39465 15.3314 10.2451 15.2786ZM11.5994 0.534541L16.3956 4.8061H11.5994V0.534541ZM1.07697 0.529777H11.0671V5.33816H16.3956V19.8617C16.3956 20.1566 16.1582 20.3939 15.8635 20.3939H13.9196C14.8568 18.421 14.0155 16.06 12.0403 15.1252C10.0654 14.1905 7.70685 15.0318 6.77197 17.0069C6.26373 18.0808 6.26373 19.3224 6.77197 20.3939H1.07697C0.784536 20.3939 0.547192 20.1566 0.547192 19.8617V1.06204C0.544707 0.769399 0.784536 0.529777 1.07697 0.529777ZM1.07697 0C0.492102 0 0.0151367 0.476965 0.0151367 1.06432V19.8617C0.0151367 20.449 0.492102 20.926 1.07697 20.926H7.07642C7.31852 21.2833 7.618 21.5972 7.96324 21.8584L6.79827 25.3055L8.34681 24.3323L8.98676 26.0461L10.1348 22.6518C10.353 22.6638 10.5686 22.6566 10.7844 22.6328L12.5749 27L13.1094 25.2502L14.7153 26.1227L12.9081 21.7147C13.1788 21.4846 13.4186 21.2209 13.6174 20.926H15.8658C16.4531 20.926 16.9301 20.4513 16.9301 19.8617V4.57124L11.7982 0H1.07697Z"
-                                                            fill="white" />
-                                                    </g>
-                                                    <path
-                                                        d="M10.2981 17.2393C11.1035 17.2177 11.777 17.8529 11.801 18.6583C11.801 18.6728 11.801 18.6871 11.801 18.6991C11.8131 19.5069 11.1706 20.1733 10.3652 20.1876C9.55746 20.2021 8.89348 19.5597 8.87919 18.752C8.87919 18.7352 8.87919 18.7184 8.87919 18.6991C8.87919 17.9105 9.50713 17.2633 10.2981 17.2393ZM10.2981 16.7C9.21242 16.7265 8.34941 17.6158 8.35418 18.6991C8.33988 19.8018 9.22195 20.7031 10.3221 20.7174C11.4247 20.7294 12.3258 19.8473 12.3403 18.747C12.3403 18.7302 12.3403 18.7159 12.3403 18.6991C12.3426 17.599 11.4558 16.7024 10.3534 16.7C10.3364 16.7 10.3148 16.7 10.2981 16.7Z"
-                                                        fill="white" />
-                                                    <path
-                                                        d="M3.51494 12.7113H13.0952C13.2655 12.7113 13.4022 12.5749 13.4022 12.4046C13.4022 12.2344 13.2655 12.0979 13.0952 12.0979H3.51494C3.3447 12.0979 3.20801 12.2344 3.20801 12.4046C3.20801 12.5749 3.3447 12.7113 3.51494 12.7113Z"
-                                                        fill="white" />
-                                                    <path
-                                                        d="M3.51493 10.5398H13.0952C13.2655 10.5398 13.4022 10.4006 13.4022 10.2306C13.3997 10.0626 13.2632 9.92615 13.0952 9.92615H3.51493C3.34469 9.92615 3.208 10.0651 3.21048 10.2329C3.21048 10.4031 3.34717 10.5398 3.51493 10.5398Z"
-                                                        fill="white" />
-                                                    <path
-                                                        d="M3.51494 8.36817H13.0952C13.2655 8.36817 13.4022 8.229 13.4022 8.06124C13.4022 7.891 13.2655 7.75452 13.0952 7.75452H3.51494C3.3447 7.75452 3.20801 7.891 3.20801 8.06124C3.20801 8.229 3.3447 8.36817 3.51494 8.36817Z"
-                                                        fill="white" />
-                                                </svg>
-
-
-
-                                                <span
-                                                    style="color:white">{!! __('messages.ability_certificate') !!}</span>
-                                            </div>
-                                        </th>
-
                                         <th width="20%" class="th-lg" scope="col">
                                             <div>
                                                 <svg width="17" height="26" viewBox="0 0 17 26" fill="none"
@@ -881,18 +847,10 @@
                                 <tbody class="text-left">
                                     @foreach ($forklift as $value)
                                                                         @php
-                                                                            $gas = 0;
-                                                                            $ability = 0;
-                                                                            if ($value->forklift->gas_certificate_expiry != null && $value->forklift->gas_certificate_expiry < date('Y-m-d', strtotime('now'))) {
-                                                                                $gas = 1;
-                                                                            }
-                                                                            if ($value->forklift->ability_certificate_expiry != null && $value->forklift->ability_certificate_expiry < date('Y-m-d', strtotime('now'))) {
-                                                                                $ability = 1;
-                                                                            }
-                                                                            $score = $value->general_maintenance_count + $value->preventive_maintenance_count + $value->forklift->expired_corrective + $gas + $ability;
+                                                                            $document = 0;
+                                                                            $score = $value['impact_count'] + $value['overspeed_count'] + $value['harsh_braking_count'] + $value['idling_count'];
                                                                         @endphp
-                                                                        <tr class="forklifts" data="{{ json_encode($value) }}" score={{ $score }}
-                                                                            style="cursor:pointer">
+                                                                        <tr class="forklifts" data="{{ json_encode($value) }}" style="cursor:pointer">
                                                                             <td>
                                                                                 @if ($score == 0)
                                                                                     <div
@@ -908,34 +866,29 @@
                                                                                     </div>
                                                                                 @endif
                                                                             </td>
-                                                                            <td>{{ $value->forklift->reg_no }}</td>
+                                                                            <td>{{ $value->forklift->reg_no ?? '-' }}</td>
                                                                             <td>
-                                                                                {{ $value->warehouse_names != null ? $value->warehouse_names : '-' }}
+                                                                                {{ $value->warehouse_names ?? '-' }}
                                                                             </td>
-                                                                            <td>{{ $value->forklift->make }}</td>
-                                                                            <td>{{ $value->forklift->model }}</td>
+                                                                            <td>{{ $value->forklift->make ?? '-' }}</td>
+                                                                            <td>{{ $value->forklift->model ?? '-' }}</td>
 
-                                                                            <td>{{ $value->preventive_maintenance_count }}</td>
+                                                                            <td>{{ $value['preventive_maintenance_count'] }}</td>
 
 
 
-                                                                            <td>{{ $value->general_maintenance_count }}</td>
-                                                                            <td>{{ $value->corrective_maintenance_count }}</td>
+                                                                            <td>{{ $value['general_maintenance_count'] }}</td>
+                                                                            <td>{{ $value['corrective_maintenance_count'] }}</td>
 
-                                                                            
-                                                                            <td>{{ $value->impact_count }}</td>
-                                                                            <td>{{ $value->idling_count }}</td>
-                                                                            <td>{{ $value->overspeed_count }}</td>
-                                                                            <td>{{ $value->harsh_braking_count }}</td>
-                                                                            <td>{{ $value->excessive_acceleration_count }}</td>
-                                                                            <td>{{ $value->harsh_cornering_count }}</td>
-                                                                            
-                                                                            <td>
-                                                                                @php
-                                                                                    echo $ability;
-                                                                                @endphp
-                                                                            </td>
-                                                                            <td>{{ $value->inspection_count }}</td>
+
+                                                                            <td>{{ $value['impact_count'] }}</td>
+                                                                            <td>{{ $value['idling_count'] }}</td>
+                                                                            <td>{{ $value['overspeed_count'] }}</td>
+                                                                            <td>{{ $value['harsh_braking_count'] }}</td>
+                                                                            <td>{{ $value['excessive_acceleration_count'] }}</td>
+                                                                            <td>{{ $value['harsh_cornering_count'] }}</td>
+
+                                                                            <td>{{ $value['inspection_count'] }}</td>
                                                                         </tr>
                                     @endforeach
                                 </tbody>

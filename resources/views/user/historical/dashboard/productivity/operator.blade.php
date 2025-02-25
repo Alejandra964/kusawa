@@ -487,38 +487,42 @@
                                     @php($counter++)
                                     <tr class="forklifts" data="{{ json_encode($value) }}" style="cursor:pointer">
 
-                                        <td>{{ $value->displacement_hours ? number_format($value->displacement_hours, 2) : '-' }}
+                                        <td>{{ $value['displacement_hours'] }}
                                         </td>
 
-                                        <td>{{ $value->working_hours ? number_format($value->working_hours, 2) : '-' }}
+                                        <td>{{ $value['working_hours'] }}
                                         </td>
 
-                                        <td>{{ $value->warehouse_names != null ? $value->warehouse_names : '-' }}
+                                        <td>{{ $value->warehouse_names ?? '-' }}
                                         </td>
 
-                                        <td>{{ $value->operator_names != '' ? $value->operator_names : 'Not Assigned' }}
+                                        <td>{{ $value->operator_names ?? 'Not Assigned' }}
                                         </td>
 
-                                        <td>{{ $value->potential_utilization ?? '-' }}%</td>
+                                        <td>{{ $value['potential_utilization'] }}%</td>
 
-                                        <td>{{ (int) $value->idling_count }}</td>
+                                        <td>{{ (int) $value['idling_count'] }}</td>
 
-                                        <td>{{ (int) $value->productivity }}%</td>
+                                        <td>{{ (int) $value['productivity'] }}%</td>
                                     </tr>
+                                    @if (isset($value->forklift))
                                     @php($total_ignition += (int) $value->utilization)
                                     @php($total_driving += (float) $value->drivingProductivity)
                                     @php($total_idle += (int) $value->idle)
+                                    @endif
                                     @endforeach
-                                    <tr class="font-weight-bold bg-secondary" style="font-size: large">
-                                        <th></th>
-                                        <th></th>
-                                        <th>TOTAL&nbsp;{{ $counter == 0 ? 1 : $counter }}&nbsp;EQUIPOS</th>
-                                        <th class="text-left"> </th>
-                                        <th></th>
-                                        <th>{{ number_format($total_idle / ($counter == 0 ? 1 : $counter), 0) }}</th>
-                                        <th>{{ number_format($total_ignition / ($counter == 0 ? 1 : $counter), 0) }}%
-                                        </th>
-                                    </tr>
+                                    @if (isset($value->forklift))
+                                        <tr class="font-weight-bold bg-secondary" style="font-size: large">
+                                            <th></th>
+                                            <th></th>
+                                            <th>TOTAL&nbsp;{{ $counter == 0 ? 1 : $counter }}&nbsp;EQUIPOS</th>
+                                            <th class="text-left"> </th>
+                                            <th></th>
+                                            <th>{{ number_format($total_idle / ($counter == 0 ? 1 : $counter), 0) }}</th>
+                                            <th>{{ number_format($total_ignition / ($counter == 0 ? 1 : $counter), 0) }}%
+                                            </th>
+                                        </tr>
+                                    @endif
                                 </tbody>
                             </table>
                         </div>

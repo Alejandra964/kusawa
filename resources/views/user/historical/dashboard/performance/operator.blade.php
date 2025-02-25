@@ -668,15 +668,15 @@
                                         <tr class="forklifts" style="cursor:pointer">
                                             <td>{{ $value->warehouse_names ?? '-' }}</td>
                                             <td>{{ $value->name ?? '-' }}</td>
-                                            <td>{{ $value->working_hours }}</td>
-                                            <td>{{ $value->impact_count }}</td>
-                                            <td>{{ $value->idling_count }}</td>
-                                            <td>{{ $value->overspeed_count }}</td>
-                                            <td>{{ $value->harsh_braking_count }}</td>
-                                            <td>{{ $value->excessive_acceleration_count }}</td>
-                                            <td>{{ $value->harsh_cornering_count }}</td>
-                                            <td>{{ $value->geofence_exit_count }}</td>
-                                            <td>{{ $value->ignition_contact_count ?? '-'}}</td>
+                                            <td>{{ $value['working_hours'] }}</td>
+                                            <td>{{ $value['impact_count'] }}</td>
+                                            <td>{{ $value['idling_count'] }}</td>
+                                            <td>{{ $value['overspeed_count'] }}</td>
+                                            <td>{{ $value['harsh_braking_count'] }}</td>
+                                            <td>{{ $value['excessive_acceleration_count'] }}</td>
+                                            <td>{{ $value['harsh_cornering_count'] }}</td>
+                                            <td>{{ $value['geofence_exit_count'] }}</td>
+                                            <td>{{ $value['ignition_contact_count'] ?? '-'}}</td>
                                         </tr>
                                     @endforeach
                                 </tbody>
