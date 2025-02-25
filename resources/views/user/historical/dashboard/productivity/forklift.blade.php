@@ -542,79 +542,89 @@
                                     <tr class="forklifts" data="{{ json_encode($value) }}" style="cursor:pointer">
 
                                         <td>
-                                            @if ($value->forklift->status == 'Transit')
-                                                {{ __('messages.in_transit') }}
-                                                <div
-                                                    style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#98b6b0;">
-                                                </div>
-                                            @elseif ($value->forklift->status == 'Maintenance')
-                                                {{ __('messages.status_maintenance') }}
-                                                <div
-                                                    style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#d70504;">
-                                                </div>
-                                            @elseif ($value->position != null)
-                                                @if ($value->position->status == 'in_active' || $value->position->status == 'stopped')
-                                                    {{ __('messages.shutdown') }}
+                                            @if (isset($value->forklift))
+                                                @if ($value->forklift->status == 'Transit')
+                                                    {{ __('messages.in_transit') }}
                                                     <div
-                                                        style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#6b869b;">
+                                                        style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#98b6b0;">
                                                     </div>
-                                                @elseif($value->position->status == 'idle')
-                                                    {{ __('messages.status_idling') }}
+                                                @elseif ($value->forklift->status == 'Maintenance')
+                                                    {{ __('messages.status_maintenance') }}
                                                     <div
-                                                        style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#dddbdc;">
+                                                        style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#d70504;">
                                                     </div>
-                                                @elseif($value->position->status == 'moving')
-                                                    {{ __('messages.working') }}
+                                                @elseif ($value->position != null)
+                                                    @if ($value->position->status == 'in_active' || $value->position->status == 'stopped')
+                                                        {{ __('messages.shutdown') }}
+                                                        <div
+                                                            style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#6b869b;">
+                                                        </div>
+                                                    @elseif($value->position->status == 'idle')
+                                                        {{ __('messages.status_idling') }}
+                                                        <div
+                                                            style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#dddbdc;">
+                                                        </div>
+                                                    @elseif($value->position->status == 'moving')
+                                                        {{ __('messages.working') }}
+                                                        <div
+                                                            style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#8c6d73;">
+                                                        </div>
+                                                    @endif
+                                                @else
+                                                    {{ __('messages.no_data') }}
                                                     <div
-                                                        style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#8c6d73;">
+                                                        style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#d7d29f;">
                                                     </div>
                                                 @endif
-                                            @else
-                                                {{ __('messages.no_data') }}
-                                                <div
-                                                    style="border-radius: 50%; width: 40px; margin-left: 10px; height: 40px; background:#d7d29f;">
-                                                </div>
+                                            @else 
+
+
+                                                -
                                             @endif
                                         </td>
 
-                                        <td>{{ $value->forklift->reg_no }}</td>
+                                        <td>{{ $value->forklift->reg_no ?? '-' }}</td>
 
-                                        <td>{{ $value->displacement_hours ? number_format($value->displacement_hours, 2) : '-' }}
+                                        <td>{{ $value['displacement_hours'] ?? '-' }}
                                         </td>
 
-                                        <td>{{ $value->working_hours ? number_format($value->working_hours, 2) : '-' }}
+                                        <td>{{ $value['working_hours'] ?? '-' }}
                                         </td>
 
-                                        <td>{{ $value->warehouse_names != null ? $value->warehouse_names : '-' }}
+                                        <td>{{ $value['warehouse_names'] ?? '-' }}
                                         </td>
 
-                                        <td>{{ $value->operator_names != '' ? $value->operator_names : 'Not Assigned' }}
+                                        <td>{{ $value['operator_names'] ?? 'Not Assigned' }}
                                         </td>
 
-                                        <td>{{ $value->potential_utilization ?? '-' }}%</td>
+                                        <td>{{ $value['potential_utilization'] ?? '-' }}%</td>
 
-                                        <td>{{ (int) $value->idling_count }}</td>
+                                        <td>{{ (int) $value['idling_count'] }}</td>
 
-                                        <td>{{ (int) $value->productivity }}%</td>
+                                        <td>{{ (int) $value['productivity'] }}%</td>
                                     </tr>
+                                    @if (isset($value->forklift))
                                     @php($total_utilization += $value->forklift->status == 'Maintenance' ? 0 : 100)
                                     @php($total_ignition += (int) $value->utilization)
                                     @php($total_driving += (float) $value->drivingProductivity)
                                     @php($total_idle += (int) $value->idle)
+                                    @endif
                                     @endforeach
-                                    <tr class="font-weight-bold bg-secondary" style="font-size: large">
-                                        <th></th>
-                                        <th></th>
-                                        <th></th>
-                                        <th></th>
-                                        <th>TOTAL&nbsp;{{ $counter == 0 ? 1 : $counter }}&nbsp;EQUIPOS</th>
-                                        <th class="text-left"> </th>
-                                        <th>{{ number_format($total_utilization / ($counter == 0 ? 1 : $counter), 0) }}%
-                                        </th>
-                                        <th>{{ number_format($total_idle / ($counter == 0 ? 1 : $counter), 0) }}</th>
-                                        <th>{{ number_format($total_ignition / ($counter == 0 ? 1 : $counter), 0) }}%
-                                        </th>
-                                    </tr>
+                                    @if (isset($value->forklift))
+                                        <tr class="font-weight-bold bg-secondary" style="font-size: large">
+                                            <th></th>
+                                            <th></th>
+                                            <th></th>
+                                            <th></th>
+                                            <th>TOTAL&nbsp;{{ $counter == 0 ? 1 : $counter }}&nbsp;EQUIPOS</th>
+                                            <th class="text-left"> </th>
+                                            <th>{{ number_format($total_utilization / ($counter == 0 ? 1 : $counter), 0) }}%
+                                            </th>
+                                            <th>{{ number_format($total_idle / ($counter == 0 ? 1 : $counter), 0) }}</th>
+                                            <th>{{ number_format($total_ignition / ($counter == 0 ? 1 : $counter), 0) }}%
+                                            </th>
+                                        </tr>
+                                    @endif
                                 </tbody>
                             </table>
                         </div>

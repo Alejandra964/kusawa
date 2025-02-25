@@ -14,6 +14,7 @@ use App\Models\WarehouseUsage;
 use Carbon\Carbon;
 use DB;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Yajra\DataTables\DataTables;
 
 class DashboardController extends Controller
@@ -22,6 +23,8 @@ class DashboardController extends Controller
     {
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
+
+        $forklift_ids = Forklift::pluck('id');
 
         $query = ForkliftUsage::whereBetween('forklift_usages.usage_date', [$from, $to])
             ->with('forklift.daily_checklist')
@@ -36,9 +39,53 @@ class DashboardController extends Controller
                                 GROUP BY forklift_usages.forklift_id) as warehouse_names'), 'forklift_usages.forklift_id', '=', 'warehouse_names.forklift_id')
             ->with('forklift', 'forklift.device', 'forklift.company', 'forklift.warehouse');
 
+        if (!$query->exists()) {
+            $defaultData = [];
+            foreach ($forklift_ids as $forklift_id) {
+                $defaultData[] = [
+                    'forklift_id' => $forklift_id,
+                    'operator_names' => '',
+                    'warehouse_names' => '',
+                    'working_hours' => 0,
+                    'displacement_hours' => 0,
+                    'potential_utilization' => 0,
+                    'inspection_count' => 0,
+                    'impact_count' => 0,
+                    'idling_count' => 0,
+                    'overspeed_count' => 0,
+                    'harsh_braking_count' => 0,
+                    'harsh_cornering_count' => 0,
+                    'excessive_acceleration_count' => 0,
+                    'geofence_exit_count' => 0,
+                    'ignition_contact_count' => 0,
+                    'productivity' => 0,
+                    'corrective_maintenance_count' => 0,
+                    'preventive_maintenance_count' => 0,
+                    'general_maintenance_count' => 0,
+                ];
+            }
+
+            $collection = collect($defaultData);
+
+            $page = $request->input('page', 1);
+
+            $perPage = $request->input('perPage', 10);
+
+            $paginatedData = $collection->forPage($page, $perPage);
+
+            $forklift = new LengthAwarePaginator(
+                $paginatedData,
+                $collection->count(),
+                $perPage,
+                $page,
+                ['path' => $request->url(), 'query' => $request->query()]
+            );
+            // dd($forklift);
+            return view('admin.historical.dashboard.performance.forklift', compact('forklift', 'from', 'to'));
+        }
+
         if ($request->by_warehouse) {
             $forklift = $query->selectRaw('
-                warehouse_names.warehouse_names,
                 SUM(forklift_usages.working_hours) as working_hours,
                 SUM(forklift_usages.displacement_hours) as displacement_hours,
                 SUM(forklift_usages.potential_utilization) as potential_utilization,
@@ -61,10 +108,9 @@ class DashboardController extends Controller
 
             return view('admin.historical.dashboard.warehouse.performance.forklift', compact('forklift', 'from', 'to'));
         } else {
-            $forklift = $query->select('forklift_usages.*', 'operator_names.operator_names', 'warehouse_names.warehouse_names')
-                ->paginate($request->input('perPage', 10));
+            $forklift = $query->paginate($request->input('perPage', 10));
         }
-        // dd($forklift);
+
         return view('admin.historical.dashboard.performance.forklift', compact('forklift', 'from', 'to'));
     }
 
@@ -73,12 +119,56 @@ class DashboardController extends Controller
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
 
+        $forklift_ids = Forklift::pluck('id');
+
         $query = OperatorUsage::whereBetween('operator_usages.usage_date', [$from, $to])
             ->leftJoin('users', 'operator_usages.operator_id', '=', 'users.id')
             ->leftJoin(DB::raw('(SELECT operator_usages.operator_id, GROUP_CONCAT(warehouses.name) as warehouse_names 
                                 FROM operator_usages 
                                 LEFT JOIN warehouses ON JSON_CONTAINS(operator_usages.warehouse_ids, CAST(warehouses.id AS JSON)) 
                                 GROUP BY operator_usages.operator_id) as warehouse_names'), 'operator_usages.operator_id', '=', 'warehouse_names.operator_id');
+
+        if (!$query->exists()) {
+            $defaultData = [];
+            foreach ($forklift_ids as $forklift_id) {
+                $defaultData[] = [
+                    'operator_names' => '',
+                    'warehouse_names' => '',
+                    'working_hours' => 0,
+                    'displacement_hours' => 0,
+                    'potential_utilization' => 0,
+                    'inspection_count' => 0,
+                    'impact_count' => 0,
+                    'idling_count' => 0,
+                    'overspeed_count' => 0,
+                    'harsh_braking_count' => 0,
+                    'harsh_cornering_count' => 0,
+                    'excessive_acceleration_count' => 0,
+                    'geofence_exit_count' => 0,
+                    'ignition_contact_count' => 0,
+                    'productivity' => 0,
+                    'forklift_ids' => json_encode([$forklift_id]),
+                ];
+            }
+
+            $collection = collect($defaultData);
+
+            $page = $request->input('page', 1);
+
+            $perPage = $request->input('perPage', 10);
+
+            $paginatedData = $collection->forPage($page, $perPage);
+
+            $operator = new LengthAwarePaginator(
+                $paginatedData,
+                $collection->count(),
+                $perPage,
+                $page,
+                ['path' => $request->url(), 'query' => $request->query()]
+            );
+            // dd($operator);
+            return view('admin.historical.dashboard.performance.operator', compact('operator', 'from', 'to'));
+        }
 
         if ($request->by_warehouse) {
             $operator = $query->selectRaw('
@@ -113,8 +203,52 @@ class DashboardController extends Controller
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
 
+        $forklift_ids = Forklift::pluck('id');
         $query = WarehouseUsage::whereBetween('usage_date', [$from, $to])
             ->leftJoin('warehouses', 'warehouse_usages.warehouse_id', '=', 'warehouses.id');
+
+
+        if (!$query->exists()) {
+            $defaultData = [];
+            foreach ($forklift_ids as $forklift_id) {
+                $defaultData[] = [
+                    'operator_names' => '',
+                    'warehouse_names' => '',
+                    'working_hours' => 0,
+                    'displacement_hours' => 0,
+                    'potential_utilization' => 0,
+                    'inspection_count' => 0,
+                    'impact_count' => 0,
+                    'idling_count' => 0,
+                    'overspeed_count' => 0,
+                    'harsh_braking_count' => 0,
+                    'harsh_cornering_count' => 0,
+                    'excessive_acceleration_count' => 0,
+                    'geofence_exit_count' => 0,
+                    'ignition_contact_count' => 0,
+                    'productivity' => 0,
+                    'forklift_ids' => json_encode([$forklift_id]),
+                ];
+            }
+
+            $collection = collect($defaultData);
+
+            $page = $request->input('page', 1);
+
+            $perPage = $request->input('perPage', 10);
+
+            $paginatedData = $collection->forPage($page, $perPage);
+
+            $warehouse = new LengthAwarePaginator(
+                $paginatedData,
+                $collection->count(),
+                $perPage,
+                $page,
+                ['path' => $request->url(), 'query' => $request->query()]
+            );
+            // dd($warehouse);
+            return view('admin.historical.dashboard.performance.warehouse', compact('warehouse', 'from', 'to'));
+        }
 
         if ($request->by_warehouse) {
             $warehouse = $query->selectRaw('
@@ -135,7 +269,7 @@ class DashboardController extends Controller
         ')
                 ->groupBy('warehouses.name')
                 ->paginate($request->input('perPage', 10));
-            // dd($warehouse);
+
             return view('admin.historical.dashboard.warehouse.performance.warehouse', compact('warehouse', 'from', 'to'));
         } else {
             $warehouse = $query->with('warehouse')
@@ -149,6 +283,8 @@ class DashboardController extends Controller
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
 
+        $forklift_ids = Forklift::pluck('id');
+
         $query = ForkliftUsage::whereBetween('forklift_usages.usage_date', [$from, $to])
             ->leftJoin('forklifts', 'forklift_usages.forklift_id', '=', 'forklifts.id')
             ->leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names 
@@ -160,6 +296,51 @@ class DashboardController extends Controller
                                 LEFT JOIN warehouses ON JSON_CONTAINS(forklift_usages.warehouse_ids, CAST(warehouses.id AS JSON)) 
                                 GROUP BY forklift_usages.forklift_id) as warehouse_names'), 'forklift_usages.forklift_id', '=', 'warehouse_names.forklift_id')
             ->with('forklift', 'forklift.device', 'forklift.company', 'forklift.warehouse');
+
+        if (!$query->exists()) {
+            $defaultData = [];
+            foreach ($forklift_ids as $forklift_id) {
+                $defaultData[] = [
+                    'forklift_id' => $forklift_id,
+                    'operator_names' => '',
+                    'warehouse_names' => '',
+                    'working_hours' => 0,
+                    'displacement_hours' => 0,
+                    'potential_utilization' => 0,
+                    'inspection_count' => 0,
+                    'impact_count' => 0,
+                    'idling_count' => 0,
+                    'overspeed_count' => 0,
+                    'harsh_braking_count' => 0,
+                    'harsh_cornering_count' => 0,
+                    'excessive_acceleration_count' => 0,
+                    'geofence_exit_count' => 0,
+                    'ignition_contact_count' => 0,
+                    'productivity' => 0,
+                    'corrective_maintenance_count' => 0,
+                    'preventive_maintenance_count' => 0,
+                    'general_maintenance_count' => 0,
+                ];
+            }
+
+            $collection = collect($defaultData);
+
+            $page = $request->input('page', 1);
+
+            $perPage = $request->input('perPage', 10);
+
+            $paginatedData = $collection->forPage($page, $perPage);
+
+            $forklift = new LengthAwarePaginator(
+                $paginatedData,
+                $collection->count(),
+                $perPage,
+                $page,
+                ['path' => $request->url(), 'query' => $request->query()]
+            );
+            // dd($forklift);
+            return view('admin.historical.dashboard.productivity.forklift', compact('forklift', 'from', 'to'));
+        }
 
         if ($request->by_warehouse) {
             $forklift = $query->selectRaw('
@@ -188,7 +369,6 @@ class DashboardController extends Controller
             $forklift = $query->select('forklift_usages.*', 'operator_names.operator_names', 'warehouse_names.warehouse_names')
                 ->paginate($request->input('perPage', 10));
         }
-
         return view('admin.historical.dashboard.productivity.forklift', compact('forklift', 'from', 'to'));
     }
 
@@ -197,12 +377,56 @@ class DashboardController extends Controller
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
 
+        $forklift_ids = Forklift::pluck('id');
+
         $query = OperatorUsage::whereBetween('operator_usages.usage_date', [$from, $to])
             ->leftJoin('users', 'operator_usages.operator_id', '=', 'users.id')
             ->leftJoin(DB::raw('(SELECT operator_usages.operator_id, GROUP_CONCAT(warehouses.name) as warehouse_names 
                                 FROM operator_usages 
                                 LEFT JOIN warehouses ON JSON_CONTAINS(operator_usages.warehouse_ids, CAST(warehouses.id AS JSON)) 
                                 GROUP BY operator_usages.operator_id) as warehouse_names'), 'operator_usages.operator_id', '=', 'warehouse_names.operator_id');
+
+        if (!$query->exists()) {
+            $defaultData = [];
+            foreach ($forklift_ids as $forklift_id) {
+                $defaultData[] = [
+                    'operator_names' => '',
+                    'warehouse_names' => '',
+                    'working_hours' => 0,
+                    'displacement_hours' => 0,
+                    'potential_utilization' => 0,
+                    'inspection_count' => 0,
+                    'impact_count' => 0,
+                    'idling_count' => 0,
+                    'overspeed_count' => 0,
+                    'harsh_braking_count' => 0,
+                    'harsh_cornering_count' => 0,
+                    'excessive_acceleration_count' => 0,
+                    'geofence_exit_count' => 0,
+                    'ignition_contact_count' => 0,
+                    'productivity' => 0,
+                    'forklift_ids' => json_encode([$forklift_id]),
+                ];
+            }
+
+            $collection = collect($defaultData);
+
+            $page = $request->input('page', 1);
+
+            $perPage = $request->input('perPage', 10);
+
+            $paginatedData = $collection->forPage($page, $perPage);
+
+            $operator = new LengthAwarePaginator(
+                $paginatedData,
+                $collection->count(),
+                $perPage,
+                $page,
+                ['path' => $request->url(), 'query' => $request->query()]
+            );
+            // dd($operator);
+            return view('admin.historical.dashboard.productivity.operator', compact('operator', 'from', 'to'));
+        }
 
         if ($request->by_warehouse) {
             $operator = $query->selectRaw('
@@ -237,8 +461,52 @@ class DashboardController extends Controller
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
 
+        $forklift_ids = Forklift::pluck('id');
+
         $query = WarehouseUsage::whereBetween('usage_date', [$from, $to])
             ->leftJoin('warehouses', 'warehouse_usages.warehouse_id', '=', 'warehouses.id');
+
+        if (!$query->exists()) {
+            $defaultData = [];
+            foreach ($forklift_ids as $forklift_id) {
+                $defaultData[] = [
+                    'operator_names' => '',
+                    'warehouse_names' => '',
+                    'working_hours' => 0,
+                    'displacement_hours' => 0,
+                    'potential_utilization' => 0,
+                    'inspection_count' => 0,
+                    'impact_count' => 0,
+                    'idling_count' => 0,
+                    'overspeed_count' => 0,
+                    'harsh_braking_count' => 0,
+                    'harsh_cornering_count' => 0,
+                    'excessive_acceleration_count' => 0,
+                    'geofence_exit_count' => 0,
+                    'ignition_contact_count' => 0,
+                    'productivity' => 0,
+                    'forklift_ids' => json_encode([$forklift_id]),
+                ];
+            }
+
+            $collection = collect($defaultData);
+
+            $page = $request->input('page', 1);
+
+            $perPage = $request->input('perPage', 10);
+
+            $paginatedData = $collection->forPage($page, $perPage);
+
+            $warehouse = new LengthAwarePaginator(
+                $paginatedData,
+                $collection->count(),
+                $perPage,
+                $page,
+                ['path' => $request->url(), 'query' => $request->query()]
+            );
+            // dd($warehouse);
+            return view('admin.historical.dashboard.productivity.warehouse', compact('warehouse', 'from', 'to'));
+        }
 
         if ($request->by_warehouse) {
             $warehouse = $query->selectRaw('
@@ -273,6 +541,8 @@ class DashboardController extends Controller
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
 
+        $forklift_ids = Forklift::pluck('id');
+
         $query = ForkliftUsage::whereBetween('forklift_usages.usage_date', [$from, $to])
             ->leftJoin('forklifts', 'forklift_usages.forklift_id', '=', 'forklifts.id')
             ->leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names 
@@ -284,6 +554,51 @@ class DashboardController extends Controller
                                 LEFT JOIN warehouses ON JSON_CONTAINS(forklift_usages.warehouse_ids, CAST(warehouses.id AS JSON)) 
                                 GROUP BY forklift_usages.forklift_id) as warehouse_names'), 'forklift_usages.forklift_id', '=', 'warehouse_names.forklift_id')
             ->with('forklift', 'forklift.device', 'forklift.company', 'forklift.warehouse');
+
+        if (!$query->exists()) {
+            $defaultData = [];
+            foreach ($forklift_ids as $forklift_id) {
+                $defaultData[] = [
+                    'forklift_id' => $forklift_id,
+                    'operator_names' => '',
+                    'warehouse_names' => '',
+                    'working_hours' => 0,
+                    'displacement_hours' => 0,
+                    'potential_utilization' => 0,
+                    'inspection_count' => 0,
+                    'impact_count' => 0,
+                    'idling_count' => 0,
+                    'overspeed_count' => 0,
+                    'harsh_braking_count' => 0,
+                    'harsh_cornering_count' => 0,
+                    'excessive_acceleration_count' => 0,
+                    'geofence_exit_count' => 0,
+                    'ignition_contact_count' => 0,
+                    'productivity' => 0,
+                    'corrective_maintenance_count' => 0,
+                    'preventive_maintenance_count' => 0,
+                    'general_maintenance_count' => 0,
+                ];
+            }
+
+            $collection = collect($defaultData);
+
+            $page = $request->input('page', 1);
+
+            $perPage = $request->input('perPage', 10);
+
+            $paginatedData = $collection->forPage($page, $perPage);
+
+            $forklift = new LengthAwarePaginator(
+                $paginatedData,
+                $collection->count(),
+                $perPage,
+                $page,
+                ['path' => $request->url(), 'query' => $request->query()]
+            );
+            // dd($forklift);
+            return view('admin.historical.dashboard.maintenance.forklift', compact('forklift', 'from', 'to'));
+        }
 
         if ($request->by_warehouse) {
             $forklift = $query->selectRaw('
@@ -321,7 +636,52 @@ class DashboardController extends Controller
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
 
+        $forklift_ids = Forklift::pluck('id');
+
         $warehouse = WarehouseUsage::whereBetween('usage_date', [$from, $to])->with('warehouse')->paginate($request->input('perPage', 10));
+
+        if ($warehouse->isEmpty()) {
+            $defaultData = [];
+            foreach ($forklift_ids as $forklift_id) {
+                $defaultData[] = [
+                    'operator_names' => '',
+                    'warehouse_names' => '',
+                    'working_hours' => 0,
+                    'displacement_hours' => 0,
+                    'potential_utilization' => 0,
+                    'inspection_count' => 0,
+                    'impact_count' => 0,
+                    'idling_count' => 0,
+                    'overspeed_count' => 0,
+                    'harsh_braking_count' => 0,
+                    'harsh_cornering_count' => 0,
+                    'excessive_acceleration_count' => 0,
+                    'geofence_exit_count' => 0,
+                    'ignition_contact_count' => 0,
+                    'productivity' => 0,
+                    'forklift_ids' => json_encode([$forklift_id]),
+                ];
+            }
+
+            $collection = collect($defaultData);
+
+            $page = $request->input('page', 1);
+
+            $perPage = $request->input('perPage', 10);
+
+            $paginatedData = $collection->forPage($page, $perPage);
+
+            $warehouse = new LengthAwarePaginator(
+                $paginatedData,
+                $collection->count(),
+                $perPage,
+                $page,
+                ['path' => $request->url(), 'query' => $request->query()]
+            );
+            // dd($warehouse);
+            return view('admin.historical.dashboard.maintenance.warehouse', compact('warehouse', 'from', 'to'));
+        }
+
         // dd($warehouse);
         return view('admin.historical.dashboard.maintenance.warehouse', compact('warehouse', 'from', 'to'));
     }
@@ -330,6 +690,8 @@ class DashboardController extends Controller
     {
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
+
+        $forklift_ids = Forklift::pluck('id');
 
         $query = ForkliftUsage::whereBetween('forklift_usages.usage_date', [$from, $to])
             ->with('forklift.daily_checklist')
@@ -343,6 +705,51 @@ class DashboardController extends Controller
                                 LEFT JOIN warehouses ON JSON_CONTAINS(forklift_usages.warehouse_ids, CAST(warehouses.id AS JSON)) 
                                 GROUP BY forklift_usages.forklift_id) as warehouse_names'), 'forklift_usages.forklift_id', '=', 'warehouse_names.forklift_id')
             ->with('forklift', 'forklift.device', 'forklift.company', 'forklift.warehouse');
+
+        if (!$query->exists()) {
+            $defaultData = [];
+            foreach ($forklift_ids as $forklift_id) {
+                $defaultData[] = [
+                    'forklift_id' => $forklift_id,
+                    'operator_names' => '',
+                    'warehouse_names' => '',
+                    'working_hours' => 0,
+                    'displacement_hours' => 0,
+                    'potential_utilization' => 0,
+                    'inspection_count' => 0,
+                    'impact_count' => 0,
+                    'idling_count' => 0,
+                    'overspeed_count' => 0,
+                    'harsh_braking_count' => 0,
+                    'harsh_cornering_count' => 0,
+                    'excessive_acceleration_count' => 0,
+                    'geofence_exit_count' => 0,
+                    'ignition_contact_count' => 0,
+                    'productivity' => 0,
+                    'corrective_maintenance_count' => 0,
+                    'preventive_maintenance_count' => 0,
+                    'general_maintenance_count' => 0,
+                ];
+            }
+
+            $collection = collect($defaultData);
+
+            $page = $request->input('page', 1);
+
+            $perPage = $request->input('perPage', 10);
+
+            $paginatedData = $collection->forPage($page, $perPage);
+
+            $forklift = new LengthAwarePaginator(
+                $paginatedData,
+                $collection->count(),
+                $perPage,
+                $page,
+                ['path' => $request->url(), 'query' => $request->query()]
+            );
+            // dd($forklift);
+            return view('admin.historical.dashboard.scoring.forklift', compact('forklift', 'from', 'to'));
+        }
 
         if ($request->by_warehouse) {
             $forklift = $query->selectRaw('
@@ -380,12 +787,56 @@ class DashboardController extends Controller
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
 
+        $forklift_ids = Forklift::pluck('id');
+
         $query = OperatorUsage::whereBetween('operator_usages.usage_date', [$from, $to])
             ->leftJoin('users', 'operator_usages.operator_id', '=', 'users.id')
             ->leftJoin(DB::raw('(SELECT operator_usages.operator_id, GROUP_CONCAT(warehouses.name) as warehouse_names 
                                 FROM operator_usages 
                                 LEFT JOIN warehouses ON JSON_CONTAINS(operator_usages.warehouse_ids, CAST(warehouses.id AS JSON)) 
                                 GROUP BY operator_usages.operator_id) as warehouse_names'), 'operator_usages.operator_id', '=', 'warehouse_names.operator_id');
+
+        if (!$query->exists()) {
+            $defaultData = [];
+            foreach ($forklift_ids as $forklift_id) {
+                $defaultData[] = [
+                    'operator_names' => '',
+                    'warehouse_names' => '',
+                    'working_hours' => 0,
+                    'displacement_hours' => 0,
+                    'potential_utilization' => 0,
+                    'inspection_count' => 0,
+                    'impact_count' => 0,
+                    'idling_count' => 0,
+                    'overspeed_count' => 0,
+                    'harsh_braking_count' => 0,
+                    'harsh_cornering_count' => 0,
+                    'excessive_acceleration_count' => 0,
+                    'geofence_exit_count' => 0,
+                    'ignition_contact_count' => 0,
+                    'productivity' => 0,
+                    'forklift_ids' => json_encode([$forklift_id]),
+                ];
+            }
+
+            $collection = collect($defaultData);
+
+            $page = $request->input('page', 1);
+
+            $perPage = $request->input('perPage', 10);
+
+            $paginatedData = $collection->forPage($page, $perPage);
+
+            $operator = new LengthAwarePaginator(
+                $paginatedData,
+                $collection->count(),
+                $perPage,
+                $page,
+                ['path' => $request->url(), 'query' => $request->query()]
+            );
+            // dd($operator);
+            return view('admin.historical.dashboard.scoring.operator', compact('operator', 'from', 'to'));
+        }
 
         if ($request->by_warehouse) {
             $operator = $query->selectRaw('
@@ -420,8 +871,53 @@ class DashboardController extends Controller
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
 
+        $forklift_ids = Forklift::pluck('id');
+
         $warehouse = WarehouseUsage::whereBetween('usage_date', [$from, $to])->with('warehouse')->paginate($request->input('perPage', 10));
         // dd($warehouse);
+
+        if ($warehouse->isEmpty()) {
+            $defaultData = [];
+            foreach ($forklift_ids as $forklift_id) {
+                $defaultData[] = [
+                    'operator_names' => '',
+                    'warehouse_names' => '',
+                    'working_hours' => 0,
+                    'displacement_hours' => 0,
+                    'potential_utilization' => 0,
+                    'inspection_count' => 0,
+                    'impact_count' => 0,
+                    'idling_count' => 0,
+                    'overspeed_count' => 0,
+                    'harsh_braking_count' => 0,
+                    'harsh_cornering_count' => 0,
+                    'excessive_acceleration_count' => 0,
+                    'geofence_exit_count' => 0,
+                    'ignition_contact_count' => 0,
+                    'productivity' => 0,
+                    'forklift_ids' => json_encode([$forklift_id]),
+                ];
+            }
+
+            $collection = collect($defaultData);
+
+            $page = $request->input('page', 1);
+
+            $perPage = $request->input('perPage', 10);
+
+            $paginatedData = $collection->forPage($page, $perPage);
+
+            $warehouse = new LengthAwarePaginator(
+                $paginatedData,
+                $collection->count(),
+                $perPage,
+                $page,
+                ['path' => $request->url(), 'query' => $request->query()]
+            );
+            // dd($warehouse);
+            return view('admin.historical.dashboard.scoring.warehouse', compact('warehouse', 'from', 'to'));
+        }
+
         return view('admin.historical.dashboard.scoring.warehouse', compact('warehouse', 'from', 'to'));
     }
 

@@ -822,7 +822,7 @@
                                             </div>
                                         </th>
 
-                                        <th class="th-lg" scope="col">
+                                        <!-- <th class="th-lg" scope="col">
                                             <div>
                                                 <svg width="17" height="27" viewBox="0 0 17 27" fill="none"
                                                     xmlns="http://www.w3.org/2000/svg">
@@ -886,91 +886,39 @@
                                                 <span
                                                     style="color:white">{!! __('messages.ability_certificate') !!}</span>
                                             </div>
-                                        </th>
+                                        </th> -->
 
                                     </tr>
                                 </thead>
                                 <tbody class="text-left">
                                     @foreach ($forklift as $value)
-                                                                        @php
-                                                                            $preventive = 0;
-                                                                            $preventive_count = '0';
-                                                                            if ($value->forklift->pending_maintenance != null && $value->position != null) {
-                                                                                $preventive_count = $value->current_engine_hours - $value->forklift->pending_maintenance->engine_hours;
-                                                                                $preventive_count = $value->forklift->pending_maintenance->hours - $preventive_count;
-                                                                                if ($preventive_count < 0) {
-                                                                                    $preventive = 1;
-                                                                                } else {
-                                                                                    $preventive = 0;
-                                                                                }
-                                                                            }
-                                                                        @endphp
-                                                                        @php
-                                                                            $general = 0;
-                                                                            $general_count = '0';
-                                                                            if ($value->forklift->general_hours != null && $value->position != null) {
-                                                                                $general_count = $value->current_engine_hours - $value->forklift->general_hours->engine_hours;
-                                                                                $general_count = $value->forklift->general_hours->hours - $general_count;
-                                                                                if ($general_count < 0) {
-                                                                                    $general = 1;
-                                                                                } else {
-                                                                                    $general = 0;
-                                                                                }
-                                                                            }
-                                                                        @endphp
-                                                                        @php
-                                                                            $gas = 0;
-                                                                            $ability = 0;
-                                                                            if ($value->forklift->gas_certificate_expiry != null && $value->forklift->gas_certificate_expiry < date('Y-m-d', strtotime('now'))) {
-                                                                                $gas = 1;
-                                                                            }
-                                                                            if ($value->forklift->ability_certificate_expiry != null && $value->forklift->ability_certificate_expiry < date('Y-m-d', strtotime('now'))) {
-                                                                                $ability = 1;
-                                                                            }
-                                                                            $score = $general + $preventive + $value->forklift->expired_corrective + $gas + $ability;
-                                                                        @endphp
-                                                                        <tr class="forklifts" data="{{ json_encode($value) }}" score={{ $score }}
-                                                                            style="cursor:pointer">
-                                                                            {{-- @php
-                                                                            $latest_preventive = 0;
-                                                                            if ($value->forklift->latest_preventive != null &&
-                                                                            isset($value->forklift->latest_preventive[0]) &&
-                                                                            $value->forklift->latest_preventive[0]->completed_at != null &&
-                                                                            isset($value->forklift->latest_preventive[0]) &&
-                                                                            $value->forklift->latest_preventive[0]->maintenance_at < date('Y-m-d',
-                                                                                strtotime('now'))) { $latest_preventive=1; } @endphp @php
-                                                                                $latest_corrective=0; if ($value->forklift->latest_corrective != null &&
-                                                                                isset($value->forklift->latest_corrective[0]) &&
-                                                                                $value->forklift->latest_corrective[0]->completed_at != null &&
-                                                                                isset($value->forklift->latest_corrective[0]) &&
-                                                                                $value->forklift->latest_corrective[0]->maintenance_at < date('Y-m-d',
-                                                                                    strtotime('now'))) { $latest_corrective=1; } @endphp --}} <td>
-                                                                                    {{ $value->warehouse_names ?? '-' }}</td>
-                                                                                    <td>{{ $value->forklift->reg_no }}</td>
-                                                                                    <td>{{ $value->working_hours }}</td>
-                                                                                    <td>{{ $value->inspection_count }}</td>
-                                                                                    <td>{{ $value->impact_count }}</td>
-                                                                                    <td>{{ $value->idling_count }}</td>
-                                                                                    <td>{{ $value->overspeed_count }}</td>
-                                                                                    <td>{{ $value->harsh_braking_count }}</td>
-                                                                                    <td>{{ $value->excessive_acceleration_count }}</td>
-                                                                                    <td>{{ $value->harsh_cornering_count }}</td>
-                                                                                    <td>{{ $value->geofence_exit_count }}</td>
-                                                                                    <td>{{ $value->corrective_maintenance_count }}</td>
-                                                                                    <td>{{ $value->preventive_maintenance_count }}</td>
-                                                                                    <td>{{ $value->general_maintenance_count }}</td>
-                                                                                    <td>{{ $value->forklift->make }}</td>
-                                                                                    <td>{{ $value->forklift->model }}</td>
-                                                                                    <td>
-                                                                                        @php
-                                                                                            echo $gas;
-                                                                                        @endphp
-                                                                                    </td>
-                                                                                    <td>
-                                                                                        @php
-                                                                                            echo $ability;
-                                                                                        @endphp
-                                                                                    </td>
+                                                                        <tr class="forklifts" data="{{ json_encode($value) }}" style="cursor:pointer">
+                                                                            <td>{{ $value['warehouse_names'] ?? '-' }}</td>
+                                                                            <td>{{ $value->forklift->reg_no ?? '-' }}</td>
+                                                                            <td>{{ $value['working_hours'] }}</td>
+                                                                            <td>{{ $value['inspection_count'] }}</td>
+                                                                            <td>{{ $value['impact_count'] }}</td>
+                                                                            <td>{{ $value['idling_count'] }}</td>
+                                                                            <td>{{ $value['overspeed_count'] }}</td>
+                                                                            <td>{{ $value['harsh_braking_count'] }}</td>
+                                                                            <td>{{ $value['excessive_acceleration_count'] }}</td>
+                                                                            <td>{{ $value['harsh_cornering_count'] }}</td>
+                                                                            <td>{{ $value['geofence_exit_count'] }}</td>
+                                                                            <td>{{ $value['corrective_maintenance_count'] }}</td>
+                                                                            <td>{{ $value['preventive_maintenance_count'] }}</td>
+                                                                            <td>{{ $value['general_maintenance_count'] }}</td>
+                                                                            <td>{{ $value->forklift->make ?? '-' }}</td>
+                                                                            <td>{{ $value->forklift->model ?? '-' }}</td>
+                                                                            <!-- <td>
+                                                                                //@php
+                                                                                //    echo $gas;
+                                                                                //@endphp
+                                                                            </td>
+                                                                            <td>
+                                                                                //@php
+                                                                                //    echo $ability;
+                                                                                //@endphp
+                                                                            </td> -->
                                                                         </tr>
                                     @endforeach
                                 </tbody>

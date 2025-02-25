@@ -33,7 +33,6 @@ class DailyOperatorUsage extends Command
             $fromDate = Carbon::yesterday()->setHour(4)->setMinute(0)->setSecond(0);
             $toDate = Carbon::now()->setHour(4)->setMinute(0)->setSecond(0);
 
-
             $operators = DB::table('users')
                 ->whereNotNull('ibutton_key')
                 ->pluck('ibutton_key', 'id');
@@ -68,7 +67,6 @@ class DailyOperatorUsage extends Command
                 ->pluck('inspection_count', 'forklift_id');
 
             $operatorUsages = [];
-
             foreach ($eventCounts as $operatorId => $data) {
                 $forkliftIds = $forkliftData->get($operatorId, collect())->pluck('forklift_id')->unique()->values();
                 $warehouseIds = $forkliftData->get($operatorId, collect())->pluck('warehouse_id')->unique()->values();

@@ -568,80 +568,30 @@
                                     @foreach ($warehouse as $value)
                                                                         @php
                                                                             $document = 0;
-                                                                            if (
-                                                                                in_array(null, [
-                                                                                    $value->id_card,
-                                                                                    $value->license_image,
-                                                                                    $value->training_image,
-                                                                                ])
-                                                                            ) {
-                                                                                $document = 1;
-                                                                            } else {
-                                                                                $expiryDates = [
-                                                                                    $value->training_expiry,
-                                                                                    $value->id_expiry,
-                                                                                    $value->license_expiry,
-                                                                                ];
-                                                                                $currentDate = strtotime('now');
-                                                                                foreach ($expiryDates as $expiryDate) {
-                                                                                    if ($expiryDate !== null && strtotime($expiryDate) < $currentDate) {
-                                                                                        $document = 1;
-                                                                                        break;
-                                                                                    }
-                                                                                }
-                                                                            }
-                                                                            $daily_inspection =
-                                                                                $value->daily_inspection == null ? 1 : $value->daily_inspection;
-                                                                            $score =
-                                                                                $value->impacts +
-                                                                                $value->speed +
-                                                                                $value->braking +
-                                                                                $value->idle +
-                                                                                $daily_inspection +
-                                                                                $document;
+                                                                            $score = $value['impact_count'] + $value['overspeed_count'] + $value['harsh_braking_count'] + $value['idling_count'];
+
                                                                         @endphp
-                                                                        <tr class="operators" data="{{ json_encode($value) }}" style="cursor:pointer"
-                                                                            score="{{ $score }}">
-                                                                            <!-- <td>
-                                                                                                                                                                                                                                                                                                                                            @if ($value->company != null)
-                                                                                                                                                                                                                                                                                                                                                {{ $value->company->name }}
-                                                                                                                                                                                                                                                                                                                                            @else
-                                                                                                                                                                                                                                                                                                                                                -
-                                                                                                                                                                                                                                                                                                                                            @endif
-                                                                                                                                                                                                                                                                                                                                        </td> -->
-                                                                            {{-- <td>
-
-                                                                                @if ($score < 2) <div
-                                                                                    style="border-radius:50%;width:20px;margin-left:10px; height:20px; background: #6f8e84">
-                                                            </div>
-                                                            @elseif($score < 6) <div
-                                                                style="border-radius:50%;width:20px;margin-left:10px; height:20px; background: #f9c95b">
-                                                        </div>
-                                                        @else
-                                                        <div style="border-radius:50%;width:20px;margin-left:10px; height:20px; background: #d70504">
-                                                        </div>
-                                                        @endif
-                                                        </td> --}}
-                                                        <td>{{ $value->warehouse ? $value->warehouse->name : '-' }}</td>
-                                                        <td>{{ $value->harsh_cornering_count ?? 0 }}</td>
-                                                        <td>{{ $value->excessive_acceleration_count ?? 0 }}</td>
-                                                        <td>{{ $value->impact_count }}</td>
-                                                        <td>{{ $value->idling_count }}</td>
-                                                        <td>{{ $value->overspeed_count }}</td>
-                                                        <td>{{ $value->harsh_braking_count }}</td>
-                                                        <td>{{ $value->inspection_count }}</td>
-                                                        <td>{{ $document }}</td>
-
-                                                        </tr>
+                                                                        <tr class="operators" data="{{ json_encode($value) }}" style="cursor:pointer">
+                                                                            <td>{{ $value->warehouse_names ?? '-' }}</td>
+                                                                            <td>{{ $value['impact_count'] }}</td>
+                                                                            <td>{{ $value['idling_count'] }}</td>
+                                                                            <td>{{ $value['overspeed_count'] }}</td>
+                                                                            <td>{{ $value['harsh_cornering_count'] ?? 0 }}</td>
+                                                                            <td>{{ $value['excessive_acceleration_count'] ?? 0 }}</td>
+                                                                            <td>{{ $value['harsh_braking_count'] }}</td>
+                                                                            <td>{{ $value['inspection_count'] }}</td>
+                                                                            <td>{{ $document }}</td>
+                                                                        </tr>
                                     @endforeach
-                    </tbody>
-                    </table>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-</div>
-{{-- </div> --}}
+        {{--
+    </div> --}}
 
 </div>
 </div>
