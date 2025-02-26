@@ -29,4 +29,9 @@ class ForkliftUsage extends Model
         return $this->belongsToMany(Warehouse::class, 'warehouses', 'id', 'id')
             ->whereIn('id', $this->warehouse_ids);
     }
+
+    public function events()
+    {
+        return $this->hasMany(Event::class, 'forklift_id', 'forklift_id');
+    }
 }

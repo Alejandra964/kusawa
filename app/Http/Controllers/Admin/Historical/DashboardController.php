@@ -27,7 +27,7 @@ class DashboardController extends Controller
         $forklift_ids = Forklift::pluck('id');
 
         $query = ForkliftUsage::whereBetween('forklift_usages.usage_date', [$from, $to])
-            ->with('forklift.daily_checklist')
+            ->with('forklift.daily_checklist', 'events')
             ->leftJoin('forklifts', 'forklift_usages.forklift_id', '=', 'forklifts.id')
             ->leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names 
                                 FROM forklifts 
@@ -110,7 +110,6 @@ class DashboardController extends Controller
         } else {
             $forklift = $query->paginate($request->input('perPage', 10));
         }
-
         return view('admin.historical.dashboard.performance.forklift', compact('forklift', 'from', 'to'));
     }
 
@@ -122,6 +121,7 @@ class DashboardController extends Controller
         $forklift_ids = Forklift::pluck('id');
 
         $query = OperatorUsage::whereBetween('operator_usages.usage_date', [$from, $to])
+            ->with('events')
             ->leftJoin('users', 'operator_usages.operator_id', '=', 'users.id')
             ->leftJoin(DB::raw('(SELECT operator_usages.operator_id, GROUP_CONCAT(warehouses.name) as warehouse_names 
                                 FROM operator_usages 
@@ -166,7 +166,6 @@ class DashboardController extends Controller
                 $page,
                 ['path' => $request->url(), 'query' => $request->query()]
             );
-            // dd($operator);
             return view('admin.historical.dashboard.performance.operator', compact('operator', 'from', 'to'));
         }
 
@@ -194,7 +193,6 @@ class DashboardController extends Controller
             $operator = $query->select('operator_usages.*', 'users.name', 'warehouse_names.warehouse_names')
                 ->paginate($request->input('perPage', 10));
         }
-
         return view('admin.historical.dashboard.performance.operator', compact('operator', 'from', 'to'));
     }
 
@@ -205,6 +203,7 @@ class DashboardController extends Controller
 
         $forklift_ids = Forklift::pluck('id');
         $query = WarehouseUsage::whereBetween('usage_date', [$from, $to])
+            ->with('events')
             ->leftJoin('warehouses', 'warehouse_usages.warehouse_id', '=', 'warehouses.id');
 
 
@@ -286,6 +285,7 @@ class DashboardController extends Controller
         $forklift_ids = Forklift::pluck('id');
 
         $query = ForkliftUsage::whereBetween('forklift_usages.usage_date', [$from, $to])
+            ->with('events')
             ->leftJoin('forklifts', 'forklift_usages.forklift_id', '=', 'forklifts.id')
             ->leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names 
                                 FROM forklifts 
@@ -380,6 +380,7 @@ class DashboardController extends Controller
         $forklift_ids = Forklift::pluck('id');
 
         $query = OperatorUsage::whereBetween('operator_usages.usage_date', [$from, $to])
+            ->with('events')
             ->leftJoin('users', 'operator_usages.operator_id', '=', 'users.id')
             ->leftJoin(DB::raw('(SELECT operator_usages.operator_id, GROUP_CONCAT(warehouses.name) as warehouse_names 
                                 FROM operator_usages 
@@ -464,6 +465,7 @@ class DashboardController extends Controller
         $forklift_ids = Forklift::pluck('id');
 
         $query = WarehouseUsage::whereBetween('usage_date', [$from, $to])
+            ->with('events')
             ->leftJoin('warehouses', 'warehouse_usages.warehouse_id', '=', 'warehouses.id');
 
         if (!$query->exists()) {
@@ -544,6 +546,7 @@ class DashboardController extends Controller
         $forklift_ids = Forklift::pluck('id');
 
         $query = ForkliftUsage::whereBetween('forklift_usages.usage_date', [$from, $to])
+            ->with('events')
             ->leftJoin('forklifts', 'forklift_usages.forklift_id', '=', 'forklifts.id')
             ->leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names 
                                 FROM forklifts 
@@ -638,7 +641,9 @@ class DashboardController extends Controller
 
         $forklift_ids = Forklift::pluck('id');
 
-        $warehouse = WarehouseUsage::whereBetween('usage_date', [$from, $to])->with('warehouse')->paginate($request->input('perPage', 10));
+        $warehouse = WarehouseUsage::whereBetween('usage_date', [$from, $to])->with('warehouse')
+            ->with('events')
+            ->paginate($request->input('perPage', 10));
 
         if ($warehouse->isEmpty()) {
             $defaultData = [];
@@ -694,7 +699,7 @@ class DashboardController extends Controller
         $forklift_ids = Forklift::pluck('id');
 
         $query = ForkliftUsage::whereBetween('forklift_usages.usage_date', [$from, $to])
-            ->with('forklift.daily_checklist')
+            ->with('forklift.daily_checklist', 'events')
             ->leftJoin('forklifts', 'forklift_usages.forklift_id', '=', 'forklifts.id')
             ->leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names 
                                 FROM forklifts 
@@ -790,6 +795,7 @@ class DashboardController extends Controller
         $forklift_ids = Forklift::pluck('id');
 
         $query = OperatorUsage::whereBetween('operator_usages.usage_date', [$from, $to])
+            ->with('events')
             ->leftJoin('users', 'operator_usages.operator_id', '=', 'users.id')
             ->leftJoin(DB::raw('(SELECT operator_usages.operator_id, GROUP_CONCAT(warehouses.name) as warehouse_names 
                                 FROM operator_usages 
@@ -873,7 +879,7 @@ class DashboardController extends Controller
 
         $forklift_ids = Forklift::pluck('id');
 
-        $warehouse = WarehouseUsage::whereBetween('usage_date', [$from, $to])->with('warehouse')->paginate($request->input('perPage', 10));
+        $warehouse = WarehouseUsage::whereBetween('usage_date', [$from, $to])->with('warehouse', 'events')->paginate($request->input('perPage', 10));
         // dd($warehouse);
 
         if ($warehouse->isEmpty()) {

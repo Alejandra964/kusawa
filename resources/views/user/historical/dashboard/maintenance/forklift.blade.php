@@ -387,7 +387,8 @@
                                     </thead>
                                     <tbody class="text-left">
                                         @foreach ($forklift as $value)
-                                            <tr class="forklifts" data="{{ json_encode($value) }}" style="cursor:pointer">
+                                            <tr class="forklifts" data="{{ json_encode($value) }}" style="cursor:pointer"
+                                                event-data="{{ isset($value->events) ? $value->events : '' }}">
                                                 <td>{{ $value->forklift->reg_no ?? '-' }}</td>
                                                 <td>
                                                     {{ $value->warehouse_names ?? '-' }}
@@ -437,6 +438,28 @@
                     </tr>
                 </tbody>
             </table>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="eventDataModal" tabindex="-1" aria-labelledby="eventDataModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header" style="background-color: #8db1cc; color: white;">
+                <h5 class="modal-title" id="eventDataModalLabel">Event Details</h5>
+                <button type="button" class="btn-close text-white" data-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <table class="table table-striped table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Event Time</th>
+                            <th>Type</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tc_event_data"></tbody>
+                </table>
+            </div>
         </div>
     </div>
 </div>
@@ -830,7 +853,6 @@
         $("#fork_brand").html(data.forklift.make)
         $("#fork_model").html(data.forklift.model)
         $("#fork_last_time").html(last_time)
-        $("#fork_alarms").html(braking + accelerations);
         $("#contact").html(contact);
         $("#hrs_to_next_maintenance").html($("#remaining-hours-" + data.forklift.id).attr('data-preventive') +
             " hrs");
@@ -851,13 +873,6 @@
             $("#checklists_forklift").html(total);
         } else {
             $("#checklists_forklift").html(0);
-        }
-
-
-        if (today_navigate != from_navigate) {
-            $(".info-table-header:last").trigger("click");
-        } else {
-            $(".info-table-header:first").trigger("click");
         }
     });
 
@@ -919,6 +934,40 @@
         checkbox.checked = !checkbox.checked;
         $(checkbox).trigger('change');
     }
+
+    var isFirstClickHandled = false;
+
+    $(document).on('click', '.forklifts', function () {
+        if (!isFirstClickHandled) {
+            isFirstClickHandled = true;
+            console.log("First click detected. Modal will not open.");
+            return;
+        }
+
+        var data = JSON.parse($(this).attr('event-data'));
+
+        if (!Array.isArray(data) || data.length === 0) {
+            console.error("Invalid data format: Expected a non-empty array of records.");
+            return;
+        }
+
+        var content = '<table class="table table-striped table-bordered"><tbody>';
+
+        data.forEach(record => {
+            var eventData = JSON.parse(record.event);
+            var eventDate = eventData.eventtime.split(' ')[0];
+
+            content += `<tr class="event-row">
+        <td>${eventDate}</td>
+        <td>${eventData.type}</td>
+    </tr>`;
+        });
+
+        content += '</tbody></table>';
+        $('#tc_event_data').html(content);
+
+        $('#eventDataModal').modal('show');
+    });
 </script>
 
 @include('user.include.footer')
