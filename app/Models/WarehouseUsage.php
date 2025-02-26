@@ -15,4 +15,8 @@ class WarehouseUsage extends Model
 
         return $this->belongsTo(Warehouse::class, 'warehouse_id');
     }
+    public function events()
+    {
+        return $this->hasMany(Event::class, 'warehouse_id', 'warehouse_id');
+    }
 }

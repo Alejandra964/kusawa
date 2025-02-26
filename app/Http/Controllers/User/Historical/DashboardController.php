@@ -28,8 +28,7 @@ class DashboardController extends Controller
         $forklift_ids = Forklift::where('company_id', Auth::user()->company_id)->pluck('id');
 
         $query = ForkliftUsage::whereBetween('forklift_usages.usage_date', [$from, $to])
-            ->with('forklift.daily_checklist')
-            ->with('forklift.daily_checklist')
+            ->with('forklift.daily_checklist', 'events')
             ->leftJoin('forklifts', 'forklift_usages.forklift_id', '=', 'forklifts.id')
             ->leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names 
                                 FROM forklifts 
@@ -125,6 +124,7 @@ class DashboardController extends Controller
         $forklift_ids = Forklift::where('company_id', Auth::user()->company_id)->pluck('id')->toArray();
 
         $query = OperatorUsage::whereBetween('operator_usages.usage_date', [$from, $to])
+            ->with('events')
             ->where(function ($query) use ($forklift_ids) {
                 foreach ($forklift_ids as $id) {
                     $query->orWhereRaw("JSON_CONTAINS(operator_usages.forklift_ids, ?, '$')", [json_encode($id)]);
@@ -216,6 +216,7 @@ class DashboardController extends Controller
         $forklift_ids = Forklift::where('company_id', Auth::user()->company_id)->pluck('id')->toArray();
 
         $query = WarehouseUsage::whereBetween('usage_date', [$from, $to])->with('warehouse')
+            ->with('events')
             ->where(function ($query) use ($forklift_ids) {
                 foreach ($forklift_ids as $id) {
                     $query->orWhereRaw("JSON_CONTAINS(warehouse_usages.forklift_ids, ?, '$')", [json_encode($id)]);
@@ -302,6 +303,7 @@ class DashboardController extends Controller
         $forklift_ids = Forklift::where('company_id', Auth::user()->company_id)->pluck('id');
 
         $query = ForkliftUsage::whereBetween('forklift_usages.usage_date', [$from, $to])
+            ->with('events')
             ->whereIn('forklift_usages.forklift_id', $forklift_ids)
             ->leftJoin('forklifts', 'forklift_usages.forklift_id', '=', 'forklifts.id')
             ->leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names 
@@ -398,6 +400,7 @@ class DashboardController extends Controller
         $forklift_ids = Forklift::where('company_id', Auth::user()->company_id)->pluck('id')->toArray();
 
         $query = OperatorUsage::whereBetween('operator_usages.usage_date', [$from, $to])
+            ->with('events')
             ->where(function ($query) use ($forklift_ids) {
                 foreach ($forklift_ids as $id) {
                     $query->orWhereRaw("JSON_CONTAINS(operator_usages.forklift_ids, ?, '$')", [json_encode($id)]);
@@ -486,6 +489,7 @@ class DashboardController extends Controller
         $forklift_ids = Forklift::where('company_id', Auth::user()->company_id)->pluck('id')->toArray();
 
         $query = WarehouseUsage::whereBetween('usage_date', [$from, $to])->with('warehouse')
+            ->with('events')
             ->where(function ($query) use ($forklift_ids) {
                 foreach ($forklift_ids as $id) {
                     $query->orWhereRaw("JSON_CONTAINS(warehouse_usages.forklift_ids, ?, '$')", [json_encode($id)]);
@@ -571,6 +575,7 @@ class DashboardController extends Controller
         $forklift_ids = Forklift::where('company_id', Auth::user()->company_id)->pluck('id');
 
         $query = ForkliftUsage::whereBetween('forklift_usages.usage_date', [$from, $to])
+            ->with('events')
             ->whereIn('forklift_usages.forklift_id', $forklift_ids)
             ->leftJoin('forklifts', 'forklift_usages.forklift_id', '=', 'forklifts.id')
             ->leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names 
@@ -664,7 +669,8 @@ class DashboardController extends Controller
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
         $forklift_ids = Forklift::where('company_id', Auth::user()->company_id)->pluck('id')->toArray();
 
-        $warehouse = WarehouseUsage::whereBetween('usage_date', [$from, $to])->with('warehouse')
+        $warehouse = WarehouseUsage::whereBetween('usage_date', [$from, $to])
+            ->with('events', 'warehouse')
             ->where(function ($query) use ($forklift_ids) {
                 foreach ($forklift_ids as $id) {
                     $query->orWhereRaw("JSON_CONTAINS(warehouse_usages.forklift_ids, ?, '$')", [json_encode($id)]);
@@ -726,7 +732,7 @@ class DashboardController extends Controller
         $forklift_ids = Forklift::where('company_id', Auth::user()->company_id)->pluck('id');
 
         $query = ForkliftUsage::whereBetween('forklift_usages.usage_date', [$from, $to])
-            ->with('forklift.daily_checklist')
+            ->with('forklift.daily_checklist', 'events')
             ->whereIn('forklift_usages.forklift_id', $forklift_ids)
             ->leftJoin('forklifts', 'forklift_usages.forklift_id', '=', 'forklifts.id')
             ->leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names 
@@ -824,6 +830,7 @@ class DashboardController extends Controller
         $forklift_ids = Forklift::where('company_id', Auth::user()->company_id)->pluck('id')->toArray();
 
         $query = OperatorUsage::whereBetween('operator_usages.usage_date', [$from, $to])
+            ->with('events')
             ->where(function ($query) use ($forklift_ids) {
                 foreach ($forklift_ids as $id) {
                     $query->orWhereRaw("JSON_CONTAINS(operator_usages.forklift_ids, ?, '$')", [json_encode($id)]);
@@ -911,7 +918,7 @@ class DashboardController extends Controller
 
         $forklift_ids = Forklift::where('company_id', Auth::user()->company_id)->pluck('id')->toArray();
 
-        $warehouse = WarehouseUsage::whereBetween('usage_date', [$from, $to])->with('warehouse')
+        $warehouse = WarehouseUsage::whereBetween('usage_date', [$from, $to])->with('warehouse', 'events')
             ->where(function ($query) use ($forklift_ids) {
                 foreach ($forklift_ids as $id) {
                     $query->orWhereRaw("JSON_CONTAINS(warehouse_usages.forklift_ids, ?, '$')", [json_encode($id)]);

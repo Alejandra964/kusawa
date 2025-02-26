@@ -850,7 +850,8 @@
                                                                             $document = 0;
                                                                             $score = $value['impact_count'] + $value['overspeed_count'] + $value['harsh_braking_count'] + $value['idling_count'];
                                                                         @endphp
-                                                                        <tr class="forklifts" data="{{ json_encode($value) }}" style="cursor:pointer">
+                                                                        <tr class="forklifts" data="{{ json_encode($value) }}" style="cursor:pointer"
+                                                                            event-data="{{ isset($value->events) ? $value->events : '' }}">
                                                                             <td>
                                                                                 @if ($score == 0)
                                                                                     <div
@@ -919,6 +920,30 @@
         </div>
     </div>
 </div>
+
+<div class="modal fade" id="eventDataModal" tabindex="-1" aria-labelledby="eventDataModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header" style="background-color: #8db1cc; color: white;">
+                <h5 class="modal-title" id="eventDataModalLabel">Event Details</h5>
+                <button type="button" class="btn-close text-white" data-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <table class="table table-striped table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Event Time</th>
+                            <th>Type</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tc_event_data"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
 <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
@@ -1122,6 +1147,40 @@
             }
         }, 2000);
 
+    });
+
+    var isFirstClickHandled = false;
+
+    $(document).on('click', '.forklifts', function () {
+        if (!isFirstClickHandled) {
+            isFirstClickHandled = true;
+            console.log("First click detected. Modal will not open.");
+            return;
+        }
+
+        var data = JSON.parse($(this).attr('event-data'));
+
+        if (!Array.isArray(data) || data.length === 0) {
+            console.error("Invalid data format: Expected a non-empty array of records.");
+            return;
+        }
+
+        var content = '<table class="table table-striped table-bordered"><tbody>';
+
+        data.forEach(record => {
+            var eventData = JSON.parse(record.event);
+            var eventDate = eventData.eventtime.split(' ')[0];
+
+            content += `<tr class="event-row">
+        <td>${eventDate}</td>
+        <td>${eventData.type}</td>
+    </tr>`;
+        });
+
+        content += '</tbody></table>';
+        $('#tc_event_data').html(content);
+
+        $('#eventDataModal').modal('show');
     });
 </script>
 

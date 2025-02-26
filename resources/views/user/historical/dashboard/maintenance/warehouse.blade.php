@@ -356,20 +356,20 @@
                                 </thead>
                                 <tbody class="text-left">
                                     @foreach ($warehouse as $value)
-                                                                        <tr class="forklifts" data="{{ json_encode($value) }}" style="cursor:pointer">
-                                                                            <td>
-                                                                                {{ $value->warehouse->names ?? '-' }}
-                                                                            </td>
-                                                                            <td> {{ $value['preventive_maintenance_count'] ?? '-' }} </td>
+                                        <tr class="forklifts" data="{{ json_encode($value) }}" style="cursor:pointer"
+                                            event-data="{{ isset($value->events) ? $value->events : '' }}"> 
+                                            <td>{{ $value->warehouse->name ?? '-' }}</td>
+                                            <td> {{ $value['preventive_maintenance_count'] ?? '-' }} </td>
 
-                                                                            <td> {{ $value['general_maintenance_count'] ?? '-' }} </td>
+                                            <td> {{ $value['general_maintenance_count'] ?? '-' }} </td>
 
-                                                                            <td>{{ $value['ignition_contact_count'] ?? '-'}}</td>
+                                            <td>{{ $value['ignition_contact_count'] ?? '-'}}</td>
 
-                                                                            <td>{{ $value['inspection_count'] ?? 0 }}</td>
+                                            <td>{{ $value['inspection_count'] ?? 0 }}</td>
 
-                                                                            <td>{{ ($value['total_inspections_count'] ?? 0) - ($value['observed_inspections_count'] ?? 0) }}</td>
-                                                                        </tr>
+                                            <td>{{ ($value['total_inspections_count'] ?? 0) - ($value['observed_inspections_count'] ?? 0) }}
+                                            </td>
+                                        </tr>
                                     @endforeach
                                 </tbody>
                             </table>
@@ -382,6 +382,28 @@
     </div> --}}
 
 </div>
+</div>
+
+<div class="modal fade" id="eventDataModal" tabindex="-1" aria-labelledby="eventDataModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header" style="background-color: #8db1cc; color: white;">
+                <h5 class="modal-title" id="eventDataModalLabel">Event Details</h5>
+                <button type="button" class="btn-close text-white" data-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <table class="table table-striped table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Event Time</th>
+                            <th>Type</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tc_event_data"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
 </div>
 
 <div class="modal fade p-5" id="activitiesModal" tabindex="-1" role="dialog" aria-labelledby="activitiesModalLabel"
@@ -748,84 +770,6 @@
             speed = (data.position.speed * 1.852).toFixed(2)
             motion = data.position.attributes.motion ? "Machine in Motion" : "Machine Stopped"
         }
-
-        if (data.forklift.device != null) {
-            $("#tc_device_id").val(data.forklift.device.tc_device_id)
-        }
-        if (data.forklift.warehouse != null) {
-            address = data.forklift.warehouse.name
-        }
-
-        var diffInHrs = '-'
-        if (data.forklift.pending_maintenance != null) {
-
-            var date1 = new Date(data.forklift.pending_maintenance.maintenance_at);
-            var date2 = new Date();
-
-            var diffInMs = date1 - date2;
-            diffInHrs = Math.floor(diffInMs / (1000 * 60 * 60));
-        }
-
-        if (data.engineKill !== "undefined") {
-            if (data.engineKill) {
-                if (!$("#toggle").is(":checked")) {
-                    toggleSwitch()
-                }
-            } else {
-                if ($("#toggle").is(":checked")) {
-                    toggleSwitch()
-                }
-            }
-        }
-
-        $("#forklift_id").val(data.forklift.id);
-
-        $("#fork_serie").html(data.forklift.serie)
-        $("#fork_loc").html(address)
-        $("#fork_speed").html(speed);
-        $("#fork_state").html(motion);
-        if (data.forklift.electric == 0) {
-            $("#fork_type").html("{{ __('messages.internal_combustion') }}")
-        } else if (data.forklift.electric == 1) {
-            $("#fork_type").html("{{ __('messages.electric') }}")
-        } else if (data.forklift.electric == 2) {
-            $("#fork_type").html("{{ __('messages.diesel') }}")
-        } else if (data.forklift.electric == 3) {
-            $("#fork_type").html("{{ __('messages.CNG') }}")
-        }
-        $("#fork_id").html(data.forklift.reg_no)
-        $("#fork_brand").html(data.forklift.make)
-        $("#fork_model").html(data.forklift.model)
-        $("#fork_last_time").html(last_time)
-        $("#fork_alarms").html(braking + accelerations);
-        $("#contact").html(contact);
-        $("#hrs_to_next_maintenance").html($("#remaining-hours-" + data.forklift.id).attr('data-preventive') +
-            " hrs");
-        $("#corrective_hours").html($("#remaining-hours-general-" + data.forklift.id).attr(
-            'data-general') + " hrs");
-
-        if (data.position && data.position.attributes.io449) {
-
-            $("#odometer").html(((data.position.attributes.io449) / 3600).toFixed(2) + " hrs")
-        } else {
-            $("#odometer").html("0 hrs")
-
-        }
-
-
-        if (data.forklift.daily_observed != null) {
-            let total = data.forklift.daily_observed.bad.length
-            $("#checklists_forklift").html(total);
-        } else {
-            $("#checklists_forklift").html(0);
-        }
-
-
-        if (today_navigate != from_navigate) {
-            $(".info-table-header:last").trigger("click");
-        } else {
-            $(".info-table-header:first").trigger("click");
-        }
     });
 
     $("#fork_loc").on('click', function () {
@@ -886,6 +830,40 @@
         checkbox.checked = !checkbox.checked;
         $(checkbox).trigger('change');
     }
+
+    var isFirstClickHandled = false;
+
+    $(document).on('click', '.forklifts', function () {
+        if (!isFirstClickHandled) {
+            isFirstClickHandled = true;
+            console.log("First click detected. Modal will not open.");
+            return;
+        }
+
+        var data = JSON.parse($(this).attr('event-data'));
+
+        if (!Array.isArray(data) || data.length === 0) {
+            console.error("Invalid data format: Expected a non-empty array of records.");
+            return;
+        }
+
+        var content = '<table class="table table-striped table-bordered"><tbody>';
+
+        data.forEach(record => {
+            var eventData = JSON.parse(record.event);
+            var eventDate = eventData.eventtime.split(' ')[0];
+
+            content += `<tr class="event-row">
+        <td>${eventDate}</td>
+        <td>${eventData.type}</td>
+    </tr>`;
+        });
+
+        content += '</tbody></table>';
+        $('#tc_event_data').html(content);
+
+        $('#eventDataModal').modal('show');
+    });
 </script>
 
 @include('user.include.footer')
