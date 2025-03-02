@@ -1,5 +1,5 @@
-@include('user/include.sidebar')
-@include('user/include.header')
+@include('user.include.sidebar')
+@include('user.include.header')
 
 <head>
     <style>
@@ -62,65 +62,100 @@
                         {{-- <div class="h-md-100" dir="ltr" style="min-height: 400px;"> --}}
 
                             <div class="row">
-                                <div class="col-md-6" style=" display: flex;">
+                                <div class="col-md-4" style=" display: flex;">
                                     {{-- <h3>Operators</h3> --}}
                                     <div style=" flex-grow: 1;display: flex;">
                                         <div class="card p-2" style=" flex-grow: 1;height: 100%;">
                                             <div class="row">
                                                 <div class="mb-2 col-md-12">
-                                                    <h4 class="fs-4 bold-20"> {{ __('messages.fleet_status') }}</h4>
+                                                    <h4 class="fs-4 bold-20"> {{ __('messages.fleet_utilization') }}
+                                                    </h4>
                                                     <div id="statusChart" height="300" width="300"></div>
                                                     <div id="total-fleet-status"></div>
 
-
                                                 </div>
-
-
                                             </div>
                                         </div>
                                     </div>
 
                                 </div>
 
-                                <div class=" col-md-3">
-                                    <div class="row">
-                                        <div class="card p-2 col-md-12">
-                                            <h4>{{ __('messages.distribution_by_engine') }}</h4>
-                                            <div class=" row">
 
-                                                <div class=" col-md-12">
-                                                    {{-- <p style="font-weight:bold"> On</p> --}}
-                                                    <canvas id="ignitionOnChart" height="180" width="210"></canvas>
-
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="card p-2 mt-3 col-md-12">
-                                            <h4>{{ __('messages.distribution_by_availability') }}</h4>
-                                            <div class=" row">
-                                                <div class=" col-md-12">
-                                                    {{-- <p style="font-weight:bold"> Off</p> --}}
-                                                    <canvas id="ignitionOffChart" height="180" width="210"></canvas>
+                                <div class="col-md-4" style=" display: flex;">
+                                    {{-- <h3>Operators</h3> --}}
+                                    <div style=" flex-grow: 1;display: flex;">
+                                        <div class="card p-2" style=" flex-grow: 1;height: 100%;">
+                                            <div class="row">
+                                                <div class="mb-2 col-md-8">
+                                                    <h4 class="fs-4 bold-20"> {{ __('messages.operators_working') }}
+                                                    </h4>
+                                                    <div id="operatorChart" height="300" width="300"></div>
+                                                    <div id="total-fleet-operator"></div>
 
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
+
                                 </div>
 
-                                <div class=" col-md-3 text-center" style="display: flex">
+
+                                <!-- <div class=" col-md-3">
+                        <div class="row">
+                            <div class="card p-2  col-md-12">
+                                <h4>{{ __('messages.distribution_by_engine') }}</h4>
+                                <div class=" row">
+
+                                    <div class="mb-2 col-md-12">
+                                        <canvas id="ignitionOnChart" height="180" width="210"></canvas>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card p-2 mt-3 col-md-12">
+                                <h4>{{ __('messages.distribution_by_availability') }}</h4>
+                                <div class=" row">
+                                    <div class=" col-md-12">
+                                        {{-- <p style="font-weight:bold"> Off</p> --}}
+                                        <canvas id="ignitionOffChart" height="180" width="210"></canvas>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div> -->
+
+                                <div class=" col-md-4 text-center" style="display: flex">
                                     <div class="card p-2">
                                         <div class=" row">
 
-
-                                            <div class="mb-2 col-md-12 h-50">
+                                            <div class="col-md-12">
                                                 <h4>{{ __('messages.working_hours') }}</h4>
                                                 <h2 class="p-5 text-primary"
                                                     style="color: #6b869b;font-size: 40px;font-weight: 700;"
-                                                    id="idle_count">
+                                                    id="working_hours">
                                                     0 Hrs
                                                 </h2>
                                             </div>
+
+                                            <div class="col-md-12">
+                                                <h4>{{ __('messages.displacement_hours') }}</h4>
+                                                <h2 class="p-5 text-primary"
+                                                    style="color: #6b869b;font-size: 40px;font-weight: 700;"
+                                                    id="displacement_hours">
+                                                    0 Hrs
+                                                </h2>
+                                            </div>
+
+                                            <div class="col-md-12">
+                                                <h4>{{ __('messages.traveling_hours') }}</h4>
+                                                <h2 class="p-5 text-primary"
+                                                    style="color: #6b869b;font-size: 40px;font-weight: 700;"
+                                                    id="traveling_hours">
+                                                    0 Hrs
+                                                </h2>
+                                            </div>
+
                                             <div class="mb-2 col-md-12">
                                                 <h4>{{ __('messages.idling_operators') }}</h4>
                                                 <div class="mb-2 col-md-12">
@@ -154,7 +189,7 @@
                                                                 <div
                                                                     class="row d-flex justify-content-around align-items-center mt-5">
                                                                     <svg class="col-5 p-0" width="74" height="50"
-                                                                        viewBox="0 0 74 64" fill="none"
+                                                                        viewBox="0 0 74 68" fill="none"
                                                                         xmlns="http://www.w3.org/2000/svg">
                                                                         <path
                                                                             d="M12.9963 32.044C13.0169 28.5622 13.0402 25.0868 13.0629 21.6119C13.1014 15.9335 13.1393 10.255 13.1682 4.55028C13.1717 4.01816 13.1445 3.54007 13.1226 3.16179C13.0746 2.3065 13.0458 1.80803 13.4126 1.26527C13.9679 0.445001 14.662 0.448256 16.3308 0.456082L40.9099 0.571349C41.5246 0.574231 41.3867 0.574121 41.4286 0.574318C42.406 0.567636 42.8614 0.565481 43.3735 1.06569C43.8092 1.49151 43.8594 1.89513 43.954 2.65194C43.9788 2.85268 44.0103 3.10173 44.0808 3.52369L50.0369 39.0598L47.6684 39.4521L41.7128 3.91651C41.6574 3.58796 41.6125 3.22995 41.5773 2.94066C41.5758 2.93153 41.5758 2.92348 41.5758 2.91597C41.551 2.94643 41.5096 2.96823 41.4367 2.96843C41.0837 2.96999 41.1175 2.97498 40.8986 2.97395L16.3196 2.85868C15.5509 2.85508 15.5639 2.36216 15.397 2.6076C15.3079 2.74022 15.4986 2.68049 15.5184 3.03195C15.5391 3.41076 15.5664 3.88938 15.5633 4.56151C15.5333 10.2663 15.4959 15.9447 15.458 21.6231C15.4353 25.098 15.4115 28.5734 15.3903 32.0552L12.9963 32.044ZM41.6934 2.77598C41.5754 2.6601 41.6211 2.7574 41.6035 2.85119C41.6681 2.80644 41.8136 2.89295 41.6934 2.77598Z"
@@ -211,8 +246,6 @@
                                                                             d="M29.1458 20.9976C29.1596 21.0181 33.8919 27.4458 33.1181 33.7832L41.1681 33.821L41.1568 36.2236L30.096 36.1717L30.508 34.662C32.0554 28.9971 27.2187 22.4252 27.2037 22.4063L29.1458 20.9976Z"
                                                                             fill="white" />
                                                                     </svg>
-
-
                                                                     <div class="col-7 text-end">
                                                                         {{-- <span class="greater-90">&#62;90 C</span>
                                                                         --}}
@@ -223,7 +256,7 @@
                                                                 </div>
                                                             </div>
                                                             <span
-                                                                style="color:white;background: transparent; border-radius: 8px; margin-left: 40px;display: inline-block;  padding: 0.25rem;">
+                                                                style="color:white;background: transparent; border-radius: 8px; display: inline-block;    margin-left: 40px;  padding: 0.25rem;">
                                                                 {{ __('messages.number_of_events') }}</span>
                                                             <!--end::Heading-->
 
@@ -240,9 +273,13 @@
                                                 <span data-toggle="modal" data-target="#eventsLocationModal"
                                                     onclick="accelerationLocations()"
                                                     class="p-2 btn btn-warning">{{ __('messages.location') }}</span>
+
+                                                <span onclick="showHeatMap()"
+                                                    class="p-1 btn btn-danger mt-3">{{ __('messages.heat_map') }}</span>
                                             </div>
                                         </div>
                                     </div>
+
                                 </div>
                                 <div class="col-md-3" style="font-size: smaller">
                                     <div class="card p-5" style="margin-top: 50px;">
@@ -368,13 +405,10 @@
                                                                             id="braking">0</span>
 
                                                                     </div>
-
-
                                                                 </div>
-
                                                             </div>
                                                             <span
-                                                                style="color:white;background: transparent; border-radius: 8px; display: inline-block; margin-top: -35px;    margin-left: 40px; padding: 0.25rem;">
+                                                                style="color:white;background: transparent; border-radius: 8px; display: inline-block;  padding: 0.25rem;    margin-left: 40px;    margin-top: -35px;">
                                                                 {{ __('messages.number_of_events') }}</span>
                                                             <!--end::Heading-->
 
@@ -390,10 +424,12 @@
                                                 <span data-toggle="modal" data-target="#eventsLocationModal"
                                                     onclick="brakingLocations()"
                                                     class="p-2 btn btn-warning">{{ __('messages.location') }}</span>
+
+                                                <span onclick="showHeatMap()"
+                                                    class="p-1 btn btn-danger mt-3">{{ __('messages.heat_map') }}</span>
                                             </div>
                                         </div>
                                     </div>
-
                                 </div>
                                 <div class="col-md-3" style="font-size: smaller">
                                     <div class="card p-5" style="margin-top: 50px;">
@@ -491,16 +527,14 @@
                                                                     <div class="col-7 text-end">
                                                                         {{-- <span class="greater-90">&#62;90 C</span>
                                                                         --}}
-                                                                        <span class="spa-num" style="font-size: 25px;"
+                                                                        <span class="spa-num" style="font-size: 25px; "
                                                                             id="impacts">0</span>
 
                                                                     </div>
-
-
                                                                 </div>
                                                             </div>
                                                             <span
-                                                                style="color:white;background: transparent; border-radius: 8px; display: inline-block; margin-top: -35px;    margin-left: 40px; padding: 0.25rem;">
+                                                                style="color:white;background: transparent; border-radius: 8px; display: inline-block;  padding: 0.25rem;   margin-top: -35px;    margin-left: 40px;">
                                                                 {{ __('messages.number_of_events') }}</span>
                                                             <!--end::Heading-->
 
@@ -516,6 +550,9 @@
                                                 <span data-toggle="modal" data-target="#eventsLocationModal"
                                                     onclick="impactLocations()"
                                                     class="p-2 btn btn-warning">{{ __('messages.location') }}</span>
+
+                                                <span onclick="showHeatMap()"
+                                                    class="p-1 btn btn-danger mt-3">{{ __('messages.heat_map') }}</span>
                                             </div>
                                         </div>
                                     </div>
@@ -661,6 +698,9 @@
                                                 <span data-toggle="modal" data-target="#eventsLocationModal"
                                                     onclick="overspeedLocations()"
                                                     class="p-2 btn btn-warning">{{ __('messages.location') }}</span>
+
+                                                <span onclick="showHeatMap()"
+                                                    class="p-1 btn btn-danger mt-3">{{ __('messages.heat_map') }}</span>
                                             </div>
                                         </div>
                                     </div>
@@ -697,9 +737,27 @@
                 </div>
             </div>
         </div>
+
+        <div class="modal fade" id="heatMapModal" tabindex="-1" aria-labelledby="heatMapModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="heatMapModalLabel">{{ __('messages.heat_map') }}</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <!-- Placeholder for the heatmap -->
+                        <div id="chart_10" style="width: 100%; height: 400px;"></div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>
         <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
 
         <link rel="stylesheet" href="https://unpkg.com/leaflet@1.8.0/dist/leaflet.css"
             integrity="sha512-hoalWLoI8r4UszCkZ5kL8vayOGVae1oxXe/2A4AO6J9+580uKHDO3JdHb7NzwwzK5xr/Fs0W40kiNHxM9vyTtQ=="
@@ -708,16 +766,13 @@
             integrity="sha512-BB3hKbKWOc9Ez/TAwyWxNXeoV9c1v6FIeYiBieIWkpLjauysF18NzgR1MBNBXf8/KABdlkX68nAhlwcDFLGPCQ=="
             crossorigin=""></script>
 
-
         <script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.37.1/apexcharts.min.js"></script>
 
         <script type="text/javascript">
             $("#historical_main_menu").addClass("menu-item-open");
-            $("#historical_dashboard_toggle_menu").addClass("menu-item-open");
             $("#historical_stats_main_menu").addClass("menu-item-open");
             $("#historical_stats_control_menu").addClass("menu-item-active");
             $("#historical_stats_control_menu .menu-text").addClass("text-light");
-
 
             var leaflet = L.map('map', {
                 center: [-16.887074, -64.709964],
@@ -738,35 +793,6 @@
                     subdomains: ['otile1', 'otile2', 'otile3', 'otile4']
                 });
 
-
-
-            // var googleStreets = L.tileLayer('https://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
-            //     maxZoom: 20,
-            //     subdomains: ['mt0', 'mt1', 'mt2', 'mt3']
-            // });
-            // // set custom SVG icon marker
-            // var googleHybrid = L.tileLayer('https://{s}.google.com/vt/lyrs=s,h&x={x}&y={y}&z={z}', {
-            //     maxZoom: 20,
-            //     subdomains: ['mt0', 'mt1', 'mt2', 'mt3']
-            // });
-            // var googleSat = L.tileLayer('https://{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', {
-            //     maxZoom: 20,
-            //     subdomains: ['mt0', 'mt1', 'mt2', 'mt3']
-            // });
-            // var googleTerrain = L.tileLayer('https://{s}.google.com/vt/lyrs=p&x={x}&y={y}&z={z}', {
-            //     maxZoom: 20,
-            //     subdomains: ['mt0', 'mt1', 'mt2', 'mt3']
-            // });
-            // var baseMaps = {
-            //     "Street View": googleStreets,
-            //     "Open Hybrid View": googleHybrid,
-            //     "Google View": googleSat,
-            //     "Terrain View": googleTerrain,
-            //     "Dark Mode": Stadia_AlidadeSmoothDark
-            // };
-            // L.control.layers(baseMaps).addTo(leaflet);
-
-
             $("#search").on('click', function () {
                 getAlarms()
                 idle_operators()
@@ -776,7 +802,7 @@
 
             function status() {
                 $.ajax({
-                    url: "{{ url('/stats/control/status') }}",
+                    url: "{{ url('historical/stats/control/status') }}",
                     method: "GET",
                     dataType: "json",
                     success: function (data) {
@@ -817,8 +843,8 @@
                         var chart = new ApexCharts(document.querySelector("#statusChart"), {
                             series: values,
                             chart: {
-                                width: 620,
-                                height: 350,
+                                width: 400,
+                                height: 250,
                                 type: "donut",
                             },
                             colors: ["#8c6d73", "#dddbdc", "#6b869b", "#d70504", "#98b6b0", "#d7d29f"],
@@ -852,12 +878,11 @@
                                     return val.toFixed(0) + '%';
                                 },
                                 style: {
-                                    fontSize: '18px',
+                                    fontSize: '14px',
                                     fontWeight: 'bold'
                                 }
                             },
                             tooltip: {
-                                // your tooltip options here
                             },
                             legend: {
                                 show: true,
@@ -871,249 +896,314 @@
                         chart.updateSeries([data.moving, data.idle, data.shutdown, data.maintenance, data.transit,
                         data.no_data
                         ]);
-
-
-                        // getStatus();
-                        // setInterval(getStatus, 5000);
                     }
                 });
+
             }
 
-            ignition()
+            operator();
 
-            function ignition() {
+            function operator() {
                 $.ajax({
-                    url: "{{ url('/stats/control/ignition') }}",
+                    url: "{{ url('historical/stats/control/operator') }}",
                     method: "GET",
                     dataType: "json",
                     success: function (data) {
+                        // Update the total operators count
+                        $("#total-fleet-operator").html("<h2 class='px-5'>" + data.total_operators + "</h2>{{ __('messages.operators') }}");
 
-                        console.log(data);
-                        var labels = [];
-                        var values = [];
-                        for (let property in data[0]) {
-                            if (property == "moving")
-                                labels.push("{{ __('messages.working') }}");
-                            if (property == "idle")
-                                labels.push("{{ __('messages.status_idling') }}");
-                            // if (property == "maintenance_on")
-                            //     labels.push("{{ __('messages.maintenance') }}");
-                            values.push(data[0][property]);
-                        }
+                        // Define labels and values for the chart
+                        var labels = [
+                            '<div class="d-inline-block p-2" style="background-color: #6b869b;"><span class="fs-5 bold-20 d-inline-block">' +
+                            data.average_active_operators + ' </span>&nbsp;{{ __('messages.active_operators') }}</div>',
+                            '<div class="d-inline-block p-2" style="background-color: #8c6d73;"><span class="fs-5 bold-20 d-inline-block">' +
+                            data.average_non_active_operators + ' </span>&nbsp;{{ __('messages.not_active_operators') }}</div>'
+                        ];
 
-                        var ctx = document.getElementById('ignitionOnChart').getContext('2d');
-                        var myChart = new Chart(ctx, {
-                            type: 'bar',
-                            data: {
-                                labels: labels,
-                                datasets: [{
-                                    data: values,
-                                    label: "{{ __('messages.switched_on') }}",
-                                    backgroundColor: '#f9c95b',
-                                }]
+                        var values = [data.average_active_operators, data.average_non_active_operators];
+                        var colors = ['#6b869b', '#8c6d73'];
+
+                        // Render the chart
+                        var chart = new ApexCharts(document.querySelector("#operatorChart"), {
+                            series: values,
+                            chart: {
+                                width: 400,
+                                height: 250,
+                                type: "donut",
                             },
-                            options: {
-                                indexAxis: 'y',
-                                responsive: false,
-                                plugins: {
-                                    tooltip: {
-                                        callbacks: {
-                                            label: function (context) {
-                                                return context.label + ": " + context.parsed.x;
+                            colors: colors,
+                            plotOptions: {
+                                pie: {
+                                    donut: {
+                                        labels: {
+                                            show: true,
+                                            total: {
+                                                show: true,
+                                                label: 'Total Operators',
+                                                formatter: function (w) {
+                                                    return data.total_operators;
+                                                }
                                             }
                                         }
                                     }
-                                },
-                                layout: {
-                                    padding: {
-                                        left: 5
-                                    }
-                                },
-
-                                scales: {
-                                    y: {
-                                        beginAtZero: true,
-                                        grid: {
-                                            display: false
-                                        },
-                                        title: {
-                                            display: false,
-                                            text: "{{ __('messages.status') }}"
-                                        },
-                                        ticks: {
-                                            crossAlign: "far",
-                                        },
-
-                                    },
-                                    x: {
-                                        grid: {
-                                            display: false
-                                        },
-                                        title: {
-                                            display: true,
-                                            text: "{{ __('messages.number_of_cases') }}"
-                                        },
-                                        ticks: {
-                                            precision: 0
-                                        }
-                                    }
-                                },
-                            }
-                        });
-                        var labels = [];
-                        var values = [];
-
-
-                        for (let property in data[1]) {
-                            if (property == "moving_off")
-                                labels.push("{{ __('messages.transit') }}");
-                            if (property == "stopped")
-                                labels.push("{{ __('messages.available') }}");
-                            if (property == "maintenance_off")
-                                labels.push("{{ __('messages.maintenance') }}");
-                            values.push(data[1][property]);
-                        }
-
-
-                        console.log(labels);
-                        console.log(values);
-                        // Get the canvas element
-                        var ctx = document.getElementById('ignitionOffChart').getContext('2d');
-
-                        // Create the chart
-                        var myChart = new Chart(ctx, {
-                            type: 'bar',
-                            data: {
-                                labels: labels,
-                                datasets: [{
-                                    data: values,
-                                    label: "{{ __('messages.off') }}",
-                                    backgroundColor: '#8c6d73',
-                                }]
+                                }
                             },
-                            options: {
-                                indexAxis: 'y',
-                                responsive: false,
-                                plugins: {
-                                    tooltip: {
-                                        callbacks: {
-                                            label: function (context) {
-                                                return context.label + ": " + context.parsed.x;
-                                            }
-                                        }
-                                    }
+                            labels: labels,
+                            dataLabels: {
+                                enabled: true,
+                                formatter: function (val, opts) {
+                                    return val.toFixed(0) + '%';
                                 },
-                                layout: {
-                                    padding: {
-                                        left: 5
+                                style: {
+                                    fontSize: '14px',
+                                    fontWeight: 'bold'
+                                }
+                            },
+                            tooltip: {
+                                enabled: true,
+                                y: {
+                                    formatter: function (val) {
+                                        return val + ' operators';
                                     }
+                                }
+                            },
+                            legend: {
+                                show: true,
+                                position: 'bottom',
+                                horizontalAlign: 'center',
+                                fontSize: '14px',
+                                markers: {
+                                    width: 12,
+                                    height: 12,
+                                    radius: 12,
                                 },
-                                scales: {
-                                    y: {
-                                        beginAtZero: true,
-                                        grid: {
-                                            display: false
-                                        },
-                                        title: {
-                                            display: false,
-                                            text: "{{ __('messages.status') }}",
-                                            align: 'left', // Align the title in the center
-
-                                        },
-                                        ticks: {
-                                            crossAlign: "far",
-                                        },
-
-                                    },
-                                    x: {
-                                        grid: {
-                                            display: false
-                                        },
-                                        ticks: {
-                                            precision: 0
-                                        },
-                                        title: {
-                                            display: true,
-                                            text: "{{ __('messages.number_of_cases') }}"
-                                        },
-                                    }
+                                itemMargin: {
+                                    horizontal: 10,
+                                    vertical: 5
                                 }
                             }
                         });
 
+                        chart.render();
+
+                        // Update the chart series with the latest data
+                        chart.updateSeries([data.average_active_operators, data.average_non_active_operators]);
                     }
                 });
-
-
             }
+
+            // ignition()
+
+            // function ignition() {
+            //     $.ajax({
+            //         url: "{{ url('/stats/control/ignition') }}",
+            //         method: "GET",
+            //         dataType: "json",
+            //         success: function (data) {
+            //             var labels = [];
+            //             var values = [];
+            //             for (let property in data[0]) {
+            //                 if (property == "moving")
+            //                     labels.push("{{ __('messages.working') }}");
+            //                 if (property == "idle")
+            //                     labels.push("{{ __('messages.status_idling') }}");
+            //                 // if (property == "maintenance_on")
+            //                 //     labels.push("{{ __('messages.maintenance') }}");
+            //                 // values.push(data[0][property]);
+            //             }
+
+            //             // Get the canvas element
+            //             var ctx = document.getElementById('ignitionOnChart').getContext('2d');
+
+            //             // Create the chart
+            //             var myChart = new Chart(ctx, {
+            //                 type: 'bar',
+            //                 data: {
+            //                     labels: labels,
+            //                     datasets: [{
+            //                         data: values,
+            //                         // url: "{{ url('/stats/control/ignition') }}",
+            //                         label: "{{ __('messages.switched_on') }}",
+            //                         backgroundColor: '#f9c95b',
+            //                     }]
+            //                 },
+            //                 options: {
+            //                     indexAxis: 'y',
+            //                     responsive: false,
+            //                     plugins: {
+            //                         tooltip: {
+            //                             callbacks: {
+            //                                 label: function (context) {
+            //                                     return context.label + ": " + context.parsed.x;
+            //                                 }
+            //                             }
+            //                         }
+            //                     },
+            //                     scales: {
+            //                         y: {
+            //                             beginAtZero: true,
+            //                             grid: {
+            //                                 display: false
+            //                             },
+            //                             title: {
+            //                                 display: false,
+            //                                 text: "{{ __('messages.status') }}"
+            //                             },
+            //                             ticks: {
+            //                                 crossAlign: "far",
+            //                             },
+            //                         },
+            //                         x: {
+            //                             grid: {
+            //                                 display: false
+            //                             },
+            //                             title: {
+            //                                 display: true,
+            //                                 text: "{{ __('messages.number_of_cases') }}"
+            //                             },
+            //                             ticks: {
+            //                                 precision: 0
+            //                             }
+            //                         }
+            //                     },
+            //                 }
+            //             });
+
+            //             var labels = [];
+            //             var values = [];
+
+            //             for (let property in data[1]) {
+            //                 if (property == "moving_off")
+            //                     labels.push("{{ __('messages.transit') }}");
+            //                 if (property == "stopped")
+            //                     labels.push("{{ __('messages.available') }}");
+            //                 if (property == "maintenance_off")
+            //                     labels.push("{{ __('messages.maintenance') }}");
+            //                 values.push(data[1][property]);
+            //             }
+
+
+            //             // Get the canvas element
+            //             var ctx = document.getElementById('ignitionOffChart').getContext('2d');
+
+            //             // Create the chart
+            //             var myChart = new Chart(ctx, {
+            //                 type: 'bar',
+            //                 data: {
+            //                     labels: labels,
+            //                     datasets: [{
+            //                         data: values,
+            //                         label: "{{ __('messages.off') }}",
+            //                         backgroundColor: '#8c6d73',
+            //                     }]
+            //                 },
+            //                 options: {
+            //                     indexAxis: 'y',
+            //                     responsive: false,
+            //                     plugins: {
+            //                         tooltip: {
+            //                             callbacks: {
+            //                                 label: function (context) {
+            //                                     return context.label + ": " + context.parsed.x;
+            //                                 }
+            //                             }
+            //                         }
+            //                     },
+            //                     scales: {
+            //                         y: {
+            //                             beginAtZero: true,
+            //                             grid: {
+            //                                 display: false
+            //                             },
+            //                             title: {
+            //                                 display: false,
+            //                                 text: "{{ __('messages.status') }}"
+            //                             },
+            //                             ticks: {
+            //                                 crossAlign: "far",
+            //                             },
+            //                         },
+            //                         x: {
+            //                             grid: {
+            //                                 display: false
+            //                             },
+            //                             ticks: {
+            //                                 precision: 0
+            //                             },
+            //                             title: {
+            //                                 display: true,
+            //                                 text: "{{ __('messages.number_of_cases') }}"
+            //                             },
+            //                         }
+            //                     }
+            //                 }
+            //             });
+
+            //         }
+            //     });
+            // }
 
 
             idle_operators()
             function idle_operators() {
 
                 $.ajax({
-                    url: "{{ url('/stats/working/hours') }}" + "/" + $("#from").val() + "/" + $("#to").val(),
+                    url: "{{ url('historical/stats/working/hours') }}" + "/" + $("#from").val() + "/" + $("#to").val(),
                     method: "GET",
                     dataType: "json",
                     success: function (data) {
-
-                        $("#idle_count").html((data.time).toFixed(1) + " Hrs")
-
+                        $("#working_hours").html((parseFloat(data.working_hours) || 0).toFixed(1) + " Hrs");
+                        $("#displacement_hours").html((parseFloat(data.displacement_hours) || 0).toFixed(1) + " Hrs");
+                        $("#traveling_hours").html((parseFloat(data.traveling_hours) || 0).toFixed(1) + " Hrs");
                     }
                 })
 
+
                 $.ajax({
-                    url: "{{ url('/stats/operator/idling') }}" + "/" + $("#from").val() + "/" + $("#to").val(),
+                    url: "{{ url('historical/stats/operator/idling') }}" + "/" + $("#from").val() + "/" + $("#to").val(),
                     method: "GET",
                     dataType: "json",
                     success: function (data) {
 
-                        var html = ''
-                        var response = []
+                        var html = '';
                         if (data.length > 0) {
-                            data.forEach(element => {
-                                response.push([element.name, element.idle])
-                            });
-                            response.sort((a, b) => b[1] - a[1]);
-
-
-                            response.forEach((element, index) => {
+                            data.forEach((element, index) => {
                                 if (index < 5) {
-                                    html += '<tr>'
-                                    html += '<th>' + element[0] + '</th>'
-                                    html += '<td>' + element[1] + '</td>'
-                                    html += '</tr>'
+                                    html += '<tr>';
+                                    html += '<th>' + element.name + '</th>';
+                                    html += '<td>' + element.idle + '</td>';
+                                    html += '</tr>';
                                 }
                             });
                         } else {
-                            html = '<tr><td>No Operators</td></tr>'
+                            html = '<tr><td colspan="2">No Operators</td></tr>';
                         }
-                        $("#operatorsIdling").html(html)
-
+                        $("#operatorsIdling").html(html);
                     }
-                })
-
+                });
             }
 
 
             getAlarms();
             // setInterval(getAlarms, 5000);
 
+
             var allAlarms = [];
 
             function getAlarms() {
                 $.ajax({
-                    url: "{{ url('/stats/events/locations') }}" + "/" + $("#from").val() + "/" + $("#to").val(),
+                    url: "{{ url('historical/stats/events/locations') }}" + "/" + $("#from").val() + "/" + $("#to").val(),
                     method: "GET",
                     dataType: "json",
                     success: function (data) {
 
                         allAlarms = data
 
-                        $("#acceleration").html(data.harshAcceleration.length)
-                        $("#braking").html(data.hardBreaking.length)
-                        $("#impacts").html(data.impacts.length)
-                        $("#overspeed").html(data.overspeed.length)
+                        $("#acceleration").html(data.hardAcceleration ? data.hardAcceleration.length : 0)
+                        $("#braking").html(data.hardBraking ? data.hardBraking.length : 0)
+                        $("#impacts").html(data.impacts ? data.impacts.length : 0)
+                        $("#overspeed").html(data.OverSpeed ? data.OverSpeed.length : 0)
+
 
                         $("#hardBreaking_operators").html(data.hardBreaking_operators)
                         $("#harshAcceleration_operators").html(data.harshAcceleration_operators)
@@ -1128,17 +1218,15 @@
                         leafletTitleLayer.addTo(leaflet)
                         // L.control.layers(baseMaps).addTo(leaflet);
 
-                        addGeofences(data.geofences);
-
+                        addGeofences(data.geofences)
                     }
                 });
             }
 
 
             function addGeofences(geofences) {
-
                 if (geofences !== undefined) {
-                    // alert()
+
                     geofences.forEach(element => {
 
                         // Sample geofence data
@@ -1199,7 +1287,7 @@
                 addGeofences(allAlarms.geofences)
 
 
-                if (allAlarms.hardBreaking !== undefined && allAlarms.hardBreaking.length != 0) {
+                if (allAlarms.hardBraking !== undefined && allAlarms.hardBraking.length != 0) {
 
                     // Iterate through the array and add red markers to the map
                     allAlarms.hardBreaking.forEach((item) => {
@@ -1209,7 +1297,6 @@
                             }).addTo(leaflet);
 
                             let operator_name = item.operator !== undefined ? item.operator.name : 'No Operador';
-
                             // You can customize the marker icon and popup content as needed
                             marker.bindPopup(
                                 `Operator: ${operator_name}<br>Forklift: ${item.forklift.make} - ${item.forklift.reg_no}<br>Speed: ${(item.speed * 1.85).toFixed(1)} kmh<br>Event Time: ${item.eventtime}`
@@ -1219,13 +1306,14 @@
 
                     leaflet.setView([allAlarms.hardBreaking[0].latitude, allAlarms.hardBreaking[0].longitude], 17);
 
-
                 } else {
                     toastr.error('{{ __('messages.no_data_found') }}');
                 }
+
                 setTimeout(() => {
                     leaflet.invalidateSize();
-                }, 1000);
+                }, 1500);
+
             }
 
             function accelerationLocations() {
@@ -1243,10 +1331,8 @@
                 addGeofences(allAlarms.geofences)
 
 
-
-                if (allAlarms.harshAcceleration !== undefined && allAlarms.harshAcceleration.length != 0) {
-                    // Iterate through the array and add red markers to the map
-                    allAlarms.harshAcceleration.forEach((item) => {
+                if (allAlarms.hardAcceleration !== undefined && allAlarms.hardAcceleration.length != 0) {
+                    allAlarms.hardAcceleration.forEach((item) => {
                         if (item.latitude !== null && item.longitude !== null) {
                             const marker = L.marker([item.latitude, item.longitude], {
                                 icon: redIcon
@@ -1260,27 +1346,22 @@
                         }
                     });
 
-                    leaflet.setView([allAlarms.harshAcceleration[0].latitude, allAlarms.harshAcceleration[0].longitude], 17);
+                    leaflet.setView([allAlarms.hardAcceleration[0].latitude, allAlarms.hardAcceleration[0].longitude], 17);
 
                 } else {
                     toastr.error('{{ __('messages.no_data_found') }}');
                 }
-
                 setTimeout(() => {
                     leaflet.invalidateSize();
                 }, 1500);
-
 
             }
 
             function impactLocations() {
 
                 leaflet.eachLayer(function (layer) {
-                    // Check if the layer is a polygon
                     if (layer instanceof L.Polygon && layer !== leafletTitleLayer) {
-                        // Do nothing or handle polygons differently if needed
                     } else {
-                        // Remove the layer if it's not a polygon
                         leaflet.removeLayer(layer);
                     }
                 });
@@ -1289,8 +1370,6 @@
                 addGeofences(allAlarms.geofences)
 
                 if (allAlarms.impacts !== undefined && allAlarms.impacts.length != 0) {
-
-                    // Iterate through the array and add red markers to the map
                     allAlarms.impacts.forEach((item) => {
                         if (item.latitude !== null && item.longitude !== null) {
                             const marker = L.marker([item.latitude, item.longitude], {
@@ -1298,7 +1377,6 @@
                             }).addTo(leaflet);
 
                             let operator_name = item.operator !== undefined ? item.operator.name : 'No Operador';
-                            // You can customize the marker icon and popup content as needed
                             marker.bindPopup(
                                 `Operator: ${operator_name}<br>Forklift: ${item.forklift.make} - ${item.forklift.reg_no}<br>Speed: ${(item.speed * 1.85).toFixed(1)} kmh<br>Event Time: ${item.eventtime}`
                             );
@@ -1316,47 +1394,128 @@
                 }, 1500);
             }
 
-            function overspeedLocations() {
+            function showHeatMap() {
+                if (allAlarms.hardAcceleration !== undefined && allAlarms.hardAcceleration.length !== 0) {
+                    const heatmapData = processHeatMapData(allAlarms.hardAcceleration);
+                    renderHeatMap(heatmapData);
+                    $('#heatMapModal').modal('show');
 
-                leaflet.eachLayer(function (layer) {
-                    // Check if the layer is a polygon
-                    if (layer instanceof L.Polygon && layer !== leafletTitleLayer) {
-                        // Do nothing or handle polygons differently if needed
-                    } else {
-                        // Remove the layer if it's not a polygon
-                        leaflet.removeLayer(layer);
+                    if (allAlarms.hardBraking.length !== undefined && allAlarms.hardBraking.length !== 0) {
+                        const heatmapData = processHeatMapData(allAlarms.hardBraking.length);
+                        renderHeatMap(heatmapData);
+                        $('#heatMapModal').modal('show');
                     }
-                });
-
-                leafletTitleLayer.addTo(leaflet)
-                addGeofences(allAlarms.geofences)
-
-                if (allAlarms.overspeed !== undefined && allAlarms.overspeed.length != 0) {
-
-                    allAlarms.overspeed.forEach((item) => {
-                        if (item.latitude !== null && item.longitude !== null) {
-                            const marker = L.marker([item.latitude, item.longitude], {
-                                icon: redIcon
-                            }).addTo(leaflet);
-
-                            let operator_name = item.operator !== undefined ? item.operator.name : 'No Operador';
-                            // You can customize the marker icon and popup content as needed
-                            marker.bindPopup(
-                                `Operator: ${operator_name}<br>Forklift: ${item.forklift.make} - ${item.forklift.reg_no}<br>Speed: ${(item.speed * 1.85).toFixed(1)} kmh<br>Event Time: ${item.eventtime}`
-                            );
-                        }
-                    });
-
-                    leaflet.setView([allAlarms.overspeed[0].latitude, allAlarms.overspeed[0].longitude], 17);
-
-
+                    if (allAlarms.impacts !== undefined && allAlarms.impacts.length != 0) {
+                        const heatmapData = processHeatMapData(allAlarms.impacts);
+                        renderHeatMap(heatmapData);
+                        $('#heatMapModal').modal('show');
+                    }
+                    if (allAlarms.OverSpeed !== undefined && allAlarms.OverSpeed.length != 0) {
+                        const heatmapData = processHeatMapData(allAlarms.OverSpeed);
+                        renderHeatMap(heatmapData);
+                        $('#heatMapModal').modal('show');
+                    }
                 } else {
                     toastr.error('{{ __('messages.no_data_found') }}');
                 }
-                setTimeout(() => {
-                    leaflet.invalidateSize();
-                }, 1500);
+            }
+
+            function processHeatMapData(harshAccelerationData) {
+
+                const seriesMap = new Map();
+
+                harshAccelerationData.forEach((item) => {
+                    const eventDate = new Date(item.eventtime);
+                    const dateKey = eventDate.toISOString().split('T')[0];
+                    const operatorName = item.operator !== undefined ? item.operator.name : 'No Operator';
+                    const speed = (item.speed * 1.85).toFixed(1);
+
+                    if (!seriesMap.has(operatorName)) {
+                        seriesMap.set(operatorName, {});
+                    }
+
+                    seriesMap.get(operatorName)[dateKey] = speed;
+                });
+
+
+                const categories = Array.from(seriesMap.keys());
+                const series = [];
+
+                const uniqueDates = new Set();
+                seriesMap.forEach((operatorData) => {
+                    Object.keys(operatorData).forEach((date) => uniqueDates.add(date));
+                });
+
+                Array.from(uniqueDates).sort().forEach((date) => {
+                    const data = categories.map((operator) => {
+                        return seriesMap.get(operator)[date] || null;
+                    });
+                    series.push({
+                        name: date,
+                        data: data
+                    });
+                });
+
+                return { series, categories };
+            }
+
+            function renderHeatMap(data) {
+                var options = {
+                    series: data.series,
+                    chart: {
+                        height: 350,
+                        type: 'heatmap',
+                    },
+                    plotOptions: {
+                        heatmap: {
+                            shadeIntensity: 0.5,
+                            colorScale: {
+                                ranges: [{
+                                    from: -30,
+                                    to: 5,
+                                    name: 'low',
+                                    color: '#00FF00'
+                                },
+                                {
+                                    from: 6,
+                                    to: 20,
+                                    name: 'medium',
+                                    color: '#0000FF'
+                                },
+                                {
+                                    from: 21,
+                                    to: 45,
+                                    name: 'high',
+                                    color: '#FFFF00'
+                                },
+                                {
+                                    from: 46,
+                                    to: 55,
+                                    name: 'extreme',
+                                    color: '#FF0000'
+                                }]
+                            }
+                        }
+                    },
+                    dataLabels: {
+                        enabled: false
+                    },
+                    xaxis: {
+                        categories: data.categories,
+                        // title: {
+                        //     text: 'Operator'
+                        // }
+                    },
+                    yaxis: {
+                        categories: data.series.map((s) => s.name),
+                        title: {
+                            text: 'Date'
+                        }
+                    }
+                };
+
+                var chart = new ApexCharts(document.querySelector("#chart_10"), options);
+                chart.render();
             }
         </script>
-
         @include('user.include.footer')

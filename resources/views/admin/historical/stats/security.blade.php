@@ -68,7 +68,8 @@
                                             <div class=" row">
                                                 <div class="col-md-12">
                                                     <p class="fs-4 bold-20" style="font-weight: 800">
-                                                        {{ __('messages.driver_license') }}</p>
+                                                        {{ __('messages.driver_license') }}
+                                                    </p>
                                                     <h2 class="p-4 text-center "
                                                         style="font-weight:bolder;font-size:30px;    color: #6b896b;"
                                                         id="license_count"> 0%</h2>
@@ -77,14 +78,16 @@
 
                                                 <div class="col-md-12">
                                                     <p class="fs-4 bold-20" style="font-weight: 800">
-                                                        {{ __('messages.forklift_handle_training') }}</p>
+                                                        {{ __('messages.forklift_handle_training') }}
+                                                    </p>
                                                     <h2 class="p-4 text-center  "
                                                         style="font-weight:bolder;font-size:30px;    color: #d7d29f;"
                                                         id="training_count"> 0%</h2>
                                                 </div>
                                                 <div class="col-md-12">
                                                     <p class="fs-4 bold-20" style="font-weight: 800">
-                                                        {{ __('messages.identity_card') }}</p>
+                                                        {{ __('messages.identity_card') }}
+                                                    </p>
                                                     <h2 class="p-4 text-center "
                                                         style="font-weight:bolder;font-size:30px;color:#d70504"
                                                         id="id_count"> 0%</h2>
@@ -102,13 +105,15 @@
                                             <div class="row text-center" style="margin-top: 95px;">
                                                 <div class="mb-2 col-md-6">
                                                     <p style="font-size:20px" class="fs-5 font-weight-bold ">
-                                                        {{ __('messages.yes') }}</p>
+                                                        {{ __('messages.yes') }}
+                                                    </p>
                                                     <h2 class="p-5 font-weight-bold"
                                                         style="font-size:40px;color: #6b896b;"> 0</h2>
                                                 </div>
                                                 <div class="mb-2 col-md-6">
                                                     <p style="font-size:20px" class="fs-5 font-weight-bold ">
-                                                        {{ __('messages.no') }}</p>
+                                                        {{ __('messages.no') }}
+                                                    </p>
                                                     <h2 class="p-5 font-weight-bold"
                                                         style="font-size:40px;color: #d70504;"> 0</h2>
                                                 </div>
@@ -126,14 +131,16 @@
                                             <div class="row text-center" style="margin-top: 95px;">
                                                 <div class="mb-2 col-md-6">
                                                     <p style="font-size:15px" class="fs-4 font-weight-bold bold-20">
-                                                        {{ __('messages.observation') }}</p>
+                                                        {{ __('messages.observation') }}
+                                                    </p>
                                                     <h2 class="p-5 font-weight-bold"
                                                         style="font-size:40px;color: #6b896b;" id="no_comments_count"> 0
                                                     </h2>
                                                 </div>
                                                 <div class="mb-2 col-md-6">
                                                     <p style="font-size:15px" class="font-weight-bold fs-4 bold-20">
-                                                        {{ __('messages.with_observation') }}</p>
+                                                        {{ __('messages.with_observation') }}
+                                                    </p>
                                                     <h2 class="p-5 font-weight-bold"
                                                         style="font-size:40px;color: #d70504;" id="observed_count"> 0
                                                     </h2>
@@ -150,18 +157,15 @@
                                             <h3>{{ __('messages.geofence_exit_alarm') }}</h3>
                                             <div class="row text-center">
                                                 <div class="mb-2 col-md-6">
-                                                    {{-- <p class="fs-4 bold-20"></p> --}}
                                                     <h2 class="px-5 " style="color: #f9c95b;font-size:40px;"
                                                         id="geofence_count"> 0</h2>
                                                     <h3>{{ __("messages.incidents") }}</h3>
 
                                                 </div>
                                                 <div class="mb-2 col-md-6">
-                                                    {{-- <p class="fs-4 bold-20"> </p> --}}
-                                                    {{-- <h2 class="p-5 " style="color: red;"> 0</h2> --}}
                                                     <button class="btn  show-locations"
                                                         style="background: orange;width: 150px;height: 60px;"
-                                                        type="geofence">{{ __('messages.location') }}</button>
+                                                        type="geofence">{{ __('messages.details') }}</button>
                                                 </div>
                                             </div>
 
@@ -176,7 +180,6 @@
                                             <h3>{{ __('messages.impacts') }}</h3>
                                             <div class="row text-center">
                                                 <div class="mb-2 col-md-6">
-                                                    {{-- <p class="fs-4 bold-20">Location of Impacts</p> --}}
                                                     <h2 class="px-5 " style="color: #d70504;font-size:40px;"
                                                         id="impacts_count">0</h2>
                                                     <h3>{{ __("messages.incidents") }}</h3>
@@ -187,7 +190,7 @@
                                                     {{-- <h2 class="p-5 " style="color: red;"> 0</h2> --}}
                                                     <button class="btn btn-danger show-locations"
                                                         style="width: 150px;height: 60px;"
-                                                        type="impacts">{{ __('messages.location') }}</button>
+                                                        type="impacts">{{ __('messages.details') }}</button>
 
                                                 </div>
                                             </div>
@@ -204,7 +207,7 @@
 
         <div class="modal fade p-5" id="activitiesModal" tabindex="-1" role="dialog"
             aria-labelledby="activitiesModalLabel" aria-hidden="true">
-            <div class="modal-dialog " role="document">
+            <div class="modal-dialog modal-lg" role="document">
                 <div class="modal-content">
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true" style="    float: right;margin: 5px;">&times;</span>
@@ -212,15 +215,13 @@
                     <table id="activities_table" class="table table-striped text-center">
                         <thead>
                             <tr>
+                                <th>{{ __("messages.operator") }}</th>
+                                <th>{{ __("messages.equipment") }} ID</th>
                                 <th>{{ __("messages.time") }}</th>
-                                <th>{{ __("messages.address") }}</th>
+                                <th>{{ __("messages.date") }}</th>
                             </tr>
                         </thead>
-                        <tbody id="activities_table_body">
-                            <tr>
-                                <td colspan='2'>{{ __("messages.no_data") }}</td>
-                            </tr>
-                        </tbody>
+                        <tbody id="activities_table_body"></tbody>
                     </table>
                 </div>
             </div>
@@ -265,7 +266,7 @@
 
             function countChecklists() {
                 $.ajax({
-                    url: "{{ url('admin/stats/checklists/count') }}" + "/" + $("#from").val() + "/" + $("#to").val(),
+                    url: "{{ url('admin/historical/stats/checklists/count') }}" + "/" + $("#from").val() + "/" + $("#to").val(),
                     method: "GET",
                     dataType: "json",
                     success: function (data) {
@@ -284,7 +285,7 @@
 
             function geofence() {
                 $.ajax({
-                    url: "{{ url('admin/stats/security/geofence') }}" + "/" + $("#from").val() + "/" + $("#to").val(),
+                    url: "{{ url('admin/historical/stats/security/geofence') }}" + "/" + $("#from").val() + "/" + $("#to").val(),
                     method: "GET",
                     dataType: "json",
                     beforeSend: function () {
@@ -302,7 +303,7 @@
 
             function impacts() {
                 $.ajax({
-                    url: "{{ url('admin/stats/security/impacts') }}" + "/" + $("#from").val() + "/" + $("#to").val(),
+                    url: "{{ url('admin/historical/stats/security/impacts') }}" + "/" + $("#from").val() + "/" + $("#to").val(),
                     method: "GET",
                     dataType: "json",
                     beforeSend: function () {
@@ -316,35 +317,53 @@
 
             }
 
+            function addTableRow(data) {
+                let row = `<tr>
+                                <td>${data[0]}</td>
+                                <td>${data[1]}</td>
+                                <td>${data[2]}</td>
+                                <td>${data[3]}</td>
+                            </tr>`;
+                $("#activities_table_body").append(row);
+            }
+
             $(".show-locations").on('click', function () {
                 $("#activities_table_body").html('');
                 let type = $(this).attr('type');
+
                 if (type == "geofence") {
                     for (let i = 0; i < geoLocations.length; i++) {
-                        addTableRow([geoLocations[i].eventtime.split(" ")[1], geoLocations[i].address])
+                        let operator = geoLocations[i].operator ? geoLocations[i].operator.name : 'N/A';
+                        let equipmentId = geoLocations[i].forklift ? geoLocations[i].forklift.reg_no : 'N/A';
+
+                        let eventTime = geoLocations[i].event_time.split(" ");
+                        let time = eventTime[1];
+                        let date = eventTime[0];
+
+                        let event = geoLocations[i].position ? geoLocations[i].position.event : 'N/A';
+                        addTableRow([operator, equipmentId, date, time, event]);
                     }
                 }
+
                 if (type == "impacts") {
                     for (let i = 0; i < impactLocations.length; i++) {
-                        addTableRow([impactLocations[i].eventtime.split(" ")[1], impactLocations[i].address])
+                        let operator = impactLocations[i].operator ? impactLocations[i].operator.name : 'N/A';
+                        let equipmentId = impactLocations[i].forklift ? impactLocations[i].forklift.reg_no : 'N/A';
+
+                        let eventTime = impactLocations[i].event_time.split(" ");
+                        let time = eventTime[1];
+                        let date = eventTime[0];
+
+                        let event = impactLocations[i].position ? impactLocations[i].position.event : 'N/A';
+                        addTableRow([operator, equipmentId, date, time, event]);
                     }
                 }
+                // else {
+                //     $("#activities_table_body").html('<tr><td colspan="5" class="text-center text-danger">No Data</td></tr>');
+                // }
+
                 $("#activitiesModal").modal("show");
-
             });
-
-
-            function addTableRow(data) {
-                var table = document.getElementById("activities_table");
-                var tbody = table.getElementsByTagName('tbody')[0];
-
-                var row = tbody.insertRow();
-
-                for (var i = 0; i < data.length; i++) {
-                    var cell = row.insertCell(i);
-                    cell.innerHTML = data[i];
-                }
-            }
         </script>
 
 

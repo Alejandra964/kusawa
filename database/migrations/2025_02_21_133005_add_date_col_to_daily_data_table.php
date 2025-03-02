@@ -22,7 +22,7 @@ return new class extends Migration
         Schema::table('operator_usages', function (Blueprint $table) {
             $table->date('usage_date')->nullable();
         });
-    }
+    }   
 
 
     public function down(): void

@@ -8,4 +8,14 @@ use Illuminate\Database\Eloquent\Model;
 class Event extends Model
 {
     use HasFactory;
+
+    public function forklift()
+    {
+        return $this->hasOne(Forklift::class, 'id', 'forklift_id');
+    }
+
+    public function operator()
+    {
+        return $this->hasOne(User::class, 'id', 'operator_id');
+    }
 }
