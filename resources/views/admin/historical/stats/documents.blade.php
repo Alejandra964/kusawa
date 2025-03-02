@@ -202,7 +202,6 @@
 
 <script type="text/javascript">
     $("#historical_main_menu").addClass("menu-item-open");
-    $("#historical_dashboard_toggle_menu").addClass("menu-item-open");
     $("#historical_stats_main_menu").addClass("menu-item-open");
     $("#historical_stats_document_menu").addClass("menu-item-active");
     $("#historical_stats_document_menu .menu-text").addClass("text-light");

@@ -313,18 +313,31 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::get('historical/stats/security', [AdminHistoricalReportController::class, 'security']);
   Route::get('historical/stats/scoring', [AdminHistoricalReportController::class, 'scoring']);
   Route::get('historical/stats/documents', [AdminHistoricalReportController::class, 'documents']);
+  Route::get('historical/stats/control/status', [AdminHistoricalReportController::class, 'status']);
+  Route::get('historical/stats/control/operator', [AdminHistoricalReportController::class, 'getOperatorStats']);
+  Route::get('historical/stats/working/hours/{from}/{to}', [AdminHistoricalReportController::class, 'working_hours']);
+  Route::get('historical/stats/operator/idling/{from}/{to}', [AdminHistoricalReportController::class, 'idleEvents']);
+  Route::get('historical/stats/events/locations/{from}/{to}', [AdminHistoricalReportController::class, 'eventsLocations']);
+  Route::get('historical/stats/checklists/count/{from}/{to}', [AdminHistoricalReportController::class, 'countChecklists']);
+  Route::get('historical/stats/checklist/inspection/operator/{from}/{to}', [AdminHistoricalReportController::class, 'inspection_operator']);
+  Route::get('historical/stats/checklist/inspection/forklift/{from}/{to}', [AdminHistoricalReportController::class, 'forklift_operator']);
+  Route::get('historical/maintenance/stats/by-equipment/{from}/{to}', [AdminHistoricalReportController::class, 'getMaintenanceByEquipment']);
+  Route::get('historical/maintenance/hours-by-equipment/{from}/{to}', [AdminHistoricalReportController::class, 'getMaintenanceHoursByEquipment']);
+  Route::get('historical/stats/security/geofence/{from}/{to}', [AdminHistoricalReportController::class, 'geofence']);
+  Route::get('historical/stats/security/impacts/{from}/{to}', [AdminHistoricalReportController::class, 'impacts']);
+  Route::get('historical/stats/scoring/forklift', [AdminHistoricalReportController::class, 'forklift_scoring']);
+  Route::get('historical/stats/scoring/operator/{from}/{to}', [AdminHistoricalReportController::class, 'operator_scoring']);
+  Route::get('historical/stats/productivity/utilization/{from}/{to}', [AdminHistoricalReportController::class, 'utilization']);
+  Route::get('historical/stats/productivity/idle/events/{from}/{to}', [AdminHistoricalReportController::class, 'idlingEvents']);
+  Route::get('historical/stats/productivity/gross/utilization/{from}/{to}', [AdminHistoricalReportController::class, 'grossUtilization']);
+  Route::get('historical/equipment-hours/{from}/{to}', [AdminHistoricalReportController::class, 'equipmentHours']);
 
   Route::get('/stats/checklists', [AdminRealTimeReportController::class, 'checklists']);
-  Route::get('/stats/checklists/count/{from}/{to}', [AdminRealTimeReportController::class, 'countChecklists']);
   Route::get('/stats/checklists/distribution/{from}/{to}', [AdminRealTimeReportController::class, 'distribution']);
   Route::get('/stats/checklists/remark/{from}/{to}', [AdminRealTimeReportController::class, 'remark']);
 
   Route::get('/stats/control', [AdminRealTimeReportController::class, 'control']);
-  Route::get('/stats/control/status', [AdminRealTimeReportController::class, 'status']);
   Route::get('/stats/control/ignition', [AdminRealTimeReportController::class, 'ignition']);
-  Route::get('/stats/working/hours/{from}/{to}', [AdminRealTimeReportController::class, 'working_hours']);
-  Route::get('/stats/operator/idling/{from}/{to}', [AdminRealTimeReportController::class, 'idleEvents']);
-  Route::get('/stats/events/locations/{from}/{to}', [AdminRealTimeReportController::class, 'eventsLocations']);
 
   Route::get('/stats/maintenance', [AdminRealTimeReportController::class, 'maintenance']);
   Route::get('/stats/maintenance/count/{from}/{to}', [AdminRealTimeReportController::class, 'maintenanceCount']);
@@ -333,17 +346,23 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::get('/stats/maintenance/odometer', [AdminRealTimeReportController::class, 'odometerMaintenance']);
   Route::get('/stats/maintenance/alarms/{from}/{to}', [AdminRealTimeReportController::class, 'alarms']);
   Route::get('/stats/maintenance/accumulated/hours', [AdminRealTimeReportController::class, 'accumulatedHours']);
+  Route::get('/stats/checklists/count/{from}/{to}', [AdminRealTimeReportController::class, 'countChecklists']);
+  Route::get('/stats/control/status', [AdminRealTimeReportController::class, 'status']);
+  Route::get('/stats/working/hours/{from}/{to}', [AdminRealTimeReportController::class, 'working_hours']);
+  Route::get('/stats/operator/idling/{from}/{to}', [AdminRealTimeReportController::class, 'idleEvents']);
+  Route::get('/stats/events/locations/{from}/{to}', [AdminRealTimeReportController::class, 'eventsLocations']);
+
 
   Route::get('/stats/productivity', [AdminRealTimeReportController::class, 'productivity']);
   Route::get('/stats/productivity/utilization/{from}/{to}', [AdminRealTimeReportController::class, 'utilization']);
   Route::get('/stats/productivity/inactivity/{from}/{to}', [AdminRealTimeReportController::class, 'inactivity']);
   Route::get('/stats/productivity/gross/utilization/{from}/{to}', [AdminRealTimeReportController::class, 'grossUtilization']);
   Route::get('/stats/productivity/idle/events/{from}/{to}', [AdminRealTimeReportController::class, 'idlingEvents']);
+  Route::get('/stats/security/geofence/{from}/{to}', [AdminRealTimeReportController::class, 'geofence']);
+  Route::get('/stats/security/impacts/{from}/{to}', [AdminRealTimeReportController::class, 'impacts']);
 
   Route::get('/stats/security', [AdminRealTimeReportController::class, 'security']);
   Route::get('/stats/security/operator', [AdminRealTimeReportController::class, 'operator']);
-  Route::get('/stats/security/geofence/{from}/{to}', [AdminRealTimeReportController::class, 'geofence']);
-  Route::get('/stats/security/impacts/{from}/{to}', [AdminRealTimeReportController::class, 'impacts']);
 
 
   Route::get('/stats/scoring', [AdminRealTimeReportController::class, 'scoring']);
@@ -612,18 +631,37 @@ Route::group(['middleware' => ['userauth']], function () {
   Route::get('historical/stats/security', [UserHistoricalReportController::class, 'security']);
   Route::get('historical/stats/scoring', [UserHistoricalReportController::class, 'scoring']);
   Route::get('historical/stats/documents', [UserHistoricalReportController::class, 'documents']);
+  Route::get('historical/stats/control/status', [UserHistoricalReportController::class, 'status']);
+  Route::get('historical/stats/control/operator', [UserHistoricalReportController::class, 'getOperatorStats']);
+  Route::get('historical/stats/working/hours/{from}/{to}', [UserHistoricalReportController::class, 'working_hours']);
+  Route::get('historical/stats/operator/idling/{from}/{to}', [UserHistoricalReportController::class, 'idleEvents']);
+  Route::get('historical/stats/events/locations/{from}/{to}', [UserHistoricalReportController::class, 'eventsLocations']);
+  Route::get('historical/stats/checklists/count/{from}/{to}', [UserHistoricalReportController::class, 'countChecklists']);
+  Route::get('historical/stats/checklist/inspection/operator/{from}/{to}', [UserHistoricalReportController::class, 'inspection_operator']);
+  Route::get('historical/stats/checklist/inspection/forklift/{from}/{to}', [UserHistoricalReportController::class, 'forklift_operator']);
+  Route::get('historical/maintenance/stats/by-equipment/{from}/{to}', [UserHistoricalReportController::class, 'getMaintenanceByEquipment']);
+  Route::get('historical/maintenance/hours-by-equipment/{from}/{to}', [UserHistoricalReportController::class, 'getMaintenanceHoursByEquipment']);
+  Route::get('historical/stats/security/geofence/{from}/{to}', [UserHistoricalReportController::class, 'geofence']);
+  Route::get('historical/stats/security/impacts/{from}/{to}', [UserHistoricalReportController::class, 'impacts']);
+  Route::get('historical/stats/scoring/forklift', [UserHistoricalReportController::class, 'forklift_scoring']);
+  Route::get('historical/stats/scoring/operator/{from}/{to}', [UserHistoricalReportController::class, 'operator_scoring']);
+
+  Route::get('historical/stats/productivity/utilization/{from}/{to}', [UserHistoricalReportController::class, 'utilization']);
+  Route::get('historical/stats/productivity/idle/events/{from}/{to}', [UserHistoricalReportController::class, 'idlingEvents']);
+  Route::get('historical/stats/productivity/gross/utilization/{from}/{to}', [UserHistoricalReportController::class, 'grossUtilization']);
+  Route::get('historical/equipment-hours/{from}/{to}', [UserHistoricalReportController::class, 'equipmentHours']);
+  
 
   Route::get('/stats/checklists', [UserRealTimeReportController::class, 'checklists']);
-  Route::get('/stats/checklists/count/{from}/{to}', [UserRealTimeReportController::class, 'countChecklists']);
   Route::get('/stats/checklists/distribution/{from}/{to}', [UserRealTimeReportController::class, 'distribution']);
   Route::get('/stats/checklists/remark/{from}/{to}', [UserRealTimeReportController::class, 'remark']);
 
   Route::get('/stats/control', [UserRealTimeReportController::class, 'control']);
-  Route::get('/stats/events/locations/{from}/{to}', [UserRealTimeReportController::class, 'eventsLocations']);
-  Route::get('/stats/operator/idling/{from}/{to}', [UserRealTimeReportController::class, 'idleEvents']);
-  Route::get('/stats/working/hours/{from}/{to}', [UserRealTimeReportController::class, 'working_hours']);
   Route::get('/stats/control/status', [UserRealTimeReportController::class, 'status']);
   Route::get('/stats/control/ignition', [UserRealTimeReportController::class, 'ignition']);
+  Route::get('/stats/working/hours/{from}/{to}', [UserRealTimeReportController::class, 'working_hours']);
+  Route::get('/stats/operator/idling/{from}/{to}', [UserRealTimeReportController::class, 'idleEvents']);
+  Route::get('/stats/events/locations/{from}/{to}', [UserRealTimeReportController::class, 'eventsLocations']);
 
   Route::get('/stats/maintenance', [UserRealTimeReportController::class, 'maintenance']);
   Route::get('/stats/maintenance/count/{from}/{to}', [UserRealTimeReportController::class, 'maintenanceCount']);
@@ -632,11 +670,12 @@ Route::group(['middleware' => ['userauth']], function () {
   Route::get('/stats/maintenance/odometer', [UserRealTimeReportController::class, 'odometerMaintenance']);
   Route::get('/stats/maintenance/alarms/{from}/{to}', [UserRealTimeReportController::class, 'alarms']);
   Route::get('/stats/maintenance/accumulated/hours', [UserRealTimeReportController::class, 'accumulatedHours']);
+  Route::get('/stats/checklists/count/{from}/{to}', [UserRealTimeReportController::class, 'countChecklists']);
+  Route::get('/stats/security/geofence/{from}/{to}', [UserRealTimeReportController::class, 'geofence']);
+  Route::get('/stats/security/impacts/{from}/{to}', [UserRealTimeReportController::class, 'impacts']);
 
   Route::get('/stats/security', [UserRealTimeReportController::class, 'security']);
   Route::get('/stats/security/operator', [UserRealTimeReportController::class, 'operator']);
-  Route::get('/stats/security/geofence/{from}/{to}', [UserRealTimeReportController::class, 'geofence']);
-  Route::get('/stats/security/impacts/{from}/{to}', [UserRealTimeReportController::class, 'impacts']);
 
   Route::get('/stats/productivity', [UserRealTimeReportController::class, 'productivity']);
   Route::get('/stats/productivity/utilization/{from}/{to}', [UserRealTimeReportController::class, 'utilization']);

@@ -13,4 +13,9 @@ class OperatorUsage extends Model
     {
         return $this->hasMany(Event::class, 'operator_id', 'operator_id');
     }
+
+    public function user()
+    {
+        return $this->hasOne(User::class, 'id', 'operator_id');
+    }
 }

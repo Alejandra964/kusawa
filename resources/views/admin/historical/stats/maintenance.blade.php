@@ -63,8 +63,44 @@
                     <div class="mb-4 col-md-4" style="min-height: 400px;">
                         <div class="card h-md-100 p-1" dir="ltr">
                             <div class="card-body row align-items-center" style="min-height:400px">
-                                <div class="mb-2">
-                                    {{-- <h3>Operators</h3> --}}
+
+                                <div class="col-md-4">
+                                    <p class="fs-4 bold-20">{{ __('messages.preventive') }}</p>
+                                    <h2 class="p-5" style="color:#2d6e66" id="preventive_count"> 0</h2>
+
+                                </div>
+                                <div class="col-md-4">
+                                    <p class="fs-4 bold-20">{{ __('messages.corrective') }}</p>
+                                    <h2 class="p-5" style="color:#d70504" id="corrective_count"> 0</h2>
+
+                                </div>
+                                <div class="col-md-4">
+                                    <p class="fs-4 bold-20">{{ __('messages.general') }}</p>
+                                    <h2 class="p-5" style="color:#d70504" id="general_count"> 0</h2>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="mb-4 col-md-8" style="min-height: 400px;">
+                        <div class="card h-md-100 p-1" dir="ltr">
+                            <div class="card-body row align-items-center" style="min-height:400px">
+                                <div class="mb-2 w-100"> <!-- Add w-100 to make the container full width -->
+                                    <h4 class="mb-2 text-center">{{ __('messages.maintenance_by_equipment') }}</h4>
+                                    <div id="maintenanceTypeChart" style="width: 100%; height: 250px;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4 col-md-4" style="min-height: 400px;">
+                        <div class="card h-md-100 p-1" dir="ltr">
+
+                            <div class="card-body row align-items-center" style="min-height:400px">
+                                <div class="col-md-12 mb-2">
+
                                     <div class=" row">
                                         <div class="mb-2 col-md-6">
                                             <p class="fs-4 bold-20">{{ __('messages.status_maintenance') }}</p>
@@ -76,21 +112,6 @@
                                             <p class="fs-4 bold-20">% {{ __('messages.fleet') }}</p>
                                             <h2 class="p-5 " style="color: #6b869b;" id="fleet_percentage"> 0%</h2>
                                         </div>
-                                        <div class="mb-2 col-md-4">
-                                            <p class="fs-4 bold-20">{{ __('messages.preventive') }}</p>
-                                            <h2 class="p-5" style="color:#2d6e66" id="preventive_count"> 0</h2>
-
-                                        </div>
-                                        <div class="mb-2 col-md-4">
-                                            <p class="fs-4 bold-20">{{ __('messages.corrective') }}</p>
-                                            <h2 class="p-5" style="color:#d70504" id="corrective_count"> 0</h2>
-
-                                        </div>
-                                        <div class="mb-2 col-md-4">
-                                            <p class="fs-4 bold-20">{{ __('messages.general') }}</p>
-                                            <h2 class="p-5" style="color:#d70504" id="general_count"> 0</h2>
-
-                                        </div>
 
                                     </div>
 
@@ -98,86 +119,26 @@
                             </div>
                         </div>
                     </div>
-                    <div class="mb-4 col-md-4" style="min-height: 400px;">
+
+                    <div class="mb-4 col-md-8" style="min-height: 400px;">
                         <div class="card h-md-100 p-1" dir="ltr">
                             <div class="card-body row align-items-center" style="min-height:400px">
-                                <div class="mb-2">
-                                    <h4 class="mb-2">{{ __('messages.hours_remaining_for_preventive') }}</h4>
-                                    <canvas id="preventiveChart" height="250" width="250"></canvas>
+                                <div class="mb-2 w-100"> <!-- Add w-100 to make the container full width -->
+                                    <h4 class="mb-2 text-center">{{ __('messages.maintenance_hours') }}</h4>
+                                    <div id="maintenanceHoursChart" style="width: 100%; height: 250px;"></div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div class="mb-4 col-md-4" style="min-height: 400px;">
-                        <div class="card h-md-100 p-1" dir="ltr">
 
-                            <div class="card-body row align-items-center" style="min-height:400px">
-                                <div class="mb-2">
-                                    <h4>{{ __('messages.hours_remaining_for_general') }}</h4>
-                                    <canvas id="correctiveChart" height="250" width="250"></canvas>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mb-4 col-md-4" style="min-height: 400px;">
-                        <div class="card h-md-100 p-1" dir="ltr">
-
-                            <div class="card-body row align-items-center" style="min-height:400px">
-                                <div class="col-md-12 mb-2">
-                                    <h3 class="mb-3">{{ __('messages.alarms') }}</h3>
-                                    <div class=" row">
-                                        <div class="col-md-12">
-                                            <p class="fs-4 bold-20"> {{ __('messages.temperature') }}</p>
-                                            <h2 class="p-2 " style="color:#2d6e66" id="temperature_count"> 0</h2>
-
-                                        </div>
-
-                                        <div class="col-md-12">
-                                            <p class="fs-4 bold-20">{{ __('messages.oil_pressure') }}</p>
-                                            <h2 class="p-2 " style="color:#d7d29f" id="oil_count"> 0</h2>
-                                        </div>
-                                        <div class="col-md-12">
-                                            <p class="fs-4 bold-20">{{ __('messages.transmission') }} </p>
-                                            <h2 class="p-2 " style="    color: #d70504;" id="transmission_count"> 0
-                                            </h2>
-
-                                        </div>
-
-                                    </div>
-
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mb-4 col-md-4" style="min-height: 400px;">
-                        <div class="card h-md-100 p-1" dir="ltr">
-
-                            <div class="card-body row align-items-center" style="min-height:400px">
-                                <div class="mb-2">
-                                    <h4>{{ __('messages.odometer_general_forklift') }} </h4>
-                                    <canvas id="odometerChart" height="250" width="250"></canvas>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mb-4 col-md-4" style="min-height: 400px;">
-                        <div class="card h-md-100 p-1" dir="ltr">
-
-                            <div class="card-body row align-items-center" style="min-height:400px">
-                                <div class="col-md-12 mb-2">
-                                    <h4>{{ __('messages.accumulated_hours') }}</h4>
-                                    <canvas id="accumulatedChart" height="250" width="250"></canvas>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
                 </div>
-                {{-- </div>
-                </div> --}}
-
+                {{--
             </div>
-        </div>
+        </div> --}}
+
     </div>
+</div>
+</div>
 </div>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -185,24 +146,24 @@
 
 <script type="text/javascript">
     $("#historical_main_menu").addClass("menu-item-open");
-    $("#historical_dashboard_toggle_menu").addClass("menu-item-open");
     $("#historical_stats_main_menu").addClass("menu-item-open");
     $("#historical_stats_maintenance_menu").addClass("menu-item-active");
     $("#historical_stats_maintenance_menu .menu-text").addClass("text-light");
 
 
-    $("#search").on('click', function() {
-        alarms()
+    $("#search").on('click', function () {
         maintenance()
+        loadMaintenanceByEquipmentChart()
+        loadMaintenanceHoursChart()
     });
     maintenance()
 
     function maintenance() {
         $.ajax({
-            url: "{{ url('/admin/stats/maintenance/count') }}"  + "/" + $("#from").val() + "/" + $("#to").val(),
+            url: "{{ url('/admin/stats/maintenance/count') }}" + "/" + $("#from").val() + "/" + $("#to").val(),
             method: "GET",
             dataType: "json",
-            success: function(data) {
+            success: function (data) {
                 $("#maintenance_count").html(data.maintenance.length)
                 let percentage = (data.maintenance.length / data.all) * 100
                 $("#fleet_percentage").html(percentage.toFixed(0) + "%")
@@ -214,342 +175,218 @@
         });
     }
 
-    nextPreventive()
 
-    function nextPreventive() {
+    var maintenanceByEquipmentChart = null;
+
+    function loadMaintenanceByEquipmentChart() {
         $.ajax({
-            url: "{{ url('/admin/stats/maintenance/next/preventive') }}",
+            url: "{{ url('admin/historical/maintenance/stats/by-equipment') }}" + "/" + $("#from").val() + "/" + $("#to").val(),
             method: "GET",
             dataType: "json",
-            success: function(data) {
+            success: function (data) {
+                var equipmentIds = [];
+                var generalMaintenance = [];
+                var preventiveMaintenance = [];
+                var correctiveMaintenance = [];
 
-                // console.log(typeof(data));
-                var values = [0, 0, 0, 0, 0, 0];
-
-                Object.keys(data).forEach(key => {
-                    const value = data[key];
-                    if (value.hours < 26) {
-                        values[4]++
-
-                    } else if (value.hours < 51) {
-                        values[3]++
-                    } else if (value.hours < 76) {
-                        values[2]++
-
-                    } else if (value.hours < 100) {
-                        values[1]++
-
-                    } else {
-                        values[0]++
-
-                    }
+                Object.keys(data).forEach(function (equipmentId) {
+                    equipmentIds.push(equipmentId);
+                    generalMaintenance.push(data[equipmentId].general);
+                    preventiveMaintenance.push(data[equipmentId].preventive);
+                    correctiveMaintenance.push(data[equipmentId].corrective);
                 });
 
-                // Example range values
-                var range = ['{{ __('messages.more_than_100') }}', "76-100", "51-75", "26-50", "0-25"];
+                if (maintenanceByEquipmentChart) {
+                    maintenanceByEquipmentChart.destroy();
+                }
 
-                // Get the canvas element
-                var ctx = document.getElementById('preventiveChart').getContext('2d');
-
-                // Create the chart
-                var myChart = new Chart(ctx, {
-                    type: 'bar',
-                    data: {
-                        labels: range,
-                        datasets: [{
-                            data: values,
-                            label: '{{ __('messages.number_of_cases') }}',
-                            backgroundColor: '#6f8e84',
-                        }]
+                maintenanceByEquipmentChart = new ApexCharts(document.querySelector("#maintenanceTypeChart"), {
+                    series: [
+                        {
+                            name: 'General',
+                            data: generalMaintenance
+                        },
+                        {
+                            name: 'Preventive',
+                            data: preventiveMaintenance
+                        },
+                        {
+                            name: 'Corrective',
+                            data: correctiveMaintenance
+                        }
+                    ],
+                    chart: {
+                        type: 'bar',
+                        height: 300,
+                        width: '100%', // Set width to 100%
+                        stacked: true,
+                        toolbar: {
+                            show: true
+                        },
+                        zoom: {
+                            enabled: true
+                        }
                     },
-                    options: {
-                        indexAxis: 'y',
-                        responsive: false,
-                        plugins: {
-                            tooltip: {
-                                callbacks: {
-                                    label: function(context) {
-                                        return context.label + ": " + context.parsed.x;
-                                    }
-                                }
-                            }
+                    plotOptions: {
+                        bar: {
+                            horizontal: false,
+                            columnWidth: '55%',
+                            endingShape: 'rounded'
                         },
-                        scales: {
-                            y: {
-                                beginAtZero: true,
-                                grid: {
-                                    display: false
-                                }
+                    },
+                    dataLabels: {
+                        enabled: false
+                    },
+                    stroke: {
+                        show: true,
+                        width: 2,
+                        colors: ['transparent']
+                    },
+                    xaxis: {
+                        categories: equipmentIds,
+                        title: {
+                            text: 'Equipment ID'
+                        }
+                    },
+                    yaxis: {
+                        title: {
+                            text: 'Number of Maintenance'
+                        }
+                    },
+                    fill: {
+                        opacity: 1
+                    },
+                    tooltip: {
+                        y: {
+                            formatter: function (val) {
+                                return val + " maintenance"
+                            }
+                        }
+                    },
+                    responsive: [{
+                        breakpoint: 480, // Adjust breakpoints as needed
+                        options: {
+                            chart: {
+                                height: 300
                             },
-                            x: {
-                                grid: {
-                                    display: false
-                                },
-                                ticks: {
-                                    precision: 0
-                                }
+                            legend: {
+                                position: 'bottom'
                             }
-                        },
-                    }
+                        }
+                    }]
                 });
+
+                maintenanceByEquipmentChart.render();
+            },
+            error: function (xhr, status, error) {
+                console.error("AJAX Error:", error);
             }
         });
-
-
-
-
     }
 
-    nextCorrective()
+    loadMaintenanceByEquipmentChart();
 
-    function nextCorrective() {
+
+    var maintenanceHoursChart = null;
+    loadMaintenanceHoursChart();
+
+    function loadMaintenanceHoursChart() {
         $.ajax({
-            url: "{{ url('/admin/stats/maintenance/next/general') }}",
+            url: "{{ url('admin/historical/maintenance/hours-by-equipment') }}" + "/" + $("#from").val() + "/" + $("#to").val(),
             method: "GET",
             dataType: "json",
-            success: function(data) {
+            success: function (data) {
+                var equipmentIds = [];
+                var generalHours = [];
+                var preventiveHours = [];
 
-                var values = [0, 0, 0, 0, 0, 0];
-                Object.keys(data).forEach(key => {
-                    const value = data[key];
-                    if (value.hours < 100) {
-                        values[4]++
-
-                    } else if (value.hours < 251) {
-                        values[3]++
-                    } else if (value.hours < 501) {
-                        values[2]++
-
-                    } else if (value.hours < 1000) {
-                        values[1]++
-
-                    } else {
-                        values[0]++
-
-                    }
+                Object.keys(data).forEach(function (forkliftId) {
+                    equipmentIds.push(forkliftId);
+                    generalHours.push(data[forkliftId].general);
+                    preventiveHours.push(data[forkliftId].preventive);
                 });
-                // Example range values
-                var range = ['{{ __('messages.more_than_1000') }}', "501-1000", "251-500", "101-250",
-                    "0-100"
-                ];
 
-                // Get the canvas element
-                var ctx = document.getElementById('correctiveChart').getContext('2d');
+                if (maintenanceHoursChart) {
+                    maintenanceHoursChart.destroy();
+                }
 
-                // Create the chart
-                var myChart = new Chart(ctx, {
-                    type: 'bar',
-                    data: {
-                        labels: range,
-                        datasets: [{
-                            data: values,
-                            label: '{{ __('messages.number_of_cases') }}',
-                            backgroundColor: '#6f8e84',
-                        }]
+                maintenanceHoursChart = new ApexCharts(document.querySelector("#maintenanceHoursChart"), {
+                    series: [
+                        {
+                            name: 'General Hours',
+                            data: generalHours
+                        },
+                        {
+                            name: 'Preventive Hours',
+                            data: preventiveHours
+                        }
+                    ],
+                    chart: {
+                        type: 'bar',
+                        height: 300,
+                        width: '100%',
+                        stacked: true,
+                        toolbar: {
+                            show: true
+                        },
+                        zoom: {
+                            enabled: true
+                        }
                     },
-                    options: {
-                        indexAxis: 'y',
-                        responsive: false,
-                        plugins: {
-                            tooltip: {
-                                callbacks: {
-                                    label: function(context) {
-                                        return context.label + ": " + context.parsed.x;
-                                    }
-                                }
-                            }
+                    plotOptions: {
+                        bar: {
+                            horizontal: false,
+                            columnWidth: '55%',
+                            endingShape: 'rounded'
                         },
-                        scales: {
-                            y: {
-                                beginAtZero: true,
-                                grid: {
-                                    display: false
-                                }
-                            },
-                            x: {
-                                grid: {
-                                    display: false
-                                },
-                                ticks: {
-                                    precision: 0
-                                }
-                            }
-                        },
-                    }
-                });
-            }
-        });
-
-
-
-
-    }
-
-
-    odometerMaintenance()
-
-    function odometerMaintenance() {
-        $.ajax({
-            url: "{{ url('/admin/stats/maintenance/odometer') }}",
-            method: "GET",
-            dataType: "json",
-            success: function(data) {
-
-                var values = [0, 0, 0, 0, 0, 0];
-
-                Object.keys(data).forEach(key => {
-                    const value = data[key];
-                    if (value.current_engine_hours < 100) {
-                        values[4]++
-
-                    } else if (value.current_engine_hours < 251) {
-                        values[3]++
-                    } else if (value.current_engine_hours < 501) {
-                        values[2]++
-
-                    } else if (value.current_engine_hours < 1000) {
-                        values[1]++
-
-                    } else {
-                        values[0]++
-
-                    }
-                });
-               
-                // Example range values
-                var range = ['{{ __('messages.more_than_1000') }}', "501-1000", "251-500", "101-250",
-                    "0-100"
-                ];
-
-                // Get the canvas element
-                var ctx = document.getElementById('odometerChart').getContext('2d');
-
-                // Create the chart
-                var myChart = new Chart(ctx, {
-                    type: 'bar',
-                    data: {
-                        labels: range,
-                        datasets: [{
-                            data: values,
-                            label: '{{ __('messages.number_of_cases') }}',
-                            backgroundColor: '#6f8e84',
-                        }]
                     },
-                    options: {
-                        indexAxis: 'y',
-                        responsive: false,
-                        plugins: {
-                            tooltip: {
-                                callbacks: {
-                                    label: function(context) {
-                                        return context.label + ": " + context.parsed.x;
-                                    }
-                                }
-                            }
-                        },
-                        scales: {
-                            y: {
-                                beginAtZero: true,
-                                grid: {
-                                    display: false
-                                }
-                            },
-                            x: {
-                                grid: {
-                                    display: false
-                                },
-                                ticks: {
-                                    precision: 0
-                                }
-                            }
-                        },
-                    }
-                });
-            }
-        });
-
-    }
-
-    accumulatedHours()
-
-    function accumulatedHours() {
-        $.ajax({
-            url: "{{ url('/admin/stats/maintenance/accumulated/hours') }}",
-            method: "GET",
-            dataType: "json",
-            success: function(data) {
-
-
-                // console.log(data);
-                var labels = [];
-                var values = [];
-
-                Object.keys(data).forEach(key => {
-                    const value = data[key];
-                    labels.push(value[1]);
-                    values.push(value[0]);
-                });
-               
-                // Get the canvas element
-                var ctx = document.getElementById('accumulatedChart').getContext('2d');
-
-                // Create the chart
-                var myChart = new Chart(ctx, {
-                    type: 'bar',
-                    data: {
-                        labels: labels,
-                        datasets: [{
-                            data: values,
-                            label: '{{ __('messages.number_of_cases') }}',
-                            backgroundColor: 'black',
-                        }]
+                    dataLabels: {
+                        enabled: false
                     },
-                    options: {
-                        indexAxis: 'y',
-                        responsive: false,
-                        plugins: {
-                            tooltip: {
-                                callbacks: {
-                                    label: function(context) {
-                                        return context.label + ": " + context.parsed.x;
-                                    }
-                                }
+                    stroke: {
+                        show: true,
+                        width: 2,
+                        colors: ['transparent']
+                    },
+                    xaxis: {
+                        categories: equipmentIds,
+                        title: {
+                            text: 'Equipment ID'
+                        }
+                    },
+                    yaxis: {
+                        title: {
+                            text: 'Maintenance Hours'
+                        }
+                    },
+                    fill: {
+                        opacity: 1
+                    },
+                    tooltip: {
+                        y: {
+                            formatter: function (val) {
+                                return val + " hours"
                             }
-                        },
-                        scales: {
-                            y: {
-                                beginAtZero: true,
-                                grid: {
-                                    display: false
-                                }
+                        }
+                    },
+                    responsive: [{
+                        breakpoint: 480,
+                        options: {
+                            chart: {
+                                height: 300
                             },
-                            x: {
-                                grid: {
-                                    display: false
-                                }
+                            legend: {
+                                position: 'bottom'
                             }
-                        },
-                    }
+                        }
+                    }]
                 });
+
+                maintenanceHoursChart.render();
+            },
+            error: function (xhr, status, error) {
+                console.error("AJAX Error:", error);
             }
-        });
-
-    }
-
-    alarms()
-
-    function alarms() {
-        $.ajax({
-            url: "{{ url('admin/stats/maintenance/alarms') }}" + "/" + $("#from").val() + "/" + $("#to").val(),
-            method: "GET",
-            dataType: "json",
-            success: function(data) {
-
-                $("#temperature_count").html(data.temperature)
-                $("#oil_count").html(data.oil)
-                $("#transmission_count").html(data.transmission)
-            }
-
         });
     }
 </script>

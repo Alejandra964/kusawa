@@ -2,10 +2,14 @@
 
 namespace App\Console\Commands;
 
+use App\Models\Forklift;
+use App\Services\tc_DeviceService;
 use App\Models\Maintenance;
+use App\Services\TcDeviceService;
 use Carbon\Carbon;
 use DB;
 use Illuminate\Console\Command;
+use DateTime;
 
 class DailyForkliftUsage extends Command
 {
@@ -23,18 +27,39 @@ class DailyForkliftUsage extends Command
      */
     protected $description = 'Command description';
 
-    /**
-     * Execute the console command.
-     */
+
+    protected $deviceService;
+
+
+    public function __construct(TcDeviceService $deviceService)
+    {
+        parent::__construct();
+        $this->deviceService = $deviceService;
+    }
+
+
     public function handle()
     {
         $from = Carbon::yesterday()->setHour(4)->setMinute(0)->setSecond(0);
         $to = Carbon::now()->setHour(4)->setMinute(0)->setSecond(0);
+        // dd($from, $to);
+        $startDate = new DateTime($from);
+        $endDate = new DateTime($to);
+        $forkliftIds = Forklift::pluck('id');
+        $forkliftDevices = Forklift::with('device')->get();
+        $deviceIds = $forkliftDevices->pluck('device.tc_device_id')->toArray();
 
-        $forkliftIds = DB::table('forklifts')
-            ->pluck('id');
+        $deviceIdsFormatted = implode('&', array_map(fn($id) => "deviceId=$id", $deviceIds));
+
+        $fromDate = $startDate->format('Y-m-d') . 'T04:00:00Z';
+        $toDate = $endDate->format('Y-m-d') . 'T23:59:59Z';
+
+        $tripData = $this->deviceService->summary($deviceIdsFormatted, $fromDate, $toDate);
+        $tripData = collect($tripData);
 
         foreach ($forkliftIds as $forkliftId) {
+
+
             $events = DB::table('events')
                 ->where('forklift_id', $forkliftId)
                 ->whereBetween('event_time', [$from, $to])
@@ -56,8 +81,16 @@ class DailyForkliftUsage extends Command
             $correctiveMaintenanceCount = 0;
             $preventiveMaintenanceCount = 0;
             $generalMaintenanceCount = 0;
+            $travelingHours = 0;
 
-            
+            foreach ($deviceIds as $deviceid) {
+                $deviceData = $tripData->where('deviceId', $deviceid)->first();
+                if ($deviceData) {
+                    $distanceInKm = $deviceData->distance / 1000;
+                    $travelingHours += $distanceInKm;
+                }
+            }
+
             foreach ($events as $event) {
                 if (!in_array($event->operator_id, $operatorIds)) {
                     $operatorIds[] = $event->operator_id;
@@ -105,7 +138,7 @@ class DailyForkliftUsage extends Command
             $potentialUtilization = ($workingHours / 24) * 100;
 
             $productivity = $this->calculateProductivity($events);
-            
+
             DB::table('forklift_usages')->insert([
                 'forklift_id' => $forkliftId,
                 'operator_ids' => json_encode($operatorIds),
@@ -126,6 +159,7 @@ class DailyForkliftUsage extends Command
                 'corrective_maintenance_count' => $correctiveMaintenanceCount,
                 'preventive_maintenance_count' => $preventiveMaintenanceCount,
                 'general_maintenance_count' => $generalMaintenanceCount,
+                'traveling_hours' => $travelingHours,
                 'usage_date' => $from->toDateString(),
                 'created_at' => now(),
                 'updated_at' => now(),
@@ -199,46 +233,51 @@ class DailyForkliftUsage extends Command
         return max($displacementHours, 0);
     }
 
-
-    /**
-     * Calculate productivity based on events.
-     *
-     * @param \Illuminate\Support\Collection $events
-     * @return float
-     */
-    /**
-     * Calculate productivity based on events.
-     *
-     * @param \Illuminate\Support\Collection $events
-     * @return float
-     */
     private function calculateProductivity($events)
     {
         if ($events->isEmpty()) {
             return 0;
         }
 
-        $totalDistance = 0;
+        $workingHours = $this->calculateWorkingHours($events);
+
+        $operatorIds = [];
+
         foreach ($events as $event) {
-            $position = json_decode($event->position);
+            if (!in_array($event->operator_id, $operatorIds)) {
+                $operatorIds[] = $event->operator_id;
+            }
+        }
+        $operatorIds = array_unique($operatorIds);
 
-            if ($position && isset($position->attributes)) {
-                $attributes = json_decode($position->attributes);
+        $totalOperatingHours = 0;
+        foreach ($operatorIds as $operatorId) {
+            $operator = DB::table('users')
+                ->where('id', $operatorId)
+                ->where('type', 'Forklift Operator')
+                ->first();
 
-                if (isset($attributes->totalDistance)) {
-                    $totalDistance += $attributes->totalDistance;
-                }
+            if ($operator) {
+                $shift = DB::table('shifts')
+                    ->where('id', $operator->shift_id)
+                    ->first();
+                $totalOperatingHours += !empty($shift) && !empty($shift->hours) ? $shift->hours : 8;
             }
         }
 
-        $totalDistance = $totalDistance / 1000;
+        $totalOperatingHours = min($totalOperatingHours, 24);
 
-        $workingHours = $this->calculateWorkingHours($events);
+        $productivity = $totalOperatingHours > 0 ? ($workingHours / $totalOperatingHours) * 100 : 0;
 
-        $productivity = $workingHours > 0 ? $totalDistance / $workingHours : 0;
         return $productivity;
     }
 
+    /**
+     * Calculate general maintenance count based on events.
+     *
+     * @param \Illuminate\Support\Collection $events
+     * @return int
+     */
     private function calculateGeneralMaintenanceCount($events)
     {
         if ($events->isEmpty()) {
@@ -257,6 +296,11 @@ class DailyForkliftUsage extends Command
         return $maintenanceCount;
     }
 
+    /**
+     * Aggregate warehouse usage data.
+     *
+     * @param Carbon $from
+     */
     private function aggregateWarehouseUsage($from)
     {
         $warehouseIds = DB::table('warehouses')->pluck('id');
@@ -307,19 +351,6 @@ class DailyForkliftUsage extends Command
                 $correctiveMaintenanceCount += $usage->corrective_maintenance_count;
                 $preventiveMaintenanceCount += $usage->preventive_maintenance_count;
                 $generalMaintenanceCount += $usage->general_maintenance_count;
-
-                if (!in_array($usage->forklift_id, $forkliftIds)) {
-                    $forkliftIds[] = $usage->forklift_id;
-                }
-
-                $decodedOperatorIds = json_decode($usage->operator_ids, true);
-                if (is_array($decodedOperatorIds)) {
-                    $operatorIds = array_unique(array_merge($operatorIds, $decodedOperatorIds));
-                } else {
-                    if (!in_array($usage->operator_ids, $operatorIds)) {
-                        $operatorIds[] = $usage->operator_ids;
-                    }
-                }
             }
 
             $potentialUtilization = $potentialUtilization / count($forkliftUsages);

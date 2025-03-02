@@ -53,6 +53,7 @@ class DailyOperatorUsage extends Command
                 ->get()
                 ->keyBy('operator_id');
 
+            // dd($eventCounts);
             $forkliftData = DB::table('events')
                 ->whereBetween('event_time', [$fromDate, $toDate])
                 ->select('operator_id', 'forklift_id', 'warehouse_id')
@@ -76,13 +77,11 @@ class DailyOperatorUsage extends Command
 
                 $ibuttonKey = $operators->get($operatorId);
 
-
                 $filteredEvents = DB::table('events')
                     ->where('operator_id', $operatorId)
                     ->whereBetween('event_time', [$fromDate, $toDate])
-                    ->whereRaw('JSON_EXTRACT(position, "$.attributes.driverUniqueId") = ?', [$ibuttonKey])
+                    ->whereRaw('JSON_EXTRACT(JSON_UNQUOTE(JSON_EXTRACT(position, "$.attributes")), "$.driverUniqueId") = ?', [$ibuttonKey])
                     ->get();
-
 
                 $workingHours = $this->calculateWorkingHours($filteredEvents);
                 $displacementHours = $this->calculateDisplacementHours($filteredEvents);
@@ -199,36 +198,33 @@ class DailyOperatorUsage extends Command
         return max($displacementHours, 0);
     }
 
-    /**
-     * Calculate productivity based on events.
-     *
-     * @param \Illuminate\Support\Collection $events
-     * @return float
-     */
     private function calculateProductivity($events)
     {
         if ($events->isEmpty()) {
             return 0;
         }
-
-        $totalDistance = 0;
-        foreach ($events as $event) {
-            $position = json_decode($event->position);
-
-            if ($position && isset($position->attributes)) {
-                $attributes = json_decode($position->attributes);
-
-                if (isset($attributes->totalDistance)) {
-                    $totalDistance += $attributes->totalDistance;
-                }
-            }
-        }
-
-        $totalDistance = $totalDistance / 1000;
-
         $workingHours = $this->calculateWorkingHours($events);
 
-        $productivity = $workingHours > 0 ? $totalDistance / $workingHours : 0;
+        $operatorId = $events->first()->operator_id;
+
+        $operator = DB::table('users')
+            ->where('id', $operatorId)
+            ->where('type', 'Forklift Operator')
+            ->first();
+
+        $totalOperatingHours = 0;
+        if ($operator) {
+            $shift = DB::table('shifts')
+                ->where('id', $operator->shift_id)
+                ->first();
+
+            $totalOperatingHours += !empty($shift) && !empty($shift->hours) ? $shift->hours : 8;
+        }
+
+        $totalOperatingHours = min($totalOperatingHours, 24);
+
+        $productivity = $totalOperatingHours > 0 ? ($workingHours / $totalOperatingHours) * 100 : 0;
+
         return $productivity;
     }
 }

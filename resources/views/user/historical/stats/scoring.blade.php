@@ -186,8 +186,8 @@
 
 
         <script type="text/javascript">
+
             $("#historical_main_menu").addClass("menu-item-open");
-            $("#historical_dashboard_toggle_menu").addClass("menu-item-open");
             $("#historical_stats_main_menu").addClass("menu-item-open");
             $("#historical_stats_scoring_menu").addClass("menu-item-active");
             $("#historical_stats_scoring_menu .menu-text").addClass("text-light");
@@ -205,10 +205,11 @@
 
             function forklift() {
                 $.ajax({
-                    url: "{{ url('/stats/scoring/forklift') }}",
+                    url: "{{ url('historical/stats/scoring/forklift') }}",
                     method: "GET",
                     dataType: "json",
                     success: function (data) {
+                        console.log(data);
 
                         let optimum = (data.optimum * 100) / (data.optimum + data.medium + data.defficient)
                         let medium = (data.medium * 100) / (data.optimum + data.medium + data.defficient)
@@ -258,7 +259,6 @@
                         });
                         forkliftScoreChart.render();
                         forkliftScoreChart.updateSeries([optimum, medium, defficient]);
-
                         const sortedData = data.list.sort((a, b) => b.score - a.score);
 
                         let html = ''
@@ -275,27 +275,35 @@
             }
 
 
-
-            operator()
+            operator();
 
             function operator() {
                 $.ajax({
-                    url: "{{ url('/stats/scoring/operator') }}" + "/" + $("#from").val() + "/" + $("#to")
-                        .val(),
+                    url: "{{ url('historical/stats/scoring/operator') }}" + "/" + $("#from").val() + "/" + $("#to").val(),
                     method: "GET",
                     dataType: "json",
                     beforeSend: function () {
-                        $("#operator_score_body").html('')
-                        $("#avg_operator").html(0)
+                        $("#operator_score_body").html('');
+                        $("#avg_operator").html(0);
                     },
                     success: function (data) {
+                        let totalOperators = data.counts.optimum + data.counts.medium + data.counts.deficient;
+                        let optimum = (data.counts.optimum * 100) / totalOperators;
+                        let medium = (data.counts.medium * 100) / totalOperators;
+                        let deficient = (data.counts.deficient * 100) / totalOperators;
 
-                        let optimum = (data.optimum * 100) / (data.optimum + data.medium + data.defficient)
-                        let medium = (data.medium * 100) / (data.optimum + data.medium + data.defficient)
-                        let defficient = (data.defficient * 100) / (data.optimum + data.medium + data.defficient)
+                        const labels = [
+                            `<div class="d-inline-block p-2" style="background-color: #6f8e84;"><span class="fs-5 bold-20 d-inline-block">${data.counts.optimum}</span>&nbsp;{{ __('messages.optimum') }}</div>`,
+                            `<div class="d-inline-block p-2" style="background-color: #f9c95b;"><span class="fs-5 bold-20 d-inline-block">${data.counts.medium}</span>&nbsp;{{ __('messages.medium') }}</div>`,
+                            `<div class="d-inline-block p-2" style="background-color: #d70504;"><span class="fs-5 bold-20 d-inline-block">${data.counts.deficient}</span>&nbsp;{{ __('messages.defficient') }}</div>`
+                        ];
+
+                        if (window.operatorScoreChart) {
+                            operatorScoreChart.destroy();
+                        }
 
                         operatorScoreChart = new ApexCharts(document.querySelector("#operator"), {
-                            series: [optimum, medium, defficient],
+                            series: [optimum, medium, deficient],
                             chart: {
                                 width: 620,
                                 height: 350,
@@ -306,19 +314,11 @@
                                 pie: {
                                     donut: {
                                         labels: {
-
                                         }
                                     }
                                 }
                             },
-                            labels: [
-                                '<div class="d-inline-block p-2" style="background-color: #6f8e84;"><span class="fs-5 bold-20 d-inline-block ">' +
-                                data.optimum + ' </span>&nbsp;{{ __('messages.optimum') }}</div>',
-                                '<div class="d-inline-block p-2" style="background-color: #f9c95b;"><span class="fs-5 bold-20 d-inline-block ">' +
-                                data.medium + ' </span>&nbsp;{{ __('messages.medium') }}</div>',
-                                '<div class="d-inline-block p-2" style="background-color: #d70504;"><span class="fs-5 bold-20 d-inline-block ">' +
-                                data.defficient + ' </span>&nbsp;{{ __('messages.defficient') }}</div>'
-                            ],
+                            labels: labels,
                             dataLabels: {
                                 enabled: true,
                                 formatter: function (val, opts) {
@@ -330,37 +330,41 @@
                                 }
                             },
                             tooltip: {
-                                // your tooltip options here
                             },
                             legend: {
                                 show: true,
                             }
                         });
+
                         operatorScoreChart.render();
-                        operatorScoreChart.updateSeries([optimum, medium, defficient]);
-                        let array = []
-                        let html = ''
-                        for (let i = 0; i < data.response.length; i++) {
+
+                        let array = [];
+                        let html = '';
+
+                        for (let i = 0; i < data.operators.length; i++) {
                             array.push({
-                                'name': data.response[i].name,
-                                'score': data.response[i].score
-                            })
+                                'name': data.operators[i].name,
+                                'score': data.operators[i].score
+                            });
                         }
+
                         const sortedData = array.sort((a, b) => b.score - a.score);
+
                         let total = 0.0;
-                        let i = 0
+                        let i = 0;
                         for (; i < sortedData.length; i++) {
-                            if (i == 9) {
-                                break;
-                            }
-                            total += parseFloat(sortedData[i].score)
-                            html += ' <tr><td>' + sortedData[i].name + '</td><td>' + sortedData[i].score + '</td></tr>'
+                            if (i === 9) break;
+                            total += parseFloat(sortedData[i].score);
+                            html += `<tr><td>${sortedData[i].name}</td><td>${sortedData[i].score.toFixed(1)}</td></tr>`;
                         }
-                        $("#operator_score_body").html(html)
-                        $("#avg_operator").html("(" + (total / (i)).toFixed(1) + ")")
+
+                        $("#operator_score_body").html(html);
+                        $("#avg_operator").html("(" + (total / i).toFixed(1) + ")");
+                    },
+                    error: function (xhr, status, error) {
+                        console.error("Error fetching data:", error);
                     }
                 });
-
             }
         </script>
 

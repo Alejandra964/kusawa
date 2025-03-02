@@ -41,12 +41,12 @@ class Forklift extends Model
     {
         return $this->belongsTo(Warehouse::class);
     }
- 
+
     public function events()
     {
-        return $this->hasMany(ForkliftEvent::class,'id','forklift_id');
+        return $this->hasMany(ForkliftEvent::class, 'id', 'forklift_id');
     }
- 
+
     public function daily_checklist()
     {
         return $this->hasOne(ForkliftInspection::class)->where('rotuine', 1)->where('created_at', '>=', date('Y-m-d', strtotime('now')));
@@ -66,27 +66,27 @@ class Forklift extends Model
     {
         return $this->hasOne(ForkliftInspection::class, 'forklift_id')
             // ->where(function ($query) {
-                ->where('rotuine', 1)
-                    ->whereDate('created_at', '>=', now()->format('Y-m-d'));
-            //         ->where(function ($query) {
-            //             $query->where('inspection_id',$this->id)
-            //                 ->from('custom_inspection_questions')
-            //                 ->where('condition', 'Bad');
-            //         })->count();
-            // });
-            // ->where(function ($query) {
-                // ->join('custom_inspection_questions','custom_inspection_questions.inspection_id','forklift_inspections.id')
-                // ->where('custom_inspection_questions.condition','Bad');
-                    // ->whereIn('id', function ($subquery) {
-                    //     $subquery->select('inspection_id')
-                    //         ->from('custom_inspection_questions')
-                    //         ->where('condition', 'Bad');
-                    // });
-            // });
-            // ->withCount(['customBadQuestions' => function ($query) {
-            //     $query->from('custom_inspection_questions')
-            //         ->where('condition', 'Bad');
-            // }]);
+            ->where('rotuine', 1)
+            ->whereDate('created_at', '>=', now()->format('Y-m-d'));
+        //         ->where(function ($query) {
+        //             $query->where('inspection_id',$this->id)
+        //                 ->from('custom_inspection_questions')
+        //                 ->where('condition', 'Bad');
+        //         })->count();
+        // });
+        // ->where(function ($query) {
+        // ->join('custom_inspection_questions','custom_inspection_questions.inspection_id','forklift_inspections.id')
+        // ->where('custom_inspection_questions.condition','Bad');
+        // ->whereIn('id', function ($subquery) {
+        //     $subquery->select('inspection_id')
+        //         ->from('custom_inspection_questions')
+        //         ->where('condition', 'Bad');
+        // });
+        // });
+        // ->withCount(['customBadQuestions' => function ($query) {
+        //     $query->from('custom_inspection_questions')
+        //         ->where('condition', 'Bad');
+        // }]);
     }
 
     public function daily_no_comments()
@@ -96,7 +96,7 @@ class Forklift extends Model
                 $query->where('rotuine', 1)
                     ->whereDate('created_at', '>=', now()->format('Y-m-d'))
                     ->where(function ($query) {
-                        $query->where('inspection_id',$this->id)
+                        $query->where('inspection_id', $this->id)
                             ->from('custom_inspection_questions')
                             ->where('condition', 'Good');
                     });
@@ -138,7 +138,7 @@ class Forklift extends Model
             ->orderByRaw('ABS(TIMESTAMPDIFF(SECOND, maintenance_at, NOW()))')
             ->orderBy('maintenance_at');
     }
-   
+
 
     public function inspections()
     {
@@ -187,7 +187,7 @@ class Forklift extends Model
 
     public function completed_corrective()
     {
-        return $this->corrective()->where('completed_at', '!=' ,null);
+        return $this->corrective()->where('completed_at', '!=', null);
     }
 
     public function general()
@@ -289,5 +289,10 @@ class Forklift extends Model
             ->orderBy('maintenance_at', 'asc')
             ->orderBy('id', 'desc')
             ->limit(1);
+    }
+
+    public function eventsDate()
+    {
+        return $this->hasMany(Event::class);
     }
 }

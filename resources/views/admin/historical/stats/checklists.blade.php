@@ -59,396 +59,425 @@
             {{-- <div class="col-xl-7 mb-5 mb-xl-10">
                 <div class="row g-lg-5 g-xl-10"> --}}
 
-            <div class="col-md-12 col-xl-12 mb-5 mb-xl-10">
+                    <div class="col-md-12 col-xl-12 mb-5 mb-xl-10">
 
-                <div class="row">
-                    <div class="mb-2 col-md-6">
-                        <div class="card h-md-100 text-center" dir="ltr" style="min-height: 400px;">
-                            <div class="card-body row">
-                                <h3 class="col-md-12">{{ __('messages.checklist') }}</h3>
-                                {{-- <div class=" row"> --}}
-                                <div class="mb-2 col-md-6">
-                                    <p class="fs-4 bold-20"> {{ __('messages.checklists_comments') }}</p>
-                                    <h2 class="p-5" style="color:#6f8e84" id="no_comments_count"> 0</h2>
+                        <div class="row">
+                            <div class="mb-2 col-md-6">
+                                <div class="card h-md-100 text-center" dir="ltr" style="min-height: 400px;">
+                                    <div class="card-body row">
+                                        <h3 class="col-md-12">{{ __('messages.checklist') }}</h3>
 
+                                        <div class="mb-2 col-md-4">
+                                            <h1 class="fs-4 bold-20"> {{ __('messages.totals') }}</h1>
+                                            <h2 class="p-5" style="color:#6f8e84" id="type1_total_count"> 0</h2>
+                                            <h2 class="p-5" style="color:#6f8e84" id="type2_total_count"> 0</h2>
+                                        </div>
+
+                                        <div class="mb-2 col-md-4">
+                                            <p class="fs-4 bold-20"> {{ __('messages.checklists_comments') }}</p>
+                                            <h2 class="p-5" style="color:#6f8e84" id="no_type1_comments_count"> 0</h2>
+                                            <h2 class="p-5" style="color:#6f8e84" id="no_type2_comments_count"> 0</h2>
+                                        </div>
+
+                                        <div class="mb-2 col-md-4">
+                                            <p class="fs-4 bold-20">{{ __('messages.observed_checklist') }}</p>
+                                            <h2 class="p-5" style="color:#d70504" id="type1_observed_count"> 0</h2>
+                                            <h2 class="p-5" style="color:#d70504" id="type2_observed_count"> 0</h2>
+
+
+                                        </div>
+                                        {{--
+                                    </div> --}}
                                 </div>
-
-                                <div class="mb-2 col-md-6">
-                                    <p class="fs-4 bold-20">{{ __('messages.observed_checklist') }}</p>
-                                    <h2 class="p-5" style="color:#d70504" id="observed_count"> 0</h2>
-
-
-                                </div>
-                                {{-- </div> --}}
                             </div>
                         </div>
-                    </div>
 
-                    <div class="mb-2 col-md-6">
-                        <div class="card h-md-100" dir="ltr" style="min-height: 400px;">
-                            <div class="card-body">
-                                <div class="row">
 
-                                    <h3 class="col-md-12 text-center">{{ __('messages.distribution_of_checklists') }}
-                                    </h3>
-                                    <div class="mb-2 col-md-12">
-                                        <table id="observation_table" class="table text-center cursor-pointer mt-5">
-                                            <thead>
-                                                <tr>
-                                                    <th>{{ __('messages.remark') }}</th>
-                                                    <th>{{ __('messages.cases') }}</th>
-                                                    <th>%</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody id="observation_body">
-                                            </tbody>
-                                        </table>
+                        <div class="mb-2 col-md-6">
+                            <div class="card h-md-100" dir="ltr" style="min-height: 400px;">
+                                <div class="card-body">
+                                    <div class="row">
 
+                                        <h3 class="col-md-12 text-center">
+                                            {{ __('messages.inspection_by_operator') }}
+                                        </h3>
+                                        <div class="mb-2 col-md-12">
+                                            <div id="inspection_operator_chart"></div>
+                                        </div>
                                     </div>
-                                </div>
 
+                                </div>
                             </div>
                         </div>
-                    </div>
 
-                    <div class="mb-2 mt-5 col-md-12">
-                        <div class="card h-md-100 " dir="ltr" style="min-height: 400px;">
-                            <div class="card-body row">
-                                <h3 class="text-center col-md-12">{{ __('messages.checklist_remark') }}</h3>
-                                {{-- <div class="row"> --}}
+                        <div class="mb-2 col-md-6">
+                            <div class="card h-md-100" dir="ltr" style="min-height: 400px;">
+                                <div class="card-body">
+                                    <div class="row">
 
-                                <div class="mb-2 col-md-6">
-                                    <canvas id="myChart" height="500" width="500"></canvas>
+                                        <h3 class="col-md-12 text-center">
+                                            {{ __('messages.distribution_of_checklists') }}
+                                        </h3>
+                                        <div class="mb-2 col-md-12">
+                                            <table id="observation_table" class="table text-center cursor-pointer mt-5">
+                                                <thead>
+                                                    <tr>
+                                                        <th>{{ __('messages.remark') }}</th>
+                                                        <th>{{ __('messages.cases') }}</th>
+                                                        <th>%</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="observation_body">
+                                                </tbody>
+                                            </table>
+
+                                        </div>
+                                    </div>
+
                                 </div>
-                                <div class="mb-2 col-md-6">
-                                    <canvas id="radarChart" height="500" width="500"></canvas>
-                                </div>
-                                {{-- </div> --}}
-
                             </div>
                         </div>
-                    </div>
 
+                        <div class="mb-2 col-md-6">
+                            <div class="card h-md-100" dir="ltr" style="min-height: 400px;">
+                                <div class="card-body">
+                                    <div class="row">
+
+                                        <h3 class="col-md-12 text-center">
+                                            {{ __('messages.inspection_by_forklift') }}
+                                        </h3>
+                                        <div class="mb-2 col-md-12">
+                                            <div id="inspection_forklift_chart"></div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- <div class="mb-2 mt-5 col-md-12">
+                            <div class="card h-md-100 " dir="ltr" style="min-height: 400px;">
+                                <div class="card-body row">
+                                    <h3 class="text-center col-md-12">{{ __('messages.checklist_remark') }}</h3>
+                                    {{-- <div class="row"> --}}
+
+                                        <div class="mb-2 col-md-6">
+                                            <canvas id="myChart" height="500" width="500"></canvas>
+                                        </div>
+                                        <div class="mb-2 col-md-6">
+                                            <canvas id="radarChart" height="500" width="500"></canvas>
+                                        </div>
+                                        {{--
+                                    </div> --}}
+
+                                </div>
+                            </div>
+                        </div> -->
+
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
 
 
-<div class="modal fade p-5" id="observationModal" tabindex="-1" role="dialog"
-    aria-labelledby="activitiesModalLabel" aria-hidden="true">
-    <div class="modal-dialog " role="document">
-        <div class="modal-content">
-            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true" style="    float: right;margin: 5px;">&times;</span>
-            </button>
-            <table class="table text-center mt-5">
-                <thead>
-                    <tr>
-                        <th>{{ __('messages.remark') }}</th>
-                        <th>{{ __('messages.cases') }}</th>
-                        <th>%</th>
-                    </tr>
-                </thead>
-                <tbody id="all_observation_body">
-                </tbody>
-            </table>
+    <div class="modal fade p-5" id="observationModal" tabindex="-1" role="dialog" aria-labelledby="activitiesModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog " role="document">
+            <div class="modal-content">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true" style="    float: right;margin: 5px;">&times;</span>
+                </button>
+                <table class="table text-center mt-5">
+                    <thead>
+                        <tr>
+                            <th>{{ __('messages.remark') }}</th>
+                            <th>{{ __('messages.cases') }}</th>
+                            <th>%</th>
+                        </tr>
+                    </thead>
+                    <tbody id="all_observation_body">
+                    </tbody>
+                </table>
 
+            </div>
         </div>
     </div>
-</div>
 
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-
-<script type="text/javascript">
-    $("#historical_main_menu").addClass("menu-item-open");
-    $("#historical_dashboard_toggle_menu").addClass("menu-item-open");
-    $("#historical_stats_main_menu").addClass("menu-item-open");
-    $("#historical_stats_checklists_menu").addClass("menu-item-active");
-    $("#historical_stats_checklists_menu .menu-text").addClass("text-light");
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 
-    $("#search").on('click', function() {
-        countChecklists()
-        distribution()
-        remark()
-    });
-    countChecklists()
+    <script type="text/javascript">
+        $("#historical_main_menu").addClass("menu-item-open");
+        $("#historical_stats_main_menu").addClass("menu-item-open");
+        $("#historical_stats_checklists_menu").addClass("menu-item-active");
+        $("#historical_stats_checklists_menu .menu-text").addClass("text-light");
 
-    function countChecklists() {
-        $.ajax({
-            url: "{{ url('admin/stats/checklists/count') }}" + "/" + $("#from").val() + "/" + $("#to").val(),
-            method: "GET",
-            dataType: "json",
-            success: function(data) {
 
-                $("#no_comments_count").html(data.no_comments)
-                $("#observed_count").html(data.observed)
-            }
+        $("#search").on('click', function () {
+            countChecklists()
+            distribution()
+            inspectionOperator()
         });
+        countChecklists()
 
-    }
+        function countChecklists() {
+            $.ajax({
+                url: "{{ url('admin/historical/stats/checklists/count') }}" + "/" + $("#from").val() + "/" + $("#to").val(),
+                method: "GET",
+                dataType: "json",
+                success: function (data) {
 
-    distribution()
+                    $("#type1_total_count").html(`Type1 - ${data.fuel.total}`)
+                    $("#type2_total_count").html(`Type2 - ${data.electric.total}`)
 
-    function distribution() {
-        $.ajax({
-            url: "{{ url('/admin/stats/checklists/distribution') }}" + "/" + $("#from").val() + "/" + $("#to")
-                .val(),
-            method: "GET",
-            dataType: "json",
-            success: function(data) {
-                var observations = data.observations
-                const questionCounts = observations.reduce((acc, observation) => {
-                    const {
-                        question
-                    } = observation;
-                    acc[question] = (acc[question] || 0) + 1;
-                    return acc;
-                }, {});
-                const questionStatistics = Object.keys(questionCounts).map(question => {
-                    const occurrences = questionCounts[question];
-                    const percentage = (occurrences / observations.length) * 100;
-                    return {
-                        question,
-                        occurrences,
-                        percentage: percentage.toFixed(2) + '%'
-                    };
-                });
-                questionStatistics.sort((a, b) => b.occurrences - a.occurrences);
-                var html = ''
-                var all_cases = observations.length;
-                var remaining_cases = 0;
-                let display = 0;
-                for (let i = 0; i < questionStatistics.length; i++) {
-                    if (i < 3) {
-                        display += questionStatistics[i].occurrences
-                        html += '<tr>'
-                        html += '<td>' + questionStatistics[i].question + '</td>'
-                        html += '<td>' + questionStatistics[i].occurrences + '</td>'
-                        html += '<td>' + questionStatistics[i].percentage + '</td>'
-                        html += '</tr>'
-
-                    } else {
-                        remaining_cases += observations.length - display
-                        break;
-                    }
+                    $("#no_type1_comments_count").html(data.fuel.no_comments)
+                    $("#no_type2_comments_count").html(data.electric.no_comments)
+                    $("#type1_observed_count").html(data.fuel.observed)
+                    $("#type2_observed_count").html(data.electric.observed)
                 }
-                html += '<tr>'
-                html += '<td>{{ __('messages.other') }}</td>'
-                html += '<td>' + remaining_cases + '</td>'
-                html += '<td>' + (all_cases != 0 ? ((remaining_cases / all_cases) * 100)
-                    .toFixed(0) : 0) + '%</td>'
-                html += '</tr>'
+            });
 
-                html += '<tr>'
-                html += '<th>TOTAL</th>'
-                html += '<th>' + all_cases + '</th>'
-                html += '<th>100%</th>'
-                html += '</tr>'
+        }
 
-                $("#observation_body").html(html)
+        distribution()
 
-                $("#observation_table").on('click', function() {
-                    var columnCounts = {};
-                    let html = ''
-                    for (var i = 0; i < questionStatistics.length; i++) {
-                        var observation = questionStatistics[i];
-                        html += '<tr>'
-                        html += '<th>' + observation.question + '</th>'
-                        html += '<td>' + observation.occurrences + '</td>'
-                        html += '<td>' + observation.percentage +
-                            '</td>'
-                        html += '</tr>'
+        function distribution() {
+            $.ajax({
+                url: "{{ url('/admin/stats/checklists/distribution') }}" + "/" + $("#from").val() + "/" + $("#to")
+                    .val(),
+                method: "GET",
+                dataType: "json",
+                success: function (data) {
+                    var observations = data.observations
+                    const questionCounts = observations.reduce((acc, observation) => {
+                        const {
+                            question
+                        } = observation;
+                        acc[question] = (acc[question] || 0) + 1;
+                        return acc;
+                    }, {});
+                    const questionStatistics = Object.keys(questionCounts).map(question => {
+                        const occurrences = questionCounts[question];
+                        const percentage = (occurrences / observations.length) * 100;
+                        return {
+                            question,
+                            occurrences,
+                            percentage: percentage.toFixed(2) + '%'
+                        };
+                    });
+                    questionStatistics.sort((a, b) => b.occurrences - a.occurrences);
+                    var html = ''
+                    var all_cases = observations.length;
+                    var remaining_cases = 0;
+                    let display = 0;
+                    for (let i = 0; i < questionStatistics.length; i++) {
+                        if (i < 3) {
+                            display += questionStatistics[i].occurrences
+                            html += '<tr>'
+                            html += '<td>' + questionStatistics[i].question + '</td>'
+                            html += '<td>' + questionStatistics[i].occurrences + '</td>'
+                            html += '<td>' + questionStatistics[i].percentage + '</td>'
+                            html += '</tr>'
+
+                        } else {
+                            remaining_cases += observations.length - display
+                            break;
+                        }
                     }
                     html += '<tr>'
+                    html += '<td>{{ __('messages.other') }}</td>'
+                    html += '<td>' + remaining_cases + '</td>'
+                    html += '<td>' + (all_cases != 0 ? ((remaining_cases / all_cases) * 100)
+                        .toFixed(0) : 0) + '%</td>'
+                    html += '</tr>'
+
+                    html += '<tr>'
                     html += '<th>TOTAL</th>'
-                    html += '<th>' + observations.length + '</th>'
+                    html += '<th>' + all_cases + '</th>'
                     html += '<th>100%</th>'
                     html += '</tr>'
-                    $("#all_observation_body").html(html)
-                    $("#observationModal").modal('show')
-                });
-            }
-        });
 
-    }
+                    $("#observation_body").html(html)
 
-
-
-
-
-    remark()
-
-    var radarChart = false
-    var myChart = false; // Initialize the chart variable
-
-
-    function remark() {
-        $.ajax({
-            url: "{{ url('admin/stats/checklists/remark') }}" + "/" + $("#from").val() + "/" + $("#to").val(),
-            method: "GET",
-            dataType: "json",
-            success: function(data) {
-
-
-                // console.log(data);
-                var labels = [];
-                var values = [];
-
-
-                for (let property in data) {
-                    // if (property == 'radiator_level')
-                    //     labels.push("{{ __('messages.radiator_level') }}");
-                    // if (property == 'engine_oil')
-                    //     labels.push("{{ __('messages.engine_oil') }}");
-                    // if (property == 'hydraulic_oil')
-                    //     labels.push("{{ __('messages.hydraulic_oil') }}");
-                    // if (property == 'brake_fluid')
-                    //     labels.push("{{ __('messages.brake_fluid') }}");
-                    // if (property == 'battery_electrolyte')
-                    //     labels.push("{{ __('messages.battery_electrolyte') }}");
-                    // if (property == 'fuel')
-                    //     labels.push("{{ __('messages.fuel') }}");
-                    // if (property == 'leaks')
-                    //     labels.push("{{ __('messages.leaks') }}");
-                    // if (property == 'mast_chains')
-                    //     labels.push("{{ __('messages.mast_chains') }}");
-                    // if (property == 'hydraulic_drive')
-                    //     labels.push("{{ __('messages.hydraulic_drive') }}");
-                    // if (property == 'hydraulic_hoses')
-                    //     labels.push("{{ __('messages.hydraulic_hoses') }}");
-                    // if (property == 'mirrors')
-                    //     labels.push("{{ __('messages.mirrors') }}");
-                    // if (property == 'pedals')
-                    //     labels.push("{{ __('messages.pedals') }}");
-                    // if (property == 'tires')
-                    //     labels.push("{{ __('messages.tires') }}");
-                    // if (property == 'forks')
-                    //     labels.push("{{ __('messages.forks') }}");
-                    // if (property == 'retro_horn')
-                    //     labels.push("{{ __('messages.retro_horns') }}");
-                    // if (property == 'flasher_beacon')
-                    labels.push(property);
-                    values.push(data[property]);
+                    $("#observation_table").on('click', function () {
+                        var columnCounts = {};
+                        let html = ''
+                        for (var i = 0; i < questionStatistics.length; i++) {
+                            var observation = questionStatistics[i];
+                            html += '<tr>'
+                            html += '<th>' + observation.question + '</th>'
+                            html += '<td>' + observation.occurrences + '</td>'
+                            html += '<td>' + observation.percentage +
+                                '</td>'
+                            html += '</tr>'
+                        }
+                        html += '<tr>'
+                        html += '<th>TOTAL</th>'
+                        html += '<th>' + observations.length + '</th>'
+                        html += '<th>100%</th>'
+                        html += '</tr>'
+                        $("#all_observation_body").html(html)
+                        $("#observationModal").modal('show')
+                    });
                 }
+            });
 
-                // console.log(labels);
-                // console.log(values);
+        }
 
+        inspectionOperator();
 
+        var inspectionOperatorChart = null;
 
-                // Get the canvas element
-                var ctx = document.getElementById('myChart').getContext('2d');
+        function inspectionOperator() {
+            $.ajax({
+                url: "{{ url('admin/historical/stats/checklist/inspection/operator') }}" + "/" + $("#from").val() + "/" + $("#to").val(),
+                method: "GET",
+                dataType: "json",
+                success: function (data) {
 
-                // Create the chart
-                if (!myChart) {
-                    myChart = new Chart(ctx, {
-                        type: 'bar',
-                        data: {
-                            labels: labels,
-                            datasets: [{
-                                data: values,
-                                label: "{{ __('messages.number_of_cases') }}",
-                                backgroundColor: '#f9c95b',
-                            }]
+                    var operators = [];
+                    var inspectionOperator = [];
+
+                    data.forEach(function (operator) {
+                        operators.push(operator.user ? operator.user.name : '');
+                        inspectionOperator.push(operator.inspection_count);
+                    });
+
+                    if (inspectionOperatorChart) {
+                        inspectionOperatorChart.destroy();
+                    }
+
+                    inspectionOperatorChart = new ApexCharts(document.querySelector("#inspection_operator_chart"), {
+                        series: [{
+                            name: 'Inspection operator',
+                            data: inspectionOperator
+                        }],
+                        chart: {
+                            type: 'bar',
+                            height: 300,
+                            width: '100%'
                         },
-                        options: {
-                            indexAxis: 'y',
-                            responsive: false,
-                            plugins: {
-                                tooltip: {
-                                    callbacks: {
-                                        label: function(context) {
-                                            return context.label + ": " + context.parsed.x;
-                                        }
-                                    }
+                        plotOptions: {
+                            bar: {
+                                horizontal: false,
+                                columnWidth: '55%',
+                                endingShape: 'rounded'
+                            },
+                        },
+                        dataLabels: {
+                            enabled: false
+                        },
+                        stroke: {
+                            show: true,
+                            width: 2,
+                            colors: ['transparent']
+                        },
+                        xaxis: {
+                            categories: operators,
+                        },
+                        yaxis: {
+                            title: {
+                                text: 'Count'
+                            }
+                        },
+                        fill: {
+                            opacity: 1
+                        },
+                        tooltip: {
+                            y: {
+                                formatter: function (val) {
+                                    return val + " units"
                                 }
-                            },
-                            scales: {
-                                y: {
-                                    beginAtZero: true,
-                                    grid: {
-                                        display: false
-                                    },
-                                    title: {
-                                        display: true,
-                                        text: "{{ __('messages.observations') }}"
-                                    }
-                                },
-                                x: {
-                                    grid: {
-                                        display: false
-                                    },
-                                    title: {
-                                        display: true,
-                                        text: "{{ __('messages.number_of_cases') }}"
-                                    },
-                                    ticks: {
-                                        precision: 0 // Display integer values on the x-axis
-                                    }
-                                },
-                            },
-
+                            }
                         }
                     });
-                } else {
-                    myChart.data.datasets[0].data = values; // Replace with your updated data
-                    myChart.data.labels = labels; // Replace with your updated data
-                    myChart.update();
+
+                    inspectionOperatorChart.render();
+                },
+                error: function (xhr, status, error) {
+                    console.error("AJAX Error:", error);
                 }
+            });
+        }
 
 
-                var radarCanvas = document.getElementById("radarChart");
+        forkliftInspection();
 
-                // Radar chart data
-                var data = {
-                    labels: labels,
-                    datasets: [{
-                        label: "{{ __('messages.number_of_cases') }}",
-                        data: values, // Add your data values here
-                        backgroundColor: "#8c6d73", // Set the background color
-                        borderColor: "#8c6d73", // Set the border color
-                        pointBackgroundColor: "#8c6d73", // Set the point background color
-                        pointBorderColor: "#fff", // Set the point border color
-                        pointHoverBackgroundColor: "#fff", // Set the point hover background color
-                        pointHoverBorderColor: "#8c6d73", // Set the point hover border color
-                    }, ],
-                };
+        var forkliftInspectionChart = null;
 
-                // Radar chart options
-                var options = {
-                    scale: {
-                        ticks: {
-                            beginAtZero: true,
-                            min: 0,
-                            max: 100,
-                            stepSize: 20,
-                        },
-                    },
-                };
+        function forkliftInspection() {
+            $.ajax({
+                url: "{{ url('admin/historical/stats/checklist/inspection/forklift') }}" + "/" + $("#from").val() + "/" + $("#to").val(),
+                method: "GET",
+                dataType: "json",
+                success: function (data) {
 
+                    var operators = [];
+                    var forkliftInspection = [];
 
-                if (radarChart) {
-                    // Chart already exists, update data
-                    radarChart.data.datasets[0].data = values; // Replace with your updated data
-                    radarChart.data.labels = labels; // Replace with your updated labels
-                    radarChart.update();
-                } else {
-                    // Create the radar chart
-                    radarChart = new Chart(radarCanvas, {
-                        type: "radar",
-                        data: data,
-                        options: options,
+                    data.forEach(function (operator) {
+                        operators.push(operator.user ? operator.user.name : '');
+                        forkliftInspection.push(operator.inspection_count);
                     });
+
+                    if (forkliftInspectionChart) {
+                        forkliftInspectionChart.destroy();
+                    }
+
+                    forkliftInspectionChart = new ApexCharts(document.querySelector("#inspection_forklift_chart"), {
+                        series: [{
+                            name: 'Inspection Count',
+                            data: forkliftInspection
+                        }],
+                        chart: {
+                            type: 'bar',
+                            height: 300,
+                            width: '100%'
+                        },
+                        plotOptions: {
+                            bar: {
+                                horizontal: true,
+                                columnWidth: '55%',
+                                endingShape: 'rounded'
+                            },
+                        },
+                        dataLabels: {
+                            enabled: false
+                        },
+                        stroke: {
+                            show: true,
+                            width: 2,
+                            colors: ['transparent']
+                        },
+                        xaxis: {
+                            title: {
+                                text: 'Count'
+                            }
+                        },
+                        yaxis: {
+                            categories: operators,
+                        },
+                        fill: {
+                            opacity: 1
+                        },
+                        tooltip: {
+                            y: {
+                                formatter: function (val) {
+                                    return val + " units"
+                                }
+                            }
+                        }
+                    });
+
+                    forkliftInspectionChart.render();
+                },
+                error: function (xhr, status, error) {
+                    console.error("AJAX Error:", error);
                 }
-            }
-        });
+            });
+        }
+    </script>
 
-    }
-</script>
-
-@include('admin.includes.footer')
+    @include('admin.includes.footer')

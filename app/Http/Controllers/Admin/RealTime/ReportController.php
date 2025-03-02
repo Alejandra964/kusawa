@@ -5,14 +5,17 @@ namespace App\Http\Controllers\Admin\RealTime;
 use App\Http\Controllers\Controller;
 use App\Models\Forklift;
 use App\Models\ForkliftInspection;
+use App\Models\ForkliftUsage;
 use App\Models\InspectionQuestion;
 use App\Models\Limit;
 use App\Models\Maintenance;
+use App\Models\OperatorUsage;
 use App\Models\Parameter;
 use App\Models\User;
 use App\Models\Weight;
 use App\Services\TcDeviceService;
 use Auth;
+use Carbon\Carbon;
 use DB;
 use Illuminate\Http\Request;
 use DateTime;
@@ -209,8 +212,47 @@ class ReportController extends Controller
         $status['moving'] = $data['moving'];
         $status['shutdown'] = $data['shutdown'] + $data['moving_engine_off'];
 
-        // dd($status);
         return $status;
+    }
+
+    public function getOperatorStats(Request $request)
+    {
+        $startDate = $request->input('from', Carbon::today()->startOfDay());
+        $endDate = $request->input('to', Carbon::today()->endOfDay());
+
+        // Query the OperatorUsage table
+        $operatorUsages = OperatorUsage::whereBetween('created_at', [$startDate, $endDate])->get();
+
+        $activeOperators = 0;
+        $nonActiveOperators = 0;
+
+        // Loop through the results to count active and non-active operators
+        foreach ($operatorUsages as $usage) {
+            if ($usage->forklift_ids && count($usage->forklift_ids) > 0) {
+                $activeOperators++;
+            } else {
+                $nonActiveOperators++;
+            }
+        }
+
+        // Calculate the total number of operators
+        $totalOperators = $activeOperators + $nonActiveOperators;
+
+        // Calculate the average if the date range is more than one day
+        $daysDifference = Carbon::parse($startDate)->diffInDays(Carbon::parse($endDate)) + 1;
+        $averageActiveOperators = $daysDifference > 1 ? $activeOperators / $daysDifference : $activeOperators;
+        $averageNonActiveOperators = $daysDifference > 1 ? $nonActiveOperators / $daysDifference : $nonActiveOperators;
+
+        // Prepare the response data
+        $response = [
+            'active_operators' => $activeOperators,
+            'non_active_operators' => $nonActiveOperators,
+            'total_operators' => $totalOperators,
+            'average_active_operators' => $averageActiveOperators,
+            'average_non_active_operators' => $averageNonActiveOperators,
+        ];
+
+        return response()->json($response);
     }
 
     public function ignition(Request $request)
@@ -241,27 +283,43 @@ class ReportController extends Controller
         return $response;
     }
 
+    // public function working_hours($from, $to)
+    // {
+    //     $forklifts = Forklift::where('id', '>', 0)->with('device')->get();
+    //     $device_ids = '';
+    //     foreach ($forklifts as $key => $value) {
+    //         if ($value->device != null) {
+    //             $device_ids .= "deviceId=" . $value->device->tc_device_id . "&";
+    //         }
+    //     }
+    //     $device_ids = substr($device_ids, 0, -1);
+    //     $from = date('Y-m-d', strtotime($from));
+    //     $from = $from . 'T04:00:00Z';
+    //     $to = date('Y-m-d', strtotime($to . '+1 day'));
+    //     $to = $to . 'T04:00:00Z';
+        // $trips = $this->TcDeviceService->trips($device_ids, $from, $to);
+    //     $hours = 0;
+    //     foreach ($trips as $value) {
+    //         $hours += $value['totalDuration'];
+    //     }
+    //     $time = $hours;
+    //     return response()->json(['time' => $time]);
+    // }
+
     public function working_hours($from, $to)
     {
-        $forklifts = Forklift::where('id', '>', 0)->with('device')->get();
-        $device_ids = '';
-        foreach ($forklifts as $key => $value) {
-            if ($value->device != null) {
-                $device_ids .= "deviceId=" . $value->device->tc_device_id . "&";
-            }
-        }
-        $device_ids = substr($device_ids, 0, -1);
-        $from = date('Y-m-d', strtotime($from));
-        $from = $from . 'T04:00:00Z';
-        $to = date('Y-m-d', strtotime($to . '+1 day'));
-        $to = $to . 'T04:00:00Z';
-        $trips = $this->TcDeviceService->trips($device_ids, $from, $to);
-        $hours = 0;
-        foreach ($trips as $value) {
-            $hours += $value['totalDuration'];
-        }
-        $time = $hours;
-        return response()->json(['time' => $time]);
+        $fromDate = date('Y-m-d', strtotime($from));
+        $toDate = date('Y-m-d', strtotime($to));
+    
+        $result = ForkliftUsage::whereBetween('usage_date', [$fromDate, $toDate])
+            ->selectRaw('SUM(working_hours) as total_working_hours, SUM(displacement_hours) as total_displacement_hours, SUM(traveling_hours) as total_traveling_hours')
+            ->first();
+    
+        return [
+            'working_hours' => $result->total_working_hours ?? 0,
+            'displacement_hours' => $result->total_displacement_hours ?? 0,
+            'traveling_hours' => $result->total_traveling_hours ?? 0,
+        ];
     }
 
     public function idleEvents($from, $to)
@@ -1127,8 +1185,6 @@ class ReportController extends Controller
                     ($document != 0 ? 0 : (0 - $weights['documentation'])),
                 2,
             );
-
-
 
             if ($score >= $parameters['parameter_model_operator']) {
                 $data['optimum']++;
