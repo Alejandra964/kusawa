@@ -56,7 +56,7 @@ class ForkliftController extends Controller
             return DataTables::of($forklifts)->editColumn('logo', function ($img) {
                 $path = URL::asset('assets/media/company-profile-images/' . $img->logo);
                 return "<img src='" . $path . "' height='120' width='120'>";
-            })->editColumn('reg_no', function ($forklift) {
+            })->editColumn('qr_code', function ($forklift) {
                 return $forklift->qr_code;
             })->escapeColumns([])->make(true);
         }

@@ -125,10 +125,11 @@
                             </div>
                         </li>
                         <li class="nav-item ">
-                            <a class="nav-link mx-2  rounded-0" href="{{ url('post/query') }}"
-                                role="button" aria-haspopup="true">
+                            <a class="nav-link mx-2  rounded-0" href="{{ url('post/query') }}" role="button"
+                                aria-haspopup="true">
                                 {{ __('messages.post_query') }}
                             </a>
+                            <span class="mx-2 text-muted"></span>
                         </li>
                     </ul>
                     <!--end::Header Nav-->

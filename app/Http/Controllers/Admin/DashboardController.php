@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Device;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Services\DashboardService;
@@ -26,6 +28,31 @@ class DashboardController extends Controller
     {
         $this->DashboardService = $DashboardService;
         $this->TcDeviceService = $TcDeviceService;
+    }
+
+    private function calculateWorkingHours($events)
+    {
+        if ($events->isEmpty()) {
+            return 0;
+        }
+
+        $sortedEvents = $events->sortBy('event_time');
+
+        $firstEvent = $sortedEvents->first();
+        $lastEvent = $sortedEvents->last();
+
+        $firstPosition = json_decode($firstEvent->position);
+        $lastPosition = json_decode($lastEvent->position);
+
+        $firstAttributes = json_decode($firstPosition->attributes ?? '{}');
+        $lastAttributes = json_decode($lastPosition->attributes ?? '{}');
+
+        $startHours = $firstAttributes->hours ?? 0;
+        $endHours = $lastAttributes->hours ?? 0;
+
+        $workingHours = ($endHours - $startHours) / 3600000;
+
+        return max($workingHours, 0);
     }
 
     public function index()
@@ -85,7 +112,7 @@ class DashboardController extends Controller
                 $device_ids .= "deviceId=" . $value->device->tc_device_id . "&";
             }
         }
-        $originalArray =  $this->DashboardService->shifts(substr($device_ids, 0, -1));
+        $originalArray = $this->DashboardService->shifts(substr($device_ids, 0, -1));
         $newArray = [];
         $total_summary = 0.0;
         foreach ($originalArray as $item) {
@@ -133,12 +160,12 @@ class DashboardController extends Controller
                     }
                 }
             }
-        } 
+        }
         $newIndex = "00";
         $newArray2 = [
             $newIndex => array_fill_keys(array_keys($newArray2['03 am']), "0.0")
-        ] + $newArray2; 
- 
+        ] + $newArray2;
+
         $response['report'] = $newArray2;
         $response['hours'] = $total_summary;
         return $response;
@@ -209,7 +236,7 @@ class DashboardController extends Controller
                 $devices .= 'deviceId=' . $value->device->tc_device_id . "&";
             }
         }
-        $data =  $this->DashboardService->alarms($devices);
+        $data = $this->DashboardService->alarms($devices);
         $data['total'] = Forklift::count();
         return $data;
     }
@@ -252,7 +279,7 @@ class DashboardController extends Controller
 
         // dd($forklift);
         $device_ids = '';
-        $data =  $this->TcDeviceService->positions();
+        $data = $this->TcDeviceService->positions();
         $response['expired'] = 0;
         $response['up_to_date'] = 0;
         foreach ($forklift as $key => $value) {
@@ -301,45 +328,132 @@ class DashboardController extends Controller
         return $data;
     }
 
+
+    // public function utilization()
+    // {
+    //     $data = Forklift::where('id', '>', 0)->with('device')->get();
+
+    //     $device_ids = '';
+    //     foreach ($data as $value) {
+    //         if ($value->device != null) {
+    //             $device_ids .= "deviceId=" . $value->device->tc_device_id . "&";
+    //         }
+    //     }
+    //     $device_ids = substr($device_ids, 0, -1);
+
+    //     $from = date('Y-m-d', strtotime('now')) . 'T04:00:00Z';
+    //     $to = date('Y-m-d', strtotime('+1 day')) . 'T04:00:00Z';
+
+    //     $summary = $this->TcDeviceService->summary($device_ids, $from, $to);
+    //     // dd($summary);
+    //     $totalWorkingHours = 0;
+    //     $totalOperatingHours = 0;
+    //     $tc_device_ids = [];
+    //     foreach ($summary as $deviceData) {
+    //         $workingHours = number_format(($deviceData->engineHours) / 3600000, 1);
+    //         $totalWorkingHours += (float) $workingHours;
+    //         $tc_device_ids[] = $deviceData->deviceId;
+    //     }
+
+    //     $device_id = Device::where('tc_device_id', $tc_device_ids)->pluck('id');
+
+    //     $forklift = Forklift::whereIn('device_id', $device_id)->pluck('id');
+
+    //     $operators = DB::table('users')
+    //         ->where('type', 'Forklift Operator')
+    //         ->get();
+
+    //     foreach ($operators as $operator) {
+    //         $shift = DB::table('shifts')
+    //             ->where('id', $operator->shift_id)
+    //             ->first();
+
+    //         $totalOperatingHours += !empty($shift) && !empty($shift->hours) ? $shift->hours : 8;
+    //     }
+
+    //     $fleetUtilization = 0;
+    //     if ($totalOperatingHours > 0) {
+    //         $fleetUtilization = $totalWorkingHours / $totalOperatingHours;
+    //     }
+
+    //     return number_format($fleetUtilization, 2);
+    // }
+
+
+
     public function utilization()
     {
-        $all = Forklift::count();
-        $fit = Forklift::where('status', '!=', 'Maintenance')->count();
-        if ($all > 0) {
-            $utilization = $fit * 100 / $all;
-        } else {
-            $utilization = 0;
+
+
+        $from = Carbon::yesterday()->setHour(4)->setMinute(0)->setSecond(0);
+        $to = Carbon::now()->setHour(4)->setMinute(0)->setSecond(0);
+
+        $forklifts = Forklift::all();
+
+        $totalWorkingHours = 0;
+        $totalOperatingHours = 0;
+        $operatorIds = [];
+
+        foreach ($forklifts as $forklift) {
+            $events = DB::table('events')
+                ->where('forklift_id', $forklift->id)
+                ->get();
+
+            $workingHours = $this->calculateWorkingHours($events);
+            $totalWorkingHours += $workingHours;
+
+            foreach ($events as $event) {
+                if (!in_array($event->operator_id, $operatorIds)) {
+                    $operatorIds[] = $event->operator_id;
+                }
+            }
         }
 
-        return number_format($utilization, 0);
+        $operatorIds = array_unique($operatorIds);
+        foreach ($operatorIds as $operatorId) {
+            $operator = DB::table('users')
+                ->where('id', $operatorId)
+                ->where('type', 'Forklift Operator')
+                // ->whereBetween('event_time', [$from, $to])
+                ->first();
 
-        // $data = Forklift::where('id', '>', 0)->with('device')->get();
-        // $device_ids  = '';
-        // foreach ($data as $value) {
-        //     if ($value->device != null) {
-        //         $device_ids .= "deviceId=" . $value->device->tc_device_id . "&";
-        //     }
-        // }
-        // $device_ids = substr($device_ids, 0, -1);
-        // $from = date('Y-m-d', strtotime('now'));
-        // $from = $from . 'T04:00:00Z';
-        // $to = date('Y-m-d', strtotime('+1 day'));
-        // $to = $to . 'T04:00:00Z';
+            if ($operator) {
+                $shift = DB::table('shifts')
+                    ->where('id', $operator->shift_id)
+                    ->first();
 
-        // $utilization =0;
+                $totalOperatingHours += !empty($shift) && !empty($shift->hours) ? $shift->hours : 8;
+            }
+        }
+        $totalOperatingHours = min($totalOperatingHours, 24);
 
-        // $summary = $this->TcDeviceService->summary($device_ids, $from, $to);
-        // foreach ($summary as $key => $util) {
+        $fleetUtilization = 0;
+        if ($totalOperatingHours > 0) {
+            $fleetUtilization = $totalWorkingHours / $totalOperatingHours;
+        }
+        return number_format($fleetUtilization, 2);
+    }
 
-        //     $utilizationSeconds = ($util->engineHours / 1000);
-        //     $current_utilization = $utilizationSeconds / 3600;
+    public function inactivityShift()
+    {
+        $from = Carbon::yesterday()->setHour(4)->setMinute(0)->setSecond(0);
+        $to = Carbon::now()->setHour(4)->setMinute(0)->setSecond(0);
 
-        //     if ($current_utilization > 8) {
-        //         $utilization += $current_utilization * 100 / 16;
-        //     } else {
-        //         $utilization += $current_utilization * 100 / 8;
-        //     }
-        // }
-        // return number_format($utilization / $key + 1, 0);
+        $totalEquipment = Forklift::count();
+
+        if ($totalEquipment === 0) {
+            return number_format(0, 2);
+        }
+
+        $usedForklifts = DB::table('events')
+            ->where('event_type', 'ignitionOn')
+            ->whereBetween('event_time', [$from, $to])
+            ->distinct('forklift_id')
+            ->pluck('forklift_id')
+            ->count();
+
+        $inactivityPercentage = ($totalEquipment - $usedForklifts) / $totalEquipment;
+
+        return number_format($inactivityPercentage * 100, 2);
     }
 }
