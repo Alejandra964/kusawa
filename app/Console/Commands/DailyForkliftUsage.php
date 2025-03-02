@@ -42,7 +42,7 @@ class DailyForkliftUsage extends Command
     {
         $from = Carbon::yesterday()->setHour(4)->setMinute(0)->setSecond(0);
         $to = Carbon::now()->setHour(4)->setMinute(0)->setSecond(0);
-
+        // dd($from, $to);
         $startDate = new DateTime($from);
         $endDate = new DateTime($to);
         $forkliftIds = Forklift::pluck('id');
@@ -233,46 +233,6 @@ class DailyForkliftUsage extends Command
         return max($displacementHours, 0);
     }
 
-    /**
-     * Calculate productivity based on events.
-     *
-     * @param \Illuminate\Support\Collection $events
-     * @return float
-     */
-    // private function calculateProductivity($events)
-    // {
-    //     if ($events->isEmpty()) {
-    //         return 0;
-    //     }
-
-    //     $totalDistance = 0;
-    //     foreach ($events as $event) {
-    //         $position = json_decode($event->position);
-
-    //         if ($position && isset($position->attributes)) {
-    //             $attributes = json_decode($position->attributes);
-
-    //             if (isset($attributes->totalDistance)) {
-    //                 $totalDistance += $attributes->totalDistance;
-    //             }
-    //         }
-    //     }
-
-    //     $totalDistance = $totalDistance / 1000;
-
-    //     $workingHours = $this->calculateWorkingHours($events);
-
-    //     $productivity = $workingHours > 0 ? $totalDistance / $workingHours : 0;
-    //     return $productivity;
-    // }
-
-
-    /**
-     * Calculate productivity based on working hours and operating hours.
-     *
-     * @param \Illuminate\Support\Collection $events
-     * @return float
-     */
     private function calculateProductivity($events)
     {
         if ($events->isEmpty()) {
@@ -297,14 +257,11 @@ class DailyForkliftUsage extends Command
                 ->where('type', 'Forklift Operator')
                 ->first();
 
-            if ($operator && $operator->shift_id) {
+            if ($operator) {
                 $shift = DB::table('shifts')
                     ->where('id', $operator->shift_id)
                     ->first();
-
-                if ($shift) {
-                    $totalOperatingHours += $shift->hours;
-                }
+                $totalOperatingHours += !empty($shift) && !empty($shift->hours) ? $shift->hours : 8;
             }
         }
 
