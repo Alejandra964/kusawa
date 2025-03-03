@@ -158,6 +158,7 @@ class ValidationRules
             // 'emails' => "required",
             'title' => "required",
             'description' => "required",
+            'forklift_id' => "required",
         ];
     }
 }

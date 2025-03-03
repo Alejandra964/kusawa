@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Device;
+use App\Models\Event;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -124,12 +125,13 @@ class DashboardController extends Controller
                 }
             } else {
                 foreach ($item->summary as $deviceData) {
-                    $differenceInSeconds = number_format(($deviceData->engineHours) / 3600000, 1);
+                    $differenceInSeconds = number_format($deviceData->engineHours / 3600000, 1);
                     $total_summary += (float) $differenceInSeconds;
                     $newArray[$fromHour][$deviceData->deviceId] = $differenceInSeconds;
                 }
             }
         }
+
         foreach ($newArray as &$hourArray) {
             $this->customSortByKeys($hourArray);
         }
@@ -172,7 +174,6 @@ class DashboardController extends Controller
     }
 
 
-
     function customSortByKeys(&$array)
     {
         $keys = array_keys($array);
@@ -195,36 +196,72 @@ class DashboardController extends Controller
             }
         }
 
-        // Rebuild the array with sorted keys and values
         $array = array_combine($keys, $values);
     }
 
 
+    // public function working_hours(Request $request)
+    // {
+    //     $forklifts = Forklift::where('id', '>', 0)->with('device')->get();
+    //     $device_ids = '';
+    //     foreach ($forklifts as $key => $value) {
+    //         if ($value->device != null) {
+    //             $device_ids .= "deviceId=" . $value->device->tc_device_id . "&";
+    //         }
+    //     }
+    //     $device_ids = substr($device_ids, 0, -1);
+    //     $from = date('Y-m-d', strtotime('now'));
+    //     $from = $from . 'T04:00:00Z';
+    //     $to = date('Y-m-d', strtotime('+1 day'));
+    //     $to = $to . 'T04:00:00Z';
+    //     $summary =  $this->TcDeviceService->summary($device_ids, $from, $to);
+    //     $trips = $this->TcDeviceService->trips($device_ids, $from, $to);
+
+    // $hours = 0;
+    //     // dd($summary);
+    //     foreach ($trips as $value) {
+    //         $hours += $value['totalDuration'];
+    //     }
+    //     // dd($hours);
+    //     $hours = $hours;
+    //     return response()->json(['time' => $hours]);
+    // }
+
     public function working_hours(Request $request)
     {
         $forklifts = Forklift::where('id', '>', 0)->with('device')->get();
-        $device_ids = '';
-        foreach ($forklifts as $key => $value) {
-            if ($value->device != null) {
-                $device_ids .= "deviceId=" . $value->device->tc_device_id . "&";
+        $total_hours = 0;
+
+        $from = date('Y-m-d H-m-i', strtotime('now'));
+        $to = date('Y-m-d H-m-i', strtotime('+1 day'));
+
+        foreach ($forklifts as $forklift) {
+            $events = Event::where('forklift_id', $forklift->id)
+                ->whereBetween('event_time', [$from, $to])
+                ->orderBy('event_time')
+                ->get();
+
+            if ($events->isEmpty()) {
+                continue;
             }
+
+            $firstEvent = $events->first();
+            $lastEvent = $events->last();
+
+            $firstPosition = json_decode($firstEvent->position);
+            $lastPosition = json_decode($lastEvent->position);
+
+            $firstAttributes = json_decode($firstPosition->attributes ?? '{}');
+            $lastAttributes = json_decode($lastPosition->attributes ?? '{}');
+
+            $startDisplacement = $firstAttributes->io449 ?? 0;
+            $endDisplacement = $lastAttributes->io449 ?? 0;
+
+            $displacementHours = ($endDisplacement - $startDisplacement) / 3600;
+
+            $total_hours += max($displacementHours, 0);
         }
-        $device_ids = substr($device_ids, 0, -1);
-        $from = date('Y-m-d', strtotime('now'));
-        $from = $from . 'T04:00:00Z';
-        $to = date('Y-m-d', strtotime('+1 day'));
-        $to = $to . 'T04:00:00Z';
-        // $summary =  $this->TcDeviceService->summary($device_ids, $from, $to);
-        $trips = $this->TcDeviceService->trips($device_ids, $from, $to);
-        // dd($trips);
-        $hours = 0;
-        // dd($summary);
-        foreach ($trips as $value) {
-            $hours += $value['totalDuration'];
-        }
-        // dd($hours);
-        $hours = $hours;
-        return response()->json(['time' => $hours]);
+        return response()->json(['time' => $total_hours]);
     }
 
     public function alarms(Request $request)

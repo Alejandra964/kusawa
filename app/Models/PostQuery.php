@@ -16,6 +16,6 @@ class PostQuery extends Model
 
     public function forklift()
     {
-        return $this->hasOne(Forklift::class, 'company_id', 'company_id');
+        return $this->hasOne(Forklift::class, 'id', 'forklift_id');
     }
 }

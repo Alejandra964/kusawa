@@ -30,6 +30,29 @@
             color: #555;
         }
 
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid #ddd;
+        }
+
+        th,
+        td {
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #007BFF;
+            color: white;
+        }
+
         .footer {
             margin-top: 20px;
             font-size: 14px;
@@ -43,6 +66,36 @@
     <div class="email-container">
         <h1>New Post Query: {{ $title }}</h1>
         <p class="description"><strong>Description:</strong><br> {{ $description }}</p>
+
+        <h2>Forklift Details</h2>
+        <table>
+            <tr>
+                <th>Make</th>
+                <td>{{ $forklift['make'] }}</td>
+            </tr>
+            <tr>
+                <th>Model</th>
+                <td>{{ $forklift['model'] }}</td>
+            </tr>
+            <tr>
+                <th>Registration Date</th>
+                <td>{{ $forklift['reg_date'] }}</td>
+            </tr>
+            <tr>
+                <th>Registration No</th>
+                <td>{{ $forklift['reg_no'] }}</td>
+            </tr>
+            <tr>
+                <th>Status</th>
+                <td>{{ $forklift['status'] }}</td>
+            </tr>
+            <tr>
+                <th>Created At</th>
+                <td>{{ $forklift['created_at'] }}</td>
+            </tr>
+        </table>
+
+        <p class="footer">This is an automated email. Please do not reply.</p>
     </div>
 
 </body>
