@@ -170,6 +170,7 @@ class ValidationMessages
             // 'emails.required' => "emails is required",
             'title.required' => "title is required",
             'description.required' => "description is required",
+            'forklift_id.required' => "forklift_id is required",
         ]);
     }
 }

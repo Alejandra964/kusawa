@@ -13,18 +13,8 @@ use DateTime;
 
 class DailyForkliftUsage extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
     protected $signature = 'app:daily-forklift-usage';
 
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
     protected $description = 'Command description';
 
 
@@ -171,12 +161,6 @@ class DailyForkliftUsage extends Command
         $this->info('Daily forklift usage data saved successfully.');
     }
 
-    /**
-     * Calculate working hours based on events.
-     *
-     * @param \Illuminate\Support\Collection $events
-     * @return float
-     */
     private function calculateWorkingHours($events)
     {
         if ($events->isEmpty()) {
@@ -202,12 +186,6 @@ class DailyForkliftUsage extends Command
         return max($workingHours, 0);
     }
 
-    /**
-     * Calculate displacement hours based on events.
-     *
-     * @param \Illuminate\Support\Collection $events
-     * @return float
-     */
     private function calculateDisplacementHours($events)
     {
         if ($events->isEmpty()) {

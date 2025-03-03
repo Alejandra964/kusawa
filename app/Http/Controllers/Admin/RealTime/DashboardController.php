@@ -49,6 +49,35 @@ class DashboardController extends Controller
         }
     }
 
+    public function calculateScore($metric, $events, $limit, $weight, $total)
+    {
+        // dd($events);
+        if ($metric > 0 && count($events) > 0 && $weight > 0) {
+            $start = json_decode($events[0]->p_attributes)->io449 ?? 0;
+            $end = json_decode($events[count($events) - 1]->p_attributes)->io449 ?? 0;
+            $timeDifference = $end - $start;
+
+            if ($timeDifference > 0) {
+                $engineHours = $timeDifference / 3600;
+                $engineHours = $engineHours < 1 ? 1 : $engineHours;
+                $valuePerHour = $metric / $engineHours;
+                $valueLimit = $valuePerHour - $limit;
+                $valueLimit = $valueLimit < 0 ? 0 : $valueLimit;
+                if ($total > 0) {
+                    $deviation = $valueLimit / $total;
+                } else {
+                    $deviation = 0;
+                }
+                $score = $weight * $deviation;
+
+                $score = $weight - $score;
+
+                return round($score, 2);
+            }
+        }
+        return 0;
+    }
+
     public function operationControl(Request $request)
     {
         $forkliftQuery = Forklift::leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names FROM forklifts LEFT JOIN users ON FIND_IN_SET(users.id, forklifts.operator_id) > 0 GROUP BY forklifts.id) as operator_names'), 'forklifts.id', '=', 'operator_names.id')
@@ -129,7 +158,7 @@ class DashboardController extends Controller
             $object->working_hours = 0;
             foreach ($summary as $val) {
                 if ($object->position && $object->position->deviceId == $val->deviceId) {
-                    $object->working_hours = $val->engineHours / (3600 * 1000);
+                    $object->working_hours = number_format($val->engineHours / 3600000, 1);
                 }
             }
         }
@@ -1204,11 +1233,13 @@ class DashboardController extends Controller
         $from = date('Y-m-d\TH:i:s\Z', strtotime('-4 hours', strtotime($current_date . 'T00:00:00Z')));
         $to = date('Y-m-d\TH:i:s\Z', strtotime('-4 hours', strtotime($current_date . 'T23:59:59Z')));
 
+        // Fetch forklifts with related data
         $forkliftQuery = Forklift::where('id', '>', 0)
             ->with('device', 'company', 'warehouse')
             ->with('pending_maintenance', 'general_hours')
             ->withCount('expired_general', 'expired_preventive', 'expired_corrective');
 
+        // Filter by warehouse if provided
         $warehouses = User::where('type', "Forklift Operator");
         $warehouses = $warehouses->pluck('warehouse_id')->toArray();
         $warehouses = Warehouse::whereIn('id', $warehouses)->get();
@@ -1219,21 +1250,97 @@ class DashboardController extends Controller
         }
         $forklift = $forkliftQuery->paginate($request->input('perPage', 10));
 
-        $device_ids = '';
         $data = $this->TcDeviceService->positions();
         $response = [];
         $found_position = 0;
         $device_array = [];
+
+        $weights = Weight::whereNull('company_id')->pluck('value', 'name')->toArray();
+        $limits = Limit::whereNull('company_id')->pluck('value', 'name')->toArray();
+        $parameters = Parameter::whereNull('company_id')->pluck('value', 'name')->toArray();
+
+        $defaultWeights = [
+            'documentation' => 5,
+            'excessiveAcceleration' => 5,
+            'hardCornering' => 5,
+            'idling' => 5,
+            'hardBreaking' => 5,
+            'speeding' => 5,
+            'daily_checklist' => 5,
+            'impacts' => 5,
+        ];
+        $defaultLimits = [
+            'documentation' => 5,
+            'excessiveAcceleration' => 5,
+            'hardCornering' => 5,
+            'idling' => 5,
+            'hardBreaking' => 5,
+            'speeding' => 5,
+            'daily_checklist' => 5,
+            'impacts' => 5,
+        ];
+        $weights = array_merge($defaultWeights, $weights);
+        $limits = array_merge($defaultLimits, $limits);
+        // dd($weights);
+        $device_ids = $forklift->pluck('device.tc_device_id')->filter()->toArray();
+        $device_ids_str = implode('&deviceId=', $device_ids);
+        $alarms = $this->TcDeviceService->alarms($device_ids_str, $from, $to);
+
         foreach ($forklift as $key => $value) {
             if ($value->device != null) {
                 foreach ($data as $val) {
                     if ($value->device->tc_device_id == $val->deviceId) {
                         $found_position = 1;
-                        $device_ids .= "deviceId=" . $val->deviceId . "&";
                         $object = new stdClass();
                         $object->forklift = $value;
                         $object->position = $val;
                         $object->current_engine_hours = isset($val->attributes->io449) ? round($val->attributes->io449 / 3600) : 0;
+
+                        $events = $this->TcDeviceService->getSingleDayEvents($val->deviceId, $from, $to);
+
+                        $metric = $value->expired_general_count + $value->expired_preventive_count + $value->expired_corrective_count;
+
+                        $alarm_metric = 0;
+                        $alarm_counts = [
+                            'harshAcceleration' => 0,
+                            'harshCornering' => 0,
+                            'hardBreaking' => 0,
+                            'overspeed' => 0,
+                            'impacts' => 0,
+                            'idling' => 0,
+                        ];
+
+                        foreach ($alarms as $alarm) {
+                            if ($alarm['deviceId'] == $val->deviceId) {
+                                $alarm_metric += $alarm['harshAcceleration'] * $weights['excessiveAcceleration'];
+                                $alarm_metric += $alarm['harshCornering'] * $weights['hardCornering'];
+                                $alarm_metric += $alarm['hardBreaking'] * $weights['hardBreaking'];
+                                $alarm_metric += $alarm['OverSpeed'] * $weights['speeding'];
+                                $alarm_metric += $alarm['impacts'] * $weights['impacts'];
+                                $alarm_metric += $alarm['idle'] * $weights['idling'];
+
+                                $alarm_counts['harshAcceleration'] = $alarm['harshAcceleration'];
+                                $alarm_counts['harshCornering'] = $alarm['harshCornering'];
+                                $alarm_counts['hardBreaking'] = $alarm['hardBreaking'];
+                                $alarm_counts['overspeed'] = $alarm['OverSpeed'];
+                                $alarm_counts['impacts'] = $alarm['impacts'];
+                                $alarm_counts['idling'] = $alarm['idle'];
+                                break;
+                            }
+                        }
+
+                        $total_metric = $metric + $alarm_metric;
+
+                        $weight = $weights['documentation'] + $weights['excessiveAcceleration'] + $weights['hardCornering'] + $weights['idling'] + $weights['hardBreaking'] +
+                            $weights['speeding'] + $weights['impacts'] + $weights['daily_checklist'];
+
+                        $limit = $limits['documentation'] + $limits['excessiveAcceleration'] + $limits['hardCornering'] + $limits['idling'] + $limits['hardBreaking'] +
+                            $limits['speeding'] + $limits['impacts'] + $limits['daily_checklist'];
+
+                        // dd($weight, $limit);
+                        $object->score = $this->calculateScore($total_metric, $events, $limit, $weight, $total_metric);
+                        $object->alarm_counts = $alarm_counts;
+
                         if (strtotime($val->serverTime) <= strtotime('-1 hour')) {
                             $object->position->status = "in_active";
                         } elseif ($val->attributes->motion == 1) {
@@ -1252,7 +1359,15 @@ class DashboardController extends Controller
                     $object = new stdClass();
                     $object->forklift = $value;
                     $object->position = null;
-                    // dd($object);
+                    $object->score = 0;
+                    $object->alarm_counts = [
+                        'harshAcceleration' => 0,
+                        'harshCornering' => 0,
+                        'hardBreaking' => 0,
+                        'overspeed' => 0,
+                        'impacts' => 0,
+                        'idling' => 0,
+                    ];
                     array_push($response, $object);
                 } else {
                     $found_position = 0;
@@ -1261,10 +1376,19 @@ class DashboardController extends Controller
                 $object = new stdClass();
                 $object->forklift = $value;
                 $object->position = null;
-                // dd($object);
+                $object->score = 0;
+                $object->alarm_counts = [
+                    'harshAcceleration' => 0,
+                    'harshCornering' => 0,
+                    'hardBreaking' => 0,
+                    'overspeed' => 0,
+                    'impacts' => 0,
+                    'idling' => 0,
+                ];
                 array_push($response, $object);
             }
         }
+        // dd($response);
         return view('admin.real_time.dashboard.scoring.equipment', compact('response', 'forklift', 'warehouses', 'warehouse_id'));
     }
 
@@ -1316,6 +1440,28 @@ class DashboardController extends Controller
             ->get();
 
         $data = $this->TcDeviceService->operatorAlarms($device_ids, $from, $to);
+
+        // Define weights and limits
+        $weights = [
+            'braking' => 5,
+            'impacts' => 5,
+            'accelerations' => 5,
+            'speed' => 5,
+            'idle' => 5,
+            'cornering' => 5,
+            'daily_inspection' => 5,
+        ];
+
+        $limits = [
+            'braking' => 5,
+            'impacts' => 5,
+            'accelerations' => 5,
+            'speed' => 5,
+            'idle' => 5,
+            'cornering' => 5,
+            'daily_inspection' => 5,
+        ];
+
         $counter = 0;
         foreach ($operator as $key => $value) {
             $response[$key] = $value;
@@ -1335,53 +1481,59 @@ class DashboardController extends Controller
                 }
             }
 
-
+            $total_metric = 0;
             foreach ($data as $d) {
                 foreach ($d['hardBreaking'] as $val) {
                     $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
                     if ($value->ibutton_key == $result) {
                         $response[$key]->braking++;
-                        $counter++;
+                        $total_metric += $weights['braking'];
                     }
                 }
                 foreach ($d['impacts'] as $val) {
                     $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
                     if ($value->ibutton_key == $result) {
                         $response[$key]->impacts++;
-                        $counter++;
+                        $total_metric += $weights['impacts'];
                     }
                 }
                 foreach ($d['harshAcceleration'] as $val) {
                     $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
                     if ($value->ibutton_key == $result) {
                         $response[$key]->accelerations++;
-                        $counter++;
+                        $total_metric += $weights['accelerations'];
                     }
                 }
                 foreach ($d['OverSpeed'] as $val) {
                     $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
                     if ($value->ibutton_key == $result) {
                         $response[$key]->speed++;
-                        $counter++;
+                        $total_metric += $weights['speed'];
                     }
                 }
                 foreach ($d['idle'] as $val) {
                     $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
                     if ($value->ibutton_key == $result) {
                         $response[$key]->idle++;
-                        $counter++;
+                        $total_metric += $weights['idle'];
                     }
                 }
                 foreach ($d['hardCornering'] as $val) {
                     $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
                     if ($value->ibutton_key == $result) {
                         $response[$key]->cornering++;
-                        $counter++;
+                        $total_metric += $weights['cornering'];
                     }
                 }
             }
-        }
 
+            $total_weight = array_sum($weights);
+            $total_limit = array_sum($limits);
+
+            $events = $this->TcDeviceService->getSingleDayEvents($value->ibutton_key, $from, $to);
+            $response[$key]->score = $this->calculateScore($total_metric, $events, $total_limit, $total_weight, $total_metric);
+        }
+        // dd($response);
         return view('admin.real_time.dashboard.scoring.operator', compact('response', 'operator', 'warehouses', 'warehouse_id'));
     }
 

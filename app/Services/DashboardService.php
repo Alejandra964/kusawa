@@ -201,7 +201,7 @@ class DashboardService
     {
         $sessionId = Session('cookie');
  
-        $from = date('Y-m-d 00:00:00', strtotime('today')); // Start of the current day
+        $from = date('Y-m-d 00:00:00', strtotime('today')); 
         $current_time = time();
         $report = [];
 

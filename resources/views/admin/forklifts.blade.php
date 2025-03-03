@@ -118,7 +118,7 @@
                                 </a>
                             </div>
                         </li>
-                        <li class="nav-item dropdown">
+                        <!-- <li class="nav-item dropdown">
                             <a class="nav-link h-100 dropdown-toggle active " data-toggle="dropdown" href="#"
                                 role="button" aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.scoring') }}
@@ -137,9 +137,7 @@
                             <a class="nav-link" href="{{ url('admin/post/query') }}" role="button" aria-haspopup="true">
                                 {{ __('messages.post_query') }}
                             </a>
-                            {{-- <span class="mx-2 text-muted"></span> --}}
-
-                        </li>
+                        </li> -->
                     </ul>
                     <!--end::Header Nav-->
                 </div>
@@ -1298,6 +1296,21 @@
                     }
                 },
                 {
+                    data: 'qr_code',
+                    title: '{{ __('messages.registration') }}',
+                    render: function (data, type, row) {
+                        return data;
+                    }
+                },
+
+                {
+                    data: 'reg_no',
+                    title: '{{ __('messages.equipment') }} ID',
+                    render: function (data, type, row) {
+                        return data;
+                    }
+                },
+                {
                     data: 'company_id',
                     title: '{{ __('messages.companies') }}',
                     render: function (data, type, row) {
@@ -1363,13 +1376,6 @@
                         return html
                     }
 
-                },
-                {
-                    data: 'reg_no',
-                    title: '{{ __('messages.registration') }}',
-                    render: function (data, type, row) {
-                        return data;
-                    }
                 },
                 {
                     data: 'operator_names',
@@ -1588,13 +1594,13 @@
         var selectedIds = [];
 
         $('input[name="qr_checkbox"]:checked').each(function () {
-            selectedIds.push($(this).val()); 
+            selectedIds.push($(this).val());
         });
 
         if (selectedIds.length > 0) {
             var url = "/admin/print/QR/code?ids=" + selectedIds.join(",");
             // console.log(url);
-            window.location.href = url; 
+            window.location.href = url;
         } else {
             toastr.error("Please select at least one Forklift.");
         }

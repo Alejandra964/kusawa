@@ -1211,4 +1211,35 @@ class TcDeviceService
         // dd($result);
         return $result;
     }
+
+    public function getSingleDayEvents($device, $from, $to)
+    {
+        // dd($device);
+        $from = str_replace(['T', 'Z'], ' ', $from);
+        $to = str_replace(['T', 'Z'], ' ', $to);
+        $events = DB::connection('server_db')->table('tc_events')
+            ->select('tc_events.*', 'tc_positions.attributes as p_attributes')
+            ->where('tc_events.type', 'alarm')
+            ->where('tc_events.eventtime', '>=', $from)
+            ->where('tc_events.eventtime', '<=', $to)
+            ->where('tc_events.deviceid', $device)
+            ->join('tc_positions', 'tc_events.positionid', '=', 'tc_positions.id')
+            ->get();
+        return $events;
+    }
+
+    public function getSingleDayOperatorEvents($ibutton, $from, $to)
+    {
+        $from = str_replace(['T', 'Z'], ' ', $from);
+        $to = str_replace(['T', 'Z'], ' ', $to);
+        $events = DB::connection('server_db')->table('tc_events')
+            ->select('tc_events.*', 'tc_positions.attributes as p_attributes')
+            ->where('tc_events.type', 'alarm')
+            ->where('tc_events.eventtime', '>=', $from)
+            ->where('tc_events.eventtime', '<=', $to)
+            ->join('tc_positions', 'tc_events.positionid', '=', 'tc_positions.id')
+            ->whereRaw("JSON_EXTRACT(tc_positions.attributes, '$.driverUniqueId') = ?", [$ibutton])
+            ->get();
+        return $events;
+    }
 }

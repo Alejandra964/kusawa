@@ -145,13 +145,13 @@
                                     {{ __('messages.parameters') }}</a>
                             </div>
                         </li>
-                        <li class="nav-item ">
+                        <!-- <li class="nav-item ">
                             <a class="nav-link" href="{{ url('admin/post/query') }}" role="button"
                                 aria-haspopup="true">
                                 {!! __('messages.post_query') !!}
                             </a>
                             <span class="mx-2 text-muted"></span>
-                        </li>
+                        </li> -->
                     </ul>
                     <!--end::Header Nav-->
                 </div>

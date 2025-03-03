@@ -130,7 +130,7 @@
                                 </a>
                             </div>
                         </li>
-                        <li class="nav-item dropdown">
+                        <!-- <li class="nav-item dropdown">
                             <a class="nav-link h-100 dropdown-toggle active " data-toggle="dropdown" href="#"
                                 role="button" aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.scoring') }}
@@ -144,7 +144,7 @@
                                 <a class="dropdown-item" href="{{ url('parameters') }}">
                                     {{ __('messages.parameters') }}</a>
                             </div>
-                        </li>
+                        </li> -->
                         <li class="nav-item ">
                             <a class="nav-link mx-2  rounded-0 text-light bg-primary" href="{{ url('post/query') }}"
                                 role="button" aria-haspopup="true">
@@ -359,10 +359,18 @@
                 }
             },
             {
-                data: 'user',
-                title: '{{ __("messages.company") }}',
+                data: 'forklift',
+                title: '{{ __("messages.equipment") }} ID',
                 render: function (data, type, row) {
-                    return data.company ? data.company.name : '-';
+                    return data ? data.reg_no : '-';
+                }
+            },
+            {
+                data: 'created_at',
+                title: '{{ __("messages.date") }}',
+                render: function (data, type, row) {
+                    let date = new Date(data).toISOString().split("T")[0];
+                    return date;
                 }
             },
             {

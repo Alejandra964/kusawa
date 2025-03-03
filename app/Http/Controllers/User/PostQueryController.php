@@ -14,7 +14,7 @@ class PostQueryController extends Controller
     public function postQuery(Request $request)
     {
         if ($request->ajax()) {
-            $postQuery = PostQuery::where('company_id', Auth::user()->company_id)->with('user.company')->get();
+            $postQuery = PostQuery::where('company_id', Auth::user()->company_id)->with('user.company', 'forklift')->get();
             return DataTables::of($postQuery)->make(true);
         }
         $postQuery = PostQuery::where('company_id', Auth::user()->company_id)->count();

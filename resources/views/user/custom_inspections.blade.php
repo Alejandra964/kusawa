@@ -164,6 +164,7 @@
                                 aria-haspopup="true">
                                 {{ __('messages.post_query') }}
                             </a>
+                            <span class="mx-2 text-muted"></span>
                         </li>
                     </ul>
                     <!--end::Header Nav-->

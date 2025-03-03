@@ -13,4 +13,9 @@ class PostQuery extends Model
     {
         return $this->hasOne(User::class, 'id', 'operator_id');
     }
+
+    public function forklift()
+    {
+        return $this->hasOne(Forklift::class, 'id', 'forklift_id');
+    }
 }

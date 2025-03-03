@@ -117,7 +117,7 @@
                                 </a>
                             </div>
                         </li>
-                        <li class="nav-item dropdown">
+                        <!-- <li class="nav-item dropdown">
                             <a class="nav-link h-100 dropdown-toggle active " data-toggle="dropdown" href="#"
                                 role="button" aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.scoring') }}
@@ -139,7 +139,7 @@
                                 {!! __('messages.post_query') !!}
                             </a>
                             <span class="mx-2 text-muted"></span>
-                        </li>
+                        </li> -->
                     </ul>
                     <!--end::Header Nav-->
                 </div>

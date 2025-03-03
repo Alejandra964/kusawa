@@ -15,11 +15,14 @@ class PostQueryMail extends Mailable implements ShouldQueue
 
     public $title;
     public $description;
+    public $forklift;
 
-    public function __construct($title, $description)
+    public function __construct($title, $description, $forklift)
     {
+        // dd($forklift);
         $this->title = $title;
         $this->description = $description;
+        $this->forklift = $forklift;
     }
 
     public function envelope(): Envelope
@@ -36,6 +39,7 @@ class PostQueryMail extends Mailable implements ShouldQueue
             with: [
                 'title' => $this->title,
                 'description' => $this->description,
+                'forklift' => $this->forklift->toArray(),
             ]
         );
     }

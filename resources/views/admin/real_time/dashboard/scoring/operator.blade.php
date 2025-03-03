@@ -747,25 +747,28 @@
                                                                         <tr class="operators" data="{{ json_encode($value) }}" style="cursor:pointer"
                                                                             score="{{ $score }}">
                                                                             <!-- <td>
-                                                                                                                                                                                                                                                                                                                                            @if ($value->company != null)
-                                                                                                                                                                                                                                                                                                                                                {{ $value->company->name }}
-                                                                                                                                                                                                                                                                                                                                            @else
-                                                                                                                                                                                                                                                                                                                                                -
-                                                                                                                                                                                                                                                                                                                                            @endif
-                                                                                                                                                                                                                                                                                                                                        </td> -->
+                                                                                                                                                                                                                                                                                                                                                                                @if ($value->company != null)
+                                                                                                                                                                                                                                                                                                                                                                                    {{ $value->company->name }}
+                                                                                                                                                                                                                                                                                                                                                                                @else
+                                                                                                                                                                                                                                                                                                                                                                                    -
+                                                                                                                                                                                                                                                                                                                                                                                @endif
+                                                                                                                                                                                                                                                                                                                                                                            </td> -->
                                                                             <td>
 
                                                                                 @if ($score < 2)
                                                                                     <div
                                                                                         style="border-radius:50%;width:20px;margin-left:10px; height:20px; background: #6f8e84">
-                                                                                    </div>
+                                                                                    </div><br>
+                                                                                    <strong>({{ $value->score }})</strong>
                                                                                 @elseif($score < 6) <div
                                                                                         style="border-radius:50%;width:20px;margin-left:10px; height:20px; background: #f9c95b">
-                                                                                    </div>
+                                                                                    </div><br>
+                                                                                    <strong>({{ $value->score }})</strong>
                                                                                 @else
                                                                                     <div
                                                                                         style="border-radius:50%;width:20px;margin-left:10px; height:20px; background: #d70504">
-                                                                                    </div>
+                                                                                    </div><br>
+                                                                                    <strong>({{ $value->score }})</strong>
                                                                                 @endif
                                                                             </td>
                                                                             <td>{{ $value->name }}</td>

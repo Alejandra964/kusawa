@@ -425,9 +425,11 @@ class MaintenanceController extends Controller
             return (new ErrorResource($validationErrors))->response()->setStatusCode(400);
         }
         try {
+            $forklift = Forklift::where('id', $request->forklift_id)->first();
             $emails = CompanyEmail::where('company_id', $request->user()->company_id)->pluck('emails');
             $postQuery = new PostQuery();
             $postQuery->company_id = $request->user()->company_id;
+            $postQuery->forklift_id = $request->forklift_id;
             $postQuery->operator_id = $request->user()->id;
             $postQuery->title = $request->title;
             $postQuery->description = $request->description;
@@ -438,7 +440,7 @@ class MaintenanceController extends Controller
             }
             $separateEmails = explode(',', $emails[0]);
             foreach ($separateEmails as $email) {
-                Mail::to($email)->queue(new PostQueryMail($request->title, $request->description));
+                Mail::to($email)->queue(new PostQueryMail($request->title, $request->description, $forklift));
             }
             return $this->apiJsonResponseError(200, "Query submitted successfully", "", "");
 
