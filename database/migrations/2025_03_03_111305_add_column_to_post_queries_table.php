@@ -22,7 +22,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('post_queries', function (Blueprint $table) {
-            $table->string('forklift_id')->nullable();
+            $table->dropColumn('forklift_id');
         });
     }
 };
