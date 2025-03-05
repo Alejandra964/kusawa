@@ -422,8 +422,8 @@ class DashboardController extends Controller
     {
 
 
-        $from = Carbon::yesterday()->setHour(4)->setMinute(0)->setSecond(0);
-        $to = Carbon::now()->setHour(4)->setMinute(0)->setSecond(0);
+        $from = Carbon::now()->setHour(4)->setMinute(0)->setSecond(0);
+        $to = Carbon::now();
 
         $forklifts = Forklift::all();
 
@@ -451,7 +451,6 @@ class DashboardController extends Controller
             $operator = DB::table('users')
                 ->where('id', $operatorId)
                 ->where('type', 'Forklift Operator')
-                // ->whereBetween('event_time', [$from, $to])
                 ->first();
 
             if ($operator) {
@@ -473,8 +472,8 @@ class DashboardController extends Controller
 
     public function inactivityShift()
     {
-        $from = Carbon::yesterday()->setHour(4)->setMinute(0)->setSecond(0);
-        $to = Carbon::now()->setHour(4)->setMinute(0)->setSecond(0);
+        $from = Carbon::now()->setHour(4)->setMinute(0)->setSecond(0);
+        $to = Carbon::now();
 
         $totalEquipment = Forklift::count();
 
