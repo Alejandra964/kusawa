@@ -693,6 +693,7 @@ class DashboardController extends Controller
 
     public function scoringForklift(Request $request)
     {
+        ini_set('memory_limit', '512M');
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
 
@@ -789,6 +790,7 @@ class DashboardController extends Controller
 
     public function scoringOperator(Request $request)
     {
+        ini_set('memory_limit', '512M');
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
 
