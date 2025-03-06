@@ -136,7 +136,7 @@
                                 <div class="nav col-md-9 align-items-center">
                                     <div class="pagination-links text-center">
                                         <span>
-                                            {{ __('messages.showing_entries', ['from' => $operator->firstItem(), 'to' => $operator->lastItem(), 'total' => $operator->total()]) }}
+                                            {{ __('messages.showing_entries', ['from' => $response->firstItem(), 'to' => $response->lastItem(), 'total' => $response->total()]) }}
                                         </span>
                                         <form method="GET" action="{{ request()->url() }}" id="recordsPerPageForm"
                                             class="d-inline-block">
@@ -157,7 +157,7 @@
                                         </form>
 
                                         <ul class="pagination justify-content-center mt-3">
-                                            @if ($operator->onFirstPage())
+                                            @if ($response->onFirstPage())
                                                 <li class="page-item disabled" aria-disabled="true"
                                                     aria-label="@lang('pagination.previous')">
                                                     <span class="page-link" aria-hidden="true">&lsaquo;</span>
@@ -165,13 +165,13 @@
                                             @else
                                                 <li class="page-item">
                                                     <a class="page-link"
-                                                        href="{{ $operator->previousPageUrl() . "&warehouse_id=$warehouse_id&perPage=" . request()->input('perPage') }}"
+                                                        href="{{ $response->previousPageUrl() . "&warehouse_id=$warehouse_id&perPage=" . request()->input('perPage') }}"
                                                         rel="prev" aria-label="@lang('pagination.previous')">&lsaquo;</a>
                                                 </li>
                                             @endif
 
-                                            @foreach ($operator->getUrlRange(1, $operator->lastPage()) as $page => $url)
-                                                @if ($page == $operator->currentPage())
+                                            @foreach ($response->getUrlRange(1, $response->lastPage()) as $page => $url)
+                                                @if ($page == $response->currentPage())
                                                     <li class="page-item active" aria-current="page"><span
                                                             class="page-link">{{ $page }}</span></li>
                                                 @else
@@ -182,10 +182,10 @@
                                                 @endif
                                             @endforeach
 
-                                            @if ($operator->hasMorePages())
+                                            @if ($response->hasMorePages())
                                                 <li class="page-item">
                                                     <a class="page-link"
-                                                        href="{{ $operator->nextPageUrl() . "&warehouse_id=$warehouse_id&perPage=" . request()->input('perPage') }}"
+                                                        href="{{ $response->nextPageUrl() . "&warehouse_id=$warehouse_id&perPage=" . request()->input('perPage') }}"
                                                         rel="next" aria-label="@lang('pagination.next')">&rsaquo;</a>
                                                 </li>
                                             @else
@@ -197,7 +197,7 @@
                                         </ul>
 
                                         <span>
-                                            {{ __('messages.page_no', ['current' => $operator->currentPage(), 'total' => $operator->lastPage()]) }}
+                                            {{ __('messages.page_no', ['current' => $response->currentPage(), 'total' => $response->lastPage()]) }}
                                         </span>
                                     </div>
                                 </div>
@@ -710,79 +710,43 @@
                                 </thead>
                                 <tbody class="text-left">
                                     @foreach ($response as $value)
-                                                                        @php
-                                                                            $document = 0;
-                                                                            if (
-                                                                                in_array(null, [
-                                                                                    $value->id_card,
-                                                                                    $value->license_image,
-                                                                                    $value->training_image,
-                                                                                ])
-                                                                            ) {
-                                                                                $document = 1;
-                                                                            } else {
-                                                                                $expiryDates = [
-                                                                                    $value->training_expiry,
-                                                                                    $value->id_expiry,
-                                                                                    $value->license_expiry,
-                                                                                ];
-                                                                                $currentDate = strtotime('now');
-                                                                                foreach ($expiryDates as $expiryDate) {
-                                                                                    if ($expiryDate !== null && strtotime($expiryDate) < $currentDate) {
-                                                                                        $document = 1;
-                                                                                        break;
-                                                                                    }
-                                                                                }
-                                                                            }
-                                                                            $daily_inspection =
-                                                                                $value->daily_inspection == null ? 1 : $value->daily_inspection;
-                                                                            $score =
-                                                                                $value->impacts +
-                                                                                $value->speed +
-                                                                                $value->braking +
-                                                                                $value->idle +
-                                                                                $daily_inspection +
-                                                                                $document;
-                                                                        @endphp
-                                                                        <tr class="operators" data="{{ json_encode($value) }}" style="cursor:pointer"
-                                                                            score="{{ $score }}">
-                                                                            <!-- <td>
-                                                                                                                                                                                                                                                                                                                                                                                @if ($value->company != null)
-                                                                                                                                                                                                                                                                                                                                                                                    {{ $value->company->name }}
-                                                                                                                                                                                                                                                                                                                                                                                @else
-                                                                                                                                                                                                                                                                                                                                                                                    -
-                                                                                                                                                                                                                                                                                                                                                                                @endif
-                                                                                                                                                                                                                                                                                                                                                                            </td> -->
-                                                                            <td>
+                                        <tr class="operators" data="{{ json_encode($value) }}"
+                                            style="cursor:pointer"
+                                            score="{{ number_format($value->score_details['final'], 2) }}">
+                                            <td>
+                                                @if ($value->score_details['final'] >= $parameters['parameter_model_operator'])
+                                                    <div
+                                                        style="border-radius:50%;width:20px;margin-left:10px; height:20px; background: #6f8e84">
+                                                    </div><br>
+                                                @elseif($value->score_details['final'] >= $parameters['parameter_safe_operator'])
+                                                    <div
+                                                        style="border-radius:50%;width:20px;margin-left:10px; height:20px; background: #f9c95b">
+                                                    </div><br>
+                                                @else
+                                                    <div
+                                                        style="border-radius:50%;width:20px;margin-left:10px; height:20px; background: #d70504">
+                                                    </div><br>
+                                                @endif
+                                                <strong>({{ number_format($value->score_details['final'], 2) }})</strong>
+                                            </td>
 
-                                                                                @if ($score < 2)
-                                                                                    <div
-                                                                                        style="border-radius:50%;width:20px;margin-left:10px; height:20px; background: #6f8e84">
-                                                                                    </div><br>
-                                                                                    <strong>({{ $value->score }})</strong>
-                                                                                @elseif($score < 6) <div
-                                                                                        style="border-radius:50%;width:20px;margin-left:10px; height:20px; background: #f9c95b">
-                                                                                    </div><br>
-                                                                                    <strong>({{ $value->score }})</strong>
-                                                                                @else
-                                                                                    <div
-                                                                                        style="border-radius:50%;width:20px;margin-left:10px; height:20px; background: #d70504">
-                                                                                    </div><br>
-                                                                                    <strong>({{ $value->score }})</strong>
-                                                                                @endif
-                                                                            </td>
-                                                                            <td>{{ $value->name }}</td>
-                                                                            <td>{{ $value->warehouse != null ? $value->warehouse->name : '-' }}</td>
-                                                                            <td>{{ $value->impacts }}</td>
-                                                                            <td>{{ $value->idle }}</td>
-                                                                            <td>{{ $value->speed }}</td>
-                                                                            <td>{{ isset($value->cornering) ? $value->cornering : 0 }}</td>
-                                                                            <td>{{ isset($value->accelerations) ? $value->accelerations : 0 }}</td>
-                                                                            <td>{{ $value->braking }}</td>
-                                                                            <td>{{ $value->total_inspection }}</td>
-                                                                            <td>{{ $document }}</td>
-
-                                                                        </tr>
+                                            <td>{{ $value->name }}</td>
+                                            <td>{{ $value->warehouse != null ? $value->warehouse->name : '-' }}</td>
+                                            <td>{{ number_format($value->score_details['details']['impacts'], 2) }}</td>
+                                            <td>{{ number_format($value->score_details['details']['idle'], 2) }}</td>
+                                            <td>{{ number_format($value->score_details['details']['speeding'], 2) }}
+                                            </td>
+                                            <td>{{ number_format($value->score_details['details']['cornering'], 2) }}
+                                            </td>
+                                            <td>{{ number_format($value->score_details['details']['excessiveAcceleration'], 2) }}
+                                            </td>
+                                            <td>{{ number_format($value->score_details['details']['hardBraking'], 2) }}
+                                            </td>
+                                            <td>{{ number_format($value->score_details['details']['daily_checklist'], 2) }}
+                                            </td>
+                                            <td>{{ number_format($value->score_details['details']['documentation'], 2) }}
+                                            </td>
+                                        </tr>
                                     @endforeach
                                 </tbody>
                             </table>

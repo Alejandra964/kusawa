@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin\RealTime;
 
 use App\Http\Controllers\Controller;
 use App\Models\Company;
+use App\Models\Event;
 use App\Models\Forklift;
 use App\Models\ForkliftInspection;
 use App\Models\Limit;
@@ -13,11 +14,13 @@ use App\Models\User;
 use App\Models\Warehouse;
 use App\Models\Weight;
 use App\Services\TcDeviceService;
+use Carbon\Carbon;
 use DateTime;
 use DB;
 use Illuminate\Http\Request;
 use stdClass;
 use Yajra\DataTables\DataTables;
+
 class DashboardController extends Controller
 {
     protected $TcDeviceService;
@@ -244,7 +247,7 @@ class DashboardController extends Controller
         $to = date('Y-m-d H:i:s', strtotime($current_date . ' 23:59:59 -4 hours'));
 
         $forkliftQuery = Forklift::leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names FROM forklifts LEFT JOIN users ON FIND_IN_SET(users.id, forklifts.operator_id) > 0 GROUP BY forklifts.id) as operator_names'), 'forklifts.id', '=', 'operator_names.id')
-            ->with('device','last_time_checklist', 'pending_maintenance', 'daily_observed', 'daily_observed.bad', 'general_hours', 'company', 'warehouse', 'latest_corrective')
+            ->with('device', 'last_time_checklist', 'pending_maintenance', 'daily_observed', 'daily_observed.bad', 'general_hours', 'company', 'warehouse', 'latest_corrective')
             ->withCount([
                 'total_inspections',
                 'observed_inspections',
@@ -1227,420 +1230,657 @@ class DashboardController extends Controller
         return view('admin.real_time.dashboard.performance.warehouse', compact('response', 'warehouse'));
     }
 
-    public function scoringForklift(Request $request)
+
+    function scoringForklift(Request $request)
     {
-        $current_date = date('Y-m-d');
-        $from = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours', strtotime($current_date . 'T00:00:00Z')));
-        $to = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours', strtotime($current_date . 'T23:59:59Z')));
 
-        // Fetch forklifts with related data
-        $forkliftQuery = Forklift::where('id', '>', 0)
-            ->with('device', 'company', 'warehouse')
-            ->with('pending_maintenance', 'general_hours')
-            ->withCount('expired_general', 'expired_preventive', 'expired_corrective');
+        // --- STEP 1: Fetch Forklifts and Weights ---
+        $companyForklifts = Forklift::all();
+        $forklifts = $companyForklifts->pluck('id')->toArray(); // Get forklift IDs
 
-        // Filter by warehouse if provided
-        $warehouses = User::where('type', "Forklift Operator");
-        $warehouses = $warehouses->pluck('warehouse_id')->toArray();
-        $warehouses = Warehouse::whereIn('id', $warehouses)->get();
-        $warehouse_id = 0;
-        if (isset($request->warehouse_id) && $request->warehouse_id != 0) {
-            $warehouse_id = $request->warehouse_id;
-            $forkliftQuery->where('warehouse_id', $warehouse_id);
-        }
-        $forklift = $forkliftQuery->paginate($request->input('perPage', 10));
-
-        $data = $this->TcDeviceService->positions();
-        $response = [];
-        $found_position = 0;
-        $device_array = [];
-
-        $weights = Weight::whereNull('company_id')->pluck('value', 'name')->toArray();
-        $limits = Limit::whereNull('company_id')->pluck('value', 'name')->toArray();
-        $parameters = Parameter::whereNull('company_id')->pluck('value', 'name')->toArray();
-
+        // Fetch alarm weights and merge with defaults.
+        $alarmWeights = Weight::whereNull('company_id')->pluck('value', 'name');
         $defaultWeights = [
-            'documentation' => 5,
-            'excessiveAcceleration' => 5,
-            'hardCornering' => 5,
-            'idling' => 5,
-            'hardBreaking' => 5,
-            'speeding' => 5,
-            'daily_checklist' => 5,
-            'impacts' => 5,
+            'impacts'         => 10,
+            'daily_checklist' => 20,
+            'speed'           => 10,
+            'idle'            => 10,
+            'hardBraking'     => 10,
+            'cornering'       => 10,
+            'accelerations'   => 10,
+            'documentation'   => 20,
         ];
-        $defaultLimits = [
-            'documentation' => 5,
-            'excessiveAcceleration' => 5,
-            'hardCornering' => 5,
-            'idling' => 5,
-            'hardBreaking' => 5,
-            'speeding' => 5,
-            'daily_checklist' => 5,
-            'impacts' => 5,
+        $weights = array_merge($defaultWeights, $alarmWeights->toArray());
+
+        $alarmParameters = Parameter::whereNull('company_id')->pluck('value', 'name')->toArray();
+        $defaultParameters = [
+            'parameter_model_operator' => 80,
+            'parameter_safe_operator' => 50,
+            'parameter_risky_operator' => 49,
         ];
-        $weights = array_merge($defaultWeights, $weights);
-        $limits = array_merge($defaultLimits, $limits);
-        // dd($weights);
-        $device_ids = $forklift->pluck('device.tc_device_id')->filter()->toArray();
-        $device_ids_str = implode('&deviceId=', $device_ids);
-        $alarms = $this->TcDeviceService->alarms($device_ids_str, $from, $to);
+        $parameters = array_merge($defaultParameters, $alarmParameters);
 
-        foreach ($forklift as $key => $value) {
-            if ($value->device != null) {
-                foreach ($data as $val) {
-                    if ($value->device->tc_device_id == $val->deviceId) {
-                        $found_position = 1;
-                        $object = new stdClass();
-                        $object->forklift = $value;
-                        $object->position = $val;
-                        $object->current_engine_hours = isset($val->attributes->io449) ? round($val->attributes->io449 / 3600) : 0;
+        // --- STEP 2: Set Time Range and Fetch Events ---
+        $current_date = date('Y-m-d', strtotime('-4 hours'));
+        $from = Carbon::parse($current_date . ' 04:00:00');
+        $to   = Carbon::parse($current_date . ' 23:59:59');
 
-                        $events = $this->TcDeviceService->getSingleDayEvents($val->deviceId, $from, $to);
+        $eventTypes = [
+            "hardBraking",
+            "Idle",
+            "driverChanged",
+            "OverSpeed",
+            "hardCornering",
+            "hardAcceleration",
+            "crash detection"  // corresponds to impacts
+        ];
 
-                        $metric = $value->expired_general_count + $value->expired_preventive_count + $value->expired_corrective_count;
+        $events = Event::whereBetween('event_time', [$from, $to])
+            ->whereIn('event_type', $eventTypes)
+            ->whereIn('forklift_id', $forklifts)
+            ->orderBy('event_time')
+            ->get();
 
-                        $alarm_metric = 0;
-                        $alarm_counts = [
-                            'harshAcceleration' => 0,
-                            'harshCornering' => 0,
-                            'hardBreaking' => 0,
-                            'overspeed' => 0,
-                            'impacts' => 0,
-                            'idling' => 0,
-                        ];
+        // Organize events by forklift id.
+        $forkliftEvents = [];
+        foreach ($events as $event) {
+            $forkliftEvents[$event->forklift_id][] = $event;
+        }
 
-                        foreach ($alarms as $alarm) {
-                            if ($alarm['deviceId'] == $val->deviceId) {
-                                $alarm_metric += $alarm['harshAcceleration'] * $weights['excessiveAcceleration'];
-                                $alarm_metric += $alarm['harshCornering'] * $weights['hardCornering'];
-                                $alarm_metric += $alarm['hardBreaking'] * $weights['hardBreaking'];
-                                $alarm_metric += $alarm['OverSpeed'] * $weights['speeding'];
-                                $alarm_metric += $alarm['impacts'] * $weights['impacts'];
-                                $alarm_metric += $alarm['idle'] * $weights['idling'];
+        // --- STEP 3: Calculate Working Hours ---
+        $forkliftWorkingHours = array_fill_keys($forklifts, 0.0);
+        $lastIo449 = [];
 
-                                $alarm_counts['harshAcceleration'] = $alarm['harshAcceleration'];
-                                $alarm_counts['harshCornering'] = $alarm['harshCornering'];
-                                $alarm_counts['hardBreaking'] = $alarm['hardBreaking'];
-                                $alarm_counts['overspeed'] = $alarm['OverSpeed'];
-                                $alarm_counts['impacts'] = $alarm['impacts'];
-                                $alarm_counts['idling'] = $alarm['idle'];
-                                break;
-                            }
-                        }
+        foreach ($events as $event) {
+            $positionData = json_decode($event->position, true);
+            if (!isset($positionData['attributes'])) {
+                continue;
+            }
+            $attributes = json_decode($positionData['attributes']);
+            if (!isset($attributes->io449)) {
+                continue;
+            }
+            $currentIo449 = (int)$attributes->io449;
+            $forkliftId = $event->forklift_id;
 
-                        $total_metric = $metric + $alarm_metric;
+            if (isset($lastIo449[$forkliftId])) {
+                $workedHours = abs($currentIo449 - $lastIo449[$forkliftId]) / 3600;
+                $forkliftWorkingHours[$forkliftId] += $workedHours;
+            }
+            $lastIo449[$forkliftId] = $currentIo449;
+        }
 
-                        $weight = $weights['documentation'] + $weights['excessiveAcceleration'] + $weights['hardCornering'] + $weights['idling'] + $weights['hardBreaking'] +
-                            $weights['speeding'] + $weights['impacts'] + $weights['daily_checklist'];
-
-                        $limit = $limits['documentation'] + $limits['excessiveAcceleration'] + $limits['hardCornering'] + $limits['idling'] + $limits['hardBreaking'] +
-                            $limits['speeding'] + $limits['impacts'] + $limits['daily_checklist'];
-
-                        // dd($weight, $limit);
-                        $object->score = $this->calculateScore($total_metric, $events, $limit, $weight, $total_metric);
-                        $object->alarm_counts = $alarm_counts;
-
-                        if (strtotime($val->serverTime) <= strtotime('-1 hour')) {
-                            $object->position->status = "in_active";
-                        } elseif ($val->attributes->motion == 1) {
-                            $object->position->status = "moving";
-                        } else if (isset($val->attributes->ignition) && $val->attributes->ignition == 1 && $val->attributes->motion == 0 && (strtotime($val->serverTime) >= strtotime('-1 hour'))) {
-                            $object->position->status = "idle";
-                        } else if ((!isset($val->attributes->motion) || (isset($val->attributes->motion) && $val->attributes->motion == 0)) && (!isset($val->attributes->ignition) || (isset($val->attributes->ignition) && $val->attributes->ignition == 0)) && (strtotime($val->serverTime) >= strtotime('-1 hour'))) {
-                            $object->position->status = "stopped";
-                        }
-                        array_push($device_array, $object->position->deviceId);
-                        array_push($response, $object);
-                        break;
-                    }
-                }
-                if ($found_position == 0) {
-                    $object = new stdClass();
-                    $object->forklift = $value;
-                    $object->position = null;
-                    $object->score = 0;
-                    $object->alarm_counts = [
-                        'harshAcceleration' => 0,
-                        'harshCornering' => 0,
-                        'hardBreaking' => 0,
-                        'overspeed' => 0,
-                        'impacts' => 0,
-                        'idling' => 0,
-                    ];
-                    array_push($response, $object);
-                } else {
-                    $found_position = 0;
-                }
-            } else {
-                $object = new stdClass();
-                $object->forklift = $value;
-                $object->position = null;
-                $object->score = 0;
-                $object->alarm_counts = [
-                    'harshAcceleration' => 0,
-                    'harshCornering' => 0,
-                    'hardBreaking' => 0,
-                    'overspeed' => 0,
-                    'impacts' => 0,
-                    'idling' => 0,
-                ];
-                array_push($response, $object);
+        foreach ($forkliftWorkingHours as $forkliftId => $hours) {
+            if ($hours <= 0) {
+                unset($forkliftWorkingHours[$forkliftId]);
             }
         }
-        // dd($response);
-        return view('admin.real_time.dashboard.scoring.equipment', compact('response', 'forklift', 'warehouses', 'warehouse_id'));
+
+        // --- STEP 4: Compute Event Counts per Forklift ---
+        $eventCounts = [];
+        foreach ($forkliftEvents as $forkliftId => $fkEvents) {
+            foreach ($eventTypes as $type) {
+                $eventCounts[$forkliftId][$type] = collect($fkEvents)->where('event_type', $type)->count();
+            }
+        }
+
+        // --- STEP 5: Calculate Score per Event Type ---
+        $finalScores = [];
+        foreach ($forkliftWorkingHours as $forkliftId => $wh) {
+            $finalScores[$forkliftId] = [
+                'final'   => 0,
+                'details' => []
+            ];
+        }
+
+        $I28 = 30; // Minimum base score constant
+
+        foreach ($weights as $weightKey => $weightValue) {
+            $eventType = ($weightKey === 'impacts') ? 'crash detection' : $weightKey;
+            $H11_all = [];
+            $H11_per_forklift = [];
+
+            foreach ($forkliftWorkingHours as $forkliftId => $wh) {
+                $count = isset($eventCounts[$forkliftId][$eventType]) ? $eventCounts[$forkliftId][$eventType] : 0;
+                $H11 = ($wh > 0) ? ($count / $wh) : 0;
+                $H11_per_forklift[$forkliftId] = $H11;
+                $H11_all[] = $H11;
+            }
+
+            if (count($H11_all) < 2) {
+                foreach ($forkliftWorkingHours as $forkliftId => $wh) {
+                    $baseScore = ($wh > 0) ? $I28 : 0;
+                    $finalScores[$forkliftId]['details'][$weightKey] = ($weightValue / 100) * $baseScore;
+                    $finalScores[$forkliftId]['final'] += ($weightValue / 100) * $baseScore;
+                }
+                continue;
+            }
+
+            $H24 = array_sum($H11_all) / count($H11_all);
+            $H25 = $this->standard_deviation($H11_all);
+
+            $I11_all = [];
+            foreach ($H11_per_forklift as $forkliftId => $H11) {
+                $I11_all[$forkliftId] = ($H25 == 0) ? 0 : (($H11 - $H24) / $H25);
+            }
+
+            $I26 = max($I11_all);
+            $I27 = min($I11_all);
+
+            foreach ($I11_all as $forkliftId => $I11) {
+                $J11 = ($I27 != $I26) ? (($I11 - $I26) / ($I27 - $I26)) * 100 : 0;
+                $K11 = ((($J11) * (100 - $I28)) / 100) + $I28;
+                $eventScore = ($weightValue / 100) * $K11;
+                $finalScores[$forkliftId]['details'][$weightKey] = $eventScore;
+                $finalScores[$forkliftId]['final'] += $eventScore;
+            }
+        }
+
+        $checklists = ForkliftInspection::selectRaw('forklift_id, COUNT(*) as checklist_count')
+            ->whereBetween('created_at', [$from, $to])
+            ->whereIn('forklift_id', $forklifts)
+            ->groupBy('forklift_id')
+            ->pluck('checklist_count', 'forklift_id');
+
+
+        foreach ($forkliftWorkingHours as $forkliftId => $wh) {
+            // Get counts
+            $driverChangedCount = $eventCounts[$forkliftId]['driverChanged'] ?? 0;
+            $checklistCount = $checklists[$forkliftId] ?? 0;
+
+            if ($driverChangedCount > 0) {
+                if ($driverChangedCount < $checklistCount) {
+                    $driverChangedCount = $checklistCount;
+                }
+                $checklistScore = ($checklistCount / $driverChangedCount) * ($weights['daily_checklist'] ?? 20);
+            } else {
+                $checklistScore = $weights['daily_checklist'] ?? 20;
+            }
+
+            // Store checklist score
+            $finalScores[$forkliftId]['details']['daily_checklist'] = $checklistScore;
+            $finalScores[$forkliftId]['final'] += $checklistScore;
+        }
+
+        $warehouse_id = 0;
+        // --- STEP 6: Sort Scores in Descending Order ---
+        uasort($finalScores, function ($a, $b) {
+            return $b['final'] <=> $a['final'];
+        });
+
+        $sortedIds = array_keys($finalScores);
+
+        // --- STEP 7: Fetch Forklifts in Sorted Order ---
+        $forkliftQuery = Forklift::whereIn('id', $sortedIds)
+            ->orderByRaw("FIELD(id, " . implode(',', $sortedIds) . ")");
+
+        // --- STEP 8: Apply Warehouse Filter if Provided ---
+        if (!empty($request->warehouse_id) && $request->warehouse_id != 0) {
+            $forkliftQuery->where('warehouse_id', $request->warehouse_id);
+        }
+
+        // --- STEP 9: Paginate Data ---
+        $perPage = request()->input('perPage', 10);
+        $response = $forkliftQuery->paginate($perPage);
+
+        // Attach score details to each forklift
+        foreach ($response as $forklift) {
+            $forklift->score_details = $finalScores[$forklift->id] ?? null;
+        }
+        $warehouses = Warehouse::all();
+
+        return view('admin.real_time.dashboard.scoring.equipment', compact('response', 'warehouses', 'parameters', 'warehouse_id'));
     }
-
-    public function scoringOperator(Request $request)
+    function scoringOperator(Request $request)
     {
-        $operatorQuery = User::where('type', "Forklift Operator")->with('company', 'warehouse', 'daily_inspection');
-        $forklift = Forklift::where('id', '>', 0)->with('device', 'warehouse')->get();
 
-        $warehouses = User::where('type', "Forklift Operator");
-        $warehouses = $warehouses->pluck('warehouse_id')->toArray();
-        $warehouses = Warehouse::whereIn('id', $warehouses)->get();
+        // --- STEP 1: Fetch Operators and Weights ---
+        // Get all forklift operators
+        $companyOperators = User::where('type', "Forklift Operator")
+            ->get();
+
+        // Build a mapping: operator id => ibutton_key.
+        $operators = $companyOperators->pluck('ibutton_key', 'id'); // key: operator id, value: ibutton_key
+
+        // Fetch alarm weights and merge with defaults.
+        $alarmWeights = Weight::whereNull('company_id')->pluck('value', 'name');
+        $defaultWeights = [
+            'impacts'         => 10,
+            'daily_checklist' => 20,
+            'speed'           => 10,
+            'idle'            => 10,
+            'hardBraking'     => 10,
+            'cornering'       => 10,
+            'accelerations'   => 10,
+            'documentation'   => 20,
+        ];
+        $weights = array_merge($defaultWeights, $alarmWeights->toArray());
+
+        $alarmParameters = Parameter::whereNull('company_id')->pluck('value', 'name')->toArray();
+        $defaultParameters = [
+            'parameter_model_operator' => 80,
+            'parameter_safe_operator' => 50,
+            'parameter_risky_operator' => 49,
+        ];
+        $parameters = array_merge($defaultParameters, $alarmParameters);
+        // For scoring, we map "impacts" to "crash detection" events.
+
+        // --- STEP 2: Set Time Range and Fetch Events ---
+        // Adjust current date by subtracting 4 hours.
+        $current_date = date('Y-m-d', strtotime('-4 hours'));
+        $from = Carbon::parse($current_date . ' 04:00:00');
+        $to   = Carbon::parse($current_date . ' 23:59:59');
+
+        // Define event types we care about.
+        $eventTypes = [
+            "hardBraking",
+            "Idle",
+            "driverChanged",
+            "OverSpeed",
+            "hardCornering",
+            "hardAcceleration",
+            "crash detection"  // corresponds to impacts
+        ];
+
+        $events = Event::whereBetween('event_time', [$from, $to])
+            ->whereIn('event_type', $eventTypes)
+            ->whereIn('operator_key', $operators->values())
+            ->orderBy('event_time')
+            ->get();
+
+        // Organize events by operator id.
+        $operatorEvents = [];
+        foreach ($events as $event) {
+            // Lookup operator id by matching event->operator_key to our $operators values.
+            $operatorId = $operators->search($event->operator_key);
+            if ($operatorId !== false) {
+                $operatorEvents[$operatorId][] = $event;
+            }
+        }
+
+        // --- STEP 3: Calculate Working Hours ---
+        // We assume the 'position' column contains JSON with an 'attributes' key holding io449 (a running counter in seconds)
+        // We'll use operator_key to map events to operators.
+        $operatorWorkingHours = array_fill_keys($operators->keys()->all(), 0.0); // key: operator id => working hours
+        $lastIo449 = []; // track last io449 value per operator
+
+        foreach ($events as $event) {
+            $positionData = json_decode($event->position, true);
+            if (!isset($positionData['attributes'])) {
+                continue;
+            }
+            $attributes = json_decode($positionData['attributes']); // as object
+            if (!isset($attributes->io449)) {
+                continue;
+            }
+            $currentIo449 = (int)$attributes->io449;
+            $operatorKey = $event->position_key; // This should equal an ibutton_key
+            // Find operator id via matching ibutton_key
+            $operatorId = $operators->search($operatorKey);
+            if ($operatorId === false) {
+                continue;
+            }
+            if (isset($lastIo449[$operatorId])) {
+                $workedHours = abs($currentIo449 - $lastIo449[$operatorId]) / 3600; // convert seconds to hours
+                $operatorWorkingHours[$operatorId] += $workedHours;
+            }
+            $lastIo449[$operatorId] = $currentIo449;
+        }
+        // Remove operators with 0 working hours.
+        foreach ($operatorWorkingHours as $operatorId => $hours) {
+            if ($hours <= 0) {
+                unset($operatorWorkingHours[$operatorId]);
+            }
+        }
+
+        // --- STEP 4: Compute Event Counts per Operator ---
+        $eventCounts = [];
+        foreach ($operatorEvents as $operatorId => $opEvents) {
+            foreach ($eventTypes as $type) {
+                $eventCounts[$operatorId][$type] = collect($opEvents)->where('event_type', $type)->count();
+            }
+        }
+
+        // --- STEP 5: Calculate Score per Event Type using your methodology ---
+        // We'll store detailed scores per event type and an aggregated final score.
+        $finalScores = [];
+        // Initialize for every operator that has working hours.
+        foreach ($operatorWorkingHours as $operatorId => $wh) {
+            $finalScores[$operatorId] = [
+                'final'   => 0,
+                'details' => []  // to store individual event type scores
+            ];
+        }
+        $I28 = 30; // Minimum base score constant
+
+        // Process each event type defined by weights (mapping "impacts" => "crash detection")
+        foreach ($weights as $weightKey => $weightValue) {
+            $eventType = ($weightKey === 'impacts') ? 'crash detection' : $weightKey;
+            $H11_all = [];          // Collection of H11 for this event type (across operators)
+            $H11_per_operator = []; // Per-operator H11 for this event type
+
+            // For each operator (only those with working hours)
+            foreach ($operatorWorkingHours as $operatorId => $wh) {
+                $count = isset($eventCounts[$operatorId][$eventType]) ? $eventCounts[$operatorId][$eventType] : 0;
+                $H11 = ($wh > 0) ? ($count / $wh) : 0;
+                $H11_per_operator[$operatorId] = $H11;
+                $H11_all[] = $H11;
+            }
+            // If we have fewer than 2 valid values, we cannot compute std dev: use base score.
+            if (count($H11_all) < 2) {
+                foreach ($operatorWorkingHours as $operatorId => $wh) {
+                    $baseScore = ($wh > 0) ? $I28 : 0;
+                    $finalScores[$operatorId]['details'][$weightKey] = ($weightValue / 100) * $baseScore;
+                    $finalScores[$operatorId]['final'] += ($weightValue / 100) * $baseScore;
+                }
+                continue;
+            }
+            // Compute mean (H24) and standard deviation (H25) for H11.
+            $H24 = array_sum($H11_all) / count($H11_all);
+            $H25 = $this->standard_deviation($H11_all); // helper function below
+
+            // Compute each operator's Z-score (I11) for this event type.
+            $I11_all = [];
+            foreach ($H11_per_operator as $operatorId => $H11) {
+                $I11_all[$operatorId] = ($H25 == 0) ? 0 : (($H11 - $H24) / $H25);
+            }
+            // Find maximum (I26) and minimum (I27) Z-scores.
+            $I26 = max($I11_all);
+            $I27 = min($I11_all);
+
+            // For each operator, compute the rescaled score.
+            foreach ($I11_all as $operatorId => $I11) {
+                $J11 = ($I27 != $I26) ? (($I11 - $I26) / ($I27 - $I26)) * 100 : 0;
+                $K11 = ((($J11) * (100 - $I28)) / 100) + $I28;
+                $eventScore = ($weightValue / 100) * $K11;
+                $finalScores[$operatorId]['details'][$weightKey] = $eventScore;
+                $finalScores[$operatorId]['final'] += $eventScore;
+            }
+        }
+
+        // --- STEP 6: Documentation and Daily Checklist Overrides ---
+        // Documentation: if any of the following dates (training_expiry, id_expiry, license_expiry)
+        // in the users table are expired (i.e. less than now), then documentation score = 0,
+        // otherwise, assign full weight (i.e., full documentation score = weight value).
+        foreach ($finalScores as $operatorId => &$scoreData) {
+            $user = $companyOperators->where('id', $operatorId)->first();
+            $now = Carbon::now();
+            $docScore = $weights['documentation']; // full score if not expired
+            if (
+                ($user->training_expiry && Carbon::parse($user->training_expiry)->lt($now)) ||
+                ($user->id_expiry && Carbon::parse($user->id_expiry)->lt($now)) ||
+                ($user->license_expiry && Carbon::parse($user->license_expiry)->lt($now))
+            ) {
+                $docScore = 0;
+            } else {
+                $docScore = $weights['documentation'];
+            }
+            // Override documentation detailed score.
+            $scoreData['details']['documentation'] = $docScore;
+            // Recalculate final score: remove old documentation value and add new one.
+            // (Assume the documentation key was already added; if not, just add it.)
+            $scoreData['final'] = array_sum($scoreData['details']);
+        }
+        unset($scoreData);
+
+        // Daily Checklist:
+        // For each operator, find unique forklifts from events and fetch inspections for today.
+        // Score = (number of inspections / unique forklifts count) * daily_checklist weight.
+        $inspections = ForkliftInspection::whereIn('operator_id', array_keys($operatorWorkingHours))
+            ->whereBetween('created_at', [$from, $to])
+            ->get();
+
+        // Group inspections by operator.
+        $inspectionCounts = $inspections->groupBy('operator_id')->map(fn($group) => $group->count())->toArray();
+
+        // Determine unique forklift counts per operator from the events.
+        $operatorForklifts = [];
+        foreach ($events as $event) {
+            $operatorId = $operators->search($event->operator_key);
+            if ($operatorId !== false) {
+                $operatorForklifts[$operatorId][] = $event->forklift_id;
+            }
+        }
+
+        $uniqueForklifts = [];
+        foreach ($operatorForklifts as $operatorId => $forklifts) {
+            $uniqueForklifts[$operatorId] = count(array_unique($forklifts));
+        }
+
+        foreach ($finalScores as $operatorId => &$scoreData) {
+            $uniqueCount = $uniqueForklifts[$operatorId] ?? 0;
+            $insCount = $inspectionCounts[$operatorId] ?? 0;
+
+            if ($uniqueCount < $insCount) {
+                $uniqueCount = $insCount;
+            }
+            $checklistScore = ($uniqueCount > 0) ? ($insCount / $uniqueCount) * 100 : 0;
+
+            $scoreData['details']['daily_checklist'] = ($weights['daily_checklist'] / 100) * $checklistScore;
+
+            $scoreData['final'] = array_sum($scoreData['details']);
+        }
+
+        unset($scoreData);
+
+        uasort($finalScores, function ($a, $b) {
+            return $b['final'] <=> $a['final'];
+        });
+        $sortedIds = array_keys($finalScores);
+
+        // Now query the operators with these IDs and order them in the same order.
+        // We use the FIELD() function in MySQL to force the desired ordering.
+        $operatorQuery = User::whereIn('id', $sortedIds)
+            ->orderByRaw("FIELD(id, " . implode(',', $sortedIds) . ")");
+
         $warehouse_id = 0;
         if (isset($request->warehouse_id) && $request->warehouse_id != 0) {
             $warehouse_id = $request->warehouse_id;
             $operatorQuery->where('warehouse_id', $warehouse_id);
         }
-        $operator = $operatorQuery->paginate($request->input('perPage', 10));
 
-        $device_ids = [];
-        $operators_ids = [];
-        $response = [];
-        foreach ($forklift as $value) {
-            if (isset($value->device)) {
-                array_push($device_ids, $value->device->tc_device_id);
-            }
+        // Use the built-in paginate() method. (Assumes $request->input('perPage', 10) is available.)
+        $perPage = request()->input('perPage', 10);
+        $response = $operatorQuery->paginate($perPage);
+
+        // Attach the computed score details to each operator record.
+        foreach ($response as $operator) {
+            // If an operator wasn't computed (should not happen), set to null.
+            $operator->score_details = $finalScores[$operator->id] ?? null;
         }
+        $warehouses = Warehouse::all();
 
-        foreach ($operator as $value) {
-            array_push($operators_ids, $value->id);
-        }
-
-        $current_date = date('Y-m-d');
-        $from = new DateTime($current_date . 'T04:00:00Z');
-        $to = new DateTime($current_date . 'T23:59:59Z');
-
-        $from->modify('-4 hours');
-        $to->modify('-4 hours');
-
-        $from = $from->format('Y-m-d\TH:i:s\Z');
-        $to = $to->format('Y-m-d\TH:i:s\Z');
-
-        $fromDate = new DateTime($from);
-        $toDate = new DateTime($to);
-
-        $difference = $fromDate->diff($toDate)->days + 1;
-
-        $inspections = ForkliftInspection::whereIn('operator_id', $operators_ids)
-            ->whereBetween('created_at', [$from, $to])
-            ->get();
-
-        $data = $this->TcDeviceService->operatorAlarms($device_ids, $from, $to);
-
-        // Define weights and limits
-        $weights = [
-            'braking' => 5,
-            'impacts' => 5,
-            'accelerations' => 5,
-            'speed' => 5,
-            'idle' => 5,
-            'cornering' => 5,
-            'daily_inspection' => 5,
-        ];
-
-        $limits = [
-            'braking' => 5,
-            'impacts' => 5,
-            'accelerations' => 5,
-            'speed' => 5,
-            'idle' => 5,
-            'cornering' => 5,
-            'daily_inspection' => 5,
-        ];
-
-        $counter = 0;
-        foreach ($operator as $key => $value) {
-            $response[$key] = $value;
-            $response[$key]->braking = 0;
-            $response[$key]->impacts = 0;
-            $response[$key]->accelerations = 0;
-            $response[$key]->speed = 0;
-            $response[$key]->idle = 0;
-            $response[$key]->cornering = 0;
-
-            $response[$key]->daily_inspection = $difference;
-            $response[$key]->total_inspection = 0;
-            foreach ($inspections as $ins) {
-                if ($ins->operator_id == $value->id) {
-                    $response[$key]->daily_inspection = $difference - $ins->count;
-                    $response[$key]->total_inspection++;
-                }
-            }
-
-            $total_metric = 0;
-            foreach ($data as $d) {
-                foreach ($d['hardBreaking'] as $val) {
-                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
-                    if ($value->ibutton_key == $result) {
-                        $response[$key]->braking++;
-                        $total_metric += $weights['braking'];
-                    }
-                }
-                foreach ($d['impacts'] as $val) {
-                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
-                    if ($value->ibutton_key == $result) {
-                        $response[$key]->impacts++;
-                        $total_metric += $weights['impacts'];
-                    }
-                }
-                foreach ($d['harshAcceleration'] as $val) {
-                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
-                    if ($value->ibutton_key == $result) {
-                        $response[$key]->accelerations++;
-                        $total_metric += $weights['accelerations'];
-                    }
-                }
-                foreach ($d['OverSpeed'] as $val) {
-                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
-                    if ($value->ibutton_key == $result) {
-                        $response[$key]->speed++;
-                        $total_metric += $weights['speed'];
-                    }
-                }
-                foreach ($d['idle'] as $val) {
-                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
-                    if ($value->ibutton_key == $result) {
-                        $response[$key]->idle++;
-                        $total_metric += $weights['idle'];
-                    }
-                }
-                foreach ($d['hardCornering'] as $val) {
-                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
-                    if ($value->ibutton_key == $result) {
-                        $response[$key]->cornering++;
-                        $total_metric += $weights['cornering'];
-                    }
-                }
-            }
-
-            $total_weight = array_sum($weights);
-            $total_limit = array_sum($limits);
-
-            $events = $this->TcDeviceService->getSingleDayEvents($value->ibutton_key, $from, $to);
-            $response[$key]->score = $this->calculateScore($total_metric, $events, $total_limit, $total_weight, $total_metric);
-        }
-        // dd($response);
-        return view('admin.real_time.dashboard.scoring.operator', compact('response', 'operator', 'warehouses', 'warehouse_id'));
+        // dd($response[0]);
+        return view('admin.real_time.dashboard.scoring.operator', compact('response', 'warehouses', 'parameters', 'warehouse_id', 'parameters'));
     }
 
+    function standard_deviation(array $values)
+    {
+        $mean = array_sum($values) / count($values);
+        $variance = array_reduce($values, function ($carry, $item) use ($mean) {
+            return $carry + pow($item - $mean, 2);
+        }, 0) / count($values);
+        return sqrt($variance);
+    }
     public function scoringWarehouse(Request $request)
     {
-        $warehouseQuery = User::with('company', 'warehouse');
-        $forklift = Forklift::where('id', '>', 0)->with('device', 'warehouse')->get();
 
-        $warehouses = User::where('type', "Forklift Operator");
-        $warehouses = $warehouses->pluck('warehouse_id')->toArray();
-        $warehouses = Warehouse::whereIn('id', $warehouses)->get();
+        // Fetch forklifts and their respective warehouses
+        $companyForklifts = Forklift::all();
+        $forklifts = $companyForklifts->pluck('id')->toArray();
+
+
+        // Fetch alarm weights and merge with defaults.
+        $alarmWeights = Weight::whereNull('company_id')->pluck('value', 'name');
+        $defaultWeights = [
+            'impacts'         => 10,
+            'daily_checklist' => 20,
+            'speed'           => 10,
+            'idle'            => 10,
+            'hardBraking'     => 10,
+            'cornering'       => 10,
+            'accelerations'   => 10,
+            'documentation'   => 20,
+        ];
+        $weights = array_merge($defaultWeights, $alarmWeights->toArray());
+
+        $alarmParameters = Parameter::whereNull('company_id')->pluck('value', 'name')->toArray();
+        $defaultParameters = [
+            'parameter_model_operator' => 80,
+            'parameter_safe_operator' => 50,
+            'parameter_risky_operator' => 49,
+        ];
+        $parameters = array_merge($defaultParameters, $alarmParameters);
+
+        // --- STEP 2: Set Time Range and Fetch Events ---
+        $current_date = date('Y-m-d', strtotime('-4 hours'));
+        $from = Carbon::parse($current_date . ' 04:00:00');
+        $to   = Carbon::parse($current_date . ' 23:59:59');
+
+        $eventTypes = [
+            "hardBraking",
+            "Idle",
+            "driverChanged",
+            "OverSpeed",
+            "hardCornering",
+            "hardAcceleration",
+            "crash detection"  // corresponds to impacts
+        ];
+
+        $events = Event::whereBetween('event_time', [$from, $to])
+            ->whereIn('event_type', $eventTypes)
+            ->whereIn('forklift_id', $forklifts)
+            ->orderBy('event_time')
+            ->get();
+
+        // Organize events by forklift id.
+        $forkliftEvents = [];
+        foreach ($events as $event) {
+            $forkliftEvents[$event->forklift_id][] = $event;
+        }
+
+        // --- STEP 3: Calculate Working Hours ---
+        $forkliftWorkingHours = array_fill_keys($forklifts, 0.0);
+        $lastIo449 = [];
+
+        foreach ($events as $event) {
+            $positionData = json_decode($event->position, true);
+            if (!isset($positionData['attributes'])) {
+                continue;
+            }
+            $attributes = json_decode($positionData['attributes']);
+            if (!isset($attributes->io449)) {
+                continue;
+            }
+            $currentIo449 = (int)$attributes->io449;
+            $forkliftId = $event->forklift_id;
+
+            if (isset($lastIo449[$forkliftId])) {
+                $workedHours = abs($currentIo449 - $lastIo449[$forkliftId]) / 3600;
+                $forkliftWorkingHours[$forkliftId] += $workedHours;
+            }
+            $lastIo449[$forkliftId] = $currentIo449;
+        }
+
+        foreach ($forkliftWorkingHours as $forkliftId => $hours) {
+            if ($hours <= 0) {
+                unset($forkliftWorkingHours[$forkliftId]);
+            }
+        }
+
+        // --- STEP 4: Compute Event Counts per Forklift ---
+        $eventCounts = [];
+        foreach ($forkliftEvents as $forkliftId => $fkEvents) {
+            foreach ($eventTypes as $type) {
+                $eventCounts[$forkliftId][$type] = collect($fkEvents)->where('event_type', $type)->count();
+            }
+        }
+
+        // --- STEP 5: Calculate Score per Event Type ---
+        $finalScores = [];
+        foreach ($forkliftWorkingHours as $forkliftId => $wh) {
+            $finalScores[$forkliftId] = [
+                'final'   => 0,
+                'details' => []
+            ];
+        }
+
+        $I28 = 30; // Minimum base score constant
+
+        foreach ($weights as $weightKey => $weightValue) {
+            $eventType = ($weightKey === 'impacts') ? 'crash detection' : $weightKey;
+            $H11_all = [];
+            $H11_per_forklift = [];
+
+            foreach ($forkliftWorkingHours as $forkliftId => $wh) {
+                $count = isset($eventCounts[$forkliftId][$eventType]) ? $eventCounts[$forkliftId][$eventType] : 0;
+                $H11 = ($wh > 0) ? ($count / $wh) : 0;
+                $H11_per_forklift[$forkliftId] = $H11;
+                $H11_all[] = $H11;
+            }
+
+            if (count($H11_all) < 2) {
+                foreach ($forkliftWorkingHours as $forkliftId => $wh) {
+                    $baseScore = ($wh > 0) ? $I28 : 0;
+                    $finalScores[$forkliftId]['details'][$weightKey] = ($weightValue / 100) * $baseScore;
+                    $finalScores[$forkliftId]['final'] += ($weightValue / 100) * $baseScore;
+                }
+                continue;
+            }
+
+            $H24 = array_sum($H11_all) / count($H11_all);
+            $H25 = $this->standard_deviation($H11_all);
+
+            $I11_all = [];
+            foreach ($H11_per_forklift as $forkliftId => $H11) {
+                $I11_all[$forkliftId] = ($H25 == 0) ? 0 : (($H11 - $H24) / $H25);
+            }
+
+            $I26 = max($I11_all);
+            $I27 = min($I11_all);
+
+            foreach ($I11_all as $forkliftId => $I11) {
+                $J11 = ($I27 != $I26) ? (($I11 - $I26) / ($I27 - $I26)) * 100 : 0;
+                $K11 = ((($J11) * (100 - $I28)) / 100) + $I28;
+                $eventScore = ($weightValue / 100) * $K11;
+                $finalScores[$forkliftId]['details'][$weightKey] = $eventScore;
+                $finalScores[$forkliftId]['final'] += $eventScore;
+            }
+        }
+
         $warehouse_id = 0;
-        if (isset($request->warehouse_id) && $request->warehouse_id != 0) {
-            $warehouse_id = $request->warehouse_id;
-            $warehouseQuery->where('warehouse_id', $warehouse_id);
-        }
-        $warehouse = $warehouseQuery->paginate($request->input('perPage', 10));
+        // --- STEP 6: Sort Scores in Descending Order ---
+        uasort($finalScores, function ($a, $b) {
+            return $b['final'] <=> $a['final'];
+        });
 
-        $device_ids = [];
-        $warehouse_ids = [];
-        $response = [];
-        foreach ($forklift as $value) {
-            if (isset($value->device)) {
-                array_push($device_ids, $value->device->tc_device_id);
-            }
-        }
+        $sortedIds = array_keys($finalScores);
 
-        foreach ($warehouse as $value) {
-            array_push($warehouse_ids, $value->id);
-        }
+        // --- STEP 7: Fetch Forklifts in Sorted Order ---
+        $forkliftQuery = Forklift::whereIn('id', $sortedIds)
+            ->orderByRaw("FIELD(id, " . implode(',', $sortedIds) . ")");
 
-        $current_date = date('Y-m-d');
-        $from = new DateTime($current_date . 'T04:00:00Z');
-        $to = new DateTime($current_date . 'T23:59:59Z');
+        // --- STEP 9: Paginate Data ---
+        $forkliftScores = $forkliftQuery->get();
 
-        $from->modify('-4 hours');
-        $to->modify('-4 hours');
-
-        $from = $from->format('Y-m-d\TH:i:s\Z');
-        $to = $to->format('Y-m-d\TH:i:s\Z');
-
-        $fromDate = new DateTime($from);
-        $toDate = new DateTime($to);
-
-        $difference = $fromDate->diff($toDate)->days + 1;
-
-        $data = $this->TcDeviceService->operatorAlarms($device_ids, $from, $to);
-        $counter = 0;
-        foreach ($warehouse as $key => $value) {
-            $response[$key] = $value;
-            $response[$key]->braking = 0;
-            $response[$key]->impacts = 0;
-            $response[$key]->accelerations = 0;
-            $response[$key]->speed = 0;
-            $response[$key]->idle = 0;
-            $response[$key]->cornering = 0;
-
-            $response[$key]->daily_inspection = $difference;
-            $response[$key]->total_inspection = 0;
-
-            foreach ($data as $d) {
-                foreach ($d['hardBreaking'] as $val) {
-                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
-                    if ($value->ibutton_key == $result) {
-                        $response[$key]->braking++;
-                        $counter++;
-                    }
-                }
-                foreach ($d['impacts'] as $val) {
-                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
-                    if ($value->ibutton_key == $result) {
-                        $response[$key]->impacts++;
-                        $counter++;
-                    }
-                }
-                foreach ($d['harshAcceleration'] as $val) {
-                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
-                    if ($value->ibutton_key == $result) {
-                        $response[$key]->accelerations++;
-                        $counter++;
-                    }
-                }
-                foreach ($d['OverSpeed'] as $val) {
-                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
-                    if ($value->ibutton_key == $result) {
-                        $response[$key]->speed++;
-                        $counter++;
-                    }
-                }
-                foreach ($d['idle'] as $val) {
-                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
-                    if ($value->ibutton_key == $result) {
-                        $response[$key]->idle++;
-                        $counter++;
-                    }
-                }
-                foreach ($d['hardCornering'] as $val) {
-                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
-                    if ($value->ibutton_key == $result) {
-                        $response[$key]->cornering++;
-                        $counter++;
-                    }
-                }
-            }
+        // Attach score details to each forklift
+        foreach ($forkliftScores as $forklift) {
+            $forklift->score_details = $finalScores[$forklift->id] ?? null;
         }
 
-        return view('admin.real_time.dashboard.scoring.warehouse', compact('response', 'warehouse', 'warehouses', 'warehouse_id'));
+        $warehouseQuery = Warehouse::whereIn('id', $sortedIds)
+            ->orderByRaw("FIELD(id, " . implode(',', $sortedIds) . ")");
+
+        // --- STEP 5: Paginate Data ---
+        $perPage = $request->input('perPage', 10);
+        $response = $warehouseQuery->paginate($perPage);
+
+        // --- STEP 6: Attach Score Details ---
+        foreach ($response as $warehouse) {
+            $warehouse->score_details = $finalScores[$warehouse->id] ?? null;
+        }
+
+        return view('admin.real_time.dashboard.scoring.warehouse', compact('response', 'parameters'));
     }
 
     public function geoliftCae(Request $request)
