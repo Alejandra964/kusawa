@@ -451,7 +451,7 @@ class MaintenanceController extends Controller
 
     public function getPostQuery(Request $request) {
         try {
-            $postQuery = PostQuery::where('company_id', $request->user()->company_id)->get();
+            $postQuery = PostQuery::where('company_id', $request->user()->company_id)->with('forklift')->get();
             if($postQuery->isEmpty()) {
             return $this->apiJsonResponseError(200, "no record found", "", "");
             }
