@@ -1096,6 +1096,7 @@ class TcDeviceService
         $trips = json_decode($trips->response);
         $totals = [];
         foreach ($trips as $entry) {
+            // dd($entry);
             // Extract relevant information
             $deviceId = $entry->deviceId;
             $distance = $entry->distance / 1000;
