@@ -201,8 +201,8 @@ class DashboardService
     {
         $sessionId = Session('cookie');
  
-        $from = date('Y-m-d 04:00:00', strtotime('today')); 
-        $current_time = time();
+        $from = date('Y-m-d 00:00:00', strtotime('today')); 
+        $current_time = strtotime('-4 hours', time());
         $report = [];
 
         $total_summary = 0.0;
