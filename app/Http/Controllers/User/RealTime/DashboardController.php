@@ -13,10 +13,10 @@ use App\Models\User;
 use App\Models\Warehouse;
 use App\Models\Weight;
 use App\Services\TcDeviceService;
-use Auth;
 use DB;
 use DateTime;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use stdClass;
 use Yajra\DataTables\DataTables;
 
@@ -98,8 +98,8 @@ class DashboardController extends Controller
         $forklift = $forkliftQuery->paginate($request->input('perPage', 10));
 
         $current_date = date('Y-m-d');
-        $from = date('Y-m-d\TH:i:s\Z', strtotime('-4 hours', strtotime($current_date . 'T00:00:00Z')));
-        $to = date('Y-m-d\TH:i:s\Z', strtotime('-4 hours', strtotime($current_date . 'T23:59:59Z')));
+        $from = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours', strtotime($current_date . 'T00:00:00Z')));
+        $to = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours', strtotime($current_date . 'T23:59:59Z')));
 
         $operators = User::where('type', 'Forklift Operator')->get()->keyBy('ibutton_key');
 
@@ -1022,8 +1022,8 @@ class DashboardController extends Controller
         }
 
         $current_date = date('Y-m-d');
-        $from = date('Y-m-d\TH:i:s\Z', strtotime('-4 hours', strtotime($current_date . 'T00:00:00Z')));
-        $to = date('Y-m-d\TH:i:s\Z', strtotime('-4 hours', strtotime($current_date . 'T23:59:59Z')));
+        $from = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours', strtotime($current_date . 'T00:00:00Z')));
+        $to = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours', strtotime($current_date . 'T23:59:59Z')));
 
         $fromDate = new DateTime($from);
         $toDate = new DateTime($to);
@@ -1146,8 +1146,8 @@ class DashboardController extends Controller
         }
 
         $current_date = date('Y-m-d');
-        $from = date('Y-m-d\TH:i:s\Z', strtotime('-4 hours', strtotime($current_date . 'T00:00:00Z')));
-        $to = date('Y-m-d\TH:i:s\Z', strtotime('-4 hours', strtotime($current_date . 'T23:59:59Z')));
+        $from = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours', strtotime($current_date . 'T00:00:00Z')));
+        $to = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours', strtotime($current_date . 'T23:59:59Z')));
 
         $fromDate = new DateTime($from);
         $toDate = new DateTime($to);
@@ -1232,8 +1232,8 @@ class DashboardController extends Controller
     public function scoringForklift(Request $request)
     {
         $current_date = date('Y-m-d');
-        $from = date('Y-m-d\TH:i:s\Z', strtotime('-4 hours', strtotime($current_date . 'T00:00:00Z')));
-        $to = date('Y-m-d\TH:i:s\Z', strtotime('-4 hours', strtotime($current_date . 'T23:59:59Z')));
+        $from = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours', strtotime($current_date . 'T00:00:00Z')));
+        $to = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours', strtotime($current_date . 'T23:59:59Z')));
 
         $forkliftQuery = Forklift::where('company_id', Auth::user()->company_id)
             ->with('device', 'company', 'warehouse')
@@ -1566,8 +1566,8 @@ class DashboardController extends Controller
         }
 
         $current_date = date('Y-m-d');
-        $from = date('Y-m-d\TH:i:s\Z', strtotime('-4 hours', strtotime($current_date . 'T00:00:00Z')));
-        $to = date('Y-m-d\TH:i:s\Z', strtotime('-4 hours', strtotime($current_date . 'T23:59:59Z')));
+        $from = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours', strtotime($current_date . 'T00:00:00Z')));
+        $to = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours', strtotime($current_date . 'T23:59:59Z')));
 
         $fromDate = new DateTime($from);
         $toDate = new DateTime($to);

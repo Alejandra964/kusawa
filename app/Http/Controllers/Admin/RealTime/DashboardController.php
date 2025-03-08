@@ -94,8 +94,8 @@ class DashboardController extends Controller
         $forklift = $forkliftQuery->paginate($request->input('perPage', 10));
 
         $current_date = date('Y-m-d');
-        $from = date('Y-m-d\TH:i:s\Z', strtotime('-4 hours', strtotime($current_date . 'T00:00:00Z')));
-        $to = date('Y-m-d\TH:i:s\Z', strtotime('-4 hours', strtotime($current_date . 'T23:59:59Z')));
+        $from = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours', strtotime($current_date . 'T00:00:00Z')));
+        $to = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours', strtotime($current_date . 'T23:59:59Z')));
 
         $operators = User::where('type', 'Forklift Operator')->get()->keyBy('ibutton_key');
 
@@ -1030,8 +1030,8 @@ class DashboardController extends Controller
         }
 
         $current_date = date('Y-m-d');
-        $from = date('Y-m-d\TH:i:s\Z', strtotime('-4 hours', strtotime($current_date . 'T00:00:00Z')));
-        $to = date('Y-m-d\TH:i:s\Z', strtotime('-4 hours', strtotime($current_date . 'T23:59:59Z')));
+        $from = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours', strtotime($current_date . 'T00:00:00Z')));
+        $to = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours', strtotime($current_date . 'T23:59:59Z')));
 
         $fromDate = new DateTime($from);
         $toDate = new DateTime($to);
@@ -1143,8 +1143,8 @@ class DashboardController extends Controller
         }
 
         $current_date = date('Y-m-d');
-        $from = date('Y-m-d\TH:i:s\Z', strtotime('-4 hours', strtotime($current_date . 'T00:00:00Z')));
-        $to = date('Y-m-d\TH:i:s\Z', strtotime('-4 hours', strtotime($current_date . 'T23:59:59Z')));
+        $from = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours', strtotime($current_date . 'T00:00:00Z')));
+        $to = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours', strtotime($current_date . 'T23:59:59Z')));
 
         $fromDate = new DateTime($from);
         $toDate = new DateTime($to);
@@ -1230,8 +1230,8 @@ class DashboardController extends Controller
     public function scoringForklift(Request $request)
     {
         $current_date = date('Y-m-d');
-        $from = date('Y-m-d\TH:i:s\Z', strtotime('-4 hours', strtotime($current_date . 'T00:00:00Z')));
-        $to = date('Y-m-d\TH:i:s\Z', strtotime('-4 hours', strtotime($current_date . 'T23:59:59Z')));
+        $from = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours', strtotime($current_date . 'T00:00:00Z')));
+        $to = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours', strtotime($current_date . 'T23:59:59Z')));
 
         // Fetch forklifts with related data
         $forkliftQuery = Forklift::where('id', '>', 0)
