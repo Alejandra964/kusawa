@@ -28,10 +28,18 @@ class DailyForkliftUsage extends Command
     }
 
 
+
+
     public function handle()
     {
         $from = Carbon::yesterday()->setHour(4)->setMinute(0)->setSecond(0);
         $to = Carbon::now()->setHour(4)->setMinute(0)->setSecond(0);
+    
+        // $from = Carbon::now()->subDay()->setHour(4)->setMinute(0)->setSecond(0);
+        // $to = Carbon::now()->subDays(3)->setHour(4)->setMinute(0)->setSecond(0);
+
+
+    
         // dd($from, $to);
         $startDate = new DateTime($from);
         $endDate = new DateTime($to);
