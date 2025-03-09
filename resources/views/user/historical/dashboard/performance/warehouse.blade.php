@@ -677,6 +677,12 @@
 
 
         $("#forklift_table").DataTable({
+             scrollX: true,
+            scrollY: '500px',
+            scrollCollapse: true,
+            scrollX: true,
+            fixedHeader: true,
+
             "ordering": false,
             "paging": false,
             language: {

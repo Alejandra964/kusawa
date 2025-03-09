@@ -880,6 +880,12 @@
     $(document).ready(function () {
 
         var table = $("#forklift_table").DataTable({
+             scrollX: true,
+            scrollY: '500px',
+            scrollCollapse: true,
+            scrollX: true,
+            fixedHeader: true,
+
             "paging": false,
             "ordering": false,
             language: {
