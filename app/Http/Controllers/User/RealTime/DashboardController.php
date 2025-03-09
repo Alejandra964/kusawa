@@ -89,7 +89,7 @@ class DashboardController extends Controller
             ->with('device', 'company', 'warehouse', 'daily_observed.bad', 'last_time_checklist');
 
         $warehouses = User::where('type', "Forklift Operator")->pluck('warehouse_id')->toArray();
-        $warehouses = Warehouse::whereIn('id', $warehouses)->get();
+        $warehouses = Warehouse::whereIn('id', $warehouses)->where('company_id',Auth::user()->company_id)->get();
         $warehouse_id = $request->warehouse_id ?? 0;
         if ($warehouse_id != 0) {
             $forkliftQuery->where('warehouse_id', $warehouse_id);
@@ -258,7 +258,7 @@ class DashboardController extends Controller
 
         $warehouses = User::where('type', "Forklift Operator");
         $warehouses = $warehouses->pluck('warehouse_id')->toArray();
-        $warehouses = Warehouse::whereIn('id', $warehouses)->get();
+        $warehouses = Warehouse::whereIn('id', $warehouses)->where('company_id',Auth::user()->company_id)->get();
         $warehouse_id = 0;
         if (isset($request->warehouse_id) && $request->warehouse_id != 0) {
             $warehouse_id = $request->warehouse_id;
@@ -407,7 +407,7 @@ class DashboardController extends Controller
 
         $warehouses = User::where('type', "Forklift Operator");
         $warehouses = $warehouses->pluck('warehouse_id')->toArray();
-        $warehouses = Warehouse::whereIn('id', $warehouses)->get();
+        $warehouses = Warehouse::whereIn('id', $warehouses)->where('company_id',Auth::user()->company_id)->get();
         $warehouse_id = 0;
         if (isset($request->warehouse_id) && $request->warehouse_id != 0) {
             $warehouse_id = $request->warehouse_id;
@@ -626,7 +626,7 @@ class DashboardController extends Controller
 
         $warehouses = User::where('type', "Forklift Operator");
         $warehouses = $warehouses->pluck('warehouse_id')->toArray();
-        $warehouses = Warehouse::whereIn('id', $warehouses)->get();
+        $warehouses = Warehouse::whereIn('id', $warehouses)->where('company_id',Auth::user()->company_id)->get();
         $warehouse_id = 0;
         if (isset($request->warehouse_id) && $request->warehouse_id != 0) {
             $warehouse_id = $request->warehouse_id;
@@ -782,7 +782,7 @@ class DashboardController extends Controller
 
         $warehouses = User::where('type', "Forklift Operator");
         $warehouses = $warehouses->pluck('warehouse_id')->toArray();
-        $warehouses = Warehouse::whereIn('id', $warehouses)->get();
+        $warehouses = Warehouse::whereIn('id', $warehouses)->where('company_id',Auth::user()->company_id)->get();
         $warehouse_id = 0;
         if (isset($request->warehouse_id) && $request->warehouse_id != 0) {
             $warehouse_id = $request->warehouse_id;
@@ -870,7 +870,7 @@ class DashboardController extends Controller
 
         $warehouses = User::where('type', "Forklift Operator");
         $warehouses = $warehouses->pluck('warehouse_id')->toArray();
-        $warehouses = Warehouse::whereIn('id', $warehouses)->get();
+        $warehouses = Warehouse::whereIn('id', $warehouses)->where('company_id',Auth::user()->company_id)->get();
         $warehouse_id = 0;
         if (isset($request->warehouse_id) && $request->warehouse_id != 0) {
             $warehouse_id = $request->warehouse_id;
@@ -904,7 +904,7 @@ class DashboardController extends Controller
 
         $warehouses = User::where('type', "Forklift Operator");
         $warehouses = $warehouses->pluck('warehouse_id')->toArray();
-        $warehouses = Warehouse::whereIn('id', $warehouses)->get();
+        $warehouses = Warehouse::whereIn('id', $warehouses)->where('company_id',Auth::user()->company_id)->get();
         $warehouse_id = 0;
         if (isset($request->warehouse_id) && $request->warehouse_id != 0) {
             $warehouse_id = $request->warehouse_id;
@@ -999,7 +999,7 @@ class DashboardController extends Controller
 
         $warehouses = User::where('type', "Forklift Operator");
         $warehouses = $warehouses->pluck('warehouse_id')->toArray();
-        $warehouses = Warehouse::whereIn('id', $warehouses)->get();
+        $warehouses = Warehouse::whereIn('id', $warehouses)->where('company_id',Auth::user()->company_id)->get();
         $warehouse_id = 0;
         if (isset($request->warehouse_id) && $request->warehouse_id != 0) {
             $warehouse_id = $request->warehouse_id;
@@ -1123,7 +1123,7 @@ class DashboardController extends Controller
 
         $warehouses = User::where('type', "Forklift Operator");
         $warehouses = $warehouses->pluck('warehouse_id')->toArray();
-        $warehouses = Warehouse::whereIn('id', $warehouses)->get();
+        $warehouses = Warehouse::whereIn('id', $warehouses)->where('company_id',Auth::user()->company_id)->get();
         $warehouse_id = 0;
         if (isset($request->warehouse_id) && $request->warehouse_id != 0) {
             $warehouse_id = $request->warehouse_id;
@@ -1243,7 +1243,7 @@ class DashboardController extends Controller
         // Filter by warehouse if provided
         $warehouses = User::where('type', "Forklift Operator");
         $warehouses = $warehouses->pluck('warehouse_id')->toArray();
-        $warehouses = Warehouse::whereIn('id', $warehouses)->get();
+        $warehouses = Warehouse::whereIn('id', $warehouses)->where('company_id',Auth::user()->company_id)->get();
         $warehouse_id = 0;
         if (isset($request->warehouse_id) && $request->warehouse_id != 0) {
             $warehouse_id = $request->warehouse_id;
@@ -1400,7 +1400,7 @@ class DashboardController extends Controller
 
         $warehouses = User::where('type', "Forklift Operator");
         $warehouses = $warehouses->pluck('warehouse_id')->toArray();
-        $warehouses = Warehouse::whereIn('id', $warehouses)->get();
+        $warehouses = Warehouse::whereIn('id', $warehouses)->where('company_id',Auth::user()->company_id)->get();
         $warehouse_id = 0;
         if (isset($request->warehouse_id) && $request->warehouse_id != 0) {
             $warehouse_id = $request->warehouse_id;
@@ -1544,7 +1544,7 @@ class DashboardController extends Controller
 
         $warehouses = User::where('type', "Forklift Operator");
         $warehouses = $warehouses->pluck('warehouse_id')->toArray();
-        $warehouses = Warehouse::whereIn('id', $warehouses)->get();
+        $warehouses = Warehouse::whereIn('id', $warehouses)->where('company_id',Auth::user()->company_id)->get();
         $warehouse_id = 0;
         if (isset($request->warehouse_id) && $request->warehouse_id != 0) {
             $warehouse_id = $request->warehouse_id;
