@@ -1286,7 +1286,7 @@ class ReportsController extends Controller
         // $operator  = User::where('company_id', Auth::user()->company_id)->where('type', "Forklift Operator")->with('company')->paginate($request->input('perPage', 10));
         $warehouses = $operator = User::where('company_id', Auth::user()->company_id)->where('type', "Forklift Operator");
         $warehouses =  $warehouses->pluck('warehouse_id')->toArray();
-        $warehouses = Warehouse::whereIn('id', $warehouses)->get();
+        $warehouses = Warehouse::whereIn('id', $warehouses)->where('company_id',Auth::user()->company_id)->get();
         $warehouse_id = 0;
         if (isset($request->warehouse_id) && $request->warehouse_id != 0) {
             $warehouse_id = $request->warehouse_id;
