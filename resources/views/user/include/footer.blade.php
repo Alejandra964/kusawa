@@ -107,7 +107,10 @@
 <script src="{{ asset('/assets/plugins/custom/prismjs/prismjs.bundle.js?v=7.0.5') }}"></script>
 <script src="{{ asset('/assets/js/scripts.bundle.js?v=7.0.5') }}"></script>
 <!--end::Global Theme Bundle-->
+<link rel="stylesheet" href="https://cdn.datatables.net/fixedheader/3.2.4/css/fixedHeader.bootstrap5.min.css">
+
 <script src="{{ asset('/assets/plugins/custom/datatables/datatables.bundle.js?v=7.0.5') }}"></script>
+<script src="https://cdn.datatables.net/fixedheader/3.2.4/js/dataTables.fixedHeader.min.js"></script>
 
 <!--begin::Page Vendors(used by this page)-->
 <script src="{{ asset('/assets/plugins/custom/fullcalendar/fullcalendar.bundle.js?v=7.0.5') }}"></script>
