@@ -86,7 +86,7 @@ class DashboardController extends Controller
     {
         $forkliftQuery = Forklift::where('forklifts.company_id', Auth::user()->company_id)
             ->leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names FROM forklifts LEFT JOIN users ON FIND_IN_SET(users.id, forklifts.operator_id) > 0 GROUP BY forklifts.id) as operator_names'), 'forklifts.id', '=', 'operator_names.id')
-            ->with('device', 'company', 'warehouse', 'daily_observed.bad', 'last_time_checklist');
+            ->with('device','daily_checklist', 'company', 'warehouse', 'daily_observed.bad', 'last_time_checklist.operator');
 
         $warehouses = User::where('type', "Forklift Operator")->pluck('warehouse_id')->toArray();
         $warehouses = Warehouse::whereIn('id', $warehouses)->where('company_id',Auth::user()->company_id)->get();
@@ -246,7 +246,7 @@ class DashboardController extends Controller
 
         $forkliftQuery = Forklift::where('forklifts.company_id', Auth::user()->company_id)
             ->leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names FROM forklifts LEFT JOIN users ON FIND_IN_SET(users.id, forklifts.operator_id) > 0 GROUP BY forklifts.id) as operator_names'), 'forklifts.id', '=', 'operator_names.id')
-            ->with('device', 'pending_maintenance', 'daily_observed', 'daily_observed.bad', 'general_hours', 'company', 'warehouse', 'latest_corrective')
+            ->with('device','last_time_checklist', 'pending_maintenance', 'daily_observed', 'daily_observed.bad', 'general_hours', 'company', 'warehouse', 'latest_corrective')
             ->withCount([
                 'total_inspections',
                 'observed_inspections',

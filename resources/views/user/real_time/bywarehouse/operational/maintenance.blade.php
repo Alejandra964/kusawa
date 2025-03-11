@@ -260,7 +260,7 @@
                     <div class="card-content">
                         <div class="table-responsive scroll-inner p-5">
                             <div class="row">
-                                <div class="nav col-md-8 align-items-center">
+                                <div class="nav col-md-7 align-items-center">
                                     <div class="pagination-links text-center">
                                         <span>
                                             {{ __('messages.showing_entries', ['from' => $response->firstItem(), 'to' => $response->lastItem(), 'total' => $response->total()]) }}
@@ -328,10 +328,7 @@
                                         </span>
                                     </div>
                                 </div>
-                                <div class="col-md-2">
-                                    <a href="javascript:void(0);" class="btn text-light"
-                                        style="background-color:#6B869B; border-radius: 20px;">{{__('messages.previous_periods')}}</a>
-                                </div>
+                                 
                                 <div class="col-md-2">
                                     <a href="{{ url('operational/maintenance') }}" class="btn text-light"
                                         style="background-color:#6B869B; border-radius: 20px;">By
