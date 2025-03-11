@@ -367,10 +367,7 @@
                                         </span>
                                     </div>
                                 </div>
-                                <div class="col-md-2">
-                                    <a href="javascript:void(0);" class="btn text-light"
-                                        style="background-color:#6B869B; border-radius: 20px;">{{__('messages.previous_periods')}}</a>
-                                </div>
+                                 
                                 <div class="col-md-2">
                                     <a href="{{ url('operational/control') }}"
                                         class="btn text-light" style="background-color:#6B869B; border-radius: 20px;">By

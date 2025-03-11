@@ -33,7 +33,7 @@ return [
     'use' => 'Utilización',
     'users' => 'Usuarios',
     'tracking_device' => 'Dispositivo Rastreador',
-    'warehouse_operations' => 'Áreas&nbsp;de&nbsp;Operación:',
+    'warehouse_operations' => 'Áreas de Operación:',
     'delete_warehouse' => 'Eliminar Área de Trabajo',
     'forklifts' => 'Montacargas',
     'register_company' => 'Registrar Empresa',

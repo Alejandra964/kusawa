@@ -119,7 +119,7 @@
                                     </div>
                                 </div>
                                 <div class="col-md-3">
-                                    <a href="javascript:void(0);" class="btn text-light"
+                                    <a href="{{url('admin/historical/scoring/warehouse')}}" class="btn text-light"
                                         style="background-color:#6B869B; border-radius: 20px;">{{__('messages.previous_periods')}}</a>
                                 </div>
                             </div>
