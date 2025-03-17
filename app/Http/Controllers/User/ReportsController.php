@@ -1437,32 +1437,7 @@ class ReportsController extends Controller
         $from = explode("T", $from)[0];
         $to = explode("T", $to)[0];
         // dd($response);
-        $alarmWeights = Weight::where('company_id', Auth::user()->company_id)->get();
-        // $weights = [];
-        $weights['impacts'] = 10;
-        $weights['daily_checklist'] = 20;
-        $weights['speeding'] = 10;
-        $weights['idling'] = 10;
-        $weights['hardBraking'] = 10;
-        $weights['hardCornering'] = 10;
-        $weights['excessiveAcceleration'] = 10;
-        $weights['documentation'] = 20;
-        foreach ($alarmWeights as $key => $value) {
-            $weights[$value->name] = $value->value;
-        }
-        // dd($weights);
-        $alarmLimits = Limit::where('company_id', Auth::user()->company_id)->get();
-
-        $limits['impacts'] = 10;
-        $limits['speeding'] = 10;
-        $limits['idling'] = 10;
-        $limits['hardBraking'] = 10;
-        $limits['hardCornering'] = 10;
-        $limits['excessiveAcceleration'] = 10;
-
-        foreach ($alarmLimits as $key => $value) {
-            $limits[$value->name] = $value->value;
-        }
+     
         // dd($limits);
 
         $parametersArray = Parameter::where('company_id', Auth::user()->company_id)->get();

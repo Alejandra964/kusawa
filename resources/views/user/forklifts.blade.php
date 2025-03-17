@@ -103,14 +103,15 @@
                                 </a>
                             </div>
                         </li>
-                        <!-- <li class="nav-item dropdown">
+                        <li class="nav-item dropdown">
                             <a class="nav-link h-100 dropdown-toggle active " data-toggle="dropdown" href="#"
                                 role="button" aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.scoring') }}
                             </a>
+                            
 
                             <div class="dropdown-menu">
-                                <a class="dropdown-item " href="{{ url('weights') }}">
+                                <a class="dropdown-item  " href="{{ url('weights') }}">
                                     {{ __('messages.weights') }}</a>
                                 <a class="dropdown-item" href="{{ url('limits') }}">
                                     {{ __('messages.limits') }}</a>
@@ -118,12 +119,13 @@
                                     {{ __('messages.parameters') }}</a>
                             </div>
                         </li>
+
                         <li class="nav-item ">
-                            <a class="nav-link rounded-0" href="{{ url('post/query') }}"
-                                role="button" aria-haspopup="true">
+                            <a class="nav-link" href="{{ url('post/query') }}" role="button" aria-haspopup="true">
                                 {{ __('messages.post_query') }}
                             </a>
-                        </li> -->
+                            
+                        </li>
                     </ul>
                     <!--end::Header Nav-->
                 </div>

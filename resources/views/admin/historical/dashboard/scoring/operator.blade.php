@@ -97,7 +97,7 @@
                                 <div class="nav col-md-4 align-items-center">
                                     <div class="pagination-links text-center">
                                         <span>
-                                            {{ __('messages.showing_entries', ['from' => $operator->firstItem(), 'to' => $operator->lastItem(), 'total' => $operator->total()]) }}
+                                            {{ __('messages.showing_entries', ['from' => $response->firstItem(), 'to' => $response->lastItem(), 'total' => $response->total()]) }}
                                         </span>
                                         <form method="GET" action="{{ request()->url() }}" id="recordsPerPageForm"
                                             class="d-inline-block">
@@ -117,7 +117,7 @@
                                         </form>
 
                                         <ul class="pagination justify-content-center mt-3">
-                                            @if ($operator->onFirstPage())
+                                            @if ($response->onFirstPage())
                                                 <li class="page-item disabled" aria-disabled="true"
                                                     aria-label="@lang('pagination.previous')">
                                                     <span class="page-link" aria-hidden="true">&lsaquo;</span>
@@ -125,13 +125,13 @@
                                             @else
                                                 <li class="page-item">
                                                     <a class="page-link"
-                                                        href="{{ $operator->previousPageUrl() . "&from=$from&to=$to&perPage=" . request()->input('perPage') }}"
+                                                        href="{{ $response->previousPageUrl() . "&from=$from&to=$to&perPage=" . request()->input('perPage') }}"
                                                         rel="prev" aria-label="@lang('pagination.previous')">&lsaquo;</a>
                                                 </li>
                                             @endif
 
-                                            @foreach ($operator->getUrlRange(1, $operator->lastPage()) as $page => $url)
-                                                @if ($page == $operator->currentPage())
+                                            @foreach ($response->getUrlRange(1, $response->lastPage()) as $page => $url)
+                                                @if ($page == $response->currentPage())
                                                     <li class="page-item active" aria-current="page">
                                                         <span class="page-link">{{ $page }}</span>
                                                     </li>
@@ -145,10 +145,10 @@
                                                 @endif
                                             @endforeach
 
-                                            @if ($operator->hasMorePages())
+                                            @if ($response->hasMorePages())
                                                 <li class="page-item">
                                                     <a class="page-link"
-                                                        href="{{ $operator->nextPageUrl() . "&from=$from&to=$to&perPage=" . request()->input('perPage') }}"
+                                                        href="{{ $response->nextPageUrl() . "&from=$from&to=$to&perPage=" . request()->input('perPage') }}"
                                                         rel="next" aria-label="@lang('pagination.next')">&rsaquo;</a>
                                                 </li>
                                             @else
@@ -160,7 +160,7 @@
                                         </ul>
 
                                         <span>
-                                            {{ __('messages.page_no', ['current' => $operator->currentPage(), 'total' => $operator->lastPage()]) }}
+                                            {{ __('messages.page_no', ['current' => $response->currentPage(), 'total' => $response->lastPage()]) }}
                                         </span>
                                     </div>
                                 </div>
@@ -668,41 +668,46 @@
                                     </tr>
                                 </thead>
                                 <tbody class="text-left">
-                                    @foreach ($operator as $value)
-                                                                        @php
-                                                                            $document = 0;
-                                                                            $score = $value['impact_count'] + $value['overspeed_count'] + $value['harsh_braking_count'] + $value['idling_count'];
+                                    @foreach ($response as $value)
+                                    <tr class="operators" data="{{ json_encode($value) }}"
+                                        style="cursor:pointer"
+                                        score="{{ number_format($value->score_details['final'], 2) }}">
+                                        <td>
+                                            @if ($value->score_details['final'] >= $parameters['parameter_model_operator'])
+                                                <div
+                                                    style="border-radius:50%;width:20px;margin-left:10px; height:20px; background: #6f8e84">
+                                                </div><br>
+                                            @elseif($value->score_details['final'] >= $parameters['parameter_safe_operator'])
+                                                <div
+                                                    style="border-radius:50%;width:20px;margin-left:10px; height:20px; background: #f9c95b">
+                                                </div><br>
+                                            @else
+                                                <div
+                                                    style="border-radius:50%;width:20px;margin-left:10px; height:20px; background: #d70504">
+                                                </div><br>
+                                            @endif
+                                            <strong>({{ number_format($value->score_details['final'], 2) }})</strong>
+                                        </td>
 
-                                                                        @endphp
-                                                                        <tr class="operators" data="{{ json_encode($value) }}" style="cursor:pointer"
-                                                                            event-data="{{ isset($value->events) ? $value->events : '' }}">
-                                                                            </td>
-                                                                            <td>
-                                                                                @if ($score < 2)
-                                                                                    <div
-                                                                                        style="border-radius:50%;width:20px;margin-left:10px; height:20px; background: #6f8e84">
-                                                                                    </div>
-                                                                                @elseif($score < 6) <div
-                                                                                        style="border-radius:50%;width:20px;margin-left:10px; height:20px; background: #f9c95b">
-                                                                                    </div>
-                                                                                @else
-                                                                                    <div
-                                                                                        style="border-radius:50%;width:20px;margin-left:10px; height:20px; background: #d70504">
-                                                                                    </div>
-                                                                                @endif
-                                                                            </td>
-                                                                            <td>{{ $value->name ?? '-' }}</td>
-                                                                            <td>{{ $value->warehouse_names ?? '-' }}</td>
-                                                                            <td>{{ $value['impact_count'] }}</td>
-                                                                            <td>{{ $value['idling_count'] }}</td>
-                                                                            <td>{{ $value['overspeed_count'] }}</td>
-                                                                            <td>{{ $value['harsh_cornering_count'] ?? 0 }}</td>
-                                                                            <td>{{ $value['excessive_acceleration_count'] ?? 0 }}</td>
-                                                                            <td>{{ $value['harsh_braking_count'] }}</td>
-                                                                            <td>{{ $value['inspection_count'] }}</td>
-                                                                            <td>{{ $document }}</td>
-                                                                        </tr>
-                                    @endforeach
+                                        <td>{{ $value->name }}</td>
+                                        <td>{{ $value->warehouse != null ? $value->warehouse->name : '-' }}</td>
+                                        <td>{{ number_format($value->score_details['details']['impacts'], 2) }}
+                                        </td>
+                                        <td>{{ number_format($value->score_details['details']['idle'], 2) }}</td>
+                                        <td>{{ number_format($value->score_details['details']['speeding'], 2) }}
+                                        </td>
+                                        <td>{{ number_format($value->score_details['details']['cornering'], 2) }}
+                                        </td>
+                                        <td>{{ number_format($value->score_details['details']['excessiveAcceleration'], 2) }}
+                                        </td>
+                                        <td>{{ number_format($value->score_details['details']['hardBraking'], 2) }}
+                                        </td>
+                                        <td>{{ number_format($value->score_details['details']['daily_checklist'], 2) }}
+                                        </td>
+                                        <td>{{ number_format($value->score_details['details']['documentation'], 2) }}
+                                        </td>
+                                    </tr>
+                                @endforeach
                                 </tbody>
                             </table>
                         </div>
