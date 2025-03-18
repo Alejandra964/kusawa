@@ -286,6 +286,9 @@ class ReportController extends Controller
         $overspeed_operators = [];
         $impacts_operators = [];
 
+        $forkliftMap = $forklifts->keyBy('id');
+        $operatorMap = $operators->keyBy('id');
+
         foreach ($events as $event) {
             $eventDetails = json_decode($event->event);
             $position = json_decode($event->position);
@@ -297,7 +300,15 @@ class ReportController extends Controller
 
             $eventType = $event->event_type;
 
-            $eventsData[$eventType][] = $eventDetails;
+            $forklift = $forkliftMap->get($event->forklift_id);
+            $operator = $operatorMap->get($event->operator_id);
+            $eventsData[$eventType][] = [
+                'eventDetails' => $eventDetails,
+                'latitude' => $position->latitude,
+                'longitude' => $position->longitude,
+                'forklift' => $forklift,
+                'operator' => $operator,
+            ];
 
             if (isset($positionAttributes->driverUniqueId)) {
                 $driverUniqueId = $positionAttributes->driverUniqueId;

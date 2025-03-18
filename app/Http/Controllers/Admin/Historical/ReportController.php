@@ -270,28 +270,34 @@ class ReportController extends Controller
             'impacts_operators' => 0,
         ];
 
-        // Temporary arrays to store unique operator IDs for each event type
         $idle_operators = [];
         $hardBreaking_operators = [];
         $harshAcceleration_operators = [];
         $overspeed_operators = [];
         $impacts_operators = [];
 
+        $forkliftMap = $forklifts->keyBy('id');
+        $operatorMap = $operators->keyBy('id');
         foreach ($events as $event) {
             $eventDetails = json_decode($event->event);
             $position = json_decode($event->position);
             $positionAttributes = json_decode($position->attributes);
-
+            
             if (!is_object($position)) {
                 continue;
             }
 
             $eventType = $event->event_type;
-
-            // Add event details to the corresponding event type
-            $eventsData[$eventType][] = $eventDetails;
-
-            // Check if the operator is unique for the event type
+            $forklift = $forkliftMap->get($event->forklift_id);
+            $operator = $operatorMap->get($event->operator_id);
+            $eventsData[$eventType][] = [
+                'eventDetails' => $eventDetails,
+                'latitude' => $position->latitude,
+                'longitude' => $position->longitude,
+                'forklift' => $forklift,
+                'operator' => $operator,
+            ];
+            
             if (isset($positionAttributes->driverUniqueId)) {
                 $driverUniqueId = $positionAttributes->driverUniqueId;
 
