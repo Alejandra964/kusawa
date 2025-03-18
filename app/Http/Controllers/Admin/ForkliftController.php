@@ -172,15 +172,27 @@ class ForkliftController extends Controller
     public function changeStatus($id)
     {
         $forklift = Forklift::find($id);
-        // dd($forklift);
-        if ($forklift->disabled == 1) {
-            $forklift->disabled = 0;
-            $message = trans('Enabled Successfully');
+        if ($forklift->device_id == "Not assigned") {
+            $message = trans('Device');
         } else {
-            $forklift->disabled = 1;
-            $message = trans('Disabled Successfully');
+            $device_id = (Device::find($forklift->device_id))->tc_device_id;
+            if ($forklift->disabled == 1) {
+                $forklift->disabled = 0;
+                $response = $this->TcDeviceService->immobilize($device_id, 'false');
+                $message = trans('Enabled Successfully');
+                if (!$response) {
+                    return response()->json('Error');
+                }
+            } else {
+                $forklift->disabled = 1;
+                $response = $this->TcDeviceService->immobilize($device_id, 'true');
+                $message = trans('Disabled Successfully');
+                if (!$response) {
+                    return response()->json('Error');
+                }
+            }
+            $forklift->save();
         }
-        $forklift->save();
         return response()->json($message);
     }
 
