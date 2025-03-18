@@ -234,8 +234,7 @@ class ReportController extends Controller
     }
     public function eventsLocations($from, $to)
     {
-        $forkliftId = Forklift::where('company_id', Auth::user()->company->id)->pluck('id');
-        $forklifts = Forklift::where('id', '>', 0)->where('id', $forkliftId)->with('device')->get();
+        $forklifts = Forklift::where('company_id', Auth::user()->company->id)->with('device')->get();
         $devices = [];
         foreach ($forklifts as $value) {
             if ($value->device != null) {
@@ -298,31 +297,31 @@ class ReportController extends Controller
                 $driverUniqueId = $positionAttributes->driverUniqueId;
 
                 switch ($eventType) {
-                    case 'idle':
+                    case 'Idle':
                         if (!in_array($driverUniqueId, $idle_operators)) {
                             $eventsData['idle_operators']++;
                             array_push($idle_operators, $driverUniqueId);
                         }
                         break;
-                    case 'hardBreaking':
+                    case 'hardBraking':
                         if (!in_array($driverUniqueId, $hardBreaking_operators)) {
                             $eventsData['hardBreaking_operators']++;
                             array_push($hardBreaking_operators, $driverUniqueId);
                         }
                         break;
-                    case 'harshAcceleration':
+                    case 'hardAcceleration':
                         if (!in_array($driverUniqueId, $harshAcceleration_operators)) {
                             $eventsData['harshAcceleration_operators']++;
                             array_push($harshAcceleration_operators, $driverUniqueId);
                         }
                         break;
-                    case 'overspeed':
+                    case 'OverSpeed':
                         if (!in_array($driverUniqueId, $overspeed_operators)) {
                             $eventsData['overspeed_operators']++;
                             array_push($overspeed_operators, $driverUniqueId);
                         }
                         break;
-                    case 'impacts':
+                    case 'crash detection':
                         if (!in_array($driverUniqueId, $impacts_operators)) {
                             $eventsData['impacts_operators']++;
                             array_push($impacts_operators, $driverUniqueId);
