@@ -190,7 +190,7 @@ class ReportController extends Controller
     {
         $operators = User::where('type', "Forklift Operator")->where('company_id', Auth::user()->company_id)->with('company')->get();
         $forkliftId = Forklift::where('company_id', Auth::user()->company->id)->pluck('id');
-        $forklifts = Forklift::where('id', '>', 0)->with('device')->whereIn('forklift_id', $forkliftId)->get();
+        $forklifts = Forklift::where('id', '>', 0)->with('device')->whereIn('id', $forkliftId)->get();
         $device_ids = $forklifts->pluck('device.tc_device_id')->filter()->toArray();
 
         $from = $from . 'T04:00:00Z';
@@ -235,7 +235,7 @@ class ReportController extends Controller
     public function eventsLocations($from, $to)
     {
         $forkliftId = Forklift::where('company_id', Auth::user()->company->id)->pluck('id');
-        $forklifts = Forklift::where('id', '>', 0)->where('forklift_id', $forkliftId)->with('device')->get();
+        $forklifts = Forklift::where('id', '>', 0)->where('id', $forkliftId)->with('device')->get();
         $devices = [];
         foreach ($forklifts as $value) {
             if ($value->device != null) {
