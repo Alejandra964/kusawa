@@ -1208,30 +1208,44 @@
 
     });
 
-    $(document).on('change', '.switch', function () {
-        var id = $(this).attr('forklift_id');
-        $(this).is(':checked')
+    
+    $(document).on('change', '.switch', function() {
+        let toggleSwitch = $(this); 
+        var id = toggleSwitch.attr('forklift_id');
+        var checkbox = toggleSwitch.find('[class*="forklift-status"]');
 
-        if ($(this).find('[class*="forklift-status"]').is(':checked')) {
-            $(this).addClass('switch-danger')
-            $(this).attr('title', 'Disabled')
+
+        if (toggleSwitch.find('[class*="forklift-status"]').is(':checked')) {
+            toggleSwitch.addClass('switch-danger')
+            toggleSwitch.attr('title', 'Disabled')
 
         } else {
             console.log("Remove")
-            $(this).removeClass('switch-danger')
-            $(this).attr('title', 'Enabled')
-
+            toggleSwitch.removeClass('switch-danger')
+            toggleSwitch.attr('title', 'Enabled')
         }
         $.ajax({
             type: "put",
             data: {
                 _token: '{{ csrf_token() }}'
             },
-            url: "{{ url('/admin/forklift-status') }}" + "/" + id,
-            success: function (response) {
-                toastr.success(response)
+            url: "{{ url('admin/forklift-status') }}" + "/" + id,
+            success: function(response) {
+                if (response == "Device") {
+                    checkbox.prop('checked', false);
+                    toggleSwitch.removeClass('switch-danger')
+                    toggleSwitch.attr('title', 'Enabled')
+                    toastr.error("Device not found")
+                } else if (response == "Error") {
+                    checkbox.prop('checked', false);
+                    toggleSwitch.removeClass('switch-danger')
+                    toggleSwitch.attr('title', 'Enabled')
+                    toastr.error("Something went wrong")
+                } else {
+                    toastr.success(response)
+                }
             },
-            error: function (err) {
+            error: function(err) {
                 console.log(err);
             }
         });
