@@ -257,7 +257,7 @@ class ReportController extends Controller
 
         // Initialize the data structure
         $eventsData = [
-            'geofences' => [],
+            'geofences' =>  $this->TcDeviceService->allGeofences(),
             'idle' => [],
             'idle_operators' => 0,
             'hardBreaking' => [],
@@ -270,6 +270,7 @@ class ReportController extends Controller
             'impacts_operators' => 0,
         ];
 
+        // Temporary arrays to store unique operator IDs for each event type
         $idle_operators = [];
         $hardBreaking_operators = [];
         $harshAcceleration_operators = [];
@@ -278,16 +279,18 @@ class ReportController extends Controller
 
         $forkliftMap = $forklifts->keyBy('id');
         $operatorMap = $operators->keyBy('id');
+
         foreach ($events as $event) {
             $eventDetails = json_decode($event->event);
             $position = json_decode($event->position);
             $positionAttributes = json_decode($position->attributes);
-            
+
             if (!is_object($position)) {
                 continue;
             }
 
             $eventType = $event->event_type;
+
             $forklift = $forkliftMap->get($event->forklift_id);
             $operator = $operatorMap->get($event->operator_id);
             $eventsData[$eventType][] = [
@@ -297,37 +300,37 @@ class ReportController extends Controller
                 'forklift' => $forklift,
                 'operator' => $operator,
             ];
-            
+
             if (isset($positionAttributes->driverUniqueId)) {
                 $driverUniqueId = $positionAttributes->driverUniqueId;
 
                 switch ($eventType) {
-                    case 'idle':
+                    case 'Idle':
                         if (!in_array($driverUniqueId, $idle_operators)) {
                             $eventsData['idle_operators']++;
                             array_push($idle_operators, $driverUniqueId);
                         }
                         break;
-                    case 'hardBreaking':
+                    case 'hardBraking':
                         if (!in_array($driverUniqueId, $hardBreaking_operators)) {
                             $eventsData['hardBreaking_operators']++;
                             array_push($hardBreaking_operators, $driverUniqueId);
                         }
                         break;
-                    case 'harshAcceleration':
+                    case 'hardAcceleration':
                         if (!in_array($driverUniqueId, $harshAcceleration_operators)) {
                             $eventsData['harshAcceleration_operators']++;
                             array_push($harshAcceleration_operators, $driverUniqueId);
                         }
                         break;
-                    case 'overspeed':
+                    case 'OverSpeed':
                         if (!in_array($driverUniqueId, $overspeed_operators)) {
                             $eventsData['overspeed_operators']++;
                             array_push($overspeed_operators, $driverUniqueId);
                         }
                         break;
-                    case 'impacts':
-                        if (!in_array($driverUniqueId, $impacts_operators)) {
+                    case 'crash detection':
+                        if (!in_array($driverUniqueId, $impacts_operators)) { 
                             $eventsData['impacts_operators']++;
                             array_push($impacts_operators, $driverUniqueId);
                         }
