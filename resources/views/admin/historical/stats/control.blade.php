@@ -131,7 +131,7 @@
 
                                             <div class="col-md-12">
                                                 <h4>{{ __('messages.working_hours') }}</h4>
-                                                <h2 class="p-5 text-primary"
+                                                <h2 class="px-5 py-1 text-primary"
                                                     style="color: #6b869b;font-size: 40px;font-weight: 700;"
                                                     id="working_hours">
                                                     0 Hrs
@@ -140,7 +140,7 @@
 
                                             <div class="col-md-12">
                                                 <h4>{{ __('messages.displacement_hours') }}</h4>
-                                                <h2 class="p-5 text-primary"
+                                                <h2 class="px-5 py-1 text-primary"
                                                     style="color: #6b869b;font-size: 40px;font-weight: 700;"
                                                     id="displacement_hours">
                                                     0 Hrs
@@ -149,7 +149,7 @@
 
                                             <div class="col-md-12">
                                                 <h4>{{ __('messages.traveling_hours') }}</h4>
-                                                <h2 class="p-5 text-primary"
+                                                <h2 class="px-5 py-1 text-primary"
                                                     style="color: #6b869b;font-size: 40px;font-weight: 700;"
                                                     id="traveling_hours">
                                                     0 Hrs
@@ -274,12 +274,11 @@
                                                     onclick="accelerationLocations()"
                                                     class="p-2 btn btn-warning">{{ __('messages.location') }}</span>
 
-                                                <span onclick="showHeatMap()"
+                                                <span onclick="showHeatMap('hardAcceleration')"
                                                     class="p-1 btn btn-danger mt-3">{{ __('messages.heat_map') }}</span>
                                             </div>
                                         </div>
                                     </div>
-
                                 </div>
                                 <div class="col-md-3" style="font-size: smaller">
                                     <div class="card p-5" style="margin-top: 50px;">
@@ -425,7 +424,7 @@
                                                     onclick="brakingLocations()"
                                                     class="p-2 btn btn-warning">{{ __('messages.location') }}</span>
 
-                                                <span onclick="showHeatMap()"
+                                                <span onclick="showHeatMap('hardBraking')"
                                                     class="p-1 btn btn-danger mt-3">{{ __('messages.heat_map') }}</span>
                                             </div>
                                         </div>
@@ -551,7 +550,7 @@
                                                     onclick="impactLocations()"
                                                     class="p-2 btn btn-warning">{{ __('messages.location') }}</span>
 
-                                                <span onclick="showHeatMap()"
+                                                <span onclick="showHeatMap('impacts')"
                                                     class="p-1 btn btn-danger mt-3">{{ __('messages.heat_map') }}</span>
                                             </div>
                                         </div>
@@ -699,7 +698,7 @@
                                                     onclick="overspeedLocations()"
                                                     class="p-2 btn btn-warning">{{ __('messages.location') }}</span>
 
-                                                <span onclick="showHeatMap()"
+                                                <span onclick="showHeatMap('OverSpeed')"
                                                     class="p-1 btn btn-danger mt-3">{{ __('messages.heat_map') }}</span>
                                             </div>
                                         </div>
@@ -743,14 +742,14 @@
                 <div class="modal-content">
                     <div class="modal-header">
                         <h5 class="modal-title" id="heatMapModalLabel">{{ __('messages.heat_map') }}</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        <button type="button" class="btn-close" data-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
                         <!-- Placeholder for the heatmap -->
                         <div id="chart_10" style="width: 100%; height: 400px;"></div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
                     </div>
                 </div>
             </div>
@@ -840,54 +839,66 @@
                         values.push(data.maintenance);
 
 
-                        var chart = new ApexCharts(document.querySelector("#statusChart"), {
-                            series: values,
-                            chart: {
-                                width: 400,
-                                height: 250,
-                                type: "donut",
-                            },
-                            colors: ["#8c6d73", "#dddbdc", "#6b869b", "#d70504", "#98b6b0", "#d7d29f"],
-                            plotOptions: {
-                                pie: {
-                                    donut: {
-                                        labels: {
+                      
+                var chart = new ApexCharts(document.querySelector("#statusChart"), {
+                    series: values,
+                    chart: {
+                        // width: 400,
+                        height: 350,
+                        type: "donut",
+                    },
+                    colors: ["#8c6d73", "#dddbdc", "#6b869b", "#d70504", "#98b6b0", "#d7d29f"],
+                    plotOptions: {
+                        pie: {
+                            donut: {
+                                labels: {
 
-                                        }
-                                    }
                                 }
-                            },
-                            labels: [
-                                '<div class="d-inline-block p-2" style="background-color: #8c6d73;"><span class="fs-5 bold-20 d-inline-block ">' +
-                                data.moving + ' </span>&nbsp;{{ __('messages.working') }}</div>',
-                                '<div class="d-inline-block p-2" style="background-color: #dddbdc;"><span class="fs-5 bold-20 d-inline-block ">' +
-                                data.idle + ' </span>&nbsp;{{ __('messages.status_idling') }}</div>',
-                                '<div class="d-inline-block p-2" style="background-color: #6b869b;"><span class="fs-5 bold-20 d-inline-block ">' +
-                                data.shutdown + ' </span>&nbsp;{{ __('messages.shutdown') }}</div>',
-                                '<div class="d-inline-block p-2" style="  background-color: #d70504;"><span class="fs-5 bold-20 d-inline-block ">' +
-                                data.maintenance +
-                                ' </span>&nbsp;{{ __('messages.in_maintenance') }}</div>',
-                                '<div class="d-inline-block p-2" style="  background-color: #98b6b0;"><span class="fs-5 bold-20 d-inline-block ">' +
-                                data.transit + ' </span>&nbsp;{{ __('messages.in_transit') }}</div>',
-                                '<div class="d-inline-block p-2" style="  background-color: #d7d29f;"><span class="fs-5 bold-20 d-inline-block ">' +
-                                data.no_data + ' </span>&nbsp;{{ __('messages.no_data') }}</div>'
-                            ],
-                            dataLabels: {
-                                enabled: true,
-                                formatter: function (val, opts) {
-                                    return val.toFixed(0) + '%';
-                                },
-                                style: {
-                                    fontSize: '14px',
-                                    fontWeight: 'bold'
-                                }
-                            },
-                            tooltip: {
-                            },
-                            legend: {
-                                show: true,
                             }
-                        });
+                        }
+                    },
+                    labels: [
+                        '<div class="d-inline-block p-2" style="background-color: #8c6d73;"><span class="fs-5 bold-20 d-inline-block ">' +
+                        data.moving + ' </span>&nbsp;{{ __('messages.working') }}</div>',
+                        '<div class="d-inline-block p-2" style="background-color: #dddbdc;"><span class="fs-5 bold-20 d-inline-block ">' +
+                        data.idle + ' </span>&nbsp;{{ __('messages.status_idling') }}</div>',
+                        '<div class="d-inline-block p-2" style="background-color: #6b869b;"><span class="fs-5 bold-20 d-inline-block ">' +
+                        data.shutdown + ' </span>&nbsp;{{ __('messages.shutdown') }}</div>',
+                        '<div class="d-inline-block p-2" style="  background-color: #d70504;"><span class="fs-5 bold-20 d-inline-block ">' +
+                        data.maintenance +
+                        ' </span>&nbsp;{{ __('messages.in_maintenance') }}</div>',
+                        '<div class="d-inline-block p-2" style="  background-color: #98b6b0;"><span class="fs-5 bold-20 d-inline-block ">' +
+                        data.transit + ' </span>&nbsp;{{ __('messages.in_transit') }}</div>',
+                        '<div class="d-inline-block p-2" style="  background-color: #d7d29f;"><span class="fs-5 bold-20 d-inline-block ">' +
+                        data.no_data + ' </span>&nbsp;{{ __('messages.no_data') }}</div>'
+                    ],
+                    dataLabels: {
+                        enabled: true,
+                        formatter: function(val, opts) {
+                            return val.toFixed(0) + '%';
+                        },
+                        style: {
+                            fontSize: '14px',
+                            fontWeight: 'bold'
+                        }
+                    },
+                    tooltip: {},
+                    legend: {
+                        show: true,
+                        position: 'bottom',
+                        horizontalAlign: 'center',
+                        fontSize: '14px',
+                        markers: {
+                            width: 12,
+                            height: 12,
+                            radius: 12,
+                        },
+                        itemMargin: {
+                            horizontal: 10,
+                            vertical: 5
+                        }
+                    }
+                });
                         chart.render();
                         var total_fleet = data.moving + data.idle + data.maintenance + data.transit + data.no_data +
                             data.shutdown
@@ -925,64 +936,65 @@
 
                         // Render the chart
                         var chart = new ApexCharts(document.querySelector("#operatorChart"), {
-                            series: values,
-                            chart: {
-                                width: 400,
-                                height: 250,
-                                type: "donut",
-                            },
-                            colors: colors,
-                            plotOptions: {
-                                pie: {
-                                    donut: {
-                                        labels: {
-                                            show: true,
-                                            total: {
-                                                show: true,
-                                                label: 'Total Operators',
-                                                formatter: function (w) {
-                                                    return data.total_operators;
-                                                }
-                                            }
+                    series: values,
+                    chart: {
+                        // width: 400,
+                        height: 350,
+                        type: "donut",
+                    },
+                    colors: colors,
+                    plotOptions: {
+                        pie: {
+                            donut: {
+                                labels: {
+                                    show: true,
+                                    total: {
+                                        show: true,
+                                        label: 'Total Operators',
+                                        formatter: function(w) {
+                                            return data.total_operators;
                                         }
                                     }
                                 }
-                            },
-                            labels: labels,
-                            dataLabels: {
-                                enabled: true,
-                                formatter: function (val, opts) {
-                                    return val.toFixed(0) + '%';
-                                },
-                                style: {
-                                    fontSize: '14px',
-                                    fontWeight: 'bold'
-                                }
-                            },
-                            tooltip: {
-                                enabled: true,
-                                y: {
-                                    formatter: function (val) {
-                                        return val + ' operators';
-                                    }
-                                }
-                            },
-                            legend: {
-                                show: true,
-                                position: 'bottom',
-                                horizontalAlign: 'center',
-                                fontSize: '14px',
-                                markers: {
-                                    width: 12,
-                                    height: 12,
-                                    radius: 12,
-                                },
-                                itemMargin: {
-                                    horizontal: 10,
-                                    vertical: 5
-                                }
                             }
-                        });
+                        }
+                    },
+                    labels: labels,
+                    dataLabels: {
+                        enabled: true,
+                        formatter: function(val, opts) {
+                            return val.toFixed(0) + '%';
+                        },
+                        style: {
+                            fontSize: '14px',
+                            fontWeight: 'bold'
+                        }
+                    },
+                    tooltip: {
+                        enabled: true,
+                        y: {
+                            formatter: function(val) {
+                                return val + ' operators';
+                            }
+                        }
+                    },
+                    legend: {
+                        show: true,
+                        position: 'bottom',
+                        horizontalAlign: 'center',
+                        fontSize: '14px',
+                        markers: {
+                            width: 12,
+                            height: 12,
+                            radius: 12,
+                        },
+                        itemMargin: {
+                            horizontal: 10,
+                            vertical: 5
+                        }
+                    }
+                });
+
 
                         chart.render();
 
@@ -1224,42 +1236,45 @@
             }
 
 
-            function addGeofences(geofences) {
-                if (geofences !== undefined) {
+     
+    function addGeofences(geofences) {
+        // console.log(geofences);
 
-                    geofences.forEach(element => {
+        if (geofences !== undefined) {
 
-                        // Sample geofence data
-                        var geofenceData = element
+            geofences.forEach(element => {
 
-                        // Check if the geofence is a polygon and has defined coordinates
-                        if (geofenceData.type === "POLYGON" && Array.isArray(geofenceData.latLongs) &&
-                            geofenceData.latLongs.length >= 3) {
-                            // Initialize Leaflet map
+                // Sample geofence data
+                var geofenceData = element
 
-
-                            // Create a polygon using the latLongs coordinates
-                            const polygon = L.polygon(geofenceData.latLongs).addTo(leaflet);
-
-                            // You can customize the polygon style if needed
-                            polygon.setStyle({
-                                color: 'blue',
-                                fillColor: 'lightblue',
-                                fillOpacity: 0.4
-                            });
-
-                            // Add a popup with the geofence name
-                            // polygon.bindPopup(geofenceData.name).openPopup();
-                        } else {
-                            console.log(
-                                'Geofence is not a valid polygon or does not have defined coordinates.'
-                            );
-                        }
+                // Check if the geofence is a polygon and has defined coordinates
+                if (geofenceData.type === "POLYGON" && Array.isArray(geofenceData.latLongs) &&
+                    geofenceData.latLongs.length >= 3) {
+                    // Initialize Leaflet map
 
 
+                    // Create a polygon using the latLongs coordinates
+                    const polygon = L.polygon(geofenceData.latLongs).addTo(leaflet);
+
+                    // You can customize the polygon style if needed
+                    polygon.setStyle({
+                        color: 'blue',
+                        fillColor: 'lightblue',
+                        fillOpacity: 0.4
                     });
+
+                    // Add a popup with the geofence name
+                    // polygon.bindPopup(geofenceData.name).openPopup();
+                } else {
+                    console.log(
+                        'Geofence is not a valid polygon or does not have defined coordinates.'
+                    );
                 }
-            }
+
+
+            });
+        }
+    }
 
 
             // Define a custom red marker icon
@@ -1274,249 +1289,298 @@
             function brakingLocations() {
 
 
-                leaflet.eachLayer(function (layer) {
-                    // Check if the layer is a polygon
-                    // if (layer instanceof L.Polygon && layer !== leafletTitleLayer) {
-                    //     // Do nothing or handle polygons differently if needed
-                    // } else {
-                    //     // Remove the layer if it's not a polygon
-                    // }
-                    leaflet.removeLayer(layer);
-                });
-                leafletTitleLayer.addTo(leaflet)
-                addGeofences(allAlarms.geofences)
+leaflet.eachLayer(function(layer) {
+    // Check if the layer is a polygon
+    // if (layer instanceof L.Polygon && layer !== leafletTitleLayer) {
+    //     // Do nothing or handle polygons differently if needed
+    // } else {
+    //     // Remove the layer if it's not a polygon
+    // }
+    leaflet.removeLayer(layer);
+});
+leafletTitleLayer.addTo(leaflet)
+addGeofences(allAlarms.geofences)
+
+if (allAlarms.hardBraking !== undefined && allAlarms.hardBraking.length != 0) {
+
+    allAlarms.hardBraking.forEach((item) => {
+
+        if (item.latitude !== null && item.longitude !== null) {
+            const marker = L.marker([item.latitude, item.longitude], {
+                icon: redIcon
+            }).addTo(leaflet);
+
+            let operator_name = item?.operator?.name ?? 'No Operator';
+            // You can customize the marker icon and popup content as needed
+            marker.bindPopup(
+                `Operator: ${operator_name}<br>Forklift: ${item.forklift.make} - ${item.forklift.reg_no}<br>Speed: ${(item.speed * 1.85).toFixed(1)} kmh<br>Event Time: ${item.eventtime}`
+            );
+        }
+    });
+
+    leaflet.setView([allAlarms.hardBraking[0].latitude, allAlarms.hardBraking[0].longitude], 17);
+
+} else {
+    toastr.error('{{ __('messages.no_data_found') }}');
+}
+
+setTimeout(() => {
+    leaflet.invalidateSize();
+}, 1500);
+
+}
+
+function accelerationLocations() {
+
+leaflet.eachLayer(function(layer) {
+    // Check if the layer is a polygon
+    if (layer instanceof L.Polygon && layer !== leafletTitleLayer) {
+        // Do nothing or handle polygons differently if needed
+    } else {
+        // Remove the layer if it's not a polygon
+        leaflet.removeLayer(layer);
+    }
+});
+leafletTitleLayer.addTo(leaflet)
+addGeofences(allAlarms.geofences)
+
+if (allAlarms.hardAcceleration !== undefined && allAlarms.hardAcceleration.length != 0) {
+    allAlarms.hardAcceleration.forEach((item) => {
+
+        if (item.latitude !== null && item.longitude !== null) {
+            const marker = L.marker([item.latitude, item.longitude], {
+                icon: redIcon
+            }).addTo(leaflet);
+
+            let operator_name = item?.operator?.name ?? 'No Operator';
+            // You can customize the marker icon and popup content as needed
+            marker.bindPopup(
+                `Operator: ${operator_name}<br>Forklift: ${item.forklift.make} - ${item.forklift.reg_no}<br>Speed: ${(item.speed * 1.85).toFixed(1)} kmh<br>Event Time: ${item.eventtime}`
+            );
+        }
+    });
+
+    leaflet.setView([allAlarms.hardAcceleration[0].latitude, allAlarms.hardAcceleration[0].longitude], 17);
+
+} else {
+    toastr.error('{{ __('messages.no_data_found') }}');
+}
+setTimeout(() => {
+    leaflet.invalidateSize();
+}, 1500);
+
+}
+
+function impactLocations() {
+
+leaflet.eachLayer(function(layer) {
+    if (layer instanceof L.Polygon && layer !== leafletTitleLayer) {} else {
+        leaflet.removeLayer(layer);
+    }
+});
+
+leafletTitleLayer.addTo(leaflet)
+addGeofences(allAlarms.geofences)
+
+if (allAlarms.impacts !== undefined && allAlarms.impacts.length != 0) {
+    allAlarms.impacts.forEach((item) => {
+        if (item.latitude !== null && item.longitude !== null) {
+            const marker = L.marker([item.latitude, item.longitude], {
+                icon: redIcon
+            }).addTo(leaflet);
+
+            let operator_name = item?.operator?.name ?? 'No Operator';
+            marker.bindPopup(
+                `Operator: ${operator_name}<br>Forklift: ${item.forklift.make} - ${item.forklift.reg_no}<br>Speed: ${(item.speed * 1.85).toFixed(1)} kmh<br>Event Time: ${item.eventtime}`
+            );
+        }
+    });
+
+    leaflet.setView([allAlarms.impacts[0].latitude, allAlarms.impacts[0].longitude], 17);
 
 
-                if (allAlarms.hardBraking !== undefined && allAlarms.hardBraking.length != 0) {
+} else {
+    toastr.error('{{ __('messages.no_data_found') }}');
+}
+setTimeout(() => {
+    leaflet.invalidateSize();
+}, 1500);
+}
 
-                    // Iterate through the array and add red markers to the map
-                    allAlarms.hardBreaking.forEach((item) => {
-                        if (item.latitude !== null && item.longitude !== null) {
-                            const marker = L.marker([item.latitude, item.longitude], {
-                                icon: redIcon
-                            }).addTo(leaflet);
 
-                            let operator_name = item.operator !== undefined ? item.operator.name : 'No Operador';
-                            // You can customize the marker icon and popup content as needed
-                            marker.bindPopup(
-                                `Operator: ${operator_name}<br>Forklift: ${item.forklift.make} - ${item.forklift.reg_no}<br>Speed: ${(item.speed * 1.85).toFixed(1)} kmh<br>Event Time: ${item.eventtime}`
-                            );
-                        }
-                    });
+function overspeedLocations() {
 
-                    leaflet.setView([allAlarms.hardBreaking[0].latitude, allAlarms.hardBreaking[0].longitude], 17);
+leaflet.eachLayer(function(layer) {
+    if (layer instanceof L.Polygon && layer !== leafletTitleLayer) {} else {
+        leaflet.removeLayer(layer);
+    }
+});
 
-                } else {
-                    toastr.error('{{ __('messages.no_data_found') }}');
-                }
+leafletTitleLayer.addTo(leaflet)
+addGeofences(allAlarms.geofences)
 
-                setTimeout(() => {
-                    leaflet.invalidateSize();
-                }, 1500);
+if (allAlarms.OverSpeed !== undefined && allAlarms.OverSpeed.length != 0) {
+    allAlarms.OverSpeed.forEach((item) => {
+        if (item.latitude !== null && item.longitude !== null) {
+            const marker = L.marker([item.latitude, item.longitude], {
+                icon: redIcon
+            }).addTo(leaflet);
 
+            let operator_name = item?.operator?.name ?? 'No Operator';
+            marker.bindPopup(
+                `Operator: ${operator_name}<br>Forklift: ${item.forklift.make} - ${item.forklift.reg_no}<br>Speed: ${(item.speed * 1.85).toFixed(1)} kmh<br>Event Time: ${item.eventtime}`
+            );
+        }
+    });
+
+    leaflet.setView([allAlarms.OverSpeed[0].latitude, allAlarms.OverSpeed[0].longitude], 17);
+
+
+} else {
+    toastr.error('{{ __('messages.no_data_found') }}');
+}
+setTimeout(() => {
+    leaflet.invalidateSize();
+}, 1500);
+}
+            function showHeatMap(alarmType) {
+        console.log(allAlarms);
+
+        if (alarmType == 'hardAcceleration' && allAlarms.hardAcceleration !== undefined && allAlarms.hardAcceleration.length !== 0) {
+            const heatmapData = processHeatMapData(allAlarms.hardAcceleration);
+            renderHeatMap(heatmapData);
+            $('#heatMapModal').modal('show');
+
+        } else if (alarmType == 'hardBraking' && allAlarms.hardBraking.length !== undefined && allAlarms.hardBraking.length !== 0) {
+            const heatmapData = processHeatMapData(allAlarms.hardBraking);
+            renderHeatMap(heatmapData);
+            $('#heatMapModal').modal('show');
+        } else if (alarmType == 'impacts' && allAlarms.impacts !== undefined && allAlarms.impacts.length != 0) {
+            const heatmapData = processHeatMapData(allAlarms.impacts);
+            renderHeatMap(heatmapData);
+            $('#heatMapModal').modal('show');
+        } else if (alarmType == 'OverSpeed' && allAlarms.OverSpeed !== undefined && allAlarms.OverSpeed.length != 0) {
+            const heatmapData = processHeatMapData(allAlarms.OverSpeed);
+            renderHeatMap(heatmapData);
+            $('#heatMapModal').modal('show');
+
+        } else {
+            toastr.error('{{ __('messages.no_data_found') }}');
+        }
+    }
+
+    function processHeatMapData(alarmData) {
+        const seriesMap = new Map();
+
+        alarmData.forEach((item) => {
+            const eventDate = new Date(item.eventDetails.eventtime);
+            const dateKey = eventDate.toISOString().split('T')[0]; // Format: YYYY-MM-DD
+            const operatorName = item.operator?.name ?? 'No Operator';
+
+            // Initialize operator entry if not present
+            if (!seriesMap.has(operatorName)) {
+                seriesMap.set(operatorName, {});
             }
 
-            function accelerationLocations() {
-
-                leaflet.eachLayer(function (layer) {
-                    // Check if the layer is a polygon
-                    if (layer instanceof L.Polygon && layer !== leafletTitleLayer) {
-                        // Do nothing or handle polygons differently if needed
-                    } else {
-                        // Remove the layer if it's not a polygon
-                        leaflet.removeLayer(layer);
-                    }
-                });
-                leafletTitleLayer.addTo(leaflet)
-                addGeofences(allAlarms.geofences)
-
-
-                if (allAlarms.hardAcceleration !== undefined && allAlarms.hardAcceleration.length != 0) {
-                    allAlarms.hardAcceleration.forEach((item) => {
-                        if (item.latitude !== null && item.longitude !== null) {
-                            const marker = L.marker([item.latitude, item.longitude], {
-                                icon: redIcon
-                            }).addTo(leaflet);
-
-                            let operator_name = item.operator !== undefined ? item.operator.name : 'No Operador';
-                            // You can customize the marker icon and popup content as needed
-                            marker.bindPopup(
-                                `Operator: ${operator_name}<br>Forklift: ${item.forklift.make} - ${item.forklift.reg_no}<br>Speed: ${(item.speed * 1.85).toFixed(1)} kmh<br>Event Time: ${item.eventtime}`
-                            );
-                        }
-                    });
-
-                    leaflet.setView([allAlarms.hardAcceleration[0].latitude, allAlarms.hardAcceleration[0].longitude], 17);
-
-                } else {
-                    toastr.error('{{ __('messages.no_data_found') }}');
-                }
-                setTimeout(() => {
-                    leaflet.invalidateSize();
-                }, 1500);
-
+            // Initialize date count if not present, then increment count
+            if (!seriesMap.get(operatorName)[dateKey]) {
+                seriesMap.get(operatorName)[dateKey] = 0;
             }
+            seriesMap.get(operatorName)[dateKey] += 1; // Count alarms for the operator on this date
+        });
 
-            function impactLocations() {
+        const categories = Array.from(seriesMap.keys()); // Operators list
+        const series = [];
 
-                leaflet.eachLayer(function (layer) {
-                    if (layer instanceof L.Polygon && layer !== leafletTitleLayer) {
-                    } else {
-                        leaflet.removeLayer(layer);
-                    }
-                });
+        const uniqueDates = new Set();
+        seriesMap.forEach((operatorData) => {
+            Object.keys(operatorData).forEach((date) => uniqueDates.add(date));
+        });
 
-                leafletTitleLayer.addTo(leaflet)
-                addGeofences(allAlarms.geofences)
+        Array.from(uniqueDates).sort().forEach((date) => {
+            const data = categories.map((operator) => {
+                return seriesMap.get(operator)[date] || 0; // Default to 0 if no alarms on this date
+            });
+            series.push({
+                name: date, // Date as the series name
+                data: data // Count of alarms per operator for this date
+            });
+        });
 
-                if (allAlarms.impacts !== undefined && allAlarms.impacts.length != 0) {
-                    allAlarms.impacts.forEach((item) => {
-                        if (item.latitude !== null && item.longitude !== null) {
-                            const marker = L.marker([item.latitude, item.longitude], {
-                                icon: redIcon
-                            }).addTo(leaflet);
+        return {
+            series,
+            categories
+        };
+    }
 
-                            let operator_name = item.operator !== undefined ? item.operator.name : 'No Operador';
-                            marker.bindPopup(
-                                `Operator: ${operator_name}<br>Forklift: ${item.forklift.make} - ${item.forklift.reg_no}<br>Speed: ${(item.speed * 1.85).toFixed(1)} kmh<br>Event Time: ${item.eventtime}`
-                            );
-                        }
-                    });
+    let heatmapChart = null; // Store reference to chart instance
 
-                    leaflet.setView([allAlarms.impacts[0].latitude, allAlarms.impacts[0].longitude], 17);
+    function renderHeatMap(data) {
+        console.log("Rendering heatmap with data:", data);
 
+        // Clear previous chart if it exists
+        if (heatmapChart !== null) {
+            heatmapChart.destroy(); // Destroy the previous instance to avoid duplicates
+        }
 
-                } else {
-                    toastr.error('{{ __('messages.no_data_found') }}');
-                }
-                setTimeout(() => {
-                    leaflet.invalidateSize();
-                }, 1500);
-            }
+        // Clear the container before rendering
+        document.querySelector("#chart_10").innerHTML = "";
 
-            function showHeatMap() {
-                console.log(allAlarms);
-
-                if (allAlarms.hardAcceleration !== undefined && allAlarms.hardAcceleration.length !== 0) {
-                    const heatmapData = processHeatMapData(allAlarms.hardAcceleration);
-                    renderHeatMap(heatmapData);
-                    $('#heatMapModal').modal('show');
-
-                    if (allAlarms.hardBraking.length !== undefined && allAlarms.hardBraking.length !== 0) {
-                        const heatmapData = processHeatMapData(allAlarms.hardBraking.length);
-                        renderHeatMap(heatmapData);
-                        $('#heatMapModal').modal('show');
-                    }
-                    if (allAlarms.impacts !== undefined && allAlarms.impacts.length != 0) {
-                        const heatmapData = processHeatMapData(allAlarms.impacts);
-                        renderHeatMap(heatmapData);
-                        $('#heatMapModal').modal('show');
-                    }
-                    if (allAlarms.OverSpeed !== undefined && allAlarms.OverSpeed.length != 0) {
-                        const heatmapData = processHeatMapData(allAlarms.OverSpeed);
-                        renderHeatMap(heatmapData);
-                        $('#heatMapModal').modal('show');
-                    }
-                } else {
-                    toastr.error('{{ __('messages.no_data_found') }}');
-                }
-            }
-
-            function processHeatMapData(harshAccelerationData) {
-                const seriesMap = new Map();
-
-                harshAccelerationData.forEach((item) => {
-                    const eventDate = new Date(item.eventtime);
-                    const dateKey = eventDate.toISOString().split('T')[0];
-                    const operatorName = item.operator !== undefined ? item.operator.name : 'No Operator';
-                    const speed = (item.speed * 1.85).toFixed(1);
-
-                    if (!seriesMap.has(operatorName)) {
-                        seriesMap.set(operatorName, {});
-                    }
-
-                    seriesMap.get(operatorName)[dateKey] = speed;
-                });
-
-
-                const categories = Array.from(seriesMap.keys());
-                const series = [];
-
-                const uniqueDates = new Set();
-                seriesMap.forEach((operatorData) => {
-                    Object.keys(operatorData).forEach((date) => uniqueDates.add(date));
-                });
-
-                Array.from(uniqueDates).sort().forEach((date) => {
-                    const data = categories.map((operator) => {
-                        return seriesMap.get(operator)[date] || null;
-                    });
-                    series.push({
-                        name: date,
-                        data: data
-                    });
-                });
-
-                return { series, categories };
-            }
-
-            function renderHeatMap(data) {
-                var options = {
-                    series: data.series,
-                    chart: {
-                        height: 350,
-                        type: 'heatmap',
-                    },
-                    plotOptions: {
-                        heatmap: {
-                            shadeIntensity: 0.5,
-                            colorScale: {
-                                ranges: [{
-                                    from: -30,
-                                    to: 5,
-                                    name: 'low',
-                                    color: '#00FF00'
-                                },
-                                {
-                                    from: 6,
-                                    to: 20,
-                                    name: 'medium',
-                                    color: '#0000FF'
-                                },
-                                {
-                                    from: 21,
-                                    to: 45,
-                                    name: 'high',
-                                    color: '#FFFF00'
-                                },
-                                {
-                                    from: 46,
-                                    to: 55,
-                                    name: 'extreme',
-                                    color: '#FF0000'
-                                }]
+        var options = {
+            series: data.series,
+            chart: {
+                height: 350,
+                type: 'heatmap'
+            },
+            plotOptions: {
+                heatmap: {
+                    shadeIntensity: 0.5,
+                    colorScale: {
+                        ranges: [{
+                                from: 0,
+                                to: 5,
+                                name: 'low',
+                                color: '#00FF00'
+                            },
+                            {
+                                from: 6,
+                                to: 20,
+                                name: 'medium',
+                                color: '#0000FF'
+                            },
+                            {
+                                from: 21,
+                                to: 45,
+                                name: 'high',
+                                color: '#FFFF00'
+                            },
+                            {
+                                from: 46,
+                                to: 55,
+                                name: 'extreme',
+                                color: '#FF0000'
                             }
-                        }
-                    },
-                    dataLabels: {
-                        enabled: false
-                    },
-                    xaxis: {
-                        categories: data.categories,
-                        // title: {
-                        //     text: 'Operator'
-                        // }
-                    },
-                    yaxis: {
-                        categories: data.series.map((s) => s.name),
-                        title: {
-                            text: 'Date'
-                        }
+                        ]
                     }
-                };
-
-                var chart = new ApexCharts(document.querySelector("#chart_10"), options);
-                chart.render();
+                }
+            },
+            dataLabels: {
+                enabled: false
+            },
+            xaxis: {
+                categories: data.categories
+            },
+            yaxis: {
+                categories: data.series.map((s) => s.name),
+                title: {
+                    text: 'Date'
+                }
             }
+        };
+
+        // Create new chart instance and store reference
+        heatmapChart = new ApexCharts(document.querySelector("#chart_10"), options);
+        heatmapChart.render();
+    }
         </script>
         @include('admin.includes.footer')

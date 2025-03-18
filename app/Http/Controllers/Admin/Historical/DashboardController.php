@@ -967,7 +967,7 @@ class DashboardController extends Controller
 
         // --- STEP 2: Set Time Range and Fetch Events ---
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
-        $to = $request->to ? Carbon::parse(date('Y-m-d',strtotime($request->to . "+1 day")))->toDateString() : Carbon::now()->toDateString();
+        $to = $request->to ? Carbon::parse(date('Y-m-d', strtotime($request->to . "+1 day")))->toDateString() : Carbon::now()->toDateString();
 
         $from = Carbon::parse($from . ' 04:00:00');
         $to   = Carbon::parse($to . ' 04:00:00');
@@ -1101,7 +1101,7 @@ class DashboardController extends Controller
                     $driverChangedCount = $checklistCount;
                 }
                 $checklistScore = ($checklistCount / $driverChangedCount) * 100;
-                $checklistScore = (($weights['daily_checklist'] ?? 20) /100 ) * $checklistScore;
+                $checklistScore = (($weights['daily_checklist'] ?? 20) / 100) * $checklistScore;
             } else {
                 $checklistScore = 0;
             }
@@ -1140,10 +1140,10 @@ class DashboardController extends Controller
         }
         $warehouses = Warehouse::all();
 
-        $from = date("Y-m-d",strtotime($from));
-        $to = date("Y-m-d",strtotime($to . ' -1 day'));
+        $from = date("Y-m-d", strtotime($from));
+        $to = date("Y-m-d", strtotime($to . ' -1 day'));
 
-        return view('admin.historical.dashboard.scoring.forklift', compact('response', 'warehouses','warehouse_id','from', 'to','parameters'));
+        return view('admin.historical.dashboard.scoring.forklift', compact('response', 'warehouses', 'warehouse_id', 'from', 'to', 'parameters'));
     }
 
     function scoringOperator(Request $request)
@@ -1178,7 +1178,7 @@ class DashboardController extends Controller
         $parameters = array_merge($defaultParameters, $alarmParameters);
         // --- STEP 2: Set Time Range and Fetch Events ---
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
-        $to = $request->to ? Carbon::parse(date('Y-m-d',strtotime($request->to . "+1 day")))->toDateString() : Carbon::now()->toDateString();
+        $to = $request->to ? Carbon::parse(date('Y-m-d', strtotime($request->to . "+1 day")))->toDateString() : Carbon::now()->toDateString();
 
         $from = Carbon::parse($from . ' 04:00:00');
         $to   = Carbon::parse($to . ' 04:00:00');
@@ -1338,7 +1338,7 @@ class DashboardController extends Controller
             $uniqueCount = $uniqueForklifts[$operatorId] ?? 0;
             $insCount = $inspectionCounts[$operatorId] ?? 0;
 
-            if($uniqueCount < $insCount){
+            if ($uniqueCount < $insCount) {
                 $uniqueCount = $insCount;
             }
             $checklistScore = ($uniqueCount > 0) ? ($insCount / $uniqueCount) * 100 : 0;
@@ -1373,10 +1373,10 @@ class DashboardController extends Controller
         $warehouses = Warehouse::all();
 
 
-        $from = date("Y-m-d",strtotime($from));
-        $to = date("Y-m-d",strtotime($to . ' -1 day'));
-        
-        return view('admin.historical.dashboard.scoring.operator', compact('response','warehouses', 'parameters', 'warehouse_id', 'from', 'to'));
+        $from = date("Y-m-d", strtotime($from));
+        $to = date("Y-m-d", strtotime($to . ' -1 day'));
+
+        return view('admin.historical.dashboard.scoring.operator', compact('response', 'warehouses', 'parameters', 'warehouse_id', 'from', 'to'));
         // return view('user.real_time.dashboard.scoring.operator', compact('response', 'warehouses', 'parameters', 'warehouse_id'));
     }
 
@@ -1391,7 +1391,7 @@ class DashboardController extends Controller
 
     function scoringWarehouse(Request $request)
     {
- 
+
         // Fetch forklifts and their respective warehouses
         $companyForklifts = Forklift::all();
         $forklifts = $companyForklifts->pluck('id')->toArray();
@@ -1421,7 +1421,7 @@ class DashboardController extends Controller
 
         // --- STEP 2: Set Time Range and Fetch Events ---
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
-        $to = $request->to ? Carbon::parse(date('Y-m-d',strtotime($request->to . "+1 day")))->toDateString() : Carbon::now()->toDateString();
+        $to = $request->to ? Carbon::parse(date('Y-m-d', strtotime($request->to . "+1 day")))->toDateString() : Carbon::now()->toDateString();
 
         $from = Carbon::parse($from . ' 04:00:00');
         $to   = Carbon::parse($to . ' 04:00:00');
@@ -1538,31 +1538,31 @@ class DashboardController extends Controller
         }
 
         $checklists = ForkliftInspection::selectRaw('forklift_id, COUNT(*) as checklist_count')
-        ->whereBetween('created_at', [$from, $to])
-        ->whereIn('forklift_id', $forklifts)
-        ->groupBy('forklift_id')
-        ->pluck('checklist_count', 'forklift_id');
+            ->whereBetween('created_at', [$from, $to])
+            ->whereIn('forklift_id', $forklifts)
+            ->groupBy('forklift_id')
+            ->pluck('checklist_count', 'forklift_id');
 
 
-    foreach ($forkliftWorkingHours as $forkliftId => $wh) {
-        // Get counts
-        $driverChangedCount = $eventCounts[$forkliftId]['driverChanged'] ?? 0;
-        $checklistCount = $checklists[$forkliftId] ?? 0;
+        foreach ($forkliftWorkingHours as $forkliftId => $wh) {
+            // Get counts
+            $driverChangedCount = $eventCounts[$forkliftId]['driverChanged'] ?? 0;
+            $checklistCount = $checklists[$forkliftId] ?? 0;
 
-        if ($driverChangedCount > 0) {
-            if ($driverChangedCount < $checklistCount) {
-                $driverChangedCount = $checklistCount;
+            if ($driverChangedCount > 0) {
+                if ($driverChangedCount < $checklistCount) {
+                    $driverChangedCount = $checklistCount;
+                }
+                $checklistScore = ($checklistCount / $driverChangedCount) * 100;
+                $checklistScore = (($weights['daily_checklist'] ?? 20) / 100) * $checklistScore;
+            } else {
+                $checklistScore = 0;
             }
-            $checklistScore = ($checklistCount / $driverChangedCount) * 100;
-            $checklistScore = (($weights['daily_checklist'] ?? 20) /100 ) * $checklistScore;
-        } else {
-            $checklistScore = 0;
-        }
 
-        // Store checklist score
-        $finalScores[$forkliftId]['details']['daily_checklist'] = $checklistScore;
-        $finalScores[$forkliftId]['final'] += $checklistScore;
-    }
+            // Store checklist score
+            $finalScores[$forkliftId]['details']['daily_checklist'] = $checklistScore;
+            $finalScores[$forkliftId]['final'] += $checklistScore;
+        }
 
 
         $warehouse_id = 0;
@@ -1584,7 +1584,7 @@ class DashboardController extends Controller
         foreach ($forkliftScores as $forklift) {
             $forklift->score_details = $finalScores[$forklift->id] ?? null;
         }
- 
+
         $warehouseQuery = Warehouse::whereIn('id', $sortedIds)
             ->orderByRaw("FIELD(id, " . implode(',', $sortedIds) . ")");
 
@@ -1598,10 +1598,10 @@ class DashboardController extends Controller
         }
 
 
-        $from = date("Y-m-d",strtotime($from));
-        $to = date("Y-m-d",strtotime($to . ' -1 day'));
+        $from = date("Y-m-d", strtotime($from));
+        $to = date("Y-m-d", strtotime($to . ' -1 day'));
 
-        return view('admin.historical.dashboard.scoring.warehouse', compact('response','parameters', 'from', 'to'));
+        return view('admin.historical.dashboard.scoring.warehouse', compact('response', 'parameters', 'from', 'to'));
 
         // dd($response[0]);
     }

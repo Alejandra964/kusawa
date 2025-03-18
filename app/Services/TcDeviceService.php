@@ -174,8 +174,7 @@ class TcDeviceService
         $events = json_decode($events->response);
         $latlongs = [];
         if (count($events) == 0) {
-            return date('Y-m-d H:i:s', strtotime('now'));
-            ;
+            return date('Y-m-d H:i:s', strtotime('now'));;
         }
         $from_date = date('Y-m-d H:i:s', strtotime($events[count($events) - 1]->eventTime));
         return $from_date;
@@ -455,6 +454,16 @@ class TcDeviceService
         // dd($data);
         return $data;
     }
+
+    public function allGeofences()
+    {
+        $sessionId = session('cookie');
+        $geofences = static::curl('/api/geofences?', 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
+        $geofences = json_decode($geofences->response);
+        $geofences = $this->geofences($geofences);
+        return $geofences;
+    }
+
     public function alarms($device_ids, $from, $to)
     {
 
