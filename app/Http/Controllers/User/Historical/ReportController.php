@@ -17,11 +17,19 @@ use App\Models\Weight;
 use Auth;
 use Carbon\Carbon;
 use DateTime;
+use App\Services\TcDeviceService;
 use DB;
 use Illuminate\Http\Request;
 
 class ReportController extends Controller
 {
+
+    protected $TcDeviceService;
+    public function __construct(TcDeviceService $TcDeviceService)
+    {
+        $this->TcDeviceService = $TcDeviceService;
+        
+    }
 
     private function calculateScore($metric, $events, $limit, $weight, $total)
     {
@@ -258,7 +266,7 @@ class ReportController extends Controller
 
         // Initialize the data structure
         $eventsData = [
-            'geofences' => [],
+            'geofences' =>  $this->TcDeviceService->allGeofences(),
             'idle' => [],
             'idle_operators' => 0,
             'hardBreaking' => [],
@@ -289,10 +297,8 @@ class ReportController extends Controller
 
             $eventType = $event->event_type;
 
-            // Add event details to the corresponding event type
             $eventsData[$eventType][] = $eventDetails;
 
-            // Check if the operator is unique for the event type
             if (isset($positionAttributes->driverUniqueId)) {
                 $driverUniqueId = $positionAttributes->driverUniqueId;
 
@@ -322,7 +328,7 @@ class ReportController extends Controller
                         }
                         break;
                     case 'crash detection':
-                        if (!in_array($driverUniqueId, $impacts_operators)) {
+                        if (!in_array($driverUniqueId, $impacts_operators)) { 
                             $eventsData['impacts_operators']++;
                             array_push($impacts_operators, $driverUniqueId);
                         }

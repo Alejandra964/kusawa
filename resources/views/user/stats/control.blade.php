@@ -1252,6 +1252,8 @@
 
     function accelerationLocations() {
 
+        console.log(allAlarms);
+        
         leaflet.eachLayer(function(layer) {
             // Check if the layer is a polygon
             if (layer instanceof L.Polygon && layer !== leafletTitleLayer) {
