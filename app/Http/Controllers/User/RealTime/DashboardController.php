@@ -426,6 +426,15 @@ class DashboardController extends Controller
         $device_array = [];
         $found_position = 0;
 
+
+        $closestPositions = DB::connection('server_db')->table('tc_positions')
+            ->select('id', 'deviceid', 'attributes', 'serverTime')
+            ->whereRaw("(ABS(TIMESTAMPDIFF(SECOND, serverTime, ?)))", [$from])
+            ->orderByRaw("ABS(TIMESTAMPDIFF(SECOND, serverTime, ?))", [$from])
+            ->groupBy('deviceid')
+            ->get();
+
+        // dd($closestPositions);
         foreach ($forklift as $key => $value) {
             if ($value->device != null) {
                 foreach ($data as $val) {
@@ -453,7 +462,13 @@ class DashboardController extends Controller
 
                         $object->forklift->shift = $shift_hours;
 
-                        $start_position = $this->TcDeviceService->getPositionAtTime($val->deviceId, $from);
+                        // $start_position = $this->TcDeviceService->getPositionAtTime($val->deviceId, $from);
+                        foreach ($closestPositions as $key => $cp) {
+                            if($val->deviceId== $cp->deviceid){
+                                $start_position = $cp;
+                                break;
+                            }
+                        }
                         $attributes = json_decode($start_position->attributes);
                         if (isset($val->attributes->io449) && isset($attributes->io449)) {
                             $object->movement_hours = ($val->attributes->io449 - $attributes->io449) / 3600;
