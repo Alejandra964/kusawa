@@ -236,7 +236,7 @@
                                                         fill="white" />
                                                 </svg>
 
-                                                <span>{{ __('messages.id_button') }}</span>
+                                                <span style="color:white">{{ __('messages.id_button') }}</span>
                                             </div>
                                         </th>
                                         <th class="th-lg" scope="col">
@@ -420,147 +420,147 @@
                                 </thead>
                                 <tbody class="text-left">
                                     @foreach ($operator as $value)
-                                                                        <tr class="operators" data="{{ json_encode($value) }}" style="cursor:pointer">
-                                                                            <td>{{ $value->name }}</td>
-                                                                            <td>{{ $value->operator_id }}</td>
-                                                                            <td>{{ $value->ibutton_key }}</td>
-                                                                            <td>
-                                                                                @if ($value->id_card != null)
-                                                                                    {!! __('messages.id') !!} <br>
-                                                                                @else
-                                                                                    -
-                                                                                @endif
-                                                                                @if ($value->license_image != null)
-                                                                                    {!! __('messages.driving_license') !!} <br>
-                                                                                @else
-                                                                                    -
-                                                                                @endif
-                                                                                @if ($value->training_image != null)
-                                                                                    {!! __('messages.forklift_training') !!} <br>
-                                                                                @else
-                                                                                    -
-                                                                                @endif
-                                                                            </td>
-                                                                            <td>
-                                                                                {{ $value->warehouse != null ? $value->warehouse->name : '-' }}
-                                                                            </td>
-                                                                            <td>
-                                                                                @if ($value->id_expiry == null || $value->id_card == null)
-                                                                                    {{ '-' }} <br>
-                                                                                @elseif ($value->id_expiry < date('Y-m-d', strtotime('now')))
-                                                                                    <span style='color:#d70504'>
-                                                                                        {{ __('messages.expired') }}<span><br>
-                                                                                @elseif(date('Y-m-d', strtotime('now')) > date('Y-m-d', strtotime($value->id_expiry . '-40 days')))
-                                                                                    <span style='color:#f9c95b'>
-                                                                                        {{ __('messages.alert') }}<span><br>
-                                                                                @else
-                                                                                    <span style='color:#6f8e84'>
-                                                                                        {{ __('messages.valid') }}<span><br>
-                                                                                @endif
+                                        <tr class="operators" data="{{ json_encode($value) }}" style="cursor:pointer">
+                                            <td>{{ $value->name }}</td>
+                                            <td>{{ $value->operator_id }}</td>
+                                            <td>{{ $value->ibutton_key }}</td>
+                                            <td>
+                                                @if ($value->id_card != null)
+                                                    {!! __('messages.id') !!} <br>
+                                                @else
+                                                    -  <br>
+                                                @endif
+                                                @if ($value->license_image != null)
+                                                    {!! __('messages.driving_license') !!} <br>
+                                                @else
+                                                    -  <br>
+                                                @endif
+                                                @if ($value->training_image != null)
+                                                    {!! __('messages.forklift_training') !!} <br>
+                                                @else
+                                                    -  <br>
+                                                @endif
+                                            </td>
+                                            <td>
+                                                {{ $value->warehouse != null ? $value->warehouse->name : '-' }}
+                                            </td>
+                                            <td>
+                                                @if ($value->id_expiry == null || $value->id_card == null)
+                                                    {{ '-' }} <br>
+                                                @elseif ($value->id_expiry < date('Y-m-d', strtotime('now')))
+                                                    <span style='color:#d70504'>
+                                                        {{ __('messages.expired') }}<span><br>
+                                                @elseif(date('Y-m-d', strtotime('now')) > date('Y-m-d', strtotime($value->id_expiry . '-40 days')))
+                                                    <span style='color:#f9c95b'>
+                                                        {{ __('messages.alert') }}<span><br>
+                                                @else
+                                                    <span style='color:#6f8e84'>
+                                                        {{ __('messages.valid') }}<span><br>
+                                                @endif
 
-                                                                                                        @if ($value->license_expiry == null || $value->license_image == null)
-                                                                                                            {{ '-' }} <br>
-                                                                                                        @elseif ($value->license_expiry < date('Y-m-d', strtotime('now')))
-                                                                                                            <span style='color:#d70504'>
-                                                                                                                {{ __('messages.expired') }}<span><br>
-                                                                                                        @elseif(date('Y-m-d', strtotime('now')) > date('Y-m-d', strtotime($value->license_expiry . '-40 days')))
-                                                                                                            <span style='color:#f9c95b'>
-                                                                                                                {{ __('messages.alert') }}<span><br>
-                                                                                                        @else
-                                                                                                            <span style='color:#6f8e84'>
-                                                                                                                {{ __('messages.valid') }}<span><br>
-                                                                                                        @endif
+                                                                        @if ($value->license_expiry == null || $value->license_image == null)
+                                                                            {{ '-' }} <br>
+                                                                        @elseif ($value->license_expiry < date('Y-m-d', strtotime('now')))
+                                                                            <span style='color:#d70504'>
+                                                                                {{ __('messages.expired') }}<span><br>
+                                                                        @elseif(date('Y-m-d', strtotime('now')) > date('Y-m-d', strtotime($value->license_expiry . '-40 days')))
+                                                                            <span style='color:#f9c95b'>
+                                                                                {{ __('messages.alert') }}<span><br>
+                                                                        @else
+                                                                            <span style='color:#6f8e84'>
+                                                                                {{ __('messages.valid') }}<span><br>
+                                                                        @endif
 
-                                                                                                                                @if ($value->training_expiry == null || $value->training_image == null)
-                                                                                                                                    {{ '-' }} <br>
-                                                                                                                                @elseif ($value->training_expiry < date('Y-m-d', strtotime('now')))
-                                                                                                                                    <span style='color:#d70504'>
-                                                                                                                                        {{ __('messages.expired') }}<span><br>
-                                                                                                                                @elseif(date('Y-m-d', strtotime('now')) > date('Y-m-d', strtotime($value->training_expiry . '-40 days')))
-                                                                                                                                    <span
-                                                                                                                                        style='color:#f9c95b'>
-                                                                                                                                        {{ __('messages.alert') }}<span><br>
-                                                                                                                                @else
-                                                                                                                                    <span
-                                                                                                                                        style='color:#6f8e84'>
-                                                                                                                                        {{ __('messages.valid') }}<span><br>
-                                                                                                                                @endif
+                                                                                                @if ($value->training_expiry == null || $value->training_image == null)
+                                                                                                    {{ '-' }} <br>
+                                                                                                @elseif ($value->training_expiry < date('Y-m-d', strtotime('now')))
+                                                                                                    <span style='color:#d70504'>
+                                                                                                        {{ __('messages.expired') }}<span><br>
+                                                                                                @elseif(date('Y-m-d', strtotime('now')) > date('Y-m-d', strtotime($value->training_expiry . '-40 days')))
+                                                                                                    <span
+                                                                                                        style='color:#f9c95b'>
+                                                                                                        {{ __('messages.alert') }}<span><br>
+                                                                                                @else
+                                                                                                    <span
+                                                                                                        style='color:#6f8e84'>
+                                                                                                        {{ __('messages.valid') }}<span><br>
+                                                                                                @endif
 
-                                                                            </td>
-                                                                            <td>
-                                                                                @php
-                                                                                    $months1 = 0;
-                                                                                    $months2 = 0;
-                                                                                    $months3 = 0;
-                                                                                    if (
-                                                                                        $value->id_expiry != null &&
-                                                                                        $value->id_expiry > date('Y-m-d', strtotime('now'))
-                                                                                    ) {
-                                                                                        $html = strtotime($value->id_expiry) - strtotime('now');
-                                                                                        $html = ceil($html / (30 * 24 * 60 * 60));
-                                                                                        if ($months1 == 0 || $months1 > $html) {
-                                                                                            $months1 = $html;
-                                                                                        }
-                                                                                    }
-                                                                                    if (
-                                                                                        $value->license_expiry != null &&
-                                                                                        $value->license_expiry > date('Y-m-d', strtotime('now'))
-                                                                                    ) {
-                                                                                        $html = strtotime($value->license_expiry) - strtotime('now');
-                                                                                        $html = ceil($html / (30 * 24 * 60 * 60));
-                                                                                        if ($months2 == 0 || $months2 > $html) {
-                                                                                            $months2 = $html;
-                                                                                        }
-                                                                                    }
-                                                                                    if (
-                                                                                        $value->training_expiry != null &&
-                                                                                        $value->training_expiry > date('Y-m-d', strtotime('now'))
-                                                                                    ) {
-                                                                                        $html = strtotime($value->training_expiry) - strtotime('now');
-                                                                                        $html = ceil($html / (30 * 24 * 60 * 60));
-                                                                                        if ($months3 == 0 || $months3 > $html) {
-                                                                                            $months3 = $html;
-                                                                                        }
-                                                                                    }
-                                                                                    echo $months1 . '<br>' . $months2 . '<br>' . $months3 . '<br>';
+                                            </td>
+                                            <td>
+                                                @php
+                                                    $months1 = 0;
+                                                    $months2 = 0;
+                                                    $months3 = 0;
+                                                    if (
+                                                        $value->id_expiry != null &&
+                                                        $value->id_expiry > date('Y-m-d', strtotime('now'))
+                                                    ) {
+                                                        $html = strtotime($value->id_expiry) - strtotime('now');
+                                                        $html = ceil($html / (30 * 24 * 60 * 60));
+                                                        if ($months1 == 0 || $months1 > $html) {
+                                                            $months1 = $html;
+                                                        }
+                                                    }
+                                                    if (
+                                                        $value->license_expiry != null &&
+                                                        $value->license_expiry > date('Y-m-d', strtotime('now'))
+                                                    ) {
+                                                        $html = strtotime($value->license_expiry) - strtotime('now');
+                                                        $html = ceil($html / (30 * 24 * 60 * 60));
+                                                        if ($months2 == 0 || $months2 > $html) {
+                                                            $months2 = $html;
+                                                        }
+                                                    }
+                                                    if (
+                                                        $value->training_expiry != null &&
+                                                        $value->training_expiry > date('Y-m-d', strtotime('now'))
+                                                    ) {
+                                                        $html = strtotime($value->training_expiry) - strtotime('now');
+                                                        $html = ceil($html / (30 * 24 * 60 * 60));
+                                                        if ($months3 == 0 || $months3 > $html) {
+                                                            $months3 = $html;
+                                                        }
+                                                    }
+                                                    echo $months1 . '<br>' . $months2 . '<br>' . $months3 . '<br>';
 
-                                                                                @endphp
-                                                                            </td>
-                                                                            <td>
-                                                                                @php
-                                                                                    if ($value->id_renew != null && $value->id_card != null) {
-                                                                                        echo date('d-M-Y', strtotime($value->id_renew)) . '<br>';
-                                                                                    } else {
-                                                                                        echo '-';
-                                                                                    }
-                                                                                    if (
-                                                                                        $value->license_renew != null &&
-                                                                                        $value->license_image != null
-                                                                                    ) {
-                                                                                        echo date('d-M-Y', strtotime($value->license_renew)) . '<br>';
-                                                                                    } else {
-                                                                                        echo '-';
-                                                                                    }
-                                                                                    if (
-                                                                                        $value->training_renew != null &&
-                                                                                        $value->training_image != null
-                                                                                    ) {
-                                                                                        echo date('d-M-Y', strtotime($value->training_renew)) . '<br>';
-                                                                                    } else {
-                                                                                        echo '-';
-                                                                                    }
-                                                                                @endphp
-                                                                            </td>
-                                                                            <td>
-                                                                                {{ $value->id_expiry != null && $value->id_card != null ? date('d-M-Y', strtotime($value->id_expiry)) : '-' }}
-                                                                                <br>
-                                                                                {{ ($value->license_expiry != null && $value->license_image) != null ? date('d-M-Y', strtotime($value->license_expiry)) : '-' }}
-                                                                                <br>
-                                                                                {{ ($value->training_expiry != null && $value->training_image) != null ? date('d-M-Y', strtotime($value->training_expiry)) : '-' }}
-                                                                                <br>
-                                                                            </td>
+                                                @endphp
+                                            </td>
+                                            <td>
+                                                @php
+                                                    $id_renew = '-';
+                                                    $license_renew = '-';
+                                                    $training_renew = '-';
+                                                    if ($value->id_renew != null && $value->id_card != null) {
+                                                        $id_renew = date('d-M-Y', strtotime($value->id_renew)) . '<br>';
+                                                    } 
+                                                    if (
+                                                        $value->license_renew != null &&
+                                                        $value->license_image != null
+                                                    ) {
+                                                        $license_renew = date('d-M-Y', strtotime($value->license_renew)) . '<br>';
+                                                    } 
+                                                    if (
+                                                        $value->training_renew != null &&
+                                                        $value->training_image != null
+                                                    ) {
+                                                        $training_renew = date('d-M-Y', strtotime($value->training_renew)) . '<br>';
+                                                    } 
 
-                                                                        </tr>
+                                                    echo $id_renew . "<br>" .$license_renew . "<br>" . $training_renew;
+
+                                                @endphp
+                                            </td>
+                                            <td>
+                                                {{ $value->id_expiry != null && $value->id_card != null ? date('d-M-Y', strtotime($value->id_expiry)) : '-' }}
+                                                <br>
+                                                {{ ($value->license_expiry != null && $value->license_image) != null ? date('d-M-Y', strtotime($value->license_expiry)) : '-' }}
+                                                <br>
+                                                {{ ($value->training_expiry != null && $value->training_image) != null ? date('d-M-Y', strtotime($value->training_expiry)) : '-' }}
+                                                <br>
+                                            </td>
+
+                                        </tr>
                                     @endforeach
                                 </tbody>
                             </table>
@@ -609,11 +609,24 @@
                 extend: 'print',
                 text: '{{ __('messages.print_pdf') }}',
                 title: $('h3').text(),
-            }, {
-                extend: 'excel',
-                text: '{{ __('messages.Excel') }}',
-                title: $('h3').text(),
-            },
+            },{
+            extend: 'excelHtml5',
+            text: '{{ __('messages.Excel') }}',
+            title: $('h3').text(),
+            customizeData: function (data) {
+                // Iterate over each row to clean data
+                data.body.forEach(function (row, rowIndex) {
+                    row.forEach(function (cell, cellIndex) {
+                        // Replace newlines, tabs, multiple spaces, and <br> with comma
+                        data.body[rowIndex][cellIndex] = cell
+                            .replace(/\n/g, ", ") // Replace newlines with comma
+                            .replace(/\t/g, " ")  // Remove tabs
+                            .replace(/<br\s*\/?>/g, ", ") // Replace <br> with comma
+                            .replace(/\s{2,}/g, " "); // Remove extra spaces
+                    });
+                });
+            }
+        },
             {
                 extend: 'copy',
                 text: '{{ __('messages.Copy') }}',

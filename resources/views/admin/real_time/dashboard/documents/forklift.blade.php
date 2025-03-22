@@ -881,7 +881,7 @@
         $("#fork_id").html(data.forklift.reg_no)
         $("#fork_brand").html(data.forklift.make)
         $("#fork_model").html(data.forklift.model)
-        $("#fork_status").html(data.forklift.rented == 0 ? "{{ __('messages.owned') }}" :
+        $("#fork_status").html(data.forklift.rented == 1 ? "{{ __('messages.owned') }}" :
             "{{ __('messages.rented') }}")
 
         const now = new Date();
@@ -928,6 +928,8 @@
             $("#fork_state").html("{{ __('messages.status_maintenance') }}")
         } else if (data.forklift.status == "Transit") {
             $("#fork_state").html("{{ __('messages.in_transit') }}")
+        } else if (data.forklift.status == "Available") {
+            $("#fork_state").html("{{ __('messages.available') }}")
         } else if (data.position == null) {
             $("#fork_state").html("{{ __('messages.no_data') }}")
         } else if (data.position.status == "in_active" || data.position.status == "stopped") {

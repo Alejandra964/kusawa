@@ -709,7 +709,7 @@
                 orientation: 'landscape',
                 pageSize: 'LEGAL',
                 exportOptions: {
-                    columns: ':visible:not(:nth-child(2))'
+                    // columns: ':visible:not(:nth-child(2))'
                 },
 
             }, {
@@ -717,14 +717,14 @@
                 text: '{{ __('messages.print_pdf') }}',
                 title: $('h3').text(),
                 exportOptions: {
-                    columns: ':visible:not(:nth-child(2))',
+                    // columns: ':visible:not(:nth-child(2))',
                 },
             }, {
                 extend: 'excel',
                 text: '{{ __('messages.Excel') }}',
                 title: $('h3').text(),
                 exportOptions: {
-                    columns: ':visible:not(:nth-child(2))'
+                    // columns: ':visible:not(:nth-child(2))'
                 }
             },
             {
@@ -732,7 +732,7 @@
                 text: '{{ __('messages.Copy') }}',
                 title: $('h3').text(),
                 exportOptions: {
-                    columns: ':visible:not(:nth-child(2))'
+                    // columns: ':visible:not(:nth-child(2))'
                 }
             }
 

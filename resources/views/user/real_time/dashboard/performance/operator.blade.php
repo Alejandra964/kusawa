@@ -52,90 +52,7 @@
     <!--begin::Content container-->
     <div id="kt_app_content_container" class="app-container  mx-5">
         <div class="row" id="table-responsive">
-            <div class="col-lg-4 mb-5">
-                <div class="card">
-                    <div class="card-header pb-0">
-                        <h4 class="card-title"> {{ __('messages.operator_name') }}: <span id="operator_name"> SURMER
-                                -30147
-                            </span></h4>
-                    </div>
-                    <div class="card-body p-0">
-                        <div id="kt_card_widget_13_chart"
-                            class="row d-flex justify-content-center align-items-center min-h-auto p-6 mb-3" style="">
-                            <div class="col-md-9 p-0">
-                                <span><b>{!! __('messages.id') !!}: </b> <span id="operator_id">Toyota</span>
-                                </span><br>
-                                <span><b>{{ __('messages.cell_phone') }}: </b> <span id="operator_phone">452-92</span>
-                                </span><br>
-                                <span><b>{{ __('messages.address') }}: </b> <span id="operator_address"></span>
-                                </span><br>
-                                <span><b>{{ __('messages.key_id_button') }}: </b> <span id="operator_key"></span>
-                                </span><br>
-                            </div>
-                            <div class="col-md-3 p-0 d-flex ">
-                                <img src="{{ asset('assets/media/svg/avatars/operator_svg.svg') }}" height="80"
-                                    id="operator_image" style="border-radius: 50%;" width="70" alt="Your SVG Image">
-                            </div>
-                        </div>
-                        <div id="kt_card_widget_13_chart" class="row p-6 mb-3">
-                            <div class="col-lg-5 three-tabs spanflx p-0 ">
-                                <h4 class="fw-600">{{ __('messages.number_of_faults') }}</h4>
-                                <span class="text-muted">
-                                    <span id="operator_score">0</span>
-                                </span>
-                                <h4 class="fw-600">{{ __('messages.scoring') }}</h4>
-                                {{-- <span class="text-muted">
-                                    <span id="score">
-                                        <div style="border-radius:50%;width:20px;  height:20px; background: #6f8e84">
-                                        </div>
-                                    </span>
-                                </span> --}}
-                            </div>
-                            <div class="col-lg-7 three-tabs spanflx p-0 ">
-                                {{-- <table style="font-size: 13px;font-weight: bold;height: 115px;">
-                                    <tbody>
-                                        <tr>
-                                            <td class="text-center">{{ __('messages.optimum') }}</td>
-                                            <td class="text-center">
-                                                <div
-                                                    style="border-radius:50%;width:20px;  height:20px; background: #6f8e84">
-                                                </div>
-                                            </td>
-                                            <td class="text-center">&nbsp;0&nbsp;{{ __('messages.or') }} 1&nbsp;{{
-                                                __('messages.observations') }}
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="text-center">{{ __('messages.half') }}</td>
-                                            <td class="text-center">
-                                                <div
-                                                    style="border-radius:50%;width:20px;  height:20px; background: #f9c95b">
-                                                </div>
-                                            </td>
-                                            <td class="text-center">&nbsp;2 - 5
-                                                {{ __('messages.observations') }}</td>
-                                        </tr>
-                                        <tr>
-                                            <td class="text-center">{{ __('messages.deficient') }}</td>
-                                            <td class="text-center">
-                                                <div
-                                                    style="border-radius:50%;width:20px;  height:20px; background: #d70504">
-                                                </div>
-                                            </td>
-                                            <td class="text-center">&nbsp; > 5 &nbsp;{{ __('messages.observations') }}
-                                            </td>
-                                        </tr>
-
-                                    </tbody>
-                                </table> --}}
-                            </div>
-
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-8 mb-5">
+            <div class="col-lg-12 mb-5">
                 <div class="card">
                     {{-- <div class="card-header">
                         <h4 class="card-title">Always responsive</h4>
@@ -144,7 +61,7 @@
                         <!-- table responsive -->
                         <div class="table-responsive scroll-inner p-5">
                             <div class="row">
-                                <div class="nav col-md-9 align-items-center">
+                                <div class="nav col-md-6 align-items-center">
                                     <div class="pagination-links text-center">
                                         <span>
                                             {{ __('messages.showing_entries', ['from' => $operator->firstItem(), 'to' => $operator->lastItem(), 'total' => $operator->total()]) }}
@@ -174,6 +91,7 @@
                                                     <span class="page-link" aria-hidden="true">&lsaquo;</span>
                                                 </li>
                                             @else
+                                                
                                                 <li class="page-item">
                                                     <a class="page-link"
                                                         href="{{ $operator->previousPageUrl() . "&warehouse_id=$warehouse_id&perPage=" . request()->input('perPage') }}"
@@ -211,6 +129,10 @@
                                             {{ __('messages.page_no', ['current' => $operator->currentPage(), 'total' => $operator->lastPage()]) }}
                                         </span>
                                     </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <a href="{{url('/performance/warehouse')}}" class="btn text-light"
+                                        style="background-color:#6B869B; border-radius: 20px;">{{__('messages.by_warehouse')}}</a>
                                 </div>
                                 <div class="col-md-3">
                                     <a href="{{url('/historical/performance/operator')}}" class="btn text-light"
@@ -871,7 +793,7 @@
                 orientation: 'landscape',
                 pageSize: 'LEGAL',
                 exportOptions: {
-                    columns: ':visible:not(:nth-child(2))'
+                    // columns: ':visible:not(:nth-child(2))'
                 },
 
             }, {
@@ -879,14 +801,14 @@
                 text: '{{ __('messages.print_pdf') }}',
                 title: $('h3').text(),
                 exportOptions: {
-                    columns: ':visible:not(:nth-child(2))',
+                    // columns: ':visible:not(:nth-child(2))',
                 },
             }, {
                 extend: 'excel',
                 text: '{{ __('messages.Excel') }}',
                 title: $('h3').text(),
                 exportOptions: {
-                    columns: ':visible:not(:nth-child(2))'
+                    // columns: ':visible:not(:nth-child(2))'
                 }
             },
             {
@@ -894,7 +816,7 @@
                 text: '{{ __('messages.Copy') }}',
                 title: $('h3').text(),
                 exportOptions: {
-                    columns: ':visible:not(:nth-child(2))'
+                    // columns: ':visible:not(:nth-child(2))'
                 }
             }
 
@@ -915,42 +837,42 @@
     });
 
 
-    $(".operators").on('click', function () {
-        $(".operators").css("background-color", "");
-        $(this).css("background-color", "#cfe4fd");
-        var data = JSON.parse($(this).attr('data'));
-        var score = $(this).attr('score');
-        // if (score < 2) {
-        //     $("#score").html(
-        //         '<div style="border-radius:50%;width:20px;  height:20px; background: #6f8e84"></div>"')
-        // } else if (score < 6) {
-        //     $("#score").html(
-        //         '<div style="border-radius:50%;width:20px;  height:20px; background: #f9c95b"></div>"')
-        // } else {
-        //     $("#score").html(
-        //         '<div style="border-radius:50%;width:20px;  height:20px; background: #d70504"></div>"')
-        // }
-        $("#operator_name").html(data.name)
-        $("#operator_phone").html(data.phone)
-        $("#operator_address").html(data.address)
-        $("#operator_id").html(data.operator_id)
-        $("#operator_key").html(data.ibutton_key)
-        $("#operator_company_join").html(data.date_of_joining)
-        $("#operator_score").html(score)
+    // $(".operators").on('click', function () {
+    //     $(".operators").css("background-color", "");
+    //     $(this).css("background-color", "#cfe4fd");
+    //     var data = JSON.parse($(this).attr('data'));
+    //     var score = $(this).attr('score');
+    //     // if (score < 2) {
+    //     //     $("#score").html(
+    //     //         '<div style="border-radius:50%;width:20px;  height:20px; background: #6f8e84"></div>"')
+    //     // } else if (score < 6) {
+    //     //     $("#score").html(
+    //     //         '<div style="border-radius:50%;width:20px;  height:20px; background: #f9c95b"></div>"')
+    //     // } else {
+    //     //     $("#score").html(
+    //     //         '<div style="border-radius:50%;width:20px;  height:20px; background: #d70504"></div>"')
+    //     // }
+    //     $("#operator_name").html(data.name)
+    //     $("#operator_phone").html(data.phone)
+    //     $("#operator_address").html(data.address)
+    //     $("#operator_id").html(data.operator_id)
+    //     $("#operator_key").html(data.ibutton_key)
+    //     $("#operator_company_join").html(data.date_of_joining)
+    //     $("#operator_score").html(score)
 
-        if (data.company != null) {
-            $("#operator_company").html(data.company.name)
-        } else {
-            $("#operator_company").html("-")
-        }
-        if (data.image != null) {
-            let url = "{{ asset('assets/media/user-profile-images') }}" + "/" + data.image
-            let html =
-                $("#operator_image").attr('src', url)
-        } else {
-            let url = "{{ asset('assets/media/svg/avatars/operator_svg.svg') }}"
-            $("#operator_image").attr('src', url)
-        }
-    });
+    //     if (data.company != null) {
+    //         $("#operator_company").html(data.company.name)
+    //     } else {
+    //         $("#operator_company").html("-")
+    //     }
+    //     if (data.image != null) {
+    //         let url = "{{ asset('assets/media/user-profile-images') }}" + "/" + data.image
+    //         let html =
+    //             $("#operator_image").attr('src', url)
+    //     } else {
+    //         let url = "{{ asset('assets/media/svg/avatars/operator_svg.svg') }}"
+    //         $("#operator_image").attr('src', url)
+    //     }
+    // });
 </script>
 @include('user.include.footer')

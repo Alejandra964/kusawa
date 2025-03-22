@@ -412,7 +412,7 @@
                                                                     <a href="{{ url('performance/warehouse') }}"
                                                                         class="menu-link">
                                                                         <span
-                                                                            class="menu-text">&nbsp;{{__('messages.warehouse')}}</span>
+                                                                            class="menu-text">&nbsp;{!! __('messages.warehouse') !!}</span>
                                                                     </a>
                                                                 </li>
                                                             </ul>
