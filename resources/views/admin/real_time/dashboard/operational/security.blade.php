@@ -774,7 +774,7 @@
                                                                             </td>
                                                                             <td>
                                                                                 @if ($value->position != null)
-                                                                                    {{ date('d-m-Y H:i:s', strtotime($value->position->serverTime)) }}
+                                                                                    {{ date('d-m-Y H:i:s', strtotime($value->position->serverTimeLocal)) }}
                                                                                 @else
                                                                                     -
                                                                                 @endif
@@ -1097,7 +1097,7 @@
         let contact = "Off"
         let motion = "Machine Stopped"
         if (data.position != null) {
-            let serverTime = new Date(data.position.serverTime);
+            let serverTime = new Date(data.position.serverTimeLocal);
             last_time =
                 `${serverTime.getDate()}-${serverTime.getMonth() + 1}-${serverTime.getFullYear()} ${serverTime.getHours()}:${serverTime.getMinutes()}:${serverTime.getSeconds()}`;
             braking = typeof data.braking !== 'undefined' ? data.braking : 0;

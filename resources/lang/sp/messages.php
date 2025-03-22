@@ -567,7 +567,7 @@ return [
     "geofences" => "Geocercas",
     "driverChanged" => "Cambio de Conductor",
 
-    "date_range_report_export" => "Por favor ingrese el rango (A.G., 31-12-2020 15:00 al 31-12-2020 18:00) Presione Cancelar si desea el informe completo",
+    "date_range_report_export" => "Por favor ingrese el rango (A.G., 03/20/2025 11:00 al 03/20/2025 21:00 ) Presione Cancelar si desea el informe completo",
 
     "edit_details" => "Editar",
     "asign_shift" => "Asignar turno",

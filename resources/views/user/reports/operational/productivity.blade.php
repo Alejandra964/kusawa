@@ -1124,7 +1124,7 @@
                 });
 
                 if (data.position != null) {
-                    let serverTime = new Date(data.position.serverTime);
+                    let serverTime = new Date(data.position.serverTimeLocal);
                     last_time =
                         `${serverTime.getDate()}-${serverTime.getMonth()+1}-${serverTime.getFullYear()} ${serverTime.getHours()}:${serverTime.getMinutes()}:${serverTime.getSeconds()}`;
                     braking = typeof data.braking !== 'undefined' ? data.braking : 0;
@@ -1223,7 +1223,7 @@
         // });
 
         if (data.position != null) {
-            let serverTime = new Date(data.position.serverTime);
+            let serverTime = new Date(data.position.serverTimeLocal);
             last_time =
                 `${serverTime.getDate()}-${serverTime.getMonth()+1}-${serverTime.getFullYear()} ${serverTime.getHours()}:${serverTime.getMinutes()}:${serverTime.getSeconds()}`;
             braking = typeof data.braking !== 'undefined' ? data.braking : 0;

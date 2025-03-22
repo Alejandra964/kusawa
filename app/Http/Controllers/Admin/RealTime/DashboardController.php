@@ -97,8 +97,8 @@ class DashboardController extends Controller
         $forklift = $forkliftQuery->paginate($request->input('perPage', 10));
 
         $current_date = date('Y-m-d');
-        $from = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours', strtotime($current_date . 'T00:00:00Z')));
-        $to = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours', strtotime($current_date . 'T23:59:59Z')));
+        $from = date('Y-m-d\TH:i:s\Z', strtotime('-4 hours', strtotime($current_date . 'T00:00:00Z')));
+        $to = date('Y-m-d\TH:i:s\Z', strtotime('-4 hours', strtotime($current_date . 'T23:59:59Z')));
 
         $operators = User::where('type', 'Forklift Operator')->get()->keyBy('ibutton_key');
 
@@ -430,6 +430,21 @@ class DashboardController extends Controller
         $device_array = [];
         $found_position = 0;
 
+        $closestPositions = Event::select('forklift_id', 'position', 'created_at')
+        ->whereRaw("(ABS(TIMESTAMPDIFF(SECOND, created_at, ?)))", [$from])
+        ->orderByRaw("ABS(TIMESTAMPDIFF(SECOND, created_at, ?))", [$from])
+        // ->groupBy('forklift_id')
+        // ->orderBy('created_at','desc')
+        ->get()->groupBy('forklift_id');
+
+
+        $driverChanged = Event::select('forklift_id', DB::raw('COUNT(DISTINCT operator_id) as operator_count'))
+        ->where('event_type', 'driverChanged')
+        ->whereBetween('created_at', [$from, $to])
+        ->groupBy('forklift_id')
+        ->get()->pluck('operator_count', 'forklift_id');
+
+
         foreach ($forklift as $key => $value) {
             if ($value->device != null) {
                 foreach ($data as $val) {
@@ -457,14 +472,13 @@ class DashboardController extends Controller
 
                         $object->forklift->shift = $shift_hours;
 
-                        $start_position = $this->TcDeviceService->getPositionAtTime($val->deviceId, $from);
-                        $attributes = json_decode($start_position->attributes);
-                        if (isset($val->attributes->io449) && isset($attributes->io449)) {
-                            $object->movement_hours = ($val->attributes->io449 - $attributes->io449) / 3600;
+                        if (isset($closestPositions[$value->id][0])) {
+                            $start_position = json_decode($closestPositions[$value->id][0]->position);
                         } else {
-                            $object->movement_hours = 0;
+                            $start_position = $this->TcDeviceService->getPositionAtTime($val->deviceId, $from);
                         }
 
+                        $start_position = $this->TcDeviceService->getPositionAtTime($val->deviceId, $from);
                         if (strtotime($val->serverTime) <= strtotime('-1 hour')) {
                             $object->position->status = "in_active";
                         } elseif ($val->attributes->motion == 1) {
@@ -535,8 +549,9 @@ class DashboardController extends Controller
                     if ($t == $value->position->deviceId) {
                         $response[$key]->ignitionTime = (float) $trip['totalDuration'];
                         $response[$key]->movingTime = $trip['totalDuration'];
-                        $response[$key]->utilization = $trip['totalDuration'] * 100 / (8);
+                        $response[$key]->utilization = $trip['totalDuration'] * 100 / (8 * (isset($driverChanged[$value->forklift->id]) ? $driverChanged[$value->forklift->id] : 1));
                         $response[$key]->utilization = min($response[$key]->utilization, 100);
+                        $response[$key]->operators_count = isset($driverChanged[$value->forklift->id]) ? $driverChanged[$value->forklift->id] : 0;
                         $response[$key]->drivingProductivity = $trip['totalDistance'];
                     }
                 }
@@ -899,16 +914,12 @@ class DashboardController extends Controller
 
     public function performanceForklift(Request $request)
     {
-        $current_date = date('Y-m-d');
-        $from = new DateTime($current_date . 'T04:00:00Z');
-        $to = new DateTime($current_date . 'T23:59:59Z');
+       
+        $current_date = date('Y-m-d', strtotime('now'));
+        $from = date('Y-m-d\TH:i:s\Z', strtotime($current_date . ' 00:00:00 -4 hours'));
+        $to = date('Y-m-d\TH:i:s\Z', strtotime($current_date . ' 23:59:59 -4 hours'));
 
-        $from->modify('-4 hours');
-        $to->modify('-4 hours');
-
-        $from = $from->format('Y-m-d\TH:i:s\Z');
-        $to = $to->format('Y-m-d\TH:i:s\Z');
-
+ 
         $forkliftQuery = Forklift::where('id', '>', 0)
             ->with('device', 'company', 'warehouse')
             ->with('pending_maintenance', 'general_hours')
@@ -974,29 +985,29 @@ class DashboardController extends Controller
         $alarms = $this->TcDeviceService->alarms($device_ids_str, $from, $to);
         $exitGeofenceEvents = $this->TcDeviceService->getExitGeofence($device_ids_str, $from, $to);
 
-        foreach ($response as $object) {
-            $object->totalExitGeofence = 0;
+        foreach ($response as &$res) {
+            $res->totalExitGeofence = 0;
             foreach ($exitGeofenceEvents as $event) {
-                if ($object->position && $object->position->deviceId == $event->deviceid) {
-                    $object->totalExitGeofence++;
+                if ($res->position && $res->position->deviceId == $event->deviceid) {
+                    $res->totalExitGeofence++;
                 }
             }
 
             foreach ($alarms as $val) {
-                if ($object->position && $object->position->deviceId == $val['deviceId']) {
-                    $object->braking = $val['hardBreaking'];
-                    $object->impacts = $val['impacts'];
-                    $object->accelerations = $val['harshAcceleration'];
-                    $object->overspeed = $val['OverSpeed'];
-                    $object->idle = $val['idle'];
-                    $object->cornering = $val['harshCornering'];
+                if ($res->position && $res->position->deviceId == $val['deviceId']) {
+                    $res->braking = $val['hardBreaking'];
+                    $res->impacts = $val['impacts'];
+                    $res->accelerations = $val['harshAcceleration'];
+                    $res->overspeed = $val['OverSpeed'];
+                    $res->idle = $val['idle'];
+                    $res->cornering = $val['harshCornering'];
                 } else {
-                    $object->braking = 0;
-                    $object->impacts = 0;
-                    $object->accelerations = 0;
-                    $object->overspeed = 0;
-                    $object->idle = 0;
-                    $object->cornering = 0;
+                    $res->braking = 0;
+                    $res->impacts = 0;
+                    $res->accelerations = 0;
+                    $res->overspeed = 0;
+                    $res->idle = 0;
+                    $res->cornering = 0;
                 }
             }
         }
@@ -1033,8 +1044,8 @@ class DashboardController extends Controller
         }
 
         $current_date = date('Y-m-d');
-        $from = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours', strtotime($current_date . 'T00:00:00Z')));
-        $to = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours', strtotime($current_date . 'T23:59:59Z')));
+        $from = date('Y-m-d\TH:i:s\Z', strtotime('-4 hours', strtotime($current_date . 'T00:00:00Z')));
+        $to = date('Y-m-d\TH:i:s\Z', strtotime('-4 hours', strtotime($current_date . 'T23:59:59Z')));
 
         $fromDate = new DateTime($from);
         $toDate = new DateTime($to);
@@ -1146,8 +1157,8 @@ class DashboardController extends Controller
         }
 
         $current_date = date('Y-m-d');
-        $from = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours', strtotime($current_date . 'T00:00:00Z')));
-        $to = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours', strtotime($current_date . 'T23:59:59Z')));
+        $from = date('Y-m-d\TH:i:s\Z', strtotime('-4 hours', strtotime($current_date . 'T00:00:00Z')));
+        $to = date('Y-m-d\TH:i:s\Z', strtotime('-4 hours', strtotime($current_date . 'T23:59:59Z')));
 
         $fromDate = new DateTime($from);
         $toDate = new DateTime($to);

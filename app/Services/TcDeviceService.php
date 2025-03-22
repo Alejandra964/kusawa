@@ -237,9 +237,13 @@ class TcDeviceService
             if ($event->type == 'driverChanged') {
                 $data['activities'][] = $event;
             } elseif ($event->type == 'geofenceExit') {
-                $data['activities'][] = $event;
+                $event->type = 'alarm';
+                $event->attributes = json_encode(["alarm" => "geofenceExit"]);
+                $data['alarms'][] = $event;
             } elseif ($event->type == 'geofenceEnter') {
-                $data['activities'][] = $event;
+                $event->type = 'alarm';
+                $event->attributes = json_encode(["alarm" => "geofenceExit"]);
+                $data['alarms'][] = $event;
             } elseif ($event->type == 'ignitionOn') {
                 $data['activities'][] = $event;
             } elseif ($event->type == 'ignitionOff') {

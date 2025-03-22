@@ -1654,54 +1654,63 @@
                     extend: 'print',
                     text: '{{ __('messages.print_pdf') }}',
                     title: "Alarmas Infome",
-                }, {
-                    extend: 'excel',
-                    text: '{{ __('messages.Excel') }}',
-                    title: "Alarmas Infome",
-                    action: function(e, dt, button, config) {
-                        // Get user input for date range
-                        var userRange = window.prompt(
-                            '{{ __('messages.date_range_report_export') }}', '');
+                },{
+    extend: 'excel',
+    text: '{{ __('messages.Excel') }}',
+    title: "Alarmas Informe",
+    action: function (e, dt, button, config) {
+        // Get user input for date range
+        var userRange = window.prompt('{{ __('messages.date_range_report_export') }}', '');
 
-                        if (userRange) {
-                            var [startDate, endDate] = userRange.split(' to ');
+        var filteredData;
 
-                            console.log(dt.rows().data());
-                            // Filter table rows based on the entered date range
-                            var filteredData = dt.rows().data().filter(function(row) {
-                                var rowDate = row[
-                                    0]; // Assuming the date is in the first column
-                                return (rowDate >= startDate && rowDate <= endDate) || (
-                                    rowDate.includes(startDate) && rowDate.includes(
-                                        endDate));
-                            });
+        if (userRange) {
+            var [startDate, endDate] = userRange.split(' to ');
 
-                            // Add custom header row
-                            var header = ['{{ __('messages.time') }}',
-                                '{{ __('messages.alarm_type') }}'
-                            ];
-                            filteredData.unshift(header);
+            // Filter table rows based on the entered date range
+            filteredData = dt.rows({ search: 'applied' }).data().toArray().filter(function (row) {
+                var rowDate = row[0]; // Assuming the date is in the first column
+                return (rowDate >= startDate && rowDate <= endDate) || 
+                       (rowDate.includes(startDate) && rowDate.includes(endDate));
+            });
 
-                            // Create a new DataTable with the filtered data
-                            var filteredTable = $('#example').DataTable({
-                                data: filteredData,
-                                columns: [{}, {}], // Add more columns as needed
-                                dom: 'Bfrtip',
-                                buttons: [{
-                                    extend: 'excelHtml5',
-                                    text: 'Export Excel',
-                                    title: 'Alarmas Informe'
-                                }]
-                            });
+            console.log("Filtered Data:", filteredData); // Debugging: Check filtered data
+        } else {
+            // If no date range is provided, export all data
+            filteredData = dt.rows({ search: 'applied' }).data().toArray();
+            console.log("Exporting all data:", filteredData);
+        }
 
-                            // Trigger the Excel export
-                            filteredTable.button(0).trigger();
-                        } else {
-                            console.error('Invalid date range entered.');
-                        }
-                    }
+        // Add custom header row
+        var header = ['{{ __('messages.time') }}', '{{ __('messages.alarm_type') }}', '{{ __('messages.operator') }}'];
+        filteredData.unshift(header);
 
-                },
+        // Create a temporary table for exporting
+        var tempTable = $('<table>').appendTo('body').css('display', 'none');
+        var tempDataTable = tempTable.DataTable({
+            data: filteredData,
+            columns: [
+                { title: '{{ __('messages.time') }}' },
+                { title: '{{ __('messages.alarm_type') }}' },
+                { title: '{{ __('messages.operator') }}' }
+                // Add more columns as needed
+            ],
+            dom: 'Bfrtip',
+            buttons: [{
+                extend: 'excelHtml5',
+                text: 'Export Excel',
+                title: 'Alarmas Informe'
+            }]
+        });
+
+        // Trigger the Excel export
+        tempDataTable.button('.buttons-excel').trigger();
+
+        // Remove the temporary table after export
+        tempTable.remove();
+    }
+}
+,
                 {
                     extend: 'copy',
                     text: '{{ __('messages.Copy') }}',
@@ -2197,7 +2206,7 @@
         let accelerations = 0
         let motion = "Machine Stopped"
         if (data.position != null) {
-            let serverTime = new Date(data.position.serverTime);
+            let serverTime = new Date(data.position.serverTimeLocal);
             last_time =
                 `${serverTime.getDate()}-${serverTime.getMonth() + 1}-${serverTime.getFullYear()} ${serverTime.getHours()}:${serverTime.getMinutes()}:${serverTime.getSeconds()}`;
             overspeed = typeof data.overspeed !== 'undefined' ? data.overspeed : 0;

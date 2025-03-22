@@ -562,7 +562,7 @@ return [
     "geofenceExit" => "Geofence Exit",
     "driverChanged" => "Driver Change",
 
-    "date_range_report_export" => "Please enter the range (e.g., 31-12-2020 15:00 to 31-12-2020 18:00 ) Press cancel if you want complete report",
+    "date_range_report_export" => "Please enter the range to export or cancel if you want complete report (e.g., 03/20/2025 11:00 to 03/20/2025 21:00 ) Press cancel if you want complete report",
 
     "edit_details" => "Edit Details",
     "asign_shift" => "Assign Shift",
