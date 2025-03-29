@@ -24,6 +24,7 @@ class DashboardController extends Controller
 
     protected $DashboardService;
     protected $TcDeviceService;
+    const BOLIVIA_TIMEZONE = 'America/La_Paz';
 
     public function __construct(DashboardService $DashboardService, TcDeviceService $TcDeviceService)
     {
@@ -31,30 +32,30 @@ class DashboardController extends Controller
         $this->TcDeviceService = $TcDeviceService;
     }
 
-    private function calculateWorkingHours($events)
-    {
-        if ($events->isEmpty()) {
-            return 0;
-        }
+    // private function calculateWorkingHours($events)
+    // {
+    //     if ($events->isEmpty()) {
+    //         return 0;
+    //     }
 
-        $sortedEvents = $events->sortBy('event_time');
+    //     $sortedEvents = $events->sortBy('event_time');
 
-        $firstEvent = $sortedEvents->first();
-        $lastEvent = $sortedEvents->last();
+    //     $firstEvent = $sortedEvents->first();
+    //     $lastEvent = $sortedEvents->last();
 
-        $firstPosition = json_decode($firstEvent->position);
-        $lastPosition = json_decode($lastEvent->position);
+    //     $firstPosition = json_decode($firstEvent->position);
+    //     $lastPosition = json_decode($lastEvent->position);
 
-        $firstAttributes = json_decode($firstPosition->attributes ?? '{}');
-        $lastAttributes = json_decode($lastPosition->attributes ?? '{}');
+    //     $firstAttributes = json_decode($firstPosition->attributes ?? '{}');
+    //     $lastAttributes = json_decode($lastPosition->attributes ?? '{}');
 
-        $startHours = $firstAttributes->hours ?? 0;
-        $endHours = $lastAttributes->hours ?? 0;
+    //     $startHours = $firstAttributes->hours ?? 0;
+    //     $endHours = $lastAttributes->hours ?? 0;
 
-        $workingHours = ($endHours - $startHours) / 3600000;
+    //     $workingHours = ($endHours - $startHours) / 3600000;
 
-        return max($workingHours, 0);
-    }
+    //     return max($workingHours, 0);
+    // }
 
     public function index()
     {
@@ -270,43 +271,235 @@ class DashboardController extends Controller
     public function working_hours(Request $request)
     {
         // Adjust the from and to times by adding 4 hours
-        $from = Carbon::now()->addHours(4)->startOfDay();
-        $to = Carbon::now()->addHours(4)->endOfDay();
+        // $from = Carbon::now()->addHours(4)->startOfDay();
+        // $to = Carbon::now()->addHours(4)->endOfDay();
+        
+        $current_date = date('Y-m-d', strtotime('-4 hours'));
+        $from = Carbon::parse($current_date . ' 04:00:00');
+        $to   = Carbon::parse($current_date . ' 23:59:59');
 
-        // Query the events for all forklifts within the adjusted time range
-        $events = Event::whereBetween('event_time', [$from, $to])
-            ->orderBy('event_time')
-            ->get()
-            ->groupBy('forklift_id');
+        // // Query the events for all forklifts within the adjusted time range
+        // $events = Event::whereBetween('event_time', [$from, $to])
+        //     ->orderBy('event_time')
+        //     ->get()
+        //     ->groupBy('forklift_id');
 
-        $total_hours = 0;
+        // $total_hours = 0;
 
-        // Calculate the working hours for each forklift
-        foreach ($events as $forkliftEvents) {
-            if ($forkliftEvents->isEmpty()) {
-                continue;
-            }
+        // // Calculate the working hours for each forklift
+        // foreach ($events as $forkliftEvents) {
+        //     if ($forkliftEvents->isEmpty()) {
+        //         continue;
+        //     }
 
-            $firstEvent = $forkliftEvents->first();
-            $lastEvent = $forkliftEvents->last();
+        //     $firstEvent = $forkliftEvents->first();
+        //     $lastEvent = $forkliftEvents->last();
 
-            $firstPosition = json_decode($firstEvent->position);
-            $lastPosition = json_decode($lastEvent->position);
+        //     $firstPosition = json_decode($firstEvent->position);
+        //     $lastPosition = json_decode($lastEvent->position);
 
-            $firstAttributes = json_decode($firstPosition->attributes ?? '{}');
-            $lastAttributes = json_decode($lastPosition->attributes ?? '{}');
+        //     $firstAttributes = json_decode($firstPosition->attributes ?? '{}');
+        //     $lastAttributes = json_decode($lastPosition->attributes ?? '{}');
 
-            $startDisplacement = $firstAttributes->io449 ?? 0;
-            $endDisplacement = $lastAttributes->io449 ?? 0;
+        //     $startDisplacement = $firstAttributes->io449 ?? 0;
+        //     $endDisplacement = $lastAttributes->io449 ?? 0;
 
-            $displacementHours = ($endDisplacement - $startDisplacement) / 3600;
+        //     $displacementHours = ($endDisplacement - $startDisplacement) / 3600;
 
-            $total_hours += max($displacementHours, 0);
-        }
+        //     $total_hours += max($displacementHours, 0);
+        // }
 
-        return response()->json(['time' => $total_hours]);
+        return response()->json(['time' => $this->calculateForkliftWorkingHours($from,$to)]);
     }
 
+
+    public function calculateForkliftWorkingHours($fromDate, $toDate)
+    {
+        // Get all events in chronological order between dates
+        $events = Event::whereBetween('event_time', [$fromDate, $toDate])
+            ->orderBy('event_time')
+            ->get();
+
+        $forkliftWorkingHours = [];
+        $lastForkliftIo449 = [];
+
+        foreach ($events as $event) {
+            $position = json_decode($event->position, true);
+            $attributes = json_decode($position['attributes'] ?? '{}', true);
+
+            $currentIo449 = $attributes['io449'] ?? 0;
+            if($currentIo449 == 0 ){
+                continue;
+            }
+            $forkliftId = $event->forklift_id;
+
+            // Initialize if not exists
+            if (!isset($forkliftWorkingHours[$forkliftId])) {
+                $forkliftWorkingHours[$forkliftId] = 0;
+                $lastForkliftIo449[$forkliftId] = null;
+            }
+
+            // If we have a previous reading for this forklift
+            if ($lastForkliftIo449[$forkliftId] !== null) {
+                $hoursDifference = ($currentIo449 - $lastForkliftIo449[$forkliftId]) / 3600;
+
+                // Only add positive differences (ignore counter resets or invalid data)
+                if ($hoursDifference > 0) {
+                    $forkliftWorkingHours[$forkliftId] += $hoursDifference;
+                }
+            }
+
+            // Update last io449 value for this forklift
+            $lastForkliftIo449[$forkliftId] = $currentIo449;
+        }
+
+        // Calculate total working hours across all forklifts
+        $totalWorkingHours = array_sum($forkliftWorkingHours);
+
+        return [
+            'forklift_hours' => $forkliftWorkingHours,
+            'total_hours' => $totalWorkingHours
+        ];
+    }
+
+    public function calculateCurrentFleetUtilization()
+    {
+        $now = Carbon::now(self::BOLIVIA_TIMEZONE);
+        $companyId = auth()->user()->company_id;
+    
+        // Get all operators from the current user's company who have shifts
+        $operatorIds = User::where('company_id', $companyId)
+            ->has('shift')
+            ->pluck('id');
+    
+        // Get all shifts for these operators in one query
+        $shifts = Shift::whereHas('users', function($q) use ($companyId) {
+                $q->where('company_id', $companyId);
+            })
+            ->with(['users' => function($q) {
+                $q->select('id', 'shift_id');
+            }])
+            ->get()
+            ->keyBy('id');
+    
+        // Get all events for these operators from today in one query
+        $events = Event::whereIn('operator_id', $operatorIds)
+            ->whereDate('event_time', $now->toDateString())
+            ->get();
+    
+        $totalOperatingHours = 0;
+        $totalWorkingHours = 0;
+        $forkliftUtilizations = [];
+        $operatorShiftHours = [];
+        $operatorForklifts = [];
+    
+        // Pre-calculate shift times and active periods for all operators
+        foreach ($operatorIds as $operatorId) {
+            $user = User::with('shift')->find($operatorId);
+            if (!$user->shift) continue;
+    
+            $shiftStart = $this->parseShiftTime($user->shift->start, $now);
+            $shiftEnd = $this->parseShiftTime($user->shift->end, $now);
+    
+            // Handle overnight shifts
+            if ($shiftEnd->lt($shiftStart)) {
+                if ($now->gte($shiftStart)) {
+                    $shiftEnd->addDay();
+                } else {
+                    $shiftStart->subDay();
+                }
+            }
+    
+            // Only consider if current time is within or after shift
+            if ($now->gte($shiftStart)) {
+                $currentShiftEnd = min($now, $shiftEnd);
+                $operatorShiftHours[$operatorId] = $shiftStart->diffInHours($currentShiftEnd, true);
+            }
+        }
+    
+        // Group events by forklift first
+        $eventsByForklift = $events->groupBy('forklift_id');
+    
+        foreach ($eventsByForklift as $forkliftId => $forkliftEvents) {
+            // Group by operator within this forklift
+            $eventsByOperator = $forkliftEvents->groupBy('operator_id');
+            
+            $forkliftWorkingHours = 0;
+            $uniqueOperators = [];
+    
+            foreach ($eventsByOperator as $operatorId => $operatorEvents) {
+                if (!isset($operatorShiftHours[$operatorId])) continue;
+    
+                $workingHours = $this->calculateWorkingHours($operatorEvents);
+                $forkliftWorkingHours += $workingHours;
+                $uniqueOperators[$operatorId] = true;
+            }
+    
+            // Count each operator only once per forklift
+            $operatingHoursForForklift = 0;
+            foreach (array_keys($uniqueOperators) as $operatorId) {
+                $operatingHoursForForklift += $operatorShiftHours[$operatorId];
+            }
+    
+            $forkliftUtilizations[$forkliftId] = [
+                'working_hours' => $forkliftWorkingHours,
+                'operating_hours' => $operatingHoursForForklift,
+                'operator_count' => count($uniqueOperators)
+            ];
+    
+            $totalWorkingHours += $forkliftWorkingHours;
+            $totalOperatingHours += $operatingHoursForForklift;
+        }
+    
+        $fleetUtilization = 0;
+        if ($totalOperatingHours > 0) {
+            $fleetUtilization = ($totalWorkingHours / $totalOperatingHours) * 100;
+        }
+    
+        $utilization = round($fleetUtilization, 2);
+
+        return $utilization  > 100 ? 100 : $utilization;
+    }
+    private function parseShiftTime(string $time, Carbon $referenceDate): Carbon
+    {
+        [$hours, $minutes] = explode(':', $time);
+
+        return Carbon::createFromTime(
+            $hours,
+            $minutes,
+            0,
+            self::BOLIVIA_TIMEZONE
+        )->setDate(
+            $referenceDate->year,
+            $referenceDate->month,
+            $referenceDate->day
+        );
+    }
+
+    private function calculateWorkingHours($events)
+    {
+        if ($events->isEmpty()) {
+            return 0;
+        }
+
+        $sortedEvents = $events->sortBy('event_time');
+
+        $firstEvent = $sortedEvents->first();
+        $lastEvent = $sortedEvents->last();
+
+        $firstPosition = json_decode($firstEvent->position);
+        $lastPosition = json_decode($lastEvent->position);
+
+        $firstAttributes = json_decode($firstPosition->attributes ?? '{}');
+        $lastAttributes = json_decode($lastPosition->attributes ?? '{}');
+
+        $startHours = $firstAttributes->hours ?? 0;
+        $endHours = $lastAttributes->hours ?? 0;
+
+        $workingHours = ($endHours - $startHours) / 3600000;
+
+        return max($workingHours, 0);
+    }
     public function alarms(Request $request)
     {
         $forklifts = Forklift::where('id', '>', 0)->with('device')->get();

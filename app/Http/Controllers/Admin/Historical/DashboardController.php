@@ -1146,11 +1146,69 @@ class DashboardController extends Controller
         return view('admin.historical.dashboard.scoring.forklift', compact('response', 'warehouses', 'warehouse_id', 'from', 'to', 'parameters'));
     }
 
+    public function calculateOperatorWorkingHours($fromDate, $toDate, $operators_keys)
+    {
+        // Get all events in chronological order between dates
+        $events = Event::whereBetween('event_time', [$fromDate, $toDate])
+            ->whereIn('operator_key', $operators_keys)
+            ->orderBy('event_time')
+            ->get();
+
+        $operatorWorkingHours = [];
+        $lastOperatorForklift = []; // Tracks last seen operator/forklift combination
+
+        foreach ($events as $event) {
+            $position = json_decode($event->position, true);
+            $attributes = json_decode($position['attributes'] ?? '{}', true);
+
+            $currentIo449 = $attributes['io449'] ?? 0;
+            $operatorId = $event->operator_id;
+            $forkliftId = $event->forklift_id;
+
+            // Initialize if not exists
+            if (!isset($operatorWorkingHours[$operatorId])) {
+                $operatorWorkingHours[$operatorId] = [
+                    'total_hours' => 0,
+                    'forklifts' => []
+                ];
+            }
+
+            if (!isset($operatorWorkingHours[$operatorId]['forklifts'][$forkliftId])) {
+                $operatorWorkingHours[$operatorId]['forklifts'][$forkliftId] = [
+                    'hours' => 0,
+                    'last_io449' => null
+                ];
+            }
+
+            $currentForkliftData = &$operatorWorkingHours[$operatorId]['forklifts'][$forkliftId];
+
+            // If we have a previous reading for this operator/forklift combo
+            if ($currentForkliftData['last_io449'] !== null) {
+                $hoursDifference = ($currentIo449 - $currentForkliftData['last_io449']) / 3600;
+
+                // Only add positive differences (ignore counter resets or invalid data)
+                if ($hoursDifference > 0) {
+                    $currentForkliftData['hours'] += $hoursDifference;
+                    $operatorWorkingHours[$operatorId]['total_hours'] += $hoursDifference;
+                }
+            }
+
+            // Update last io449 value for this operator/forklift combo
+            $currentForkliftData['last_io449'] = $currentIo449;
+        }
+
+        // Simplify the output if needed (just total hours per operator)
+        $result = [];
+        foreach ($operatorWorkingHours as $operatorId => $data) {
+            $result[$operatorId] = $data['total_hours'];
+        }
+
+        return $result;
+    }
+
+
     function scoringOperator(Request $request)
     {
-        $companyId = Auth::user()->company_id;
-
-        // --- STEP 1: Fetch Operators and Weights ---
         $companyOperators = User::where('type', "Forklift Operator")
             ->get();
 
@@ -1160,15 +1218,16 @@ class DashboardController extends Controller
         $defaultWeights = [
             'impacts'         => 10,
             'daily_checklist' => 20,
-            'speed'           => 10,
-            'idle'            => 10,
+            'speeding'           => 10,
+            'idling'            => 10,
             'hardBraking'     => 10,
-            'cornering'       => 10,
-            'accelerations'   => 10,
+            'hardCornering'       => 10,
+            'excessiveAcceleration'   => 10,
             'documentation'   => 20,
         ];
         $weights = array_merge($defaultWeights, $alarmWeights->toArray());
 
+        // dd($alarmWeights, $weights);
         $alarmParameters = Parameter::whereNull('company_id')->pluck('value', 'name')->toArray();
         $defaultParameters = [
             'parameter_model_operator' => 80,
@@ -1182,6 +1241,7 @@ class DashboardController extends Controller
 
         $from = Carbon::parse($from . ' 04:00:00');
         $to   = Carbon::parse($to . ' 04:00:00');
+
 
         $eventTypes = [
             "hardBraking",
@@ -1208,35 +1268,37 @@ class DashboardController extends Controller
         }
 
         // --- STEP 3: Calculate Working Hours ---
-        $operatorWorkingHours = array_fill_keys($operators->keys()->all(), 0.0);
-        $lastIo449 = [];
+        // $operatorWorkingHours = array_fill_keys($operators->keys()->all(), 0.0);
+        // $lastIo449 = [];
 
-        foreach ($events as $event) {
-            $positionData = json_decode($event->position, true);
-            if (!isset($positionData['attributes'])) {
-                continue;
-            }
-            $attributes = json_decode($positionData['attributes']); // as object
-            if (!isset($attributes->io449)) {
-                continue;
-            }
-            $currentIo449 = (int)$attributes->io449;
-            $operatorKey = $event->position_key;
-            $operatorId = $operators->search($operatorKey);
-            if ($operatorId === false) {
-                continue;
-            }
-            if (isset($lastIo449[$operatorId])) {
-                $workedHours = abs($currentIo449 - $lastIo449[$operatorId]) / 3600;
-                $operatorWorkingHours[$operatorId] += $workedHours;
-            }
-            $lastIo449[$operatorId] = $currentIo449;
-        }
-        foreach ($operatorWorkingHours as $operatorId => $hours) {
-            if ($hours <= 0) {
-                unset($operatorWorkingHours[$operatorId]);
-            }
-        }
+        // foreach ($events as $event) {
+        //     $positionData = json_decode($event->position, true);
+        //     if (!isset($positionData['attributes'])) {
+        //         continue;
+        //     }
+        //     $attributes = json_decode($positionData['attributes']);  
+        //     if (!isset($attributes->io449)) {
+        //         continue;
+        //     }
+        //     $currentIo449 = (int)$attributes->io449;
+        //     $operatorKey = $event->position_key;
+        //     $operatorId = $operators->search($operatorKey);
+        //     if ($operatorId === false) {
+        //         continue;
+        //     }
+        //     if (isset($lastIo449[$operatorId])) {
+        //         $workedHours = abs($currentIo449 - $lastIo449[$operatorId]) / 3600;
+        //         $operatorWorkingHours[$operatorId] += $workedHours;
+        //     }
+        //     $lastIo449[$operatorId] = $currentIo449;
+        // }
+        // foreach ($operatorWorkingHours as $operatorId => $hours) {
+        //     if ($hours <= 0) {
+        //         unset($operatorWorkingHours[$operatorId]);
+        //     }
+        // }
+        $operatorWorkingHours = $this->calculateOperatorWorkingHours($from, $to, $operators->values());
+        // dd($operatorWorkingHours);
 
         // --- STEP 4: Compute Event Counts per Operator ---
         $eventCounts = [];
@@ -1245,6 +1307,7 @@ class DashboardController extends Controller
                 $eventCounts[$operatorId][$type] = collect($opEvents)->where('event_type', $type)->count();
             }
         }
+        // dd($operatorWorkingHours,$eventCounts);
 
         // --- STEP 5: Calculate Score per Event Type using your methodology ---
         $finalScores = [];
@@ -1257,17 +1320,29 @@ class DashboardController extends Controller
         $I28 = 30;
 
         foreach ($weights as $weightKey => $weightValue) {
-            $eventType = ($weightKey === 'impacts') ? 'crash detection' : $weightKey;
+            if ($weightKey == 'impacts') {
+                $eventType =  'crash detection';
+            } elseif ($weightKey == 'idling') {
+                $eventType =  'Idle';
+            } elseif ($weightKey == 'speeding') {
+                $eventType =  'OverSpeed';
+            } elseif ($weightKey == 'excessiveAcceleration') {
+                $eventType =  'hardAcceleration';
+            } else {
+                $eventType = $weightKey;
+            }
             $H11_all = [];
             $H11_per_operator = [];
 
 
             foreach ($operatorWorkingHours as $operatorId => $wh) {
                 $count = isset($eventCounts[$operatorId][$eventType]) ? $eventCounts[$operatorId][$eventType] : 0;
+                // dd($eventCounts[$operatorId][$eventType] );
                 $H11 = ($wh > 0) ? ($count / $wh) : 0;
                 $H11_per_operator[$operatorId] = $H11;
                 $H11_all[] = $H11;
             }
+
             // If we have fewer than 2 valid values, we cannot compute std dev: use base score.
             if (count($H11_all) < 2) {
                 foreach ($operatorWorkingHours as $operatorId => $wh) {
@@ -1280,12 +1355,16 @@ class DashboardController extends Controller
             $H24 = array_sum($H11_all) / count($H11_all);
             $H25 = $this->standard_deviation($H11_all); // helper function below
 
+            // dd($H25,$operatorWorkingHours, $eventCounts, $H11_per_operator, $H11_all);
             $I11_all = [];
             foreach ($H11_per_operator as $operatorId => $H11) {
                 $I11_all[$operatorId] = ($H25 == 0) ? 0 : (($H11 - $H24) / $H25);
             }
             $I26 = max($I11_all);
             $I27 = min($I11_all);
+
+            // if ($eventType == "OverSpeed")
+            //     dd($I11_all,$I26,$I27);
 
             foreach ($I11_all as $operatorId => $I11) {
                 $J11 = ($I27 != $I26) ? (($I11 - $I26) / ($I27 - $I26)) * 100 : 0;
@@ -1295,6 +1374,7 @@ class DashboardController extends Controller
                 $finalScores[$operatorId]['final'] += $eventScore;
             }
         }
+        // dd($finalScores);
 
         // --- STEP 6: Documentation and Daily Checklist Overrides ---
         foreach ($finalScores as $operatorId => &$scoreData) {
@@ -1370,6 +1450,7 @@ class DashboardController extends Controller
         foreach ($response as $operator) {
             $operator->score_details = $finalScores[$operator->id] ?? null;
         }
+
         $warehouses = Warehouse::all();
 
 
