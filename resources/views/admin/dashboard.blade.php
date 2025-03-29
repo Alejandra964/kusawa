@@ -1131,7 +1131,7 @@
                     // const timeParts = data.time.toString().split(".");
                     // var hours = parseFloat(timeParts[0]);
                     // var minutes = parseInt(timeParts[1] * 60) ;
-                    const idleTimeHtml = '<span class="hours-font">' + data.time.toFixed(1) +
+                    const idleTimeHtml = '<span class="hours-font">' + data.time.total_hours +
                         '</span><span class="min-font"> hrs</span>'
                     $("#idle_time").html(idleTimeHtml)
                 }
