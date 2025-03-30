@@ -968,7 +968,6 @@
                 $("#total-fleet-status").html("<h2 class='px-5'>" + (total_fleet) +
                     "</h2>{{ __('messages.forklifts') }}")
 
-                // $("#fleet_utilization").html((((data.moving + data.idle) / total_fleet) * 100).toFixed(0) + "%")
             }
         });
     }

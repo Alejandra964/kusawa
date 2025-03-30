@@ -269,8 +269,8 @@
                                         onclick="accelerationLocations()"
                                         class="p-2 btn btn-warning">{{ __('messages.location') }}</span>
 
-                                    <span onclick="showHeatMap('hardAcceleration')"
-                                        class="p-1 btn btn-danger mt-3">{{ __('messages.heat_map') }}</span>
+                                    {{-- <span onclick="showHeatMap('hardAcceleration')"
+                                        class="p-1 btn btn-danger mt-3">{{ __('messages.heat_map') }}</span> --}}
                                 </div>
                             </div>
                         </div>
@@ -412,8 +412,8 @@
                                         onclick="brakingLocations()"
                                         class="p-2 btn btn-warning">{{ __('messages.location') }}</span>
 
-                                    <span onclick="showHeatMap('hardBraking')"
-                                        class="p-1 btn btn-danger mt-3">{{ __('messages.heat_map') }}</span>
+                                    {{-- <span onclick="showHeatMap('hardBraking')"
+                                        class="p-1 btn btn-danger mt-3">{{ __('messages.heat_map') }}</span> --}}
                                 </div>
                             </div>
                         </div>
@@ -534,13 +534,13 @@
                                         onclick="impactLocations()"
                                         class="p-2 btn btn-warning">{{ __('messages.location') }}</span>
 
-                                    <span onclick="showHeatMap('impacts')"
-                                        class="p-1 btn btn-danger mt-3">{{ __('messages.heat_map') }}</span>
+                                    {{-- <span onclick="showHeatMap('impacts')"
+                                        class="p-1 btn btn-danger mt-3">{{ __('messages.heat_map') }}</span> --}}
                                 </div>
                             </div>
                         </div>
                     </div>
-                    
+
 
 
 
@@ -674,8 +674,8 @@
                                         onclick="overspeedLocations()"
                                         class="p-2 btn btn-warning">{{ __('messages.location') }}</span>
 
-                                    <span onclick="showHeatMap('OverSpeed')"
-                                        class="p-1 btn btn-danger mt-3">{{ __('messages.heat_map') }}</span>
+                                    {{-- <span onclick="showHeatMap('OverSpeed')"
+                                        class="p-1 btn btn-danger mt-3">{{ __('messages.heat_map') }}</span> --}}
                                 </div>
                             </div>
                         </div>
@@ -740,6 +740,7 @@
 <script src="https://unpkg.com/leaflet@1.8.0/dist/leaflet.js"
     integrity="sha512-BB3hKbKWOc9Ez/TAwyWxNXeoV9c1v6FIeYiBieIWkpLjauysF18NzgR1MBNBXf8/KABdlkX68nAhlwcDFLGPCQ=="
     crossorigin=""></script>
+<script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.37.1/apexcharts.min.js"></script>
 
@@ -1260,46 +1261,65 @@
     // Define a custom red marker icon
     const redIcon = L.divIcon({
         className: 'custom-icon',
-        html: '<div style="background-color: red; width: 3px; height: 3px; border-radius: 50%;"></div>',
+        html: '<div style="background-color: #bc0000; width: 3px; height: 3px; border-radius: 50%;"></div>',
         iconSize: [20, 20],
         iconAnchor: [10, 10],
         popupAnchor: [-8, -8],
     });
 
+   
     function brakingLocations() {
+        console.log(allAlarms);
 
-
+        // Remove all existing layers except polygons
         leaflet.eachLayer(function(layer) {
-            // Check if the layer is a polygon
-            // if (layer instanceof L.Polygon && layer !== leafletTitleLayer) {
-            //     // Do nothing or handle polygons differently if needed
-            // } else {
-            //     // Remove the layer if it's not a polygon
-            // }
-            leaflet.removeLayer(layer);
+            if (!(layer instanceof L.Polygon) || layer === leafletTitleLayer) {
+                leaflet.removeLayer(layer);
+            }
         });
-        leafletTitleLayer.addTo(leaflet)
-        addGeofences(allAlarms.geofences)
 
-        if (allAlarms.hardBraking !== undefined && allAlarms.hardBraking.length != 0) {
+        leafletTitleLayer.addTo(leaflet);
+        addGeofences(allAlarms.geofences);
+
+        // Check if hardBraking data exists
+        if (allAlarms.hardBraking && allAlarms.hardBraking.length !== 0) {
+            let heatmapData = [];
 
             allAlarms.hardBraking.forEach((item) => {
-
                 if (item.latitude !== null && item.longitude !== null) {
+                    // Add marker
                     const marker = L.marker([item.latitude, item.longitude], {
                         icon: redIcon
                     }).addTo(leaflet);
 
                     let operator_name = item?.operator?.name ?? 'No Operator';
-                    // You can customize the marker icon and popup content as needed
+
                     marker.bindPopup(
-                        `Operator: ${operator_name}<br>Forklift: ${item.forklift.make} - ${item.forklift.reg_no}<br>Speed: ${(item.speed * 1.85).toFixed(1)} kmh<br>Event Time: ${item.eventtime}`
+                        `Operator: ${operator_name}<br>Forklift: ${item.forklift.make} - ${item.forklift.reg_no}<br>Speed: ${(item.speed * 1.85).toFixed(1)} km/h<br>Event Time: ${item.eventtime}`
                     );
+
+                    // Add heatmap data point
+                    heatmapData.push([item.latitude, item.longitude, 1]);
                 }
             });
 
+            // Adjust map view before rendering heatmap
             leaflet.setView([allAlarms.hardBraking[0].latitude, allAlarms.hardBraking[0].longitude], 17);
 
+            // **Invalidate size before adding heatmap**
+            setTimeout(() => {
+                leaflet.invalidateSize(); // Ensure map has correct dimensions
+
+                // Add heatmap after map is properly resized
+                let heat = L.heatLayer(heatmapData, {
+                    radius: 10,
+                    blur: 15,
+                    maxZoom: 17,
+                    max: 1
+                }).addTo(leaflet);
+
+            }, 500); // Delay heatmap initialization slightly
+
         } else {
             toastr.error('{{ __('messages.no_data_found') }}');
         }
@@ -1307,118 +1327,188 @@
         setTimeout(() => {
             leaflet.invalidateSize();
         }, 1500);
-
     }
-
+  
     function accelerationLocations() {
+        console.log(allAlarms);
 
+        // Remove all existing layers except polygons
         leaflet.eachLayer(function(layer) {
-            // Check if the layer is a polygon
-            if (layer instanceof L.Polygon && layer !== leafletTitleLayer) {
-                // Do nothing or handle polygons differently if needed
-            } else {
-                // Remove the layer if it's not a polygon
+            if (!(layer instanceof L.Polygon) || layer === leafletTitleLayer) {
                 leaflet.removeLayer(layer);
             }
         });
-        leafletTitleLayer.addTo(leaflet)
-        addGeofences(allAlarms.geofences)
 
-        if (allAlarms.hardAcceleration !== undefined && allAlarms.hardAcceleration.length != 0) {
+        leafletTitleLayer.addTo(leaflet);
+        addGeofences(allAlarms.geofences);
+
+        // Check if harshAcceleration data exists
+        if (allAlarms.hardAcceleration && allAlarms.hardAcceleration.length !== 0) {
+            let heatmapData = [];
+
             allAlarms.hardAcceleration.forEach((item) => {
-
                 if (item.latitude !== null && item.longitude !== null) {
+                    // Add marker
                     const marker = L.marker([item.latitude, item.longitude], {
                         icon: redIcon
                     }).addTo(leaflet);
 
-                    let operator_name = item?.operator?.name ?? 'No Operator';
-                    // You can customize the marker icon and popup content as needed
+                    let operator_name = item.operator ? item.operator.name : 'No Operator';
+
                     marker.bindPopup(
-                        `Operator: ${operator_name}<br>Forklift: ${item.forklift.make} - ${item.forklift.reg_no}<br>Speed: ${(item.speed * 1.85).toFixed(1)} kmh<br>Event Time: ${item.eventtime}`
+                        `Operator: ${operator_name}<br>Forklift: ${item.forklift.make} - ${item.forklift.reg_no}<br>Speed: ${(item.speed * 1.85).toFixed(1)} km/h<br>Event Time: ${item.eventtime}`
                     );
+
+                    // Add heatmap data point
+                    heatmapData.push([item.latitude, item.longitude, 1]);
                 }
             });
 
+            // Adjust map view before rendering heatmap
             leaflet.setView([allAlarms.hardAcceleration[0].latitude, allAlarms.hardAcceleration[0].longitude], 17);
 
+            // **Invalidate size before adding heatmap**
+            setTimeout(() => {
+                leaflet.invalidateSize(); // Ensure map has correct dimensions
+
+                // Add heatmap after map is properly resized
+                let heat = L.heatLayer(heatmapData, {
+                    radius: 10,
+                    blur: 15,
+                    maxZoom: 17,
+                    max: 1
+                }).addTo(leaflet);
+
+            }, 500); // Delay heatmap initialization slightly
+
         } else {
             toastr.error('{{ __('messages.no_data_found') }}');
         }
+
         setTimeout(() => {
             leaflet.invalidateSize();
         }, 1500);
-
     }
+
+    
 
     function impactLocations() {
+        console.log(allAlarms);
 
+        // Remove all existing layers except polygons
         leaflet.eachLayer(function(layer) {
-            if (layer instanceof L.Polygon && layer !== leafletTitleLayer) {} else {
+            if (!(layer instanceof L.Polygon) || layer === leafletTitleLayer) {
                 leaflet.removeLayer(layer);
             }
         });
 
-        leafletTitleLayer.addTo(leaflet)
-        addGeofences(allAlarms.geofences)
+        leafletTitleLayer.addTo(leaflet);
+        addGeofences(allAlarms.geofences);
 
-        if (allAlarms.impacts !== undefined && allAlarms.impacts.length != 0) {
+        // Check if impacts data exists
+        if (allAlarms.impacts && allAlarms.impacts.length !== 0) {
+            let heatmapData = [];
+
             allAlarms.impacts.forEach((item) => {
                 if (item.latitude !== null && item.longitude !== null) {
+                    // Add marker
                     const marker = L.marker([item.latitude, item.longitude], {
                         icon: redIcon
                     }).addTo(leaflet);
 
                     let operator_name = item?.operator?.name ?? 'No Operator';
+
                     marker.bindPopup(
-                        `Operator: ${operator_name}<br>Forklift: ${item.forklift.make} - ${item.forklift.reg_no}<br>Speed: ${(item.speed * 1.85).toFixed(1)} kmh<br>Event Time: ${item.eventtime}`
+                        `Operator: ${operator_name}<br>Forklift: ${item.forklift.make} - ${item.forklift.reg_no}<br>Speed: ${(item.speed * 1.85).toFixed(1)} km/h<br>Event Time: ${item.eventtime}`
                     );
+
+                    // Add heatmap data point
+                    heatmapData.push([item.latitude, item.longitude, 1]);
                 }
             });
 
+            // Adjust map view before rendering heatmap
             leaflet.setView([allAlarms.impacts[0].latitude, allAlarms.impacts[0].longitude], 17);
 
+            // **Invalidate size before adding heatmap**
+            setTimeout(() => {
+                leaflet.invalidateSize(); // Ensure map has correct dimensions
+
+                // Add heatmap after map is properly resized
+                let heat = L.heatLayer(heatmapData, {
+                    radius: 10,
+                    blur: 15,
+                    maxZoom: 17,
+                    max: 1
+                }).addTo(leaflet);
+
+            }, 500); // Delay heatmap initialization slightly
 
         } else {
             toastr.error('{{ __('messages.no_data_found') }}');
         }
+
         setTimeout(() => {
             leaflet.invalidateSize();
         }, 1500);
     }
 
-
     function overspeedLocations() {
+        console.log(allAlarms);
 
+        // Remove all existing layers except polygons
         leaflet.eachLayer(function(layer) {
-            if (layer instanceof L.Polygon && layer !== leafletTitleLayer) {} else {
+            if (!(layer instanceof L.Polygon) || layer === leafletTitleLayer) {
                 leaflet.removeLayer(layer);
             }
         });
 
-        leafletTitleLayer.addTo(leaflet)
-        addGeofences(allAlarms.geofences)
+        leafletTitleLayer.addTo(leaflet);
+        addGeofences(allAlarms.geofences);
 
-        if (allAlarms.OverSpeed !== undefined && allAlarms.OverSpeed.length != 0) {
+        // Check if OverSpeed data exists
+        if (allAlarms.OverSpeed && allAlarms.OverSpeed.length !== 0) {
+            let heatmapData = [];
+
             allAlarms.OverSpeed.forEach((item) => {
                 if (item.latitude !== null && item.longitude !== null) {
+                    // Add marker
                     const marker = L.marker([item.latitude, item.longitude], {
                         icon: redIcon
                     }).addTo(leaflet);
 
                     let operator_name = item?.operator?.name ?? 'No Operator';
+
                     marker.bindPopup(
-                        `Operator: ${operator_name}<br>Forklift: ${item.forklift.make} - ${item.forklift.reg_no}<br>Speed: ${(item.speed * 1.85).toFixed(1)} kmh<br>Event Time: ${item.eventtime}`
+                        `Operator: ${operator_name}<br>Forklift: ${item.forklift.make} - ${item.forklift.reg_no}<br>Speed: ${(item.speed * 1.85).toFixed(1)} km/h<br>Event Time: ${item.eventtime}`
                     );
+
+                    // Add heatmap data point
+                    heatmapData.push([item.latitude, item.longitude, 1]);
                 }
             });
 
+            // Adjust map view before rendering heatmap
             leaflet.setView([allAlarms.OverSpeed[0].latitude, allAlarms.OverSpeed[0].longitude], 17);
 
+            // **Invalidate size before adding heatmap**
+            setTimeout(() => {
+                leaflet.invalidateSize(); // Ensure map has correct dimensions
+
+                // Add heatmap after map is properly resized
+                let heat = L.heatLayer(heatmapData, {
+                    radius: 10,
+                    blur: 15,
+                    maxZoom: 17,
+                    max: 1
+                }).addTo(leaflet);
+
+            }, 500); // Delay heatmap initialization slightly
 
         } else {
             toastr.error('{{ __('messages.no_data_found') }}');
         }
+
         setTimeout(() => {
             leaflet.invalidateSize();
         }, 1500);
@@ -1427,12 +1517,14 @@
     function showHeatMap(alarmType) {
         console.log(allAlarms);
 
-        if (alarmType == 'hardAcceleration' && allAlarms.hardAcceleration !== undefined && allAlarms.hardAcceleration.length !== 0) {
+        if (alarmType == 'hardAcceleration' && allAlarms.hardAcceleration !== undefined && allAlarms.hardAcceleration
+            .length !== 0) {
             const heatmapData = processHeatMapData(allAlarms.hardAcceleration);
             renderHeatMap(heatmapData);
             $('#heatMapModal').modal('show');
 
-        } else if (alarmType == 'hardBraking' && allAlarms.hardBraking.length !== undefined && allAlarms.hardBraking.length !== 0) {
+        } else if (alarmType == 'hardBraking' && allAlarms.hardBraking.length !== undefined && allAlarms.hardBraking
+            .length !== 0) {
             const heatmapData = processHeatMapData(allAlarms.hardBraking);
             renderHeatMap(heatmapData);
             $('#heatMapModal').modal('show');

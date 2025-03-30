@@ -12,4 +12,7 @@ class Shift extends Model
     public function company(){
         return $this->hasOne(Company::class,'id','company_id');
     }
+    public function users(){
+        return $this->hasMany(User::class,'shift_id','id');
+    }
 }

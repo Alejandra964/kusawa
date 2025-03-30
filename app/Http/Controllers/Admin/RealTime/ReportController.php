@@ -310,11 +310,11 @@ class ReportController extends Controller
     {
         $fromDate = date('Y-m-d', strtotime($from));
         $toDate = date('Y-m-d', strtotime($to));
-    
+
         $result = ForkliftUsage::whereBetween('usage_date', [$fromDate, $toDate])
             ->selectRaw('SUM(working_hours) as total_working_hours, SUM(displacement_hours) as total_displacement_hours, SUM(traveling_hours) as total_traveling_hours')
             ->first();
-    
+
         return [
             'working_hours' => $result->total_working_hours ?? 0,
             'displacement_hours' => $result->total_displacement_hours ?? 0,

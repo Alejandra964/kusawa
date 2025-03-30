@@ -197,6 +197,7 @@ class ReportController extends Controller
 
     public function control()
     {
+        // dd("HI");
         return view('user.real_time.stats.control');
     }
 
