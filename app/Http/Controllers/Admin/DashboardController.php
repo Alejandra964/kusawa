@@ -274,41 +274,11 @@ class DashboardController extends Controller
         // $from = Carbon::now()->addHours(4)->startOfDay();
         // $to = Carbon::now()->addHours(4)->endOfDay();
         
-        $current_date = date('Y-m-d', strtotime('-4 hours'));
-        $from = Carbon::parse($current_date . ' 04:00:00');
-        $to   = Carbon::parse($current_date . ' 23:59:59');
-
-        // // Query the events for all forklifts within the adjusted time range
-        // $events = Event::whereBetween('event_time', [$from, $to])
-        //     ->orderBy('event_time')
-        //     ->get()
-        //     ->groupBy('forklift_id');
-
-        // $total_hours = 0;
-
-        // // Calculate the working hours for each forklift
-        // foreach ($events as $forkliftEvents) {
-        //     if ($forkliftEvents->isEmpty()) {
-        //         continue;
-        //     }
-
-        //     $firstEvent = $forkliftEvents->first();
-        //     $lastEvent = $forkliftEvents->last();
-
-        //     $firstPosition = json_decode($firstEvent->position);
-        //     $lastPosition = json_decode($lastEvent->position);
-
-        //     $firstAttributes = json_decode($firstPosition->attributes ?? '{}');
-        //     $lastAttributes = json_decode($lastPosition->attributes ?? '{}');
-
-        //     $startDisplacement = $firstAttributes->io449 ?? 0;
-        //     $endDisplacement = $lastAttributes->io449 ?? 0;
-
-        //     $displacementHours = ($endDisplacement - $startDisplacement) / 3600;
-
-        //     $total_hours += max($displacementHours, 0);
-        // }
-
+        $current_date = date('Y-m-d H:i', strtotime('+4 hours'));
+        $from = Carbon::parse((date('Y-m-d H:i:s', strtotime( Carbon::now()->startOfDay() . '+4 hours'))));
+ 
+        $to   = Carbon::parse($current_date);
+     
         return response()->json(['time' => $this->calculateForkliftWorkingHours($from,$to)]);
     }
 

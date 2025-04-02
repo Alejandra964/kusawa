@@ -29,10 +29,7 @@ class DashboardController extends Controller
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
 
-        // $current_date = date('Y-m-d', strtotime($request->from));
-        // $from = date('Y-m-d\TH:i:s\Z', strtotime('-4 hours', strtotime($request->from . 'T00:00:00Z')));
-        // $to = date('Y-m-d\TH:i:s\Z', strtotime('-4 hours', strtotime($$request->to . 'T23:59:59Z')));
-
+         
 
         $forklift_ids = Forklift::where('company_id', Auth::user()->company_id)->pluck('id');
 
@@ -1490,6 +1487,23 @@ public function maintenanceForklift(Request $request)
                 $H11_per_operator[$operatorId] = $H11;
                 $H11_all[] = $H11;
             }
+
+              
+            $allZero = empty(array_filter($H11_all, function($value) {
+                return $value != 0; // Loose comparison (0.0 == 0 is true)
+            }));
+            
+            if($allZero == true){
+                foreach ($operatorWorkingHours as $operatorId => $wh) {
+                    // $baseScore = ($wh > 0) ? $I28 : 0;
+                    // $finalScores[$operatorId]['details'][$weightKey] = ($weightValue / 100) * $baseScore;
+                    // $finalScores[$operatorId]['final'] += ($weightValue / 100) * $baseScore;
+                    $finalScores[$operatorId]['details'][$weightKey] = $weightValue;
+                    $finalScores[$operatorId]['final'] += $weightValue;
+                }
+                continue;
+            }
+
 
             // If we have fewer than 2 valid values, we cannot compute std dev: use base score.
             if (count($H11_all) < 2) {

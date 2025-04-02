@@ -163,10 +163,17 @@ class ReportsController extends Controller
     public function getAlarms(Request $request)
     {
         // dd($request->all());
-        $from_date = date('Y-m-d', strtotime($request->from));
-        $to_date = date('Y-m-d', strtotime($request->to . "+1 day"));
-        $from = $from_date . 'T04:00:00Z';
-        $to = $to_date . 'T04:00:59Z';
+        // $from_date = date('Y-m-d', strtotime($request->from));
+        // $to = date('Y-m-d\TH:i:s\Z', strtotime("+4 hours"));
+        // $from = $from_date . 'T04:00:00Z';
+        // $to = $to_date . 'T04:00:59Z';
+
+
+        $current_date = date('Y-m-d');
+        $from = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours', strtotime($current_date . 'T00:00:00Z')));
+        $to = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours'));
+        // dd($from,$to);
+
         $data =  $this->TcDeviceService->all_alarms($request->deviceId, $from, $to);
         // dd($data);
 

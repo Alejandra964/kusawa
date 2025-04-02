@@ -215,6 +215,7 @@ class TcDeviceService
         //         $device_ids .= "&";
         //     }
         // }
+        // dd($from,$to);
         $events = [];
         // $data = $device_ids . '&from=' . $from . '&to=' . $to;
         // $events = static::curl('/api/reports/events?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
@@ -242,7 +243,7 @@ class TcDeviceService
                 $data['alarms'][] = $event;
             } elseif ($event->type == 'geofenceEnter') {
                 $event->type = 'alarm';
-                $event->attributes = json_encode(["alarm" => "geofenceExit"]);
+                $event->attributes = json_encode(["alarm" => "geofenceEnter"]);
                 $data['alarms'][] = $event;
             } elseif ($event->type == 'ignitionOn') {
                 $data['activities'][] = $event;
@@ -473,7 +474,7 @@ class TcDeviceService
 
         $sessionId = session('cookie');
         $events = [];
-        $data = $device_ids . '&from=' . $from . '&to=' . $to . "&type=alarm";
+        $data = 'deviceId=' . $device_ids . '&from=' . $from . '&to=' . $to ;
         // dd($data);
         $events = static::curl('/api/reports/events?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
         // dd($events);
@@ -541,6 +542,7 @@ class TcDeviceService
             }
         }
 
+        // dd($data);
         return $data;
     }
 
