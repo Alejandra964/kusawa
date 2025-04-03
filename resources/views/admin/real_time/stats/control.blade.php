@@ -975,12 +975,12 @@
     function idle_operators() {
 
         $.ajax({
-            url: "{{ url('admin/stats/working/hours') }}" + "/" + $("#from").val() + "/" + $("#to").val(),
+            url: "{{ url('admin/devices/working/hours') }}",
             method: "GET",
             dataType: "json",
             success: function(data) {
 
-                $("#idle_count").html((data.time).toFixed(1) + " Hrs")
+                $("#idle_count").html((data.time.total_hours).toFixed(1) + " Hrs")
 
             }
         })
