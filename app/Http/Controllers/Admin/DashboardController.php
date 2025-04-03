@@ -273,13 +273,13 @@ class DashboardController extends Controller
         // Adjust the from and to times by adding 4 hours
         // $from = Carbon::now()->addHours(4)->startOfDay();
         // $to = Carbon::now()->addHours(4)->endOfDay();
-        
+
         $current_date = date('Y-m-d H:i', strtotime('+4 hours'));
-        $from = Carbon::parse((date('Y-m-d H:i:s', strtotime( Carbon::now()->startOfDay() . '+4 hours'))));
- 
+        $from = Carbon::parse((date('Y-m-d H:i:s', strtotime(Carbon::now()->startOfDay() . '+4 hours'))));
+
         $to   = Carbon::parse($current_date);
-     
-        return response()->json(['time' => $this->calculateForkliftWorkingHours($from,$to)]);
+
+        return response()->json(['time' => $this->calculateForkliftWorkingHours($from, $to)]);
     }
 
 
@@ -298,7 +298,7 @@ class DashboardController extends Controller
             $attributes = json_decode($position['attributes'] ?? '{}', true);
 
             $currentIo449 = $attributes['io449'] ?? 0;
-            if($currentIo449 == 0 ){
+            if ($currentIo449 == 0) {
                 continue;
             }
             $forkliftId = $event->forklift_id;
@@ -336,41 +336,41 @@ class DashboardController extends Controller
     {
         $now = Carbon::now(self::BOLIVIA_TIMEZONE);
         $companyId = auth()->user()->company_id;
-    
+
         // Get all operators from the current user's company who have shifts
         $operatorIds = User::where('company_id', $companyId)
             ->has('shift')
             ->pluck('id');
-    
+
         // Get all shifts for these operators in one query
-        $shifts = Shift::whereHas('users', function($q) use ($companyId) {
-                $q->where('company_id', $companyId);
-            })
-            ->with(['users' => function($q) {
+        $shifts = Shift::whereHas('users', function ($q) use ($companyId) {
+            $q->where('company_id', $companyId);
+        })
+            ->with(['users' => function ($q) {
                 $q->select('id', 'shift_id');
             }])
             ->get()
             ->keyBy('id');
-    
+
         // Get all events for these operators from today in one query
         $events = Event::whereIn('operator_id', $operatorIds)
             ->whereDate('event_time', $now->toDateString())
             ->get();
-    
+
         $totalOperatingHours = 0;
         $totalWorkingHours = 0;
         $forkliftUtilizations = [];
         $operatorShiftHours = [];
         $operatorForklifts = [];
-    
+
         // Pre-calculate shift times and active periods for all operators
         foreach ($operatorIds as $operatorId) {
             $user = User::with('shift')->find($operatorId);
             if (!$user->shift) continue;
-    
+
             $shiftStart = $this->parseShiftTime($user->shift->start, $now);
             $shiftEnd = $this->parseShiftTime($user->shift->end, $now);
-    
+
             // Handle overnight shifts
             if ($shiftEnd->lt($shiftStart)) {
                 if ($now->gte($shiftStart)) {
@@ -379,53 +379,53 @@ class DashboardController extends Controller
                     $shiftStart->subDay();
                 }
             }
-    
+
             // Only consider if current time is within or after shift
             if ($now->gte($shiftStart)) {
                 $currentShiftEnd = min($now, $shiftEnd);
                 $operatorShiftHours[$operatorId] = $shiftStart->diffInHours($currentShiftEnd, true);
             }
         }
-    
+
         // Group events by forklift first
         $eventsByForklift = $events->groupBy('forklift_id');
-    
+
         foreach ($eventsByForklift as $forkliftId => $forkliftEvents) {
             // Group by operator within this forklift
             $eventsByOperator = $forkliftEvents->groupBy('operator_id');
-            
+
             $forkliftWorkingHours = 0;
             $uniqueOperators = [];
-    
+
             foreach ($eventsByOperator as $operatorId => $operatorEvents) {
                 if (!isset($operatorShiftHours[$operatorId])) continue;
-    
+
                 $workingHours = $this->calculateWorkingHours($operatorEvents);
                 $forkliftWorkingHours += $workingHours;
                 $uniqueOperators[$operatorId] = true;
             }
-    
+
             // Count each operator only once per forklift
             $operatingHoursForForklift = 0;
             foreach (array_keys($uniqueOperators) as $operatorId) {
                 $operatingHoursForForklift += $operatorShiftHours[$operatorId];
             }
-    
+
             $forkliftUtilizations[$forkliftId] = [
                 'working_hours' => $forkliftWorkingHours,
                 'operating_hours' => $operatingHoursForForklift,
                 'operator_count' => count($uniqueOperators)
             ];
-    
+
             $totalWorkingHours += $forkliftWorkingHours;
             $totalOperatingHours += $operatingHoursForForklift;
         }
-    
+
         $fleetUtilization = 0;
         if ($totalOperatingHours > 0) {
             $fleetUtilization = ($totalWorkingHours / $totalOperatingHours) * 100;
         }
-    
+
         $utilization = round($fleetUtilization, 2);
 
         return $utilization  > 100 ? 100 : $utilization;
