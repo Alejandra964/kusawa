@@ -397,6 +397,7 @@ class DashboardController extends Controller
 
     public function operationalProductivity(Request $request)
     {
+        ini_set('memory_limit','512M');
         $current_date = date('Y-m-d');
         $from = new DateTime($current_date . 'T04:00:00Z');
         $to = new DateTime($current_date . 'T23:59:59Z');
