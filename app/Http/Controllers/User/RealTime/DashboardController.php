@@ -138,7 +138,7 @@ class DashboardController extends Controller
             $response[] = $object;
         }
 
-        $device_ids_str = implode('&deviceId=', $device_ids);
+        $device_ids_str = 'deviceId=' . implode('&deviceId=', $device_ids);
         $data = $this->TcDeviceService->alarms($device_ids_str, $from, $to);
         // dd($data);
         $events = $this->TcDeviceService->getExitGeofence($device_ids_str, $from, $to);
@@ -1007,7 +1007,7 @@ class DashboardController extends Controller
             }
         }
 
-        $device_ids_str = implode('&deviceId=', $device_array);
+        $device_ids_str ='deviceId=' . implode('&deviceId=', $device_array);
         $alarms = $this->TcDeviceService->alarms($device_ids_str, $from, $to);
         $exitGeofenceEvents = $this->TcDeviceService->getExitGeofence($device_ids_str, $from, $to);
 
@@ -1085,7 +1085,7 @@ class DashboardController extends Controller
             ->whereBetween('created_at', [$from, $to])
             ->get();
 
-        $device_ids_str = implode('&deviceId=', $device_ids);
+        $device_ids_str = 'deviceId=' . implode('&deviceId=', $device_ids);
         $data = $this->TcDeviceService->operatorAlarms($device_ids, $from, $to);
         $exitGeofenceEvents = $this->TcDeviceService->getExitGeofence($device_ids_str, $from, $to);
 
@@ -1206,7 +1206,7 @@ class DashboardController extends Controller
         $toDate = new DateTime($to);
         $difference = $fromDate->diff($toDate)->days + 1;
 
-        $device_ids_str = implode('&deviceId=', $device_ids);
+        $device_ids_str ='deviceId=' . implode('&deviceId=', $device_ids);
         $data = $this->TcDeviceService->operatorAlarms($device_ids, $from, $to);
         $exitGeofenceEvents = $this->TcDeviceService->getExitGeofence($device_ids_str, $from, $to);
 

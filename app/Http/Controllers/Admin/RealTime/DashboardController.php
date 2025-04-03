@@ -134,7 +134,7 @@ class DashboardController extends Controller
             $response[] = $object;
         }
 
-        $device_ids_str = implode('&deviceId=', $device_ids);
+        $device_ids_str = 'deviceId=' . implode('&deviceId=', $device_ids);
         $data = $this->TcDeviceService->alarms($device_ids_str, $from, $to);
         $events = $this->TcDeviceService->getExitGeofence($device_ids_str, $from, $to);
         $summary = $this->TcDeviceService->summary($device_ids_str, $from, $to);
@@ -431,18 +431,18 @@ class DashboardController extends Controller
         $found_position = 0;
 
         $closestPositions = Event::select('forklift_id', 'position', 'created_at')
-        ->whereRaw("(ABS(TIMESTAMPDIFF(SECOND, created_at, ?)))", [$from])
-        ->orderByRaw("ABS(TIMESTAMPDIFF(SECOND, created_at, ?))", [$from])
-        // ->groupBy('forklift_id')
-        // ->orderBy('created_at','desc')
-        ->get()->groupBy('forklift_id');
+            ->whereRaw("(ABS(TIMESTAMPDIFF(SECOND, created_at, ?)))", [$from])
+            ->orderByRaw("ABS(TIMESTAMPDIFF(SECOND, created_at, ?))", [$from])
+            // ->groupBy('forklift_id')
+            // ->orderBy('created_at','desc')
+            ->get()->groupBy('forklift_id');
 
 
         $driverChanged = Event::select('forklift_id', DB::raw('COUNT(DISTINCT operator_id) as operator_count'))
-        ->where('event_type', 'driverChanged')
-        ->whereBetween('created_at', [$from, $to])
-        ->groupBy('forklift_id')
-        ->get()->pluck('operator_count', 'forklift_id');
+            ->where('event_type', 'driverChanged')
+            ->whereBetween('created_at', [$from, $to])
+            ->groupBy('forklift_id')
+            ->get()->pluck('operator_count', 'forklift_id');
 
 
         foreach ($forklift as $key => $value) {
@@ -916,12 +916,12 @@ class DashboardController extends Controller
     {
         ini_set('memory_limit', '512M');
 
-       
+
         $current_date = date('Y-m-d', strtotime('now'));
         $from = date('Y-m-d\TH:i:s\Z', strtotime($current_date . ' 00:00:00 +4 hours'));
         $to = date('Y-m-d\TH:i:s\Z', strtotime($current_date . ' 23:59:59 +4 hours'));
 
- 
+
         $forkliftQuery = Forklift::where('id', '>', 0)
             ->with('device', 'company', 'warehouse')
             ->with('pending_maintenance', 'general_hours')
@@ -983,7 +983,7 @@ class DashboardController extends Controller
             }
         }
 
-        $device_ids_str = implode('&deviceId=', $device_array);
+        $device_ids_str = 'deviceId=' . implode('&deviceId=', $device_array);
         $alarms = $this->TcDeviceService->alarms($device_ids_str, $from, $to);
         $exitGeofenceEvents = $this->TcDeviceService->getExitGeofence($device_ids_str, $from, $to);
 
@@ -1058,7 +1058,7 @@ class DashboardController extends Controller
             ->whereBetween('created_at', [$from, $to])
             ->get();
 
-        $device_ids_str = implode('&deviceId=', $device_ids);
+        $device_ids_str = 'deviceId=' . implode('&deviceId=', $device_ids);
         $data = $this->TcDeviceService->operatorAlarms($device_ids, $from, $to);
         $exitGeofenceEvents = $this->TcDeviceService->getExitGeofence($device_ids_str, $from, $to);
 
@@ -1168,7 +1168,7 @@ class DashboardController extends Controller
         $toDate = new DateTime($to);
         $difference = $fromDate->diff($toDate)->days + 1;
 
-        $device_ids_str = implode('&deviceId=', $device_ids);
+        $device_ids_str = 'deviceId=' . implode('&deviceId=', $device_ids);
         $data = $this->TcDeviceService->operatorAlarms($device_ids, $from, $to);
         $exitGeofenceEvents = $this->TcDeviceService->getExitGeofence($device_ids_str, $from, $to);
 
@@ -1510,7 +1510,7 @@ class DashboardController extends Controller
     function scoringOperator(Request $request)
     {
 
-       
+
 
         // --- STEP 1: Fetch Operators and Weights ---
         $companyOperators = User::where('type', "Forklift Operator")
@@ -1645,12 +1645,12 @@ class DashboardController extends Controller
             }
 
 
-              
-            $allZero = empty(array_filter($H11_all, function($value) {
+
+            $allZero = empty(array_filter($H11_all, function ($value) {
                 return $value != 0; // Loose comparison (0.0 == 0 is true)
             }));
-            
-            if($allZero == true){
+
+            if ($allZero == true) {
                 foreach ($operatorWorkingHours as $operatorId => $wh) {
                     // $baseScore = ($wh > 0) ? $I28 : 0;
                     // $finalScores[$operatorId]['details'][$weightKey] = ($weightValue / 100) * $baseScore;
@@ -1691,7 +1691,6 @@ class DashboardController extends Controller
                 $finalScores[$operatorId]['details'][$weightKey] = $eventScore;
                 $finalScores[$operatorId]['final'] += $eventScore;
             }
-
         }
         foreach ($operatorWorkingHours as $operatorId => $wh) {
             $finalScores[$operatorId]['working_hours'] = $wh;
@@ -1772,7 +1771,7 @@ class DashboardController extends Controller
         foreach ($response as $operator) {
             $operator->score_details = $finalScores[$operator->id] ?? null;
         }
-        
+
         $warehouses = Warehouse::all();
 
         // dd($response[0]);
