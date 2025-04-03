@@ -38,7 +38,7 @@
             <div class="row">
                 <label class="col-md-1" style="  font-weight: bold;  margin-top: 10px;"
                     for="">{{ __('messages.from') }}:</label>
-                <input class="col-md-4 form-control " id="from" type="date" value="{{ date('Y-m-d') }}">
+                <input class="col-md-4 form-control " id="from" type="date" value="{{ date('Y-m-d',strtotime('-1 day')) }}">
 
                 <label class="col-md-1" style="font-weight: bold;margin-left: 80px;margin-top: 10px;"
                     for="">{{ __('messages.to') }}:</label>
@@ -86,7 +86,7 @@
                         <div style=" flex-grow: 1;display: flex;">
                             <div class="card p-2" style=" flex-grow: 1;height: 100%;">
                                 <div class="row">
-                                    <div class="mb-2 col-md-8">
+                                    <div class="mb-2 col-md-12">
                                         <h4 class="fs-4 bold-20"> {{ __('messages.operators_working') }}
                                         </h4>
                                         <div id="operatorChart" height="300" width="300"></div>
@@ -131,15 +131,15 @@
 
                                 <div class="col-md-12">
                                     <h4>{{ __('messages.working_hours') }}</h4>
-                                    <h2 class="px-5 py-1 text-primary"
-                                        style="color: #6b869b;font-size: 40px;font-weight: 700;" id="working_hours">
+                                    <h2 class="px-5 py-1 "
+                                        style="color: #88a59f;font-size: 40px;font-weight: 700;" id="working_hours">
                                         0 Hrs
                                     </h2>
                                 </div>
 
                                 <div class="col-md-12">
                                     <h4>{{ __('messages.displacement_hours') }}</h4>
-                                    <h2 class="px-5 py-1 text-primary"
+                                    <h2 class="px-5 py-1 "
                                         style="color: #6b869b;font-size: 40px;font-weight: 700;"
                                         id="displacement_hours">
                                         0 Hrs
@@ -147,10 +147,10 @@
                                 </div>
 
                                 <div class="col-md-12">
-                                    <h4>{{ __('messages.traveling_hours') }}</h4>
-                                    <h2 class="px-5 py-1 text-primary"
-                                        style="color: #6b869b;font-size: 40px;font-weight: 700;" id="traveling_hours">
-                                        0 Hrs
+                                    <h4>{{ __('messages.traveling_distance') }}</h4>
+                                    <h2 class="px-5 py-1 "
+                                        style="color: #8C6D73;font-size: 40px;font-weight: 700;" id="traveling_hours">
+                                        0 Km
                                     </h2>
                                 </div>
 
@@ -736,7 +736,7 @@
 <script src="https://unpkg.com/leaflet@1.8.0/dist/leaflet.js"
     integrity="sha512-BB3hKbKWOc9Ez/TAwyWxNXeoV9c1v6FIeYiBieIWkpLjauysF18NzgR1MBNBXf8/KABdlkX68nAhlwcDFLGPCQ=="
     crossorigin=""></script>
-<script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
+<script src="{{asset('assets/js/pages/features/maps/leaflet-heat.min.js')}}" ></script>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.37.1/apexcharts.min.js"></script>
 
@@ -898,13 +898,10 @@
                     "</h2>{{ __('messages.operators') }}");
 
                 // Define labels and values for the chart
+                
                 var labels = [
-                    '<div class="d-inline-block p-2" style="background-color: #6b869b;"><span class="fs-5 bold-20 d-inline-block">' +
-                    data.average_active_operators +
-                    ' </span>&nbsp;{{ __('messages.active_operators') }}</div>',
-                    '<div class="d-inline-block p-2" style="background-color: #8c6d73;"><span class="fs-5 bold-20 d-inline-block">' +
-                    data.average_non_active_operators +
-                    ' </span>&nbsp;{{ __('messages.not_active_operators') }}</div>'
+                    '{{ __('messages.active_operators') }}',
+                    '{{ __('messages.not_active_operators') }}'
                 ];
 
                 var values = [data.average_active_operators, data.average_non_active_operators];
@@ -1145,7 +1142,7 @@
                 $("#working_hours").html((parseFloat(data.working_hours) || 0).toFixed(1) + " Hrs");
                 $("#displacement_hours").html((parseFloat(data.displacement_hours) || 0).toFixed(1) +
                     " Hrs");
-                $("#traveling_hours").html((parseFloat(data.traveling_hours) || 0).toFixed(1) + " Hrs");
+                $("#traveling_hours").html((parseFloat(data.traveling_hours) || 0).toFixed(1) + " Km");
             }
         })
 

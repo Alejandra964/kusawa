@@ -14,6 +14,7 @@ use App\Models\Maintenance;
 use App\Models\Shift;
 use App\Services\TcDeviceService;
 use App\Models\User;
+use DateTime;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 
@@ -91,9 +92,10 @@ class DashboardController extends Controller
     //         }
     //     }
     //     $from = date('Y-m-d', strtotime('now'));
+    //     // $from =date('Y-m-d H:i:s', strtotime( Carbon::now()->startOfDay() . '+4 hours'));
     //     $from = $from . 'T04:00:00Z';
-    //     $to = date('Y-m-d', strtotime('+1 day'));
-    //     $to = $to . 'T04:00:00Z';
+    //     $to = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours'));
+    //     // $to = $to . 'T04:00:00Z';
     //     // $summary =  $this->TcDeviceService->summary($device_ids, $from, $to);
     //     $trips = $this->TcDeviceService->trips($device_ids, $from, $to);
 
@@ -101,7 +103,7 @@ class DashboardController extends Controller
     //     foreach ($trips as $value) {
     //         $hours += $value['totalDuration'];
     //     }
-    //     // dd($hours);
+    //     dd($hours);
     //     $hours = $hours;
     //     return response()->json(['time' => $hours]);
     // }
@@ -109,48 +111,17 @@ class DashboardController extends Controller
     public function working_hours(Request $request)
     {
         // Adjust the from and to times by adding 4 hours
-        $forklifts = Forklift::where('company_id', Auth::user()->company_id)->pluck('id')->toArray();
+        $forklifts = Forklift::where('company_id', Auth::user()->company_id)->where('device_id', '!=', null)->pluck('id')->toArray();
 
         // $from = Carbon::now()->addHours(4)->startOfDay();
         // $to = Carbon::now()->addHours(4)->endOfDay();
 
-        $current_date = date('Y-m-d', strtotime('-4 hours'));
-        $from = Carbon::parse($current_date . ' 04:00:00');
-        $to   = Carbon::parse($current_date . ' 23:59:59');
-
-        // dd($from,$to,date('Y-m-d H:', strtotime('now')));
-        // // Query the events for all forklifts within the adjusted time range
-        // $events = Event::whereBetween('event_time', [$from, $to])
-        //     ->orderBy('event_time')
-        //     ->whereIn('forklift_id', $forklifts)
-        //     ->get()
-        //     ->groupBy('forklift_id');
-
-        // $total_hours = 0;
-
-        // // Calculate the working hours for each forklift
-        // foreach ($events as $forkliftEvents) {
-        //     if ($forkliftEvents->isEmpty()) {
-        //         continue;
-        //     }
-
-        //     $firstEvent = $forkliftEvents->first();
-        //     $lastEvent = $forkliftEvents->last();
-
-        //     $firstPosition = json_decode($firstEvent->position);
-        //     $lastPosition = json_decode($lastEvent->position);
-
-        //     $firstAttributes = json_decode($firstPosition->attributes ?? '{}');
-        //     $lastAttributes = json_decode($lastPosition->attributes ?? '{}');
-
-        //     $startDisplacement = $firstAttributes->io449 ?? 0;
-        //     $endDisplacement = $lastAttributes->io449 ?? 0;
-
-        //     $displacementHours = ($endDisplacement - $startDisplacement) / 3600;
-
-        //     $total_hours += max($displacementHours, 0);
-        // }
-
+        $current_date = date('Y-m-d H:i', strtotime('+4 hours'));
+        $from = Carbon::parse((date('Y-m-d H:i:s', strtotime( Carbon::now()->startOfDay() . '+4 hours'))));
+ 
+        $to   = Carbon::parse($current_date);
+        // dd($current_date,$from,$to);
+ 
         return response()->json(['time' => $this->calculateForkliftWorkingHours($from,$to,$forklifts)]);
     }
 
@@ -199,9 +170,10 @@ class DashboardController extends Controller
         // Calculate total working hours across all forklifts
         $totalWorkingHours = array_sum($forkliftWorkingHours);
 
+        // dd($forkliftWorkingHours);
         return [
             'forklift_hours' => $forkliftWorkingHours,
-            'total_hours' => $totalWorkingHours
+            'total_hours' => number_format($totalWorkingHours,1)
         ];
     }
 

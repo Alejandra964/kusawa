@@ -97,8 +97,8 @@ class DashboardController extends Controller
         $forklift = $forkliftQuery->paginate($request->input('perPage', 10));
 
         $current_date = date('Y-m-d');
-        $from = date('Y-m-d\TH:i:s\Z', strtotime('-4 hours', strtotime($current_date . 'T00:00:00Z')));
-        $to = date('Y-m-d\TH:i:s\Z', strtotime('-4 hours', strtotime($current_date . 'T23:59:59Z')));
+        $from = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours', strtotime($current_date . 'T00:00:00Z')));
+        $to = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours', strtotime($current_date . 'T23:59:59Z')));
 
         $operators = User::where('type', 'Forklift Operator')->get()->keyBy('ibutton_key');
 
@@ -148,7 +148,7 @@ class DashboardController extends Controller
             }
 
             foreach ($data as $val) {
-                if ($object->position && $object->position->deviceId == $val['deviceId']) {
+                if (isset($object->position->deviceId) && $object->position->deviceId == $val['deviceId']) {
                     $object->braking = $val['hardBreaking'];
                     $object->impacts = $val['impacts'];
                     $object->accelerations = $val['harshAcceleration'];
@@ -243,8 +243,8 @@ class DashboardController extends Controller
     public function operationMaintenance(Request $request)
     {
         $current_date = date('Y-m-d', strtotime('now'));
-        $from = date('Y-m-d H:i:s', strtotime($current_date . ' 00:00:00 -4 hours'));
-        $to = date('Y-m-d H:i:s', strtotime($current_date . ' 23:59:59 -4 hours'));
+        $from = date('Y-m-d H:i:s', strtotime($current_date . ' 00:00:00 +4 hours'));
+        $to = date('Y-m-d H:i:s', strtotime($current_date . ' 23:59:59 +4 hours'));
 
         $forkliftQuery = Forklift::leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names FROM forklifts LEFT JOIN users ON FIND_IN_SET(users.id, forklifts.operator_id) > 0 GROUP BY forklifts.id) as operator_names'), 'forklifts.id', '=', 'operator_names.id')
             ->with('device', 'last_time_checklist', 'pending_maintenance', 'daily_observed', 'daily_observed.bad', 'general_hours', 'company', 'warehouse', 'latest_corrective')
@@ -394,8 +394,8 @@ class DashboardController extends Controller
         $from = new DateTime($current_date . 'T04:00:00Z');
         $to = new DateTime($current_date . 'T23:59:59Z');
 
-        $from->modify('-4 hours');
-        $to->modify('-4 hours');
+        $from->modify('+4 hours');
+        $to->modify('+4 hours');
 
         $from = $from->format('Y-m-d\TH:i:s\Z');
         $to = $to->format('Y-m-d\TH:i:s\Z');
@@ -633,8 +633,8 @@ class DashboardController extends Controller
         $from = new DateTime($current_date . 'T04:00:00Z');
         $to = new DateTime($current_date . 'T23:59:59Z');
 
-        $from->modify('-4 hours');
-        $to->modify('-4 hours');
+        $from->modify('+4 hours');
+        $to->modify('+4 hours');
 
         $from = $from->format('Y-m-d\TH:i:s\Z');
         $to = $to->format('Y-m-d\TH:i:s\Z');
@@ -863,8 +863,8 @@ class DashboardController extends Controller
         $from = new DateTime($current_date . 'T04:00:00Z');
         $to = new DateTime($current_date . 'T23:59:59Z');
 
-        $from->modify('-4 hours');
-        $to->modify('-4 hours');
+        $from->modify('+4 hours');
+        $to->modify('+4 hours');
 
         $from = $from->format('Y-m-d\TH:i:s\Z');
         $to = $to->format('Y-m-d\TH:i:s\Z');
@@ -914,10 +914,12 @@ class DashboardController extends Controller
 
     public function performanceForklift(Request $request)
     {
+        ini_set('memory_limit', '512M');
+
        
         $current_date = date('Y-m-d', strtotime('now'));
-        $from = date('Y-m-d\TH:i:s\Z', strtotime($current_date . ' 00:00:00 -4 hours'));
-        $to = date('Y-m-d\TH:i:s\Z', strtotime($current_date . ' 23:59:59 -4 hours'));
+        $from = date('Y-m-d\TH:i:s\Z', strtotime($current_date . ' 00:00:00 +4 hours'));
+        $to = date('Y-m-d\TH:i:s\Z', strtotime($current_date . ' 23:59:59 +4 hours'));
 
  
         $forkliftQuery = Forklift::where('id', '>', 0)
@@ -1017,6 +1019,7 @@ class DashboardController extends Controller
 
     public function performanceOperator(Request $request)
     {
+        ini_set('memory_limit', '512M');
         $operatorQuery = User::where('type', "Forklift Operator")->with('company', 'warehouse', 'daily_inspection');
         $forklift = Forklift::where('id', '>', 0)->with('device', 'warehouse')->get();
 
@@ -1044,8 +1047,8 @@ class DashboardController extends Controller
         }
 
         $current_date = date('Y-m-d');
-        $from = date('Y-m-d\TH:i:s\Z', strtotime('-4 hours', strtotime($current_date . 'T00:00:00Z')));
-        $to = date('Y-m-d\TH:i:s\Z', strtotime('-4 hours', strtotime($current_date . 'T23:59:59Z')));
+        $from = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours', strtotime($current_date . 'T00:00:00Z')));
+        $to = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours', strtotime($current_date . 'T23:59:59Z')));
 
         $fromDate = new DateTime($from);
         $toDate = new DateTime($to);
@@ -1140,6 +1143,7 @@ class DashboardController extends Controller
 
     public function performanceWarehouse(Request $request)
     {
+        ini_set('memory_limit', '512M');
         $warehouse = Warehouse::with('company')->paginate($request->input('perPage', 10));
         $forklift = Forklift::where('id', '>', 0)->with('device', 'warehouse')->get();
 
@@ -1157,8 +1161,8 @@ class DashboardController extends Controller
         }
 
         $current_date = date('Y-m-d');
-        $from = date('Y-m-d\TH:i:s\Z', strtotime('-4 hours', strtotime($current_date . 'T00:00:00Z')));
-        $to = date('Y-m-d\TH:i:s\Z', strtotime('-4 hours', strtotime($current_date . 'T23:59:59Z')));
+        $from = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours', strtotime($current_date . 'T00:00:00Z')));
+        $to = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours', strtotime($current_date . 'T23:59:59Z')));
 
         $fromDate = new DateTime($from);
         $toDate = new DateTime($to);
@@ -1272,7 +1276,7 @@ class DashboardController extends Controller
         $parameters = array_merge($defaultParameters, $alarmParameters);
 
         // --- STEP 2: Set Time Range and Fetch Events ---
-        $current_date = date('Y-m-d', strtotime('-4 hours'));
+        $current_date = date('Y-m-d', strtotime('+4 hours'));
         $from = Carbon::parse($current_date . ' 04:00:00');
         $to   = Carbon::parse($current_date . ' 23:59:59');
 
@@ -1536,7 +1540,7 @@ class DashboardController extends Controller
         ];
         $parameters = array_merge($defaultParameters, $alarmParameters);
         // --- STEP 2: Set Time Range and Fetch Events ---
-        $current_date = date('Y-m-d', strtotime('-4 hours'));
+        $current_date = date('Y-m-d', strtotime('+4 hours'));
         $from = Carbon::parse($current_date . ' 04:00:00');
         $to   = Carbon::parse($current_date . ' 23:59:59');
 
@@ -1640,6 +1644,23 @@ class DashboardController extends Controller
                 $H11_all[] = $H11;
             }
 
+
+              
+            $allZero = empty(array_filter($H11_all, function($value) {
+                return $value != 0; // Loose comparison (0.0 == 0 is true)
+            }));
+            
+            if($allZero == true){
+                foreach ($operatorWorkingHours as $operatorId => $wh) {
+                    // $baseScore = ($wh > 0) ? $I28 : 0;
+                    // $finalScores[$operatorId]['details'][$weightKey] = ($weightValue / 100) * $baseScore;
+                    // $finalScores[$operatorId]['final'] += ($weightValue / 100) * $baseScore;
+                    $finalScores[$operatorId]['details'][$weightKey] = $weightValue;
+                    $finalScores[$operatorId]['final'] += $weightValue;
+                }
+                continue;
+            }
+
             // If we have fewer than 2 valid values, we cannot compute std dev: use base score.
             if (count($H11_all) < 2) {
                 foreach ($operatorWorkingHours as $operatorId => $wh) {
@@ -1670,6 +1691,10 @@ class DashboardController extends Controller
                 $finalScores[$operatorId]['details'][$weightKey] = $eventScore;
                 $finalScores[$operatorId]['final'] += $eventScore;
             }
+
+        }
+        foreach ($operatorWorkingHours as $operatorId => $wh) {
+            $finalScores[$operatorId]['working_hours'] = $wh;
         }
         // dd($finalScores);
 
@@ -1793,7 +1818,7 @@ class DashboardController extends Controller
         $parameters = array_merge($defaultParameters, $alarmParameters);
 
         // --- STEP 2: Set Time Range and Fetch Events ---
-        $current_date = date('Y-m-d', strtotime('-4 hours'));
+        $current_date = date('Y-m-d', strtotime('+4 hours'));
         $from = Carbon::parse($current_date . ' 04:00:00');
         $to   = Carbon::parse($current_date . ' 23:59:59');
 

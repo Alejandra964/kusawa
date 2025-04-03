@@ -625,6 +625,7 @@ return [
     "emails" => "Correos electrónicos",
     "displacement_hours" => 'Horas de desplazamiento',
     "traveling_hours" => "Horas de desplazamiento",
+    "traveling_distance" => "Distancia Recorrida",
     "heat_map" => "Mapa de calor",
     "operators_working" => "Operadores trabajando",
     "active_operators" => "Operadores activos",

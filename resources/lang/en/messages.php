@@ -619,6 +619,7 @@ return [
     "postQuery" => "PostQuery",
     "emails" => "Emails",
     "displacement_hours" => "Displacement Hours",
+    "traveling_distance" => "Travelled Distance",
     "traveling_hours" => "Traveling Hours",
     "heat_map" => "Heat Map",
     "operators_working" => "Operators Working",

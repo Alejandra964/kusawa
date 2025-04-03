@@ -261,19 +261,18 @@
 
 
         $.ajax({
-            url: "{{ url('admin/stats/productivity/utilization') }}" + "/" + $("#from").val() + "/" + $("#to")
-                .val(),
+            url: "{{ url('admin/dashboard/fleet/utilization') }}",
             method: "GET",
             dataType: "json",
             success: function (data) {
-                var percentage = 100 * data.fit / (data.fit + data.not)
-                var value = data.fit.toFixed(0);
-                var minValue = 0;
-                var maxValue = data.fit + data.not
+                // var percentage = 100 * data.fit / (data.fit + data.not)
+                // var value = data.fit.toFixed(0);
+                // var minValue = 0;
+                // var maxValue = data.fit + data.not
                 var container = $("#progress_one");
                 var bar = container.find(".bar");
                 var val = container.find("#heading_one");
-                var perc = percentage
+                var perc = data
                 $({
                     p: 0
                 }).animate({

@@ -1534,32 +1534,32 @@
                 title: $('h3').text(),
                 orientation: 'landscape',
                 pageSize: 'LEGAL',
-                exportOptions: {
-                    columns: ':visible:not(:nth-child(6))'
-                },
+                // exportOptions: {
+                //     columns: ':visible:not(:nth-child(6))'
+                // },
 
             }, {
                 extend: 'print',
                 text: '{{ __('messages.print_pdf') }}',
                 title: $('h3').text(),
-                exportOptions: {
-                    columns: ':visible:not(:nth-child(6))',
-                },
+                // exportOptions: {
+                //     columns: ':visible:not(:nth-child(6))',
+                // },
             }, {
                 extend: 'excel',
                 text: '{{ __('messages.Excel') }}',
                 title: $('h3').text(),
-                exportOptions: {
-                    columns: ':visible:not(:nth-child(6))'
-                }
+                // exportOptions: {
+                //     columns: ':visible:not(:nth-child(6))'
+                // }
             },
             {
                 extend: 'copy',
                 text: '{{ __('messages.Copy') }}',
                 title: $('h3').text(),
-                exportOptions: {
-                    columns: ':visible:not(:nth-child(6))'
-                }
+                // exportOptions: {
+                //     columns: ':visible:not(:nth-child(6))'
+                // }
             }
 
             ],

@@ -2137,9 +2137,14 @@
         $(".forklifts").css("background-color", "");
         $(this).css("background-color", "#cfe4fd");
 
-        $(".info-table-header").trigger('click');
-
+        
         var data = JSON.parse($(this).attr('data'));
+        if (data.forklift.device != null) {
+            $("#tc_device_id").val(data.forklift.device.tc_device_id)
+            $(".info-table-header").trigger('click');
+        } else {
+            $("#tc_device_id").val(0)
+        }
         // console.log(data);
         selected = data
         let address = "-"
@@ -2188,11 +2193,7 @@
             $("#fork_state").html('{{ __('messages.machine_stop') }}');
             $("#contact").html('{{ __('messages.off') }}');
         }
-        if (data.forklift.device != null) {
-            $("#tc_device_id").val(data.forklift.device.tc_device_id)
-        } else {
-            $("#tc_device_id").val(0)
-        }
+         
         if (data.forklift.warehouse != null) {
             address = data.forklift.warehouse.name
         }

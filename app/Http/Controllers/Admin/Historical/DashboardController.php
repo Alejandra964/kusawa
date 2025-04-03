@@ -1342,6 +1342,21 @@ class DashboardController extends Controller
                 $H11_per_operator[$operatorId] = $H11;
                 $H11_all[] = $H11;
             }
+              
+            $allZero = empty(array_filter($H11_all, function($value) {
+                return $value != 0; // Loose comparison (0.0 == 0 is true)
+            }));
+            
+            if($allZero == true){
+                foreach ($operatorWorkingHours as $operatorId => $wh) {
+                    // $baseScore = ($wh > 0) ? $I28 : 0;
+                    // $finalScores[$operatorId]['details'][$weightKey] = ($weightValue / 100) * $baseScore;
+                    // $finalScores[$operatorId]['final'] += ($weightValue / 100) * $baseScore;
+                    $finalScores[$operatorId]['details'][$weightKey] = $weightValue;
+                    $finalScores[$operatorId]['final'] += $weightValue;
+                }
+                continue;
+            }
 
             // If we have fewer than 2 valid values, we cannot compute std dev: use base score.
             if (count($H11_all) < 2) {

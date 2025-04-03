@@ -202,7 +202,9 @@ class DashboardService
         $sessionId = Session('cookie');
  
         $from = date('Y-m-d 00:00:00', strtotime('today')); 
-        $current_time = time();
+        $current_time = strtotime('+4 hours');
+        // dd(date('Y-m-d H:i',$current_time));
+        // $current_time = date('Y-m-d 20:50:00', strtotime('today')); 
         $report = [];
 
         $total_summary = 0.0;
@@ -218,13 +220,15 @@ class DashboardService
             $to_time = str_replace(' ', 'T', date("Y-m-d H:i:s", strtotime('+4 hours' . $to))) . "Z";
             $data = $device_ids . '&from=' . $from_time . '&to=' . $to_time;
 
+            // if($i == 7)
+            // dd($from_time,$to_time);
             $summary = static::curl('/api/reports/summary?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
             $summary = json_decode($summary->response);
             // dd($summary);
 
             $object = new stdClass();
             if ($summary != null) {
-           
+        //    $total_summary+= $summary['engineHours'] / 3600000;
                 $object->summary = $summary;
                 $object->from = date("h a", strtotime($from));
                 $object->to = date("h a", strtotime($to));
@@ -236,9 +240,10 @@ class DashboardService
             array_push($report, $object);
             $from = $to;
         }
+        // die();  
        
 
-        // dd($report);
+        // dd($total_summary);
         return $report;
     }
 }
