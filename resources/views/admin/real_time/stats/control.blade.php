@@ -980,7 +980,7 @@
             dataType: "json",
             success: function(data) {
 
-                $("#idle_count").html((data.time.total_hours).toFixed(1) + " Hrs")
+                $("#idle_count").html((data.time.total_hours) + " Hrs")
 
             }
         })
