@@ -327,10 +327,10 @@
                                         </li>
 
                                         <li class="menu-item" id="warehouse_menu">
-                                            <a href="{{ url('/warehouse') }}"
+                                            <a href="{{ url('/warehouses') }}"
                                                 class=" menu-link">
                                                 <span
-                                                    class="menu-text">&nbsp;{{ __('messages.warehouse') }}</span>
+                                                    class="menu-text">&nbsp;{!! __('messages.warehouse') !!}</span>
                                             </a>
                                         </li>
                                         <li class="menu-item" id="forklifts_menu">

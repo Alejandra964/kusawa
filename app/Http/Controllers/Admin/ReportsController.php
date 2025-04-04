@@ -209,10 +209,7 @@ class ReportsController extends Controller
     public function getDevicePath(Request $request)
     {
         // dd($request->all());
-        $from_date = date('Y-m-d', strtotime('-4 hours'));
-        $from = $from_date . 'T04:00:00Z';
-        $to = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours'));
-        $data =  $this->TcDeviceService->playback("deviceId=" . $request->device, $from, $to);
+        $data =  $this->TcDeviceService->playback("deviceId=" . $request->device, $request->from, $request->to);
         // $response = 0;
         // dd($data);
 

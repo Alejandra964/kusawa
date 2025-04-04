@@ -38,7 +38,7 @@ class UserController extends Controller
     {
         if ($request->ajax()) {
             $users = User::where('type', '!=', 'superadmin')
-                ->where('type', '!=', 'Forklift Operator')
+                ->where('type', '!=', 'Forklift shift')
                 ->where('type', '!=', 'Admin')
                 ->where('type', '!=', 'Technician')
                 ->where('company_id', Auth::user()->company_id)

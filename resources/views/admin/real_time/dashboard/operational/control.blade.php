@@ -254,7 +254,7 @@
                             </div>
                         </div>
                         <div id="kt_card_widget_13_chart" class="row p-6">
-                            <div class="col-12 p-1">
+                            <div class="col-md-2 p-1">
                                 <a href="javascript:void(0);" id="show-route"><svg width="18" height="18"
                                         viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <mask id="mask0_35_74" style="mask-type:luminance" maskUnits="userSpaceOnUse"
@@ -285,6 +285,12 @@
                                                 fill="#389CFF" />
                                         </g>
                                     </svg> {{ __('messages.route') }}</a>
+                            </div>
+                            <div class="col-md-5">
+                                <input type="datetime-local" style="font-size: 10px;" class="form-control" id="start-date" value="{{ date('Y-m-d 00:00:00',strtotime('-4 hours')) }}">
+                            </div>
+                            <div class="col-md-5">
+                                <input type="datetime-local" style="font-size: 10px;" class="form-control" id="end-date" value="{{ date('Y-m-d 23:59:00',strtotime('-4 hours')) }}">
                             </div>
                         </div>
                     </div>
@@ -1903,8 +1909,8 @@
                 var today = new Date();
                 var starting_date = today.toLocaleDateString();
                 var ending_date = today.toLocaleDateString();
-                $("#start-date").val(today.toISOString().slice(0, 10))
-                $("#end-date").val(today.toISOString().slice(0, 10))
+                // $("#start-date").val(today.toISOString().slice(0, 10))
+                // $("#end-date").val(today.toISOString().slice(0, 10))
                 break;
         }
         var date_range = starting_date + ' - ' + ending_date;

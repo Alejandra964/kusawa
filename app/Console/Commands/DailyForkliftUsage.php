@@ -6,6 +6,7 @@ use App\Models\Forklift;
 use App\Models\ForkliftUsage;
 use App\Services\tc_DeviceService;
 use App\Models\Maintenance;
+use App\Models\Shift;
 use App\Services\TcDeviceService;
 use Carbon\Carbon;
 use DB;
@@ -45,6 +46,10 @@ class DailyForkliftUsage extends Command
         //         ->get();
 
         // dd($forkliftUsages);
+        $totalHoursByCompany = Shift::select('company_id', DB::raw('SUM(hours) as total_hours'))
+            ->groupBy('company_id')
+            ->pluck('total_hours', 'company_id');
+        // dd($totalHoursByCompany);
 
         // dd($from, $to);
         $startDate = new DateTime($from);
@@ -61,6 +66,8 @@ class DailyForkliftUsage extends Command
 
         $tripData = $this->deviceService->summary($deviceIdsFormatted, $fromDate, $toDate);
         $tripData = collect($tripData);
+
+
 
         foreach ($forkliftIds as $forkliftId) {
 
@@ -88,10 +95,12 @@ class DailyForkliftUsage extends Command
             $travelingHours = 0;
 
             $device = null;
+            $forklift = null;
             foreach ($forkliftDevices as $fork) {
                 if ($fork->id == $forkliftId) {
                     if ($fork->device != null) {
                         $device = $fork->device->tc_device_id;
+                        $forklift = $fork;
                         break;
                     }
                 }
@@ -154,6 +163,11 @@ class DailyForkliftUsage extends Command
 
             $productivity = $this->calculateProductivity($events);
 
+            $operating_hours = $totalHoursByCompany[$forklift->company_id] ?? 8;
+            $working_productivity = $workingHours * 100 / $operating_hours;
+            $driving_productivity = $displacementHours * 100 / $workingHours;
+
+
             DB::table('forklift_usages')->insert([
                 'forklift_id' => $forkliftId,
                 'operator_ids' => json_encode($operatorIds),
@@ -171,6 +185,9 @@ class DailyForkliftUsage extends Command
                 'geofence_exit_count' => $geofenceExitCount,
                 'ignition_contact_count' => $ignitionContactCount,
                 'productivity' => $productivity,
+                'operating_hours' => $operating_hours,
+                'working_productivity' => $working_productivity,
+                'driving_productivity' => $driving_productivity,
                 'corrective_maintenance_count' => $correctiveMaintenanceCount,
                 'preventive_maintenance_count' => $preventiveMaintenanceCount,
                 'general_maintenance_count' => $generalMaintenanceCount,
@@ -310,7 +327,7 @@ class DailyForkliftUsage extends Command
 
         foreach ($warehouseIds as $warehouseId) {
             $forkliftUsages = DB::table('forklift_usages')
-            ->where('created_at','>', $from)
+                ->where('created_at', '>', $from)
                 ->whereJsonContains('warehouse_ids', $warehouseId)
                 ->get();
 
@@ -331,10 +348,13 @@ class DailyForkliftUsage extends Command
             $geofenceExitCount = 0;
             $ignitionContactCount = 0;
             $productivity = 0;
-            $correctiveMaintenanceCount = 0;    
+            $correctiveMaintenanceCount = 0;
             $preventiveMaintenanceCount = 0;
             $generalMaintenanceCount = 0;
-
+            $operating_hours = 0;
+            $working_productivity = 0;
+            $driving_productivity = 0;
+            
             $forkliftIds = [];
             $operatorIds = [];
 
@@ -352,6 +372,9 @@ class DailyForkliftUsage extends Command
                 $geofenceExitCount += $usage->geofence_exit_count;
                 $ignitionContactCount += $usage->ignition_contact_count;
                 $productivity += $usage->productivity;
+                $operating_hours += $usage->operating_hours ?? 0;
+                $working_productivity += $usage->working_productivity ?? 0;
+                $driving_productivity += $usage->driving_productivity ?? 0;
                 $correctiveMaintenanceCount += $usage->corrective_maintenance_count;
                 $preventiveMaintenanceCount += $usage->preventive_maintenance_count;
                 $generalMaintenanceCount += $usage->general_maintenance_count;
@@ -381,6 +404,9 @@ class DailyForkliftUsage extends Command
                 'geofence_exit_count' => $geofenceExitCount,
                 'ignition_contact_count' => $ignitionContactCount,
                 'productivity' => $productivity,
+                'operating_hours' => $operating_hours,
+                'working_productivity' => $working_productivity,
+                'driving_productivity' => $driving_productivity,
                 'usage_date' => $from->toDateString(),
                 'created_at' => now(),
                 'updated_at' => now(),

@@ -369,7 +369,7 @@
                                             <a href="{{ url('admin/warehouses') }}"
                                                 class=" menu-link">
                                                 <span
-                                                    class="menu-text">&nbsp;{{ __('messages.warehouse') }}</span>
+                                                    class="menu-text">&nbsp;{!! __('messages.warehouse') !!}</span>
                                             </a>
                                         </li>
                                         <li class="menu-item" id="forklifts_menu">
@@ -419,6 +419,39 @@
                                                 </ul>
                                             </div>
                                         </li>
+                                        <li class="menu-item menu-item-submenu" id="scoring_menu"
+                                        aria-haspopup="true" data-menu-toggle="hover">
+                                        <a href="javascript:void(0);" class="menu-link menu-toggle">
+                                            <span
+                                                class="menu-text">&nbsp;{{ __('messages.scoring') }}</span>
+                                            <i class="menu-arrow"></i>
+                                        </a>
+                                        <div class="menu-submenu">
+                                            <ul class="menu-subnav">
+                                                <li class="menu-item" id="performance_equipment_menu">
+                                                    <a href="{{ url('admin/weights') }}"
+                                                        class="menu-link">
+                                                        <span
+                                                            class="menu-text">&nbsp;{{__('messages.weights')}}</span>
+                                                    </a>
+                                                </li>
+                                                <li class="menu-item" id="performance_operator_menu">
+                                                    <a href="{{ url('admin/limits') }}"
+                                                        class="menu-link">
+                                                        <span
+                                                            class="menu-text">&nbsp;{{__('messages.limits')}}</span>
+                                                    </a>
+                                                </li>
+                                                <li class="menu-item" id="performance_warehouse_menu">
+                                                    <a href="{{ url('admin/parameters') }}"
+                                                        class="menu-link">
+                                                        <span
+                                                            class="menu-text">&nbsp;{!! __('messages.parameters') !!}</span>
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </li>
                                         
 
                                     </ul>
