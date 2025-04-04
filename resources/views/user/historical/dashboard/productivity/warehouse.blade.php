@@ -494,7 +494,7 @@
                                         <td>{{ $value['working_hours'] }}
                                         </td>
 
-                                        <td>{{ $value->warehouse_names ?? '-' }}
+                                        <td>{{ $value->warehouse->name ?? '-' }}
                                         </td>
 
                                         <td>{{ $value->operator_names ?? 'Not Assigned' }}

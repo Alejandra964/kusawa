@@ -645,7 +645,7 @@
                                                                     <a href="{{ url('admin/historical/performance/warehouse') }}"
                                                                         class="menu-link">
                                                                         <span
-                                                                            class="menu-text">&nbsp;{{__('messages.warehouse')}}</span>
+                                                                        class="menu-text">&nbsp;{!!__('messages.warehouse')!!}</span>
                                                                     </a>
                                                                 </li>
                                                             </ul>
@@ -679,7 +679,7 @@
                                                                     <a href="{{ url('admin/historical/productivity/warehouse') }}"
                                                                         class="menu-link">
                                                                         <span
-                                                                            class="menu-text">&nbsp;{{__('messages.warehouse')}}</span>
+                                                                            class="menu-text">&nbsp;{!!__('messages.warehouse')!!}</span>
                                                                     </a>
                                                                 </li>
                                                             </ul>
@@ -706,7 +706,7 @@
                                                                     <a href="{{ url('admin/historical/maintenance/warehouse') }}"
                                                                         class="menu-link">
                                                                         <span
-                                                                            class="menu-text">&nbsp;{{__('messages.warehouse')}}</span>
+                                                                            class="menu-text">&nbsp;{!!__('messages.warehouse')!!}</span>
                                                                     </a>
                                                                 </li>
                                                             </ul>

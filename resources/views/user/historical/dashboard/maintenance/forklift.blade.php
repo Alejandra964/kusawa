@@ -287,7 +287,7 @@
                                                     </svg>
 
                                                     <span
-                                                        style="color:white">{{ __('messages.accumulated_hours_preventive') }}</span>
+                                                        style="color:white">{{ __('messages.preventive_maintenance') }}</span>
                                                 </div>
                                             </th>
 
@@ -320,7 +320,7 @@
                                                     </svg>
 
                                                     <span
-                                                        style="color:white">{{ __('messages.accumulated_hours_general') }}</span>
+                                                        style="color:white">{{ __('messages.general_maintenance') }}</span>
                                                 </div>
                                             </th>
 
