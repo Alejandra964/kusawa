@@ -27,7 +27,7 @@ class MaintenanceController extends Controller
     {
         if ($request->ajax()) {
             $forklifts = Forklift::where('company_id', Auth::user()->company_id)->pluck('id');
-            $data = Maintenance::whereIn('forklift_id', $forklifts)->where('status', 0)->with('forklift.company', 'user')->orderBy('created_at', 'DESC')->get();
+            $data = Maintenance::whereIn('forklift_id', $forklifts)->where('status', 0)->with('forklift.company','forklift.warehouse', 'user')->orderBy('created_at', 'DESC')->get();
             $response = $this->TcDeviceService->positions();
             foreach ($data as &$value) {
                 foreach ($response as $val) {

@@ -356,8 +356,7 @@
                                 </thead>
                                 <tbody class="text-left">
                                     @foreach ($warehouse as $value)
-                                        <tr class="forklifts" data="{{ json_encode($value) }}" style="cursor:pointer"
-                                            event-data="{{ isset($value->events) ? $value->events : '' }}"> 
+                                        <tr class="forklifts" data="{{ json_encode($value) }}" style="cursor:pointer"> 
                                             <td>{{ $value->warehouse->name ?? '-' }}</td>
                                             <td> {{ $value['preventive_maintenance_count'] ?? '-' }} </td>
 
@@ -560,7 +559,7 @@
         $("#historical_dashboard_toggle_menu").addClass("menu-item-open");
         $("#historical_maintenance_menu").addClass("menu-item-open");
         $("#historical_maintenance_warehouse_menu").addClass("menu-item-active");
-        $("#historical_maintenance_warehouse_menu .menu-text").addClass("text-light");
+        $("#historical_maintenance_warehouse_menu .menu-text").addClass("text-dark");
 
         const firstForklift = document.querySelector('.forklifts:first-child');
         if (firstForklift) {

@@ -343,32 +343,6 @@
                 @csrf
                 <div class="modal-body">
 
-                    {{-- <div class="form-group row">
-                        <label class="col-3 col-form-label">Feedback</label>
-                        <div class="col-9 col-form-label">
-                            <div class="radio-inline">
-
-                                <label class="radio radio-success">
-                                    <input type="radio" name="observation" value="0" checked="checked" />
-                                    <span></span>
-                                    Not Observed
-                                </label>
-                                <label class="radio radio-danger">
-                                    <input type="radio" name="observation" value="1" />
-                                    <span></span>
-                                    Observed
-                                </label>
-
-                            </div>
-                            <span class="form-text text-muted">How was the maintenance?</span>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label>{{ __('messages.description') }}</label>
-                        <textarea name="description" rows="4" class="form-control form-control-solid"
-                            cols="40"></textarea>
-                    </div> --}}
-
                     <p>{{ __('messages.sure_complete_maintenance') }}</p>
 
                 </div>
@@ -511,7 +485,7 @@
     $("#real_time_main_menu").addClass("menu-item-open");
     $("#dashboard_toggle_menu").addClass("menu-item-open");
     $("#GeoliftCare_menu").addClass("menu-item-active");
-    $("#GeoliftCare_menu .menu-text").addClass("text-light");
+    $("#GeoliftCare_menu .menu-text").addClass("text-dark");
 
     $(".type-maintenance").change(function () {
         if ($(this).val() == "Distance") {
@@ -612,17 +586,30 @@
                 }
             },
             {
-                data: 'user',
-                title: '{{ __("messages.technician") }}',
-                render: function (data, type, row) {
-                    return data ? data.name : '<span class="text-danger">Not Assigned</span>';
-                }
-            },
-            {
                 data: 'hours',
                 title: '{{ __("messages.hourmeter") }}',
                 render: function (data, type, row) {
                     return data;
+                }
+            },
+            {
+                data: 'preventive',
+                title: '{{ __("messages.type") }}',
+                render: function (data, type, row) {
+                    if (data == 1) {
+                        return "<span class=''>{{ __('messages.preventive') }}</span>"
+                    } else if (data == 2) {
+                        return "<span class=''>{{ __('messages.corrective') }}</span>"
+                    } else {
+                        return "<span class=''>{{ __('messages.general') }}</span>"
+                    }
+                }
+            }, 
+            {
+                data: 'workplace',
+                title: '{{ __("messages.workplace") }}',
+                render: function (data, type, row) {
+                    return data ?? '-';
                 }
             },
             {
@@ -668,19 +655,62 @@
                 }
             },
             {
-                data: 'engine_hours',
-                title: '{{ __("messages.work_hours") }}',
+                data: 'effective_work_hour',
+                title: '{{ __("messages.effective_work_hours") }}',
                 render: function (data, type, row) {
-                    return data;
+                    return data ?? '-';
                 }
             },
             {
-                data: 'company',
-                title: '{{ __("messages.maintenance_company") }}',
+                data: 'operational_eq',
+                title: '{{ __("messages.operational_equipment") }}',
                 render: function (data, type, row) {
-                    return data && data.name ? data.name : '-';
+                    return data ?? '-';
                 }
             },
+            {
+                data: 'maintenance_company',
+                title: '{{ __("messages.maintenance_company") }}',
+                render: function (data, type, row) {
+                    return data ?? '-';
+                }
+            },
+            {
+                data: 'user',
+                title: '{{ __("messages.technician") }}',
+                render: function (data, type, row) {
+                    return data ? data.name : '<span class="text-danger">Not Assigned</span>';
+                }
+            },
+            {
+                data: 'performed_repair',
+                title: '{{ __("messages.performed_repair") }}',
+                render: function (data, type, row) {
+                    return data ?? '-';
+                }
+            },
+            {
+                data: 'spare_part',
+                title: '{{ __("messages.spare_part") }}',
+                render: function (data, type, row) {
+                    return data ?? '-';
+                }
+            },
+            {
+                data: 'last_required_repair',
+                title: '{{ __("messages.last_required_repair") }}',
+                render: function (data, type, row) {
+                    return data ?? '-';
+                }
+            },
+            {
+                data: 'required_repair',
+                title: '{{ __("messages.required_repair") }}',
+                render: function (data, type, row) {
+                    return data ?? '-';
+                }
+            },
+           
             {
                 data: 'observation',
                 title: '{{ __("messages.observations") }}',
@@ -696,10 +726,10 @@
                 }
             },
             {
-                data: 'workplace',
-                title: '{{ __("messages.workplace") }}',
+                data: 'engine_hours',
+                title: '{{ __("messages.work_hours") }}',
                 render: function (data, type, row) {
-                    return data ?? '-';
+                    return data;
                 }
             },
             // {
@@ -749,20 +779,19 @@
                 }
 
             }, {
-                data: 'preventive',
-                title: '{{ __("messages.type") }}',
-                render: function (data, type, row) {
-                    if (data == 1) {
-                        return "<span class=''>{{ __('messages.preventive') }}</span>"
-                    } else if (data == 2) {
-                        return "<span class=''>{{ __('messages.corrective') }}</span>"
-                    } else {
-                        return "<span class=''>{{ __('messages.general') }}</span>"
-                    }
-                }
-            }, {
                 data: 'description',
                 title: '{{ __("messages.description") }}',
+            }
+            , {
+                data: 'image',
+                title: '{{ __("messages.image") }}',
+                render: function(data){
+                    if(data == null){
+                        return '-'
+                    }
+                    var  path = "{{ asset('/') }}" + "/" + data;
+                    return "<img src='" +data +"' height='120' width='120'>";
+                }
             }, {
                 data: 'status',
                 title: '{{ __("messages.status") }}',

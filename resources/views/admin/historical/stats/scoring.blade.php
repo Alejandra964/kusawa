@@ -190,7 +190,7 @@
             $("#historical_main_menu").addClass("menu-item-open");
             $("#historical_stats_main_menu").addClass("menu-item-open");
             $("#historical_stats_scoring_menu").addClass("menu-item-active");
-            $("#historical_stats_scoring_menu .menu-text").addClass("text-light");
+            $("#historical_stats_scoring_menu .menu-text").addClass("text-dark");
 
             var forkliftScoreChart
             var operatorScoreChart

@@ -744,7 +744,7 @@
     $("#historical_main_menu").addClass("menu-item-open");
     $("#historical_stats_main_menu").addClass("menu-item-open");
     $("#historical_stats_control_menu").addClass("menu-item-active");
-    $("#historical_stats_control_menu .menu-text").addClass("text-light");
+    $("#historical_stats_control_menu .menu-text").addClass("text-dark");
 
     var leaflet = L.map('map', {
         center: [-16.887074, -64.709964],

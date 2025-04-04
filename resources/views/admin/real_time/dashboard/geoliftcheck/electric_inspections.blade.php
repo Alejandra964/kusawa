@@ -139,7 +139,7 @@
     $("#dashboard_toggle_menu").addClass("menu-item-open");
     $("#geolift_menu").addClass("menu-item-open");
     $("#type2_menu").addClass("menu-item-active");
-    $("#type2_menu .menu-text").addClass("text-light");
+    $("#type2_menu .menu-text").addClass("text-dark");
 
     $(document).ready(function () {
 

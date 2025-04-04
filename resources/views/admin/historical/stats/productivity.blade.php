@@ -292,7 +292,7 @@
     $("#historical_main_menu").addClass("menu-item-open");
     $("#historical_stats_main_menu").addClass("menu-item-open");
     $("#historical_stats_productivity_menu").addClass("menu-item-active");
-    $("#historical_stats_productivity_menu .menu-text").addClass("text-light");
+    $("#historical_stats_productivity_menu .menu-text").addClass("text-dark");
 
     $("#search").on('click', function () {
         grossUtilization()

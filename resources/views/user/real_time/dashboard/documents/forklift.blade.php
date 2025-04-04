@@ -831,7 +831,7 @@
         $("#dashboard_toggle_menu").addClass("menu-item-open");
         $("#documents_menu").addClass("menu-item-open");
         $("#document_forklift_menu").addClass("menu-item-active");
-        $("#document_forklift_menu .menu-text").addClass("text-light");
+        $("#document_forklift_menu .menu-text").addClass("text-dark");
 
         const firstForklift = document.querySelector('.forklifts:first-child');
         if (firstForklift) {

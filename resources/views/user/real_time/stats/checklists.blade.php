@@ -28,6 +28,17 @@
         }
     </style>
 </head>
+<div class="row mb-2">
+    <div class="col-md-2">
+    </div>
+    <div class="col-md-8">
+    </div>
+    <div class="col-md-2">
+        <a href="{{url('/historical/stats/checklists')}}" class="btn text-light"
+                                        style="background-color:#6B869B; border-radius: 20px;">{{__('messages.previous_periods')}}</a>
+    </div>
+</div>
+
 <div id="kt_app_content " class="app-content  flex-column-fluid pt-0">
     <div id="kt_app_content_container" class="app-container  container-xxl ">
         <div class="row gy-5 g-xl-10">

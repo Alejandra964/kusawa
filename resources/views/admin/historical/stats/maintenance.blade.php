@@ -148,7 +148,7 @@
     $("#historical_main_menu").addClass("menu-item-open");
     $("#historical_stats_main_menu").addClass("menu-item-open");
     $("#historical_stats_maintenance_menu").addClass("menu-item-active");
-    $("#historical_stats_maintenance_menu .menu-text").addClass("text-light");
+    $("#historical_stats_maintenance_menu .menu-text").addClass("text-dark");
 
 
     $("#search").on('click', function () {

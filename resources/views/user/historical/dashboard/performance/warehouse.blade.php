@@ -613,10 +613,21 @@
                                     </tr>
                                 </thead>
                                 <tbody class="text-left">
+                                    @php
+                                        // Initialize totals for each column
+                                        $working_hours_total = 0;
+                                        $impact_count_total = 0;
+                                        $idling_count_total = 0;
+                                        $overspeed_count_total = 0;
+                                        $harsh_braking_count_total = 0;
+                                        $excessive_acceleration_count_total = 0;
+                                        $harsh_cornering_count_total = 0;
+                                        $geofence_exit_count_total = 0;
+                                        $count = count($warehouse); // Total number of rows for average calculation
+                                    @endphp
+                                
                                     @foreach ($warehouse as $value)
-                                        <tr class="forklifts" style="cursor:pointer"
-                                            {{--    event-data="{{ isset($value->events) ? $value->events : '' }}" --}}
-                                            >
+                                        <tr class="forklifts" style="cursor:pointer">
                                             <td>{{ $value->warehouse->name ?? '-' }}</td>
                                             <td>{{ $value['working_hours'] }}</td>
                                             <td>{{ $value['impact_count'] }}</td>
@@ -627,7 +638,32 @@
                                             <td>{{ $value['harsh_cornering_count'] }}</td>
                                             <td>{{ $value['geofence_exit_count'] }}</td>
                                         </tr>
+                                
+                                        @php
+                                            // Sum up each column's value
+                                            $working_hours_total += $value['working_hours'] ?? 0;
+                                            $impact_count_total += $value['impact_count'] ?? 0;
+                                            $idling_count_total += $value['idling_count'] ?? 0;
+                                            $overspeed_count_total += $value['overspeed_count'] ?? 0;
+                                            $harsh_braking_count_total += $value['harsh_braking_count'] ?? 0;
+                                            $excessive_acceleration_count_total += $value['excessive_acceleration_count'] ?? 0;
+                                            $harsh_cornering_count_total += $value['harsh_cornering_count'] ?? 0;
+                                            $geofence_exit_count_total += $value['geofence_exit_count'] ?? 0;
+                                        @endphp
                                     @endforeach
+                                
+                                    {{-- Add an AVG row at the end --}}
+                                    <tr class="font-weight-bold bg-secondary">
+                                        <td>AVG</td>
+                                        <td>{{ $count > 0 ? number_format($working_hours_total / $count, 2) : 0 }}</td>
+                                        <td>{{ $count > 0 ? number_format($impact_count_total / $count, 0) : 0 }}</td>
+                                        <td>{{ $count > 0 ? number_format($idling_count_total / $count, 0) : 0 }}</td>
+                                        <td>{{ $count > 0 ? number_format($overspeed_count_total / $count, 0) : 0 }}</td>
+                                        <td>{{ $count > 0 ? number_format($harsh_braking_count_total / $count, 0) : 0 }}</td>
+                                        <td>{{ $count > 0 ? number_format($excessive_acceleration_count_total / $count, 0) : 0 }}</td>
+                                        <td>{{ $count > 0 ? number_format($harsh_cornering_count_total / $count, 0) : 0 }}</td>
+                                        <td>{{ $count > 0 ? number_format($geofence_exit_count_total / $count, 0) : 0 }}</td>
+                                    </tr>
                                 </tbody>
                             </table>
                         </div>
@@ -723,7 +759,7 @@
         $("#historical_dashboard_toggle_menu").addClass("menu-item-open");
         $("#historical_performance_menu").addClass("menu-item-open");
         $("#historical_performance_warehouse_menu").addClass("menu-item-active");
-        $("#historical_performance_warehouse_menu .menu-text").addClass("text-light");
+        $("#historical_performance_warehouse_menu .menu-text").addClass("text-dark");
 
         const firstForklift = document.querySelector('.operators:first-child');
         if (firstForklift) {

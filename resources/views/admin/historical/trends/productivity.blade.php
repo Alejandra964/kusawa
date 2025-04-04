@@ -133,7 +133,7 @@
     $("#historical_dashboard_toggle_menu").addClass("menu-item-open");
     $("#historical_trends_main_menu").addClass("menu-item-open");
     $("#historical_trends_productivity_menu").addClass("menu-item-active");
-    $("#historical_trends_productivity_menu .menu-text").addClass("text-light");
+    $("#historical_trends_productivity_menu .menu-text").addClass("text-dark");
 
     var months = [];
     var years = [];

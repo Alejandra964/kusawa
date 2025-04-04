@@ -1845,7 +1845,7 @@
         $("#dashboard_toggle_menu").addClass("menu-item-open");
         $("#operational_menu").addClass("menu-item-open");
         $("#control_menu").addClass("menu-item-active");
-        $("#control_menu .menu-text").addClass("text-light");
+        $("#control_menu .menu-text").addClass("text-dark");
 
         const firstForklift = document.querySelector('.forklifts:first-child');
         if (firstForklift) {
