@@ -1197,7 +1197,7 @@
             method: "GET",
             dataType: "json",
             success: function (data) {
-                $("#fleet_utilization").html(data + "%")
+                $("#fleet_utilization").html(data.fleet_utilization + "%")
 
             }
         });
