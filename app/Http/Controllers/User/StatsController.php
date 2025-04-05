@@ -699,7 +699,7 @@ class StatsController extends Controller
             $from = $from . 'T04:00:00Z';
             $to = $to . 'T23:59:59Z';
         } else {
-            $current_date = date('Y-m-d', strtotime('now'));
+            $current_date = date('Y-m-d', strtotime('-4 hours'));
             $from = $current_date . 'T04:00:00Z';
             $to = $current_date . 'T23:59:59Z';
         }
@@ -859,7 +859,7 @@ class StatsController extends Controller
             $from = $request->from . 'T04:00:00Z';
             $to = $request->to . 'T23:59:59Z';
         } else {
-            $current_date = date('Y-m-d', strtotime('now'));
+            $current_date = date('Y-m-d', strtotime('-4 hours'));
             $from = $current_date . 'T04:00:00Z';
             $to = $current_date . 'T23:59:59Z';
         }
@@ -932,7 +932,7 @@ class StatsController extends Controller
             $from = $request->from . 'T04:00:00Z';
             $to = date('Y-m-d', strtotime($request->to . "+1 day")) . 'T04:00:00Z';
         } else {
-            $current_date = date('Y-m-d', strtotime('now'));
+            $current_date = date('Y-m-d', strtotime('-4 hours'));
             $from = $current_date . 'T04:00:00Z';
             $to = date('Y-m-d', strtotime($current_date . "+1 day")) . 'T04:00:00Z';
             // $to = $current_date . 'T23:59:59Z';

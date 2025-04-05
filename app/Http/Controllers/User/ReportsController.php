@@ -130,7 +130,7 @@ class ReportsController extends Controller
             $from = $request->from . 'T04:00:00Z';
             $to = $request->to . 'T23:59:59Z';
         } else {
-            $current_date = date('Y-m-d', strtotime('now'));
+            $current_date = date('Y-m-d', strtotime('-4 hours'));
             $from = $current_date . 'T04:00:00Z';
             $to = $current_date . 'T23:59:59Z';
         }
@@ -222,10 +222,9 @@ class ReportsController extends Controller
     public function getDevicePath(Request $request)
     {
         // dd($request->all());
-        $from_date = date('Y-m-d', strtotime($request->from));
-        $to_date = date('Y-m-d', strtotime($request->to . "+1 day"));
-        $from = $from_date . 'T00:00:00Z';
-        $to = $to_date . 'T04:00:59Z';
+        $from_date = date('Y-m-d', strtotime('-4 hours'));
+        $from = $from_date . 'T04:00:00Z';
+        $to = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours'));
         $data =  $this->TcDeviceService->playback("deviceId=" . $request->device, $from, $to);
         return $data;
     }
@@ -236,7 +235,7 @@ class ReportsController extends Controller
             $from = $request->from . ' 00:00:00';
             $to = $request->to . ' 23:59:59';
         } else {
-            $current_date = date('Y-m-d', strtotime('now'));
+            $current_date = date('Y-m-d', strtotime('-4 hours'));
             $from = $current_date . ' 00:00:00';
             $to = $current_date . ' 23:59:59';
         }
@@ -311,7 +310,7 @@ class ReportsController extends Controller
             $from = $request->from . 'T04:00:00Z';
             $to = $request->to . 'T23:59:59Z';
         } else {
-            $current_date = date('Y-m-d', strtotime('now'));
+            $current_date = date('Y-m-d', strtotime('-4 hours'));
             $from = $current_date . 'T04:00:00Z';
             $to = $current_date . 'T23:59:59Z';
         }
@@ -486,7 +485,7 @@ class ReportsController extends Controller
             $from = $request->from . 'T04:00:00Z';
             $to = $request->to . 'T23:59:59Z';
         } else {
-            $current_date = date('Y-m-d', strtotime('now'));
+            $current_date = date('Y-m-d', strtotime('-4 hours'));
             $from = $current_date . 'T04:00:00Z';
             $to = $current_date . 'T23:59:59Z';
         }
@@ -593,7 +592,7 @@ class ReportsController extends Controller
             $from = date('Y-m-d', strtotime($request->from)) . 'T04:00:00Z';
             $to = date('Y-m-d', strtotime($request->to)) . 'T23:59:59Z';
         } else {
-            $current_date = date('Y-m-d', strtotime('now'));
+            $current_date = date('Y-m-d', strtotime('-4 hours'));
             $from = $current_date . 'T04:00:00Z';
             $to = $current_date . 'T23:59:59Z';
         }
@@ -773,7 +772,7 @@ class ReportsController extends Controller
             $from = $request->from . 'T04:00:00Z';
             $to = $request->to . 'T23:59:59Z';
         } else {
-            $current_date = date('Y-m-d', strtotime('now'));
+            $current_date = date('Y-m-d', strtotime('-4 hours'));
             $from = $current_date . 'T04:00:00Z';
             $to = $current_date . 'T23:59:59Z';
         }
@@ -1059,7 +1058,7 @@ class ReportsController extends Controller
             $from = $request->from . 'T04:00:00Z';
             $to = $request->to . 'T23:59:59Z';
         } else {
-            $current_date = date('Y-m-d', strtotime('now'));
+            $current_date = date('Y-m-d', strtotime('-4 hours'));
             $from = $current_date . 'T04:00:00Z';
             $to = $current_date . 'T23:59:59Z';
         }
@@ -1098,7 +1097,7 @@ class ReportsController extends Controller
             $from = $request->from . 'T04:00:00Z';
             $to = $request->to . 'T23:59:59Z';
         } else {
-            $current_date = date('Y-m-d', strtotime('now'));
+            $current_date = date('Y-m-d', strtotime('-4 hours'));
             $from = $current_date . 'T04:00:00Z';
             $to = $current_date . 'T23:59:59Z';
         }
@@ -1131,7 +1130,7 @@ class ReportsController extends Controller
             $from = $request->from . 'T04:00:00Z';
             $to = $request->to . 'T23:59:59Z';
         } else {
-            $current_date = date('Y-m-d', strtotime('now'));
+            $current_date = date('Y-m-d', strtotime('-4 hours'));
             $from = $current_date . 'T04:00:00Z';
             $to = $current_date . 'T23:59:59Z';
         }
@@ -1220,7 +1219,7 @@ class ReportsController extends Controller
             $from = $request->from . 'T04:00:00Z';
             $to = $request->to . 'T23:59:59Z';
         } else {
-            $current_date = date('Y-m-d', strtotime('now'));
+            $current_date = date('Y-m-d', strtotime('-4 hours'));
             $from = $current_date . 'T04:00:00Z';
             $to = $current_date . 'T23:59:59Z';
         }
@@ -1320,7 +1319,7 @@ class ReportsController extends Controller
             $from = $request->from . 'T04:00:00Z';
             $to = date('Y-m-d', strtotime($request->to . "+1 day")) . 'T04:00:00Z';
         } else {
-            $current_date = date('Y-m-d', strtotime('now'));
+            $current_date = date('Y-m-d', strtotime('-4 hours'));
             $from = $current_date . 'T04:00:00Z';
             $to = date('Y-m-d', strtotime($current_date . "+1 day")) . 'T04:00:00Z';
             // $to = $current_date . 'T23:59:59Z';

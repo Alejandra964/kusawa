@@ -283,6 +283,10 @@
                                         style="background-color:#6B869B; border-radius: 20px;">By
                                         Warehouse</a>
                                 </div>
+                                <div class="col-md-3">
+                                    <a href="{{url('historical/productivity/forklifts')}}" class="btn text-light"
+                                        style="background-color:#6B869B; border-radius: 20px;">{{__('messages.previous_periods')}}</a>
+                                </div>
                             </div>
                             <table id="forklift_table" class="table mb-0">
                                 <thead>
@@ -775,9 +779,6 @@
                                             </div>
                                         </th> --}}
 
-
-
-
                                     </tr>
                                 </thead>
                                 <tbody class="text-left">
@@ -786,7 +787,7 @@
                                     @php($total_driving = 0)
                                     @php($total_working = 0)
                                     @php($total_movement = 0)
-                                    @php($total_ignition = 0)
+                                    @php($total_use = 0)
 
                                     @php($counter = 0)
                                     @foreach ($response as $key => $value)
@@ -871,7 +872,7 @@
                                            
                                         </tr>
                                         @php($total_utilization +=(int) $value->utilization)
-                                        @php($total_ignition +=  $value->working_hours /24)
+                                        @php($total_use +=  $value->working_hours /24)
                                         @php($total_working +=  $value->working_hours)
                                         @php($total_movement +=  $value->movement_hours)
                                         @php($total_driving += (float) $value->drivingProductivity)
@@ -885,12 +886,11 @@
                                         </th>
                                         <th>{{ number_format($total_driving, 1) }} km </th>
                                         <th>0 kg</th>
-                                        <th>{{ number_format($total_ignition / ($counter == 0 ? 1 : $counter), 0) }}%
-                                        </th>
-                                        <th>{{ number_format($total_working, 1) }}  </th>
+                                        <th>{{ number_format($total_use / ($counter == 0 ? 1 : $counter), 1) }}%</th>
                                         <th>{{ number_format($total_movement, 1) }}  </th>
-                                        <th>{{ number_format($total_idle / ($counter == 0 ? 1 : $counter), 0) }} mins
-                                        </th>
+                                        <th>{{ number_format($total_working, 1) }}  </th>
+                                        <th>{{ number_format($total_idle, 0) }} </th>
+                                        <th> </th>
                                     </tr>
                                 </tbody>
                             </table>

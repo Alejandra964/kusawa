@@ -108,7 +108,7 @@ class DashboardController extends Controller
     //     return response()->json(['time' => $hours]);
     // }
 
-    public function working_hours(Request $request)
+    public function working_hours()
     {
         // Adjust the from and to times by adding 4 hours
         $forklifts = Forklift::where('company_id', Auth::user()->company_id)->where('device_id', '!=', null)->pluck('id')->toArray();
@@ -116,11 +116,13 @@ class DashboardController extends Controller
         // $from = Carbon::now()->addHours(4)->startOfDay();
         // $to = Carbon::now()->addHours(4)->endOfDay();
 
-        $current_date = date('Y-m-d H:i:s', strtotime('+4 hours'));
-        $from = Carbon::parse((date('Y-m-d H:i:s', strtotime(Carbon::now()->startOfDay() . '+4 hours'))));
+        $current_date = date('Y-m-d', strtotime('-4 hours'));
+        $from = Carbon::parse((date('Y-m-d 04:00:00', strtotime('-4 hours'))));
 
-        $to   = Carbon::parse($current_date);
-        // dd($current_date,$from,$to);
+        $to   = Carbon::parse(date('Y-m-d H:i:s', strtotime('now')));
+ 
+
+        // dd($now,  date('Y-m-d H:i:s', strtotime('now')),$current_date,$from,$to);
 
         return response()->json(['time' => $this->calculateForkliftWorkingHours($from, $to, $forklifts)]);
     }
@@ -178,6 +180,77 @@ class DashboardController extends Controller
         ];
     }
 
+
+    public function fleetUtilization()
+    {
+
+        $now = Carbon::now(self::BOLIVIA_TIMEZONE);
+        $companyId = auth()->user()->company_id;
+    
+        // 1. Get shift boundaries for the company
+        $shifts = Shift::where('company_id', $companyId)->get();
+        $earliestStart = $shifts->min('start'); // "08:00"
+        $latestEnd = $shifts->max('end');       // "23:59"
+    
+        // 2. Parse shift times as today's datetime in Bolivia timezone
+        $shiftStart = $this->parseShiftTime($earliestStart, $now);
+        $shiftEnd = $this->parseShiftTime($latestEnd, $now);
+    
+        // Handle overnight shifts
+        if ($shiftEnd->lt($shiftStart)) {
+            $shiftEnd->addDay();
+        }
+    
+        // Calculate operating hours (from shift start to current time, but not beyond shift end)
+        $currentEnd = $now->gte($shiftStart) ? min($now, $shiftEnd) : $shiftStart;
+        $operatingHours = $shiftStart->diffInMinutes($currentEnd) / 60;
+    
+        // 3. Get all forklift events for today (Bolivia time)
+        // $utcStart = $shiftStart->setTimezone('UTC');
+        $utcStart = $now->copy()->startOfDay()->setTimezone('UTC');
+        $utcEnd = $now->copy()->setTimezone('UTC');
+        // dd($utcStart,$utcEnd,$operatingHours);
+
+        $forklift_ids = Forklift::where('company_id',Auth::user()->company_id)->pluck('id')->toArray();
+    
+        // dd($now,$utcStart,$utcEnd);
+
+        $forkliftEvents = Event::whereIn('forklift_id', $forklift_ids)
+            ->whereBetween('event_time', [$utcStart, $utcEnd])
+            ->get()
+            ->groupBy('forklift_id');
+            // dd($forkliftEvents,$forklift_ids);
+        // 4. Calculate working hours per forklift
+        $forkliftData = [];
+        $totalWorking = 0;
+    
+        foreach ($forkliftEvents as $forkliftId => $events) {
+            $workingHours = $this->calculateWorkingHours($events);
+            
+            $forkliftData[$forkliftId] = [
+                'operating_hours' => $operatingHours,
+                'working_hours' => $workingHours
+            ];
+    
+            $totalWorking += $workingHours;
+        }
+        // $totalWorking = $this->working_hours();
+        // $totalWorking = ($totalWorking);
+    
+        // 5. Calculate fleet utilization
+        $totalOperating = $operatingHours * count($forkliftEvents);
+        // dd($totalOperating,$totalWorking);
+    
+        return [
+            'fleet_utilization' => $totalOperating > 0 ? 
+                round(($totalWorking / $totalOperating) * 100, 2) : 0,
+            'forklifts' => $forkliftData
+        ];
+
+
+        // dd($earliestStart, $latestEnd);
+        // $this->calculateForkliftWorkingHours()
+    }
 
     public function calculateDailyFleetUtilization()
     {
@@ -334,11 +407,12 @@ class DashboardController extends Controller
 
         $firstAttributes = json_decode($firstPosition->attributes ?? '{}');
         $lastAttributes = json_decode($lastPosition->attributes ?? '{}');
+        // dd($firstAttributes,$lastAttributes);
 
-        $startHours = $firstAttributes->hours ?? 0;
-        $endHours = $lastAttributes->hours ?? 0;
+        $startHours = $firstAttributes->io449 ?? 0;
+        $endHours = $lastAttributes->io449 ?? 0;
 
-        $workingHours = ($endHours - $startHours) / 3600000;
+        $workingHours = ($endHours - $startHours) / 3600;
 
         return max($workingHours, 0);
     }

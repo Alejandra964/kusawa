@@ -478,7 +478,7 @@ class ReportController extends Controller
             $from = $request->from . 'T04:00:00Z';
             $to = $request->to . 'T23:59:59Z';
         } else {
-            $current_date = date('Y-m-d', strtotime('now'));
+            $current_date = date('Y-m-d', strtotime('-4 hours'));
             $from = $current_date . 'T04:00:00Z';
             $to = $current_date . 'T23:59:59Z';
         }
@@ -765,7 +765,7 @@ class ReportController extends Controller
             $from = $from . 'T04:00:00Z';
             $to = $to . 'T23:59:59Z';
         } else {
-            $current_date = date('Y-m-d', strtotime('now'));
+            $current_date = date('Y-m-d', strtotime('-4 hours'));
             $from = $current_date . 'T04:00:00Z';
             $to = $current_date . 'T23:59:59Z';
         }

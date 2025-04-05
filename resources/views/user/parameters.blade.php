@@ -27,7 +27,7 @@
         </div>
     </div>
     <!--end::Subheader-->
-    <div class="sec-header mb-5">
+    <div class="sec-header mb-5" style="display:none;">
         <!--begin::Container-->
         <div class="container-fluid row d-flex align-items-stretch justify-content-between p-5">
             <!--begin::Header Menu Wrapper-->

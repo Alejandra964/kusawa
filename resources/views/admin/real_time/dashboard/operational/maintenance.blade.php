@@ -1037,7 +1037,7 @@
 
                                             <td>
                                                 @if ($value->position != null)
-                                                    {{ date('d-m-Y H:i:s', strtotime($value->position->serverTime)) }}
+                                                {{ date('d-m-Y H:i:s', strtotime($value->position->serverTime . "+4 hours")) }}
                                                 @else
                                                     -
                                                 @endif
