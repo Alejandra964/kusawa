@@ -25,23 +25,46 @@ class DashboardController extends Controller
 {
     public function performanceForklift(Request $request)
     {
+        ini_set('memory_limit', '512M');
+        ini_set('max_execution_time', 300);
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
 
         $forklift_ids = Forklift::pluck('id');
 
         $query = ForkliftUsage::whereBetween('forklift_usages.usage_date', [$from, $to])
-            ->with('forklift.daily_checklist', 'events')
+            ->whereIn('forklift_usages.forklift_id', $forklift_ids)
+            ->with([
+                'forklift.daily_checklist',
+                'events',
+                'forklift',
+                'forklift.device',
+                'forklift.company',
+                'forklift.warehouse'
+            ])
             ->leftJoin('forklifts', 'forklift_usages.forklift_id', '=', 'forklifts.id')
-            ->leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names 
-                                FROM forklifts 
-                                LEFT JOIN users ON JSON_CONTAINS(forklifts.operator_id, CAST(users.id AS JSON)) 
-                                GROUP BY forklifts.id) as operator_names'), 'forklifts.id', '=', 'operator_names.id')
-            ->leftJoin(DB::raw('(SELECT forklift_usages.forklift_id, GROUP_CONCAT(warehouses.name) as warehouse_names 
-                                FROM forklift_usages 
-                                LEFT JOIN warehouses ON JSON_CONTAINS(forklift_usages.warehouse_ids, CAST(warehouses.id AS JSON)) 
-                                GROUP BY forklift_usages.forklift_id) as warehouse_names'), 'forklift_usages.forklift_id', '=', 'warehouse_names.forklift_id')
-            ->with('forklift', 'forklift.device', 'forklift.company', 'forklift.warehouse');
+            ->leftJoin(
+                DB::raw('(SELECT forklifts.id, 
+                        GROUP_CONCAT(DISTINCT users.name) as operator_names 
+                       FROM forklifts 
+                       LEFT JOIN users 
+                           ON JSON_CONTAINS(forklifts.operator_id, CAST(users.id AS JSON)) 
+                       GROUP BY forklifts.id) as operator_names'),
+                'forklifts.id',
+                '=',
+                'operator_names.id'
+            )
+            ->leftJoin(
+                DB::raw('(SELECT forklift_usages.forklift_id, 
+                        GROUP_CONCAT(DISTINCT warehouses.name) as warehouse_names 
+                       FROM forklift_usages 
+                       LEFT JOIN warehouses 
+                           ON JSON_CONTAINS(forklift_usages.warehouse_ids, CAST(warehouses.id AS JSON)) 
+                       GROUP BY forklift_usages.forklift_id) as warehouse_names'),
+                'forklift_usages.forklift_id',
+                '=',
+                'warehouse_names.forklift_id'
+            );
 
         if (!$query->exists()) {
             $defaultData = [];
@@ -107,7 +130,7 @@ class DashboardController extends Controller
                 SUM(forklift_usages.preventive_maintenance_count) as preventive_maintenance_count,
                 SUM(forklift_usages.general_maintenance_count) as general_maintenance_count
             ')
-                ->groupBy('warehouse_names.warehouse_names')
+            ->whereNotNull('warehouse_names')
                 ->paginate($request->input('perPage', 10));
 
             return view('admin.historical.dashboard.warehouse.performance.forklift', compact('forklift', 'from', 'to'));
@@ -119,18 +142,34 @@ class DashboardController extends Controller
 
     public function performanceOperator(Request $request)
     {
+        ini_set('memory_limit', '512M');
+        ini_set('max_execution_time', 300);
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
 
         $forklift_ids = Forklift::pluck('id');
 
         $query = OperatorUsage::whereBetween('operator_usages.usage_date', [$from, $to])
-            ->with('events')
-            ->leftJoin('users', 'operator_usages.operator_id', '=', 'users.id')
-            ->leftJoin(DB::raw('(SELECT operator_usages.operator_id, GROUP_CONCAT(warehouses.name) as warehouse_names 
-                                FROM operator_usages 
-                                LEFT JOIN warehouses ON JSON_CONTAINS(operator_usages.warehouse_ids, CAST(warehouses.id AS JSON)) 
-                                GROUP BY operator_usages.operator_id) as warehouse_names'), 'operator_usages.operator_id', '=', 'warehouse_names.operator_id');
+        ->with('events')
+        // ->where(function ($q) use ($forklift_ids) {
+        //     // More efficient JSON filtering using JSON_OVERLAPS
+        //     $q->whereRaw(
+        //         "JSON_OVERLAPS(operator_usages.forklift_ids, ?)",
+        //         [json_encode($forklift_ids)]
+        //     );
+        // })
+        ->leftJoin('users', 'operator_usages.operator_id', '=', 'users.id')
+        ->leftJoin(
+            DB::raw('(SELECT operator_usages.operator_id, 
+                    GROUP_CONCAT(DISTINCT warehouses.name ORDER BY warehouses.name) as warehouse_names 
+                   FROM operator_usages 
+                   LEFT JOIN warehouses 
+                       ON JSON_CONTAINS(operator_usages.warehouse_ids, CAST(warehouses.id AS JSON)) 
+                   GROUP BY operator_usages.operator_id) as warehouse_names'),
+            'operator_usages.operator_id',
+            '=',
+            'warehouse_names.operator_id'
+        );
 
         if (!$query->exists()) {
             $defaultData = [];
@@ -191,6 +230,7 @@ class DashboardController extends Controller
                 SUM(operator_usages.productivity) as productivity
             ')
                 ->groupBy('warehouse_names.warehouse_names')
+                ->whereNotNull('warehouse_names')
                 ->paginate($request->input('perPage', 10));
             return view('admin.historical.dashboard.warehouse.performance.operator', compact('operator', 'from', 'to'));
         } else {
@@ -202,18 +242,39 @@ class DashboardController extends Controller
 
     public function performanceWarehouse(Request $request)
     {
+        ini_set('memory_limit', '512M');
+        ini_set('max_execution_time', 300);
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
 
-        $forklift_ids = Forklift::pluck('id');
+        $warehouse_ids = Warehouse::where('company_id', Auth::user()->company_id)->pluck('id')->toArray();
+
         $query = WarehouseUsage::whereBetween('usage_date', [$from, $to])
-            ->with('events')
-            ->leftJoin('warehouses', 'warehouse_usages.warehouse_id', '=', 'warehouses.id');
+        ->whereIn('warehouse_id', $warehouse_ids)
+        ->select([
+            'warehouse_id',
+            DB::raw('SUM(working_hours) as working_hours'),
+            DB::raw('SUM(displacement_hours) as displacement_hours'),
+            DB::raw('SUM(potential_utilization) as potential_utilization'),
+            DB::raw('SUM(inspection_count) as inspection_count'),
+            DB::raw('SUM(impact_count) as impact_count'),
+            DB::raw('SUM(idling_count) as idling_count'),
+            DB::raw('SUM(overspeed_count) as overspeed_count'),
+            DB::raw('SUM(harsh_braking_count) as harsh_braking_count'),
+            DB::raw('SUM(harsh_cornering_count) as harsh_cornering_count'),
+            DB::raw('SUM(excessive_acceleration_count) as excessive_acceleration_count'),
+            DB::raw('SUM(geofence_exit_count) as geofence_exit_count'),
+            DB::raw('SUM(ignition_contact_count) as ignition_contact_count')
+        ])
+        ->groupBy('warehouse_id')
+        ->with(['warehouse' => function ($q) {
+            $q->select('id', 'name'); // Only get necessary fields
+        }]);
 
 
         if (!$query->exists()) {
             $defaultData = [];
-            foreach ($forklift_ids as $forklift_id) {
+            foreach ($warehouse_ids as $forklift_id) {
                 $defaultData[] = [
                     'operator_names' => '',
                     'warehouse_names' => '',
@@ -283,6 +344,8 @@ class DashboardController extends Controller
 
     public function productivityForklift(Request $request)
     {
+        ini_set('memory_limit', '512M');
+        ini_set('max_execution_time', 300);
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
 
@@ -378,22 +441,29 @@ class DashboardController extends Controller
 
     public function productivityOperator(Request $request)
     {
+        ini_set('memory_limit', '512M');
+        ini_set('max_execution_time', 300);
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
 
-        $forklift_ids = Forklift::pluck('id');
+        $operator_ids = User::whereNull('company_id')->where('type','Forklift Operator')->pluck('id')->toArray();
 
         $query = OperatorUsage::whereBetween('operator_usages.usage_date', [$from, $to])
-            ->with('events')
-            ->leftJoin('users', 'operator_usages.operator_id', '=', 'users.id')
-            ->leftJoin(DB::raw('(SELECT operator_usages.operator_id, GROUP_CONCAT(warehouses.name) as warehouse_names 
-                                FROM operator_usages 
-                                LEFT JOIN warehouses ON JSON_CONTAINS(operator_usages.warehouse_ids, CAST(warehouses.id AS JSON)) 
-                                GROUP BY operator_usages.operator_id) as warehouse_names'), 'operator_usages.operator_id', '=', 'warehouse_names.operator_id');
-
+        ->with('events')
+        ->whereIn('operator',$operator_ids)
+        // ->whereRaw("JSON_OVERLAPS(operator_usages.forklift_ids, ?)", [json_encode($forklift_ids)])
+        ->leftJoin('users', 'operator_usages.operator_id', '=', 'users.id')
+        ->leftJoin(DB::raw('(SELECT operator_usages.operator_id, 
+                            GROUP_CONCAT(DISTINCT warehouses.name ORDER BY warehouses.name) as warehouse_names 
+                           FROM operator_usages 
+                           LEFT JOIN warehouses 
+                               ON JSON_CONTAINS(operator_usages.warehouse_ids, CAST(warehouses.id AS JSON)) 
+                           GROUP BY operator_usages.operator_id) as warehouse_names'), 
+                'operator_usages.operator_id', '=', 'warehouse_names.operator_id');
+    
         if (!$query->exists()) {
             $defaultData = [];
-            foreach ($forklift_ids as $forklift_id) {
+            foreach ($operator_ids as $forklift_id) {
                 $defaultData[] = [
                     'operator_names' => '',
                     'warehouse_names' => '',
@@ -451,6 +521,7 @@ class DashboardController extends Controller
                 SUM(operator_usages.productivity) as productivity
             ')
                 ->groupBy('warehouse_names.warehouse_names')
+                ->whereNotNull('warehouse_names')
                 ->paginate($request->input('perPage', 10));
             return view('admin.historical.dashboard.warehouse.productivity.operator', compact('operator', 'from', 'to'));
         } else {
@@ -463,6 +534,8 @@ class DashboardController extends Controller
 
     public function productivityWarehouse(Request $request)
     {
+        ini_set('memory_limit', '512M');
+        ini_set('max_execution_time', 300);
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
 
@@ -532,6 +605,7 @@ class DashboardController extends Controller
                 SUM(warehouse_usages.productivity) as productivity
             ')
                 ->groupBy('warehouses.name')
+                ->whereNotNull('warehouse_names')
                 ->paginate($request->input('perPage', 10));
             return view('admin.historical.dashboard.warehouse.productivity.warehouse', compact('warehouse', 'from', 'to'));
         } else {
@@ -544,23 +618,43 @@ class DashboardController extends Controller
 
     public function maintenanceForklift(Request $request)
     {
+        ini_set('memory_limit', '512M');
+        ini_set('max_execution_time', 300);
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
 
         $forklift_ids = Forklift::pluck('id');
-
         $query = ForkliftUsage::whereBetween('forklift_usages.usage_date', [$from, $to])
-            ->with('events')
-            ->leftJoin('forklifts', 'forklift_usages.forklift_id', '=', 'forklifts.id')
-            ->leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names 
-                                FROM forklifts 
-                                LEFT JOIN users ON JSON_CONTAINS(forklifts.operator_id, CAST(users.id AS JSON)) 
-                                GROUP BY forklifts.id) as operator_names'), 'forklifts.id', '=', 'operator_names.id')
-            ->leftJoin(DB::raw('(SELECT forklift_usages.forklift_id, GROUP_CONCAT(warehouses.name) as warehouse_names 
-                                FROM forklift_usages 
-                                LEFT JOIN warehouses ON JSON_CONTAINS(forklift_usages.warehouse_ids, CAST(warehouses.id AS JSON)) 
-                                GROUP BY forklift_usages.forklift_id) as warehouse_names'), 'forklift_usages.forklift_id', '=', 'warehouse_names.forklift_id')
-            ->with('forklift', 'forklift.device', 'forklift.company', 'forklift.warehouse');
+        ->with([
+            // 'events',
+            'forklift.device',
+            'forklift.company',
+            'forklift.warehouse'
+        ])
+        ->whereIn('forklift_usages.forklift_id', $forkliftIds)
+        ->leftJoin('forklifts', 'forklift_usages.forklift_id', '=', 'forklifts.id')
+        ->leftJoin(
+            DB::raw('(SELECT forklifts.id, 
+                    GROUP_CONCAT(DISTINCT users.name ORDER BY users.name) as operator_names 
+                   FROM forklifts 
+                   LEFT JOIN users 
+                       ON JSON_CONTAINS(forklifts.operator_id, CAST(users.id AS JSON)) 
+                   GROUP BY forklifts.id) as operator_names'),
+            'forklifts.id',
+            '=',
+            'operator_names.id'
+        )
+        ->leftJoin(
+            DB::raw('(SELECT forklift_usages.forklift_id, 
+                    GROUP_CONCAT(DISTINCT warehouses.name ORDER BY warehouses.name) as warehouse_names 
+                   FROM forklift_usages 
+                   LEFT JOIN warehouses 
+                       ON JSON_CONTAINS(forklift_usages.warehouse_ids, CAST(warehouses.id AS JSON)) 
+                   GROUP BY forklift_usages.forklift_id) as warehouse_names'),
+            'forklift_usages.forklift_id',
+            '=',
+            'warehouse_names.forklift_id'
+        );
 
         if (!$query->exists()) {
             $defaultData = [];
@@ -628,6 +722,7 @@ class DashboardController extends Controller
                 SUM(forklift_usages.general_maintenance_count) as general_maintenance_count
             ')
                 ->groupBy('warehouse_names.warehouse_names')
+                ->whereNotNull('warehouse_names')
                 ->paginate($request->input('perPage', 10));
             return view('admin.historical.dashboard.warehouse.maintenance.forklift', compact('forklift', 'from', 'to'));
         } else {
@@ -646,7 +741,7 @@ class DashboardController extends Controller
         $forklift_ids = Forklift::pluck('id');
 
         $warehouse = WarehouseUsage::whereBetween('usage_date', [$from, $to])->with('warehouse')
-            ->with('events')
+            // ->with('events')
             ->paginate($request->input('perPage', 10));
 
         if ($warehouse->isEmpty()) {
@@ -1342,12 +1437,12 @@ class DashboardController extends Controller
                 $H11_per_operator[$operatorId] = $H11;
                 $H11_all[] = $H11;
             }
-              
-            $allZero = empty(array_filter($H11_all, function($value) {
+
+            $allZero = empty(array_filter($H11_all, function ($value) {
                 return $value != 0; // Loose comparison (0.0 == 0 is true)
             }));
-            
-            if($allZero == true){
+
+            if ($allZero == true) {
                 foreach ($operatorWorkingHours as $operatorId => $wh) {
                     // $baseScore = ($wh > 0) ? $I28 : 0;
                     // $finalScores[$operatorId]['details'][$weightKey] = ($weightValue / 100) * $baseScore;

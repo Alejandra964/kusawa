@@ -82,7 +82,7 @@
 
         .aside-menu .menu-nav>.menu-item .menu-submenu .menu-item.menu-item-active>.menu-heading,
         .aside-menu .menu-nav>.menu-item .menu-submenu .menu-item.menu-item-active>.menu-link {
-            background-color: #6b869b !important;
+            background-color: #3e4e5b !important;
         }
 
         .aside-minimize .brand .brand-logo span {
@@ -379,7 +379,7 @@
                                                                     <a href="{{ url('documents/warehouse') }}"
                                                                         class="menu-link">
                                                                         <span
-                                                                            class="menu-text">&nbsp;{{__('messages.warehouse')}}</span>
+                                                                            class="menu-text">&nbsp;{!!__('messages.warehouse')!!}</span>
                                                                     </a>
                                                                 </li> -->
                                                             </ul>
@@ -617,7 +617,7 @@
                                                                     <a href="{{ url('historical/performance/warehouse') }}"
                                                                         class="menu-link">
                                                                         <span
-                                                                            class="menu-text">&nbsp;{{__('messages.warehouse')}}</span>
+                                                                            class="menu-text">&nbsp;{!!__('messages.warehouse')!!}</span>
                                                                     </a>
                                                                 </li>
                                                             </ul>
@@ -655,7 +655,7 @@
                                                                     <a href="{{ url('historical/productivity/warehouse') }}"
                                                                         class="menu-link">
                                                                         <span
-                                                                            class="menu-text">&nbsp;{{__('messages.warehouse')}}</span>
+                                                                            class="menu-text">&nbsp;{!!__('messages.warehouse')!!}</span>
                                                                     </a>
                                                                 </li>
                                                             </ul>
@@ -685,7 +685,7 @@
                                                                     <a href="{{ url('historical/maintenance/warehouse') }}"
                                                                         class="menu-link">
                                                                         <span
-                                                                            class="menu-text">&nbsp;{{__('messages.warehouse')}}</span>
+                                                                            class="menu-text">&nbsp;{!!__('messages.warehouse')!!}</span>
                                                                     </a>
                                                                 </li>
                                                             </ul>

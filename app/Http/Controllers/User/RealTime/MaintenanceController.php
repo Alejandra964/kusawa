@@ -52,8 +52,18 @@ class MaintenanceController extends Controller
     public function historicalMaintenancePerformed(Request $request)
     {
         if ($request->ajax()) {
+            $from = $request->input('from');
+            $to = $request->input('to');
+            
             $forklifts = Forklift::where('company_id', Auth::user()->company_id)->pluck('id');
-            $data = Maintenance::whereIn('forklift_id', $forklifts)->where('status', 1)->with('forklift')->orderBy('created_at', 'DESC')->get();
+            $query = Maintenance::whereIn('forklift_id', $forklifts)->where('status', 1)->with('forklift')->orderBy('created_at', 'DESC');
+            if ($from && $to) {
+                $query->whereBetween('created_at', [
+                    Carbon::parse($from)->startOfDay(),
+                    Carbon::parse($to)->endOfDay()
+                ]);
+            }
+            $data = $query->get();
             $response = $this->TcDeviceService->positions();
             foreach ($data as &$value) {
                 foreach ($response as $val) {

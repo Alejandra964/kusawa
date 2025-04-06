@@ -41,6 +41,27 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
 
 
+    <style>
+         th:nth-child(2),
+    td:nth-child(2) {
+        position: sticky;
+        left: 0;
+        background-color: white;
+        /* Set background color so the sticky column looks natural */
+        z-index: 1;
+        /* Ensure it stays on top */
+    }
+         th:nth-child(1),
+    td:nth-child(1) {
+        position: sticky;
+        left: 0;
+        background-color: white;
+        /* Set background color so the sticky column looks natural */
+        z-index: 1;
+        /* Ensure it stays on top */
+    }
+
+    </style>
 </head>
 <div class="sec-header">
     <!--begin::Container-->
@@ -234,90 +255,8 @@
         </div>
         {{-- <div class="container-fluid"> --}}
         <div class="row" id="table-responsive">
-            <div class="col-lg-4 mb-5">
-                <div class="card">
-                    <div class="card-header pb-0">
-                        <h4 class="card-title">{{ __('messages.equipment') }} ID: <span id="fork_id"> -
-                            </span></h4>
-                    </div>
-                    <div class="card-body p-0">
-                        <div id="kt_card_widget_13_chart"
-                            class="row d-flex justify-content-center align-items-center min-h-auto p-6 mb-3"
-                            style="">
-                            <div class="col-md-9 p-0">
-                                <span><b>{{ __('messages.location') }}: </b> <span id="fork_loc"
-                                        style="cursor: pointer;">-</span> </span><br>
-                                <span><b>{{ __('messages.brand') }}: </b> <span id="fork_brand">-</span>
-                                </span><br>
-                                <span><b>{{ __('messages.model') }}: </b> <span id="fork_model">-</span>
-                                </span><br>
-                                <span><b>Serie: </b> <span id="fork_serie">-</span> </span><br>
-                                <span><b>{{ __('messages.type') }}: </b> <span id="fork_type">-</span> </span><br>
-                            </div>
-                            <div class="col-md-3 p-0 d-flex">
-                                <img src="{{ asset('assets/media/icons/Forklift icon.png') }}"
-                                    style="width: 100px; max-width: 100%;" alt="Forklift icon">
-
-                            </div>
-                        </div>
-                        <div id="kt_card_widget_13_chart" class="row p-6 mb-3">
-                            <div class="col-lg-5 three-tabs spanflx p-0 ">
-                                <h4 class="fw-600">{{ __('messages.number_of_faults') }}</h4>
-                                <span class="text-muted">
-                                    <span id="fork_faults">0</span>
-                                </span>
-                                <h4 class="fw-600">{{ __('messages.scoring') }}</h4>
-                                <span class="text-muted">
-                                    <span id="fork_score">
-                                        <div style="border-radius:50%;width:20px;  height:20px; background: #6f8e84">
-                                        </div>
-                                    </span>
-                                </span>
-                            </div>
-                            <div class="col-lg-7 three-tabs spanflx p-0 ">
-                                <table style="font-size: 13px;font-weight: bold;height: 115px;">
-                                    <tbody>
-                                        <tr>
-                                            <td class="text-center">{{ __('messages.optimum') }}</td>
-                                            <td class="text-center">
-                                                <div
-                                                    style="border-radius:50%;width:20px;  height:20px; background: #6f8e84">
-                                                </div>
-                                            </td>
-                                            <td class="text-center">&nbsp;0&nbsp;{{ __('messages.observations') }}
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="text-center">{{ __('messages.half') }}</td>
-                                            <td class="text-center">
-                                                <div
-                                                    style="border-radius:50%;width:20px;  height:20px; background: #f9c95b">
-                                                </div>
-                                            </td>
-                                            <td class="text-center">&nbsp;1&nbsp; {{ __('messages.or') }} 2
-                                                {{ __('messages.observations') }}</td>
-                                        </tr>
-                                        <tr>
-                                            <td class="text-center">{{ __('messages.deficient') }}</td>
-                                            <td class="text-center">
-                                                <div
-                                                    style="border-radius:50%;width:20px;  height:20px; background: #d70504">
-                                                </div>
-                                            </td>
-                                            <td class="text-center">&nbsp;3&nbsp;{{ __('messages.observations') }}
-                                            </td>
-                                        </tr>
-
-                                        <!-- Add more rows as needed -->
-                                    </tbody>
-                                </table>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-8 mb-5">
+          
+            <div class="col-lg-12 mb-5">
                 <div class="card">
                     {{-- <div class="card-header">
                   <h4 class="card-title">Always responsive</h4>

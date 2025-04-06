@@ -825,7 +825,7 @@
                                 <tbody class="text-left">
                                     @foreach ($forklift as $value)
                                         <tr class="forklifts" data="{{ json_encode($value) }}" style="cursor:pointer" event-data="{{ isset($value->events) ? $value->events : '' }}">
-                                            <td> {{ $value['warehouse_names'] ?? '-' }}</td>
+                                            <td>{{ $value->warehouse_names ?? '-' }}</td>
                                             <td>{{ $value->forklift->reg_no ?? '-'}}</td>
                                             <td>{{ $value['working_hours'] }}</td>
                                             <td>{{ $value['inspection_count'] }}</td>

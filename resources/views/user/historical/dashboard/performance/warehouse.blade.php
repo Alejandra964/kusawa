@@ -144,15 +144,7 @@
 
                                         </div>
                                     </form>
-                                    <!-- <div class="row mt-5">
-                                        <div class="col-md-9"></div>
-                                        <div class="col-md-2">
-                                            <a href="{{ request()->fullUrlWithQuery(['by_warehouse' => true]) }}"
-                                                class="btn text-light"
-                                                style="background-color:#6B869B; border-radius: 20px;">By
-                                                Warehouse</a>
-                                        </div>
-                                    </div> -->
+                                    
                                 </div>
                             </div>
                             <table id="forklift_table" class="table mb-0">
@@ -623,7 +615,8 @@
                                 <tbody class="text-left">
                                     @foreach ($warehouse as $value)
                                         <tr class="forklifts" style="cursor:pointer"
-                                            event-data="{{ isset($value->events) ? $value->events : '' }}">
+                                            {{--    event-data="{{ isset($value->events) ? $value->events : '' }}" --}}
+                                            >
                                             <td>{{ $value->warehouse->name ?? '-' }}</td>
                                             <td>{{ $value['working_hours'] }}</td>
                                             <td>{{ $value['impact_count'] }}</td>
@@ -778,36 +771,36 @@
     });
 
     var isFirstClickHandled = false;
-    $(document).on('click', '.forklifts', function () {
-        if (!isFirstClickHandled) {
-            isFirstClickHandled = true;
-            console.log("First click detected. Modal will not open.");
-            return;
-        }
+    // $(document).on('click', '.forklifts', function () {
+    //     if (!isFirstClickHandled) {
+    //         isFirstClickHandled = true;
+    //         console.log("First click detected. Modal will not open.");
+    //         return;
+    //     }
 
-        var data = JSON.parse($(this).attr('event-data'));
+    //     var data = JSON.parse($(this).attr('event-data'));
 
-        if (!Array.isArray(data) || data.length === 0) {
-            console.error("Invalid data format: Expected a non-empty array of records.");
-            return;
-        }
+    //     if (!Array.isArray(data) || data.length === 0) {
+    //         console.error("Invalid data format: Expected a non-empty array of records.");
+    //         return;
+    //     }
 
-        var content = '<table class="table table-striped table-bordered"><tbody>';
+    //     var content = '<table class="table table-striped table-bordered"><tbody>';
 
-        data.forEach(record => {
-            var eventData = JSON.parse(record.event);
-            var eventDate = eventData.eventtime.split(' ')[0];
+    //     data.forEach(record => {
+    //         var eventData = JSON.parse(record.event);
+    //         var eventDate = eventData.eventtime.split(' ')[0];
 
-            content += `<tr class="event-row">
-        <td>${eventDate}</td>
-        <td>${eventData.type}</td>
-    </tr>`;
-        });
+    //         content += `<tr class="event-row">
+    //     <td>${eventDate}</td>
+    //     <td>${eventData.type}</td>
+    // </tr>`;
+    //     });
 
-        content += '</tbody></table>';
-        $('#tc_event_data').html(content);
+    //     content += '</tbody></table>';
+    //     $('#tc_event_data').html(content);
 
-        $('#eventDataModal').modal('show');
-    });
+    //     $('#eventDataModal').modal('show');
+    // });
 </script>
 @include('user.include.footer')

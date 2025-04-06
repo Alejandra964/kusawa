@@ -212,7 +212,7 @@
                                             <a href="{{ url('historical/maintenance/forklifts') }}"
                                                 class="btn text-light"
                                                 style="background-color:#6B869B; border-radius: 20px;">By
-                                                Warehouse</a>
+                                                Forklift</a>
                                         </div>
                                     </div>
                                 </div>
