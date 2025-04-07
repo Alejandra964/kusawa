@@ -81,11 +81,12 @@ class DailyOperatorUsage extends Command
                     ->where('operator_id', $operatorId)
                     ->whereBetween('event_time', [$fromDate, $toDate])
                     ->whereRaw('JSON_EXTRACT(JSON_UNQUOTE(JSON_EXTRACT(position, "$.attributes")), "$.driverUniqueId") = ?', [$ibuttonKey])
+                    ->orderBy('event_time')
                     ->get();
 
                 $workingHours = $this->calculateWorkingHours($filteredEvents);
                 $displacementHours = $this->calculateDisplacementHours($filteredEvents);
-                $productivity = $this->calculateProductivity($filteredEvents);
+                $productivity = $this->calculateProductivity($filteredEvents,$workingHours);
 
                 $potentialUtilization = ($workingHours / 24) * 100;
 
@@ -142,30 +143,60 @@ class DailyOperatorUsage extends Command
      * @param \Illuminate\Support\Collection $events
      * @return float
      */
-    private function calculateWorkingHours($events)
+
+
+    public function calculateWorkingHours($events)
     {
-        if ($events->isEmpty()) {
-            return 0;
+
+        $operatorWorkingHours = [];
+        $lastOperatorForklift = [];
+        $total_hours = 0;
+
+        foreach ($events as $event) {
+            $position = json_decode($event->position, true);
+            $attributes = json_decode($position['attributes'] ?? '{}', true);
+
+            $currentIo449 = $attributes['io449'] ?? 0;
+            $operatorId = $event->operator_id;
+            $forkliftId = $event->forklift_id;
+
+            // Initialize if not exists
+            if (!isset($operatorWorkingHours[$operatorId])) {
+                $operatorWorkingHours[$operatorId] = [
+                    'total_hours' => 0,
+                    'forklifts' => []
+                ];
+            }
+
+            if (!isset($operatorWorkingHours[$operatorId]['forklifts'][$forkliftId])) {
+                $operatorWorkingHours[$operatorId]['forklifts'][$forkliftId] = [
+                    'hours' => 0,
+                    'last_io449' => null
+                ];
+            }
+
+            $currentForkliftData = &$operatorWorkingHours[$operatorId]['forklifts'][$forkliftId];
+
+            // If we have a previous reading for this operator/forklift combo
+            if ($currentForkliftData['last_io449'] !== null) {
+                $hoursDifference = ($currentIo449 - $currentForkliftData['last_io449']) / 3600;
+
+                // Only add positive differences (ignore counter resets or invalid data)
+                if ($hoursDifference > 0) {
+                    $currentForkliftData['hours'] += $hoursDifference;
+                    $total_hours += $hoursDifference;
+                }
+            }
+
+            // Update last io449 value for this operator/forklift combo
+            $currentForkliftData['last_io449'] = $currentIo449;
         }
 
-        $sortedEvents = $events->sortBy('event_time');
+         
 
-        $firstEvent = $sortedEvents->first();
-        $lastEvent = $sortedEvents->last();
-
-        $firstPosition = json_decode($firstEvent->position);
-        $lastPosition = json_decode($lastEvent->position);
-
-        $firstAttributes = json_decode($firstPosition->attributes ?? '{}');
-        $lastAttributes = json_decode($lastPosition->attributes ?? '{}');
-
-        $startHours = $firstAttributes->hours ?? 0;
-        $endHours = $lastAttributes->hours ?? 0;
-
-        $workingHours = ($endHours - $startHours) / 3600000;
-
-        return max($workingHours, 0);
+        return $total_hours;
     }
+
 
     /**
      * Calculate displacement hours based on events.
@@ -198,12 +229,12 @@ class DailyOperatorUsage extends Command
         return max($displacementHours, 0);
     }
 
-    private function calculateProductivity($events)
+    private function calculateProductivity($events,$workingHours)
     {
         if ($events->isEmpty()) {
             return 0;
         }
-        $workingHours = $this->calculateWorkingHours($events);
+        // $workingHours = $this->calculateWorkingHours($events);
 
         $operatorId = $events->first()->operator_id;
 

@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Models\Forklift;
+use App\Models\ForkliftUsage;
 use App\Services\tc_DeviceService;
 use App\Models\Maintenance;
 use App\Services\TcDeviceService;
@@ -34,12 +35,17 @@ class DailyForkliftUsage extends Command
     {
         $from = Carbon::yesterday()->setHour(4)->setMinute(0)->setSecond(0);
         $to = Carbon::now()->setHour(4)->setMinute(0)->setSecond(0);
-    
+
         // $from = Carbon::now()->subDay()->setHour(4)->setMinute(0)->setSecond(0);
         // $to = Carbon::now()->subDays(3)->setHour(4)->setMinute(0)->setSecond(0);
 
 
-    
+        // $forkliftUsages = DB::table('forklift_usages')
+        //         ->whereJsonContains('warehouse_ids', 3)
+        //         ->get();
+
+        // dd($forkliftUsages);
+
         // dd($from, $to);
         $startDate = new DateTime($from);
         $endDate = new DateTime($to);
@@ -48,6 +54,7 @@ class DailyForkliftUsage extends Command
         $deviceIds = $forkliftDevices->pluck('device.tc_device_id')->toArray();
 
         $deviceIdsFormatted = implode('&', array_map(fn($id) => "deviceId=$id", $deviceIds));
+        // dd($deviceIdsFormatted);
 
         $fromDate = $startDate->format('Y-m-d') . 'T04:00:00Z';
         $toDate = $endDate->format('Y-m-d') . 'T23:59:59Z';
@@ -56,7 +63,6 @@ class DailyForkliftUsage extends Command
         $tripData = collect($tripData);
 
         foreach ($forkliftIds as $forkliftId) {
-
 
             $events = DB::table('events')
                 ->where('forklift_id', $forkliftId)
@@ -81,11 +87,22 @@ class DailyForkliftUsage extends Command
             $generalMaintenanceCount = 0;
             $travelingHours = 0;
 
-            foreach ($deviceIds as $deviceid) {
-                $deviceData = $tripData->where('deviceId', $deviceid)->first();
+            $device = null;
+            foreach ($forkliftDevices as $fork) {
+                if ($fork->id == $forkliftId) {
+                    if ($fork->device != null) {
+                        $device = $fork->device->tc_device_id;
+                        break;
+                    }
+                }
+            }
+
+            if ($device != null) {
+                $deviceData = $tripData->where('deviceId', $device)->first();
                 if ($deviceData) {
+                    // dd($deviceData);
                     $distanceInKm = $deviceData->distance / 1000;
-                    $travelingHours += $distanceInKm;
+                    $travelingHours = $distanceInKm;
                 }
             }
 
@@ -293,6 +310,7 @@ class DailyForkliftUsage extends Command
 
         foreach ($warehouseIds as $warehouseId) {
             $forkliftUsages = DB::table('forklift_usages')
+            ->where('created_at','>', $from)
                 ->whereJsonContains('warehouse_ids', $warehouseId)
                 ->get();
 
@@ -313,7 +331,7 @@ class DailyForkliftUsage extends Command
             $geofenceExitCount = 0;
             $ignitionContactCount = 0;
             $productivity = 0;
-            $correctiveMaintenanceCount = 0;
+            $correctiveMaintenanceCount = 0;    
             $preventiveMaintenanceCount = 0;
             $generalMaintenanceCount = 0;
 
@@ -337,6 +355,10 @@ class DailyForkliftUsage extends Command
                 $correctiveMaintenanceCount += $usage->corrective_maintenance_count;
                 $preventiveMaintenanceCount += $usage->preventive_maintenance_count;
                 $generalMaintenanceCount += $usage->general_maintenance_count;
+                if ($usage->operator_ids && is_array($usage->operator_ids)) {
+                    $operatorIds = array_unique(array_merge($operatorIds, $usage->operator_ids));
+                }
+                $forkliftIds = array_unique(array_merge($forkliftIds, [$usage->forklift_id]));
             }
 
             $potentialUtilization = $potentialUtilization / count($forkliftUsages);
