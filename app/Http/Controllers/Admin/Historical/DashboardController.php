@@ -352,7 +352,7 @@ class DashboardController extends Controller
         $forklift_ids = Forklift::pluck('id');
 
         $query = ForkliftUsage::whereBetween('forklift_usages.usage_date', [$from, $to])
-            ->with('events')
+            // ->with('events')
             ->leftJoin('forklifts', 'forklift_usages.forklift_id', '=', 'forklifts.id')
             ->leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names 
                                 FROM forklifts 
@@ -449,7 +449,7 @@ class DashboardController extends Controller
         $operator_ids = User::whereNull('company_id')->where('type','Forklift Operator')->pluck('id')->toArray();
 
         $query = OperatorUsage::whereBetween('operator_usages.usage_date', [$from, $to])
-        ->with('events')
+        // ->with('events')
         ->whereIn('operator',$operator_ids)
         // ->whereRaw("JSON_OVERLAPS(operator_usages.forklift_ids, ?)", [json_encode($forklift_ids)])
         ->leftJoin('users', 'operator_usages.operator_id', '=', 'users.id')
@@ -542,7 +542,7 @@ class DashboardController extends Controller
         $forklift_ids = Forklift::pluck('id');
 
         $query = WarehouseUsage::whereBetween('usage_date', [$from, $to])
-            ->with('events')
+            // ->with('events')
             ->leftJoin('warehouses', 'warehouse_usages.warehouse_id', '=', 'warehouses.id');
 
         if (!$query->exists()) {
