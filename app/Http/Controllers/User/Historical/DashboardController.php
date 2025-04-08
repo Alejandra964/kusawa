@@ -358,7 +358,7 @@ class DashboardController extends Controller
 
         $query = ForkliftUsage::whereBetween('forklift_usages.usage_date', [$from, $to])
             ->with([
-                'events',
+                // 'events',
                 'forklift.device',
                 'forklift.company',
                 'forklift.warehouse'
@@ -476,7 +476,7 @@ class DashboardController extends Controller
         $forklift_ids = User::where('company_id', Auth::user()->company_id)->pluck('id')->toArray();
 
         $query = OperatorUsage::whereBetween('operator_usages.usage_date', [$from, $to])
-        ->with('events')
+        // ->with('events')
         ->whereRaw("JSON_OVERLAPS(operator_usages.forklift_ids, ?)", [json_encode($forklift_ids)])
         ->leftJoin('users', 'operator_usages.operator_id', '=', 'users.id')
         ->leftJoin(DB::raw('(SELECT operator_usages.operator_id, 
