@@ -242,9 +242,11 @@ class DashboardController extends Controller
 
     public function operationMaintenance(Request $request)
     {
-        $current_date = date('Y-m-d', strtotime('now'));
+        $current_date = date('Y-m-d', strtotime('-4 hours'));
         $from = date('Y-m-d H:i:s', strtotime($current_date . ' 00:00:00 +4 hours'));
         $to = date('Y-m-d H:i:s', strtotime($current_date . ' 23:59:59 +4 hours'));
+
+        $forkliftids = Forklift::pluck('id')->toArray();
 
         $forkliftQuery = Forklift::leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names FROM forklifts LEFT JOIN users ON FIND_IN_SET(users.id, forklifts.operator_id) > 0 GROUP BY forklifts.id) as operator_names'), 'forklifts.id', '=', 'operator_names.id')
             ->with('device', 'last_time_checklist', 'pending_maintenance', 'daily_observed', 'daily_observed.bad', 'general_hours', 'company', 'warehouse', 'latest_corrective')
@@ -312,19 +314,23 @@ class DashboardController extends Controller
         $device_ids = rtrim($device_ids, "&");
 
         $data = $this->TcDeviceService->maintenanceAlarmsCount($device_ids, $current_date . 'T04:00:00Z', date('Y-m-d', strtotime($current_date . " +1 day")) . "T04:00:00Z");
-        $events = $this->TcDeviceService->getIgnitionOn($device_ids, $from, $to);
+        // $events = $this->TcDeviceService->getIgnitionOn($device_ids, $from, $to);
+
+        $events = Event::whereIn('forklift_id', $forkliftids)
+        ->where('event_type', 'ignitionOn')
+        ->whereBetween('event_time',[$current_date . 'T04:00:00Z', date('Y-m-d\TH:i:s\Z', strtotime('+4 hours'))])
+        ->groupBy('forklift_id')
+        ->selectRaw('forklift_id, COUNT(*) as ignition_count')
+        ->get()
+        ->pluck('ignition_count', 'forklift_id')->toArray();
 
         foreach ($response as $value) {
             $value->temperature = 0;
             $value->oil = 0;
             $value->transmission = 0;
-            $value->ignitionCount = 0;
+            $value->ignitionCount = isset($events[$value->forklift->id]) ?  $events[$value->forklift->id] : 0;
 
-            foreach ($events as $event) {
-                if ($value->position && $value->position->deviceId == $event->deviceid) {
-                    $value->ignitionCount++;
-                }
-            }
+            
 
             foreach ($data as $val) {
                 if ($value->position != null && $value->position->deviceId == $val['deviceId']) {
@@ -918,7 +924,7 @@ class DashboardController extends Controller
         ini_set('memory_limit', '512M');
 
 
-        $current_date = date('Y-m-d', strtotime('now'));
+        $current_date = date('Y-m-d', strtotime('-4 hours'));
         $from = date('Y-m-d\TH:i:s\Z', strtotime($current_date . ' 00:00:00 +4 hours'));
         $to = date('Y-m-d\TH:i:s\Z', strtotime($current_date . ' 23:59:59 +4 hours'));
 

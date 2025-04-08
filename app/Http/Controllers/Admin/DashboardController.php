@@ -275,10 +275,17 @@ class DashboardController extends Controller
         // $from = Carbon::now()->addHours(4)->startOfDay();
         // $to = Carbon::now()->addHours(4)->endOfDay();
 
-        $current_date = date('Y-m-d H:i', strtotime('+4 hours'));
-        $from = Carbon::parse((date('Y-m-d H:i:s', strtotime(Carbon::now()->startOfDay() . '+4 hours'))));
+        // $current_date = date('Y-m-d H:i', strtotime('+4 hours'));
+        // $from = Carbon::parse((date('Y-m-d H:i:s', strtotime(Carbon::now()->startOfDay() . '+4 hours'))));
 
-        $to   = Carbon::parse($current_date);
+        // $to   = Carbon::parse($current_date);
+
+
+        $current_date = date('Y-m-d', strtotime('-4 hours'));
+        $from = Carbon::parse((date('Y-m-d 04:00:00', strtotime('-4 hours'))));
+
+        $to   = Carbon::parse(date('Y-m-d H:i:s', strtotime('now')));
+
 
         return response()->json(['time' => $this->calculateForkliftWorkingHours($from, $to)]);
     }
@@ -333,6 +340,70 @@ class DashboardController extends Controller
         ];
     }
 
+    public function fleetUtilization()
+    {
+
+        $now = Carbon::now(self::BOLIVIA_TIMEZONE);
+        $companyId = auth()->user()->company_id;
+    
+        // 1. Get shift boundaries for the company
+        $shifts = Shift::where('company_id', $companyId)->get();
+        $earliestStart = $shifts->min('start'); // "08:00"
+        $latestEnd = $shifts->max('end');       // "23:59"
+    
+        // 2. Parse shift times as today's datetime in Bolivia timezone
+        $shiftStart = $this->parseShiftTime($earliestStart, $now);
+        $shiftEnd = $this->parseShiftTime($latestEnd, $now);
+    
+        // Handle overnight shifts
+        if ($shiftEnd->lt($shiftStart)) {
+            $shiftEnd->addDay();
+        }
+    
+        // Calculate operating hours (from shift start to current time, but not beyond shift end)
+        $currentEnd = $now->gte($shiftStart) ? min($now, $shiftEnd) : $shiftStart;
+        $operatingHours = $shiftStart->diffInMinutes($currentEnd) / 60;
+    
+        // 3. Get all forklift events for today (Bolivia time)
+        $utcStart = $now->copy()->startOfDay()->setTimezone('UTC');
+        $utcEnd = $now->copy()->endOfDay()->setTimezone('UTC');
+        // dd($utcStart,$utcEnd,$operatingHours);
+
+        $forklift_ids = Forklift::pluck('id')->toArray();
+    
+        $forkliftEvents = Event::whereIn('forklift_id', $forklift_ids)
+            ->whereBetween('event_time', [$utcStart, $utcEnd])
+            ->get()
+            ->groupBy('forklift_id');
+            // dd($forkliftEvents,$forklift_ids);
+        // 4. Calculate working hours per forklift
+        $forkliftData = [];
+        $totalWorking = 0;
+    
+        foreach ($forkliftEvents as $forkliftId => $events) {
+            $workingHours = $this->calculateWorkingHours($events);
+            
+            $forkliftData[$forkliftId] = [
+                'operating_hours' => $operatingHours,
+                'working_hours' => $workingHours
+            ];
+    
+            $totalWorking += $workingHours;
+        }
+    
+        // 5. Calculate fleet utilization
+        $totalOperating = $operatingHours * count($forkliftEvents);
+        
+        return [
+            'fleet_utilization' => $totalOperating > 0 ? 
+                round(($totalWorking / $totalOperating) * 100, 2) : 0,
+            'forklifts' => $forkliftData
+        ];
+
+
+        // dd($earliestStart, $latestEnd);
+        // $this->calculateForkliftWorkingHours()
+    }
     public function calculateCurrentFleetUtilization()
     {
         $now = Carbon::now(self::BOLIVIA_TIMEZONE);

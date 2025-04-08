@@ -342,6 +342,10 @@
                                         style="background-color:#6B869B; border-radius: 20px;">By
                                         Warehouse</a>
                                 </div>
+                                <div class="col-md-3">
+                                    <a href="{{url('historical/maintenance/forklifts')}}" class="btn text-light"
+                                        style="background-color:#6B869B; border-radius: 20px;">{{__('messages.previous_periods')}}</a>
+                                </div>
                             </div>
                             <table id="forklift_table" class="table mb-0">
                                 <thead>
@@ -1043,7 +1047,7 @@
 
                                             <td>
                                                 @if ($value->position != null)
-                                                    {{ date('d-m-Y H:i:s', strtotime($value->position->serverTime)) }}
+                                                    {{ date('d-m-Y H:i:s', strtotime($value->position->serverTime . "+4 hours")) }}
                                                 @else
                                                     -
                                                 @endif

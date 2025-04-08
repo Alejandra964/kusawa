@@ -203,7 +203,7 @@ class TcDeviceService
     {
         // dd($to);
         $sessionId = session('cookie');
-        // $current_date = date('Y-m-d', strtotime('now'));
+        // $current_date = date('Y-m-d', strtotime('-4 hours'));
         // $from = $current_date . 'T04:00:00Z';
         // $to = $current_date . 'T23:59:59Z';
         // $device = static::curl('/api/devices?all=true', 'GET', $sessionId, '', array());
@@ -663,7 +663,7 @@ class TcDeviceService
     public function maintenanceAlarmsCount($device_ids, $from, $to)
     {
         $sessionId = session('cookie');
-        $current_date = date('Y-m-d', strtotime('now'));
+        $current_date = date('Y-m-d', strtotime('-4 hours'));
         // $from = $current_date . 'T04:00:00Z';
         // $to = $current_date . 'T23:59:59Z';
         // $device = static::curl('/api/devices?all=true', 'GET', $sessionId, '', array());

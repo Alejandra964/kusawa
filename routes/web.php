@@ -409,7 +409,7 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
 
 Route::group(['middleware' => ['userauth']], function () {
   Route::get('/dashboard', [UserDashboardController::class, 'index']);
-  Route::get('/dashboard/fleet/utilization', [UserDashboardController::class, 'calculateCurrentFleetUtilization']);
+  Route::get('/dashboard/fleet/utilization', [UserDashboardController::class, 'fleetUtilization']);
   Route::get('/dashboard/fleet/inactivity/shift', [UserDashboardController::class, 'inactivityShift']);
   Route::get('change/lang', [UserDashboardController::class, 'lang_change'])->name('User.LangChange');
   Route::get('get/checklists/count', [UserDashboardController::class, 'checklists']);

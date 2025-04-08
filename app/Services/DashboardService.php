@@ -201,7 +201,7 @@ class DashboardService
     {
         $sessionId = Session('cookie');
  
-        $from = date('Y-m-d 00:00:00', strtotime('today')); 
+        $from = date('Y-m-d 00:00:00', strtotime('-4 hours')); 
         $current_time = strtotime('+4 hours');
         // dd(date('Y-m-d H:i',$current_time));
         // $current_time = date('Y-m-d 20:50:00', strtotime('today')); 
