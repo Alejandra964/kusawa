@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Models\Forklift;
+use App\Models\Shift;
 use Carbon\Carbon;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
@@ -32,6 +33,16 @@ class DailyOperatorUsage extends Command
         try {
             $fromDate = Carbon::yesterday()->setHour(4)->setMinute(0)->setSecond(0);
             $toDate = Carbon::now()->setHour(4)->setMinute(0)->setSecond(0);
+
+
+            // $shifts = Shift::where('company_id', )->get();
+            $opreratorShifts = DB::table('users')->where('type','Forklift Operator')
+            ->join('shifts', 'users.shift_id', '=', 'shifts.id')
+            // ->get()
+            // ->select('users.id', 'shifts.hours')
+            ->pluck( 'shifts.hours','users.id');
+            // dd($results);
+
 
             $operators = DB::table('users')
                 ->whereNotNull('ibutton_key')
@@ -88,6 +99,10 @@ class DailyOperatorUsage extends Command
                 $displacementHours = $this->calculateDisplacementHours($filteredEvents);
                 $productivity = $this->calculateProductivity($filteredEvents,$workingHours);
 
+                $operating_hours = $opreratorShifts[$operatorId] ?? 8;
+                $working_productivity = $workingHours * 100  / $operating_hours;
+                $driving_productivity = $working_productivity;
+
                 $potentialUtilization = ($workingHours / 24) * 100;
 
                 $operatorUsages[] = [
@@ -107,6 +122,9 @@ class DailyOperatorUsage extends Command
                     'working_hours' => $workingHours,
                     'displacement_hours' => $displacementHours,
                     'productivity' => $productivity,
+                    'operating_hours' => $operating_hours,
+                    'working_productivity' => $working_productivity,
+                    'driving_productivity' => $driving_productivity,
                     'potential_utilization' => $potentialUtilization,
                     'usage_date' => $fromDate->toDateString(),
                     'updated_at' => now()
@@ -128,6 +146,9 @@ class DailyOperatorUsage extends Command
                 'working_hours',
                 'displacement_hours',
                 'productivity',
+                'operating_hours',
+                'working_productivity',
+                'driving_productivity',
                 'potential_utilization',
                 'updated_at'
             ]);

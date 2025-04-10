@@ -159,7 +159,8 @@ class TcDeviceService
             $latlongs[$i]['longitude'] = $value->longitude;
             $latlongs[$i]['speed'] = $value->speed * 1.852;
             $latlongs[$i]['address'] = $value->address;
-            $latlongs[$i]['updatedTime'] = $dateTime->format('M d, Y H:i ');
+            // $latlongs[$i]['updatedTime'] = $dateTime->format('M d, Y H:i ');
+            $latlongs[$i]['updatedTime'] = date('M d, Y H:i',strtotime($value->serverTime . '-4 hours'));
             $latlongs[$i]['course'] = $value->course;
         }
         // dd($latlongs);

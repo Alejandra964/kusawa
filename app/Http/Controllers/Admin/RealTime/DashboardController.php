@@ -10,6 +10,7 @@ use App\Models\ForkliftInspection;
 use App\Models\Limit;
 use App\Models\Maintenance;
 use App\Models\Parameter;
+use App\Models\Shift;
 use App\Models\User;
 use App\Models\Warehouse;
 use App\Models\Weight;
@@ -317,12 +318,12 @@ class DashboardController extends Controller
         // $events = $this->TcDeviceService->getIgnitionOn($device_ids, $from, $to);
 
         $events = Event::whereIn('forklift_id', $forkliftids)
-        ->where('event_type', 'ignitionOn')
-        ->whereBetween('event_time',[$current_date . 'T04:00:00Z', date('Y-m-d\TH:i:s\Z', strtotime('+4 hours'))])
-        ->groupBy('forklift_id')
-        ->selectRaw('forklift_id, COUNT(*) as ignition_count')
-        ->get()
-        ->pluck('ignition_count', 'forklift_id')->toArray();
+            ->where('event_type', 'ignitionOn')
+            ->whereBetween('event_time', [$current_date . 'T04:00:00Z', date('Y-m-d\TH:i:s\Z', strtotime('+4 hours'))])
+            ->groupBy('forklift_id')
+            ->selectRaw('forklift_id, COUNT(*) as ignition_count')
+            ->get()
+            ->pluck('ignition_count', 'forklift_id')->toArray();
 
         foreach ($response as $value) {
             $value->temperature = 0;
@@ -330,7 +331,7 @@ class DashboardController extends Controller
             $value->transmission = 0;
             $value->ignitionCount = isset($events[$value->forklift->id]) ?  $events[$value->forklift->id] : 0;
 
-            
+
 
             foreach ($data as $val) {
                 if ($value->position != null && $value->position->deviceId == $val['deviceId']) {
@@ -394,18 +395,29 @@ class DashboardController extends Controller
         return view('admin.real_time.dashboard.operational.maintenance', compact('response', 'forklift', 'warehouses', 'warehouse_id'));
     }
 
+    private function parseShiftTime(string $time, Carbon $referenceDate): Carbon
+    {
+        [$hours, $minutes] = explode(':', $time);
+
+        return Carbon::createFromTime(
+            $hours,
+            $minutes,
+            0,
+            'America/La_Paz'
+        )->setDate(
+            $referenceDate->year,
+            $referenceDate->month,
+            $referenceDate->day
+        );
+    }
+
     public function operationalProductivity(Request $request)
     {
-        ini_set('memory_limit','512M');
-        $current_date = date('Y-m-d');
-        $from = new DateTime($current_date . 'T04:00:00Z');
-        $to = new DateTime($current_date . 'T23:59:59Z');
+        ini_set('memory_limit', '512M');
+        $current_date = date('Y-m-d', strtotime('-4 hours'));
+        $from = date('Y-m-d\T04:00:00\Z', strtotime($current_date));
+        $to = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours'));
 
-        $from->modify('+4 hours');
-        $to->modify('+4 hours');
-
-        $from = $from->format('Y-m-d\TH:i:s\Z');
-        $to = $to->format('Y-m-d\TH:i:s\Z');
 
         $forkliftQuery = Forklift::select('forklifts.*', DB::raw('operator_names.operator_names'))
             ->leftJoin(
@@ -438,11 +450,11 @@ class DashboardController extends Controller
         $found_position = 0;
 
         $closestPositions = Event::select('forklift_id', 'position', 'created_at')
-            ->whereRaw("(ABS(TIMESTAMPDIFF(SECOND, created_at, ?)))", [$from])
-            ->orderByRaw("ABS(TIMESTAMPDIFF(SECOND, created_at, ?))", [$from])
-            // ->groupBy('forklift_id')
-            // ->orderBy('created_at','desc')
-            ->get()->groupBy('forklift_id');
+            ->where('created_at', '>', $from)
+            ->orderBy('created_at')
+            ->get()
+            ->groupBy('forklift_id');
+
 
 
         $driverChanged = Event::select('forklift_id', DB::raw('COUNT(DISTINCT operator_id) as operator_count'))
@@ -450,6 +462,27 @@ class DashboardController extends Controller
             ->whereBetween('created_at', [$from, $to])
             ->groupBy('forklift_id')
             ->get()->pluck('operator_count', 'forklift_id');
+
+
+        $now = Carbon::now('America/La_Paz');
+
+        // 1. Get shift boundaries for the company
+        $shifts = Shift::whereNull('company_id')->get();
+        $earliestStart = $shifts->min('start') ?? '08:00';
+        $latestEnd = $shifts->max('end') ?? '16:00';
+
+
+        $shiftStart = $this->parseShiftTime($earliestStart, $now);
+        $shiftEnd = $this->parseShiftTime($latestEnd, $now);
+
+        // Handle overnight shifts
+        if ($shiftEnd->lt($shiftStart)) {
+            $shiftEnd->addDay();
+        }
+
+        // Calculate operating hours (from shift start to current time, but not beyond shift end)
+        $currentEnd = $now->gte($shiftStart) ? min($now, $shiftEnd) : $shiftStart;
+        $operatingHours = ($shiftStart->diffInMinutes($currentEnd) / 60) ?? 8;
 
 
         foreach ($forklift as $key => $value) {
@@ -478,12 +511,41 @@ class DashboardController extends Controller
                         }
 
                         $object->forklift->shift = $shift_hours;
+                        $object->working_hours = 0;
+                        $object->drivingProductivity = 0;
+                        $object->workingProductivity = 0;
 
                         if (isset($closestPositions[$value->id][0])) {
                             $start_position = json_decode($closestPositions[$value->id][0]->position);
                         } else {
                             $start_position = $this->TcDeviceService->getPositionAtTime($val->deviceId, $from);
                         }
+
+
+                        if (isset($closestPositions[$value->id]) && isset($closestPositions[$value->id][count($closestPositions[$value->id]) - 1])) {
+                            $end_position = json_decode($closestPositions[$value->id][count($closestPositions[$value->id]) - 1]->position);
+                        } else {
+                            $end_position = $this->TcDeviceService->getPositionAtTime($val->deviceId, $to);
+                        }
+                        
+
+
+                        $attributes = json_decode($start_position->attributes);
+                        $endattributes = json_decode($end_position->attributes);
+                        if (isset($val->attributes->io449) && isset($attributes->io449)) {
+                            // dd($start_position);
+                            $object->movement_hours = ($endattributes->io449 - $attributes->io449) / 3600;
+                            $object->working_hours = ($endattributes->hours - $attributes->hours) / 3600000;
+                            $object->workingProductivity =  $object->working_hours * 100 / $operatingHours;
+                            $object->workingProductivity = $object->workingProductivity > 100 ? 100 : $object->workingProductivity;
+                            $object->drivingProductivity =  $object->working_hours > 0 ?  $object->movement_hours * 100 / $object->working_hours : 0;
+                            $object->drivingProductivity = $object->drivingProductivity > 100 ? 100 : $object->drivingProductivity;
+                            //    dd($object);
+                        } else {
+                            $object->movement_hours = 0;
+                        }
+
+
 
                         $start_position = $this->TcDeviceService->getPositionAtTime($val->deviceId, $from);
                         if (strtotime($val->serverTime) <= strtotime('-1 hour')) {
@@ -510,6 +572,9 @@ class DashboardController extends Controller
                     $object->forklift = $value;
                     $object->position = null;
                     $object->movement_hours = 0;
+                    $object->working_hours = 0;
+                    $object->drivingProductivity = 0;
+                    $object->workingProductivity = 0;
                     array_push($response, $object);
                 } else {
                     $found_position = 0;
@@ -518,6 +583,9 @@ class DashboardController extends Controller
                 $object = new stdClass();
                 $object->forklift = $value;
                 $object->position = null;
+                $object->working_hours = 0;
+                $object->drivingProductivity = 0;
+                $object->workingProductivity = 0;
                 $object->movement_hours = 0;
                 array_push($response, $object);
             }
@@ -527,7 +595,7 @@ class DashboardController extends Controller
 
         $data = $this->TcDeviceService->alarms($device_ids, $from, $to);
         $trips = $this->TcDeviceService->trips($device_ids, $from, $to);
-        $summary = $this->TcDeviceService->summary($device_ids, $from, $to);
+        // $summary = $this->TcDeviceService->summary($device_ids, $from, $to);
 
         foreach ($response as $key => $value) {
             $shift_hours = (int) ($value->forklift->shift != 0 ? $value->forklift->shift : 8);
@@ -546,7 +614,9 @@ class DashboardController extends Controller
                 }
             }
 
-            $response[$key]->drivingProductivity = 0;
+            // $response[$key]->workingProductivity = 0;
+            // $response[$key]->drivingProductivity = 0;
+            $response[$key]->distanceTravelled = 0;
             $response[$key]->movingTime = 0;
             $response[$key]->utilization = 0;
             $response[$key]->ignitionTime = 0;
@@ -559,24 +629,25 @@ class DashboardController extends Controller
                         $response[$key]->utilization = $trip['totalDuration'] * 100 / (8 * (isset($driverChanged[$value->forklift->id]) ? $driverChanged[$value->forklift->id] : 1));
                         $response[$key]->utilization = min($response[$key]->utilization, 100);
                         $response[$key]->operators_count = isset($driverChanged[$value->forklift->id]) ? $driverChanged[$value->forklift->id] : 0;
-                        $response[$key]->drivingProductivity = $trip['totalDistance'];
+                        $response[$key]->distanceTravelled = $trip['totalDistance'];
                     }
                 }
             }
 
-            $response[$key]->working_hours = 0;
-            foreach ($summary as $val) {
-                if ($value->position != null && $value->position->deviceId == $val->deviceId) {
-                    $response[$key]->working_hours = $val->engineHours / (3600 * 1000);
-                }
-            }
+            // $response[$key]->working_hours = 0;
+            // foreach ($summary as $val) {
+            //     if ($value->position != null && $value->position->deviceId == $val->deviceId) {
+            //         $response[$key]->working_hours = $val->engineHours / (3600 * 1000);
+            //         $response[$key]->working_productivity = $response[$key]->working_hours * 100 / $operatingHours ;
+            //     }
+            // }
         }
 
         if ($request->has('by_warehouse')) {
             $groupedResponse = [];
+            $totalForklifts = count($response);
             foreach ($response as $item) {
                 $warehouseName = $item->forklift->warehouse ? $item->forklift->warehouse->name : 'No Warehouse';
-
                 if (!isset($groupedResponse[$warehouseName])) {
                     $groupedResponse[$warehouseName] = [
                         'warehouse' => $warehouseName,
@@ -603,9 +674,11 @@ class DashboardController extends Controller
 
             // Calculate averages and totals
             foreach ($groupedResponse as &$warehouse) {
-                $warehouse['average_working_productivity'] = $warehouse['total_working_hours'] / ($warehouse['total_movement_hours'] ?: 1);
-                $warehouse['average_driving_productivity'] = $warehouse['total_movement_hours'] / ($warehouse['total_working_hours'] ?: 1);
-                $warehouse['average_load_productivity'] = $warehouse['total_load_weight'] / ($warehouse['total_working_hours'] ?: 1);
+                $warehouse['average_working_productivity'] = $warehouse['total_working_hours'] * 100 / ($operatingHours * $totalForklifts);
+                $warehouse['average_working_productivity'] = $warehouse['average_working_productivity'] > 100 ? 100 : $warehouse['average_working_productivity'];
+                $warehouse['average_driving_productivity'] = $warehouse['total_working_hours'] > 0 ? $warehouse['total_movement_hours'] * 100 / $warehouse['total_working_hours'] : 0;
+                $warehouse['average_driving_productivity'] = $warehouse['average_driving_productivity'] > 100 ? 100 : $warehouse['average_driving_productivity'];
+                $warehouse['average_load_productivity'] = 0;
                 $warehouse['average_potential_use'] = $warehouse['total_working_hours'] / 24;
                 $warehouse['total_idle_alarms'] = $warehouse['total_idle_alarms']; // Already in minutes
             }

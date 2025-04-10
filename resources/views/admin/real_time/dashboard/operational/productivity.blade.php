@@ -283,6 +283,10 @@
                                         style="background-color:#6B869B; border-radius: 20px;">By
                                         Warehouse</a>
                                 </div>
+                                <div class="col-md-3">
+                                    <a href="{{url('admin/historical/productivity/forklifts')}}" class="btn text-light"
+                                        style="background-color:#6B869B; border-radius: 20px;">{{__('messages.previous_periods')}}</a>
+                                </div>
                             </div>
                             <table id="forklift_table" class="table mb-0">
                                 <thead>
@@ -427,6 +431,20 @@
                                                         fill="white" />
                                                 </svg>
                                                 <span
+                                                    style="color:white">{{ __('messages.distance_travelled') }}</span>
+                                            </div>
+                                        </th>
+
+
+                                        <th class="th-lg" scope="col">
+                                            <div>
+                                                <svg width="25" height="20" viewBox="0 0 25 20"
+                                                    fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path
+                                                        d="M22.6818 4.29273H18.642C17.9122 4.29273 17.3182 4.88692 17.3182 5.61775V18.6747C17.3182 19.4056 17.9122 20 18.642 20H22.6818C23.4119 20 24.0058 19.4056 24.0058 18.6747V5.61775C24.0058 4.88716 23.4119 4.29273 22.6818 4.29273ZM23.1497 18.6747C23.1497 18.9331 22.9399 19.1432 22.6818 19.1432H18.642C18.3841 19.1432 18.1743 18.9331 18.1743 18.6747V5.61775C18.1743 5.35959 18.3841 5.14954 18.642 5.14954H22.6818C22.9399 5.14954 23.1497 5.35959 23.1497 5.61775V18.6747ZM14.0227 7.99871H9.98289C9.25305 7.99871 8.65911 8.59315 8.65911 9.32373V18.6747C8.65911 19.4056 9.25305 20 9.98289 20H14.0227C14.7528 20 15.3467 19.4056 15.3467 18.6747V9.32373C15.3467 8.59315 14.7528 7.99871 14.0227 7.99871ZM14.4906 18.6747C14.4906 18.9331 14.2808 19.1432 14.0227 19.1432H9.98289C9.72498 19.1432 9.51518 18.9331 9.51518 18.6747V9.32373C9.51518 9.06557 9.72498 8.85552 9.98289 8.85552H14.0227C14.2808 8.85552 14.4906 9.06557 14.4906 9.32373V18.6747ZM5.36355 11.7047H1.32378C0.593939 11.7047 0 12.2991 0 13.0297V18.6747C0 19.4056 0.593939 20 1.32378 20H5.36355C6.09364 20 6.68758 19.4056 6.68758 18.6747V13.0297C6.68758 12.2991 6.09364 11.7047 5.36355 11.7047ZM5.83151 18.6747C5.83151 18.9331 5.62147 19.1432 5.36355 19.1432H1.32378C1.06587 19.1432 0.856066 18.9331 0.856066 18.6747V13.0297C0.856066 12.7716 1.06587 12.5615 1.32378 12.5615H5.36355C5.62171 12.5615 5.83151 12.7716 5.83151 13.0297V18.6747ZM16.4842 0H13.3801C13.1438 0 12.9521 0.191697 12.9521 0.428281C12.9521 0.665113 13.1438 0.85681 13.3801 0.85681H15.4769L10.9612 5.20261L8.17057 3.13883C7.99797 3.01111 7.75791 3.03095 7.60862 3.1852L0.829779 10.1932C0.665361 10.3633 0.669576 10.6344 0.83945 10.799C0.922776 10.8796 1.02991 10.9196 1.13729 10.9196C1.24913 10.9196 1.36073 10.8759 1.4448 10.7891L7.963 4.05069L10.7432 6.10678C10.9109 6.23078 11.1437 6.21565 11.294 6.07107L16.0562 1.4877V3.66531C16.0562 3.90189 16.2479 4.09384 16.4842 4.09384C16.7208 4.09384 16.9123 3.90189 16.9123 3.66531V0.428281C16.9123 0.191697 16.7208 0 16.4842 0Z"
+                                                        fill="white" />
+                                                </svg>
+                                                <span
                                                     style="color:white">{{ __('messages.productivity_load') }}</span>
                                             </div>
                                         </th>
@@ -471,7 +489,7 @@
                                                         fill="white" />
                                                 </svg>
 
-                                                <span style="color:white"> {{ __('messages.use') }}</span>
+                                                <span style="color:white"> {{ __('messages.potential_use') }}</span>
                                             </div>
                                         </th>
 
@@ -779,7 +797,8 @@
                                     </tr>
                                 </thead>
                                 <tbody class="text-left">
-                                    @php($total_utilization = 0)
+                                    @php($total_workingProductivity = 0)
+                                    @php($total_drivingProductivity = 0)
                                     @php($total_idle = 0)
                                     @php($total_driving = 0)
                                     @php($total_working = 0)
@@ -834,19 +853,20 @@
                                                 {{ $value->forklift->warehouse != null ? $value->forklift->warehouse->name : '-' }}
                                             </td>
 
-                                            <td>{{ (int) $value->utilization }}%</td>
-
-                                            <td>{{ number_format($value->drivingProductivity, 2) }} km</td>
+                                            <td>{{ number_format($value->workingProductivity, 2) }}% </td>
+                                            <td>{{ number_format($value->drivingProductivity, 2) }}% </td>
+                                            <td>{{ number_format($value->distanceTravelled, 2) }} km</td>
 
                                             <td>0 kg</td>
 
                                             <td>{{ $value->working_hours ? number_format($value->working_hours / 24, 2) : '0' }}
                                             </td>
 
-                                            <td>{{ $value->movement_hours ? number_format($value->movement_hours, 2) : '-' }}
+                                            
+                                            <td>{{ $value->working_hours ? number_format($value->working_hours, 2) : '-' }}
                                             </td>
 
-                                            <td>{{ $value->working_hours ? number_format($value->working_hours, 2) : '-' }}
+                                            <td>{{ $value->movement_hours ? number_format($value->movement_hours, 2) : '-' }}
                                             </td>
 
 
@@ -866,24 +886,25 @@
                                             {{-- <td>{{ $value->forklift->status == 'Maintenance' ? '0' : '100' }}%</td> --}}
 
 
-
                                         </tr>
-                                        @php($total_utilization +=(int) $value->utilization)
+                                        @php($total_workingProductivity +=(int) $value->workingProductivity)
+                                        @php($total_drivingProductivity +=(int) $value->drivingProductivity)
+                                        {{-- @php($total_utilization +=(int) $value->utilization) --}}
                                         @php($total_use +=  $value->working_hours /24)
                                         @php($total_working +=  $value->working_hours)
                                         @php($total_movement +=  $value->movement_hours)
-                                        @php($total_driving += (float) $value->drivingProductivity)
+                                        @php($total_driving += (float) $value->distanceTravelled)
                                         @php($total_idle += (int) $value->idle)
                                     @endforeach
                                     <tr class="font-weight-bold bg-secondary" style="font-size: large">
                                         <th></th>
                                         <th></th>
                                         <th>TOTAL&nbsp;{{ $counter == 0 ? 1 : $counter }}&nbsp;EQUIPOS</th>
-                                        <th>{{ number_format($total_utilization / ($counter == 0 ? 1 : $counter), 0) }}%
-                                        </th>
+                                        <th>{{ number_format($total_workingProductivity / ($counter == 0 ? 1 : $counter), 0) }}%</th>
+                                        <th>{{ number_format($total_drivingProductivity / ($counter == 0 ? 1 : $counter), 0) }}%</th>
                                         <th>{{ number_format($total_driving, 1) }} km </th>
                                         <th>0 kg</th>
-                                        <th>{{ number_format($total_use / ($counter == 0 ? 1 : $counter), 1) }}%</th>
+                                        <th>{{ number_format($total_use / ($counter == 0 ? 1 : $counter), 1) }}</th>
                                         <th>{{ number_format($total_movement, 1) }}  </th>
                                         <th>{{ number_format($total_working, 1) }}  </th>
                                         <th>{{ number_format($total_idle, 0) }} </th>

@@ -734,6 +734,19 @@
                     extend: 'excel',
                     text: '{{ __('messages.Excel') }}',
                     title: $('h3').text(),
+                    customizeData: function (data) {
+                // Iterate over each row to clean data
+                data.body.forEach(function (row, rowIndex) {
+                    row.forEach(function (cell, cellIndex) {
+                        // Replace newlines, tabs, multiple spaces, and <br> with comma
+                        data.body[rowIndex][cellIndex] = cell
+                            .replace(/\n/g, ", ") // Replace newlines with comma
+                            .replace(/\t/g, " ")  // Remove tabs
+                            .replace(/<br\s*\/?>/g, ", ") // Replace <br> with comma
+                            .replace(/\s{2,}/g, " "); // Remove extra spaces
+                    });
+                });
+            }
                 },
                 {
                     extend: 'copy',

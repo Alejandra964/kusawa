@@ -77,7 +77,7 @@ Route::get('change/language', [AdminDashboardController::class, 'lang_change']);
 
 Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::get('dashboard', [AdminDashboardController::class, 'index']);
-  Route::get('/dashboard/fleet/utilization', [AdminDashboardController::class, 'calculateCurrentFleetUtilization']);
+  Route::get('/dashboard/fleet/utilization', [AdminDashboardController::class, 'fleetUtilization']);
   Route::get('/dashboard/fleet/inactivity/shift', [AdminDashboardController::class, 'inactivityShift']);
   Route::get('change/lang', [AdminDashboardController::class, 'lang_change'])->name('LangChange');
   Route::get('get/checklists/count', [AdminDashboardController::class, 'checklists']);
@@ -652,7 +652,7 @@ Route::group(['middleware' => ['userauth']], function () {
   Route::get('historical/stats/productivity/idle/events/{from}/{to}', [UserHistoricalReportController::class, 'idlingEvents']);
   Route::get('historical/stats/productivity/gross/utilization/{from}/{to}', [UserHistoricalReportController::class, 'grossUtilization']);
   Route::get('historical/equipment-hours/{from}/{to}', [UserHistoricalReportController::class, 'equipmentHours']);
-  
+
 
   Route::get('/stats/checklists', [UserRealTimeReportController::class, 'checklists']);
   Route::get('/stats/checklists/distribution/{from}/{to}', [UserRealTimeReportController::class, 'distribution']);
