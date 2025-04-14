@@ -1222,7 +1222,7 @@
         $("#dashboard_toggle_menu").addClass("menu-item-open");
         $("#operational_menu").addClass("menu-item-open");
         $("#operational_maintenance_menu").addClass("menu-item-active");
-        $("#operational_maintenance_menu .menu-text").addClass("text-light");
+        $("#operational_maintenance_menu .menu-text").addClass("text-dark");
 
         const firstForklift = document.querySelector('.forklifts:first-child');
         if (firstForklift) {

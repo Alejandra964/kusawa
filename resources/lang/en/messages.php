@@ -172,6 +172,13 @@ return [
     'write' => 'Write',
     'status' => 'Status',
     'operations' => 'Operations',
+    'effective_work_hours' => ' Effective Work Hours',
+    'operational_equipment' => ' Operational Equipment',
+    'spare_part' => 'Spare Part',
+    'last_required_repair' => 'Last Required Repair',
+
+    'required_repair' => 'Required Repair',
+    'performed_repair' => 'Performed Repair',
     'operational' => ' Operational',
     'documents' => ' Documents',
     'scoring' => ' Scoring',

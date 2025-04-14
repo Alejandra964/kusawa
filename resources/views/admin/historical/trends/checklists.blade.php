@@ -141,7 +141,7 @@
     $("#historical_dashboard_toggle_menu").addClass("menu-item-open");
     $("#historical_trends_main_menu").addClass("menu-item-open");
     $("#historical_geoliftcheck_menu").addClass("menu-item-active");
-    $("#historical_geoliftcheck_menu .menu-text").addClass("text-light");
+    $("#historical_geoliftcheck_menu .menu-text").addClass("text-dark");
 
     noObservations()
 

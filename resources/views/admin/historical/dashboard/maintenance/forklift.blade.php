@@ -606,7 +606,7 @@
         $("#historical_dashboard_toggle_menu").addClass("menu-item-open");
         $("#historical_maintenance_menu").addClass("menu-item-open");
         $("#historical_maintenance_forklift_menu").addClass("menu-item-active");
-        $("#historical_maintenance_forklift_menu .menu-text").addClass("text-light");
+        $("#historical_maintenance_forklift_menu .menu-text").addClass("text-dark");
 
         const firstForklift = document.querySelector('.forklifts:first-child');
         if (firstForklift) {

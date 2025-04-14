@@ -610,7 +610,7 @@
         $("#dashboard_toggle_menu").addClass("menu-item-open");
         $("#documents_menu").addClass("menu-item-open");
         $("#document_operator_menu").addClass("menu-item-active");
-        $("#document_operator_menu .menu-text").addClass("text-light");
+        $("#document_operator_menu .menu-text").addClass("text-dark");
 
 
         $("#forklift_table").DataTable({

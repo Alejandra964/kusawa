@@ -38,96 +38,26 @@
     <link rel="shortcut icon" href="{{ asset('/assets/media/logos/geoliftec-title-logo.png') }}" />
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
 
+
+    <style>
+         
+        th:nth-child(2),
+        td:nth-child(2) {
+            position: sticky;
+            left: 0;
+            background-color: white;
+            z-index: 1;
+        }
+
+      
+    </style>
 </head>
 <div id="kt_app_content " class="app-content  flex-column-fluid pt-0">
     <!--begin::Content container-->
     <div id="kt_app_content_container" class="app-container  mx-5 ">
 
         <div class="row" id="table-responsive">
-            <div class="col-lg-4 mb-5">
-                <div class="card">
-                    <div class="card-header pb-0">
-                        <h4 class="card-title">{{ __('messages.equipment') }} ID: <span id="fork_id"> -
-                            </span></h4>
-                    </div>
-                    <div class="card-body p-0">
-                        <div id="kt_card_widget_13_chart"
-                            class="row d-flex justify-content-center align-items-center min-h-auto p-6 mb-3"
-                            style="">
-                            <div class="col-md-9 p-0">
-                                <span><b>{{ __('messages.location') }}: </b> <span id="fork_loc"
-                                        style="cursor: pointer;">-</span> </span><br>
-                                <span><b>{{ __('messages.brand') }}: </b> <span id="fork_brand">-</span>
-                                </span><br>
-                                <span><b>{{ __('messages.model') }}: </b> <span id="fork_model">-</span>
-                                </span><br>
-                                <span><b>Serie: </b> <span id="fork_serie">-</span> </span><br>
-                                <span><b>{{ __('messages.type') }}: </b> <span id="fork_type">-</span> </span><br>
-                            </div>
-                            <div class="col-md-3 p-0 d-flex">
-                                <img src="{{ asset('assets/media/icons/Forklift icon.png') }}"
-                                    style="width: 100px; max-width: 100%;" alt="Forklift icon">
-                            </div>
-                        </div>
-                        <div id="kt_card_widget_13_chart" class="row p-6 mb-3">
-                            <div class="col-lg-5 three-tabs spanflx p-0 ">
-                                <h4 class="fw-600">{{ __('messages.number_of_faults') }}</h4>
-                                <span class="text-muted">
-                                    <span id="fork_faults">0</span>
-                                </span>
-                                <h4 class="fw-600">{{ __('messages.scoring') }}</h4>
-                                <span class="text-muted">
-                                    <span id="fork_score">
-                                        <div style="border-radius:50%;width:20px;  height:20px; background: #6f8e84">
-                                        </div>
-                                    </span>
-                                </span>
-                            </div>
-                            <div class="col-lg-7 three-tabs spanflx p-0 ">
-                                <table style="font-size: 13px;font-weight: bold;height: 115px;">
-                                    <tbody>
-                                        <tr>
-                                            <td class="text-center">{{ __('messages.optimum') }}</td>
-                                            <td class="text-center">
-                                                <div
-                                                    style="border-radius:50%;width:20px;  height:20px; background: #6f8e84">
-                                                </div>
-                                            </td>
-                                            <td class="text-center">&nbsp;0&nbsp;{{ __('messages.observations') }}
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="text-center">{{ __('messages.half') }}</td>
-                                            <td class="text-center">
-                                                <div
-                                                    style="border-radius:50%;width:20px;  height:20px; background: #f9c95b">
-                                                </div>
-                                            </td>
-                                            <td class="text-center">&nbsp;1&nbsp; {{ __('messages.or') }} 2
-                                                {{ __('messages.observations') }}
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="text-center">{{ __('messages.deficient') }}</td>
-                                            <td class="text-center">
-                                                <div
-                                                    style="border-radius:50%;width:20px;  height:20px; background: #d70504">
-                                                </div>
-                                            </td>
-                                            <td class="text-center">&nbsp;3&nbsp;{{ __('messages.observations') }}
-                                            </td>
-                                        </tr>
-
-                                        <!-- Add more rows as needed -->
-                                    </tbody>
-                                </table>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-8 mb-5">
+            <div class="col-lg-12 mb-5">
                 <div class="card">
                     {{-- <div class="card-header">
                         <h4 class="card-title">Always responsive</h4>
@@ -1015,7 +945,7 @@
             $("#dashboard_toggle_menu").addClass("menu-item-open");
             $("#scoring_menu").addClass("menu-item-open");
             $("#scoring_equipment_menu").addClass("menu-item-active");
-            $("#scoring_equipment_menu .menu-text").addClass("text-light");
+            $("#scoring_equipment_menu .menu-text").addClass("text-dark");
 
             const firstForklift = document.querySelector('.forklifts:first-child');
             if (firstForklift) {
@@ -1047,48 +977,48 @@
         }
 
         var selected = null
-        $(".forklifts").on('click', function() {
-            $(".forklifts").css("background-color", "");
-            $(this).css("background-color", "#cfe4fd");
-            var data = JSON.parse($(this).attr('data'));
-            selected = data
-            let address = "-"
-            if (data.forklift.warehouse != null) {
-                address = data.forklift.warehouse.name
-            }
+        // $(".forklifts").on('click', function() {
+        //     $(".forklifts").css("background-color", "");
+        //     $(this).css("background-color", "#cfe4fd");
+        //     var data = JSON.parse($(this).attr('data'));
+        //     selected = data
+        //     let address = "-"
+        //     if (data.forklift.warehouse != null) {
+        //         address = data.forklift.warehouse.name
+        //     }
 
-            $("#fork_loc").html(address)
-            if (data.forklift.electric == 0) {
-                $("#fork_type").html("{{ __('messages.internal_combustion') }}")
-            } else if (data.forklift.electric == 1) {
-                $("#fork_type").html("{{ __('messages.electric') }}")
-            } else if (data.forklift.electric == 2) {
-                $("#fork_type").html("{{ __('messages.diesel') }}")
-            } else if (data.forklift.electric == 3) {
-                $("#fork_type").html("{{ __('messages.CNG') }}")
-            }
-            $("#fork_id").html(data.forklift.reg_no)
-            $("#fork_brand").html(data.forklift.make)
-            $("#fork_model").html(data.forklift.model)
-            $("#fork_serie").html(data.forklift.serie)
+        //     $("#fork_loc").html(address)
+        //     if (data.forklift.electric == 0) {
+        //         $("#fork_type").html("{{ __('messages.internal_combustion') }}")
+        //     } else if (data.forklift.electric == 1) {
+        //         $("#fork_type").html("{{ __('messages.electric') }}")
+        //     } else if (data.forklift.electric == 2) {
+        //         $("#fork_type").html("{{ __('messages.diesel') }}")
+        //     } else if (data.forklift.electric == 3) {
+        //         $("#fork_type").html("{{ __('messages.CNG') }}")
+        //     }
+        //     $("#fork_id").html(data.forklift.reg_no)
+        //     $("#fork_brand").html(data.forklift.make)
+        //     $("#fork_model").html(data.forklift.model)
+        //     $("#fork_serie").html(data.forklift.serie)
 
 
-            let score = $(this).attr('score')
+        //     let score = $(this).attr('score')
 
-            $("#fork_faults").html(score)
-            if (score == 0) {
-                $("#fork_score").html(
-                    '<div style="border-radius:50%;width:20px;  height:20px; background: #6f8e84"></div>')
-            } else if (score < 3) {
-                $("#fork_score").html(
-                    '<div style="border-radius:50%;width:20px;  height:20px; background: #f9c95b"></div>')
+        //     $("#fork_faults").html(score)
+        //     if (score == 0) {
+        //         $("#fork_score").html(
+        //             '<div style="border-radius:50%;width:20px;  height:20px; background: #6f8e84"></div>')
+        //     } else if (score < 3) {
+        //         $("#fork_score").html(
+        //             '<div style="border-radius:50%;width:20px;  height:20px; background: #f9c95b"></div>')
 
-            } else if (score > 2) {
-                $("#fork_score").html(
-                    '<div style="border-radius:50%;width:20px;  height:20px; background: #d70504"></div>')
+        //     } else if (score > 2) {
+        //         $("#fork_score").html(
+        //             '<div style="border-radius:50%;width:20px;  height:20px; background: #d70504"></div>')
 
-            }
-        });
+        //     }
+        // });
         $("#fork_loc").on('click', function() {
             $("#mapModal").modal("show");
             refreshMap()

@@ -603,76 +603,72 @@
                                     </tr>
                                 </thead>
                                 <tbody class="text-left">
+                                    @php
+                                        $impacts = 0;
+                                        $idle = 0;
+                                        $speed = 0;
+                                        $braking = 0;
+                                        $total_inspection = 0;
+                                        $totalExitGeofence = 0;
+                                        $cornering = 0;
+                                        $accelerations = 0;
+                                    @endphp
+                                
                                     @foreach ($response as $value)
-                                                                        @php
-                                                                            $document = 0;
-                                                                            if (
-                                                                                in_array(null, [
-                                                                                    $value->id_card,
-                                                                                    $value->license_image,
-                                                                                    $value->training_image,
-                                                                                ])
-                                                                            ) {
-                                                                                $document = 1;
-                                                                            } else {
-                                                                                $expiryDates = [
-                                                                                    $value->training_expiry,
-                                                                                    $value->id_expiry,
-                                                                                    $value->license_expiry,
-                                                                                ];
-                                                                                $currentDate = strtotime('now');
-                                                                                foreach ($expiryDates as $expiryDate) {
-                                                                                    if ($expiryDate !== null && strtotime($expiryDate) < $currentDate) {
-                                                                                        $document = 1;
-                                                                                        break;
-                                                                                    }
-                                                                                }
-                                                                            }
-                                                                            $daily_inspection =
-                                                                                $value->daily_inspection == null ? 1 : $value->daily_inspection;
-                                                                            $score =
-                                                                                $value->impacts +
-                                                                                $value->speed +
-                                                                                $value->braking +
-                                                                                $value->idle +
-                                                                                $daily_inspection +
-                                                                                $document;
-                                                                        @endphp
-                                                                        <tr class="operators" data="{{ json_encode($value) }}" style="cursor:pointer"
-                                                                            score="{{ $score }}">
-                                                                            <td>
-                                                                                @if ($value->company != null)
-                                                                                    {{ $value->company->name }}
-                                                                                @else
-                                                                                    -
-                                                                                @endif
-                                                                            </td>
-                                                                            {{-- <td>
-
-                                                                                @if ($score < 2) <div
-                                                                                    style="border-radius:50%;width:20px;margin-left:10px; height:20px; background: #6f8e84">
-                                                            </div>
-                                                            @elseif($score < 6) <div
-                                                                style="border-radius:50%;width:20px;margin-left:10px; height:20px; background: #f9c95b">
-                                                        </div>
-                                                        @else
-                                                        <div style="border-radius:50%;width:20px;margin-left:10px; height:20px; background: #d70504">
-                                                        </div>
-                                                        @endif
-                                                        </td> --}}
-                                                        <td>{{ $value->name }}</td>
-                                                        <td>{{ $value->impacts }}</td>
-                                                        <td>{{ $value->idle }}</td>
-                                                        <td>{{ $value->speed }}</td>
-                                                        <td>{{ $value->braking }}</td>
-                                                        <td>{{ $value->total_inspection }}</td>
-                                                        <td>{{ $value->totalExitGeofence ?? $value->totalExitGeofence }}</td>
-                                                        <td>{{ isset($value->cornering) ? $value->cornering : 0 }}</td>
-                                                        <td>{{ isset($value->accelerations) ? $value->accelerations : 0 }}</td>
-                                                        <!-- <td>{{ $document == 1 ? 'Yes' : 'No' }}</td> -->
-                                                        </tr>
+                                        @php
+                                            $document = 0;
+                                            if (in_array(null, [$value->id_card, $value->license_image, $value->training_image])) {
+                                                $document = 1;
+                                            } else {
+                                                $currentDate = strtotime('now');
+                                                foreach ([$value->training_expiry, $value->id_expiry, $value->license_expiry] as $expiryDate) {
+                                                    if ($expiryDate !== null && strtotime($expiryDate) < $currentDate) {
+                                                        $document = 1;
+                                                        break;
+                                                    }
+                                                }
+                                            }
+                                            $daily_inspection = ($value->daily_inspection == null) ? 1 : $value->daily_inspection;
+                                            $score = $value->impacts + $value->speed + $value->braking + $value->idle + $daily_inspection + $document;
+                                        @endphp
+                                
+                                        <tr class="operators" data="{{ json_encode($value) }}" style="cursor:pointer" score="{{ $score }}">
+                                            <td>{{ $value->company ? $value->company->name : '-' }}</td>
+                                            <td>{{ $value->name }}</td>
+                                            <td>{{ $value->impacts }}</td>
+                                            <td>{{ $value->idle }}</td>
+                                            <td>{{ $value->speed }}</td>
+                                            <td>{{ $value->braking }}</td>
+                                            <td>{{ $value->total_inspection }}</td>
+                                            <td>{{ $value->totalExitGeofence }}</td>
+                                            <td>{{ $value->cornering ?? 0 }}</td>
+                                            <td>{{ $value->accelerations ?? 0 }}</td>
+                                        </tr>
+                                
+                                        @php
+                                            $impacts += $value->impacts;
+                                            $idle += $value->idle; // Fixed from $value->id
+                                            $speed += $value->speed;
+                                            $braking += $value->braking;
+                                            $total_inspection += $value->total_inspection;
+                                            $totalExitGeofence += $value->totalExitGeofence;
+                                            $cornering += $value->cornering ?? 0;
+                                            $accelerations += $value->accelerations ?? 0;
+                                        @endphp
                                     @endforeach
-                    </tbody>
+                                
+                                    <tr class="font-weight-bold bg-secondary">
+                                        <td colspan="2" class="text-right">Average</td>
+                                        <td>{{ number_format($impacts / count($response), 0) }}</td>
+                                        <td>{{ number_format($idle / count($response), 0) }}</td>
+                                        <td>{{ number_format($speed / count($response), 0) }}</td>
+                                        <td>{{ number_format($braking / count($response), 0) }}</td>
+                                        <td>{{ number_format($total_inspection / count($response), 0) }}</td>
+                                        <td>{{ number_format($totalExitGeofence / count($response), 0) }}</td>
+                                        <td>{{ number_format($cornering / count($response), 0) }}</td>
+                                        <td>{{ number_format($accelerations / count($response), 0) }}</td>
+                                    </tr>
+                                </tbody>
                     </table>
                 </div>
             </div>
@@ -745,7 +741,7 @@
         $("#dashboard_toggle_menu").addClass("menu-item-open");
         $("#performance_menu").addClass("menu-item-open");
         $("#performance_warehouse_menu").addClass("menu-item-active");
-        $("#performance_warehouse_menu .menu-text").addClass("text-light");
+        $("#performance_warehouse_menu .menu-text").addClass("text-dark");
 
         const firstForklift = document.querySelector('.operators:first-child');
         if (firstForklift) {

@@ -652,18 +652,6 @@
                 }
 
             }, {
-                data: 'preventive',
-                title: '{{ __("messages.type") }}',
-                render: function (data, type, row) {
-                    if (data == 1) {
-                        return "<span class=''>{{ __('messages.preventive') }}</span>"
-                    } else if (data == 2) {
-                        return "<span class=''>{{ __('messages.corrective') }}</span>"
-                    } else {
-                        return "<span class=''>{{ __('messages.general') }}</span>"
-                    }
-                }
-            }, {
                 data: 'description',
                 title: '{{ __("messages.description") }}',
             }, {

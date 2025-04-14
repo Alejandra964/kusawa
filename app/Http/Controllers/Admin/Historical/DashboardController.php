@@ -353,6 +353,7 @@ class DashboardController extends Controller
 
         $query = ForkliftUsage::whereBetween('forklift_usages.usage_date', [$from, $to])
             // ->with('events')
+            
             ->leftJoin('forklifts', 'forklift_usages.forklift_id', '=', 'forklifts.id')
             ->leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names 
                                 FROM forklifts 
@@ -384,6 +385,9 @@ class DashboardController extends Controller
                     'geofence_exit_count' => 0,
                     'ignition_contact_count' => 0,
                     'productivity' => 0,
+                    'working_productivity' => 0,
+                    'driving_productivity' => 0,
+                    'load_productivity' => 0,
                     'corrective_maintenance_count' => 0,
                     'preventive_maintenance_count' => 0,
                     'general_maintenance_count' => 0,
@@ -424,7 +428,7 @@ class DashboardController extends Controller
                 SUM(forklift_usages.excessive_acceleration_count) as excessive_acceleration_count,
                 SUM(forklift_usages.geofence_exit_count) as geofence_exit_count,
                 SUM(forklift_usages.ignition_contact_count) as ignition_contact_count,
-                SUM(forklift_usages.productivity) as productivity,
+                AVG(forklift_usages.productivity) as productivity,
                 SUM(forklift_usages.corrective_maintenance_count) as corrective_maintenance_count,
                 SUM(forklift_usages.preventive_maintenance_count) as preventive_maintenance_count,
                 SUM(forklift_usages.general_maintenance_count) as general_maintenance_count
@@ -436,6 +440,7 @@ class DashboardController extends Controller
             $forklift = $query->select('forklift_usages.*', 'operator_names.operator_names', 'warehouse_names.warehouse_names')
                 ->paginate($request->input('perPage', 10));
         }
+        dd($forklift[0]);
         return view('admin.historical.dashboard.productivity.forklift', compact('forklift', 'from', 'to'));
     }
 

@@ -61,6 +61,16 @@
         }
     </style>
 </head>
+<div class="row mb-2">
+    <div class="col-md-2">
+    </div>
+    <div class="col-md-8">
+    </div>
+    <div class="col-md-2">
+        <a href="{{url('admin/historical/stats/productivity')}}" class="btn text-light"
+                                        style="background-color:#6B869B; border-radius: 20px;">{{__('messages.previous_periods')}}</a>
+    </div>
+</div>
 <div id="kt_app_content_container" class="app-container  container-xxl ">
     <div class="row gy-5 g-xl-10">
         <div class="col-md-12 col-xl-12 mb-5 mb-xl-10">

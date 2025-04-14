@@ -823,10 +823,26 @@
                                     </tr>
                                 </thead>
                                 <tbody class="text-left">
+                                    @php
+                                        // Initialize totals for each column
+                                        $working_hours_total = 0;
+                                        $inspection_count_total = 0;
+                                        $impact_count_total = 0;
+                                        $idling_count_total = 0;
+                                        $overspeed_count_total = 0;
+                                        $harsh_braking_count_total = 0;
+                                        $excessive_acceleration_count_total = 0;
+                                        $harsh_cornering_count_total = 0;
+                                        $geofence_exit_count_total = 0;
+                                        $corrective_maintenance_count_total = 0;
+                                        $preventive_maintenance_count_total = 0;
+                                        $general_maintenance_count_total = 0;
+                                    @endphp
+                                
                                     @foreach ($forklift as $value)
                                         <tr class="forklifts" data="{{ json_encode($value) }}" style="cursor:pointer" event-data="{{ isset($value->events) ? $value->events : '' }}">
                                             <td>{{ $value->warehouse_names ?? '-' }}</td>
-                                            <td>{{ $value->forklift->reg_no ?? '-'}}</td>
+                                            <td>{{ $value->forklift->reg_no ?? '-' }}</td>
                                             <td>{{ $value['working_hours'] }}</td>
                                             <td>{{ $value['inspection_count'] }}</td>
                                             <td>{{ $value['impact_count'] }}</td>
@@ -842,7 +858,41 @@
                                             <td>{{ $value->forklift->make ?? '-' }}</td>
                                             <td>{{ $value->forklift->model ?? '-' }}</td>
                                         </tr>
+                                
+                                        @php
+                                            // Sum up each column's value
+                                            $working_hours_total += $value['working_hours'] ?? 0;
+                                            $inspection_count_total += $value['inspection_count'] ?? 0;
+                                            $impact_count_total += $value['impact_count'] ?? 0;
+                                            $idling_count_total += $value['idling_count'] ?? 0;
+                                            $overspeed_count_total += $value['overspeed_count'] ?? 0;
+                                            $harsh_braking_count_total += $value['harsh_braking_count'] ?? 0;
+                                            $excessive_acceleration_count_total += $value['excessive_acceleration_count'] ?? 0;
+                                            $harsh_cornering_count_total += $value['harsh_cornering_count'] ?? 0;
+                                            $geofence_exit_count_total += $value['geofence_exit_count'] ?? 0;
+                                            $corrective_maintenance_count_total += $value['corrective_maintenance_count'] ?? 0;
+                                            $preventive_maintenance_count_total += $value['preventive_maintenance_count'] ?? 0;
+                                            $general_maintenance_count_total += $value['general_maintenance_count'] ?? 0;
+                                        @endphp
                                     @endforeach
+                                
+                                    {{-- Add a Totals row at the end --}}
+                                    <tr class="font-weight-bold bg-secondary">
+                                        <td colspan="2">TOTAL</td>
+                                        <td>{{ $working_hours_total }}</td>
+                                        <td>{{ $inspection_count_total }}</td>
+                                        <td>{{ $impact_count_total }}</td>
+                                        <td>{{ $idling_count_total }}</td>
+                                        <td>{{ $overspeed_count_total }}</td>
+                                        <td>{{ $harsh_braking_count_total }}</td>
+                                        <td>{{ $excessive_acceleration_count_total }}</td>
+                                        <td>{{ $harsh_cornering_count_total }}</td>
+                                        <td>{{ $geofence_exit_count_total }}</td>
+                                        <td>{{ $corrective_maintenance_count_total }}</td>
+                                        <td>{{ $preventive_maintenance_count_total }}</td>
+                                        <td>{{ $general_maintenance_count_total }}</td>
+                                        <td colspan="2">-</td> {{-- Empty for non-numeric columns --}}
+                                    </tr>
                                 </tbody>
                             </table>
                         </div>
@@ -1011,7 +1061,7 @@
         $("#historical_dashboard_toggle_menu").addClass("menu-item-open");
         $("#historical_performance_menu").addClass("menu-item-open");
         $("#historical_performance_equipment_menu").addClass("menu-item-active");
-        $("#historical_performance_equipment_menu .menu-text").addClass("text-light");
+        $("#historical_performance_equipment_menu .menu-text").addClass("text-dark");
 
         const firstForklift = document.querySelector('.forklifts:first-child');
         if (firstForklift) {

@@ -153,7 +153,7 @@
     $("#historical_dashboard_toggle_menu").addClass("menu-item-open");
     $("#historical_geolift_menu").addClass("menu-item-open");
     $("#historical_type1_menu").addClass("menu-item-active");
-    $("#historical_type1_menu .menu-text").addClass("text-light");
+    $("#historical_type1_menu .menu-text").addClass("text-dark");
 
     $('body').on('click', '.inputRemove', function () {
         $(this).parent('div.required_inp').remove()

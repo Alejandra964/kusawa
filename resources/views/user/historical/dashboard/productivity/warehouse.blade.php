@@ -378,7 +378,7 @@
                                                         fill="white" />
                                                 </svg>
 
-                                                <span style="color:white"> {{ __('messages.use') }}</span>
+                                                <span style="color:white"> {{ __('messages.potential_use') }}</span>
                                             </div>
                                         </th>
 
@@ -697,7 +697,7 @@
         $("#historical_dashboard_toggle_menu").addClass("menu-item-open");
         $("#historical_productivity_menu").addClass("menu-item-open");
         $("#historical_productivity_warehouse_menu").addClass("menu-item-active");
-        $("#historical_productivity_warehouse_menu .menu-text").addClass("text-light");
+        $("#historical_productivity_warehouse_menu .menu-text").addClass("text-dark");
 
         const firstForklift = document.querySelector('.forklifts:first-child');
         if (firstForklift) {

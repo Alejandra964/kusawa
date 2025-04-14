@@ -418,14 +418,14 @@ class DashboardController extends Controller
             $referenceDate->month,
             $referenceDate->day
         );
-    }   
+    }
     public function operationalProductivity(Request $request)
     {
         ini_set('memory_limit', '512M');
         $current_date = date('Y-m-d', strtotime('-4 hours'));
         $from = date('Y-m-d\T04:00:00\Z', strtotime($current_date));
         $to = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours'));
-      
+
         // dd($from,$to);                  
         $forkliftQuery = Forklift::where('forklifts.company_id', Auth::user()->company_id)
             ->leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names FROM forklifts LEFT JOIN users ON FIND_IN_SET(users.id, forklifts.operator_id) > 0 GROUP BY forklifts.id) as operator_names'), 'forklifts.id', '=', 'operator_names.id')
@@ -467,12 +467,12 @@ class DashboardController extends Controller
         //     // ->orderBy('created_at','desc')
         //     ->get()->groupBy('forklift_id');
         $closestPositions = Event::select('forklift_id', 'position', 'created_at')
-        ->where('created_at','>',$from)
-        ->orderBy('created_at')
-        ->get()
-        ->groupBy('forklift_id');
-    
-            // dd($closestPositions[9][0],$closestPositions[9][1],$closestPositions[9][2]);
+            ->where('created_at', '>', $from)
+            ->orderBy('created_at')
+            ->get()
+            ->groupBy('forklift_id');
+
+        // dd($closestPositions[9][0],$closestPositions[9][1],$closestPositions[9][2]);
 
         $driverChanged = Event::select('forklift_id', DB::raw('COUNT(DISTINCT operator_id) as operator_count'))
             ->where('event_type', 'driverChanged')
@@ -487,10 +487,10 @@ class DashboardController extends Controller
 
         // 1. Get shift boundaries for the company
         $shifts = Shift::whereNull('company_id')->get();
-        $earliestStart = $shifts->min('start') ?? '08:00'; 
-        $latestEnd = $shifts->max('end') ?? '16:00';       
+        $earliestStart = $shifts->min('start') ?? '08:00';
+        $latestEnd = $shifts->max('end') ?? '16:00';
 
-        
+
         $shiftStart = $this->parseShiftTime($earliestStart, $now);
         $shiftEnd = $this->parseShiftTime($latestEnd, $now);
 
@@ -544,16 +544,16 @@ class DashboardController extends Controller
                         } else {
                             $start_position = $this->TcDeviceService->getPositionAtTime($val->deviceId, $from);
                         }
-                        
 
-                
 
-                        if (isset($closestPositions[$value->id]) && isset($closestPositions[$value->id][count($closestPositions[$value->id])-1])) {
-                            $end_position = json_decode($closestPositions[$value->id][count($closestPositions[$value->id] ) -1]->position);
+
+
+                        if (isset($closestPositions[$value->id]) && isset($closestPositions[$value->id][count($closestPositions[$value->id]) - 1])) {
+                            $end_position = json_decode($closestPositions[$value->id][count($closestPositions[$value->id]) - 1]->position);
                         } else {
                             $end_position = $this->TcDeviceService->getPositionAtTime($val->deviceId, $to);
                         }
-                        
+
                         $attributes = json_decode($start_position->attributes);
                         $endattributes = json_decode($end_position->attributes);
                         if (isset($val->attributes->io449) && isset($attributes->io449)) {
@@ -564,12 +564,12 @@ class DashboardController extends Controller
                             $object->workingProductivity = $object->workingProductivity > 100 ? 100 : $object->workingProductivity;
                             $object->drivingProductivity =  $object->working_hours > 0 ?  $object->movement_hours * 100 / $object->working_hours : 0;
                             $object->drivingProductivity = $object->drivingProductivity > 100 ? 100 : $object->drivingProductivity;
-                           //    dd($object);
+                            //    dd($object);
                         } else {
                             $object->movement_hours = 0;
                         }
- 
-                      
+
+
 
                         if (strtotime($val->serverTime) <= strtotime('-1 hour')) {
                             $object->position->status = "in_active";
@@ -1023,7 +1023,7 @@ class DashboardController extends Controller
 
         $current_date = date('Y-m-d', strtotime('-4 hours'));
         $from = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours', strtotime($current_date . 'T00:00:00Z')));
-        $to = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours', strtotime($current_date . 'T23:59:59Z')));
+        $to = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours'));
 
         // dd($from,$to);
 
@@ -1108,17 +1108,10 @@ class DashboardController extends Controller
                     $res->overspeed = $val['OverSpeed'];
                     $res->idle = $val['idle'];
                     $res->cornering = $val['harshCornering'];
-                } else {
-                    $res->braking = 0;
-                    $res->impacts = 0;
-                    $res->accelerations = 0;
-                    $res->overspeed = 0;
-                    $res->idle = 0;
-                    $res->cornering = 0;
                 }
             }
         }
-        // dd($response);
+        // dd($response[0]);
         return view('user.real_time.dashboard.performance.equipment', compact('response', 'forklift', 'warehouses', 'warehouse_id'));
     }
 
@@ -1155,7 +1148,7 @@ class DashboardController extends Controller
 
         $current_date = date('Y-m-d', strtotime('-4 hours'));
         $from = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours', strtotime($current_date . 'T00:00:00Z')));
-        $to = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours', strtotime($current_date . 'T23:59:59Z')));
+        $to = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours'));
 
         $fromDate = new DateTime($from);
         $toDate = new DateTime($to);
@@ -1280,84 +1273,122 @@ class DashboardController extends Controller
 
         $current_date = date('Y-m-d', strtotime('-4 hours'));
         $from = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours', strtotime($current_date . 'T00:00:00Z')));
-        $to = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours', strtotime($current_date . 'T23:59:59Z')));
+        $to = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours'));
+
+
+        $inspectionsByWarehouse = DB::table('forklift_inspections')
+            ->whereBetween('forklift_inspections.created_at', [Carbon::parse($from), Carbon::parse($to)])
+
+            ->join('forklifts', 'forklift_inspections.forklift_id', '=', 'forklifts.id')
+            ->select([
+                'forklifts.warehouse_id',
+                DB::raw('COUNT(forklift_inspections.id) as inspection_count')
+            ])
+            ->groupBy('forklifts.warehouse_id')
+            ->get()
+            ->pluck('inspection_count', 'warehouse_id');
+
+
+        // dd($inspectionsByWarehouse);
+        // dd($from,$to);
+        $events = Event::all()
+            ->whereBetween('created_at', [Carbon::parse($from), Carbon::parse($to)])
+            ->groupBy(['warehouse_id', 'event_type'])
+            ->map(function ($eventTypes, $warehouseId) {
+                return $eventTypes->map->count();
+            });
+        // dd($events);
 
         $fromDate = new DateTime($from);
         $toDate = new DateTime($to);
         $difference = $fromDate->diff($toDate)->days + 1;
 
         $device_ids_str = 'deviceId=' . implode('&deviceId=', $device_ids);
-        $data = $this->TcDeviceService->operatorAlarms($device_ids, $from, $to);
-        $exitGeofenceEvents = $this->TcDeviceService->getExitGeofence($device_ids_str, $from, $to);
+        // $data = $this->TcDeviceService->operatorAlarms($device_ids, $from, $to);
+        // $exitGeofenceEvents = $this->TcDeviceService->getExitGeofence($device_ids_str, $from, $to);
 
         $counter = 0;
         foreach ($warehouse as $key => $value) {
+
             $response[$key] = $value;
-            $response[$key]->braking = 0;
-            $response[$key]->impacts = 0;
-            $response[$key]->accelerations = 0;
-            $response[$key]->speed = 0;
-            $response[$key]->idle = 0;
-            $response[$key]->cornering = 0;
-            $response[$key]->totalExitGeofence = 0;
+            if (isset($events[$value->id])) {
+                $response[$key]->braking = $events[$value->id]['hardBraking'] ?? 0;
+                $response[$key]->impacts = $events[$value->id]['crash detection'] ?? 0;
+                $response[$key]->accelerations = $events[$value->id]['hardAcceleration'] ?? 0;
+                $response[$key]->speed = $events[$value->id]['OverSpeed'] ?? 0;
+                $response[$key]->idle = $events[$value->id]['Idle'] ?? 0;
+                $response[$key]->cornering = $events[$value->id]['hardCornering'] ?? 0;
+                $response[$key]->totalExitGeofence = $events[$value->id]['geofenceExit'] ?? 0;
 
-            $response[$key]->daily_inspection = $difference;
-            $response[$key]->total_inspection = 0;
+                $response[$key]->daily_inspection = $difference;
+                $response[$key]->total_inspection = $inspectionsByWarehouse[$value->id] ?? 0;
+            } else {
+                $response[$key]->braking = 0;
+                $response[$key]->impacts = 0;
+                $response[$key]->accelerations = 0;
+                $response[$key]->speed = 0;
+                $response[$key]->idle = 0;
+                $response[$key]->cornering = 0;
+                $response[$key]->totalExitGeofence = 0;
 
-            foreach ($data as $d) {
-                foreach ($d['hardBreaking'] as $val) {
-                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
-                    if ($value->ibutton_key == $result) {
-                        $response[$key]->braking++;
-                        $counter++;
-                    }
-                }
-                foreach ($d['impacts'] as $val) {
-                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
-                    if ($value->ibutton_key == $result) {
-                        $response[$key]->impacts++;
-                        $counter++;
-                    }
-                }
-                foreach ($d['harshAcceleration'] as $val) {
-                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
-                    if ($value->ibutton_key == $result) {
-                        $response[$key]->accelerations++;
-                        $counter++;
-                    }
-                }
-                foreach ($d['OverSpeed'] as $val) {
-                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
-                    if ($value->ibutton_key == $result) {
-                        $response[$key]->speed++;
-                        $counter++;
-                    }
-                }
-                foreach ($d['idle'] as $val) {
-                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
-                    if ($value->ibutton_key == $result) {
-                        $response[$key]->idle++;
-                        $counter++;
-                    }
-                }
-                foreach ($d['hardCornering'] as $val) {
-                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
-                    if ($value->ibutton_key == $result) {
-                        $response[$key]->cornering++;
-                        $counter++;
-                    }
-                }
+                $response[$key]->daily_inspection = $difference;
+                $response[$key]->total_inspection = 0;
             }
 
-            foreach ($exitGeofenceEvents as $event) {
-                foreach ($forklift as $fl) {
-                    if ($fl->device && $fl->device->tc_device_id == $event->deviceid) {
-                        if ($fl->operator_id == $value->id) {
-                            $response[$key]->totalExitGeofence++;
-                        }
-                    }
-                }
-            }
+            // foreach ($data as $d) {
+            //     foreach ($d['hardBreaking'] as $val) {
+            //         $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
+            //         if ($value->ibutton_key == $result) {
+            //             $response[$key]->braking++;
+            //             $counter++;
+            //         }
+            //     }
+            //     foreach ($d['impacts'] as $val) {
+            //         $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
+            //         if ($value->ibutton_key == $result) {
+            //             $response[$key]->impacts++;
+            //             $counter++;
+            //         }
+            //     }
+            //     foreach ($d['harshAcceleration'] as $val) {
+            //         $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
+            //         if ($value->ibutton_key == $result) {
+            //             $response[$key]->accelerations++;
+            //             $counter++;
+            //         }
+            //     }
+            //     foreach ($d['OverSpeed'] as $val) {
+            //         $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
+            //         if ($value->ibutton_key == $result) {
+            //             $response[$key]->speed++;
+            //             $counter++;
+            //         }
+            //     }
+            //     foreach ($d['idle'] as $val) {
+            //         $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
+            //         if ($value->ibutton_key == $result) {
+            //             $response[$key]->idle++;
+            //             $counter++;
+            //         }
+            //     }
+            //     foreach ($d['hardCornering'] as $val) {
+            //         $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
+            //         if ($value->ibutton_key == $result) {
+            //             $response[$key]->cornering++;
+            //             $counter++;
+            //         }
+            //     }
+            // }
+
+            // foreach ($exitGeofenceEvents as $event) {
+            //     foreach ($forklift as $fl) {
+            //         if ($fl->device && $fl->device->tc_device_id == $event->deviceid) {
+            //             if ($fl->operator_id == $value->id) {
+            //                 $response[$key]->totalExitGeofence++;
+            //             }
+            //         }
+            //     }
+            // }
         }
         // dd($response);
         return view('user.real_time.dashboard.performance.warehouse', compact('response', 'warehouse'));
@@ -1366,7 +1397,7 @@ class DashboardController extends Controller
     // {
     //     $current_date = date('Y-m-d', strtotime('-4 hours'));
     //     $from = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours', strtotime($current_date . 'T00:00:00Z')));
-    //     $to = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours', strtotime($current_date . 'T23:59:59Z')));
+    //     $to = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours'));
 
     //     $forkliftQuery = Forklift::where('company_id', Auth::user()->company_id)
     //         ->with('device', 'company', 'warehouse')
@@ -1558,7 +1589,7 @@ class DashboardController extends Controller
         $parameters = array_merge($defaultParameters, $alarmParameters);
 
         // --- STEP 2: Set Time Range and Fetch Events ---
-        $current_date = date('Y-m-d', strtotime('+4 hours'));
+        $current_date = date('Y-m-d', strtotime('-4 hours'));
         $from = Carbon::parse($current_date . ' 04:00:00');
         $to   = Carbon::parse($current_date . ' 23:59:59');
 
@@ -1569,7 +1600,7 @@ class DashboardController extends Controller
             "OverSpeed",
             "hardCornering",
             "hardAcceleration",
-            "crash detection"  // corresponds to impacts
+            "crash detection"
         ];
 
         $events = Event::whereBetween('event_time', [$from, $to])
@@ -1643,6 +1674,23 @@ class DashboardController extends Controller
                 $H11_per_forklift[$forkliftId] = $H11;
                 $H11_all[] = $H11;
             }
+
+
+            $allZero = empty(array_filter($H11_all, function ($value) {
+                return $value != 0; // Loose comparison (0.0 == 0 is true)
+            }));
+
+            if ($allZero == true) {
+                foreach ($forkliftWorkingHours as $operatorId => $wh) {
+                    // $baseScore = ($wh > 0) ? $I28 : 0;
+                    // $finalScores[$operatorId]['details'][$weightKey] = ($weightValue / 100) * $baseScore;
+                    // $finalScores[$operatorId]['final'] += ($weightValue / 100) * $baseScore;
+                    $finalScores[$operatorId]['details'][$weightKey] = $weightValue;
+                    $finalScores[$operatorId]['final'] += $weightValue;
+                }
+                continue;
+            }
+
 
             if (count($H11_all) < 2) {
                 foreach ($forkliftWorkingHours as $forkliftId => $wh) {
@@ -1846,7 +1894,7 @@ class DashboardController extends Controller
         ];
         $parameters = array_merge($defaultParameters, $alarmParameters);
         // --- STEP 2: Set Time Range and Fetch Events ---
-        $current_date = date('Y-m-d', strtotime('+4 hours'));
+        $current_date = date('Y-m-d', strtotime('-4 hours'));
         $from = Carbon::parse($current_date . ' 04:00:00');
         $to   = Carbon::parse($current_date . ' 23:59:59');
 
@@ -2099,19 +2147,16 @@ class DashboardController extends Controller
         $companyForklifts = Forklift::where('company_id', $companyId)->get();
         $forklifts = $companyForklifts->pluck('id')->toArray();
 
-
+        $warehouse_forklift = [];
+        foreach ($companyForklifts as $forklift) {
+            $warehouse_forklift[$forklift->warehouse_id][] = $forklift->id;
+        }
+        // dd($warehouse_forklift);
         // Fetch alarm weights and merge with defaults.
         $alarmWeights = Weight::where('company_id', $companyId)->pluck('value', 'name');
         $defaultWeights = [
             'impacts'         => 10,
             'daily_checklist' => 20,
-
-
-
-
-
-
-
             'speed'           => 10,
             'idle'            => 10,
             'hardBraking'     => 10,
@@ -2130,7 +2175,7 @@ class DashboardController extends Controller
         $parameters = array_merge($defaultParameters, $alarmParameters);
 
         // --- STEP 2: Set Time Range and Fetch Events ---
-        $current_date = date('Y-m-d', strtotime('+4 hours'));
+        $current_date = date('Y-m-d', strtotime('-4 hours'));
         $from = Carbon::parse($current_date . ' 04:00:00');
         $to   = Carbon::parse($current_date . ' 23:59:59');
 
@@ -2252,6 +2297,7 @@ class DashboardController extends Controller
             ->pluck('checklist_count', 'forklift_id');
 
 
+        // dd($forkliftWorkingHours);
         foreach ($forkliftWorkingHours as $forkliftId => $wh) {
             // Get counts
             $driverChangedCount = $eventCounts[$forkliftId]['driverChanged'] ?? 0;
@@ -2289,25 +2335,91 @@ class DashboardController extends Controller
 
         // --- STEP 9: Paginate Data ---
         $forkliftScores = $forkliftQuery->get();
+        // dd($forkliftScores);
 
         // Attach score details to each forklift
         foreach ($forkliftScores as $forklift) {
             $forklift->score_details = $finalScores[$forklift->id] ?? null;
         }
 
-        $warehouseQuery = Warehouse::whereIn('id', $sortedIds)
-            ->orderByRaw("FIELD(id, " . implode(',', $sortedIds) . ")");
-
         // --- STEP 5: Paginate Data ---
         $perPage = $request->input('perPage', 10);
-        $response = $warehouseQuery->paginate($perPage);
+        $response = Warehouse::where('company_id', Auth::user()->company_id)->paginate($perPage);
 
-        // --- STEP 6: Attach Score Details ---
-        foreach ($response as $warehouse) {
-            $warehouse->score_details = $finalScores[$warehouse->id] ?? null;
+
+        $warehouse_hours = [];
+        foreach ($warehouse_forklift as $warehouse_id => $value) {
+            foreach ($forkliftWorkingHours as $forkliftId => $wh) {
+                if (in_array($forkliftId, $value)) {
+                    if (!isset($warehouse_hours[$warehouse_id])) {
+                        $warehouse_hours[$warehouse_id] = 0;
+                    }
+                    $warehouse_hours[$warehouse_id] += $wh;
+                }
+            }
         }
+        // dd($finalScores);
 
-        // dd($response[0]);
+        $warehouse_scores = [];
+        foreach ($warehouse_forklift as $warehouse_id => $forks) {
+            $details = [
+                "impacts" => 0,
+                "daily_checklist" => 0,
+                "speed" => 0,
+                "idle" => 0,
+                "hardBraking" => 0,
+                "cornering" => 0,
+                "accelerations" => 0,
+                "documentation" => 0,
+                "speeding" => 0,
+                "idling" => 0,
+                "hardCornering" => 0,
+                "excessiveAcceleration" => 0,
+            ];
+            foreach ($forks as $counter => $forkId) {
+
+                if (isset($finalScores[$forkId])) {
+                    $details['impacts'] += $finalScores[$forkId]['details']['impacts'];
+                    $details['daily_checklist'] += $finalScores[$forkId]['details']['daily_checklist'];
+                    $details['speed'] += $finalScores[$forkId]['details']['speed'];
+                    $details['idle'] += $finalScores[$forkId]['details']['idle'];
+                    $details['hardBraking'] += $finalScores[$forkId]['details']['hardBraking'];
+                    $details['cornering'] += $finalScores[$forkId]['details']['cornering'];
+                    $details['accelerations'] += $finalScores[$forkId]['details']['accelerations'];
+                    $details['documentation'] += $finalScores[$forkId]['details']['documentation'];
+                    $details['speeding'] += $finalScores[$forkId]['details']['speeding'];
+                    $details['idling'] += $finalScores[$forkId]['details']['idling'];
+                    $details['hardCornering'] += $finalScores[$forkId]['details']['hardCornering'];
+                    $details['excessiveAcceleration'] += $finalScores[$forkId]['details']['excessiveAcceleration'];
+                }else{
+                    // dd($forkId);
+                }
+            }
+            $details['impacts'] = $details['impacts'] / count($forks);
+            $details['daily_checklist'] = $details['daily_checklist'] / count($forks);
+            $details['speed'] = $details['speed'] / count($forks);
+            $details['idle'] = $details['idle'] / count($forks);
+            $details['hardBraking'] = $details['hardBraking'] / count($forks);
+            $details['cornering'] = $details['cornering'] / count($forks);
+            $details['accelerations'] = $details['accelerations'] / count($forks);
+            $details['documentation'] = $details['documentation'] / count($forks);
+            $details['speeding'] = $details['speeding'] / count($forks);
+            $details['idling'] = $details['idling'] / count($forks);
+            $details['hardCornering'] = $details['hardCornering'] / count($forks);
+            $details['excessiveAcceleration'] = $details['excessiveAcceleration'] / count($forks);
+            $warehouse_scores[$warehouse_id]['final'] = $total = array_sum($details);
+            $warehouse_scores[$warehouse_id]['details'] = $details;
+        }
+        // dd($warehouse_scores);
+
+        foreach ($response as $warehouse) {
+            $warehouse->score_details = $warehouse_scores[$warehouse->id];
+            $warehouse->hours = isset($warehouse_hours[$warehouse->id]) ? $warehouse_hours[$warehouse->id] : 0;
+        }
+        // dd($warehouse_hours,$response);
+
+        // dd($response);
+
         return view('user.real_time.dashboard.scoring.warehouse', compact('response', 'parameters'));
     }
 }

@@ -38,6 +38,19 @@
     <link rel="shortcut icon" href="{{ asset('/assets/media/logos/geoliftec-title-logo.png') }}" />
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
 
+
+    <style>
+         
+        th:nth-child(2),
+        td:nth-child(2) {
+            position: sticky;
+            left: 0;
+            background-color: white;
+            z-index: 1;
+        }
+
+      
+    </style>
 </head>
 <div id="kt_app_content " class="app-content  flex-column-fluid pt-0">
     <!--begin::Content container-->
@@ -1009,7 +1022,7 @@
         $("#dashboard_toggle_menu").addClass("menu-item-open");
         $("#scoring_menu").addClass("menu-item-open");
         $("#scoring_equipment_menu").addClass("menu-item-active");
-        $("#scoring_equipment_menu .menu-text").addClass("text-light");
+        $("#scoring_equipment_menu .menu-text").addClass("text-dark");
 
         const firstForklift = document.querySelector('.forklifts:first-child');
         if (firstForklift) {

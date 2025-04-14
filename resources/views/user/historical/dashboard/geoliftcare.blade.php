@@ -505,7 +505,7 @@
     $("#historical_main_menu").addClass("menu-item-open");
     $("#historical_dashboard_toggle_menu").addClass("menu-item-open");
     $("#historical_geoliftCare_menu").addClass("menu-item-active");
-    $("#historical_geoliftCare_menu .menu-text").addClass("text-light");
+    $("#historical_geoliftCare_menu .menu-text").addClass("text-dark");
 
     $(".type-maintenance").change(function() {
         if ($(this).val() == "Distance") {
@@ -627,52 +627,214 @@
                         }
                         return '-';
                     }
-                }, {
-                    data: 'current_engine_hours',
-                    title: '{{ __('messages.odometer') }}',
-                    render: function(data, type, row) {
-                        if (data != null) {
-                            return data
-                        }
-                        return 0
+                },
+            {
+                data: 'hours',
+                title: '{{ __("messages.hourmeter") }}',
+                render: function (data, type, row) {
+                    return data;
+                }
+            },
+            {
+                data: 'preventive',
+                title: '{{ __("messages.type") }}',
+                render: function (data, type, row) {
+                    if (data == 1) {
+                        return "<span class=''>{{ __('messages.preventive') }}</span>"
+                    } else if (data == 2) {
+                        return "<span class=''>{{ __('messages.corrective') }}</span>"
+                    } else {
+                        return "<span class=''>{{ __('messages.general') }}</span>"
                     }
-
-                }, {
-                    data: 'hours',
-                    title: '{{ __('messages.parameter') }}',
-                    render: function(data, type, row) {
-
-                        // if(data.type == "")
-                        if (row.status == 1) {
-                            return "<span class='badge badge-success'>{{ __('messages.completed') }}</span>"
-                        } else if (row.type == "Time" && row.preventive != 2) {
-                            if (row.expiry_status == 'expired') {
-                                return "<span class='badge badge-danger'>{{ __('messages.expire') }}</span>"
-                            }
-                            return "{{ __('messages.hrs_remaining') }}" +
-                                ":<span class='badge badge-warning'>" + data +
-                                "</span>"
-                        } else {
-                            return "-"
-                        }
+                }
+            }, 
+            {
+                data: 'workplace',
+                title: '{{ __("messages.workplace") }}',
+                render: function (data, type, row) {
+                    return data ?? '-';
+                }
+            },
+            {
+                data: 'start_date',
+                title: '{{ __("messages.start_date") }}',
+                render: function (data, type, row) {
+                    let date = row.start_date != null ? row
+                        .start_date.split(' ')[0] : '';
+                    return date;
+                }
+            },
+            {
+                data: 'start_date',
+                title: '{{ __("messages.start_hour") }}',
+                render: function (data, type, row) {
+                    if (row.start_date) {
+                        let time = row.start_date.split(' ')[1];
+                        let formattedTime = time.substring(0, 5);
+                        return formattedTime;
                     }
-
-                }, {
-                    data: 'preventive',
-                    title: '{{ __('messages.type') }}',
-                    render: function(data, type, row) {
-                        if (data == 1) {
-                            return "<span class=''>{{ __('messages.preventive') }}</span>"
-                        } else if (data == 2) {
-                            return "<span class=''>{{ __('messages.corrective') }}</span>"
-                        } else {
-                            return "<span class=''>{{ __('messages.general') }}</span>"
-                        }
+                    return '';
+                }
+            },
+            {
+                data: 'end_date',
+                title: '{{ __("messages.end_date") }}',
+                render: function (data, type, row) {
+                    let date = row.end_date != null ? row
+                        .end_date.split(' ')[0] : '';
+                    return date;
+                }
+            },
+            {
+                data: 'end_date',
+                title: '{{ __("messages.end_hour") }}',
+                render: function (data, type, row) {
+                    if (row.end_date) {
+                        let time = row.end_date.split(' ')[1];
+                        let formattedTime = time.substring(0, 5);
+                        return formattedTime;
                     }
-                }, {
-                    data: 'description',
-                    title: '{{ __('messages.description') }}',
-                }, {
+                    return '';
+                }
+            },
+            {
+                data: 'effective_work_hour',
+                title: '{{ __("messages.effective_work_hours") }}',
+                render: function (data, type, row) {
+                    return data ?? '-';
+                }
+            },
+            {
+                data: 'operational_eq',
+                title: '{{ __("messages.operational_equipment") }}',
+                render: function (data, type, row) {
+                    return data ?? '-';
+                }
+            },
+            {
+                data: 'maintenance_company',
+                title: '{{ __("messages.maintenance_company") }}',
+                render: function (data, type, row) {
+                    return data ?? '-';
+                }
+            },
+            {
+                data: 'user',
+                title: '{{ __("messages.technician") }}',
+                render: function (data, type, row) {
+                    return data ? data.name : '<span class="text-danger">Not Assigned</span>';
+                }
+            },
+            {
+                data: 'performed_repair',
+                title: '{{ __("messages.performed_repair") }}',
+                render: function (data, type, row) {
+                    return data ?? '-';
+                }
+            },
+            {
+                data: 'spare_part',
+                title: '{{ __("messages.spare_part") }}',
+                render: function (data, type, row) {
+                    return data ?? '-';
+                }
+            },
+            {
+                data: 'last_required_repair',
+                title: '{{ __("messages.last_required_repair") }}',
+                render: function (data, type, row) {
+                    return data ?? '-';
+                }
+            },
+            {
+                data: 'required_repair',
+                title: '{{ __("messages.required_repair") }}',
+                render: function (data, type, row) {
+                    return data ?? '-';
+                }
+            },
+           
+            {
+                data: 'observation',
+                title: '{{ __("messages.observations") }}',
+                render: function (data, type, row) {
+                    return data ?? '-';
+                }
+            },
+            {
+                data: 'reason',
+                title: '{{ __("messages.reason") }}',
+                render: function (data, type, row) {
+                    return data ?? '-';
+                }
+            },
+            {
+                data: 'engine_hours',
+                title: '{{ __("messages.work_hours") }}',
+                render: function (data, type, row) {
+                    return data;
+                }
+            },
+            // {
+            //     data: 'maintenance_at',
+            //     title: '{{ __("messages.maintenance_date") }}',
+            //     render: function (data, type, row) {
+            //         if (row.completed_at != null) {
+            //             let date = row.completed_at != null ? row
+            //                 .completed_at.split(' ')[0] : '';
+            //             return date;
+            //         } else if (row.maintenance_at) {
+            //             let date = row.maintenance_at != null ? row
+            //                 .maintenance_at.split(' ')[0] : '';
+
+            //             return date;
+            //         }
+            //         return '-';
+            //     }
+            // },
+            {
+                data: 'current_engine_hours',
+                title: '{{ __("messages.odometer") }}',
+                render: function (data, type, row) {
+                    if (data != null) {
+                        return data
+                    }
+                    return 0
+                }
+
+            }, {
+                data: 'hours',
+                title: '{{ __("messages.parameter") }}',
+                render: function (data, type, row) {
+
+                    // if(data.type == "")
+                    if (row.status == 1) {
+                        return "<span class='badge badge-success'>{{ __('messages.completed') }}</span>"
+                    } else if (row.type == "Time" && row.preventive != 2) {
+                        if (row.expiry_status == 'expired') {
+                            return "<span class='badge badge-danger'>{{ __('messages.expire') }}</span>"
+                        }
+                        return "{{ __('messages.hrs_remaining') }}" + ":<span class='badge badge-warning'>" + data +
+                            "</span>"
+                    } else {
+                        return "-"
+                    }
+                }
+
+            }, {
+                data: 'description',
+                title: '{{ __("messages.description") }}',
+            } , {
+                data: 'image',
+                title: '{{ __("messages.image") }}',
+                render: function(data){
+                    if(data == null){
+                        return '-'
+                    }
+                    var  path = "{{ asset('/') }}" + "/" + data;
+                    return "<img src='" +data +"' height='120' width='120'>";
+                }
+            },   {
                     data: 'status',
                     title: '{{ __('messages.status') }}',
                     render: function(data, type, row) {

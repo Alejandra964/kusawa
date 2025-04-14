@@ -857,7 +857,7 @@
         $("#dashboard_toggle_menu").addClass("menu-item-open");
         $("#scoring_menu").addClass("menu-item-open");
         $("#scoring_operator_menu").addClass("menu-item-active");
-        $("#scoring_operator_menu .menu-text").addClass("text-light");
+        $("#scoring_operator_menu .menu-text").addClass("text-dark");
 
         const firstForklift = document.querySelector('.operators:first-child');
         if (firstForklift) {

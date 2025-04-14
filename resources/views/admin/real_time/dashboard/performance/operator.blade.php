@@ -732,7 +732,7 @@
                                                         <td>{{ $value->totalExitGeofence ?? $value->totalExitGeofence }}</td>
                                                         <td>{{ isset($value->cornering) ? $value->cornering : 0 }}</td>
                                                         <td>{{ isset($value->accelerations) ? $value->accelerations : 0 }}</td>
-                                                        <td>{{ $document == 1 ? 'Yes' : 'No' }}</td>
+                                                        <td>{{ $document == 1 ? 'No' : 'Yes' }}</td>
 
                                                         </tr>
                                     @endforeach
@@ -809,7 +809,7 @@
         $("#dashboard_toggle_menu").addClass("menu-item-open");
         $("#performance_menu").addClass("menu-item-open");
         $("#performance_operator_menu").addClass("menu-item-active");
-        $("#performance_operator_menu .menu-text").addClass("text-light");
+        $("#performance_operator_menu .menu-text").addClass("text-dark");
 
         const firstForklift = document.querySelector('.operators:first-child');
         if (firstForklift) {
