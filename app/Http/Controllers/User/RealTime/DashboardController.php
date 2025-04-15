@@ -431,6 +431,7 @@ class DashboardController extends Controller
             ->leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names FROM forklifts LEFT JOIN users ON FIND_IN_SET(users.id, forklifts.operator_id) > 0 GROUP BY forklifts.id) as operator_names'), 'forklifts.id', '=', 'operator_names.id')
             ->with('device', 'company', 'warehouse');
 
+            dd($forkliftQuery->count());
 
         $warehouses = User::where('type', "Forklift Operator");
         $warehouses = $warehouses->pluck('warehouse_id')->toArray();
@@ -502,6 +503,7 @@ class DashboardController extends Controller
         // Calculate operating hours (from shift start to current time, but not beyond shift end)
         $currentEnd = $now->gte($shiftStart) ? min($now, $shiftEnd) : $shiftStart;
         $operatingHours = ($shiftStart->diffInMinutes($currentEnd) / 60) ?? 8;
+        $operatingHours =  $operatingHours == 0 ? 1 : $operatingHours;
 
 
         // dd(json_decode(json_decode($closestPositions[9][0]->position)->attributes));
