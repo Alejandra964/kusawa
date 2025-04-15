@@ -166,7 +166,7 @@ class MaintenanceController extends Controller
                 $maintenance->hours = $parameter->preventive_hours;
                 $maintenance->engine_hours = $engineHours;
                 $maintenance->preventive = 1;
-                $maintenance->status = 1;
+                $maintenance->status = 0;
             } elseif ($request->maintenance_type == 'general') {
                 $maintenance->hours = $parameter->general_hours;
                 $maintenance->engine_hours = $engineHours;
@@ -354,7 +354,7 @@ class MaintenanceController extends Controller
                 }
             }
             $maintenance->status = 1;
-            $maintenance->completed_at = Carbon::now()->subHours(4);
+            $maintenance->completed_at = Carbon::now();
             $maintenance->technician_comment = $request->technician_comment;
             $maintenance->save();
 

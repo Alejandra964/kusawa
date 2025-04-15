@@ -2006,17 +2006,11 @@ class DashboardController extends Controller
             return DataTables::of($inspections)->make(true);
         }
 
-        $groups = InspectionGroup::where('company_id', Auth::user()->company_id)
-            ->with('subGroups')
-            ->get();
-
-        $questions = InspectionQuestion::where('company_id', Auth::user()->company_id)
-            ->where('type', 'fuel')
-            ->get();
+      
 
         $warehouses = Warehouse::where('company_id', Auth::user()->company_id)->get();
 
-        return view('user.historical.dashboard.geoliftcheck.fuel_inspections', compact('questions', 'groups', 'warehouses'));
+        return view('user.historical.dashboard.geoliftcheck.fuel_inspections', compact('warehouses'));
     }
 
     public function electric(Request $request)
@@ -2046,16 +2040,10 @@ class DashboardController extends Controller
             return DataTables::of($users)->make(true);
         }
 
-        $groups = InspectionGroup::where('company_id', Auth::user()->company_id)
-            ->with('subGroups')
-            ->get();
-
-        $questions = InspectionQuestion::where('company_id', Auth::user()->company_id)
-            ->where('type', 'electric')
-            ->get();
+      
 
         $warehouses = Warehouse::where('company_id', Auth::user()->company_id)->get();
 
-        return view('user.historical.dashboard.geoliftcheck.electric_inspections', compact('questions', 'groups', 'warehouses'));
+        return view('user.historical.dashboard.geoliftcheck.electric_inspections', compact('warehouses'));
     }
 }
