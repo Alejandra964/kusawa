@@ -431,7 +431,7 @@ class DashboardController extends Controller
             ->leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names FROM forklifts LEFT JOIN users ON FIND_IN_SET(users.id, forklifts.operator_id) > 0 GROUP BY forklifts.id) as operator_names'), 'forklifts.id', '=', 'operator_names.id')
             ->with('device', 'company', 'warehouse');
 
-            dd($forkliftQuery->count());
+            // dd($forkliftQuery->count());
 
         $warehouses = User::where('type', "Forklift Operator");
         $warehouses = $warehouses->pluck('warehouse_id')->toArray();
