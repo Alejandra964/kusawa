@@ -530,6 +530,7 @@ return [
     "edit_shift" => 'Editar turno',
     "add_shift" => 'Registrar turno',
     "delete_shift" => 'Eliminar turno',
+    "delete_group" => 'Eliminar grupo',
     "shift_name" => 'Nombre del Turno',
     "start_time" => 'Inicio Turno',
     "end_time" => 'Fin Turno',
@@ -538,6 +539,7 @@ return [
     "end_hour" => 'Hora Final',
     "assign_shift" => 'Asignar Turno',
     "sure_delete_shift" => '¿Estás seguro de que quieres eliminar este cambio?',
+    "sure_delete_group" => '¿Estás seguro de que deseas eliminar este grupo y sus subgrupos?',
     "assign" => 'Asignar',
 
     "sure_complete_maintenance" => '¿Estás seguro de completar este mantenimiento?',

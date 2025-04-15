@@ -193,12 +193,21 @@ class InspectionController extends Controller
 
 
     public function editGroup($id)
-    {
-        // Find the group with its subgroups
+    {   
         $group = InspectionGroup::with('subGroups')->findOrFail($id);
-
-        // Return the group data as JSON for frontend use
         return response()->json($group);
+    }
+
+    public function deleteGroup($id)
+    {
+
+        $group = InspectionGroup::findOrFail($id);
+        if($group){
+            $group->delete();
+            InspectionSubGroup::where('inspection_group_id',$id)->delete();
+        }
+
+        return redirect()->back()->with('success','Deleted Successfully');
     }
 
 

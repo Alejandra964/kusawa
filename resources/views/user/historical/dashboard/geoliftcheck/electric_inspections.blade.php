@@ -89,25 +89,6 @@
                     <div class="card-toolbar">
                         <!--begin::Button-->
 
-                        <button id="addUser" data-toggle="modal" data-target="#questionsModal"
-                            class="btn font-weight-bolder text-white" style="background: #6b869b">
-                            <span class="svg-icon svg-icon-md">
-                                <!--begin::Svg Icon | path:assets/media/svg/icons/Design/Flatten.svg-->
-                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
-                                    width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
-                                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-                                        <rect x="0" y="0" width="24" height="24"></rect>
-                                        <circle fill="#000000" cx="9" cy="15" r="6">
-                                        </circle>
-                                        <path
-                                            d="M8.8012943,7.00241953 C9.83837775,5.20768121 11.7781543,4 14,4 C17.3137085,4 20,6.6862915 20,10 C20,12.2218457 18.7923188,14.1616223 16.9975805,15.1987057 C16.9991904,15.1326658 17,15.0664274 17,15 C17,10.581722 13.418278,7 9,7 C8.93357256,7 8.86733422,7.00080962 8.8012943,7.00241953 Z"
-                                            fill="#000000" opacity="0.3"></path>
-                                    </g>
-                                </svg>
-                                <!--end::Svg Icon-->
-                            </span> {{ __('messages.question') }}
-                        </button>
-
                         <!--end::Button-->
                     </div>
                 </div>
@@ -152,59 +133,7 @@
     </div>
     <!--end::Entry-->
 </div>
-
-<div class="modal fade" id="questionsModal" tabindex="-1" role="dialog" aria-labelledby="warehouseAddModalLabel"
-    aria-hidden="true">
-    <div class="modal-dialog modal-lg" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="warehouseAddModalLabel">{{ __('messages.add') }}
-                    {{ __('messages.inspections') }} {{ __('messages.question') }}
-                </h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <i aria-hidden="true" class="ki ki-close"></i>
-                </button>
-            </div>
-            <div class="modal-body">
-                <form class="form" id="addForm" action="{{ url('/update/inspection/questions') }}" method="POST">
-                    @csrf
-                    <div class="card-body">
-                        <div class="form-group">
-                            <label for="">Select Group</label>
-                            <select name="group" id="group" class="form-control">
-                                <option value="">-- Select Group --</option>
-                                @foreach ($groups as $item)
-                                    <option value="{{ $item->id }}" data-subgroups="{{ json_encode($item->subGroups) }}">
-                                        {{ $item->name }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="">Select Sub Group</label>
-                            <select name="subgroup" id="subgroup" class="form-control">
-                            </select>
-                        </div>
-                        <div id="req_input" class="datainputs">
-
-                        </div>
-
-                        <a href="javascript:void(0);" id="addmore" class="add_input border border-primary">
-                            {{ __('messages.add') }} {{ __('messages.question') }}
-                        </a>
-                    </div>
-                    <div class="card-footer">
-                        <input type="hidden" name="ins_type" value="electric">
-                        <input type="submit" class="btn btn-primary mr-2" value="{{ __('messages.submit') }}" />
-                    </div>
-                </form>
-
-            </div>
-
-        </div>
-    </div>
-</div>
-
+ 
 
 <!--end::Content-->
 @include('user.include.footer')
@@ -231,83 +160,6 @@
 
     $(document).ready(function () {
 
-        var questionNo = {{ json_decode(count($questions)) }};
-        // $("#addmore").click(function() {
-        // $(document).on('click','#addmore',function(){
-        //     questionNo++;
-        //     $("#req_input").append(
-        //         '<div class="required_inp"><label><h4>{{ __('messages.add_question') }}</h4></label><input class="form-control form-control" required placeholder=" {{ __('messages.enter') }} {{ __('messages.question') }}" name="question[]" type="text">' +
-        //         '<input type="button" class="inputRemove btn btn-primary" style="height:40px; width: fit-content;" value="{{ __('messages.remove') }}"/></div>'
-        //     );
-        // });
-        // $('body').on('click', '.inputRemove', function() {
-        //     $(this).parent('div.required_inp').remove()
-        // });
-
-        $(document).on('click', '#addmore', function () {
-            questionNo++;
-            $("#req_input").append(
-                `<div class="required_inp">
-            <label>
-                <h4>{{ __('messages.add_question') }}</h4>
-            </label>
-            <input class="form-control form-control" required placeholder="{{ __('messages.enter') }} {{ __('messages.question') }}"
-                name="questions[${questionNo}][question]" type="text">
-            <input type="hidden" name="questions[${questionNo}][id]" value="">
-            <input type="button" class="inputRemove btn btn-primary" style="height:40px; width: fit-content;"
-                value="{{ __('messages.remove') }}" />
-        </div>`
-            );
-        });
-
-
-
-
-
-        $(document).on('change', '#group', function () {
-            let group = $(this).val();
-
-            let subgroups = $("#group option:selected").attr('data-subgroups');
-            subgroups = JSON.parse(subgroups)
-
-            let select = '<option value="">-- Select sub group --</option>'
-            subgroups.forEach(element => {
-                select += ` <option value="${element.id}">${element.name}</option>`
-            });
-            $("#subgroup").html(select)
-        })
-
-
-        $(document).on('change', '#subgroup', function () {
-            let subgroup = $(this).val();
-
-            $.ajax({
-                url: "{{ url('get/inspection/question/electric') }}" + "/" + $("#group").val() + "/" +
-                    subgroup,
-                success: function (data) {
-                    let questions = ''
-                    data.questions.forEach((element, index) => {
-                        questions += `  <div class="required_inp">
-                                    <label>
-                                        <h4>{{ __('messages.add_question') }}</h4>
-                                    </label>
-                                    <input class="form-control form-control" required
-                                        placeholder="{{ __('messages.enter') }} {{ __('messages.question') }}"
-                                        name="questions[${index}][question]" type="text" value="${element.question}">
-                                    <input type="hidden" name="questions[${index}][id]" value="${element.id}">
-                                    <input type="button" class="inputRemove btn btn-primary"
-                                        style="height:40px; width: fit-content;" value="{{ __('messages.remove') }}" />
-                                </div>
-                                <br>`
-
-                    });
-                    $("#req_input").html(questions)
-                }
-            })
-        })
-        $('body').on('click', '.inputRemove', function () {
-            $(this).parent('div.required_inp').remove()
-        });
         var table = $('#inspections_datatable').DataTable({
             paging: true,
             responsive: false,

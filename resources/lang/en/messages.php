@@ -531,6 +531,7 @@ return [
     "edit_shift" => 'Edit Shift',
     "add_shift" => 'Add new shift',
     "delete_shift" => 'Delete Shift',
+    "delete_group" => 'Delete Group',
     "shift_name" => 'Shift name',
     "start_time" => 'Start Time',
     "end_time" => 'End Time',
@@ -539,6 +540,7 @@ return [
     "end_hour" => 'End Hour',
     "assign_shift" => '{{  __("messages.assign_shift") }}',
     "sure_delete_shift" => 'Are you sure you want to delete this shift',
+    "sure_delete_group" => 'Are you sure you want to delete this groups and it\'s subgroups?',
     "assign" => 'Assign',
 
     "sure_complete_maintenance" => 'Are you sure to complete this maintenance?',

@@ -69,8 +69,8 @@
                     <ul class="nav align-items-center">
 
                         <li class="nav-item dropdown">
-                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#" role="button"
-                                aria-haspopup="true" aria-expanded="false">
+                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#"
+                                role="button" aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.users') }}
                             </a>
                             <span class="mx-2 text-muted"></span>
@@ -121,14 +121,14 @@
                                 href="#" role="button" aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.inspections') }}
                             </a>
-                            <span class="mx-2 text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                    viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0"
+                            <span class="mx-2 text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="16"
+                                    height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0"
                                     stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M5 12h13M12 5l7 7-7 7" />
                                 </svg>Inspection Groups</span>
                             <div class="dropdown-menu">
                                 <!-- Routine Inspections with Popover -->
-                                
+
                                 <!-- Custom Inspections -->
                                 <a class="dropdown-item active" href="{{ url('/inspections/groups') }}">
                                     Inspection Groups
@@ -207,6 +207,25 @@
                     <div class="card-toolbar">
                         <!--begin::Button-->
 
+                        <button id="addUser" data-toggle="modal" data-target="#questionsModal"
+                            class="btn font-weight-bolder text-white mx-2" style="background: #6b869b">
+                            <span class="svg-icon svg-icon-md">
+                                <!--begin::Svg Icon | path:assets/media/svg/icons/Design/Flatten.svg-->
+                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                                    width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
+                                    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                        <rect x="0" y="0" width="24" height="24"></rect>
+                                        <circle fill="#000000" cx="9" cy="15" r="6">
+                                        </circle>
+                                        <path
+                                            d="M8.8012943,7.00241953 C9.83837775,5.20768121 11.7781543,4 14,4 C17.3137085,4 20,6.6862915 20,10 C20,12.2218457 18.7923188,14.1616223 16.9975805,15.1987057 C16.9991904,15.1326658 17,15.0664274 17,15 C17,10.581722 13.418278,7 9,7 C8.93357256,7 8.86733422,7.00080962 8.8012943,7.00241953 Z"
+                                            fill="#000000" opacity="0.3"></path>
+                                    </g>
+                                </svg>
+                                <!--end::Svg Icon-->
+                            </span> {{ __('messages.question') }}
+                        </button>
+
                         <button id="addUser" data-toggle="modal" data-target="#groupModal"
                             class="btn font-weight-bolder text-white" style="background: #6b869b">
                             <span class="svg-icon svg-icon-md">
@@ -274,8 +293,8 @@
                         <div class="form-group subgroup-input">
                             <label for="subgroupName0">Sub group 1</label>
                             <div class="input-group">
-                                <input type="text" class="form-control" id="subgroupName0" name="subgroups[0][name]"
-                                    required placeholder="Enter sub group name">
+                                <input type="text" class="form-control" id="subgroupName0"
+                                    name="subgroups[0][name]" required placeholder="Enter sub group name">
                                 <div class="input-group-append">
                                     <button type="button" class="btn btn-danger removeSubgroupBtn">Remove</button>
                                 </div>
@@ -305,7 +324,8 @@
                 </button>
             </div>
             <div class="modal-body">
-                <form class="form" id="editGroupForm" action="{{ url('/update/inspection/group') }}" method="POST">
+                <form class="form" id="editGroupForm" action="{{ url('/update/inspection/group') }}"
+                    method="POST">
                     @csrf
                     <input type="hidden" id="editGroupId" name="group_id">
                     <div class="form-group">
@@ -330,6 +350,82 @@
 </div>
 
 
+<div class="modal fade" id="questionsModal" tabindex="-1" role="dialog" aria-labelledby="warehouseAddModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="warehouseAddModalLabel">{{ __('messages.add') }}
+                    {{ __('messages.inspections') }} {{ __('messages.question') }}
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <i aria-hidden="true" class="ki ki-close"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form class="form" id="addForm" action="{{ url('/update/inspection/questions') }}"
+                    method="POST">
+                    @csrf
+                    <div class="card-body">
+                        <div class="form-group">
+                            <label for="">Select Group</label>
+                            <select name="group" id="group" class="form-control">
+                                <option value="">-- Select Group --</option>
+                                @foreach ($groups as $item)
+                                    <option value="{{ $item->id }}"
+                                        data-subgroups="{{ json_encode($item->subGroups) }}">
+                                        {{ $item->name }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="">Select Sub Group</label>
+                            <select name="subgroup" id="subgroup" class="form-control">
+                            </select>
+                        </div>
+                        <div id="req_input" class="datainputs">
+
+                        </div>
+
+                        <a href="javascript:void(0);" id="addmore" class="add_input border border-primary">
+                            {{ __('messages.add') }} {{ __('messages.question') }}
+                        </a>
+                    </div>
+                    <div class="card-footer">
+                        <input type="hidden" name="ins_type" value="fuel">
+                        <input type="submit" class="btn btn-primary mr-2" value="{{ __('messages.submit') }}" />
+                    </div>
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="userDeleteModal" tabindex="-1" role="dialog" aria-labelledby="userDeleteModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="userDeleteModalLabel">{{ __('messages.delete_group') }}</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <i aria-hidden="true" class="ki ki-close"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>{{ __('messages.sure_delete_group') }} </p>
+            </div>
+            <div class="modal-footer">
+                <a id="deleteUrl" class="btn btn-primary font-weight-bold">{{ __('messages.yes') }}</a>
+                <button type="button" class="btn btn-light-primary font-weight-bold"
+                    data-dismiss="modal">{{ __('messages.close') }}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!--end::Content-->
 @include('user.include.footer')
 
@@ -352,10 +448,87 @@
     $("#inspections_sub_menu").attr('style', "");
     $("#users_main_menu").addClass("menu-item-active");
 
-    $(document).ready(function () {
+    $(document).ready(function() {
 
 
-        document.getElementById('addSubgroupBtn').addEventListener('click', function () {
+        var questionNo = {{ json_decode(count($questions)) }};
+        // $("#addmore").click(function() {
+        // $(document).on('click','#addmore',function(){
+        //     questionNo++;
+        //     $("#req_input").append(
+        //         '<div class="required_inp"><label><h4>{{ __('messages.add_question') }}</h4></label><input class="form-control form-control" required placeholder=" {{ __('messages.enter') }} {{ __('messages.question') }}" name="question[]" type="text">' +
+        //         '<input type="button" class="inputRemove btn btn-primary" style="height:40px; width: fit-content;" value="{{ __('messages.remove') }}"/></div>'
+        //     );
+        // });
+        // $('body').on('click', '.inputRemove', function() {
+        //     $(this).parent('div.required_inp').remove()
+        // });
+
+        $(document).on('click', '#addmore', function() {
+            questionNo++;
+            $("#req_input").append(
+                `<div class="required_inp">
+            <label>
+                <h4>{{ __('messages.add_question') }}</h4>
+            </label>
+            <input class="form-control form-control" required placeholder="{{ __('messages.enter') }} {{ __('messages.question') }}"
+                name="questions[${questionNo}][question]" type="text">
+            <input type="hidden" name="questions[${questionNo}][id]" value="">
+            <input type="button" class="inputRemove btn btn-primary" style="height:40px; width: fit-content;"
+                value="{{ __('messages.remove') }}" />
+        </div>`
+            );
+        });
+
+
+        $(document).on('change', '#group', function() {
+            let group = $(this).val();
+
+            let subgroups = $("#group option:selected").attr('data-subgroups');
+            subgroups = JSON.parse(subgroups)
+
+            let select = '<option value="">-- Select sub group --</option>'
+            subgroups.forEach(element => {
+                select += ` <option value="${element.id}">${element.name}</option>`
+            });
+            $("#subgroup").html(select)
+        })
+
+
+        $(document).on('change', '#subgroup', function() {
+            let subgroup = $(this).val();
+
+            $.ajax({
+                url: "{{ url('get/inspection/question/fuel') }}" + "/" + $("#group").val() +
+                    "/" +
+                    subgroup,
+                success: function(data) {
+                    let questions = ''
+                    data.questions.forEach((element, index) => {
+                        questions += `  <div class="required_inp">
+                                    <label>
+                                        <h4>{{ __('messages.add_question') }}</h4>
+                                    </label>
+                                    <input class="form-control form-control" required
+                                        placeholder="{{ __('messages.enter') }} {{ __('messages.question') }}"
+                                        name="questions[${index}][question]" type="text" value="${element.question}">
+                                    <input type="hidden" name="questions[${index}][id]" value="${element.id}">
+                                    <input type="button" class="inputRemove btn btn-primary"
+                                        style="height:40px; width: fit-content;" value="{{ __('messages.remove') }}" />
+                                </div>
+                                <br>`
+
+                    });
+                    $("#req_input").html(questions)
+                }
+            })
+        })
+
+        $('body').on('click', '.inputRemove', function() {
+            $(this).parent('div.required_inp').remove()
+        });
+
+        document.getElementById('addSubgroupBtn').addEventListener('click', function() {
             const subgroupsContainer = document.getElementById('subgroupsContainer');
             const subgroupCount = subgroupsContainer.getElementsByClassName('subgroup-input').length;
 
@@ -377,7 +550,7 @@
         });
 
 
-        $(document).on('click', '.edit-group', function () {
+        $(document).on('click', '.edit-group', function() {
             var groupId = $(this).attr('group_id')
             // Fetch group data from the server
             fetch(`{{ url('/edit/inspection/group') }}/${groupId}`)
@@ -419,7 +592,7 @@
         })
 
         // Add new subgroup input on button click
-        document.getElementById('addEditSubgroupBtn').addEventListener('click', function () {
+        document.getElementById('addEditSubgroupBtn').addEventListener('click', function() {
             const editSubgroupsContainer = document.getElementById('editSubgroupsContainer');
             const subgroupCount = editSubgroupsContainer.getElementsByClassName('subgroup-input')
                 .length;
@@ -441,7 +614,7 @@
             editSubgroupsContainer.appendChild(newSubgroupDiv);
         });
 
-        document.getElementById('editSubgroupsContainer').addEventListener('click', function (event) {
+        document.getElementById('editSubgroupsContainer').addEventListener('click', function(event) {
             if (event.target.classList.contains('removeSubgroupBtn')) {
                 event.target.closest('.subgroup-input').remove();
             }
@@ -449,13 +622,13 @@
 
 
         // Event delegation for removing subgroup input fields
-        document.getElementById('subgroupsContainer').addEventListener('click', function (event) {
+        document.getElementById('subgroupsContainer').addEventListener('click', function(event) {
             if (event.target.classList.contains('removeSubgroupBtn')) {
                 event.target.closest('.subgroup-input').remove();
             }
         });
 
-        $('body').on('click', '.inputRemove', function () {
+        $('body').on('click', '.inputRemove', function() {
             $(this).parent('div.required_inp').remove()
         });
         var table = $('#inspections_datatable').DataTable({
@@ -474,7 +647,7 @@
             columns: [{
                 "data": "id",
                 "title": "#",
-                render: function (data, type, row, meta) {
+                render: function(data, type, row, meta) {
                     return meta.row + meta.settings._iDisplayStart + 1;
                 }
             }, {
@@ -483,7 +656,7 @@
             }, {
                 data: 'sub_groups',
                 title: 'Sub Group',
-                render: function (data, type, row) {
+                render: function(data, type, row) {
                     if (data == null) {
                         return "<span class='text-danger'>No Sub Groups</span>"
                     } else {
@@ -500,7 +673,7 @@
                 data: "id",
                 title: "Action",
                 width: 150,
-                render: function (data, type, row) {
+                render: function(data, type, row) {
 
                     var html = ''
                     html += '<div class="row">'
@@ -526,49 +699,55 @@
             },
             dom: 'Bfrtip',
             buttons: [{
-                extend: 'pdfHtml5',
-                text: '{{ __('messages.export') }}',
-                title: $('h3').text(),
-                orientation: 'landscape',
-                pageSize: 'LEGAL',
-                exportOptions: {
-                    columns: ':visible:not(:last-child):not(:first-child)'
-                },
-                customize: function (doc) {
-                    doc.content[1].table.widths = Array(doc.content[1].table.body[0]
-                        .length + 1).join('*').split('');
-                    doc.defaultStyle.alignment = 'center';
-                    doc.styles.tableHeader.alignment = 'center';
+                    extend: 'pdfHtml5',
+                    text: '{{ __('messages.export') }}',
+                    title: $('h3').text(),
+                    orientation: 'landscape',
+                    pageSize: 'LEGAL',
+                    exportOptions: {
+                        columns: ':visible:not(:last-child):not(:first-child)'
+                    },
+                    customize: function(doc) {
+                        doc.content[1].table.widths = Array(doc.content[1].table.body[0]
+                            .length + 1).join('*').split('');
+                        doc.defaultStyle.alignment = 'center';
+                        doc.styles.tableHeader.alignment = 'center';
 
-                },
+                    },
 
-            }, {
-                extend: 'print',
-                text: '{{ __('messages.print_pdf') }}',
-                title: $('h3').text(),
-                // pageSize: 'LEGAL',
-                exportOptions: {
-                    columns: ':visible:not(:last-child):not(:first-child)',
+                }, {
+                    extend: 'print',
+                    text: '{{ __('messages.print_pdf') }}',
+                    title: $('h3').text(),
+                    // pageSize: 'LEGAL',
+                    exportOptions: {
+                        columns: ':visible:not(:last-child):not(:first-child)',
+                    },
+                }, {
+                    extend: 'excel',
+                    text: '{{ __('messages.Excel') }}',
+                    title: $('h3').text(),
+                    exportOptions: {
+                        columns: ':visible:not(:last-child):not(:first-child)'
+                    }
                 },
-            }, {
-                extend: 'excel',
-                text: '{{ __('messages.Excel') }}',
-                title: $('h3').text(),
-                exportOptions: {
-                    columns: ':visible:not(:last-child):not(:first-child)'
+                {
+                    extend: 'copy',
+                    text: '{{ __('messages.Copy') }}',
+                    title: $('h3').text(),
+                    exportOptions: {
+                        columns: ':visible:not(:last-child):not(:first-child)'
+                    }
                 }
-            },
-            {
-                extend: 'copy',
-                text: '{{ __('messages.Copy') }}',
-                title: $('h3').text(),
-                exportOptions: {
-                    columns: ':visible:not(:last-child):not(:first-child)'
-                }
-            }
 
             ],
 
+        });
+
+        $(document).on('click', '.delete-group', function () {
+            let user = $(this).attr('group_id');
+            $("#deleteUrl").attr('href', "{{ url('/delete/inspection/group') }}" + "/" + user);
+            $("#userDeleteModal").modal('show');
         });
     });
 </script>

@@ -165,6 +165,7 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::post('/save/inspection/group', [AdminInspectionController::class, 'groupCreate']);
   Route::post('/update/inspection/group', [AdminInspectionController::class, 'groupUpdate']);
   Route::get('/edit/inspection/group/{id}', [AdminInspectionController::class, 'editGroup']);
+  Route::get('/delete/inspection/group/{id}', [AdminInspectionController::class, 'deleteGroup']);
   Route::get('/get/inspection/question/{type}/{group}/{subgroup}', [AdminInspectionController::class, 'groupQuestions']);
 
   // post query 
@@ -472,6 +473,7 @@ Route::group(['middleware' => ['userauth']], function () {
   Route::post('/save/inspection/group', [UserInspectionController::class, 'groupCreate']);
   Route::post('/update/inspection/group', [UserInspectionController::class, 'groupUpdate']);
   Route::get('/edit/inspection/group/{id}', [UserInspectionController::class, 'editGroup']);
+  Route::get('/delete/inspection/group/{id}', [UserInspectionController::class, 'deleteGroup']);
   Route::get('/get/inspection/question/{type}/{group}/{subgroup}', [UserInspectionController::class, 'groupQuestions']);
 
   // post query 
