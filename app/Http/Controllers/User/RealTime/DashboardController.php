@@ -1993,6 +1993,11 @@ class DashboardController extends Controller
 
 
             foreach ($operatorWorkingHours as $operatorId => $wh) {
+                if($wh < 0.01){
+                    unset($operatorWorkingHours[$operatorId]);
+                    continue;
+                }
+
                 $count = isset($eventCounts[$operatorId][$eventType]) ? $eventCounts[$operatorId][$eventType] : 0;
                 // dd($eventCounts[$operatorId][$eventType] );
                 $H11 = ($wh > 0) ? ($count / $wh) : 0;
