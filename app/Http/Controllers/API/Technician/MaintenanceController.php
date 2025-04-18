@@ -327,15 +327,40 @@ class MaintenanceController extends Controller
         }
         try {
             $maintenance = Maintenance::where('id', $request->maintenance_id)->first();
-            $maintenance->end_date = date('Y-m-d H:i:s', strtotime($request->end_date));
-            $maintenance->end_time = $request->end_time;
-            $maintenance->effective_work_hour = $request->effective_work_hour;
-            $maintenance->operational_eq = $request->operational_equipment;
-            $maintenance->maintenance_company = $request->maintenance_company;
-            $maintenance->performed_repair = $request->preformed_repair;
-            $maintenance->spare_part = $request->spare_part;
-            $maintenance->required_repair = $request->required_repair;
-            $maintenance->observation = $request->observation;
+
+            if(isset($request->start_date)){
+                $maintenance->start_date = date('Y-m-d H:i:s', strtotime($request->start_date));
+            }
+            if(isset($request->end_date)){
+                $maintenance->end_date = date('Y-m-d H:i:s', strtotime($request->end_date));
+            }
+            if(isset($request->start_time)){
+                $maintenance->start_time = $request->start_time;
+            }
+            if(isset($request->end_time)){
+                $maintenance->end_time = $request->end_time;
+            }
+            if(isset($request->effective_work_hour)){
+                $maintenance->effective_work_hour = $request->effective_work_hour;
+            }
+            if(isset($request->operational_equipment)){
+                $maintenance->operational_eq = $request->operational_equipment;
+            }
+            if(isset($request->maintenance_company)){
+                $maintenance->maintenance_company = $request->maintenance_company;
+            }
+            if(isset($request->preformed_repair)){
+                $maintenance->performed_repair = $request->preformed_repair;
+            }
+            if(isset($request->spare_part)){
+                $maintenance->spare_part = $request->spare_part;
+            }
+            if(isset($request->required_repair)){
+                $maintenance->required_repair = $request->required_repair;
+            }
+            if(isset($request->observation)){
+                $maintenance->observation = $request->observation;
+            }
             if ($request->image) {
                 $base64image = $request->input('image');
                 if ($base64image) {
@@ -355,7 +380,9 @@ class MaintenanceController extends Controller
             }
             $maintenance->status = 1;
             $maintenance->completed_at = Carbon::now();
-            $maintenance->technician_comment = $request->technician_comment;
+            if(isset($request->technician_comment)){
+                $maintenance->technician_comment = $request->technician_comment;
+            }
             $maintenance->save();
 
             if ($maintenance->save()) {
