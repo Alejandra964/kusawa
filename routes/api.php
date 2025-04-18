@@ -33,7 +33,7 @@ Route::middleware('auth:api')->group(function () {
     Route::post('/inspection', [InspectionController::class, 'store']);
     Route::get('/profile', [AuthenticationController::class, 'profile']);
     Route::get('/dashboard', [AuthenticationController::class, 'dashboard']);
-    Route::get('get/custom/inspections', [InspectionController::class, 'custo   mInspections']);
+    Route::get('get/custom/inspections', [InspectionController::class, 'customInspections']);
     Route::get('get/custom/inspection/details/{id}', [InspectionController::class, 'customInspectionsDetails']);
     Route::post('store/custom/inspection/details', [InspectionController::class, 'storeCustomInspectionsDetails']);
     Route::post('update/fcm/token', [AuthenticationController::class, 'updassteFcmToken']);
