@@ -516,6 +516,7 @@
                                                 @else
                                                     -
                                                 @endif
+                                                <br>
                                                 @if ($value->forklift->ability_certificate != null)
                                                     {!! __('messages.ability_certificate') !!}
                                                 @else

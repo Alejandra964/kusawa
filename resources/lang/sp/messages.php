@@ -31,6 +31,8 @@ return [
     'options' => 'Opciones',
     'companies' => 'Empresa',
     'use' => 'Utilización',
+    'use_hours' => 'Horas de uso',
+    'days_worked' => 'Días trabajados',
     'potential_use' => 'Uso potencial',
     'users' => 'Usuarios',
     'tracking_device' => 'Dispositivo Rastreador',

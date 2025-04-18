@@ -99,8 +99,8 @@
                             <thead>
                                 <tr>
                                     <th>Forklift ID</th>
-                                    <th>Average Use Hours</th>
-                                    <th>Average Daily Use</th>
+                                    <th>{{__('messages.use_hours')}}</th>
+                                    <th>{{ __('messages.days_worked') }}</th>
                                 </tr>
                             </thead>
                             <tbody id="equipment_hours_data"></tbody>

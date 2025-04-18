@@ -29,8 +29,8 @@ class MaintenanceController extends Controller
             return DataTables::of($data)->addIndexColumn()->make(true);
         }
         $forklift_ids = Forklift::where('company_id', Auth::user()->company_id)->pluck('id');
-        $pending = Maintenance::whereIn('forklift_id', $forklift_ids)->where('completed_at', null)->count();
-        $performed = Maintenance::whereIn('forklift_id', $forklift_ids)->where('completed_at', '!=', null)->count();
+        $pending = Maintenance::whereIn('forklift_id', $forklift_ids)->whereNull('completed_at')->count();
+        $performed = Maintenance::whereIn('forklift_id', $forklift_ids)->whereNotNull('completed_at')->count();
         $forklifts = Forklift::where('company_id', Auth::user()->company_id)->with('parameter')->get();
         return view('user.maintenance', compact('forklifts', 'pending', 'performed'));
     }
@@ -57,7 +57,7 @@ class MaintenanceController extends Controller
 
     public function create(Request $request)
     {
-        dd($request->all());
+        // dd($request->all());
         // date_default_timezone_set('UTC');
 
         // date_default_timezone_set('UTC');
@@ -95,6 +95,9 @@ class MaintenanceController extends Controller
         } elseif ($request->preventive == 0) {
             $data->hours = $parameter->general_hours;
             $data->engine_hours = $engineHours;
+        }elseif($request->preventive == 2){
+            $data->status =1;
+            $data->completed_at = date('Y-m-d H:i:s', strtotime('now'));
         }
         $data->maintenance_at = date('Y-m-d H:i:s', strtotime($request->date));
         $data->type = "Time";
@@ -117,7 +120,7 @@ class MaintenanceController extends Controller
         // dd($request->all());
         $data = Maintenance::find($request->maintenance_id);
         $data->status = $request->status;
-        $data->completed_at = Carbon::now()->subHours(4);
+        $data->completed_at = Carbon::now();
         $data->feedback = $request->description;
         $data->observation = $request->observation;
         if ($data->save()) {
@@ -191,6 +194,9 @@ class MaintenanceController extends Controller
         } elseif ($request->preventive == 0) {
             $data->hours = $parameter->general_hours;
             $data->engine_hours = $engineHours;
+        }elseif($request->preventive == 2){
+            $data->status =1;
+            $data->completed_at = date('Y-m-d H:i:s', strtotime('now'));
         }
         $data->maintenance_at = date('Y-m-d H:i:s', strtotime($request->date));
         $data->type = "Time";

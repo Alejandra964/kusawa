@@ -175,6 +175,10 @@ class Forklift extends Model
                     });
             });
     }
+    public function maintenances()
+    {
+        return $this->hasMany(Maintenance::class);
+    }
     public function preventive()
     {
         return $this->hasMany(Maintenance::class)->where('preventive', 1);

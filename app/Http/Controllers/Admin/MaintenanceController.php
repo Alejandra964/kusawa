@@ -78,6 +78,7 @@ class MaintenanceController extends Controller
             $data->status = 0;
         } elseif ($request->preventive == 2) {
             $data->status = 1;
+            $data->completed_at = date('Y-m-d H:i:s', strtotime('now'));
         }
         $data->maintenance_at = date('Y-m-d H:i:s', strtotime($request->date));
         $data->type = "Time";
@@ -90,7 +91,8 @@ class MaintenanceController extends Controller
         return redirect()->back()->with('error', 'Something went wrong.');
     }
 
-    public function getParameters($id) {
+    public function getParameters($id)
+    {
         $data = MaintenanceParameter::where('id', $id)->with('forklift')->first();
         return $data;
     }
@@ -118,7 +120,7 @@ class MaintenanceController extends Controller
         $data = Maintenance::find($request->maintenance_id);
         $data->status = $request->status;
         if ($data->status == 1) {
-            $data->completed_at = Carbon::now()->subHours(4);
+            $data->completed_at = Carbon::now();
         }
         $data->feedback = $request->description;
         $data->observation = $request->observation;
@@ -190,6 +192,9 @@ class MaintenanceController extends Controller
         } elseif ($request->preventive == 0) {
             $data->hours = $parameter->general_hours;
             $data->engine_hours = $engineHours;
+        } elseif ($request->preventive == 2) {
+            $data->status = 1;
+            $data->completed_at = date('Y-m-d H:i:s', strtotime('now'));
         }
         $data->maintenance_at = date('Y-m-d H:i:s', strtotime($request->date));
         // $data->type = "Time";

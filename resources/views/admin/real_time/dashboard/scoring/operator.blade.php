@@ -855,7 +855,7 @@
                 orientation: 'landscape',
                 pageSize: 'LEGAL',
                 exportOptions: {
-                    columns: ':visible:not(:nth-child(2))'
+                    columns: ''
                 },
 
             }, {
@@ -863,14 +863,14 @@
                 text: '{{ __('messages.print_pdf') }}',
                 title: $('h3').text(),
                 exportOptions: {
-                    columns: ':visible:not(:nth-child(2))',
+                    columns: '',
                 },
             }, {
                 extend: 'excel',
                 text: '{{ __('messages.Excel') }}',
                 title: $('h3').text(),
                 exportOptions: {
-                    columns: ':visible:not(:nth-child(2))'
+                    columns: ''
                 }
             },
             {
@@ -878,7 +878,7 @@
                 text: '{{ __('messages.Copy') }}',
                 title: $('h3').text(),
                 exportOptions: {
-                    columns: ':visible:not(:nth-child(2))'
+                    columns: ''
                 }
             }
 

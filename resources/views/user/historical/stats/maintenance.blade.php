@@ -219,7 +219,7 @@
                         type: 'bar',
                         height: 300,
                         width: '100%', // Set width to 100%
-                        stacked: true,
+                        stacked: false,
                         toolbar: {
                             show: true
                         },
@@ -251,7 +251,12 @@
                     yaxis: {
                         title: {
                             text: 'Number of Maintenance'
-                        }
+                        },
+                        labels: {
+                            formatter: function (value) {
+                                return value.toFixed(0);
+                            }
+                        },
                     },
                     fill: {
                         opacity: 1
@@ -302,8 +307,8 @@
 
                 Object.keys(data).forEach(function (forkliftId) {
                     equipmentIds.push(forkliftId);
-                    generalHours.push(data[forkliftId].general);
-                    preventiveHours.push(data[forkliftId].preventive);
+                    generalHours.push(data[forkliftId].general_remaining_hours);
+                    preventiveHours.push(data[forkliftId].preventive_remaining_hours);
                 });
 
                 if (maintenanceHoursChart) {
@@ -325,7 +330,7 @@
                         type: 'bar',
                         height: 300,
                         width: '100%',
-                        stacked: true,
+                        stacked: false,
                         toolbar: {
                             show: true
                         },
