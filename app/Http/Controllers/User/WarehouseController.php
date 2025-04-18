@@ -57,7 +57,7 @@ class WarehouseController extends Controller
         $warehouse->company_id =Auth::user()->company_id;
         $warehouse->geofence_id = $geofence->id;
         if ($warehouse->save()) {
-            Forklift::where('warehouse_id' ,$request->warehouse_id)->update(["company_id" => $request->company_id]);
+            Forklift::where('warehouse_id' ,$request->warehouse_id)->update(["company_id" => Auth::user()->company_id]);
             return redirect()->back()->with('success', 'Warehouse updated successfully');
         }
         return redirect()->back()->with('error', 'Something went wrong');
