@@ -393,46 +393,84 @@ class ReportController extends Controller
         return $forklift;
     }
 
-    public function getMaintenanceByEquipment(Request $request)
+    public function getMaintenanceByEquipment(Request $request,$from,$to)
     {
-        $from = $request->input('from');
-        $to = $request->input('to');
-
-        $maintenanceData = Maintenance::select('forklift_id', 'status')
-            ->whereBetween('maintenance_at', [$from, $to])
-            ->get()
-            ->groupBy('forklift_id')
-            ->map(function ($item) {
-                return [
-                    'general' => $item->where('status', 0)->count(),
-                    'preventive' => $item->where('status', 1)->count(),
-                    'corrective' => $item->where('status', 2)->count(),
-                ];
-            });
+        $maintenanceData = Forklift::where('id','>',0)
+        ->leftJoin('maintenances', function ($join) use ($from, $to) {
+            $join->on('forklifts.id', '=', 'maintenances.forklift_id')
+                ->where('maintenances.status', 1)
+                ->whereBetween('maintenances.completed_at', [$from , $to ]);
+        })
+        ->select(
+            'forklifts.reg_no',
+            DB::raw('SUM(CASE WHEN maintenances.preventive = 0 THEN 1 ELSE 0 END) as general'),
+            DB::raw('SUM(CASE WHEN maintenances.preventive = 1 THEN 1 ELSE 0 END) as preventive'),
+            DB::raw('SUM(CASE WHEN maintenances.preventive = 2 THEN 1 ELSE 0 END) as corrective')
+        )
+        ->groupBy('forklifts.reg_no')
+        ->get()
+        ->mapWithKeys(function ($item) {
+            return [
+                $item->reg_no => [
+                    'general' => (int)$item->general,
+                    'preventive' => (int)$item->preventive,
+                    'corrective' => (int)$item->corrective
+                ]
+            ];
+        });
         return $maintenanceData;
     }
 
     public function getMaintenanceHoursByEquipment($from, $to)
     {
-        $maintenanceRecords = Maintenance::whereBetween('maintenance_at', [$from, $to])->get();
-        $equipmentHours = [];
-        foreach ($maintenanceRecords as $record) {
-            $forkliftId = $record->forklift_id;
+        $response = $this->TcDeviceService->positions();
 
-            if (!isset($equipmentHours[$forkliftId])) {
-                $equipmentHours[$forkliftId] = [
-                    'general' => 0,
-                    'preventive' => 0,
-                ];
+        $maintenanceData = Forklift::with(['device', 'maintenances' => function ($query) use ($from, $to) {
+            $query->whereBetween('created_at', [$from, $to])
+                ->where('status', 0) 
+                ->whereIn('preventive', [0, 1])
+                ->orderBy('created_at', 'asc'); 
+        }])
+        ->get()
+        ->map(function ($forklift) use ($response) {
+            // Get current engine hours
+            $currentHours = 0;
+            if ($forklift->device) {
+                foreach ($response as $val) {
+                    if ($forklift->device->tc_device_id == $val->deviceId) {
+                        $currentHours = isset($val->attributes->io449)
+                            ? round($val->attributes->io449 / 3600)
+                            : 0;
+                        break;
+                    }
+                }
             }
 
-            if ($record->status == 0) {
-                $equipmentHours[$forkliftId]['general'] += $record->hours;
-            } elseif ($record->status == 1) {
-                $equipmentHours[$forkliftId]['preventive'] += $record->hours;
-            }
-        }
-        return response()->json($equipmentHours);
+            // Get one maintenance of each type
+            $general = $forklift->maintenances->firstWhere('preventive', 0);
+            $preventive = $forklift->maintenances->firstWhere('preventive', 1);
+
+            // Calculate remaining hours
+            $generalRemaining = $general
+                ? max(0, $general->hours - ($currentHours - $general->engine_hours))
+                : 0;
+
+            $preventiveRemaining = $preventive
+                ? max(0, $preventive->hours - ($currentHours - $preventive->engine_hours))
+                : 0;
+
+            return [
+                'reg_no' => $forklift->reg_no,
+                'general_remaining_hours' => $generalRemaining,
+                'preventive_remaining_hours' => $preventiveRemaining,
+                'current_engine_hours' => $currentHours,
+                'has_general' => !is_null($general),
+                'has_preventive' => !is_null($preventive)
+            ];
+        })
+        ->keyBy('reg_no');
+
+        return response()->json($maintenanceData);
     }
 
     public function geofence($from, $to)

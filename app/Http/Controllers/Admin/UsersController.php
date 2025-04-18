@@ -37,7 +37,7 @@ class UsersController extends Controller
     public function index(Request $request)
     {
         if ($request->ajax()) {
-            $users = User::whereNotIn('type', ['Forklift Operator', 'superadmin'])->with('company')->get();
+            $users = User::whereNotIn('type', ['Forklift Operator', 'superadmin','Technician'])->with('company')->get();
             return DataTables::of($users)->editColumn('image', function ($img) {
                 $path = URL::asset('assets/media/user-profile-images/' . $img->image);
                 return "<img src='" . $path . "' height='120' width='120'>";

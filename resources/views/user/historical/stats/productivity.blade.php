@@ -99,8 +99,8 @@
                             <thead>
                                 <tr>
                                     <th>Forklift ID</th>
-                                    <th>Average Use Hours</th>
-                                    <th>Average Daily Use</th>
+                                    <th>{{__('messages.use_hours')}}</th>
+                                    <th>{{ __('messages.days_worked') }}</th>
                                 </tr>
                             </thead>
                             <tbody id="equipment_hours_data"></tbody>
@@ -308,14 +308,10 @@
             method: "GET",
             dataType: "json",
             success: function (data) {
-                var percentage = 100 * data.fit / (data.fit + data.not)
-                var value = data.fit.toFixed(0);
-                var minValue = 0;
-                var maxValue = data.fit + data.not
                 var container = $("#progress_one");
                 var bar = container.find(".bar");
                 var val = container.find("#heading_one");
-                var perc = percentage
+                var perc = data.fleet_utilization
                 $({
                     p: 0
                 }).animate({

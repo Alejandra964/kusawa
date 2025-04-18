@@ -12,6 +12,7 @@ use App\Models\Limit;
 use App\Models\Maintenance;
 use App\Models\OperatorUsage;
 use App\Models\Parameter;
+use App\Models\Shift;
 use App\Models\User;
 use App\Models\Weight;
 use Auth;
@@ -25,10 +26,11 @@ class ReportController extends Controller
 {
 
     protected $TcDeviceService;
+    const BOLIVIA_TIMEZONE = 'America/La_Paz';
+
     public function __construct(TcDeviceService $TcDeviceService)
     {
         $this->TcDeviceService = $TcDeviceService;
-        
     }
 
     private function calculateScore($metric, $events, $limit, $weight, $total)
@@ -339,7 +341,7 @@ class ReportController extends Controller
                         }
                         break;
                     case 'crash detection':
-                        if (!in_array($driverUniqueId, $impacts_operators)) { 
+                        if (!in_array($driverUniqueId, $impacts_operators)) {
                             $eventsData['impacts_operators']++;
                             array_push($impacts_operators, $driverUniqueId);
                         }
@@ -409,22 +411,46 @@ class ReportController extends Controller
         return $forklift;
     }
 
-    public function getMaintenanceByEquipment(Request $request)
+    public function getMaintenanceByEquipment(Request $request, $from, $to)
     {
-        $from = $request->input('from');
-        $to = $request->input('to');
+        // dd($from,$to);
+        // $from = Carbon::parse($request->input('from'));
+        // $to = Carbon::parse($request->input('to'));
 
-        $forkliftId = Forklift::where('company_id', Auth::user()->company->id)->pluck('id');
-        $maintenanceData = Maintenance::select('forklift_id', 'status')
-            ->whereBetween('maintenance_at', [$from, $to])
-            ->whereIn('forklift_id', $forkliftId)
+        // $forkliftId = Forklift::where('company_id', Auth::user()->company->id)->pluck('id');
+        // $maintenanceData = Maintenance::select('forklift_id', 'status')
+        //     ->whereBetween('maintenance_at', [$from, $to])
+        //     ->whereIn('forklift_id', $forkliftId)
+        //     ->get()
+        //     ->groupBy('forklift_id')
+        //     ->map(function ($item) {
+        //         return [
+        //             'general' => $item->where('status', 0)->count(),
+        //             'preventive' => $item->where('status', 1)->count(),
+        //             'corrective' => $item->where('status', 2)->count(),
+        //         ];
+        //     });
+        $maintenanceData = Forklift::where('company_id', Auth::user()->company->id)
+            ->leftJoin('maintenances', function ($join) use ($from, $to) {
+                $join->on('forklifts.id', '=', 'maintenances.forklift_id')
+                    ->where('maintenances.status', 1)
+                    ->whereBetween('maintenances.completed_at', [$from, $to]);
+            })
+            ->select(
+                'forklifts.reg_no',
+                DB::raw('SUM(CASE WHEN maintenances.preventive = 0 THEN 1 ELSE 0 END) as general'),
+                DB::raw('SUM(CASE WHEN maintenances.preventive = 1 THEN 1 ELSE 0 END) as preventive'),
+                DB::raw('SUM(CASE WHEN maintenances.preventive = 2 THEN 1 ELSE 0 END) as corrective')
+            )
+            ->groupBy('forklifts.reg_no')
             ->get()
-            ->groupBy('forklift_id')
-            ->map(function ($item) {
+            ->mapWithKeys(function ($item) {
                 return [
-                    'general' => $item->where('status', 0)->count(),
-                    'preventive' => $item->where('status', 1)->count(),
-                    'corrective' => $item->where('status', 2)->count(),
+                    $item->reg_no => [
+                        'general' => (int)$item->general,
+                        'preventive' => (int)$item->preventive,
+                        'corrective' => (int)$item->corrective
+                    ]
                 ];
             });
         return $maintenanceData;
@@ -432,27 +458,55 @@ class ReportController extends Controller
 
     public function getMaintenanceHoursByEquipment($from, $to)
     {
-        $forkliftId = Forklift::where('company_id', Auth::user()->company->id)->pluck('id');
+        $response = $this->TcDeviceService->positions();
+ 
+        $maintenanceData = Forklift::where('company_id', Auth::user()->company->id)
+            ->with(['device', 'maintenances' => function ($query) use ($from, $to) {
+                $query->whereBetween('created_at', [$from, $to])
+                    ->where('status', 0) 
+                    ->whereIn('preventive', [0, 1])
+                    ->orderBy('created_at', 'asc'); 
+            }])
+            ->get()
+            ->map(function ($forklift) use ($response) {
+                // Get current engine hours
+                $currentHours = 0;
+                if ($forklift->device) {
+                    foreach ($response as $val) {
+                        if ($forklift->device->tc_device_id == $val->deviceId) {
+                            $currentHours = isset($val->attributes->io449)
+                                ? round($val->attributes->io449 / 3600)
+                                : 0;
+                            break;
+                        }
+                    }
+                }
 
-        $maintenanceRecords = Maintenance::whereBetween('maintenance_at', [$from, $to])->whereIn('forklift_id', $forkliftId)->get();
-        $equipmentHours = [];
-        foreach ($maintenanceRecords as $record) {
-            $forkliftId = $record->forklift_id;
+                // Get one maintenance of each type
+                $general = $forklift->maintenances->firstWhere('preventive', 0);
+                $preventive = $forklift->maintenances->firstWhere('preventive', 1);
 
-            if (!isset($equipmentHours[$forkliftId])) {
-                $equipmentHours[$forkliftId] = [
-                    'general' => 0,
-                    'preventive' => 0,
+                // Calculate remaining hours
+                $generalRemaining = $general
+                    ? max(0, $general->hours - ($currentHours - $general->engine_hours))
+                    : 0;
+
+                $preventiveRemaining = $preventive
+                    ? max(0, $preventive->hours - ($currentHours - $preventive->engine_hours))
+                    : 0;
+
+                return [
+                    'reg_no' => $forklift->reg_no,
+                    'general_remaining_hours' => $generalRemaining,
+                    'preventive_remaining_hours' => $preventiveRemaining,
+                    'current_engine_hours' => $currentHours,
+                    'has_general' => !is_null($general),
+                    'has_preventive' => !is_null($preventive)
                 ];
-            }
+            })
+            ->keyBy('reg_no');
 
-            if ($record->status == 0) {
-                $equipmentHours[$forkliftId]['general'] += $record->hours;
-            } elseif ($record->status == 1) {
-                $equipmentHours[$forkliftId]['preventive'] += $record->hours;
-            }
-        }
-        return response()->json($equipmentHours);
+        return response()->json($maintenanceData);
     }
 
     public function geofence($from, $to)
@@ -737,14 +791,72 @@ class ReportController extends Controller
         ];
     }
 
+    // public function utilization($from, $to)
+    // {
+    //     $data['not'] = Forklift::where('company_id', Auth::user()->company_id)->where('status', 'Maintenance')->count();
+    //     $data['fit'] = Forklift::where('company_id', Auth::user()->company_id)->where('status', '!=', 'Maintenance')->count();
+
+    //     return $data;
+    // }
     public function utilization($from, $to)
     {
-        $data['not'] = Forklift::where('company_id', Auth::user()->company_id)->where('status', 'Maintenance')->count();
-        $data['fit'] = Forklift::where('company_id', Auth::user()->company_id)->where('status', '!=', 'Maintenance')->count();
-
-        return $data;
+        $startDate = Carbon::parse($from, self::BOLIVIA_TIMEZONE)->startOfDay();
+        $endDate = Carbon::parse($to, self::BOLIVIA_TIMEZONE)->endOfDay();
+    
+        $companyId = auth()->user()->company_id;
+    
+        // 1. Get shift boundaries for the company
+        $shifts = Shift::where('company_id', $companyId)->get();
+        $earliestStart = $shifts->min('start'); // "08:00"
+        $latestEnd = $shifts->max('end');       // "23:59"
+    
+        // 2. Use from-date to parse shift start and end
+        $shiftStart = $this->parseShiftTime($earliestStart, $startDate);
+        $shiftEnd = $this->parseShiftTime($latestEnd, $startDate);
+    
+        if ($shiftEnd->lt($shiftStart)) {
+            $shiftEnd->addDay();
+        }
+    
+        // 3. Multiply daily shift duration by number of days
+        $dailyOperatingHours = $shiftStart->diffInMinutes($shiftEnd) / 60;
+        $days = $startDate->diffInDays($endDate) + 1;
+        $totalOperating = $dailyOperatingHours * $days;
+    
+        // 4. Get events within UTC range
+        $utcStart = $startDate->copy()->setTimezone('UTC');
+        $utcEnd = $endDate->copy()->setTimezone('UTC');
+    
+        $forklift_ids = Forklift::where('company_id', $companyId)->pluck('id')->toArray();
+    
+        $forkliftEvents = Event::whereIn('forklift_id', $forklift_ids)
+            ->whereBetween('event_time', [$utcStart, $utcEnd])
+            ->get()
+            ->groupBy('forklift_id');
+    
+        $forkliftData = [];
+        $totalWorking = 0;
+    
+        foreach ($forkliftEvents as $forkliftId => $events) {
+            $workingHours = $this->calculateWorkingHours($events);
+    
+            $forkliftData[$forkliftId] = [
+                'operating_hours' => $totalOperating,
+                'working_hours' => $workingHours
+            ];
+    
+            $totalWorking += $workingHours;
+        }
+    
+        $totalOperating *= count($forkliftEvents);
+    
+        return [
+            'fleet_utilization' => $totalOperating > 0 ? 
+                round(($totalWorking / $totalOperating) * 100, 2) : 0,
+            'forklifts' => $forkliftData
+        ];
     }
-
+    
     public function idlingEvents($from, $to)
     {
         $forklift_id = Forklift::where('company_id', Auth::user()->company_id)->pluck('id');

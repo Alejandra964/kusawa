@@ -30,6 +30,8 @@ return [
     'companies' => 'Companies',
     'company_id' => 'Company ID',
     'use' => 'Use',
+    'days_worked' => 'Days Worked',
+    'use_hours' => 'Use Hours',
     'potential_use' => 'Potential Use',
     'users' => 'Users',
     'tracking_device' => 'Tracking Device',
