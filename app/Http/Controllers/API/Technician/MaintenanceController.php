@@ -444,6 +444,23 @@ class MaintenanceController extends Controller
         }
     }
 
+    public function getLastCompleted(Request $request, Validate $validate)
+    {
+        $validationErrors = $validate->validate($request, $this->rules->getLastCompletedValidationRules(), $this->validationMessages->getLastCompletedValidationMessages());
+        if ($validationErrors) {
+            return (new ErrorResource($validationErrors))->response()->setStatusCode(400);
+        }
+        try {
+            $forklift = Maintenance::where('forklift_id', $request->forklift_id)->where('preventive',$request->type)->where('status',1)->first();
+            if (!$forklift) {
+                return $this->apiJsonResponse(200, "No record found", "", "");
+            }
+            return $this->apiJsonResponseError(200, "record found", $forklift, "");
+        } catch (\Throwable $e) {
+            return $this->apiJsonResponseError(400, "Something went wrong", '', $e->getMessage());
+        }
+    }
+
     // post query
     public function postQuery(Request $request, Validate $validate)
     {

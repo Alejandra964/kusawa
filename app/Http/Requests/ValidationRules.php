@@ -131,6 +131,21 @@ class ValidationRules
             'reg_no' => "required",
         ];
     }
+
+    public function getLastCompletedValidationRules(): array
+    {
+        return [
+            'forklift_id' => "required|exists:forklifts,id",
+            'type' => "required|in:0,1,2",
+        ];
+    }
+  
+    public function getGroupsValidationRules(): array
+    {
+        return [
+            'type' => "required|in:1,2",
+        ];
+    }
     public function maintenanceDeleteValidationRules(): array
     {
         return [

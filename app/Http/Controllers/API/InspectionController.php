@@ -148,8 +148,12 @@ class InspectionController extends Controller
 
     public function groups(Request $request, Validate $validate)
     {
+        $validationErrors = $validate->validate($request, $this->rules->getGroupsValidationRules(), $this->validationMessages->getGroupsValidationMessages());
+        if ($validationErrors) {
+            return (new ErrorResource($validationErrors))->response()->setStatusCode(400);
+        }
         try {
-            $inspections = InspectionGroup::where('company_id',  $request->user()->company_id)->with('subGroups')->get();
+            $inspections = InspectionGroup::where('company_id',  $request->user()->company_id)->where('type',$request->type)->with('subGroups')->get();
             return $this->apiJsonResponse(200, "Success", $inspections, "");
         } catch (\Throwable $e) {
             return $this->apiJsonResponse(400, "Something went wrong", '', $e->getMessage());
