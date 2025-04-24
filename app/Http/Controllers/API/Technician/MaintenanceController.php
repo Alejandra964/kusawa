@@ -193,8 +193,8 @@ class MaintenanceController extends Controller
             $maintenance->last_required_repair = $request->last_required_repair;
             $maintenance->required_repair = $request->required_repair;
             $maintenance->observation = $request->observation;
-            $maintenance->description = $request->description;
-            $maintenance->days = $request->duration;
+            // $maintenance->description = $request->description;
+            // $maintenance->days = $request->duration;
             if ($request->image) {
                 $base64image = $request->input('image');
                 if ($base64image) {
@@ -275,8 +275,8 @@ class MaintenanceController extends Controller
             $maintenance->last_required_repair = $request->last_required_repair;
             $maintenance->required_repair = $request->required_repair;
             $maintenance->observation = $request->observation;
-            $maintenance->description = $request->description;
-            $maintenance->days = $request->duration;
+            // $maintenance->description = $request->description;
+            // $maintenance->days = $request->duration;
             if ($request->image) {
                 $base64image = $request->input('image');
                 if ($base64image) {
@@ -414,8 +414,8 @@ class MaintenanceController extends Controller
                 }
                 $newMaintenance->maintenance_at = date('Y-m-d H:i:s', strtotime('now'));
                 $newMaintenance->type = "Time";
-                $newMaintenance->description = $maintenance->description;
-                $newMaintenance->days = $maintenance->duration;
+                // $newMaintenance->description = $maintenance->description;
+                // $newMaintenance->days = $maintenance->duration;
                 $newMaintenance->status = 0;
                 $newMaintenance->save();
 
@@ -451,7 +451,7 @@ class MaintenanceController extends Controller
             return (new ErrorResource($validationErrors))->response()->setStatusCode(400);
         }
         try {
-            $forklift = Maintenance::where('forklift_id', $request->forklift_id)->where('preventive',$request->type)->where('status',1)->first();
+            $forklift = Maintenance::where('forklift_id', $request->forklift_id)->where('preventive',$request->type)->where('status',1)->latest()->first();
             if (!$forklift) {
                 return $this->apiJsonResponse(200, "No record found", "", "");
             }
