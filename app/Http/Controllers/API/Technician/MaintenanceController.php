@@ -451,7 +451,7 @@ class MaintenanceController extends Controller
             return (new ErrorResource($validationErrors))->response()->setStatusCode(400);
         }
         try {
-            $forklift = Maintenance::where('forklift_id', $request->forklift_id)->where('preventive',$request->type)->where('status',1)->first();
+            $forklift = Maintenance::where('forklift_id', $request->forklift_id)->where('preventive',$request->type)->where('status',1)->latest()->first();
             if (!$forklift) {
                 return $this->apiJsonResponse(200, "No record found", "", "");
             }
