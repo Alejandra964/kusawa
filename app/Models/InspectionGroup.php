@@ -9,7 +9,7 @@ class InspectionGroup extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name','company_id'];
+    protected $fillable = ['name','company_id','type'];
 
     public function subGroups()
     {

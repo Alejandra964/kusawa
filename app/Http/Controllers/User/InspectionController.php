@@ -202,6 +202,7 @@ class InspectionController extends Controller
     {
         $group = InspectionGroup::create([
             'name' => $request->input('group_name'),
+            'type' => $request->input('type'),
             'company_id' => Auth::user()->company_id
         ]);
 
@@ -240,7 +241,7 @@ class InspectionController extends Controller
     {
 
         $group = InspectionGroup::findOrFail($request->input('group_id'));
-        $group->update(['name' => $request->input('group_name')]);
+        $group->update(['name' => $request->input('group_name'),'type' => $request->input('type')]);
 
         $submittedSubgroupIds = [];
 

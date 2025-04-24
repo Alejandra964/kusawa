@@ -25,7 +25,7 @@ Route::post('/technician/login', [TechnicianAuthenticationController::class, 'lo
 
 Route::middleware('auth:api')->group(function () {
     Route::get('/logout', [AuthenticationController::class, 'logout']);
-    Route::get('/get/groups', [InspectionController::class, 'groups']);
+    Route::post('/get/groups', [InspectionController::class, 'groups']);
     Route::post('/get/inspection/questions', [InspectionController::class, 'rotuineInspectionQuestions']);
     Route::get('/get/forklift', [InspectionController::class, 'getForklift']);
     Route::get('/get/all/company/forklifts', [InspectionController::class, 'getAllForklifts']);
@@ -57,6 +57,7 @@ Route::middleware('auth:api')->prefix('technician')->group(function () {
     Route::post('/create/maintenance', [TechnicianMaintenanceController::class, 'create']); 
     Route::post('/update/maintenance', [TechnicianMaintenanceController::class, 'update']); 
     Route::post('/delete/maintenance', [TechnicianMaintenanceController::class, 'delete']); 
+    Route::post('/get/last/completed/maintenance', [TechnicianMaintenanceController::class, 'getLastCompleted']); 
     Route::post('/complete/maintenance', [TechnicianMaintenanceController::class, 'complete']); 
     Route::post('/scan/forklift', [TechnicianMaintenanceController::class, 'scan']); 
 });

@@ -141,6 +141,19 @@ class ValidationMessages
             'reg_no.required' => "registration number is required",
         ]);
     }
+    public function getLastCompletedValidationMessages(): array
+    {
+        return ([
+            'forklift_id.required' => "forklift id is required",
+            'type.required' => "type is required 0 for general, 1 for preventive, 2 for corrective ",
+        ]);
+    }
+    public function getGroupsValidationMessages(): array
+    {
+        return ([
+            'type.required' => "type is required 1 or 2 ",
+        ]);
+    }
 
     public function maintenanceDeleteValidationMessages(): array
     {

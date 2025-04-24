@@ -288,6 +288,13 @@
                         <input type="text" class="form-control" name="group_name" required
                             placeholder="Enter group name">
                     </div>
+                    <div class="form-group">
+                        <label for="groupName">Select Type</label>
+                        <select name="type" class="form-control">
+                            <option value="1">Type 1</option>
+                            <option value="2">Type 2</option>
+                        </select>
+                    </div>
 
                     <div id="subgroupsContainer">
                         <div class="form-group subgroup-input">
@@ -333,6 +340,15 @@
                         <input type="text" class="form-control" id="editGroupName" name="group_name" required
                             placeholder="Enter group name">
                     </div>
+
+                    <div class="form-group">
+                        <label for="groupName">Select Type</label>
+                        <select name="type" id="editGroupType" class="form-control">
+                            <option value="1">Type 1</option>
+                            <option value="2">Type 2</option>
+                        </select>
+                    </div>
+
 
                     <div id="editSubgroupsContainer">
                         <!-- Subgroup inputs will be populated here via JavaScript -->
@@ -559,6 +575,7 @@
                     // Populate the group name
                     document.getElementById('editGroupName').value = data.name;
                     document.getElementById('editGroupId').value = data.id;
+                    document.getElementById('editGroupType').value = data.type;
 
                     // Clear any existing subgroup inputs
                     const subgroupsContainer = document.getElementById('editSubgroupsContainer');
