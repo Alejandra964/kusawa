@@ -164,8 +164,8 @@ class DailyForkliftUsage extends Command
             $productivity = $this->calculateProductivity($events);
 
             $operating_hours = $totalHoursByCompany[$forklift->company_id] ?? 8;
-            $working_productivity = $workingHours * 100 / $operating_hours;
-            $driving_productivity = $displacementHours * 100 / $workingHours;
+            $working_productivity = $workingHours * 100 / ($operating_hours);
+            $driving_productivity = $displacementHours * 100 / ($workingHours ?? 8);
 
 
             DB::table('forklift_usages')->insert([
