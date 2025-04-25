@@ -112,13 +112,13 @@ class InspectionController extends Controller
             return (new ErrorResource($validationErrors))->response()->setStatusCode(400);
         }
         try {
-            $inspections = InspectionQuestion::where('company_id',  $request->user()->company_id)->where('type',$request->type)
+            $inspections = InspectionQuestion::where('company_id',  $request->user()->company_id)->where('group_id',$request->group_id)
             // ->where('group_id',$request->group_id)
             // ->where('sub_group_id',$request->sub_group_id)
             // ->with('group','subgroup')
             ->get();
             
-            $groups = InspectionGroup::with('subGroups')->get();
+            $groups = InspectionGroup::where('id',$request->group_id)->with('subGroups')->get();
 
             $responseArray = [];
             

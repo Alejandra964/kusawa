@@ -16,6 +16,7 @@ use App\Models\PostQuery;
 use App\Services\TcDeviceService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Mail;
 use stdClass;
 use URL;
@@ -216,6 +217,7 @@ class MaintenanceController extends Controller
             $maintenance->save();
             return $this->apiJsonResponse(200, "successfully created", "", "");
         } catch (\Throwable $e) {
+            Log::error($e->getMessage());
             return $this->apiJsonResponseError(400, "Something went wrong", '', $e->getMessage());
         }
     }

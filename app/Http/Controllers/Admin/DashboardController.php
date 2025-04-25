@@ -348,8 +348,8 @@ class DashboardController extends Controller
     
         // 1. Get shift boundaries for the company
         $shifts = Shift::where('company_id', $companyId)->get();
-        $earliestStart = $shifts->min('start'); // "08:00"
-        $latestEnd = $shifts->max('end');       // "23:59"
+        $earliestStart = $shifts->min('start') ?? "08:00" ; // "08:00"
+        $latestEnd = $shifts->max('end') ?? "16:00" ;       // "23:59"
     
         // 2. Parse shift times as today's datetime in Bolivia timezone
         $shiftStart = $this->parseShiftTime($earliestStart, $now);
