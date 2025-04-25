@@ -328,37 +328,40 @@ class MaintenanceController extends Controller
         try {
             $maintenance = Maintenance::where('id', $request->maintenance_id)->first();
 
-            if(isset($request->start_date)){
+            if (isset($request->start_date)) {
                 $maintenance->start_date = date('Y-m-d H:i:s', strtotime($request->start_date));
             }
-            if(isset($request->end_date)){
+            if (isset($request->end_date)) {
                 $maintenance->end_date = date('Y-m-d H:i:s', strtotime($request->end_date));
             }
-            if(isset($request->start_time)){
+            if (isset($request->start_time)) {
                 $maintenance->start_time = $request->start_time;
             }
-            if(isset($request->end_time)){
+            if (isset($request->end_time)) {
                 $maintenance->end_time = $request->end_time;
             }
-            if(isset($request->effective_work_hour)){
+            if (isset($request->effective_work_hour)) {
                 $maintenance->effective_work_hour = $request->effective_work_hour;
             }
-            if(isset($request->operational_equipment)){
+            if (isset($request->operational_equipment)) {
                 $maintenance->operational_eq = $request->operational_equipment;
             }
-            if(isset($request->maintenance_company)){
+            if (isset($request->maintenance_company)) {
                 $maintenance->maintenance_company = $request->maintenance_company;
             }
-            if(isset($request->preformed_repair)){
+            if (isset($request->preformed_repair)) {
                 $maintenance->performed_repair = $request->preformed_repair;
             }
-            if(isset($request->spare_part)){
+            if (isset($request->spare_part)) {
                 $maintenance->spare_part = $request->spare_part;
             }
-            if(isset($request->required_repair)){
+            if (isset($request->required_repair)) {
                 $maintenance->required_repair = $request->required_repair;
             }
-            if(isset($request->observation)){
+            if (isset($request->last_required_repair)) {
+                $maintenance->last_required_repair = $request->last_required_repair;
+            }
+            if (isset($request->observation)) {
                 $maintenance->observation = $request->observation;
             }
             if ($request->image) {
@@ -380,7 +383,7 @@ class MaintenanceController extends Controller
             }
             $maintenance->status = 1;
             $maintenance->completed_at = Carbon::now();
-            if(isset($request->technician_comment)){
+            if (isset($request->technician_comment)) {
                 $maintenance->technician_comment = $request->technician_comment;
             }
             $maintenance->save();
@@ -451,7 +454,7 @@ class MaintenanceController extends Controller
             return (new ErrorResource($validationErrors))->response()->setStatusCode(400);
         }
         try {
-            $forklift = Maintenance::where('forklift_id', $request->forklift_id)->where('preventive',$request->type)->where('status',1)->latest()->first();
+            $forklift = Maintenance::where('forklift_id', $request->forklift_id)->where('preventive', $request->type)->where('status', 1)->latest()->first();
             if (!$forklift) {
                 return $this->apiJsonResponse(200, "No record found", "", "");
             }
@@ -479,7 +482,7 @@ class MaintenanceController extends Controller
             $postQuery->description = $request->description;
             $postQuery->Save();
 
-            if($emails->isEmpty()) {
+            if ($emails->isEmpty()) {
                 return $this->apiJsonResponseError(200, "Query submitted successfully", "", "");
             }
             $separateEmails = explode(',', $emails[0]);
@@ -487,20 +490,19 @@ class MaintenanceController extends Controller
                 Mail::to($email)->queue(new PostQueryMail($request->title, $request->description, $forklift));
             }
             return $this->apiJsonResponseError(200, "Query submitted successfully", "", "");
-
         } catch (\Throwable $e) {
             return $this->apiJsonResponseError(400, "Something went wrong", '', $e->getMessage());
         }
     }
 
-    public function getPostQuery(Request $request) {
+    public function getPostQuery(Request $request)
+    {
         try {
-            $postQuery = PostQuery::where('company_id', $request->user()->company_id)->with('forklift')->orderBy('id','desc')->get();
-            if($postQuery->isEmpty()) {
-            return $this->apiJsonResponseError(200, "no record found", "", "");
+            $postQuery = PostQuery::where('company_id', $request->user()->company_id)->with('forklift')->orderBy('id', 'desc')->get();
+            if ($postQuery->isEmpty()) {
+                return $this->apiJsonResponseError(200, "no record found", "", "");
             }
             return $this->apiJsonResponseError(200, "record found", $postQuery, "");
-
         } catch (\Throwable $e) {
             return $this->apiJsonResponseError(400, "Something went wrong", '', $e->getMessage());
         }
