@@ -88,7 +88,7 @@ class MaintenanceController extends Controller
     public function getPending(Request $request, Validate $validate)
     {
         try {
-            $maintenances = Maintenance::where('technician', $request->user()->id)->where('status', 0)->with('forklift', 'user')->get();
+            $maintenances = Maintenance::where('technician', $request->user()->id)->where('status', 0)->with('forklift', 'user')->orderBy('id','desc')->get();
 
             if ($maintenances->isEmpty()) {
                 return $this->apiJsonResponse(200, "No record found", "", "");
@@ -110,7 +110,7 @@ class MaintenanceController extends Controller
     public function getComplete(Request $request, Validate $validate)
     {
         try {
-            $maintenances = Maintenance::where('technician', $request->user()->id)->where('status', 1)->with('forklift', 'user')->get();
+            $maintenances = Maintenance::where('technician', $request->user()->id)->where('status', 1)->with('forklift', 'user')->orderBy('id','desc')->get();
 
             if ($maintenances->isEmpty()) {
                 return $this->apiJsonResponse(200, "No record found", "", "");
@@ -178,8 +178,8 @@ class MaintenanceController extends Controller
                 $maintenance->preventive = 2;
             }
 
-            $maintenance->end_date = date('Y-m-d H:i:s', strtotime($request->end_date));
-            $maintenance->start_date = date('Y-m-d H:i:s', strtotime($request->start_date));
+            $maintenance->end_date = date('Y-m-d', strtotime($request->end_date));
+            $maintenance->start_date = date('Y-m-d', strtotime($request->start_date));
             $maintenance->hour_meter = $request->hour_meter;
             $maintenance->type = 'Time';
             $maintenance->reason = $request->maintenance_reason;
@@ -265,8 +265,8 @@ class MaintenanceController extends Controller
             $maintenance->type = 'Time';
             $maintenance->reason = $request->maintenance_reason;
             $maintenance->workplace = $request->maintenance_workplace;
-            $maintenance->start_date = date('Y-m-d H:i:s', strtotime($request->start_date));
-            $maintenance->end_date = date('Y-m-d H:i:s', strtotime($request->end_date));
+            $maintenance->start_date = date('Y-m-d', strtotime($request->start_date));
+            $maintenance->end_date = date('Y-m-d', strtotime($request->end_date));
             $maintenance->start_time = $request->start_time;
             $maintenance->end_time = $request->end_time;
             $maintenance->effective_work_hour = $request->effective_work_hour;
@@ -299,6 +299,7 @@ class MaintenanceController extends Controller
             $maintenance->save();
             return $this->apiJsonResponse(200, "successfully update", "", "");
         } catch (\Throwable $e) {
+            Log::error($e->getMessage());
             return $this->apiJsonResponseError(400, "Something went wrong", '', $e->getMessage());
         }
     }
@@ -331,10 +332,10 @@ class MaintenanceController extends Controller
             $maintenance = Maintenance::where('id', $request->maintenance_id)->first();
 
             if (isset($request->start_date)) {
-                $maintenance->start_date = date('Y-m-d H:i:s', strtotime($request->start_date));
+                $maintenance->start_date = date('Y-m-d', strtotime($request->start_date));
             }
             if (isset($request->end_date)) {
-                $maintenance->end_date = date('Y-m-d H:i:s', strtotime($request->end_date));
+                $maintenance->end_date = date('Y-m-d', strtotime($request->end_date));
             }
             if (isset($request->start_time)) {
                 $maintenance->start_time = $request->start_time;
@@ -428,6 +429,7 @@ class MaintenanceController extends Controller
             }
             return $this->apiJsonResponse(400, "Something went wrong", "", "");
         } catch (\Throwable $e) {
+            Log::error($e->getMessage());
             return $this->apiJsonResponseError(400, "Something went wrong", '', $e->getMessage());
         }
     }

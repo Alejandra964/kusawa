@@ -84,6 +84,7 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::get('get/maintenances/count', [AdminDashboardController::class, 'maintenance']);
   Route::get('get/operators/count', [AdminDashboardController::class, 'operator']);
   Route::get('devices/status', [AdminDashboardController::class, 'status']);
+  Route::get('devices/distance', [AdminDashboardController::class, 'distance']);
   Route::get('devices/shifts', [AdminDashboardController::class, 'shifts']);
   Route::get('devices/working/hours', [AdminDashboardController::class, 'working_hours']);
   Route::get('devices/alarms', [AdminDashboardController::class, 'alarms']);
@@ -418,6 +419,7 @@ Route::group(['middleware' => ['userauth']], function () {
   Route::get('get/operators/count', [UserDashboardController::class, 'operator']);
   Route::get('devices/working/hours', [UserDashboardController::class, 'working_hours']);
   Route::get('devices/alarms', [UserDashboardController::class, 'alarms']);
+  Route::get('devices/distance', [UserDashboardController::class, 'distance']);
   Route::get('devices/status', [UserDashboardController::class, 'status']);
   Route::get('devices/shifts', [UserDashboardController::class, 'shifts']);
 

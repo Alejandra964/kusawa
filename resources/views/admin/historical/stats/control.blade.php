@@ -137,14 +137,14 @@
                                     </h2>
                                 </div>
 
-                                <div class="col-md-12">
+                                 {{-- <div class="col-md-12">
                                     <h4>{{ __('messages.displacement_hours') }}</h4>
                                     <h2 class="px-5 py-1 "
                                         style="color: #6b869b;font-size: 40px;font-weight: 700;"
                                         id="displacement_hours">
                                         0 Hrs
                                     </h2>
-                                </div>
+                                </div> --}}
 
                                 <div class="col-md-12">
                                     <h4>{{ __('messages.traveling_distance') }}</h4>
@@ -1140,8 +1140,8 @@
             dataType: "json",
             success: function(data) {
                 $("#working_hours").html((parseFloat(data.working_hours) || 0).toFixed(1) + " Hrs");
-                $("#displacement_hours").html((parseFloat(data.displacement_hours) || 0).toFixed(1) +
-                    " Hrs");
+                // $("#displacement_hours").html((parseFloat(data.displacement_hours) || 0).toFixed(1) +
+                //     " Hrs");
                 $("#traveling_hours").html((parseFloat(data.traveling_hours) || 0).toFixed(1) + " Km");
             }
         })

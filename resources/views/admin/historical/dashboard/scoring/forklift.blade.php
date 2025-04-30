@@ -1044,15 +1044,20 @@
         }
 
         $("#fork_loc").html(address)
+        // if (data.forklift.electric == 0) {
+        //     $("#fork_type").html("{{ __('messages.internal_combustion') }}")
+        // } else if (data.forklift.electric == 1) {
+        //     $("#fork_type").html("{{ __('messages.electric') }}")
+        // } else if (data.forklift.electric == 2) {
+        //     $("#fork_type").html("{{ __('messages.diesel') }}")
+        // } else if (data.forklift.electric == 3) {
+        //     $("#fork_type").html("{{ __('messages.CNG') }}")
+        // }
         if (data.forklift.electric == 0) {
-            $("#fork_type").html("{{ __('messages.internal_combustion') }}")
-        } else if (data.forklift.electric == 1) {
-            $("#fork_type").html("{{ __('messages.electric') }}")
-        } else if (data.forklift.electric == 2) {
-            $("#fork_type").html("{{ __('messages.diesel') }}")
-        } else if (data.forklift.electric == 3) {
-            $("#fork_type").html("{{ __('messages.CNG') }}")
-        }
+            $("#fork_type").html("Type 1")
+        } else {
+            $("#fork_type").html("Type 2")
+        } 
         $("#fork_id").html(data.forklift.reg_no)
         $("#fork_brand").html(data.forklift.make)
         $("#fork_model").html(data.forklift.model)

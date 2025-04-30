@@ -105,7 +105,7 @@
                                     <h4>{{ __('messages.working_hours') }}</h4>
                                     <h2 class="p-5 text-primary"
                                         style="color: #6b869b;font-size: 40px;font-weight: 700;" id="idle_count">
-                                        0 Hrs
+                                        0 km
                                     </h2>
                                 </div>
                                 <div class="mb-2 col-md-12">
@@ -1021,12 +1021,12 @@
     function idle_operators() {
 
         $.ajax({
-            url: "{{ url('/devices/working/hours') }}",
+            url: "{{ url('/devices/distance') }}",
             method: "GET",
             dataType: "json",
             success: function(data) {
 
-                $("#idle_count").html((data.time.total_hours) + " Hrs")
+                $("#idle_count").html((data.distance) + " km")
 
             }
         })

@@ -521,6 +521,12 @@
                 data: 'name',
                 title: 'Group Name',
             }, {
+                data: 'type',
+                title: 'Type',
+                render:function(data,type,row){
+                    return `Type ${data}`
+                }
+            },  {
                 data: 'sub_groups',
                 title: 'Sub Group',
                 render: function(data, type, row) {
