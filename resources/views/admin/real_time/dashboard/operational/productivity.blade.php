@@ -1262,48 +1262,48 @@
         let motion = "Machine Stopped"
 
 
-        utilization = data.utilization
+        utilization = data.workingProductivity
         drivingProductivity = data.drivingProductivity
 
 
 
-        // var progressData = [{
-        //         containerId: "progress_one",
-        //         headingId: "heading_one",
-        //         value: parseInt(utilization)
-        //     },
-        //     // {
-        //     //     containerId: "progress_two",
-        //     //     headingId: "heading_two",
-        //     //     value: parseInt(drivingProductivity)
-        //     // }
-        // ];
+        var progressData = [{
+                containerId: "progress_one",
+                headingId: "heading_one",
+                value: parseInt(utilization)
+            },
+            // {
+            //     containerId: "progress_two",
+            //     headingId: "heading_two",
+            //     value: parseInt(drivingProductivity)
+            // }
+        ];
 
-        // $.each(progressData, function(index, data) {
-        //     var $container = $("#" + data.containerId);
-        //     var $bar = $container.find(".bar");
-        //     var $val = $container.find("#" + data.headingId);
-        //     // var perc = parseInt($val.text(), 10);
-        //     var perc = data.value
+        $.each(progressData, function(index, progressData) {
+            var $container = $("#" + progressData.containerId);
+            var $bar = $container.find(".bar");
+            var $val = $container.find("#" + progressData.headingId);
+            // var perc = parseInt($val.text(), 10);
+            var perc = progressData.value
 
-        //     console.log();
-        //     $({
-        //         p: 0
-        //     }).animate({
-        //         p: perc
-        //     }, {
-        //         duration: 3000,
-        //         easing: "swing",
-        //         step: function(p) {
-        //             $bar.css({
-        //                 transform: "rotate(" + (45 + p * 1.8) + "deg)",
-        //                 // 100% = 180°, so: ° = % * 1.8
-        //                 // 45 is to add the needed rotation to have the green borders at the bottom
-        //             });
-        //             $val.text(Math.round(p));
-        //         }
-        //     });
-        // });
+            console.log();
+            $({
+                p: 0
+            }).animate({
+                p: perc
+            }, {
+                duration: 3000,
+                easing: "swing",
+                step: function(p) {
+                    $bar.css({
+                        transform: "rotate(" + (45 + p * 1.8) + "deg)",
+                        // 100% = 180°, so: ° = % * 1.8
+                        // 45 is to add the needed rotation to have the green borders at the bottom
+                    });
+                    $val.text(Math.round(p));
+                }
+            });
+        });
 
         if (data.position != null) {
             let serverTime = new Date(data.position.serverTimeLocal);
@@ -1345,15 +1345,20 @@
 
         $("#fork_speed").html(speed);
         $("#fork_state").html(motion);
+        // if (data.forklift.electric == 0) {
+        //     $("#fork_type").html("{{ __('messages.internal_combustion') }}")
+        // } else if (data.forklift.electric == 1) {
+        //     $("#fork_type").html("{{ __('messages.electric') }}")
+        // } else if (data.forklift.electric == 2) {
+        //     $("#fork_type").html("{{ __('messages.diesel') }}")
+        // } else if (data.forklift.electric == 3) {
+        //     $("#fork_type").html("{{ __('messages.CNG') }}")
+        // }
         if (data.forklift.electric == 0) {
-            $("#fork_type").html("{{ __('messages.internal_combustion') }}")
-        } else if (data.forklift.electric == 1) {
-            $("#fork_type").html("{{ __('messages.electric') }}")
-        } else if (data.forklift.electric == 2) {
-            $("#fork_type").html("{{ __('messages.diesel') }}")
-        } else if (data.forklift.electric == 3) {
-            $("#fork_type").html("{{ __('messages.CNG') }}")
-        }
+            $("#fork_type").html("Type 1")
+        } else {
+            $("#fork_type").html("Type 2")
+        } 
         $("#fork_id").html(data.forklift.reg_no)
         $("#fork_loc").html(address)
         $("#fork_brand").html(data.forklift.make)

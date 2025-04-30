@@ -859,7 +859,7 @@
                                             <td>{{ number_format($value->distanceTravelled, 2) }} km</td>
 
 
-                                            <td>{{ $value->working_hours ? number_format($value->working_hours /24, 2) : '0' }}
+                                            <td>{{ $value->working_hours ? number_format($value->working_hours /24, 1) : '0' }}%
                                             </td>
 
                                             
@@ -904,7 +904,7 @@
                                         <th>{{ number_format($total_drivingProductivity / ($counter == 0 ? 1 : $counter), 0) }}%</th>
                                         <th>0 kg</th>
                                         <th>{{ number_format($total_driving, 1) }} km </th>
-                                        <th>{{ number_format($total_use / ($counter == 0 ? 1 : $counter), 1) }}</th>
+                                        <th>{{ number_format($total_use / ($counter == 0 ? 1 : $counter), 1) }}%</th>
                                         <th>{{ number_format($total_movement, 1) }}  </th>
                                         <th>{{ number_format($total_working, 1) }}  </th>
                                         <th>{{ number_format($total_idle, 0) }} </th>
@@ -1255,7 +1255,7 @@
         let motion = "Machine Stopped"
 
 
-        utilization = data.utilization
+        utilization = data.workingProductivity
         drivingProductivity = data.drivingProductivity
 
 
@@ -1273,13 +1273,15 @@
             //     value: parseInt(drivingProductivity)
             // }
         ];
+ 
+        
 
-        $.each(progressData, function(index, data) {
-            var $container = $("#" + data.containerId);
+        $.each(progressData, function(index, progressData) {
+            var $container = $("#" + progressData.containerId);
             var $bar = $container.find(".bar");
-            var $val = $container.find("#" + data.headingId);
+            var $val = $container.find("#" + progressData.headingId);
             // var perc = parseInt($val.text(), 10);
-            var perc = data.value
+            var perc = progressData.value
 
             console.log();
             $({
@@ -1340,15 +1342,20 @@
 
         $("#fork_speed").html(speed);
         $("#fork_state").html(motion);
+        // if (data.forklift.electric == 0) {
+        //     $("#fork_type").html("{{ __('messages.internal_combustion') }}")
+        // } else if (data.forklift.electric == 1) {
+        //     $("#fork_type").html("{{ __('messages.electric') }}")
+        // } else if (data.forklift.electric == 2) {
+        //     $("#fork_type").html("{{ __('messages.diesel') }}")
+        // } else if (data.forklift.electric == 3) {
+        //     $("#fork_type").html("{{ __('messages.CNG') }}")
+        // }
         if (data.forklift.electric == 0) {
-            $("#fork_type").html("{{ __('messages.internal_combustion') }}")
-        } else if (data.forklift.electric == 1) {
-            $("#fork_type").html("{{ __('messages.electric') }}")
-        } else if (data.forklift.electric == 2) {
-            $("#fork_type").html("{{ __('messages.diesel') }}")
-        } else if (data.forklift.electric == 3) {
-            $("#fork_type").html("{{ __('messages.CNG') }}")
-        }
+            $("#fork_type").html("Type 1")
+        } else {
+            $("#fork_type").html("Type 2")
+        } 
         $("#fork_id").html(data.forklift.reg_no)
         $("#fork_loc").html(address)
         $("#fork_brand").html(data.forklift.make)

@@ -203,13 +203,13 @@
 
                             <div class="form-group col-md-6 ">
                                 <label>{{ __('messages.start_date') }}:</label>
-                                <input type="datetime-local" name="start_date"
+                                <input type="datetime" name="start_date"
                                     class="form-control form-control-solid" />
                             </div>
 
                             <div class="form-group col-md-6 ">
                                 <label>{{ __('messages.end_date') }}:</label>
-                                <input type="datetime-local" name="end_date" class="form-control form-control-solid" />
+                                <input type="datetime" name="end_date" class="form-control form-control-solid" />
                             </div>
                             <!-- <div class="form-group col-md-12 ">
                             <label>{{ __('messages.date') }}:</label>
@@ -291,13 +291,13 @@
                         </div> -->
                             <div class="form-group col-md-6 ">
                                 <label>{{ __('messages.start_date') }}:</label>
-                                <input type="datetime-local" name="start_date" id="start_date"
+                                <input type="datetime" name="start_date" id="start_date"
                                     class="form-control form-control-solid" />
                             </div>
 
                             <div class="form-group col-md-6 ">
                                 <label>{{ __('messages.end_date') }}:</label>
-                                <input type="datetime-local" name="end_date" id="end_date"
+                                <input type="datetime" name="end_date" id="end_date"
                                     class="form-control form-control-solid" />
                             </div>
                             <div class="form-group col-md-12">

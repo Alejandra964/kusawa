@@ -164,7 +164,7 @@
 
                                     <!--begin::Description-->
                                     <p style="font-weight: bold;font-size: 17px;">
-                                        {{ __('messages.working_hours_displacement') }}
+                                        {{ __('messages.distance_travelled') }}
                                     </p>
                                     <!--end::Description-->
                                 </div>
@@ -1124,15 +1124,15 @@
 
         function getIdleTime() {
             $.ajax({
-                url: "{{ url('admin/devices/working/hours') }}",
+                url: "{{ url('admin/devices/distance') }}",
                 method: "GET",
                 dataType: "json",
                 success: function (data) {
                     // const timeParts = data.time.toString().split(".");
                     // var hours = parseFloat(timeParts[0]);
                     // var minutes = parseInt(timeParts[1] * 60) ;
-                    const idleTimeHtml = '<span class="hours-font">' + data.time.total_hours.toFixed(1) +
-                        '</span><span class="min-font"> hrs</span>'
+                    const idleTimeHtml = '<span class="hours-font">' + data.distance.toFixed(2) +
+                        '</span><span class="min-font"> km</span>'
                     $("#idle_time").html(idleTimeHtml)
                 }
             });

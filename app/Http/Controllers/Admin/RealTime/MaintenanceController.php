@@ -102,8 +102,8 @@ class MaintenanceController extends Controller
             $data->engine_hours = $engineHours;
         }
         $data->maintenance_at = date('Y-m-d H:i:s', strtotime($request->end_date));
-        $data->end_date = date('Y-m-d H:i:s', strtotime($request->end_date));
-        $data->start_date = date('Y-m-d H:i:s', strtotime($request->start_date));
+        $data->end_date = date('Y-m-d', strtotime($request->end_date));
+        $data->start_date = date('Y-m-d', strtotime($request->start_date));
         if ($request->hasFile('image')) {
             $file = $request->file('image');
             $extension = $file->getClientOriginalExtension();
@@ -182,8 +182,8 @@ class MaintenanceController extends Controller
             $data->status = 1;
         }
         $data->maintenance_at = date('Y-m-d H:i:s', strtotime($request->end_date));
-        $data->end_date = date('Y-m-d H:i:s', strtotime($request->end_date));
-        $data->start_date = date('Y-m-d H:i:s', strtotime($request->start_date));
+        $data->end_date = date('Y-m-d', strtotime($request->end_date));
+        $data->start_date = date('Y-m-d', strtotime($request->start_date));
         if ($request->hasFile('image')) {
             $file = $request->file('image');
             $extension = $file->getClientOriginalExtension();

@@ -82,31 +82,39 @@ class DashboardController extends Controller
         return $this->DashboardService->idle_time();
     }
 
-    // public function working_hours(Request $request)
-    // {
-    //     $forklifts = Forklift::where('company_id', Auth::user()->company_id)->with('device')->get();
-    //     $device_ids = '';
-    //     foreach ($forklifts as $key => $value) {
-    //         if ($value->device != null) {
-    //             $device_ids .= "deviceId=" . $value->device->tc_device_id . "&";
-    //         }
-    //     }
-    //     $from = date('Y-m-d', strtotime('now'));
-    //     // $from =date('Y-m-d H:i:s', strtotime( Carbon::now()->startOfDay() . '+4 hours'));
-    //     $from = $from . 'T04:00:00Z';
-    //     $to = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours'));
-    //     // $to = $to . 'T04:00:00Z';
-    //     // $summary =  $this->TcDeviceService->summary($device_ids, $from, $to);
-    //     $trips = $this->TcDeviceService->trips($device_ids, $from, $to);
+    public function distance(Request $request)
+    {
+        $forklifts = Forklift::where('company_id', Auth::user()->company_id)->with('device')->get();
+        $device_ids = '';
+        foreach ($forklifts as $key => $value) {
+            if ($value->device != null) {
+                $device_ids .= "deviceId=" . $value->device->tc_device_id . "&";
+            }
+        }
+        $device_ids = substr($device_ids, 0, -1);
 
-    //     $hours = 0;
-    //     foreach ($trips as $value) {
-    //         $hours += $value['totalDuration'];
-    //     }
-    //     dd($hours);
-    //     $hours = $hours;
-    //     return response()->json(['time' => $hours]);
-    // }
+        // dd($device_ids);
+
+
+        $current_date = date('Y-m-d', strtotime('-4 hours'));
+        $from = date('Y-m-d\T04:00:00\Z', strtotime('-4 hours'));
+        $to   = date('Y-m-d\TH:i:s\Z', strtotime('now'));
+        // $summary =  $this->TcDeviceService->summary($device_ids, $from, $to);
+        $trips = $this->TcDeviceService->trips($device_ids, $from, $to);
+
+        $distance = 0;
+        // dd($summary);
+        foreach ($trips as $value) {
+            $distance += (float) $value['totalDistance'];
+        }
+        // foreach ($summary as $value) {
+        //     $distance += (float) $value->enginedistance / 3600000;
+        // }
+        // "time": 5.368055555555555
+        // dd($distance);
+        $distance = $distance;
+        return response()->json(['distance' => $distance]);
+    }
 
     public function working_hours()
     {

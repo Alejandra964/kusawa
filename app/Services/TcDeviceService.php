@@ -1107,6 +1107,7 @@ class TcDeviceService
         $sessionId = Session('cookie');
         $data = $devices . '&from=' . $from . '&to=' . $to;
         $trips = self::curl('/api/reports/trips?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
+        // dd($data,$trips);
         $trips = json_decode($trips->response);
         $totals = [];
         foreach ($trips as $entry) {

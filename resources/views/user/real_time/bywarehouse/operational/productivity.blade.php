@@ -362,7 +362,7 @@
                                                         fill="white" />
                                                 </svg>
 
-                                                <span style="color:white"> {{ __('messages.use') }}</span>
+                                                <span style="color:white"> {{ __('messages.potential_use') }}</span>
                                             </div>
                                         </th>
 
@@ -501,7 +501,7 @@
                                         <td>{{ $value['warehouse'] }}</td>
                                         <td>{{ number_format($value['total_movement_hours'], 2) }}</td>
                                         <td>{{ number_format($value['total_working_hours'], 2) }}</td>
-                                        <td>{{ number_format($value['average_potential_use'], 2) }}</td>
+                                        <td>{{ number_format($value['average_potential_use'], 1) }}%</td>
                                         <td>{{ number_format($value['total_idle_alarms'], 2) }}</td>
                                         <td>{{ number_format($value['average_working_productivity'], 2) }}%</td>
                                         <td>{{ number_format($value['average_driving_productivity'], 2) }}%</td>
@@ -519,7 +519,7 @@
                                         <td colspan="2" style="font-weight: bolder;font-size:larger" >Total</td>
                                         <td>{{ number_format(($total_movement_hours / count($response)),2)  }}</td>
                                         <td>{{ number_format(($total_working_hours / count($response)),2)  }}</td>
-                                        <td>{{ number_format(($average_potential_use / count($response)),2)  }}</td>
+                                        <td>{{ number_format(($average_potential_use / count($response)),1)  }}%</td>
                                         <td>{{ number_format(($total_idle_alarms / count($response)),2)  }}</td>
                                         <td>{{ number_format(($average_working_productivity / count($response)),2)  }}%</td>
                                         <td>{{ number_format(($average_driving_productivity / count($response)),2)  }}%</td>
@@ -949,15 +949,20 @@
 
         $("#fork_speed").html(speed);
         $("#fork_state").html(motion);
+        // if (data.forklift.electric == 0) {
+        //     $("#fork_type").html("{{ __('messages.internal_combustion') }}")
+        // } else if (data.forklift.electric == 1) {
+        //     $("#fork_type").html("{{ __('messages.electric') }}")
+        // } else if (data.forklift.electric == 2) {
+        //     $("#fork_type").html("{{ __('messages.diesel') }}")
+        // } else if (data.forklift.electric == 3) {
+        //     $("#fork_type").html("{{ __('messages.CNG') }}")
+        // }
         if (data.forklift.electric == 0) {
-            $("#fork_type").html("{{ __('messages.internal_combustion') }}")
-        } else if (data.forklift.electric == 1) {
-            $("#fork_type").html("{{ __('messages.electric') }}")
-        } else if (data.forklift.electric == 2) {
-            $("#fork_type").html("{{ __('messages.diesel') }}")
-        } else if (data.forklift.electric == 3) {
-            $("#fork_type").html("{{ __('messages.CNG') }}")
-        }
+            $("#fork_type").html("Type 1")
+        } else {
+            $("#fork_type").html("Type 2")
+        } 
         $("#fork_id").html(data.forklift.reg_no)
         $("#fork_loc").html(address)
         $("#fork_brand").html(data.forklift.make)

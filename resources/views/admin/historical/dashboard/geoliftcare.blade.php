@@ -625,42 +625,28 @@
                 data: 'start_date',
                 title: '{{ __("messages.start_date") }}',
                 render: function (data, type, row) {
-                    let date = row.start_date != null ? row
-                        .start_date.split(' ')[0] : '';
-                    return date;
+                    return date ?? '-';
                 }
             },
             {
-                data: 'start_date',
+                data: 'start_time',
                 title: '{{ __("messages.start_hour") }}',
                 render: function (data, type, row) {
-                    if (row.start_date) {
-                        let time = row.start_date.split(' ')[1];
-                        let formattedTime = time.substring(0, 5);
-                        return formattedTime;
-                    }
-                    return '';
+                    return data ?? '-';
                 }
             },
             {
                 data: 'end_date',
                 title: '{{ __("messages.end_date") }}',
                 render: function (data, type, row) {
-                    let date = row.end_date != null ? row
-                        .end_date.split(' ')[0] : '';
-                    return date;
+                    return date ?? '-';
                 }
             },
             {
-                data: 'end_date',
+                data: 'end_time',
                 title: '{{ __("messages.end_hour") }}',
                 render: function (data, type, row) {
-                    if (row.end_date) {
-                        let time = row.end_date.split(' ')[1];
-                        let formattedTime = time.substring(0, 5);
-                        return formattedTime;
-                    }
-                    return '';
+                    return data ?? '-';
                 }
             },
             {

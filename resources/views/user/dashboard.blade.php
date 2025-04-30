@@ -84,7 +84,7 @@
                             <div class="card-body d-flex justify-content-between flex-column px-0 pb-0">
                                 <div class="mb-4 px-9">
                                     <p style="font-weight: bold;font-size: 17px;">
-                                        {{ __('messages.working_hours_displacement') }}
+                                        {{ __('messages.distance_travelled') }}
                                     </p>
                                 </div>
                                 <div id="kt_card_widget_13_chart"
@@ -1082,15 +1082,15 @@
 
         function getIdleTime() {
             $.ajax({
-                url: "{{ url('/devices/working/hours') }}",
+                url: "{{ url('/devices/distance') }}",
                 method: "GET",
                 dataType: "json",
                 success: function (data) {
                     // const timeParts = data.time.toString().split(".");
                     // var hours = parseInt(timeParts[0]);
                     // var minutes = parseInt(timeParts[1] * 60);
-                    const idleTimeHtml = '<span class="hours-font">' + data.time.total_hours +
-                        '</span><span class="min-font"> hrs</span>'
+                    const idleTimeHtml = '<span class="hours-font">' + data.distance.toFixed(2) +
+                        '</span><span class="min-font"> km</span>'
                     $("#idle_time").html(idleTimeHtml)
                 }
             });

@@ -202,36 +202,33 @@ class DashboardController extends Controller
     }
 
 
-    // public function working_hours(Request $request)
-    // {
-    //     $forklifts = Forklift::where('id', '>', 0)->with('device')->get();
-    //     $device_ids = '';
-    //     foreach ($forklifts as $key => $value) {
-    //         if ($value->device != null) {
-    //             $device_ids .= "deviceId=" . $value->device->tc_device_id . "&";
-    //         }
-    //     }
-    //     $device_ids = substr($device_ids, 0, -1);
-    //     $from = date('Y-m-d', strtotime('now'));
-    //     $from = $from . 'T04:00:00Z';
-    //     $to = date('Y-m-d', strtotime('+1 day'));
-    //     $to = $to . 'T04:00:00Z';
-    //     // $summary =  $this->TcDeviceService->summary($device_ids, $from, $to);
-    //     $trips = $this->TcDeviceService->trips($device_ids, $from, $to);
+    public function distance(Request $request)
+    {
+        $forklifts = Forklift::where('id', '>', 0)->with('device')->get();
+        $device_ids = '';
+        foreach ($forklifts as $key => $value) {
+            if ($value->device != null) {
+                $device_ids .= "deviceId=" . $value->device->tc_device_id . "&";
+            }
+        }
+        $device_ids = substr($device_ids, 0, -1);
 
-    // $hours = 0;
-    //     // dd($summary);
-    //     foreach ($trips as $value) {
-    //         $hours += (float) $value['totalDuration'];
-    //     }
-    //     // foreach ($summary as $value) {
-    //     //     $hours += (float) $value->engineHours / 3600000;
-    //     // }
-    //     // "time": 5.368055555555555
-    //     // dd($hours);
-    //     $hours = $hours;
-    //     return response()->json(['time' => $hours]);
-    // }
+
+
+        $current_date = date('Y-m-d', strtotime('-4 hours'));
+        $from = Carbon::parse((date('Y-m-d\T04:00:00\Z', strtotime('-4 hours'))));
+        $to   = Carbon::parse(date('Y-m-d H:i:s', strtotime('now')));
+        // $summary =  $this->TcDeviceService->summary($device_ids, $from, $to);
+        $trips = $this->TcDeviceService->trips($device_ids, $from, $to);
+
+        $distance = 0;
+        // dd($summary);
+        foreach ($trips as $value) {
+            $distance += (float) $value['totalDistance'];
+        }
+        $distance = $distance;
+        return response()->json(['distance' => $distance]);
+    }
 
     // public function working_hours(Request $request)
     // {
@@ -345,57 +342,57 @@ class DashboardController extends Controller
 
         $now = Carbon::now(self::BOLIVIA_TIMEZONE);
         $companyId = auth()->user()->company_id;
-    
+
         // 1. Get shift boundaries for the company
         $shifts = Shift::where('company_id', $companyId)->get();
-        $earliestStart = $shifts->min('start') ?? "08:00" ; // "08:00"
-        $latestEnd = $shifts->max('end') ?? "16:00" ;       // "23:59"
-    
+        $earliestStart = $shifts->min('start') ?? "08:00"; // "08:00"
+        $latestEnd = $shifts->max('end') ?? "16:00";       // "23:59"
+
         // 2. Parse shift times as today's datetime in Bolivia timezone
         $shiftStart = $this->parseShiftTime($earliestStart, $now);
         $shiftEnd = $this->parseShiftTime($latestEnd, $now);
-    
+
         // Handle overnight shifts
         if ($shiftEnd->lt($shiftStart)) {
             $shiftEnd->addDay();
         }
-    
+
         // Calculate operating hours (from shift start to current time, but not beyond shift end)
         $currentEnd = $now->gte($shiftStart) ? min($now, $shiftEnd) : $shiftStart;
         $operatingHours = $shiftStart->diffInMinutes($currentEnd) / 60;
-    
+
         // 3. Get all forklift events for today (Bolivia time)
         $utcStart = $now->copy()->startOfDay()->setTimezone('UTC');
         $utcEnd = $now->copy()->endOfDay()->setTimezone('UTC');
         // dd($utcStart,$utcEnd,$operatingHours);
 
         $forklift_ids = Forklift::pluck('id')->toArray();
-    
+
         $forkliftEvents = Event::whereIn('forklift_id', $forklift_ids)
             ->whereBetween('event_time', [$utcStart, $utcEnd])
             ->get()
             ->groupBy('forklift_id');
-            // dd($forkliftEvents,$forklift_ids);
+        // dd($forkliftEvents,$forklift_ids);
         // 4. Calculate working hours per forklift
         $forkliftData = [];
         $totalWorking = 0;
-    
+
         foreach ($forkliftEvents as $forkliftId => $events) {
             $workingHours = $this->calculateWorkingHours($events);
-            
+
             $forkliftData[$forkliftId] = [
                 'operating_hours' => $operatingHours,
                 'working_hours' => $workingHours
             ];
-    
+
             $totalWorking += $workingHours;
         }
-    
+
         // 5. Calculate fleet utilization
         $totalOperating = $operatingHours * count($forkliftEvents);
-        
+
         return [
-            'fleet_utilization' => $totalOperating > 0 ? 
+            'fleet_utilization' => $totalOperating > 0 ?
                 round(($totalWorking / $totalOperating) * 100, 2) : 0,
             'forklifts' => $forkliftData
         ];
@@ -718,7 +715,7 @@ class DashboardController extends Controller
     }
 
     public function inactivityShift()
-    {       
+    {
         $from = Carbon::today()->setHour(4)->setMinute(0)->setSecond(0);
         $to = Carbon::now()->addHours(4)->setMinute(0)->setSecond(0);
 
