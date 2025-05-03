@@ -156,7 +156,7 @@
                         </button>
                     </div>
                 @endif
-                <!-- <div class="card-header flex-wrap border-0 pt-6 pb-0">
+                 <div class="card-header flex-wrap border-0 pt-6 pb-0">
                     <div class="card-title">
                         <h3 class="card-label">{{ __('messages.maintainance') }}
                         </h3>
@@ -178,7 +178,7 @@
                             </span> {{ __('messages.maintenance_parameters') }}
                         </button>
                         &nbsp;
-                        <button data-toggle="modal" data-target="#maintenanceAddModal"
+                        {{-- <button data-toggle="modal" data-target="#maintenanceAddModal"
                             class="btn btn-primary font-weight-bolder">
                             <span class="svg-icon svg-icon-md">
                                 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
@@ -193,9 +193,9 @@
                                     </g>
                                 </svg>
                             </span> {{ __('messages.maintenance_performed') }}
-                        </button>
+                        </button> --}}
                     </div>
-                </div> -->
+                </div>  
                 <!--end::Header-->
                 <!--begin::Body-->
                 <div class="card-body " style="overflow: auto;">
@@ -203,7 +203,7 @@
 
                         <div class="col-xl-3">
                             <!--begin::Stats Widget 13-->
-                            <a href="#" class="card card-custom  card-stretch gutter-b" style="background: #6b869b">
+                            <a href="{{url('historical/maintenance/performed')}}" class="card card-custom  card-stretch gutter-b" style="background: #6b869b">
                                 <!--begin::Body-->
                                 <div class="card-body">
                                     <span class="svg-icon svg-icon-primary svg-icon-2x">
@@ -234,7 +234,7 @@
 
                         <div class="col-xl-3">
                             <!--begin::Stats Widget 13-->
-                            <a href="#" class="card card-custom   card-stretch gutter-b" style="background: #8db1cc">
+                            <a href="{{url('real/time/maintenance/performed')}}" class="card card-custom   card-stretch gutter-b" style="background: #8db1cc">
                                 <!--begin::Body-->
                                 <div class="card-body">
                                     <span class="svg-icon svg-icon-primary svg-icon-2x">
@@ -518,10 +518,8 @@
                 <input type="hidden" name="forklift_id" id="forklift_id" />
                 <div class="modal-body">
                     <div class="form-group">
-                        <label>{{ __('messages.select_forklift') }}:</label>
-                        <input name="forklift" id="get_forklifts" type="text" readonly
-                            class="form-control form-control-solid" />
-                        <!-- <select class="form-control form-control-solid" name="forklift_id" id="forklift_parameter"
+                        <label>{{ __('messages.select_forklift') }}:</label> 
+                         <select class="form-control form-control-solid" name="forklift_id" id="forklift_parameter"
                             required>
                             <option value="" selected hidden>-- {{ __('messages.select_forklift') }} --
                             </option>
@@ -530,16 +528,16 @@
                                     {{ $value->reg_no . ' -- ' . $value->make . ' ' . $value->model . ' - ' }}
                                 </option>
                             @endforeach
-                        </select> -->
+                        </select>
                     </div>
                     <div class="form-group">
                         <label>{{ __('messages.general_hours') }}</label>
-                        <input name="general_hours" id="general_hours" type="number"
+                        <input name="general_hours" required id="general_hours" type="number"
                             class="form-control form-control-solid" />
                     </div>
                     <div class="form-group">
                         <label>{{ __('messages.preventive_hours') }}</label>
-                        <input name="preventive_hours" id="preventive_hours" type="number"
+                        <input name="preventive_hours" required id="preventive_hours" type="number"
                             class="form-control form-control-solid" />
                     </div>
                 </div>

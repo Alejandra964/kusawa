@@ -625,7 +625,7 @@
                 data: 'start_date',
                 title: '{{ __("messages.start_date") }}',
                 render: function (data, type, row) {
-                    return date ?? '-';
+                    return data ?? '-';
                 }
             },
             {
@@ -639,7 +639,7 @@
                 data: 'end_date',
                 title: '{{ __("messages.end_date") }}',
                 render: function (data, type, row) {
-                    return date ?? '-';
+                    return data ?? '-';
                 }
             },
             {

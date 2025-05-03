@@ -431,7 +431,7 @@ class DashboardController extends Controller
             ->leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names FROM forklifts LEFT JOIN users ON FIND_IN_SET(users.id, forklifts.operator_id) > 0 GROUP BY forklifts.id) as operator_names'), 'forklifts.id', '=', 'operator_names.id')
             ->with('device', 'company', 'warehouse');
 
-            // dd($forkliftQuery->count());
+        // dd($forkliftQuery->count());
 
         $warehouses = User::where('type', "Forklift Operator");
         $warehouses = $warehouses->pluck('warehouse_id')->toArray();
@@ -442,7 +442,11 @@ class DashboardController extends Controller
             $forkliftQuery->where('warehouse_id', $warehouse_id);
         }
 
-        $forklift = $forkliftQuery->paginate($request->input('perPage', 10));
+        if ($request->has('by_warehouse')) {
+            $forklift = $forkliftQuery->get();
+        }else{
+            $forklift = $forkliftQuery->paginate($request->input('perPage', 10));
+        }
         // dd($forklift);
 
         $device_ids = '';
@@ -451,9 +455,7 @@ class DashboardController extends Controller
         $response = [];
         $device_array = [];
         $found_position = 0;
-
-
-
+ 
         // $closestPositions = DB::connection('server_db')->table('tc_positions')
         //     ->select('id', 'deviceid', 'attributes', 'serverTime')
         //     ->whereRaw("(ABS(TIMESTAMPDIFF(SECOND, serverTime, ?)))", [$from])
@@ -671,6 +673,7 @@ class DashboardController extends Controller
             //     }
             // }
         }
+        // dd($response);
         if ($request->has('by_warehouse')) {
             $groupedResponse = [];
             $totalForklifts = count($response);
@@ -681,6 +684,7 @@ class DashboardController extends Controller
                     $groupedResponse[$warehouseName] = [
                         'warehouse' => $warehouseName,
                         'total_equipments' => 0,
+                        'total_equipments_used' => 0,
                         'total_utilization' => 0,
                         'total_idle' => 0,
                         'total_ignition' => 0,
@@ -692,6 +696,7 @@ class DashboardController extends Controller
                 }
 
                 $groupedResponse[$warehouseName]['total_equipments'] += 1;
+                $groupedResponse[$warehouseName]['total_equipments_used'] += $item->working_hours > 0 ? 1 : 0;
                 $groupedResponse[$warehouseName]['total_utilization'] += $item->forklift->status == 'Maintenance' ? 0 : 100;
                 $groupedResponse[$warehouseName]['total_idle'] += (int) $item->idle;
                 $groupedResponse[$warehouseName]['total_ignition'] += (int) $item->utilization;
@@ -1970,6 +1975,7 @@ class DashboardController extends Controller
         $finalScores = [];
         foreach ($operatorWorkingHours as $operatorId => $wh) {
             $finalScores[$operatorId] = [
+                'working_hours'   => 0,
                 'final'   => 0,
                 'details' => []
             ];
@@ -1993,7 +1999,7 @@ class DashboardController extends Controller
 
 
             foreach ($operatorWorkingHours as $operatorId => $wh) {
-                if($wh < 0.01){
+                if ($wh < 0.01) {
                     unset($operatorWorkingHours[$operatorId]);
                     continue;
                 }
@@ -2010,6 +2016,7 @@ class DashboardController extends Controller
                 return $value != 0; // Loose comparison (0.0 == 0 is true)
             }));
 
+            // dd($operatorWorkingHours);
             if ($allZero == true) {
                 foreach ($operatorWorkingHours as $operatorId => $wh) {
                     // $baseScore = ($wh > 0) ? $I28 : 0;
@@ -2017,6 +2024,7 @@ class DashboardController extends Controller
                     // $finalScores[$operatorId]['final'] += ($weightValue / 100) * $baseScore;
                     $finalScores[$operatorId]['details'][$weightKey] = $weightValue;
                     $finalScores[$operatorId]['final'] += $weightValue;
+                    $finalScores[$operatorId]['working_hours'] = $wh;
                 }
                 continue;
             }
@@ -2027,6 +2035,7 @@ class DashboardController extends Controller
                     $baseScore = ($wh > 0) ? $I28 : 0;
                     $finalScores[$operatorId]['details'][$weightKey] = ($weightValue / 100) * $baseScore;
                     $finalScores[$operatorId]['final'] += ($weightValue / 100) * $baseScore;
+                    $finalScores[$operatorId]['working_hours'] = $wh;
                 }
                 continue;
             }
@@ -2052,9 +2061,9 @@ class DashboardController extends Controller
                 $finalScores[$operatorId]['final'] += $eventScore;
             }
         }
-        foreach ($operatorWorkingHours as $operatorId => $wh) {
-            $finalScores[$operatorId]['working_hours'] = $wh;
-        }
+        // foreach ($operatorWorkingHours as $operatorId => $wh) {
+        //     $finalScores[$operatorId]['working_hours'] = $wh;
+        // }
         // dd($finalScores);
 
         // --- STEP 6: Documentation and Daily Checklist Overrides ---
@@ -2128,12 +2137,14 @@ class DashboardController extends Controller
         $perPage = request()->input('perPage', 10);
         $response = $operatorQuery->paginate($perPage);
 
+        // dd($finalScores);
         foreach ($response as $operator) {
+            // if(isset($finalScores[$operator->id]))
             $operator->score_details = $finalScores[$operator->id] ?? null;
         }
         $warehouses = Warehouse::where('company_id', Auth::user()->company_id)->get();
 
-        // dd($response[0]);
+        // dd($response->toArray());
         return view('user.real_time.dashboard.scoring.operator', compact('response', 'warehouses', 'parameters', 'warehouse_id'));
     }
 
@@ -2398,7 +2409,7 @@ class DashboardController extends Controller
                     $details['idling'] += $finalScores[$forkId]['details']['idling'];
                     $details['hardCornering'] += $finalScores[$forkId]['details']['hardCornering'];
                     $details['excessiveAcceleration'] += $finalScores[$forkId]['details']['excessiveAcceleration'];
-                }else{
+                } else {
                     // dd($forkId);
                 }
             }
