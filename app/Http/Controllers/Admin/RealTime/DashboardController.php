@@ -441,7 +441,11 @@ class DashboardController extends Controller
             $forkliftQuery->where('warehouse_id', $warehouse_id);
         }
 
-        $forklift = $forkliftQuery->paginate($request->input('perPage', 10));
+        if ($request->has('by_warehouse')) {
+            $forklift = $forkliftQuery->get();
+        }else{
+            $forklift = $forkliftQuery->paginate($request->input('perPage', 10));
+        }
 
         $device_ids = '';
         $operators = User::where('type', 'Forklift Operator')->with('shift')->get();
@@ -653,6 +657,7 @@ class DashboardController extends Controller
                     $groupedResponse[$warehouseName] = [
                         'warehouse' => $warehouseName,
                         'total_equipments' => 0,
+                        'total_equipments_used' => 0,
                         'total_utilization' => 0,
                         'total_idle' => 0,
                         'total_ignition' => 0,
@@ -664,6 +669,7 @@ class DashboardController extends Controller
                 }
 
                 $groupedResponse[$warehouseName]['total_equipments'] += 1;
+                $groupedResponse[$warehouseName]['total_equipments_used'] += $item->working_hours > 0 ? 1 : 0;
                 $groupedResponse[$warehouseName]['total_utilization'] += $item->forklift->status == 'Maintenance' ? 0 : 100;
                 $groupedResponse[$warehouseName]['total_idle'] += (int) $item->idle;
                 $groupedResponse[$warehouseName]['total_ignition'] += (int) $item->utilization;
@@ -1676,6 +1682,7 @@ class DashboardController extends Controller
         $finalScores = [];
         foreach ($operatorWorkingHours as $operatorId => $wh) {
             $finalScores[$operatorId] = [
+                'working_hours'   => 0,
                 'final'   => 0,
                 'details' => []
             ];
@@ -1723,6 +1730,7 @@ class DashboardController extends Controller
                     // $finalScores[$operatorId]['final'] += ($weightValue / 100) * $baseScore;
                     $finalScores[$operatorId]['details'][$weightKey] = $weightValue;
                     $finalScores[$operatorId]['final'] += $weightValue;
+                    $finalScores[$operatorId]['working_hours'] = $wh;
                 }
                 continue;
             }
@@ -1733,6 +1741,7 @@ class DashboardController extends Controller
                     $baseScore = ($wh > 0) ? $I28 : 0;
                     $finalScores[$operatorId]['details'][$weightKey] = ($weightValue / 100) * $baseScore;
                     $finalScores[$operatorId]['final'] += ($weightValue / 100) * $baseScore;
+                    $finalScores[$operatorId]['working_hours'] = $wh;
                 }
                 continue;
             }
@@ -1758,9 +1767,9 @@ class DashboardController extends Controller
                 $finalScores[$operatorId]['final'] += $eventScore;
             }
         }
-        foreach ($operatorWorkingHours as $operatorId => $wh) {
-            $finalScores[$operatorId]['working_hours'] = $wh;
-        }
+        // foreach ($operatorWorkingHours as $operatorId => $wh) {
+        //     $finalScores[$operatorId]['working_hours'] = $wh;
+        // }
         // dd($finalScores);
 
         // --- STEP 6: Documentation and Daily Checklist Overrides ---

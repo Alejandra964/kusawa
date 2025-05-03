@@ -777,6 +777,7 @@
                                 </thead>
                                 <tbody class="text-left">
                                     @foreach ($response as $value)
+                                    @if(isset($value->score_details['working_hours']) && isset($value->score_details['details']['impacts'] ))
                                         <tr class="operators" data="{{ json_encode($value) }}"
                                             style="cursor:pointer"
                                             score="{{ number_format($value->score_details['final'], 2) }}">
@@ -815,6 +816,7 @@
                                             <td>{{ number_format($value->score_details['details']['documentation'], 2) }}
                                             </td>
                                         </tr>
+                                        @endif
                                     @endforeach
                                 </tbody>
                             </table>

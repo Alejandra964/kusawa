@@ -180,7 +180,7 @@
                     <div class="card-toolbar">
                         <!--begin::Button-->
 
-                        <!-- <button data-toggle="modal" data-target="#maintenanceParameter" class="btn font-weight-bolder"
+                        <button data-toggle="modal" data-target="#maintenanceParameter" class="btn font-weight-bolder"
                             style="background:#f9c95b">
                             <span class="svg-icon svg-icon-md">
                                 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
@@ -195,7 +195,7 @@
                                     </g>
                                 </svg>
                             </span> {{ __('messages.maintenance_parameters') }}
-                        </button> -->
+                        </button>  
                         &nbsp;
                         <!-- <button data-toggle="modal" data-target="#maintenanceAddModal"
                             class="btn btn-primary font-weight-bolder">
@@ -222,7 +222,7 @@
 
                         <div class="col-xl-3">
                             <!--begin::Stats Widget 13-->
-                            <a href="#" class="card card-custom  card-stretch gutter-b" style="background: #6b869b">
+                            <a href="{{url('admin/historical/maintenance/performed')}}" class="card card-custom  card-stretch gutter-b" style="background: #6b869b">
                                 <!--begin::Body-->
                                 <div class="card-body">
                                     <span class="svg-icon svg-icon-primary svg-icon-2x">
@@ -253,7 +253,7 @@
 
                         <div class="col-xl-3">
                             <!--begin::Stats Widget 13-->
-                            <a href="#" class="card card-custom   card-stretch gutter-b" style="background: #8db1cc">
+                            <a href="{{url('admin/real/time/maintenance/performed')}}" class="card card-custom   card-stretch gutter-b" style="background: #8db1cc">
                                 <!--begin::Body-->
                                 <div class="card-body">
                                     <span class="svg-icon svg-icon-primary svg-icon-2x">
@@ -542,9 +542,8 @@
                     <input type="hidden" name="forklift_id" id="forklift_id" />
                     <div class="form-group">
                         <label>{{ __('messages.forklifts') }}:</label>
-                        <input name="forklift" id="get_forklifts" type="text" readonly
-                            class="form-control form-control-solid" />
-                        <!-- <select class="form-control form-control-solid" name="forklift_id" id="forklift_parameter"
+                        
+                         <select class="form-control form-control-solid" name="forklift_id" id="forklift_parameter"
                             required>
                             <option value="" selected hidden>-- {{ __('messages.forklifts') }} --
                             </option>
@@ -553,16 +552,16 @@
                                     {{ $value->reg_no . ' -- ' . $value->make . ' ' . $value->model . ' - ' }}
                                 </option>
                             @endforeach
-                        </select> -->
+                        </select>  
                     </div>
                     <div class="form-group">
                         <label>{{ __('messages.general_hours') }}</label>
-                        <input name="general_hours" id="general_hours" type="number"
+                        <input name="general_hours" required id="general_hours" type="number"
                             class="form-control form-control-solid" />
                     </div>
                     <div class="form-group">
                         <label>{{ __('messages.preventive_hours') }}</label>
-                        <input name="preventive_hours" id="preventive_hours" type="number"
+                        <input name="preventive_hours" required id="preventive_hours" type="number"
                             class="form-control form-control-solid" />
                     </div>
                 </div>

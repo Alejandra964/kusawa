@@ -380,6 +380,7 @@ return [
     'hrs_remaining' => 'Hrs Remaining',
 
     'number_of_forklifts' => 'Number of Forklifts',
+    'number_of_forklifts_used' => 'Number of forklifts used',
     'number_of_faults' => 'Number of Faults',
     'proper_maintenance' => ' Proper Maintenance',
 

@@ -211,7 +211,8 @@ class MaintenanceController extends Controller
 
     public function get($id)
     {
-        $data = Maintenance::find($id);
+        $data['maintenance'] = Maintenance::find($id);
+        $data['previous'] = Maintenance::where('forklift_id', $data['maintenance']->forklift_id)->where('status', 1)->orderBy('created_at', 'DESC')->first();
         return $data;
     }
 
@@ -220,8 +221,53 @@ class MaintenanceController extends Controller
         $data = Maintenance::find($request->maintenance_id);
         $data->status = $request->status;
         $data->completed_at = Carbon::now()->subHours(4);
+
+
+
+        if (isset($request->start_date)) {
+            $data->start_date = date('Y-m-d', strtotime($request->start_date));
+        }
+        if (isset($request->end_date)) {
+            $data->end_date = date('Y-m-d', strtotime($request->end_date));
+        }
+        if (isset($request->start_time)) {
+            $data->start_time = $request->start_time;
+        }
+        if (isset($request->end_time)) {
+            $data->end_time = $request->end_time;
+        }
+        if (isset($request->effective_work_hour)) {
+            $data->effective_work_hour = $request->effective_work_hour;
+        }
+        if (isset($request->operational_equipment)) {
+            $data->operational_eq = $request->operational_equipment;
+        }
+        if (isset($request->maintenance_company)) {
+            $data->maintenance_company = $request->maintenance_company;
+        }
+        if (isset($request->preformed_repair)) {
+            $data->performed_repair = $request->preformed_repair;
+        }
+        if (isset($request->spare_part)) {
+            $data->spare_part = $request->spare_part;
+        }
+        if (isset($request->required_repair)) {
+            $data->required_repair = $request->required_repair;
+        }
+        if (isset($request->last_required_repair)) {
+            $data->last_required_repair = $request->last_required_repair;
+        }
+        if (isset($request->observation)) {
+            $data->observation = $request->observation;
+        }
+        if ($request->image) {
+
+            $image = time() . '' . rand(10, 10000) . '.' . $request->file('image')->getClientOriginalExtension();
+            $request->image->move(public_path('assets/media/storage'), $image);
+            $data->image = 'assets/media/storage/' . $image;
+        }
+
         $data->feedback = $request->description;
-        $data->observation = $request->observation;
         if ($data->save()) {
             $parameter = MaintenanceParameter::where('forklift_id', $data->forklift_id)->first();
 

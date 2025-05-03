@@ -57,7 +57,7 @@ return [
     'domicile' => 'Domicilio',
     'phone' => 'Teléfono&nbsp;Celular',
     'carrier' => "Telefonica",
-    'image' => 'Fotografía&nbsp;del&nbsp;Operador',
+    'image' => 'Fotografía',
     'action' => 'Acción',
     'total_users' => 'Total Usuarios',
     'admin' => 'Administrador',
@@ -342,6 +342,8 @@ return [
     'hrs_remaining' => 'Horas Restantes',
 
     'number_of_forklifts' => 'Número de montacargas',
+
+    'number_of_forklifts_used' => 'Nr de equipos utilizados',
     'number_of_faults' => 'Número de Observaciones',
     'proper_maintenance' => 'Mantenimiento Correctivo',
 
