@@ -402,6 +402,7 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   // Real Time & historical (maintenance)
   Route::get('/real/time/maintenance/performed', [AdminRealTimeMaintenanceController::class, 'maintenancePerformed']);
   Route::post('/real/time/maintenance/performed/update', [AdminRealTimeMaintenanceController::class, 'update']);
+  Route::get('/real/time/maintenance/performed/get/maintenance/{id}', [AdminRealTimeMaintenanceController::class, 'get']);
   Route::get('/real/time/maintenance/performed/delete/{id}', [AdminRealTimeMaintenanceController::class, 'delete']);
   Route::post('/real/time/maintenance/performed/update/status', [AdminRealTimeMaintenanceController::class, 'updateStatus']);
   Route::post('/real/time/maintenance/performed/create', [AdminRealTimeMaintenanceController::class, 'create']);

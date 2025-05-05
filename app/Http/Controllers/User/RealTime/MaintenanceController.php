@@ -245,8 +245,8 @@ class MaintenanceController extends Controller
         if (isset($request->maintenance_company)) {
             $data->maintenance_company = $request->maintenance_company;
         }
-        if (isset($request->preformed_repair)) {
-            $data->performed_repair = $request->preformed_repair;
+        if (isset($request->performed_repair)) {
+            $data->performed_repair = $request->performed_repair;
         }
         if (isset($request->spare_part)) {
             $data->spare_part = $request->spare_part;
