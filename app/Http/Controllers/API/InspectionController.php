@@ -100,8 +100,8 @@ class InspectionController extends Controller
             $question->question = $item['question'];
             $question->remark = $item['remark'];
             $question->condition = $item['condition'];
-            $question->group_id = $item['group_id'];
-            $question->sub_group_id = $item['sub_group_id'];
+            $question->group_id = $item['group_id'] ?? null;
+            $question->sub_group_id = $item['sub_group_id'] ?? null;
             $question->save();
         } 
         return $this->apiJsonResponse(200, "Inspection Added Successfuly", "", "");
