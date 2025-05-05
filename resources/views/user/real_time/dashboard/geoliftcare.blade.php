@@ -346,7 +346,7 @@
                     <h3>{{ __('messages.sure_complete_maintenance') }}</h3>
                     <div class="row">
                         <div class="form-group col-md-4">
-                            <label>STart Date</label>
+                            <label>Start Date</label>
                             <input name="start_date" type="date" id="start_date_complete" class="form-control" />
                         </div>
                         <div class="form-group col-md-4">
@@ -362,7 +362,7 @@
                             <input name="end_time" type="time" id="end_time_complete" class="form-control" />
                         </div>
                         <div class="form-group col-md-4">
-                            <label>{{ __('messages.effective_work_hour') }}</label>
+                            <label>{{ __('messages.effective_work_hours') }}</label>
                             <input name="effective_work_hour" type="text" id="effective_work_hour_complete"
                                 class="form-control" />
                         </div>
@@ -377,8 +377,8 @@
                                 class="form-control" />
                         </div>
                         <div class="form-group col-md-4">
-                            <label>{{ __('messages.preformed_repair') }}</label>
-                            <input name="preformed_repair" type="text" id="preformed_repair_complete"
+                            <label>{{ __('messages.performed_repair') }}</label>
+                            <input name="performed_repair" type="text" id="performed_repair_complete"
                                 class="form-control" />
                         </div>
                         <div class="form-group col-md-4">
@@ -581,11 +581,12 @@
                 $("#effective_work_hour_complete").val(data.effective_work_hour)
                 $("#operational_equipment_complete").val(data.operational_equipment)
                 $("#maintenance_company_complete").val(data.maintenance_company)
-                $("#preformed_repair_complete").val(data.preformed_repair)
+                $("#performed_repair_complete").val(data.performed_repair)
                 $("#spare_part_complete").val(data.spare_part)
                 $("#last_required_repair_complete").val(last_repair ?? data.last_required_repair)
                 $("#required_repair_complete").val(data.required_repair)
                 $("#observation_complete").val(data.observation)
+                $("#description_complete").val(data.description)
 
             }
         })

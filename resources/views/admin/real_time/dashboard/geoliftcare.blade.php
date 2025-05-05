@@ -341,33 +341,72 @@
                 @csrf
                 <div class="modal-body">
 
-                    {{-- <div class="form-group row">
-                        <label class="col-3 col-form-label">Feedback</label>
-                        <div class="col-9 col-form-label">
-                            <div class="radio-inline">
+                    <p>{{ __('messages.sure_complete_maintenance') }}</p>
 
-                                <label class="radio radio-success">
-                                    <input type="radio" name="observation" value="0" checked="checked" />
-                                    <span></span>
-                                    Not Observed
-                                </label>
-                                <label class="radio radio-danger">
-                                    <input type="radio" name="observation" value="1" />
-                                    <span></span>
-                                    Observed
-                                </label>
-
-                            </div>
-                            <span class="form-text text-muted">How was the maintenance?</span>
+                    <div class="row">
+                        <div class="form-group col-md-4">
+                            <label>Start Date</label>
+                            <input name="start_date" type="date" id="start_date_complete" class="form-control" />
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label>End Date</label>
+                            <input name="end_date" type="date" id="end_date_complete" class="form-control" />
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label>Start Time</label>
+                            <input name="start_time" type="time" id="start_time_complete" class="form-control" />
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label> End Time </label>
+                            <input name="end_time" type="time" id="end_time_complete" class="form-control" />
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label>{{ __('messages.effective_work_hours') }}</label>
+                            <input name="effective_work_hour" type="text" id="effective_work_hour_complete"
+                                class="form-control" />
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label>{{ __('messages.operational_equipment') }}</label>
+                            <input name="operational_equipment" type="text" id="operational_equipment_complete"
+                                class="form-control" />
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label>{{ __('messages.maintenance_company') }}</label>
+                            <input name="maintenance_company" type="text" id="maintenance_company_complete"
+                                class="form-control" />
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label>{{ __('messages.performed_repair') }}</label>
+                            <input name="performed_repair" type="text" id="performed_repair_complete"
+                                class="form-control" />
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label>{{ __('messages.spare_part') }}</label>
+                            <input name="spare_part" type="text" id="spare_part_complete" class="form-control" />
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label>{{ __('messages.required_repair') }}</label>
+                            <input name="required_repair" type="text" id="required_repair_complete"
+                                class="form-control" />
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label>{{ __('messages.last_required_repair') }}</label>
+                            <input name="last_required_repair" type="text" id="last_required_repair_complete"
+                                class="form-control" />
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label>{{ __('messages.observation') }}</label>
+                            <input name="observation" type="text" id="observation_complete" class="form-control" />
+                        </div>
+                        <div class="form-group col-md-12">
+                            <label>{{ __('messages.image') }}</label>
+                            <input name="image" type="file" id="image_complete" class="form-control" />
+                        </div>
+                        <div class="form-group col-md-12">
+                            <label>{{ __('messages.description') }}</label>
+                            <textarea name="description" type="file" id="description_complete" class="form-control" > </textarea>
                         </div>
                     </div>
-                    <div class="form-group">
-                        <label>{{ __('messages.description') }}</label>
-                        <textarea name="description" rows="4" class="form-control form-control-solid"
-                            cols="40"></textarea>
-                    </div> --}}
-
-                    <p>{{ __('messages.sure_complete_maintenance') }}</p>
 
                 </div>
                 <div class="modal-footer">
@@ -526,7 +565,33 @@
         let status = $(this).attr('status')
         $("#maintenanceId").val(id)
         $("#status").val(status)
-        $("#maintenanceStatusModal").modal('show');
+        $.ajax({
+            url: "{{ url('admin/real/time/maintenance/performed/get/maintenance') }}" + "/" + id,
+            method: "GET",
+            beforeSend: function() {
+                $("#maintenanceStatusModal").modal('show');
+            },
+            success: function(data) {
+                console.log(data);
+                data = data.maintenance
+                var last_repair  = data.previous != null ? data.previous.last_required_repair : null;
+
+                $("#start_date_complete").val(data.start_date)
+                $("#end_date_complete").val(data.end_date)
+                $("#start_time_complete").val(data.start_time)
+                $("#end_time_complete").val(data.end_time)
+                $("#effective_work_hour_complete").val(data.effective_work_hour)
+                $("#operational_equipment_complete").val(data.operational_equipment)
+                $("#maintenance_company_complete").val(data.maintenance_company)
+                $("#performed_repair_complete").val(data.performed_repair)
+                $("#spare_part_complete").val(data.spare_part)
+                $("#last_required_repair_complete").val(last_repair ?? data.last_required_repair)
+                $("#required_repair_complete").val(data.required_repair)
+                $("#observation_complete").val(data.observation)
+                $("#description_complete").val(data.description)
+
+            }
+        })
     });
 
 
