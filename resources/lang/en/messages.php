@@ -545,7 +545,9 @@ return [
     "sure_delete_shift" => 'Are you sure you want to delete this shift',
     "sure_delete_group" => 'Are you sure you want to delete this groups and it\'s subgroups?',
     "assign" => 'Assign',
-
+    
+    "group" => 'Group',
+    "sub_group" => 'Sub Group',
     "sure_complete_maintenance" => 'Are you sure to complete this maintenance?',
     "Complete" => 'Complete',
 

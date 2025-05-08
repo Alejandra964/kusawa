@@ -31,13 +31,19 @@
     </style>
 </head>
 <div class="row mb-2">
-    <div class="col-md-2">
-    </div>
     <div class="col-md-8">
     </div>
     <div class="col-md-2">
-        <a href="{{url('/historical/stats/documents')}}" class="btn text-light"
-                                        style="background-color:#6B869B; border-radius: 20px;">{{__('messages.previous_periods')}}</a>
+        <select id="warehouse" class="form-control">
+            <option value="">All Warehouse</option>
+            @foreach ($warehouses as $item)
+                <option value="{{ $item->id }}">{{ $item->name }}</option>
+            @endforeach
+        </select>
+    </div>
+    <div class="col-md-2">
+        <a href="{{ url('/historical/stats/documents') }}" class="btn text-light"
+            style="background-color:#6B869B; border-radius: 20px;">{{ __('messages.previous_periods') }}</a>
     </div>
 </div>
 <div id="kt_app_content " class="app-content  flex-column-fluid pt-0">
@@ -58,7 +64,8 @@
                                 <div class="mb-2 col-md-12">
                                     <h3 class="fs-4 bold-20"><span class="font-size: 40px;">
                                             {{ __('messages.valid_documentation') }}:</span>&nbsp;&nbsp;<span
-                                           id="valid_forklift" style="color: #2d6e66;font-size: 40px;font-weight: 700;">0</span></h3>
+                                            id="valid_forklift"
+                                            style="color: #2d6e66;font-size: 40px;font-weight: 700;">0</span></h3>
                                     {{-- <h2 class="p-5" style="color:#6f8e84" id="no_comments_count"> 0</h2> --}}
 
                                 </div>
@@ -66,7 +73,8 @@
                                 <div class="mb-2 col-md-12">
                                     <h3 class="fs-4 bold-20"><span
                                             class="font-size: 40px;">{{ __('messages.expired_documentation') }}:</span>&nbsp;&nbsp;<span
-                                           id="expired_forklift"  style="color: #d70504;font-size: 40px;font-weight: 700;">0</span></h3>
+                                            id="expired_forklift"
+                                            style="color: #d70504;font-size: 40px;font-weight: 700;">0</span></h3>
                                     {{-- <h2 class="p-5" style="color:#d70504" id="observed_count"> 0</h2> --}}
 
 
@@ -83,7 +91,8 @@
                                 <div class="mb-2 col-md-12">
                                     <h3 class="fs-4 bold-20"><span class="font-size: 40px;">
                                             {{ __('messages.valid_documentation') }}:</span>&nbsp;&nbsp;<span
-                                           id="valid_operator" style="color: #2d6e66;font-size: 40px;font-weight: 700;">0</span></h3>
+                                            id="valid_operator"
+                                            style="color: #2d6e66;font-size: 40px;font-weight: 700;">0</span></h3>
                                     {{-- <h2 class="p-5" style="color:#6f8e84" id="no_comments_count"> 0</h2> --}}
 
                                 </div>
@@ -91,7 +100,8 @@
                                 <div class="mb-2 col-md-12">
                                     <h3 class="fs-4 bold-20"><span
                                             class="font-size: 40px;">{{ __('messages.expired_documentation') }}:</span>&nbsp;&nbsp;<span
-                                           id="expired_operator"  style="color: #d70504;font-size: 40px;font-weight: 700;">0</span></h3>
+                                            id="expired_operator"
+                                            style="color: #d70504;font-size: 40px;font-weight: 700;">0</span></h3>
                                     {{-- <h2 class="p-5" style="color:#d70504" id="observed_count"> 0</h2> --}}
 
 
@@ -113,8 +123,8 @@
                                             <thead>
                                                 <tr>
                                                     <th>{!! __('messages.forklift_id') !!}</th>
-                                                    <th>{!! __("messages.ability_certificate") !!}</th>
-                                                    <th>{!! __("messages.gas_certificate") !!}</th>
+                                                    <th>{!! __('messages.ability_certificate') !!}</th>
+                                                    <th>{!! __('messages.gas_certificate') !!}</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="forklift_body">
@@ -140,9 +150,9 @@
                                             <thead>
                                                 <tr>
                                                     <th>{!! __('messages.operator') !!}</th>
-                                                    <th>{!! __("messages.id") !!}</th>
-                                                    <th>{!! __("messages.driver_license") !!}</th>
-                                                    <th>{!! __("messages.forklift_handle_training") !!}</th>
+                                                    <th>{!! __('messages.id') !!}</th>
+                                                    <th>{!! __('messages.driver_license') !!}</th>
+                                                    <th>{!! __('messages.forklift_handle_training') !!}</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="operator_body">
@@ -162,8 +172,8 @@
 </div>
 
 
-<div class="modal fade p-5" id="observationModal" tabindex="-1" role="dialog"
-    aria-labelledby="activitiesModalLabel" aria-hidden="true">
+<div class="modal fade p-5" id="observationModal" tabindex="-1" role="dialog" aria-labelledby="activitiesModalLabel"
+    aria-hidden="true">
     <div class="modal-dialog " role="document">
         <div class="modal-content">
             <button type="button" class="close" data-dismiss="modal" aria-label="Close">
@@ -173,7 +183,12 @@
                 <thead>
                     <tr>
                         <th>{{ __('messages.remark') }}</th>
-                        <th>{{ __('messages.cases') }}</th>
+                        <select id="warehouse" class="form-control">
+                            <option value="">All Warehouse</option>
+                            @foreach ($warehouses as $item)
+                                <option value="{{ $item->id }}">{{ $item->name }}</option>
+                            @endforeach
+                        </select>           <th>{{ __('messages.cases') }}</th>
                         <th>%</th>
                     </tr>
                 </thead>
@@ -199,6 +214,13 @@
     $("#stats_main_menu").addClass("menu-item-open");
     $("#stats_document_menu").addClass("menu-item-active");
 
+
+    $("#warehouse").on('change', function() {
+        forklift_documents()
+        operator_documents()
+    });
+
+
     forklift_documents()
 
     function forklift_documents() {
@@ -206,13 +228,18 @@
             url: "{{ url('/stats/documents/forklift') }}",
             method: "GET",
             dataType: "json",
+            data: {
+                warehouse: $("#warehouse").val(),
+            },
             success: function(data) {
                 $("#valid_forklift").html(data.valid)
                 $("#expired_forklift").html(data.expired)
 
                 let html = ''
                 for (let i = 0; i < data.response.length; i++) {
-                    html += ' <tr><td>' + data.response[i].reg_no + '</td><td>' + data.response[i].ability_certificate_expiry + '</td><td>' + data.response[i].gas_certificate_expiry + '</td></tr>'
+                    html += ' <tr><td>' + data.response[i].reg_no + '</td><td>' + data.response[i]
+                        .ability_certificate_expiry + '</td><td>' + data.response[i]
+                        .gas_certificate_expiry + '</td></tr>'
                 }
                 // html += ' <tr><th>Average</th><th>' + data.avg + '</th></tr>'
                 $("#forklift_body").html(html)
@@ -227,13 +254,18 @@
             url: "{{ url('/stats/documents/operator') }}",
             method: "GET",
             dataType: "json",
+            data: {
+                warehouse: $("#warehouse").val(),
+            },
             success: function(data) {
                 $("#valid_operator").html(data.valid)
                 $("#expired_operator").html(data.expired)
 
                 let html = ''
                 for (let i = 0; i < data.response.length; i++) {
-                    html += ' <tr><td>' + data.response[i].name + '</td><td>' + data.response[i].id_expiry + '</td><td>' + data.response[i].license_expiry + '</td><td>' + data.response[i].training_expiry + '</td></tr>'
+                    html += ' <tr><td>' + data.response[i].name + '</td><td>' + data.response[i].id_expiry +
+                        '</td><td>' + data.response[i].license_expiry + '</td><td>' + data.response[i]
+                        .training_expiry + '</td></tr>'
                 }
                 // html += ' <tr><th>Average</th><th>' + data.avg + '</th></tr>'
                 $("#operator_body").html(html)

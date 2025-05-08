@@ -195,6 +195,16 @@
                     }
                 }
             }, {
+                data: 'group',
+                title: '{{ __('messages.group') }}',
+                render: function (data, type, row) {
+                    if (data == null) {
+                        return "<span class='text-danger'>No Group</span>"
+                    } else {
+                        return data.name
+                    }
+                }
+            },{
                 data: 'operator_id',
                 title: '{{ __('messages.operator') }}',
                 render: function (data, type, row) {

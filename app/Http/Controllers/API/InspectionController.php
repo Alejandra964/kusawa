@@ -87,7 +87,6 @@ class InspectionController extends Controller
         $forkliftInspection->shift = $request->shift;
         $forkliftInspection->shift_hours = $request->shift_hours;
         $forkliftInspection->forklift_type = $request->forklift_type;
-        // $forkliftInspection->group_id = $request->group_id;
         // $forkliftInspection->sub_group_id = $request->sub_group_id;
         $forkliftInspection->submitted = 1;
         $forkliftInspection->custom = 1;
@@ -95,15 +94,19 @@ class InspectionController extends Controller
         $forkliftInspection->save();
 
         foreach ($request->questions as $item) {
+            $group_id =$item['group_id'] ?? null;
             $question =  new CustomInspectionQuestions();
             $question->inspection_id = $forkliftInspection->id;
             $question->question = $item['question'];
             $question->remark = $item['remark'];
             $question->condition = $item['condition'];
-            $question->group_id = $item['group_id'] ?? null;
+            $question->group_id = $group_id;
             $question->sub_group_id = $item['sub_group_id'] ?? null;
             $question->save();
         } 
+        $forkliftInspection->group_id = $group_id;
+        $forkliftInspection->save();
+
         return $this->apiJsonResponse(200, "Inspection Added Successfuly", "", "");
     }
 
