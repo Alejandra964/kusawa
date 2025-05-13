@@ -31,9 +31,15 @@
     </style>
 </head>
 <div class="row mb-2">
-    <div class="col-md-2">
-    </div>
     <div class="col-md-8">
+    </div>
+    <div class="col-md-2">
+         <select id="warehouse" class="form-control">
+            <option value="">All Warehouse</option>
+            @foreach ($warehouses as $item)
+                <option value="{{ $item->id }}">{{ $item->name }}</option>
+            @endforeach
+        </select>
     </div>
     <div class="col-md-2">
         <a href="{{url('admin/historical/stats/scoring')}}" class="btn text-light"
@@ -183,8 +189,10 @@
     var forkliftScoreChart
     var operatorScoreChart
 
-    $("#search").on('click', function() {
-        operator()
+  
+    $("#warehouse").on('change', function() {
+        forklift()
+    operator()
     });
 
 
@@ -195,6 +203,9 @@
         $.ajax({
             url: "{{ url('admin/stats/scoring/forklift') }}",
             method: "GET",
+            data: {
+                warehouse: $("#warehouse").val(),
+            },
             dataType: "json",
             success: function(data) {
 
@@ -267,19 +278,73 @@
 
     function operator() {
         $.ajax({
-            url: "{{ url('admin/stats/scoring/operator') }}" + "/" + $("#from").val() + "/" + $("#to")
-                .val(),
+            url: "{{ url('admin/scoring/operator') }}" ,
             method: "GET",
+            data: {
+                warehouse: $("#warehouse").val(),
+            },
             dataType: "json",
             beforeSend: function(){
                 $("#operator_score_body").html('')
                 $("#avg_operator").html(0)
             },
             success: function(data) {
+  const parameters = {
+                    parameter_model_operator: data[1].parameter_model_operator,
+                    parameter_safe_operator: data[1].parameter_safe_operator,
+                    parameter_risky_operator: data[1].parameter_risky_operator
+                };
 
-                let optimum = (data.optimum * 100) / (data.optimum + data.medium + data.defficient)
-                let medium = (data.medium * 100) / (data.optimum + data.medium + data.defficient)
-                let defficient = (data.defficient * 100) / (data.optimum + data.medium + data.defficient)
+                let operators = data[0].data
+
+                const categories = {
+                    optimum: [],
+                    medium: [],
+                    deficient: [],
+                    counts: {
+                        optimum: 0,
+                        medium: 0,
+                        deficient: 0
+                    }
+                };
+
+                operators.forEach(operator => {
+                    const score = operator.score_details.final;
+
+                    if (score >= parameters.parameter_model_operator) {
+                        categories.optimum.push(operator);
+                        categories.counts.optimum++;
+                    } else if (score >= parameters.parameter_safe_operator) {
+                        categories.medium.push(operator);
+                        categories.counts.medium++;
+                    } else if (score >= parameters.parameter_risky_operator) {
+                        categories.medium.push(
+                            operator); // or deficient if you want a different threshold
+                        categories.counts.medium++;
+                    } else {
+                        categories.deficient.push(operator);
+                        categories.counts.deficient++;
+                    }
+                });
+
+                // 2. Sort all operators by score (ascending)
+                const sortedOperators = [...operators].sort((a, b) =>
+                    a.score_details.final - b.score_details.final
+                );
+
+                // 3. Sort each category by score (ascending)
+                categories.optimum.sort((a, b) => a.score_details.final - b.score_details.final);
+                categories.medium.sort((a, b) => a.score_details.final - b.score_details.final);
+                categories.deficient.sort((a, b) => a.score_details.final - b.score_details.final);
+
+                // console.log('Category counts:', categories.counts);
+                // console.log('All operators sorted by score:', sortedOperators);
+                // console.log('Categorized and sorted operators:', categories);
+
+                let optimum = categories.counts.optimum
+                let medium = categories.counts.medium
+                let defficient = categories.counts.deficient
+
 
                 operatorScoreChart = new ApexCharts(document.querySelector("#operator"), {
                     series: [optimum, medium, defficient],
@@ -300,11 +365,11 @@
                     },
                     labels: [
                         '<div class="d-inline-block p-2" style="background-color: #6f8e84;"><span class="fs-5 bold-20 d-inline-block ">' +
-                        data.optimum + ' </span>&nbsp;{{ __('messages.optimum') }}</div>',
+                        optimum + ' </span>&nbsp;{{ __('messages.optimum') }}</div>',
                         '<div class="d-inline-block p-2" style="background-color: #f9c95b;"><span class="fs-5 bold-20 d-inline-block ">' +
-                        data.medium + ' </span>&nbsp;{{ __('messages.medium') }}</div>',
+                        medium + ' </span>&nbsp;{{ __('messages.medium') }}</div>',
                         '<div class="d-inline-block p-2" style="background-color: #d70504;"><span class="fs-5 bold-20 d-inline-block ">' +
-                        data.defficient + ' </span>&nbsp;{{ __('messages.defficient') }}</div>'
+                        defficient + ' </span>&nbsp;{{ __('messages.defficient') }}</div>'
                     ],
                     dataLabels: {
                         enabled: true,
@@ -326,23 +391,24 @@
                 operatorScoreChart.render();
                 operatorScoreChart.updateSeries([optimum, medium, defficient]);
 
-                let array = []
+               let array = []
                 let html = ''
-                for (let i = 0; i < data.response.length; i++) {
+                for (let i = 0; i < sortedOperators.length; i++) {
                     array.push({
-                        'name' : data.response[i].name,
-                        'score': data.response[i].score
+                        'name': sortedOperators[i].name,
+                        'score': sortedOperators[i].score_details.final.toFixed(1)
                     })
                 }
                 const sortedData = array.sort((a, b) => b.score - a.score);
                 let total = 0.0;
                 let i = 0
                 for (; i < sortedData.length; i++) {
-                    if(i == 9){
+                    if (i == 9) {
                         break;
-                    }    
+                    }
                     total += parseFloat(sortedData[i].score)
-                    html += ' <tr><td>' + sortedData[i].name + '</td><td>' + sortedData[i].score + '</td></tr>'
+                    html += ' <tr><td>' + sortedData[i].name + '</td><td>' + sortedData[i].score +
+                        '</td></tr>'
                 }
                 $("#operator_score_body").html(html)
                 $("#avg_operator").html( "(" +  (total / (i)).toFixed(1) + ")")

@@ -1476,8 +1476,12 @@ class DashboardController extends Controller
 
         // --- STEP 1: Fetch Operators and Weights ---
         $companyOperators = User::where('company_id', $companyId)
-            ->where('type', "Forklift Operator")
-            ->get();
+            ->where('type', "Forklift Operator");
+
+        
+        if($request->has('warehouse') && request()->warehouse != null){
+            $companyOperators = $companyOperators->where('warehouse_id', request()->warehouse);
+        }
 
         $operators = $companyOperators->pluck('ibutton_key', 'id'); // key: operator id, value: ibutton_key
 
@@ -1741,8 +1745,11 @@ class DashboardController extends Controller
         $warehouses = Warehouse::where('company_id', Auth::user()->company_id)->get();
 
 
-        $from = date("Y-m-d", strtotime($from));
-        $to = date("Y-m-d", strtotime($to . ' -1 day'));
+        if($request->ajax()){
+            return [$response,$parameters];
+        }
+        $from = date("Y-m-d", strtotime($request->from));
+        $to = date("Y-m-d", strtotime($request->to));
 
         return view('user.historical.dashboard.scoring.operator', compact('response', 'warehouses', 'parameters', 'warehouse_id', 'from', 'to'));
         // return view('user.real_time.dashboard.scoring.operator', compact('response', 'warehouses', 'parameters', 'warehouse_id'));

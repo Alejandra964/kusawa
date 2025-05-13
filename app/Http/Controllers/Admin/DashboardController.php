@@ -337,7 +337,7 @@ class DashboardController extends Controller
         ];
     }
 
-    public function fleetUtilization()
+    public function fleetUtilization(Request $request)
     {
 
         $now = Carbon::now(self::BOLIVIA_TIMEZONE);
@@ -367,6 +367,9 @@ class DashboardController extends Controller
         // dd($utcStart,$utcEnd,$operatingHours);
 
         $forklift_ids = Forklift::pluck('id')->toArray();
+        if($request->has('warehouse') && request()->warehouse != null){
+            $forklift_ids = Forklift::where('warehouse_id', request()->warehouse)->pluck('id')->toArray();
+        }
 
         $forkliftEvents = Event::whereIn('forklift_id', $forklift_ids)
             ->whereBetween('event_time', [$utcStart, $utcEnd])

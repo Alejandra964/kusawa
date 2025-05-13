@@ -109,7 +109,9 @@ class ReportController extends Controller
             'eventsDate' => function ($query) {
                 $query->orderBy('event_time', 'desc')->limit(1);
             }
-        ])->get();
+        ]);
+
+        
 
         $status = [
             'no_data' => 0,

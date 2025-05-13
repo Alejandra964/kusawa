@@ -189,8 +189,7 @@
     $("#stats_maintenance_menu").addClass("menu-item-active");
 
     $("#warehouse").on('change', function() {
-        maintenance()
-        alarms()
+        maintenance() 
         nextPreventive()
         nextCorrective()
         odometerMaintenance()

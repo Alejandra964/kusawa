@@ -1578,11 +1578,12 @@ class DashboardController extends Controller
     function scoringOperator(Request $request)
     {
 
-
-
         // --- STEP 1: Fetch Operators and Weights ---
-        $companyOperators = User::where('type', "Forklift Operator")
-            ->get();
+        $companyOperators = User::where('type', "Forklift Operator");
+         if ($request->has('warehouse') && request()->warehouse != null) {
+            $companyOperators = $companyOperators->where('warehouse_id', request()->warehouse);
+        }
+        $companyOperators = $companyOperators->get();
 
         $operators = $companyOperators->pluck('ibutton_key', 'id'); // key: operator id, value: ibutton_key
 
@@ -1845,6 +1846,10 @@ class DashboardController extends Controller
 
         foreach ($response as $operator) {
             $operator->score_details = $finalScores[$operator->id] ?? null;
+        }
+
+        if($request->ajax()){
+            return [$response,$parameters];
         }
 
         $warehouses = Warehouse::all();

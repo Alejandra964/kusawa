@@ -33,9 +33,15 @@
     </style>
 </head>
 <div class="row mb-2">
-    <div class="col-md-2">
-    </div>
     <div class="col-md-8">
+    </div>
+    <div class="col-md-2">
+        <select  id="warehouse" class="form-control">
+            <option value="">All Warehouse</option>
+            @foreach ($warehouses as $item)
+            <option value="{{$item->id}}">{{$item->name}}</option>
+            @endforeach
+        </select>
     </div>
     <div class="col-md-2">
         <a href="{{url('admin/historical/stats/maintenance')}}" class="btn text-light"
@@ -184,16 +190,25 @@
     $("#stats_maintenance_menu").addClass("menu-item-active");
 
 
-    $("#search").on('click', function () {
+    $("#warehouse").on('change', function() {
+        maintenance() 
+        nextPreventive()
+        nextCorrective()
+        odometerMaintenance()
+        accumulatedHours()
         alarms()
-        maintenance()
     });
+
+
     maintenance()
 
     function maintenance() {
         $.ajax({
             url: "{{ url('/admin/stats/maintenance/count') }}" + "/" + $("#from").val() + "/" + $("#to").val(),
             method: "GET",
+            data: {
+                warehouse: $("#warehouse").val(),
+            },
             dataType: "json",
             success: function (data) {
                 $("#maintenance_count").html(data.maintenance.length)
@@ -209,10 +224,14 @@
 
     nextPreventive()
 
+    var preventiveChart = null;
     function nextPreventive() {
         $.ajax({
             url: "{{ url('/admin/stats/maintenance/next/preventive') }}",
             method: "GET",
+            data: {
+                warehouse: $("#warehouse").val(),
+            },
             dataType: "json",
             success: function (data) {
 
@@ -241,11 +260,16 @@
                 // Example range values
                 var range = ['{{ __('messages.more_than_100') }}', "76-100", "51-75", "26-50", "0-25"];
 
+                // Destroy the previous chart if it exists
+                if (preventiveChart) {
+                    preventiveChart.destroy();
+                }
+
                 // Get the canvas element
                 var ctx = document.getElementById('preventiveChart').getContext('2d');
 
                 // Create the chart
-                var myChart = new Chart(ctx, {
+                preventiveChart = new Chart(ctx, {
                     type: 'bar',
                     data: {
                         labels: range,
@@ -295,10 +319,14 @@
 
     nextCorrective()
 
+    var correctiveChart = null;
     function nextCorrective() {
         $.ajax({
             url: "{{ url('/admin/stats/maintenance/next/general') }}",
             method: "GET",
+            data: {
+                warehouse: $("#warehouse").val(),
+            },
             dataType: "json",
             success: function (data) {
 
@@ -329,8 +357,12 @@
                 // Get the canvas element
                 var ctx = document.getElementById('correctiveChart').getContext('2d');
 
+                // Destroy the previous chart if it exists
+                if (correctiveChart) {
+                    correctiveChart.destroy();
+                }
                 // Create the chart
-                var myChart = new Chart(ctx, {
+                correctiveChart = new Chart(ctx, {
                     type: 'bar',
                     data: {
                         labels: range,
@@ -381,10 +413,14 @@
 
     odometerMaintenance()
 
+    var odometerChart = null;
     function odometerMaintenance() {
         $.ajax({
             url: "{{ url('/admin/stats/maintenance/odometer') }}",
             method: "GET",
+            data: {
+                warehouse: $("#warehouse").val(),
+            },
             dataType: "json",
             success: function (data) {
 
@@ -417,8 +453,12 @@
                 // Get the canvas element
                 var ctx = document.getElementById('odometerChart').getContext('2d');
 
+                // Destroy the previous chart if it exists
+                if (odometerChart) {
+                    odometerChart.destroy();
+                }
                 // Create the chart
-                var myChart = new Chart(ctx, {
+                odometerChart = new Chart(ctx, {
                     type: 'bar',
                     data: {
                         labels: range,
@@ -465,10 +505,14 @@
 
     accumulatedHours()
 
+    var accumulatedChart = null;
     function accumulatedHours() {
         $.ajax({
             url: "{{ url('/admin/stats/maintenance/accumulated/hours') }}",
             method: "GET",
+            data: {
+                warehouse: $("#warehouse").val(),
+            },
             dataType: "json",
             success: function (data) {
 
@@ -486,8 +530,12 @@
                 // Get the canvas element
                 var ctx = document.getElementById('accumulatedChart').getContext('2d');
 
+                // Destroy the previous chart if it exists
+                if (accumulatedChart) {
+                    accumulatedChart.destroy();
+                }
                 // Create the chart
-                var myChart = new Chart(ctx, {
+                accumulatedChart = new Chart(ctx, {
                     type: 'bar',
                     data: {
                         labels: labels,
@@ -535,6 +583,9 @@
         $.ajax({
             url: "{{ url('admin/stats/maintenance/alarms') }}" + "/" + $("#from").val() + "/" + $("#to").val(),
             method: "GET",
+            data: {
+                warehouse: $("#warehouse").val(),
+            },
             dataType: "json",
             success: function (data) {
 

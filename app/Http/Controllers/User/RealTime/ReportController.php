@@ -160,7 +160,6 @@ class ReportController extends Controller
 
         $data = [];
 
-
         $forklift = Forklift::where('company_id', Auth::user()->company_id);
         if($request->has('warehouse') && $request->warehouse != null){
             $forklift = $forklift->where('warehouse_id', $request->warehouse);

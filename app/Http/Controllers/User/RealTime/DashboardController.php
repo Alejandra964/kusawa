@@ -444,7 +444,7 @@ class DashboardController extends Controller
 
         if ($request->has('by_warehouse')) {
             $forklift = $forkliftQuery->get();
-        }else{
+        } else {
             $forklift = $forkliftQuery->paginate($request->input('perPage', 10));
         }
         // dd($forklift);
@@ -455,7 +455,7 @@ class DashboardController extends Controller
         $response = [];
         $device_array = [];
         $found_position = 0;
- 
+
         // $closestPositions = DB::connection('server_db')->table('tc_positions')
         //     ->select('id', 'deviceid', 'attributes', 'serverTime')
         //     ->whereRaw("(ABS(TIMESTAMPDIFF(SECOND, serverTime, ?)))", [$from])
@@ -2144,6 +2144,9 @@ class DashboardController extends Controller
         }
         $warehouses = Warehouse::where('company_id', Auth::user()->company_id)->get();
 
+        if ($request->ajax()) {
+            return [$response, $parameters];
+        }
         // dd($response->toArray());
         return view('user.real_time.dashboard.scoring.operator', compact('response', 'warehouses', 'parameters', 'warehouse_id'));
     }
