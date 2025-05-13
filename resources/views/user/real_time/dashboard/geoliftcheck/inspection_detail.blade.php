@@ -60,7 +60,8 @@
 
                         <div class="col-xl-3">
                             <!--begin::Stats Widget 13-->
-                            <a href="#" class="card card-custom  card-stretch gutter-b" style="background: #6b869b">
+                            <a href="#" class="card card-custom  card-stretch gutter-b"
+                                style="background: #6b869b">
                                 <!--begin::Body-->
                                 <div class="card-body">
 
@@ -78,7 +79,8 @@
 
                         <div class="col-xl-3">
                             <!--begin::Stats Widget 13-->
-                            <a href="#" class="card card-custom   card-stretch gutter-b" style="background: #8db1cc">
+                            <a href="#" class="card card-custom   card-stretch gutter-b"
+                                style="background: #8db1cc">
                                 <!--begin::Body-->
                                 <div class="card-body">
 
@@ -107,6 +109,12 @@
                         <thead>
                             <tr>
                                 <th>
+                                    {{ __('messages.group') }}
+                                </th>
+                                <th>
+                                    {{ __('messages.sub_group') }}
+                                </th>
+                                <th>
                                     {{ __('messages.name') }}
                                 </th>
                                 <th>
@@ -120,6 +128,9 @@
                         <tbody>
                             @foreach ($questions as $question)
                                 <tr>
+                                    <td>{{ $question->group->name ?? 'N/A' }}</td>
+                                    <td>{{ $question->subgroup->name ?? 'N/A' }}</td>
+                                    <td>{{ $question->question }}</td>
                                     <td>{{ $question->question }}</td>
                                     <td>{{ $question->condition == 'Good' ? __('messages.good') : __('messages.bad') }}
                                     </td>
@@ -167,7 +178,7 @@
 
 
 
-    $(document).ready(function () {
+    $(document).ready(function() {
         var table = $('#inspections_datatable').DataTable({
             "autoWidth": false,
 
@@ -180,45 +191,45 @@
             },
             dom: 'Bfrtip',
             buttons: [{
-                extend: 'pdfHtml5',
-                text: '{{ __('messages.export') }} ',
-                title: $('h3').text(),
-                orientation: 'landscape',
-                pageSize: 'LEGAL',
-                exportOptions: {
-                    // columns: ':visible:not(:last-child):not(:first-child)'
-                },
-                customize: function (doc) {
-                    doc.content[1].table.widths = Array(doc.content[1].table.body[0]
-                        .length + 1).join('*').split('');
-                    doc.defaultStyle.alignment = 'center';
-                    doc.styles.tableHeader.alignment = 'center';
+                    extend: 'pdfHtml5',
+                    text: '{{ __('messages.export') }} ',
+                    title: $('h3').text(),
+                    orientation: 'landscape',
+                    pageSize: 'LEGAL',
+                    exportOptions: {
+                        // columns: ':visible:not(:last-child):not(:first-child)'
+                    },
+                    customize: function(doc) {
+                        doc.content[1].table.widths = Array(doc.content[1].table.body[0]
+                            .length + 1).join('*').split('');
+                        doc.defaultStyle.alignment = 'center';
+                        doc.styles.tableHeader.alignment = 'center';
 
-                },
+                    },
 
-            }, {
-                extend: 'print',
-                text: '{{ __('messages.print_pdf') }}',
-                title: $('h3').text(),
-                exportOptions: {
-                    // columns: ':visible:not(:last-child):not(:first-child)',
+                }, {
+                    extend: 'print',
+                    text: '{{ __('messages.print_pdf') }}',
+                    title: $('h3').text(),
+                    exportOptions: {
+                        // columns: ':visible:not(:last-child):not(:first-child)',
+                    },
+                }, {
+                    extend: 'excel',
+                    text: '{{ __('messages.Excel') }}',
+                    title: $('h3').text(),
+                    exportOptions: {
+                        // columns: ':visible:not(:last-child):not(:first-child)'
+                    }
                 },
-            }, {
-                extend: 'excel',
-                text: '{{ __('messages.Excel') }}',
-                title: $('h3').text(),
-                exportOptions: {
-                    // columns: ':visible:not(:last-child):not(:first-child)'
+                {
+                    extend: 'copy',
+                    text: '{{ __('messages.Copy') }}',
+                    title: $('h3').text(),
+                    exportOptions: {
+                        // columns: ':visible:not(:last-child):not(:first-child)'
+                    }
                 }
-            },
-            {
-                extend: 'copy',
-                text: '{{ __('messages.Copy') }}',
-                title: $('h3').text(),
-                exportOptions: {
-                    // columns: ':visible:not(:last-child):not(:first-child)'
-                }
-            }
 
             ],
         });

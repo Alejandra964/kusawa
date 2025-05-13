@@ -66,26 +66,33 @@
     </style>
 </head>
 <div class="row mb-2">
-    <div class="col-md-2">
+     <div class="col-md-3 pl-10">
+        <div class="card p-2">
+            <select  id="warehouse"  class="form-control">
+                <option value="">All Warehouse</option>
+                @foreach ($warehouses as $item)
+                <option value="{{$item->id}}">{{$item->name}}</option>
+                @endforeach
+            </select>
+
+        </div>
     </div>
-    <div class="col-md-8">
+    <div class="col-md-9">
         <div class="card py-2 px-5">
             <div class="row">
                 <label class="col-md-1" style="  font-weight: bold;  margin-top: 10px;"
                     for="">{{ __('messages.from') }}:</label>
-                <input class="col-md-4 form-control " id="from" type="date" value="{{ date('Y-m-d',strtotime('-1 day')) }}">
+                <input class="col-md-4 form-control " id="from" type="date" value="{{ date('Y-m-d',strtotime('-2 day')) }}">
 
                 <label class="col-md-1" style="font-weight: bold;margin-left: 80px;margin-top: 10px;"
                     for="">{{ __('messages.to') }}:</label>
-                <input class="col-md-4 form-control" id="to" value="{{ date('Y-m-d') }}" type="date">
+                <input class="col-md-4 form-control" id="to" value="{{ date('Y-m-d',strtotime('-1 day')) }}" type="date">
                 <div class="col-md-1">
                     <button id="search" class="btn btn-sm btn-primary mt-1">{{ __('messages.search') }}</button>
                 </div>
             </div>
         </div>
-    </div>
-    <div class="col-md-2">
-    </div>
+    </div> 
 </div>
 <div id="kt_app_content_container" class="app-container  container-xxl ">
     <div class="row gy-5 g-xl-10">
@@ -298,6 +305,7 @@
         grossUtilization()
         idle_events()
         fetchEquipmentHours()
+        utilization()
     });
     utilization()
 
@@ -306,6 +314,9 @@
             url: "{{ url('historical/stats/productivity/utilization') }}" + "/" + $("#from").val() + "/" + $("#to")
                 .val(),
             method: "GET",
+             data: {
+                warehouse: $("#warehouse").val(),
+            },
             dataType: "json",
             success: function (data) {
                 var container = $("#progress_one");
@@ -339,6 +350,9 @@
             url: "{{ url('historical/stats/productivity/idle/events') }}" + "/" + $("#from").val() + "/" + $("#to")
                 .val(),
             method: "GET",
+             data: {
+                warehouse: $("#warehouse").val(),
+            },
             dataType: "json",
             success: function (data) {
                 $("#idle_events").html(data);
@@ -357,6 +371,9 @@
             url: "{{ url('historical/stats/productivity/gross/utilization') }}" + "/" + $("#from").val() + "/" + $(
                 "#to").val(),
             method: "GET",
+             data: {
+                warehouse: $("#warehouse").val(),
+            },
             dataType: "json",
             success: function (data) {
 
@@ -426,6 +443,9 @@
         $.ajax({
             url: "{{ url('/historical/equipment-hours/') }}" + "/" + $("#from").val() + "/" + $("#to").val(),
             type: 'GET',
+             data: {
+                warehouse: $("#warehouse").val(),
+            },
             success: function (response) {
                 console.log(response);
                 updateTable(response.forklift, response.averageWorkingHours, response.averageDailyUse);

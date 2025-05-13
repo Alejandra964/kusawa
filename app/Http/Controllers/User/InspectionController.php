@@ -95,7 +95,7 @@ class InspectionController extends Controller
     public function details($id)
     {
         $detail = ForkliftInspection::where('id', $id)->with('forklift', 'operator')->first();
-        $questions = CustomInspectionQuestions::where('inspection_id', $id)->get();
+        $questions = CustomInspectionQuestions::where('inspection_id', $id)->with('group','subgroup')->get();
         // dd($questions);
         return view('user.real_time.dashboard.geoliftcheck.inspection_detail', compact('detail', 'questions'));
     }
@@ -107,13 +107,6 @@ class InspectionController extends Controller
             $users = ForkliftInspection::whereIn('forklift_id', $forklift_ids)->where('custom', 1)->where('rotuine', 0)->with('forklift', 'operator', 'bad')->orderBy('created_at', 'desc')->get();
             return DataTables::of($users)->make(true);
         }
-        // $operatorIds = Forklift::where('company_id', Auth::user()->company_id)->pluck('operator_id');
-        // $operatorIdsArray = explode(',', $operatorIds); // Split the comma-separated string into an array of IDs
-        // $operatorIdsArray = array_map(function ($operatorId) {
-        //     $operatorId = trim($operatorId, "[]\"");
-        //     return ($operatorId !== "null") ? $operatorId : null;
-        // }, $operatorIdsArray);
-        // $operatorIdsArray = array_unique(array_filter($operatorIdsArray));
         $operators = User::where('type', 'Forklift Operator')
             ->where('company_id', Auth::user()->company_id)
             ->get();

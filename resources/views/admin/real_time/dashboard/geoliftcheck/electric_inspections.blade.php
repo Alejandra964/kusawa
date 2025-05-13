@@ -186,6 +186,16 @@
                 render: function (data, type, row) {
                     return (row.forklift && row.forklift.company ? row.forklift.company.name : '-');
                 }
+            }, {
+                data: 'group',
+                title: '{{ __('messages.group') }}',
+                render: function (data, type, row) {
+                    if (data == null) {
+                        return "<span class='text-danger'>No Group</span>"
+                    } else {
+                        return data.name
+                    }
+                }
             },
             {
                 data: 'operator_id',

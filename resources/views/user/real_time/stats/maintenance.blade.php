@@ -31,13 +31,19 @@
     </style>
 </head>
 <div class="row mb-2">
-    <div class="col-md-2">
-    </div>
     <div class="col-md-8">
     </div>
     <div class="col-md-2">
-        <a href="{{url('/historical/stats/maintenance')}}" class="btn text-light"
-                                        style="background-color:#6B869B; border-radius: 20px;">{{__('messages.previous_periods')}}</a>
+        <select id="warehouse" class="form-control">
+            <option value="">All Warehouse</option>
+            @foreach ($warehouses as $item)
+                <option value="{{ $item->id }}">{{ $item->name }}</option>
+            @endforeach
+        </select>
+    </div>
+    <div class="col-md-2">
+        <a href="{{ url('/historical/stats/maintenance') }}" class="btn text-light"
+            style="background-color:#6B869B; border-radius: 20px;">{{ __('messages.previous_periods') }}</a>
     </div>
 </div>
 <div id="kt_app_content " class="app-content  flex-column-fluid pt-0">
@@ -90,7 +96,7 @@
                     </div>
                     <div class="mb-4 col-md-4" style="min-height: 400px;">
                         <div class="card h-md-100 p-1" dir="ltr">
-                            <div class="card-body row align-items-center" style="min-height:400px">        
+                            <div class="card-body row align-items-center" style="min-height:400px">
                                 <div class="mb-2">
                                     <h4 class="mb-2">{{ __('messages.hours_remaining_for_preventive') }}</h4>
                                     <canvas id="preventiveChart" height="250" width="250"></canvas>
@@ -101,64 +107,65 @@
                     <div class="mb-4 col-md-4" style="min-height: 400px;">
                         <div class="card h-md-100 p-1" dir="ltr">
 
-                        <div class="card-body row align-items-center" style="min-height:400px">  
-                            <div class="mb-2">
-                                <h4>{{ __('messages.hours_remaining_for_general') }}</h4>
-                                <canvas id="correctiveChart" height="250" width="250"></canvas>
+                            <div class="card-body row align-items-center" style="min-height:400px">
+                                <div class="mb-2">
+                                    <h4>{{ __('messages.hours_remaining_for_general') }}</h4>
+                                    <canvas id="correctiveChart" height="250" width="250"></canvas>
+                                </div>
                             </div>
                         </div>
-                    </div>
                     </div>
                     <div class="mb-4 col-md-4" style="min-height: 400px;">
                         <div class="card h-md-100 p-1" dir="ltr">
 
-                        <div class="card-body row align-items-center" style="min-height:400px">  
-                            <div class="col-md-12 mb-2">
-                                <h3 class="mb-3">{{ __('messages.alarms') }}</h3>
-                                <div class=" row">
-                                    <div class="col-md-12">
-                                        <p class="fs-4 bold-20"> {{ __('messages.temperature') }}</p>
-                                        <h2 class="p-2 " style="color:#2d6e66" id="temperature_count"> 0</h2>
+                            <div class="card-body row align-items-center" style="min-height:400px">
+                                <div class="col-md-12 mb-2">
+                                    <h3 class="mb-3">{{ __('messages.alarms') }}</h3>
+                                    <div class=" row">
+                                        <div class="col-md-12">
+                                            <p class="fs-4 bold-20"> {{ __('messages.temperature') }}</p>
+                                            <h2 class="p-2 " style="color:#2d6e66" id="temperature_count"> 0</h2>
 
-                                    </div>
+                                        </div>
 
-                                    <div class="col-md-12">
-                                        <p class="fs-4 bold-20">{{ __('messages.oil_pressure') }}</p>
-                                        <h2 class="p-2 " style="color:#d7d29f" id="oil_count"> 0</h2>
-                                    </div>
-                                    <div class="col-md-12">
-                                        <p class="fs-4 bold-20">{{ __('messages.transmission') }} </p>
-                                        <h2 class="p-2 " style="    color: #d70504;" id="transmission_count"> 0</h2>
+                                        <div class="col-md-12">
+                                            <p class="fs-4 bold-20">{{ __('messages.oil_pressure') }}</p>
+                                            <h2 class="p-2 " style="color:#d7d29f" id="oil_count"> 0</h2>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <p class="fs-4 bold-20">{{ __('messages.transmission') }} </p>
+                                            <h2 class="p-2 " style="    color: #d70504;" id="transmission_count"> 0
+                                            </h2>
+
+                                        </div>
 
                                     </div>
 
                                 </div>
-
                             </div>
                         </div>
-                    </div>
                     </div>
                     <div class="mb-4 col-md-4" style="min-height: 400px;">
                         <div class="card h-md-100 p-1" dir="ltr">
 
-                        <div class="card-body row align-items-center" style="min-height:400px">  
-                            <div class="mb-2">
-                                <h4>{{ __('messages.odometer_general_forklift') }} </h4>
-                                <canvas id="odometerChart" height="250" width="250"></canvas>
+                            <div class="card-body row align-items-center" style="min-height:400px">
+                                <div class="mb-2">
+                                    <h4>{{ __('messages.odometer_general_forklift') }} </h4>
+                                    <canvas id="odometerChart" height="250" width="250"></canvas>
+                                </div>
                             </div>
                         </div>
-                    </div>
                     </div>
                     <div class="mb-4 col-md-4" style="min-height: 400px;">
                         <div class="card h-md-100 p-1" dir="ltr">
 
-                        <div class="card-body row align-items-center" style="min-height:400px">  
-                            <div class="col-md-12 mb-2">
-                                <h4>{{ __('messages.accumulated_hours') }}</h4>
-                                <canvas id="accumulatedChart" height="250" width="250"></canvas>
+                            <div class="card-body row align-items-center" style="min-height:400px">
+                                <div class="col-md-12 mb-2">
+                                    <h4>{{ __('messages.accumulated_hours') }}</h4>
+                                    <canvas id="accumulatedChart" height="250" width="250"></canvas>
+                                </div>
                             </div>
                         </div>
-                    </div>
                     </div>
                 </div>
 
@@ -180,19 +187,27 @@
     $("#real_time_main_menu").addClass("menu-item-open");
     $("#stats_main_menu").addClass("menu-item-open");
     $("#stats_maintenance_menu").addClass("menu-item-active");
-    
-    $("#search").on('click', function() {
+
+    $("#warehouse").on('change', function() {
+        maintenance() 
+        nextPreventive()
+        nextCorrective()
+        odometerMaintenance()
+        accumulatedHours()
         alarms()
-        maintenance()
     });
+
 
     maintenance()
 
     function maintenance() {
         $.ajax({
-            url: "{{ url('/stats/maintenance/count') }}"  + "/" + $("#from").val() + "/" + $("#to").val(),
+            url: "{{ url('/stats/maintenance/count') }}" + "/" + $("#from").val() + "/" + $("#to").val(),
             method: "GET",
             dataType: "json",
+            data: {
+                warehouse: $("#warehouse").val(),
+            },
             success: function(data) {
                 $("#maintenance_count").html(data.maintenance.length)
                 let percentage = (data.maintenance.length / data.all) * 100
@@ -204,6 +219,7 @@
         });
     }
 
+    var myChartPreventive = null
 
     nextPreventive()
 
@@ -212,10 +228,13 @@
             url: "{{ url('/stats/maintenance/next/preventive') }}",
             method: "GET",
             dataType: "json",
+            data: {
+                warehouse: $("#warehouse").val(),
+            },
             success: function(data) {
 
                 var values = [0, 0, 0, 0, 0, 0];
-                 Object.keys(data).forEach(key => {
+                Object.keys(data).forEach(key => {
                     const value = data[key];
                     if (value.hours < 26) {
                         values[4]++
@@ -242,7 +261,11 @@
                 var ctx = document.getElementById('preventiveChart').getContext('2d');
 
                 // Create the chart
-                var myChart = new Chart(ctx, {
+                if (myChartPreventive != null) {
+                    myChartPreventive.destroy();
+                }
+
+                myChartPreventive = new Chart(ctx, {
                     type: 'bar',
                     data: {
                         labels: range,
@@ -292,11 +315,16 @@
 
     nextCorrective()
 
+    var myChartCorrective = null
+
     function nextCorrective() {
         $.ajax({
             url: "{{ url('/stats/maintenance/next/general') }}",
             method: "GET",
             dataType: "json",
+            data: {
+                warehouse: $("#warehouse").val(),
+            },
             success: function(data) {
 
                 var values = [0, 0, 0, 0, 0, 0];
@@ -320,12 +348,16 @@
                 var range = ['{{ __('messages.more_than_1000') }}', "501-1000", "251-500", "101-250",
                     "0-100"
                 ];
-               
+
                 // Get the canvas element
                 var ctx = document.getElementById('correctiveChart').getContext('2d');
 
+                if (myChartCorrective != null) {
+                    myChartCorrective.destroy();
+                }
+
                 // Create the chart
-                var myChart = new Chart(ctx, {
+                myChartCorrective = new Chart(ctx, {
                     type: 'bar',
                     data: {
                         labels: range,
@@ -376,15 +408,19 @@
 
     odometerMaintenance()
 
+    var myChartodometerMaintenance = null
     function odometerMaintenance() {
         $.ajax({
             url: "{{ url('/stats/maintenance/odometer') }}",
             method: "GET",
             dataType: "json",
+            data: {
+                warehouse: $("#warehouse").val(),
+            },
             success: function(data) {
 
                 var values = [0, 0, 0, 0, 0, 0];
-                
+
                 Object.keys(data).forEach(key => {
                     const value = data[key];
                     if (value.current_engine_hours < 100) {
@@ -403,7 +439,7 @@
 
                     }
                 });
-               
+
                 // Example range values
                 var range = ['{{ __('messages.more_than_1000') }}', "501-1000", "251-500", "101-250",
                     "0-100"
@@ -411,8 +447,11 @@
                 // Get the canvas element
                 var ctx = document.getElementById('odometerChart').getContext('2d');
 
-                // Create the chart
-                var myChart = new Chart(ctx, {
+
+                if (myChartodometerMaintenance != null) {
+                    myChartodometerMaintenance.destroy();
+                } 
+                myChartodometerMaintenance = new Chart(ctx, {
                     type: 'bar',
                     data: {
                         labels: range,
@@ -459,11 +498,15 @@
 
     accumulatedHours()
 
+    var myChartaccumulatedHours = null
     function accumulatedHours() {
         $.ajax({
             url: "{{ url('/stats/maintenance/accumulated/hours') }}",
             method: "GET",
             dataType: "json",
+            data: {
+                warehouse: $("#warehouse").val(),
+            },
             success: function(data) {
 
 
@@ -476,13 +519,17 @@
                     labels.push(value[1]);
                     values.push(value[0]);
                 });
-               
+
 
                 // Get the canvas element
                 var ctx = document.getElementById('accumulatedChart').getContext('2d');
 
+
+                if (myChartaccumulatedHours != null) {
+                    myChartaccumulatedHours.destroy();
+                }
                 // Create the chart
-                var myChart = new Chart(ctx, {
+                myChartaccumulatedHours = new Chart(ctx, {
                     type: 'bar',
                     data: {
                         labels: labels,
@@ -526,11 +573,14 @@
 
     alarms()
 
-    function alarms() {
+    function alarms() { 
         $.ajax({
-            url: "{{ url('stats/maintenance/alarms') }}"  + "/" + $("#from").val() + "/" + $("#to").val(),
+            url: "{{ url('stats/maintenance/alarms') }}" + "/" + $("#from").val() + "/" + $("#to").val(),
             method: "GET",
             dataType: "json",
+            data: {
+                warehouse: $("#warehouse").val(),
+            },
             success: function(data) {
 
                 $("#temperature_count").html(data.temperature)

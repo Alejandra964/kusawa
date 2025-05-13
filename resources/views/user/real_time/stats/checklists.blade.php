@@ -29,9 +29,15 @@
     </style>
 </head>
 <div class="row mb-2">
-    <div class="col-md-2">
-    </div>
     <div class="col-md-8">
+    </div>
+    <div class="col-md-2">
+        <select id="warehouse" class="form-control">
+            <option value="">All Warehouse</option>
+            @foreach ($warehouses as $item)
+                <option value="{{ $item->id }}">{{ $item->name }}</option>
+            @endforeach
+        </select>
     </div>
     <div class="col-md-2">
         <a href="{{url('/historical/stats/checklists')}}" class="btn text-light"
@@ -161,11 +167,13 @@
     $("#stats_main_menu").addClass("menu-item-open");
     $("#stats_checklists_menu").addClass("menu-item-active");
 
-    $("#search").on('click', function() {
+    $("#warehouse").on('change', function() {
         countChecklists()
         distribution()
         remark()
     });
+
+
 
     countChecklists()
 
@@ -174,6 +182,9 @@
             url: "{{ url('/stats/checklists/count') }}" + "/" + $("#from").val() + "/" + $("#to").val(),
             method: "GET",
             dataType: "json",
+            data: {
+                warehouse: $("#warehouse").val(),
+            },
             success: function(data) {
 
                 $("#no_comments_count").html(data.no_comments)
@@ -190,6 +201,9 @@
             url: "{{ url('/stats/checklists/distribution') }}" + "/" + $("#from").val() + "/" + $("#to").val(),
             method: "GET",
             dataType: "json",
+            data: {
+                warehouse: $("#warehouse").val(),
+            },
             success: function(data) {
 
 
@@ -278,6 +292,9 @@
             url: "{{ url('/stats/checklists/remark') }}" + "/" + $("#from").val() + "/" + $("#to").val(),
             method: "GET",
             dataType: "json",
+            data: {
+                warehouse: $("#warehouse").val(),
+            },
             success: function(data) {
 
 

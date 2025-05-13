@@ -138,6 +138,10 @@ return [
     'manage_operators' => 'Administrar Operadores',
     'total_operators' => 'Total Operadores',
     'i_button' => 'Llave&nbsp;iButton',
+
+    "group" => 'Grupo',
+    "sub_group" => 'Subgrupo',
+    
     'license' => 'Licencia',
     'driving' => 'Conduciendo',
     'operator_id' => 'Cédulade&nbsp;Identidad',

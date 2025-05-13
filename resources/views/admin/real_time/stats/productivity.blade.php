@@ -62,13 +62,19 @@
     </style>
 </head>
 <div class="row mb-2">
-    <div class="col-md-2">
-    </div>
     <div class="col-md-8">
     </div>
     <div class="col-md-2">
-        <a href="{{url('admin/historical/stats/productivity')}}" class="btn text-light"
-                                        style="background-color:#6B869B; border-radius: 20px;">{{__('messages.previous_periods')}}</a>
+        <select id="warehouse" class="form-control">
+            <option value="">All Warehouse</option>
+            @foreach ($warehouses as $item)
+                <option value="{{ $item->id }}">{{ $item->name }}</option>
+            @endforeach
+        </select>
+    </div>
+    <div class="col-md-2">
+        <a href="{{ url('admin/historical/stats/productivity') }}" class="btn text-light"
+            style="background-color:#6B869B; border-radius: 20px;">{{ __('messages.previous_periods') }}</a>
     </div>
 </div>
 <div id="kt_app_content_container" class="app-container  container-xxl ">
@@ -261,8 +267,10 @@
     $("#stats_main_menu").addClass("menu-item-open");
     $("#stats_productivity_menu").addClass("menu-item-active");
 
-    $("#search").on('click', function () {
+
+    $("#warehouse").on('change', function() {
         grossUtilization()
+        utilization()
         idle_events()
     });
     utilization()
@@ -273,8 +281,11 @@
         $.ajax({
             url: "{{ url('admin/dashboard/fleet/utilization') }}",
             method: "GET",
+            data: {
+                warehouse: $("#warehouse").val(),
+            },
             dataType: "json",
-            success: function (data) {
+            success: function(data) {
                 // var percentage = 100 * data.fit / (data.fit + data.not)
                 // var value = data.fit.toFixed(0);
                 // var minValue = 0;
@@ -282,7 +293,7 @@
                 var container = $("#progress_one");
                 var bar = container.find(".bar");
                 var val = container.find("#heading_one");
-                var perc = data
+                var perc = data.fleet_utilization
                 $({
                     p: 0
                 }).animate({
@@ -290,7 +301,7 @@
                 }, {
                     duration: 1500,
                     easing: "swing",
-                    step: function (p) {
+                    step: function(p) {
                         bar.css({
                             transform: "rotate(" + (45 + p * 1.8) + "deg)",
                         });
@@ -310,8 +321,11 @@
             url: "{{ url('admin/stats/productivity/idle/events') }}" + "/" + $("#from").val() + "/" + $("#to")
                 .val(),
             method: "GET",
+            data: {
+                warehouse: $("#warehouse").val(),
+            },
             dataType: "json",
-            success: function (data) {
+            success: function(data) {
                 $("#idle_events").html(data);
             }
         });
@@ -328,8 +342,11 @@
             url: "{{ url('admin/stats/productivity/gross/utilization') }}" + "/" + $("#from").val() + "/" + $(
                 "#to").val(),
             method: "GET",
+            data: {
+                warehouse: $("#warehouse").val(),
+            },
             dataType: "json",
-            success: function (data) {
+            success: function(data) {
 
                 $("#heading_five").html(data.moving);
 
@@ -345,7 +362,7 @@
                 }, {
                     duration: 700,
                     easing: "swing",
-                    step: function (p) {
+                    step: function(p) {
                         bar1.css({
                             transform: "rotate(" + (45 + p * 1.8) +
                                 "deg)",
@@ -400,7 +417,7 @@
                     }, {
                         duration: 500,
                         easing: "swing",
-                        step: function (p) {
+                        step: function(p) {
                             $bar.css({
                                 transform: "rotate(" + (45 + p * 1.8) +
                                     "deg)",

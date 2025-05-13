@@ -29,9 +29,15 @@
     </style>
 </head>
 <div class="row mb-2">
-    <div class="col-md-2">
-    </div>
     <div class="col-md-8">
+    </div>
+ <div class="col-md-2">
+        <select  id="warehouse" class="form-control">
+            <option value="">All Warehouse</option>
+            @foreach ($warehouses as $item)
+            <option value="{{$item->id}}">{{$item->name}}</option>
+            @endforeach
+        </select>
     </div>
     <div class="col-md-2">
         <a href="{{url('admin/historical/stats/control')}}" class="btn text-light"
@@ -716,17 +722,24 @@
     // };
     // L.control.layers(baseMaps).addTo(leaflet);
 
-    $("#search").on('click', function() {
+   $("#warehouse").on('change', function() {
         getAlarms()
+        ignition()
+        status()
         idle_operators()
     });
 
+
     status()
 
+    var statusChart = null;
     function status() {
         $.ajax({
             url: "{{ url('admin/stats/control/status') }}",
             method: "GET",
+            data: {
+                warehouse: $("#warehouse").val(),
+            },
             dataType: "json",
             success: function(data) {
 
@@ -762,8 +775,11 @@
                 labels.push("Maintenance");
                 values.push(data.maintenance);
 
+                if(statusChart) {
+                    statusChart.destroy();
+                }
 
-                var chart = new ApexCharts(document.querySelector("#statusChart"), {
+                statusChart = new ApexCharts(document.querySelector("#statusChart"), {
                     series: values,
                     chart: {
                         width: 620,
@@ -812,12 +828,12 @@
                         show: true,
                     }
                 });
-                chart.render();
+                statusChart.render();
                 var total_fleet = data.moving + data.idle + data.maintenance + data.transit + data.no_data +
                     data.shutdown
                 $("#total-fleet-status").html("<h2 class='px-5'>" + (total_fleet) +
                     "</h2>{{ __('messages.forklifts') }}")
-                chart.updateSeries([data.moving, data.idle, data.shutdown, data.maintenance, data.transit,
+                statusChart.updateSeries([data.moving, data.idle, data.shutdown, data.maintenance, data.transit,
                     data.no_data
                 ]);
 
@@ -830,10 +846,15 @@
 
     ignition()
 
+    var myCignitionOnCharthart = null;
+    var ignitionOffChart = null;
     function ignition() {
         $.ajax({
             url: "{{ url('/admin/stats/control/ignition') }}",
             method: "GET",
+            data: {
+                warehouse: $("#warehouse").val(),
+            },
             dataType: "json",
             success: function(data) {
                 var labels = [];
@@ -851,8 +872,12 @@
                 // Get the canvas element
                 var ctx = document.getElementById('ignitionOnChart').getContext('2d');
 
+                // Destroy the previous chart if it exists
+                if (myCignitionOnCharthart) {
+                    myCignitionOnCharthart.destroy();
+                }
                 // Create the chart
-                var myChart = new Chart(ctx, {
+                myCignitionOnCharthart = new Chart(ctx, {
                     type: 'bar',
                     data: {
                         labels: labels,
@@ -922,8 +947,12 @@
                 // Get the canvas element
                 var ctx = document.getElementById('ignitionOffChart').getContext('2d');
 
+                // Destroy the previous chart if it exists
+                if (ignitionOffChart) {
+                    ignitionOffChart.destroy();
+                }
                 // Create the chart
-                var myChart = new Chart(ctx, {
+                ignitionOffChart = new Chart(ctx, {
                     type: 'bar',
                     data: {
                         labels: labels,
@@ -987,6 +1016,9 @@
         $.ajax({
             url: "{{ url('admin/devices/distance') }}",
             method: "GET",
+            data: {
+                warehouse: $("#warehouse").val(),
+            },
             dataType: "json",
             success: function(data) {
 
@@ -999,6 +1031,9 @@
         $.ajax({
             url: "{{ url('admin/stats/operator/idling') }}" + "/" + $("#from").val() + "/" + $("#to").val(),
             method: "GET",
+            data: {
+                warehouse: $("#warehouse").val(),
+            },
             dataType: "json",
             success: function(data) {
 
@@ -1041,6 +1076,9 @@
         $.ajax({
             url: "{{ url('admin/stats/events/locations') }}" + "/" + $("#from").val() + "/" + $("#to").val(),
             method: "GET",
+            data: {
+                warehouse: $("#warehouse").val(),
+            },
             dataType: "json",
             success: function(data) {
 

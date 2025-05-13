@@ -12,6 +12,7 @@ use App\Models\Maintenance;
 use App\Models\OperatorUsage;
 use App\Models\Parameter;
 use App\Models\User;
+use App\Models\Warehouse;
 use App\Models\Weight;
 use App\Services\TcDeviceService;
 use Auth;
@@ -57,7 +58,7 @@ class ReportController extends Controller
         }
         return 0;
     }
-    
+
     function convertStringToPattern($input)
     {
         return $input;
@@ -79,12 +80,18 @@ class ReportController extends Controller
     }
     public function checklists()
     {
-        return view('admin.real_time.stats.checklists');
+        $warehouses = Warehouse::all();
+        return view('admin.real_time.stats.checklists', compact('warehouses'));
     }
 
     public function countChecklists($from, $to)
     {
-        $response = ForkliftInspection::where('rotuine', 1)->whereDate('forklift_inspections.created_at', '>=', $from)
+        $forklift = Forklift::where('id', '>', 0);
+        if (request()->has('warehouse') && request()->warehouse != null) {
+            $forklift = $forklift->where('warehouse_id', request()->warehouse);
+        }
+        $forklift = $forklift->pluck('id')->toArray();
+        $response = ForkliftInspection::whereIn('forklift_id', $forklift)->where('rotuine', 1)->whereDate('forklift_inspections.created_at', '>=', $from)
             ->whereDate('forklift_inspections.created_at', '<=', $to)
             ->with('bad')
             ->get();
@@ -103,15 +110,16 @@ class ReportController extends Controller
         return $data;
     }
 
-    public function distribution($from, $to)
+    public function distribution(Request $request,$from, $to)
     {
         $columns = ['radiator_level', 'engine_oil', 'hydraulic_oil', 'brake_fluid', 'battery_electrolyte', 'fuel', 'Leaks', 'mast_chains', 'hydraulic_drive', 'hydraulic_hoses', 'mirrors', 'pedals', 'tires', 'forks', 'retro_horn', 'flasher_beacon'];
         $data = [];
-        $response = ForkliftInspection::whereIn('forklift_id', function ($query) {
-            $query->select('id')
-                ->from('forklifts')
-                ->where('id', '>', 0)->pluck('id');
-        })
+        $forklift = Forklift::where('id', '>', 0);
+        if ($request->has('warehouse') && request()->warehouse != null) {
+            $forklift = $forklift->where('warehouse_id', request()->warehouse);
+        }
+        $forklift = $forklift->pluck('id')->toArray();
+        $response = ForkliftInspection::whereIn('forklift_id', $forklift)
             ->whereDate('forklift_inspections.created_at', '>=', $from)
             ->whereDate('forklift_inspections.created_at', '<=', $to)
             ->where('rotuine', 1)
@@ -142,18 +150,19 @@ class ReportController extends Controller
         return $data;
     }
 
-    public function remark($from, $to)
+    public function remark(Request $request,$from, $to)
     {
         $columns = [];
 
         $data = [];
+         $forklift = Forklift::where('id', '>', 0);
+        if ($request->has('warehouse') && request()->warehouse != null) {
+            $forklift = $forklift->where('warehouse_id', request()->warehouse);
+        }
+        $forklift = $forklift->pluck('id')->toArray();
 
 
-        $response = ForkliftInspection::whereIn('forklift_id', function ($query) {
-            $query->select('id')
-                ->from('forklifts')
-                ->where('id', '>', 0)->pluck('id');
-        })
+        $response = ForkliftInspection::whereIn('forklift_id', $forklift)
             ->whereDate('forklift_inspections.created_at', '>=', $from)
             ->whereDate('forklift_inspections.created_at', '<=', $to)
 
@@ -185,12 +194,18 @@ class ReportController extends Controller
 
     public function control()
     {
-        return view('admin.real_time.stats.control');
+        $warehouses = Warehouse::all();
+        return view('admin.real_time.stats.control', compact('warehouses'));
     }
 
     public function status(Request $request)
     {
-        $forklifts = Forklift::with('device')->get();
+        $forklifts = Forklift::with('device');
+        if ($request->has('warehouse') && request()->warehouse != null) {
+            $forklifts = $forklifts->where('warehouse_id', request()->warehouse);
+        }
+        $forklifts = $forklifts->get();
+
         $status['no_data'] = 0;
         $status['maintenance'] = 0;
         $status['transit'] = 0;
@@ -257,8 +272,14 @@ class ReportController extends Controller
 
     public function ignition(Request $request)
     {
-        $forklift = Forklift::where('status', '!=', "Maintenance")->with('device')->get();
-        $maintenance = Forklift::where('status', "Maintenance")->with('device')->get();
+        $forklift = Forklift::where('status', '!=', "Maintenance")->with('device');
+        $maintenance = Forklift::where('status', "Maintenance")->with('device');
+        if ($request->has('warehouse') && request()->warehouse != null) {
+            $forklift = $forklift->where('warehouse_id', request()->warehouse);
+            $maintenance = $maintenance->where('warehouse_id', request()->warehouse);
+        }
+        $forklift = $forklift->get();
+        $maintenance = $maintenance->get();
         $device_ids = [];
         $maintenance_device_ids = [];
         foreach ($maintenance as $key => $value) {
@@ -297,7 +318,7 @@ class ReportController extends Controller
     //     $from = $from . 'T04:00:00Z';
     //     $to = date('Y-m-d', strtotime($to . '+1 day'));
     //     $to = $to . 'T04:00:00Z';
-        // $trips = $this->TcDeviceService->trips($device_ids, $from, $to);
+    // $trips = $this->TcDeviceService->trips($device_ids, $from, $to);
     //     $hours = 0;
     //     foreach ($trips as $value) {
     //         $hours += $value['totalDuration'];
@@ -322,10 +343,16 @@ class ReportController extends Controller
         ];
     }
 
-    public function idleEvents($from, $to)
+    public function idleEvents(Request $request, $from, $to)
     {
-        $operator = User::where('type', "Forklift Operator")->with('company')->get();
-        $forklift = Forklift::where('id', '>', 0)->with('device')->get();
+        $operator = User::where('type', "Forklift Operator")->with('company');
+        $forklift = Forklift::where('id', '>', 0)->with('device');
+        if ($request->has('warehouse') && request()->warehouse != null) {
+            $operator = $operator->where('warehouse_id', request()->warehouse);
+            $forklift = $forklift->where('warehouse_id', request()->warehouse);
+        }
+        $operator = $operator->get();
+        $forklift = $forklift->get();
         $device_ids = [];
         $response = [];
         foreach ($forklift as $value) {
@@ -355,7 +382,11 @@ class ReportController extends Controller
 
     public function eventsLocations($from, $to)
     {
-        $forklifts = Forklift::where('id', '>', 0)->with('device')->get();
+        $forklifts = Forklift::where('id', '>', 0)->with('device');
+        if (request()->has('warehouse') && request()->warehouse != null) {
+            $forklifts = $forklifts->where('warehouse_id', request()->warehouse);
+        }
+        $forklifts = $forklifts->get();
         $devices = [];
         foreach ($forklifts as $value) {
             if ($value->device != null) {
@@ -367,7 +398,12 @@ class ReportController extends Controller
         $to = $to . ' 23:59:59';
         $events = $this->TcDeviceService->eventsLocations($devices, $from, date('Y-m-d', strtotime($to . " +1 day")) . " 04:00:00");
 
-        $operators = User::where('type', 'Forklift Operator')->get();
+        $operators = User::where('type', 'Forklift Operator');
+        if (request()->has('warehouse') && request()->warehouse != null) {
+            $operators = $operators->where('warehouse_id', request()->warehouse);
+        }
+        $operators = $operators->get();
+
         foreach ($forklifts as $forklift) {
             if ($forklift->device != null) {
                 foreach ($events['idle'] as &$idle) {
@@ -437,16 +473,20 @@ class ReportController extends Controller
 
     public function maintenance()
     {
-        return view('admin.real_time.stats.maintenance');
+        $warehouses = Warehouse::all();
+        return view('admin.real_time.stats.maintenance', compact('warehouses'));
     }
 
-    public function maintenanceCount($from, $to)
+    public function maintenanceCount(Request $request, $from, $to)
     {
         $from .= " 00:00:00";
         $to .= " 23:59:00";
-        $forklift_id = Forklift::pluck('id');
-        $forklifts['all'] = Forklift::where('id', '>', 0)->count();
-        $forklifts['maintenance'] = Forklift::where('status', 'Maintenance')->with('closest_maintenance')->get();
+        $forklift_id = Forklift::pluck('id')->toArray();
+        if ($request->has('warehouse') && request()->warehouse != null) {
+            $forklift_id = Forklift::where('warehouse_id', request()->warehouse)->pluck('id')->toArray();
+        }
+        $forklifts['all'] = count($forklift_id);
+        $forklifts['maintenance'] = Forklift::whereIn('id', $forklift_id)->where('status', 'Maintenance')->with('closest_maintenance')->get();
         $forklifts['preventive'] = Maintenance::whereIn('forklift_id', $forklift_id)
             ->where('status', 1)
             ->where('preventive', 1)
@@ -471,9 +511,14 @@ class ReportController extends Controller
         return $forklifts;
     }
 
-    public function nextPreventiveHours()
+    public function nextPreventiveHours(Request $request)
     {
-        $data = Maintenance::where('id', '>', 0)->where('preventive', 1)->with('forklift', 'forklift.device')->whereNull('completed_at')->orderBy('created_at', 'DESC')->get();
+        $forklift = Forklift::where('id', '>', 0);
+        if ($request->has('warehouse') && request()->warehouse != null) {
+            $forklift = $forklift->where('warehouse_id', request()->warehouse);
+        }
+        $forklift = $forklift->pluck('id')->toArray();
+        $data = Maintenance::whereIn('forklift_id', $forklift)->where('preventive', 1)->with('forklift', 'forklift.device')->whereNull('completed_at')->orderBy('created_at', 'DESC')->get();
         $response = $this->TcDeviceService->positions();
         foreach ($data as &$value) {
             foreach ($response as $val) {
@@ -500,9 +545,15 @@ class ReportController extends Controller
         return $response;
     }
 
-    public function nextGeneralHours()
+    public function nextGeneralHours(Request $request)
     {
-        $data = Maintenance::where('id', '>', 0)->where('preventive', 0)->with('forklift', 'forklift.device')->whereNull('completed_at')->orderBy('created_at', 'DESC')->get();
+        $forklift = Forklift::where('id', '>', 0);
+        if ($request->has('warehouse') && request()->warehouse != null) {
+            $forklift = $forklift->where('warehouse_id', request()->warehouse);
+        }
+        $forklift = $forklift->pluck('id')->toArray();
+
+        $data = Maintenance::whereIn('forklift_id', $forklift)->where('preventive', 0)->with('forklift', 'forklift.device')->whereNull('completed_at')->orderBy('created_at', 'DESC')->get();
         $response = $this->TcDeviceService->positions();
         foreach ($data as &$value) {
             foreach ($response as $val) {
@@ -529,9 +580,16 @@ class ReportController extends Controller
         return $response;
     }
 
-    public function odometerMaintenance()
+    public function odometerMaintenance(Request $request)
     {
-        $data = Maintenance::where('id', '>', 0)->where('preventive', 0)->with('forklift', 'forklift.device')->orderBy('created_at', 'DESC')->get();
+        $forklift = Forklift::where('id', '>', 0);
+        if ($request->has('warehouse') && request()->warehouse != null) {
+            $forklift = $forklift->where('warehouse_id', request()->warehouse);
+        }
+        $forklift = $forklift->pluck('id')->toArray();
+
+
+        $data = Maintenance::whereIn('forklift_id', $forklift)->where('preventive', 0)->with('forklift', 'forklift.device')->orderBy('created_at', 'DESC')->get();
         $response = $this->TcDeviceService->positions();
         foreach ($data as &$value) {
             foreach ($response as $val) {
@@ -553,7 +611,11 @@ class ReportController extends Controller
     {
         $from = $from . 'T04:00:00Z';
         $to = $to . 'T23:59:59Z';
-        $forklift = Forklift::where('device_id', '!=', null)->with('device')->get();
+        $forklift = Forklift::where('device_id', '!=', null);
+        if (request()->has('warehouse') && request()->warehouse != null) {
+            $forklift = $forklift->where('warehouse_id', request()->warehouse);
+        }
+        $forklift = $forklift->with('device')->get();
         $device_ids = '';
         foreach ($forklift as $key => $value) {
             if ($value->device != null) {
@@ -580,9 +642,13 @@ class ReportController extends Controller
         return $response;
     }
 
-    public function accumulatedHours()
+    public function accumulatedHours(Request $request)
     {
-        $data = Forklift::where('id', '>', 0)->with('device')->get();
+        $data = Forklift::where('id', '>', 0);
+        if ($request->has('warehouse') && request()->warehouse != null) {
+            $data = $data->where('warehouse_id', request()->warehouse);
+        }
+        $data = $data->with('device')->get();
         $response = $this->TcDeviceService->positions();
         $brands = [];
         foreach ($data as &$value) {
@@ -600,7 +666,8 @@ class ReportController extends Controller
 
     public function productivity()
     {
-        return view('admin.real_time.stats.productivity');
+        $warehouses = Warehouse::all();
+        return view('admin.real_time.stats.productivity', compact('warehouses'));
     }
     public function utilization($from, $to)
     {
@@ -647,12 +714,15 @@ class ReportController extends Controller
     public function grossUtilization($from, $to)
     {
 
-        $forklift = Forklift::where('id', ">", 0)
-            ->with('device')
-            ->get();
+        $forklift = Forklift::where('id', ">", 0);
+        $operator_ids = Forklift::where('id', ">", 0);
+        if (request()->has('warehouse') && request()->warehouse != null) {
+            $forklift = $forklift->where('warehouse_id', request()->warehouse);
+            $operator_ids = $operator_ids->where('warehouse_id', request()->warehouse);
+        }
+        $forklift = $forklift->with('device')->get();
+        $operator_ids = $operator_ids->pluck('id')->toArray();
 
-        $operator_ids = Forklift::where('id', ">", 0)
-            ->pluck('operator_id');
         $operators = [];
         foreach ($operator_ids as $idsString) {
             $ids = explode(',', trim($idsString, ','));
@@ -707,7 +777,6 @@ class ReportController extends Controller
 
             $shift_hours = ($trip['totalDuration'] / $daysDifference) > 8 ? 16 : $shift_hours;
             $percent_utilization += (int) ($trip['totalDuration'] * 100 / ($shift_hours * $daysDifference));
-
         }
         $percent_utilization = $percent_utilization / $counter;
 
@@ -730,9 +799,13 @@ class ReportController extends Controller
         return $data;
     }
 
-    public function idlingEvents($from, $to)
+    public function idlingEvents(Request $request, $from, $to)
     {
-        $forklift = Forklift::where('id', '>', 0)->with('device')->get();
+        $forklift = Forklift::where('id', '>', 0);
+        if ($request->has('warehouse') && request()->warehouse != null) {
+            $forklift = $forklift->where('warehouse_id', request()->warehouse);
+        }
+        $forklift = $forklift->with('device')->get();
         $device_ids = '';
         foreach ($forklift as $value) {
             if (isset($value->device)) {
@@ -747,36 +820,62 @@ class ReportController extends Controller
 
     public function security()
     {
-        return view('admin.real_time.stats.security');
+        $warehouses = Warehouse::all();
+        return view('admin.real_time.stats.security', compact('warehouses'));
     }
-    public function operator()
+    public function operator(Request $request)
     {
         $users['training'] = User::where('type', 'Forklift Operator')
             ->where(function ($query) {
                 $query->whereNull('training_expiry')
                     ->orWhere('training_expiry', '<=', now());
-            })
-            ->count();
+            });
+        if ($request->has('warehouse') && request()->warehouse != null) {
+            $users['training'] = $users['training']->where('warehouse_id', $request->warehouse);
+        }
+        $users['training'] = $users['training']->count();
         // dd($users);
         $users['id'] = User::where('type', 'Forklift Operator')
             ->where(function ($query) {
                 $query->whereNull('id_expiry')
                     ->orWhere('id_expiry', '<=', now());
-            })
-            ->count();
+            });
+        if ($request->has('warehouse') && request()->warehouse != null) {
+            $users['id'] = $users['id']->where('warehouse_id', $request->warehouse);
+        }
+        $users['id'] = $users['id']->count();
+
         $users['license'] = User::where('type', 'Forklift Operator')
             ->where(function ($query) {
                 $query->whereNull('license_expiry')
                     ->orWhere('license_expiry', '<=', now());
-            })
-            ->count();
-        $users['total'] = User::where('type', 'Forklift Operator')->count();
+            });
+        if ($request->has('warehouse') && request()->warehouse != null) {
+            $users['license'] = $users['license']->where('warehouse_id', $request->warehouse);
+        }
+        $users['license'] = $users['license']->count();
+
+        $users['total'] = User::where('type', 'Forklift Operator');
+        if ($request->has('warehouse') && request()->warehouse != null) {
+            $users['total'] = $users['total']->where('warehouse_id', $request->warehouse);
+        }
+        $users['total'] = $users['total']->count();
 
         return $users;
     }
 
-    public function geofence($from, $to)
+    public function geofence(Request $request, $from, $to)
     {
+        $forklifts = Forklift::where('id', '>', 0)->with('device');
+        if ($request->has('warehouse') && $request->warehouse != null) {
+            $forklifts = $forklifts->where('warehouse_id', $request->warehouse);
+        }
+        $forklifts = $forklifts->get();
+        foreach ($forklifts as $value) {
+            if ($value->device != null) {
+                $devices[] = $value->device->tc_device_id;
+            }
+        }
 
         $from = $from . 'T04:00:00Z';
         $to = $to . 'T23:59:59Z';
@@ -784,6 +883,7 @@ class ReportController extends Controller
         $results = DB::connection('server_db')->table('tc_events')
             ->select('tc_events.*', 'tc_positions.*')
             ->where('tc_events.eventtime', '>=', $from)
+            ->whereIn('tc_events.deviceid', $devices)
             ->where('tc_events.eventtime', '<=', date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z")
             ->whereIn('tc_events.type', ['geofenceEnter', 'geofenceExit'])
             ->join('tc_positions', 'tc_events.positionid', '=', 'tc_positions.id')
@@ -791,8 +891,18 @@ class ReportController extends Controller
         return $results;
     }
 
-    public function impacts($from, $to)
+    public function impacts(Request $request, $from, $to)
     {
+        $forklifts = Forklift::where('id', '>', 0)->with('device');
+        if ($request->has('warehouse') && $request->warehouse != null) {
+            $forklifts = $forklifts->where('warehouse_id', $request->warehouse);
+        }
+        $forklifts = $forklifts->get();
+        foreach ($forklifts as $value) {
+            if ($value->device != null) {
+                $devices[] = $value->device->tc_device_id;
+            }
+        }
 
         $from = $from . ' 04:00:00';
         $to = $to . ' 23:59:59';
@@ -801,6 +911,7 @@ class ReportController extends Controller
             ->select('tc_events.*', 'tc_positions.*')
             ->where('tc_events.eventtime', '>=', $from)
             ->where('tc_events.eventtime', '<=', date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z")
+            ->whereIn('tc_events.deviceid', $devices)
             ->where('tc_events.attributes', "like", '%crash%')
             ->join('tc_positions', 'tc_events.positionid', '=', 'tc_positions.id')
             ->get();
@@ -808,7 +919,8 @@ class ReportController extends Controller
     }
     public function scoring()
     {
-        return view('admin.real_time.stats.scoring');
+        $warehouses = Warehouse::all();
+        return view('admin.real_time.stats.scoring', compact('warehouses'));
     }
 
     public function forklift_scoring(Request $request)
@@ -824,8 +936,11 @@ class ReportController extends Controller
         $forklift  = Forklift::where('id', '>', 0)
             ->withCount(['corrective' => function ($query) use ($from, $to) {
                 $query->whereBetween('created_at', [$from, $to]);
-            }])
-            ->with('device', 'company', 'warehouse')->withCount('expired_general', 'expired_preventive')->get();
+            }]);
+        if ($request->has('warehouse') && $request->warehouse != null) {
+            $forklift = $forklift->where('warehouse_id', $request->warehouse);
+        }
+        $forklift = $forklift->with('device', 'company', 'warehouse')->withCount('expired_general', 'expired_preventive')->get();
         // dd($forklift);
 
 
@@ -892,14 +1007,13 @@ class ReportController extends Controller
             $current_date = date('Y-m-d', strtotime('-4 hours'));
             $from = $current_date . 'T04:00:00Z';
             $to = date('Y-m-d', strtotime($current_date . "+1 day")) . 'T04:00:00Z';
-
         }
         $fromDate = new DateTime($request->from);
         $toDate = new DateTime($request->to);
 
         $difference = $fromDate->diff($toDate)->days + 1;
 
-        
+
         $inspections = ForkliftInspection::whereIn('operator_id', $operators_ids)
             ->whereBetween('created_at', [$from, $to])
             ->get();
@@ -931,9 +1045,9 @@ class ReportController extends Controller
                 if ($ins->operator_id == $value->id) {
                     if (!in_array($ins->forklift_id, $op_fork_array))
                         $op_fork_array[] = $ins->forklift_id;
-                
+
                     $ins_count++;
-                    $response[$key]->daily_inspection = $ins_count > 0 ? round(($ins_count / count($op_fork_array)),2) : 0;
+                    $response[$key]->daily_inspection = $ins_count > 0 ? round(($ins_count / count($op_fork_array)), 2) : 0;
                 }
             }
             $response[$key]->daily_inspection  = $response[$key]->daily_inspection > 1 ? 1 : 0;
@@ -1181,7 +1295,7 @@ class ReportController extends Controller
                         $idleScore +
                         $accelerationScore +
                         $corneringScore) +
-                        ( ($value->daily_inspection * $weights['daily_checklist']) - $weights['daily_checklist'] ) +
+                    (($value->daily_inspection * $weights['daily_checklist']) - $weights['daily_checklist']) +
                     ($document != 0 ? 0 : (0 - $weights['documentation'])),
                 2,
             );
@@ -1204,12 +1318,17 @@ class ReportController extends Controller
 
     public function documents()
     {
-        return view('admin.real_time.stats.documents');
+        $warehouses = Warehouse::all();
+        return view('admin.real_time.stats.documents', compact('warehouses'));
     }
 
-    public function forklift_documents()
+    public function forklift_documents(Request $request)
     {
-        $forklift = Forklift::where('forklifts.id', '>', 0)->get();
+        $forklift = Forklift::where('forklifts.id', '>', 0);
+        if ($request->has('warehouse') && request()->warehouse != null) {
+            $forklift = $forklift->where('warehouse_id', request()->warehouse);
+        }
+        $forklift = $forklift->with('device')->get();
         $data = [];
         $data['response'] = [];
         $data['expired'] = 0;
@@ -1245,9 +1364,14 @@ class ReportController extends Controller
         return $data;
     }
 
-    public function operator_documents()
+    public function operator_documents(Request $request)
     {
-        $operators = User::where('type', 'Forklift Operator')->get();
+        $operators = User::where('type', 'Forklift Operator');
+        if ($request->has('warehouse') && request()->warehouse != null) {
+            $operators = $operators->where('warehouse_id', $request->warehouse);
+        }
+        $operators = $operators->get();
+
         $data = [];
         $data['response'] = [];
         $data['expired'] = 0;

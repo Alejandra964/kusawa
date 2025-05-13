@@ -29,9 +29,15 @@
     </style>
 </head>
 <div class="row mb-2">
-    <div class="col-md-2">
-    </div>
     <div class="col-md-8">
+    </div>
+    <div class="col-md-2">
+        <select id="warehouse" class="form-control">
+            <option value="">All Warehouse</option>
+            @foreach ($warehouses as $item)
+                <option value="{{ $item->id }}">{{ $item->name }}</option>
+            @endforeach
+        </select>
     </div>
     <div class="col-md-2">
         <a href="{{url('/historical/stats/productivity')}}" class="btn text-light"
@@ -237,11 +243,10 @@
 
 
 
-    $("#search").on('click', function() {
-        // inactivity()
-        grossUtilization()
+    $("#warehouse").on('change', function() {
+        utilization()
         idle_events()
-
+        grossUtilization() 
     });
 
     utilization()
@@ -253,15 +258,18 @@
             url: "{{ url('dashboard/fleet/utilization') }}",
             method: "GET",
             dataType: "json",
+            data: {
+                warehouse: $("#warehouse").val(),
+            },
             success: function(data) {
-                var percentage = 100 * data.fit / (data.fit + data.not)
+                var percentage = data.fleet_utilization 
                 // var value = data.fit.toFixed(0);
                 // var minValue = 0;
                 // var maxValue = data.fit + data.not
                 var container = $("#progress_one");
                 var bar = container.find(".bar");
                 var val = container.find("#heading_one");
-                var perc = data
+                var perc = percentage
                 $({
                     p: 0
                 }).animate({
@@ -291,6 +299,9 @@
                 .val(),
             method: "GET",
             dataType: "json",
+            data: {
+                warehouse: $("#warehouse").val(),
+            },
             success: function(data) {
                 $("#idle_events").html(data);
             }
@@ -307,6 +318,9 @@
                 "#to").val(),
             method: "GET",
             dataType: "json",
+            data: {
+                warehouse: $("#warehouse").val(),
+            },
             success: function(data) {
 
                 $("#heading_five").html(data.moving);

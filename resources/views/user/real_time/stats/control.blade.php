@@ -31,13 +31,19 @@
     </style>
 </head>
 <div class="row mb-2">
-    <div class="col-md-2">
-    </div>
     <div class="col-md-8">
     </div>
     <div class="col-md-2">
-        <a href="{{url('/historical/stats/control')}}" class="btn text-light"
-                                        style="background-color:#6B869B; border-radius: 20px;">{{__('messages.previous_periods')}}</a>
+        <select  id="warehouse" class="form-control">
+            <option value="">All Warehouse</option>
+            @foreach ($warehouses as $item)
+            <option value="{{$item->id}}">{{$item->name}}</option>
+            @endforeach
+        </select>
+    </div>
+    <div class="col-md-2">
+        <a href="{{ url('/historical/stats/control') }}" class="btn text-light"
+            style="background-color:#6B869B; border-radius: 20px;">{{ __('messages.previous_periods') }}</a>
     </div>
 </div>
 <div id="kt_app_content " class="app-content  flex-column-fluid pt-0">
@@ -626,10 +632,7 @@
                             </div>
                         </div>
                     </div>
-                </div>
-
-                {{--
-                        </div> --}}
+                </div> 
             </div>
         </div>
     </div>
@@ -674,7 +677,7 @@
 <script src="https://unpkg.com/leaflet@1.8.0/dist/leaflet.js"
     integrity="sha512-BB3hKbKWOc9Ez/TAwyWxNXeoV9c1v6FIeYiBieIWkpLjauysF18NzgR1MBNBXf8/KABdlkX68nAhlwcDFLGPCQ=="
     crossorigin=""></script>
-<script src="{{asset('assets/js/pages/features/maps/leaflet-heat.min.js')}}" ></script>
+<script src="{{ asset('assets/js/pages/features/maps/leaflet-heat.min.js') }}"></script>
 
 
 
@@ -735,8 +738,10 @@
     // L.control.layers(baseMaps).addTo(leaflet);
 
 
-    $("#search").on('click', function() {
+    $("#warehouse").on('change', function() {
         getAlarms()
+        ignition()
+        status()
         idle_operators()
     });
 
@@ -747,6 +752,9 @@
             url: "{{ url('/stats/control/status') }}",
             method: "GET",
             dataType: "json",
+            data: {
+                warehouse: $("#warehouse").val(),
+            },
             success: function(data) {
 
                 $("#working_count").html(data.moving)
@@ -853,6 +861,9 @@
         $.ajax({
             url: "{{ url('/stats/control/ignition') }}",
             method: "GET",
+            data: {
+                warehouse: $("#warehouse").val(),
+            },
             dataType: "json",
             success: function(data) {
 
@@ -1024,9 +1035,12 @@
             url: "{{ url('/devices/distance') }}",
             method: "GET",
             dataType: "json",
+            data: {
+                warehouse: $("#warehouse").val(),
+            },
             success: function(data) {
 
-                $("#idle_count").html((data.distance) + " km")
+                $("#idle_count").html((data.distance.toFixed(2)) + " km")
 
             }
         })
@@ -1035,6 +1049,9 @@
             url: "{{ url('/stats/operator/idling') }}" + "/" + $("#from").val() + "/" + $("#to").val(),
             method: "GET",
             dataType: "json",
+            data: {
+                warehouse: $("#warehouse").val(),
+            },
             success: function(data) {
 
                 var html = ''
@@ -1075,6 +1092,9 @@
             url: "{{ url('/stats/events/locations') }}" + "/" + $("#from").val() + "/" + $("#to").val(),
             method: "GET",
             dataType: "json",
+            data: {
+                warehouse: $("#warehouse").val(),
+            },
             success: function(data) {
 
                 allAlarms = data
@@ -1169,10 +1189,10 @@
         if (allAlarms.hardBreaking && allAlarms.hardBreaking.length !== 0) {
             let heatmapData = [];
 
-            allAlarms.hardBreaking.forEach((item,index) => {
+            allAlarms.hardBreaking.forEach((item, index) => {
                 if (item.latitude !== null && item.longitude !== null) {
                     // console.log(index);
-                    
+
                     // Add marker
                     const marker = L.marker([item.latitude, item.longitude], {
                         icon: redIcon

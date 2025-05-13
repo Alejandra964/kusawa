@@ -84,7 +84,11 @@ class DashboardController extends Controller
 
     public function distance(Request $request)
     {
-        $forklifts = Forklift::where('company_id', Auth::user()->company_id)->with('device')->get();
+        $forklifts = Forklift::where('company_id', Auth::user()->company_id)->with('device');
+        if($request->has('warehouse') && $request->warehouse != null){
+            $forklifts = $forklifts->where('warehouse_id', $request->warehouse);
+        }
+        $forklifts = $forklifts->get();
         $device_ids = '';
         foreach ($forklifts as $key => $value) {
             if ($value->device != null) {
@@ -219,7 +223,11 @@ class DashboardController extends Controller
         $utcEnd = $now->copy()->setTimezone('UTC');
         // dd($utcStart,$utcEnd,$operatingHours);
 
-        $forklift_ids = Forklift::where('company_id',Auth::user()->company_id)->pluck('id')->toArray();
+        $forklift_ids = Forklift::where('company_id',Auth::user()->company_id);
+        if(request()->has('warehouse') && request()->warehouse != null){
+            $forklift_ids = $forklift_ids->where('warehouse_id',request()->warehouse);
+        }
+        $forklift_ids = $forklift_ids->pluck('id')->toArray();
     
         // dd($now,$utcStart,$utcEnd);
 
