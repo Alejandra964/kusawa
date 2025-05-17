@@ -378,9 +378,11 @@ class ReportController extends Controller
             }
         }
 
+        $geofence_ids = Warehouse::where('company_id', Auth::user()->company_id)->pluck('geofence_id')->toArray();
+
         $from = $from . ' 04:00:00';
         $to = $to . ' 23:59:59';
-        $events = $this->TcDeviceService->eventsLocations($devices, $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
+        $events = $this->TcDeviceService->eventsLocations($devices, $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z", $geofence_ids);
 
         $operators = User::where('company_id', Auth::user()->company_id)->where('type', 'Forklift Operator')->get();
         foreach ($forklifts as $forklift) {

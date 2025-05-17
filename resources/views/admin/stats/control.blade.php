@@ -103,7 +103,7 @@
             <div class="row">
                 <label class="col-md-1" style="  font-weight: bold;  margin-top: 10px;"
                     for="">{{ __('messages.from') }}:</label>
-                <input class="col-md-4 form-control " id="from" type="date" value="{{ date('Y-m-d',strtotime('-2 day')) }}">
+                <input class="col-md-4 form-control " id="from" type="date" value="{{ date('Y-m-d',strtotime('-1 day')) }}">
 
                 <label class="col-md-1" style="font-weight: bold;margin-left: 80px;margin-top: 10px;"
                     for="">{{ __('messages.to') }}:</label>

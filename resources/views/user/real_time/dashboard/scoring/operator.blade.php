@@ -205,17 +205,17 @@
 
                                                 <div class="dropdown-menu">
                                                     @php
-                                                        $selectedWarehouse = request()->query('warehouse_id');
+                                                        $selectedWarehouse = request()->query('warehouse');
                                                     @endphp
 
                                                     <a class="dropdown-item {{ is_null($selectedWarehouse) ? 'active' : '' }}"
-                                                        href="{{ url('/scoring/operator') }}">
+                                                        href="{{ url('/scoring/operator' ) }}">
                                                         All Warehouses
                                                     </a>
 
                                                     @foreach ($warehouses as $item)
                                                         <a class="dropdown-item {{ $selectedWarehouse == $item->id ? 'active' : '' }}"
-                                                            href="{{ url('/scoring/operator?warehouse_id=' . $item->id) }}">
+                                                            href="{{ url('/scoring/operator?warehouse=' . $item->id) }}">
                                                             {{ $item->name }}
                                                         </a>
                                                     @endforeach

@@ -343,12 +343,14 @@ class ReportController extends Controller
             ->whereIn('forklift_id', $forklifts->pluck('id')->toArray())
             ->get();
 
+        $geofence_ids = Warehouse::where('company_id', Auth::user()->company_id)->pluck('geofence_id')->toArray();
+
         // Fetch all forklift operators
         $operators = User::where('type', 'Forklift Operator')->get();
 
         // Initialize the data structure
         $eventsData = [
-            'geofences' =>  $this->TcDeviceService->allGeofences(),
+            'geofences' =>  $this->TcDeviceService->allGeofences($geofence_ids),
             'idle' => [],
             'idle_operators' => 0,
             'hardBreaking' => [],

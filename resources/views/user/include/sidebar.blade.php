@@ -339,6 +339,12 @@
                                                         class="menu-text">&nbsp;{{ __('messages.maintenance') }}</span>
                                                 </a>
                                             </li>
+                                              <li class="menu-item" id="forklifts_menu">
+                                                <a href="{{ url('/post/query') }}" class=" menu-link">
+                                                    <span
+                                                        class="menu-text">&nbsp;{{ __('messages.post_query') }}</span>
+                                                </a>
+                                            </li>
                                             <li class="menu-item menu-item-submenu" id="inspections_menu"
                                                 aria-haspopup="true" data-menu-toggle="hover">
                                                 <a href="javascript:void(0);" class="menu-link menu-toggle">
@@ -351,7 +357,7 @@
                                                         <li class="menu-item" id="inspections_groups_menu">
                                                             <a href="{{ url('inspections/groups') }}"
                                                                 class="menu-link">
-                                                                <span class="menu-text">&nbsp;Inspection Groups</span>
+                                                                <span class="menu-text">&nbsp;{{ __("messages.inspection_groups")}}</span>
                                                             </a>
                                                         </li>
                                                         <li class="menu-item" id="document_operator_menu">
@@ -393,12 +399,7 @@
                                                     </ul>
                                                 </div>
                                             </li>
-                                            <li class="menu-item" id="forklifts_menu">
-                                                <a href="{{ url('/post/query') }}" class=" menu-link">
-                                                    <span
-                                                        class="menu-text">&nbsp;{{ __('messages.post_query') }}</span>
-                                                </a>
-                                            </li>
+                                          
 
                                         </ul>
                                     </div>

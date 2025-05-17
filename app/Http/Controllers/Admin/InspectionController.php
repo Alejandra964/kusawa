@@ -112,6 +112,8 @@ class InspectionController extends Controller
 
     public function storeCustomQuestions(Request $request)
     {
+        $operators_not_found ='';
+        $operators_found ='';
         foreach ($request->operators as $operator) {
             // $forklift = Forklift::where('operator_id',$operator)->with('warehouse')->first();
             $forklift = Forklift::where(function ($query) use ($operator) {
@@ -120,6 +122,15 @@ class InspectionController extends Controller
             })
                 ->with('warehouse')
                 ->first();
+
+                $user = User::find($operator);
+                if($forklift == null){
+                    $operators_not_found .= $user->name . ', ';
+                    continue;
+                }else{
+                    $operators_found .= $user->name . ', ';
+    
+                }
             $forkliftInspection = new ForkliftInspection;
             $forkliftInspection->operator_id = $operator;
             $forkliftInspection->forklift_id = $forklift->id;
@@ -143,6 +154,14 @@ class InspectionController extends Controller
                 $customInspectionQuestion->inspection_id = $id;
                 $customInspectionQuestion->save();
             }
+        }
+        if($operators_not_found != ''){
+            $operators_not_found = rtrim($operators_not_found, ', ');
+            $message['error'] = 'Inspections not created for: ' . $operators_not_found . " no forklift assigned";
+        }
+        if($operators_found != ''){
+            $operators_found = rtrim($operators_found, ', ');
+            $message['success'] = 'Custom Inspection created successfully for: ' . $operators_found;
         }
         return redirect()->back()->with('success', 'Custom Inspection created successfully.');
     }

@@ -157,6 +157,7 @@ return [
     'assign_operator' => 'Assign Operator',
     'add_operator' => 'Add Operator',
     'inspections' => 'Inspections',
+    'inspection_groups' => 'Inspection Groups',
     'routine_inspections' => 'Routine Inspections',
     'custom_inspections' => 'Custom Inspections',
     'fuel_inspections' => 'Fuel Inspections',
@@ -647,4 +648,6 @@ return [
     "maintenance_hours" => "Maintenance Hours",
     "details" => "Details",
     "date" => "Date",
+    "toggle_markers" => "Toggle Markers",
+    "toggle_heat_map" => "Toggle Heat Map",
 ];
