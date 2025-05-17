@@ -1874,8 +1874,12 @@ class DashboardController extends Controller
 
         // --- STEP 1: Fetch Operators and Weights ---
         $companyOperators = User::where('company_id', $companyId)
-            ->where('type', "Forklift Operator")
-            ->get();
+            ->where('type', "Forklift Operator");
+        
+        if ($request->has('warehouse') && request()->warehouse != null) {
+            $companyOperators = $companyOperators->where('warehouse_id', request()->warehouse);
+        }
+    
 
         $operators = $companyOperators->pluck('ibutton_key', 'id'); // key: operator id, value: ibutton_key
 
@@ -2070,16 +2074,21 @@ class DashboardController extends Controller
         foreach ($finalScores as $operatorId => &$scoreData) {
             $user = $companyOperators->where('id', $operatorId)->first();
             $now = Carbon::now();
-            $docScore = $weights['documentation']; // full score if not expired
-            if (
-                ($user->training_expiry && Carbon::parse($user->training_expiry)->lt($now)) ||
-                ($user->id_expiry && Carbon::parse($user->id_expiry)->lt($now)) ||
-                ($user->license_expiry && Carbon::parse($user->license_expiry)->lt($now))
-            ) {
-                $docScore = 0;
-            } else {
-                $docScore = $weights['documentation'];
+            $docScore = $weights['documentation'];
+            $expired = 0;
+            $totalDocs = 3;
+
+            if ($user->training_expiry && Carbon::parse($user->training_expiry)->lt($now)) {
+                $expired++;
             }
+            if ($user->id_expiry && Carbon::parse($user->id_expiry)->lt($now)) {
+                $expired++;
+            }
+            if ($user->license_expiry && Carbon::parse($user->license_expiry)->lt($now)) {
+                $expired++;
+            }
+
+            $docScore = $docScore * (($totalDocs - $expired) / $totalDocs);
             $scoreData['details']['documentation'] = $docScore;
             $scoreData['final'] = array_sum($scoreData['details']);
         }

@@ -33,8 +33,8 @@ class DashboardController extends Controller
 
 
         $forklift_ids = Forklift::where('company_id', Auth::user()->company_id)->pluck('id');
- 
-      
+
+
         $query = ForkliftUsage::whereBetween('forklift_usages.usage_date', [$from, $to])
             ->whereIn('forklift_usages.forklift_id', $forklift_ids)
             ->with([
@@ -1478,8 +1478,8 @@ class DashboardController extends Controller
         $companyOperators = User::where('company_id', $companyId)
             ->where('type', "Forklift Operator");
 
-        
-        if($request->has('warehouse') && request()->warehouse != null){
+
+        if ($request->has('warehouse') && request()->warehouse != null) {
             $companyOperators = $companyOperators->where('warehouse_id', request()->warehouse);
         }
 
@@ -1538,36 +1538,6 @@ class DashboardController extends Controller
             }
         }
 
-        // --- STEP 3: Calculate Working Hours ---
-        // $operatorWorkingHours = array_fill_keys($operators->keys()->all(), 0.0);
-        // $lastIo449 = [];
-
-        // foreach ($events as $event) {
-        //     $positionData = json_decode($event->position, true);
-        //     if (!isset($positionData['attributes'])) {
-        //         continue;
-        //     }
-        //     $attributes = json_decode($positionData['attributes']);  
-        //     if (!isset($attributes->io449)) {
-        //         continue;
-        //     }
-        //     $currentIo449 = (int)$attributes->io449;
-        //     $operatorKey = $event->position_key;
-        //     $operatorId = $operators->search($operatorKey);
-        //     if ($operatorId === false) {
-        //         continue;
-        //     }
-        //     if (isset($lastIo449[$operatorId])) {
-        //         $workedHours = abs($currentIo449 - $lastIo449[$operatorId]) / 3600;
-        //         $operatorWorkingHours[$operatorId] += $workedHours;
-        //     }
-        //     $lastIo449[$operatorId] = $currentIo449;
-        // }
-        // foreach ($operatorWorkingHours as $operatorId => $hours) {
-        //     if ($hours <= 0) {
-        //         unset($operatorWorkingHours[$operatorId]);
-        //     }
-        // }
         $operatorWorkingHours = $this->calculateOperatorWorkingHours($from, $to, $operators->values());
         // dd($operatorWorkingHours);
 
@@ -1626,6 +1596,7 @@ class DashboardController extends Controller
                     // $finalScores[$operatorId]['final'] += ($weightValue / 100) * $baseScore;
                     $finalScores[$operatorId]['details'][$weightKey] = $weightValue;
                     $finalScores[$operatorId]['final'] += $weightValue;
+                    $finalScores[$operatorId]['working_hours'] = $wh;
                 }
                 continue;
             }
@@ -1637,6 +1608,7 @@ class DashboardController extends Controller
                     $baseScore = ($wh > 0) ? $I28 : 0;
                     $finalScores[$operatorId]['details'][$weightKey] = ($weightValue / 100) * $baseScore;
                     $finalScores[$operatorId]['final'] += ($weightValue / 100) * $baseScore;
+                    $finalScores[$operatorId]['working_hours'] = $wh;
                 }
                 continue;
             }
@@ -1672,16 +1644,21 @@ class DashboardController extends Controller
                 // dd($scoreData, $operatorId);
                 continue;
             }
-            $docScore = $weights['documentation']; // full score if not expired
-            if (
-                ($user->training_expiry && Carbon::parse($user->training_expiry)->lt($now)) ||
-                ($user->id_expiry && Carbon::parse($user->id_expiry)->lt($now)) ||
-                ($user->license_expiry && Carbon::parse($user->license_expiry)->lt($now))
-            ) {
-                $docScore = 0;
-            } else {
-                $docScore = $weights['documentation'];
+            $docScore = $weights['documentation'];
+            $expired = 0;
+            $totalDocs = 3;
+
+            if ($user->training_expiry && Carbon::parse($user->training_expiry)->lt($now)) {
+                $expired++;
             }
+            if ($user->id_expiry && Carbon::parse($user->id_expiry)->lt($now)) {
+                $expired++;
+            }
+            if ($user->license_expiry && Carbon::parse($user->license_expiry)->lt($now)) {
+                $expired++;
+            }
+
+            $docScore = $docScore * (($totalDocs - $expired) / $totalDocs);
             $scoreData['details']['documentation'] = $docScore;
             $scoreData['final'] = array_sum($scoreData['details']);
         }
@@ -1745,11 +1722,12 @@ class DashboardController extends Controller
         $warehouses = Warehouse::where('company_id', Auth::user()->company_id)->get();
 
 
-        if($request->ajax()){
-            return [$response,$parameters];
+        if ($request->ajax()) {
+            return [$response, $parameters];
         }
-        $from = date("Y-m-d", strtotime($request->from));
-        $to = date("Y-m-d", strtotime($request->to));
+        $from = date("Y-m-d", strtotime($from));
+        $to = date("Y-m-d", strtotime($to . ' -1 day'));
+        // dd($response);
 
         return view('user.historical.dashboard.scoring.operator', compact('response', 'warehouses', 'parameters', 'warehouse_id', 'from', 'to'));
         // return view('user.real_time.dashboard.scoring.operator', compact('response', 'warehouses', 'parameters', 'warehouse_id'));
@@ -2013,7 +1991,7 @@ class DashboardController extends Controller
             return DataTables::of($inspections)->make(true);
         }
 
-      
+
 
         $warehouses = Warehouse::where('company_id', Auth::user()->company_id)->get();
 
@@ -2047,7 +2025,7 @@ class DashboardController extends Controller
             return DataTables::of($users)->make(true);
         }
 
-      
+
 
         $warehouses = Warehouse::where('company_id', Auth::user()->company_id)->get();
 

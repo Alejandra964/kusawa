@@ -34,10 +34,10 @@
 
     <div class="col-md-3 pl-10">
         <div class="card p-2">
-            <select  id="warehouse"  class="form-control">
+            <select id="warehouse" class="form-control">
                 <option value="">All Warehouse</option>
                 @foreach ($warehouses as $item)
-                <option value="{{$item->id}}">{{$item->name}}</option>
+                    <option value="{{ $item->id }}">{{ $item->name }}</option>
                 @endforeach
             </select>
 
@@ -48,11 +48,13 @@
             <div class="row">
                 <label class="col-md-1" style="  font-weight: bold;  margin-top: 10px;"
                     for="">{{ __('messages.from') }}:</label>
-                <input class="col-md-4 form-control " id="from" type="date" value="{{ date('Y-m-d',strtotime('-2 day')) }}">
+                <input class="col-md-4 form-control " id="from" type="date"
+                    value="{{ date('Y-m-d', strtotime('-1 day')) }}">
 
                 <label class="col-md-1" style="font-weight: bold;margin-left: 80px;margin-top: 10px;"
                     for="">{{ __('messages.to') }}:</label>
-                <input class="col-md-4 form-control" id="to" value="{{ date('Y-m-d',strtotime('-1 day')) }}" type="date">
+                <input class="col-md-4 form-control" id="to" value="{{ date('Y-m-d', strtotime('-1 day')) }}"
+                    type="date">
                 <div class="col-md-1">
                     <button id="search" class="btn btn-sm btn-primary mt-1">{{ __('messages.search') }}</button>
                 </div>
@@ -137,10 +139,10 @@
                         <div class="card p-2">
                             <div class=" row">
 
-                               <div class="col-md-12">
+                                <div class="col-md-12">
                                     <h4>{{ __('messages.working_hours') }}</h4>
-                                    <h2 class="px-5 py-1 "
-                                        style="color: #98B6B0;font-size: 40px;font-weight: 700;" id="working_hours">
+                                    <h2 class="px-5 py-1 " style="color: #98B6B0;font-size: 40px;font-weight: 700;"
+                                        id="working_hours">
                                         0 Hrs
                                     </h2>
                                 </div>
@@ -155,8 +157,8 @@
 
                                 <div class="col-md-12">
                                     <h4>{{ __('messages.traveling_distance') }}</h4>
-                                    <h2 class="px-5 py-1 "
-                                        style="color: #8C6D73;font-size: 40px;font-weight: 700;" id="traveling_hours">
+                                    <h2 class="px-5 py-1 " style="color: #8C6D73;font-size: 40px;font-weight: 700;"
+                                        id="traveling_hours">
                                         0 Km
                                     </h2>
                                 </div>
@@ -703,6 +705,10 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="eventsLocationModalLabel">{{ __('messages.location') }}</h5>
+                <div class="map-controls">
+                    <button class="btn btn-primary" id="toggleMarkersBtn" onclick="toggleMarkers()" class="active">{{__("messages.toggle_markers")}}</button>
+                    <button class="btn btn-primary" id="toggleHeatmapBtn" onclick="toggleHeatmap()" class="active">{{__('messages.toggle_heat_map')}}</button>
+                </div>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <i aria-hidden="true" class="ki ki-close"></i>
                 </button>
@@ -747,7 +753,7 @@
 <script src="https://unpkg.com/leaflet@1.8.0/dist/leaflet.js"
     integrity="sha512-BB3hKbKWOc9Ez/TAwyWxNXeoV9c1v6FIeYiBieIWkpLjauysF18NzgR1MBNBXf8/KABdlkX68nAhlwcDFLGPCQ=="
     crossorigin=""></script>
-    <script src="{{asset('assets/js/pages/features/maps/leaflet-heat.min.js')}}" ></script>
+<script src="{{ asset('assets/js/pages/features/maps/leaflet-heat.min.js') }}"></script>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.37.1/apexcharts.min.js"></script>
 
@@ -789,7 +795,7 @@
         $.ajax({
             url: "{{ url('historical/stats/control/status') }}",
             method: "GET",
-             data: {
+            data: {
                 warehouse: $("#warehouse").val(),
             },
             dataType: "json",
@@ -906,7 +912,7 @@
         $.ajax({
             url: "{{ url('historical/stats/control/operator') }}",
             method: "GET",
-             data: {
+            data: {
                 warehouse: $("#warehouse").val(),
             },
             dataType: "json",
@@ -916,7 +922,7 @@
                     "</h2>{{ __('messages.operators') }}");
 
                 // Define labels and values for the chart
-              
+
                 var labels = [
                     '{{ __('messages.active_operators') }}',
                     '{{ __('messages.not_active_operators') }}'
@@ -1170,7 +1176,7 @@
             url: "{{ url('historical/stats/operator/idling') }}" + "/" + $("#from").val() + "/" + $("#to")
                 .val(),
             method: "GET",
-             data: {
+            data: {
                 warehouse: $("#warehouse").val(),
             },
             dataType: "json",
@@ -1206,7 +1212,7 @@
             url: "{{ url('historical/stats/events/locations') }}" + "/" + $("#from").val() + "/" + $("#to")
                 .val(),
             method: "GET",
-             data: {
+            data: {
                 warehouse: $("#warehouse").val(),
             },
             dataType: "json",
@@ -1288,59 +1294,117 @@
         popupAnchor: [-8, -8],
     });
 
-   
+    var currentMarkers = [];
+    var currentHeatmap = null;
+    var showMarkers = true;
+    var showHeatmap = true;
+
+    // Common function to clear existing layers
+    function clearExistingLayers() {
+        // Remove all existing layers except polygons and title layer
+        leaflet.eachLayer(function(layer) {
+            if (!(layer instanceof L.Polygon) || layer === leafletTitleLayer) {
+                leaflet.removeLayer(layer);
+            }
+        });
+
+        // Clear marker references
+        currentMarkers.forEach(marker => leaflet.removeLayer(marker));
+        currentMarkers = [];
+
+        // Clear heatmap if exists
+        if (currentHeatmap) {
+            leaflet.removeLayer(currentHeatmap);
+            currentHeatmap = null;
+        }
+    }
+
+    // Toggle functions
+    function toggleMarkers() {
+        showMarkers = !showMarkers;
+        currentMarkers.forEach(marker => {
+            if (showMarkers) {
+                marker.addTo(leaflet);
+            } else {
+                leaflet.removeLayer(marker);
+            }
+        });
+        updateToggleButtons();
+    }
+
+    function toggleHeatmap() {
+        showHeatmap = !showHeatmap;
+        if (currentHeatmap) {
+            if (showHeatmap) {
+                currentHeatmap.addTo(leaflet);
+            } else {
+                leaflet.removeLayer(currentHeatmap);
+            }
+        }
+        updateToggleButtons();
+    }
+
+    function updateToggleButtons() {
+        // Update your button styles here based on showMarkers/showHeatmap state
+        const markersBtn = document.getElementById('toggleMarkersBtn');
+        const heatmapBtn = document.getElementById('toggleHeatmapBtn');
+
+        if (markersBtn) markersBtn.className = showMarkers ? 'active' : '';
+        if (heatmapBtn) heatmapBtn.className = showHeatmap ? 'active' : '';
+    }
+
+    // Modified event functions
     function brakingLocations() {
         console.log(allAlarms);
 
-        // Remove all existing layers except polygons
-        leaflet.eachLayer(function(layer) {
-            if (!(layer instanceof L.Polygon) || layer === leafletTitleLayer) {
-                leaflet.removeLayer(layer);
-            }
-        });
-
+        clearExistingLayers();
         leafletTitleLayer.addTo(leaflet);
         addGeofences(allAlarms.geofences);
 
-        // Check if hardBraking data exists
         if (allAlarms.hardBraking && allAlarms.hardBraking.length !== 0) {
-            let heatmapData = [];
+            heatmapData = [];
 
             allAlarms.hardBraking.forEach((item) => {
                 if (item.latitude !== null && item.longitude !== null) {
-                    // Add marker
+                    // Create marker
                     const marker = L.marker([item.latitude, item.longitude], {
                         icon: redIcon
-                    }).addTo(leaflet);
+                    });
 
                     let operator_name = item?.operator?.name ?? 'No Operator';
-
                     marker.bindPopup(
-                        `Operator: ${operator_name}<br>Forklift: ${item.forklift.make} - ${item.forklift.reg_no}<br>Speed: ${(item.speed * 1.85).toFixed(1)} km/h<br>Event Time: ${item.eventtime}`
+                        `Operator: ${operator_name}<br>Forklift: ${item.forklift.make} - ${item.forklift.reg_no}<br>Speed: ${(item.speed * 1.85).toFixed(1)} km/h<br>Event Time: ${item.eventDetails.eventtime}`
                     );
+
+                    // Add to map only if markers are enabled
+                    if (showMarkers) {
+                        marker.addTo(leaflet);
+                    }
+                    currentMarkers.push(marker);
 
                     // Add heatmap data point
                     heatmapData.push([item.latitude, item.longitude, 1]);
                 }
             });
 
-            // Adjust map view before rendering heatmap
             leaflet.setView([allAlarms.hardBraking[0].latitude, allAlarms.hardBraking[0].longitude], 17);
 
-            // **Invalidate size before adding heatmap**
             setTimeout(() => {
-                leaflet.invalidateSize(); // Ensure map has correct dimensions
+                leaflet.invalidateSize();
 
-                // Add heatmap after map is properly resized
-                let heat = L.heatLayer(heatmapData, {
+                // Create heatmap
+                currentHeatmap = L.heatLayer(heatmapData, {
                     radius: 10,
                     blur: 15,
                     maxZoom: 17,
                     max: 1
-                }).addTo(leaflet);
+                });
 
-            }, 500); // Delay heatmap initialization slightly
-
+                // Add to map only if heatmap is enabled
+                if (showHeatmap) {
+                    currentHeatmap.addTo(leaflet);
+                }
+            }, 500);
         } else {
             toastr.error('{{ __('messages.no_data_found') }}');
         }
@@ -1349,61 +1413,58 @@
             leaflet.invalidateSize();
         }, 1500);
     }
-  
+
     function accelerationLocations() {
         console.log(allAlarms);
 
-        // Remove all existing layers except polygons
-        leaflet.eachLayer(function(layer) {
-            if (!(layer instanceof L.Polygon) || layer === leafletTitleLayer) {
-                leaflet.removeLayer(layer);
-            }
-        });
-
+        clearExistingLayers();
         leafletTitleLayer.addTo(leaflet);
         addGeofences(allAlarms.geofences);
 
-        // Check if harshAcceleration data exists
         if (allAlarms.hardAcceleration && allAlarms.hardAcceleration.length !== 0) {
-            let heatmapData = [];
+            heatmapData = [];
 
             allAlarms.hardAcceleration.forEach((item) => {
-                // console.log(item.latitude + " " + item.longitude);
-                
                 if (item.latitude !== null && item.longitude !== null) {
-                    // Add marker
+                    // Create marker
                     const marker = L.marker([item.latitude, item.longitude], {
                         icon: redIcon
-                    }).addTo(leaflet);
+                    });
 
-                    let operator_name = item.operator ? item.operator.name : 'No Operator';
-
+                    let operator_name = item?.operator?.name ?? 'No Operator';
                     marker.bindPopup(
-                        `Operator: ${operator_name}<br>Forklift: ${item.forklift.make} - ${item.forklift.reg_no}<br>Speed: ${(item.speed * 1.85).toFixed(1)} km/h<br>Event Time: ${item.eventtime}`
+                        `Operator: ${operator_name}<br>Forklift: ${item.forklift.make} - ${item.forklift.reg_no}<br>Speed: ${(item.speed * 1.85).toFixed(1)} km/h<br>Event Time: ${item.eventDetails.eventtime}`
                     );
+
+                    // Add to map only if markers are enabled
+                    if (showMarkers) {
+                        marker.addTo(leaflet);
+                    }
+                    currentMarkers.push(marker);
 
                     // Add heatmap data point
                     heatmapData.push([item.latitude, item.longitude, 1]);
                 }
             });
 
-            // Adjust map view before rendering heatmap
             leaflet.setView([allAlarms.hardAcceleration[0].latitude, allAlarms.hardAcceleration[0].longitude], 17);
 
-            // **Invalidate size before adding heatmap**
             setTimeout(() => {
-                leaflet.invalidateSize(); // Ensure map has correct dimensions
+                leaflet.invalidateSize();
 
-                // Add heatmap after map is properly resized
-                let heat = L.heatLayer(heatmapData, {
+                // Create heatmap
+                currentHeatmap = L.heatLayer(heatmapData, {
                     radius: 10,
                     blur: 15,
                     maxZoom: 17,
                     max: 1
-                }).addTo(leaflet);
+                });
 
-            }, 500); // Delay heatmap initialization slightly
-
+                // Add to map only if heatmap is enabled
+                if (showHeatmap) {
+                    currentHeatmap.addTo(leaflet);
+                }
+            }, 500);
         } else {
             toastr.error('{{ __('messages.no_data_found') }}');
         }
@@ -1412,61 +1473,58 @@
             leaflet.invalidateSize();
         }, 1500);
     }
-
-    
 
     function impactLocations() {
         console.log(allAlarms);
 
-        // Remove all existing layers except polygons
-        leaflet.eachLayer(function(layer) {
-            if (!(layer instanceof L.Polygon) || layer === leafletTitleLayer) {
-                leaflet.removeLayer(layer);
-            }
-        });
-
+        clearExistingLayers();
         leafletTitleLayer.addTo(leaflet);
         addGeofences(allAlarms.geofences);
 
-        // Check if impacts data exists
         if (allAlarms['crash detection'] && allAlarms['crash detection'].length !== 0) {
-            let heatmapData = [];
+            heatmapData = [];
 
             allAlarms['crash detection'].forEach((item) => {
                 if (item.latitude !== null && item.longitude !== null) {
-                    // Add marker
+                    // Create marker
                     const marker = L.marker([item.latitude, item.longitude], {
                         icon: redIcon
-                    }).addTo(leaflet);
+                    });
 
                     let operator_name = item?.operator?.name ?? 'No Operator';
-
                     marker.bindPopup(
-                        `Operator: ${operator_name}<br>Forklift: ${item.forklift.make} - ${item.forklift.reg_no}<br>Speed: ${(item.speed * 1.85).toFixed(1)} km/h<br>Event Time: ${item.eventtime}`
+                        `Operator: ${operator_name}<br>Forklift: ${item.forklift.make} - ${item.forklift.reg_no}<br>Speed: ${(item.speed * 1.85).toFixed(1)} km/h<br>Event Time: ${item.eventDetails.eventtime}`
                     );
+
+                    // Add to map only if markers are enabled
+                    if (showMarkers) {
+                        marker.addTo(leaflet);
+                    }
+                    currentMarkers.push(marker);
 
                     // Add heatmap data point
                     heatmapData.push([item.latitude, item.longitude, 1]);
                 }
             });
 
-            // Adjust map view before rendering heatmap
             leaflet.setView([allAlarms['crash detection'][0].latitude, allAlarms['crash detection'][0].longitude], 17);
 
-            // **Invalidate size before adding heatmap**
             setTimeout(() => {
-                leaflet.invalidateSize(); // Ensure map has correct dimensions
+                leaflet.invalidateSize();
 
-                // Add heatmap after map is properly resized
-                let heat = L.heatLayer(heatmapData, {
+                // Create heatmap
+                currentHeatmap = L.heatLayer(heatmapData, {
                     radius: 10,
                     blur: 15,
                     maxZoom: 17,
                     max: 1
-                }).addTo(leaflet);
+                });
 
-            }, 500); // Delay heatmap initialization slightly
-
+                // Add to map only if heatmap is enabled
+                if (showHeatmap) {
+                    currentHeatmap.addTo(leaflet);
+                }
+            }, 500);
         } else {
             toastr.error('{{ __('messages.no_data_found') }}');
         }
@@ -1479,55 +1537,54 @@
     function overspeedLocations() {
         console.log(allAlarms);
 
-        // Remove all existing layers except polygons
-        leaflet.eachLayer(function(layer) {
-            if (!(layer instanceof L.Polygon) || layer === leafletTitleLayer) {
-                leaflet.removeLayer(layer);
-            }
-        });
-
+        clearExistingLayers();
         leafletTitleLayer.addTo(leaflet);
         addGeofences(allAlarms.geofences);
 
-        // Check if OverSpeed data exists
         if (allAlarms.OverSpeed && allAlarms.OverSpeed.length !== 0) {
-            let heatmapData = [];
+            heatmapData = [];
 
             allAlarms.OverSpeed.forEach((item) => {
                 if (item.latitude !== null && item.longitude !== null) {
-                    // Add marker
+                    // Create marker
                     const marker = L.marker([item.latitude, item.longitude], {
                         icon: redIcon
-                    }).addTo(leaflet);
+                    });
 
                     let operator_name = item?.operator?.name ?? 'No Operator';
-
                     marker.bindPopup(
-                        `Operator: ${operator_name}<br>Forklift: ${item.forklift.make} - ${item.forklift.reg_no}<br>Speed: ${(item.speed * 1.85).toFixed(1)} km/h<br>Event Time: ${item.eventtime}`
+                        `Operator: ${operator_name}<br>Forklift: ${item.forklift.make} - ${item.forklift.reg_no}<br>Speed: ${(item.speed * 1.85).toFixed(1)} km/h<br>Event Time: ${item.eventDetails.eventtime}`
                     );
+
+                    // Add to map only if markers are enabled
+                    if (showMarkers) {
+                        marker.addTo(leaflet);
+                    }
+                    currentMarkers.push(marker);
 
                     // Add heatmap data point
                     heatmapData.push([item.latitude, item.longitude, 1]);
                 }
             });
 
-            // Adjust map view before rendering heatmap
             leaflet.setView([allAlarms.OverSpeed[0].latitude, allAlarms.OverSpeed[0].longitude], 17);
 
-            // **Invalidate size before adding heatmap**
             setTimeout(() => {
-                leaflet.invalidateSize(); // Ensure map has correct dimensions
+                leaflet.invalidateSize();
 
-                // Add heatmap after map is properly resized
-                let heat = L.heatLayer(heatmapData, {
+                // Create heatmap
+                currentHeatmap = L.heatLayer(heatmapData, {
                     radius: 10,
                     blur: 15,
                     maxZoom: 17,
                     max: 1
-                }).addTo(leaflet);
+                });
 
-            }, 500); // Delay heatmap initialization slightly
-
+                // Add to map only if heatmap is enabled
+                if (showHeatmap) {
+                    currentHeatmap.addTo(leaflet);
+                }
+            }, 500);
         } else {
             toastr.error('{{ __('messages.no_data_found') }}');
         }

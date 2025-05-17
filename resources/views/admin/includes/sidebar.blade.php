@@ -388,7 +388,7 @@
                                                     <li class="menu-item" id="inspections_groups_menu">
                                                         <a href="{{ url('admin/inspections/groups') }}"
                                                             class="menu-link">
-                                                            <span class="menu-text">&nbsp;Inspection Groups</span>
+                                                            <span class="menu-text">&nbsp;{{ __("messages.inspection_groups")}}</span>
                                                         </a>
                                                     </li>
                                                     <li class="menu-item" id="document_operator_menu">

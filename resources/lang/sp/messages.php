@@ -160,6 +160,7 @@ return [
     'assign_operator' => 'Asignar operador',
     'add_operator' => 'Agregar operador',
     'inspections' => 'Inspecciones',
+    'inspection_groups' => 'Grupos de inspección',
     'routine_inspections' => 'Inspecciones de rutina',
     'custom_inspections' => 'Inspecciones personalizadas',
     'fuel_inspections' => 'Inspecciones de Montacargas a Combustión',
@@ -654,4 +655,6 @@ return [
     "maintenance_hours" => "Horas de mantenimiento",
     "details" => "Detalles",
     "date" => "Fecha",
+    "toggle_markers" => "Marcadores de alternancia",
+    "toggle_heat_map" => "Cambiar mapa de calor",
 ];

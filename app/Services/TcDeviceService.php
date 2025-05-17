@@ -354,7 +354,7 @@ class TcDeviceService
         return $response;
     }
 
-    public function eventsLocations($device_ids, $from, $to)
+    public function eventsLocations($device_ids, $from, $to, $geofences_ids = [])
     {
         $sessionId = session('cookie');
         $events = [];
@@ -377,10 +377,21 @@ class TcDeviceService
 
         $geofences = static::curl('/api/geofences?', 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
         $geofences = json_decode($geofences->response);
-        $geofences = $this->geofences($geofences);
         // dd($geofences);
-
-        $device_array = [];
+        
+        $geofence_array = [];
+        if(count($geofences_ids) > 0){
+            foreach ($geofences as $key => $value) {
+                foreach ($geofences_ids as $geo_id) {
+                    if($value->id == $geo_id){
+                        array_push($geofence_array, $value);
+                    }
+                }
+            }
+        }else{
+            $geofence_array = $geofences;
+        }
+        $geofences = $this->geofences($geofences);
         // dd($events[0]->attributes);
         // $data['harshAcceleration'] = 0;
         $i = 0;
@@ -390,7 +401,7 @@ class TcDeviceService
         $overspeed_operators = [];
         $hardBreaking_operators = [];
         $data = [];
-        $data['geofences'] = $geofences;
+        $data['geofences'] = $geofence_array;
         $data['idle'] = [];
         $data['overspeed'] = [];
         $data['hardBreaking'] = [];
@@ -461,12 +472,24 @@ class TcDeviceService
         return $data;
     }
 
-    public function allGeofences()
+    public function allGeofences($geofence_ids = [])
     {
         $sessionId = session('cookie');
         $geofences = static::curl('/api/geofences?', 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
         $geofences = json_decode($geofences->response);
-        $geofences = $this->geofences($geofences);
+        $geofence_array = [];
+        if(count($geofence_ids) > 0){
+            foreach ($geofences as $key => $value) {
+                foreach ($geofence_ids as $geo_id) {
+                    if($value->id == $geo_id){
+                        array_push($geofence_array, $value);
+                    }
+                }
+            }
+        }else{
+            $geofence_array = $geofences;
+        }
+        $geofences = $this->geofences($geofence_array);
         return $geofences;
     }
 

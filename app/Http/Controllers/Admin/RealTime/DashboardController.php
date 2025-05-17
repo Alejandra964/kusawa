@@ -443,7 +443,7 @@ class DashboardController extends Controller
 
         if ($request->has('by_warehouse')) {
             $forklift = $forkliftQuery->get();
-        }else{
+        } else {
             $forklift = $forkliftQuery->paginate($request->input('perPage', 10));
         }
 
@@ -1580,7 +1580,7 @@ class DashboardController extends Controller
 
         // --- STEP 1: Fetch Operators and Weights ---
         $companyOperators = User::where('type', "Forklift Operator");
-         if ($request->has('warehouse') && request()->warehouse != null) {
+        if ($request->has('warehouse') && request()->warehouse != null) {
             $companyOperators = $companyOperators->where('warehouse_id', request()->warehouse);
         }
         $companyOperators = $companyOperators->get();
@@ -1707,7 +1707,7 @@ class DashboardController extends Controller
 
 
             foreach ($operatorWorkingHours as $operatorId => $wh) {
-                if($wh < 0.01){
+                if ($wh < 0.01) {
                     unset($operatorWorkingHours[$operatorId]);
                     continue;
                 }
@@ -1768,26 +1768,27 @@ class DashboardController extends Controller
                 $finalScores[$operatorId]['final'] += $eventScore;
             }
         }
-        // foreach ($operatorWorkingHours as $operatorId => $wh) {
-        //     $finalScores[$operatorId]['working_hours'] = $wh;
-        // }
-        // dd($finalScores);
+
 
         // --- STEP 6: Documentation and Daily Checklist Overrides ---
         foreach ($finalScores as $operatorId => &$scoreData) {
             $user = $companyOperators->where('id', $operatorId)->first();
             $now = Carbon::now();
-            $docScore = $weights['documentation']; // full score if not expired
-            if (
-                ($user->training_expiry && Carbon::parse($user->training_expiry)->lt($now)) ||
-                ($user->id_expiry && Carbon::parse($user->id_expiry)->lt($now)) ||
-                ($user->license_expiry && Carbon::parse($user->license_expiry)->lt($now))
-            ) {
-                $docScore = 0;
-            } else {
-                $docScore = $weights['documentation'];
+            $docScore = $weights['documentation'];
+            $expired = 0;
+            $totalDocs = 3;
+
+            if ($user->training_expiry && Carbon::parse($user->training_expiry)->lt($now)) {
+                $expired++;
             }
-            $scoreData['details']['documentation'] = $docScore;
+            if ($user->id_expiry && Carbon::parse($user->id_expiry)->lt($now)) {
+                $expired++;
+            }
+            if ($user->license_expiry && Carbon::parse($user->license_expiry)->lt($now)) {
+                $expired++;
+            }
+
+            $docScore = $docScore * (($totalDocs - $expired) / $totalDocs);
             $scoreData['final'] = array_sum($scoreData['details']);
         }
         unset($scoreData);
@@ -1848,8 +1849,8 @@ class DashboardController extends Controller
             $operator->score_details = $finalScores[$operator->id] ?? null;
         }
 
-        if($request->ajax()){
-            return [$response,$parameters];
+        if ($request->ajax()) {
+            return [$response, $parameters];
         }
 
         $warehouses = Warehouse::all();

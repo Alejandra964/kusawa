@@ -13,6 +13,7 @@ use App\Models\Maintenance;
 use App\Models\OperatorUsage;
 use App\Models\Parameter;
 use App\Models\User;
+use App\Models\Warehouse;
 use App\Models\Weight;
 use App\Services\TcDeviceService;
 use Carbon\Carbon;
@@ -257,9 +258,12 @@ class ReportController extends Controller
         // Fetch all forklift operators
         $operators = User::where('type', 'Forklift Operator')->get();
 
+
+        $geofence_ids = Warehouse::pluck('geofence_id')->toArray();
+
         // Initialize the data structure
         $eventsData = [
-            'geofences' =>  $this->TcDeviceService->allGeofences(),
+            'geofences' =>  $this->TcDeviceService->allGeofences($geofence_ids),
             'idle' => [],
             'idle_operators' => 0,
             'hardBreaking' => [],

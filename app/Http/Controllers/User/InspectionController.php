@@ -117,6 +117,9 @@ class InspectionController extends Controller
 
     public function storeCustomQuestions(Request $request)
     {
+        // dd($request->all());
+        $operators_not_found ='';
+        $operators_found ='';
         foreach ($request->operators as $operator) {
             // $forklift = Forklift::where('operator_id',$operator)->with('warehouse','operator')->first();
             // $forklift = Forklift::where(function ($query) use ($operator) {
@@ -128,6 +131,15 @@ class InspectionController extends Controller
             $forklift = Forklift::where(function ($query) use ($operator) {
                 $query->whereRaw("FIND_IN_SET('$operator', operator_id) > 0");
             })->with('warehouse')->first();
+
+            $user = User::find($operator);
+            if($forklift == null){
+                $operators_not_found .= $user->name . ', ';
+                continue;
+            }else{
+                $operators_found .= $user->name . ', ';
+
+            }
             // dd($forklift);
             $forkliftInspection = new ForkliftInspection;
             $forkliftInspection->operator_id = $operator;
@@ -141,7 +153,6 @@ class InspectionController extends Controller
             $operatorIdsArray = explode(',', $forklift->operator_id);
 
             if (in_array($operator, $operatorIdsArray)) {
-                $user = User::find($operator);
                 if ($user->fcm_token != null) {
                     $this->messageToOperator($user->fcm_token);
                 }
@@ -153,7 +164,16 @@ class InspectionController extends Controller
                 $customInspectionQuestion->save();
             }
         }
-        return redirect()->back()->with('success', 'Custom Inspection created successfully.');
+        if($operators_not_found != ''){
+            $operators_not_found = rtrim($operators_not_found, ', ');
+            $message['error'] = 'Inspections not created for: ' . $operators_not_found . " no forklift assigned";
+        }
+        if($operators_found != ''){
+            $operators_found = rtrim($operators_found, ', ');
+            $message['success'] = 'Custom Inspection created successfully for: ' . $operators_found;
+        }
+        
+        return redirect()->back()->with($message);
     }
 
     public function customInspectionDetails($id)

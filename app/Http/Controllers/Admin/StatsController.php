@@ -311,10 +311,12 @@ class StatsController extends Controller
                 array_push($devices, $value->device->tc_device_id);
             }
         }
+        $geofence_ids = Warehouse::where('id', '>', 0)->pluck('geofence_id')->toArray();
+
 
         $from = $from . ' 04:00:00';
         $to = $to . ' 23:59:59';
-        $events =  $this->TcDeviceService->eventsLocations($devices, $from, date('Y-m-d', strtotime($to . " +1 day")) . " 04:00:00");
+        $events =  $this->TcDeviceService->eventsLocations($devices, $from, date('Y-m-d', strtotime($to . " +1 day")) . " 04:00:00",$geofence_ids);
 
         $operators = User::where('type', 'Forklift Operator')->get();
         foreach ($forklifts as $forklift) {
