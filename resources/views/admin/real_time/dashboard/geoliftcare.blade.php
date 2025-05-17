@@ -677,7 +677,7 @@
             },
             {
                 data: 'hours',
-                title: '{{ __("messages.hourmeter") }}',
+                title: '{{ __("messages.accumulated_hours") }}',
                 render: function (data, type, row) {
                     return data;
                 }
@@ -867,8 +867,8 @@
                     if(data == null){
                         return '-'
                     }
-                    var  path = "{{ asset('/') }}" + "/" + data;
-                    return "<img src='" +data +"' height='120' width='120'>";
+                    var  path = "{{ asset('/') }}"  + data;
+                    return "<img src='" + path +"' height='120' width='120'>";
                 }
             },  {
                 data: 'status',
