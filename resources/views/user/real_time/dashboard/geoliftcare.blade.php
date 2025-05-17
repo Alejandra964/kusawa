@@ -678,7 +678,7 @@
                 },
                 {
                     data: 'hours',
-                    title: '{{ __('messages.hourmeter') }}',
+                    title: '{{ __('messages.accumulated_hours') }}',
                     render: function(data, type, row) {
                         return data;
                     }
