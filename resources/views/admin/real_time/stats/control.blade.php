@@ -677,7 +677,8 @@
 <script type="text/javascript">
     $("#real_time_main_menu").addClass("menu-item-open");
     $("#stats_main_menu").addClass("menu-item-open");
-    $("#stats_control_menu").addClass("menu-item-active");
+    $("#stats_main_menu > a > .menu-text").addClass("text-light");
+    $("#stats_control_menu").addClass("sub-subsection-active-menu");
 
     var leaflet = L.map('map', {
         center: [-16.887074, -64.709964],

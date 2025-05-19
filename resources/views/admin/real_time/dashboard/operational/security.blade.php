@@ -939,9 +939,10 @@
 
         $("#real_time_main_menu").addClass("menu-item-open");
         $("#dashboard_toggle_menu").addClass("menu-item-open");
-        $("#operational_menu").addClass("menu-item-open");
-        $("#security_menu").addClass("menu-item-active");
-        $("#security_menu .menu-text").addClass("text-dark");
+        $("#dashboard_toggle_menu").addClass("menu-item-active");
+        $("#operational_menu_div").addClass("menu-item-open");
+        $("#operational_menu_div > a > .menu-text").addClass("subsection-active-menu");
+        $("#security_menu").addClass("sub-subsection-active-menu");
 
         const firstForklift = document.querySelector('.forklifts:first-child');
         if (firstForklift) {

@@ -332,9 +332,10 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.js"></script>
 <script>
-    $("#custom_inspection_menu").addClass("menu-item-active");
-    $("#inspections_main_menu").addClass("menu-item-open");
-    $("#inspections_sub_menu").attr('style', "");
+    $("#users_main_menu").addClass("menu-item-open");
+    $("#inspections_menu").addClass("menu-item-open");
+    $("#inspections_menu").addClass("menu-item-active");
+    $("#document_operator_menu").addClass("subsection-active-menu");
 
     $(document).ready(function () {
 

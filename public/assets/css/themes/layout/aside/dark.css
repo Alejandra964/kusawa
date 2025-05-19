@@ -61,7 +61,7 @@
       background-color: #1b1b28 ; }
       .aside-menu .menu-nav > .menu-item.menu-item-open > .menu-heading .menu-text,
       .aside-menu .menu-nav > .menu-item.menu-item-open > .menu-link .menu-text {
-        color: #ffffff ; }
+        color: #ffffff !important; }
       .aside-menu .menu-nav > .menu-item.menu-item-open > .menu-heading .menu-icon,
       .aside-menu .menu-nav > .menu-item.menu-item-open > .menu-link .menu-icon {
         color: #3699FF ; }
@@ -121,7 +121,7 @@
       background-color: #1b1b28 ; }
       .aside-menu .menu-nav > .menu-item.menu-item-active > .menu-heading .menu-text,
       .aside-menu .menu-nav > .menu-item.menu-item-active > .menu-link .menu-text {
-        color: #ffffff ; }
+        color: #ffffff !important; }
       .aside-menu .menu-nav > .menu-item.menu-item-active > .menu-heading .menu-icon,
       .aside-menu .menu-nav > .menu-item.menu-item-active > .menu-link .menu-icon {
         color: #3699FF ; }
@@ -210,7 +210,7 @@
     transition: background-color 0.3s; }
     .aside-menu .menu-nav > .menu-item .menu-submenu .menu-item.menu-item-open > .menu-heading,
     .aside-menu .menu-nav > .menu-item .menu-submenu .menu-item.menu-item-open > .menu-link {
-      background-color: #ffffff ; }
+      background-color: #8db1cc ; }
       .aside-menu .menu-nav > .menu-item .menu-submenu .menu-item.menu-item-open > .menu-heading .menu-text,
       .aside-menu .menu-nav > .menu-item .menu-submenu .menu-item.menu-item-open > .menu-link .menu-text {
         color: #9899ac ; }
@@ -270,7 +270,7 @@
       background-color: #1b1b28 ; }
       .aside-menu .menu-nav > .menu-item .menu-submenu .menu-item.menu-item-active > .menu-heading .menu-text,
       .aside-menu .menu-nav > .menu-item .menu-submenu .menu-item.menu-item-active > .menu-link .menu-text {
-        color: #ffffff ; }
+        color: #ffffff !important; }
       .aside-menu .menu-nav > .menu-item .menu-submenu .menu-item.menu-item-active > .menu-heading .menu-icon,
       .aside-menu .menu-nav > .menu-item .menu-submenu .menu-item.menu-item-active > .menu-link .menu-icon {
         color: #3699FF ; }

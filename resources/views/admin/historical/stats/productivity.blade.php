@@ -288,11 +288,10 @@
 
 <script type="text/javascript">
     var months = [];
-
     $("#historical_main_menu").addClass("menu-item-open");
     $("#historical_stats_main_menu").addClass("menu-item-open");
-    $("#historical_stats_productivity_menu").addClass("menu-item-active");
-    $("#historical_stats_productivity_menu .menu-text").addClass("text-dark");
+    $("#historical_stats_main_menu").addClass("menu-item-active");
+    $("#historical_stats_productivity_menu").addClass("subsection-active-menu");
 
     $("#search").on('click', function () {
         grossUtilization()

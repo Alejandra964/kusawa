@@ -626,7 +626,8 @@
     });
     // $("#maintenance_menu").addClass("menu-item-active");
 
-    $("#users_main_menu").addClass("menu-item-active");
+    $("#users_main_menu").addClass("menu-item-open");
+    $("#maintenance_menu").addClass("menu-item-active");
 
     $(".type-maintenance").change(function () {
         if ($(this).val() == "Distance") {

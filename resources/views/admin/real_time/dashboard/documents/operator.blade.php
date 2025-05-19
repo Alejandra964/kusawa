@@ -608,10 +608,10 @@
     $(document).on('ready', function () {
         $("#real_time_main_menu").addClass("menu-item-open");
         $("#dashboard_toggle_menu").addClass("menu-item-open");
+        $("#dashboard_toggle_menu").addClass("menu-item-active");
         $("#documents_menu").addClass("menu-item-open");
-        $("#document_operator_menu").addClass("menu-item-active");
-        $("#document_operator_menu .menu-text").addClass("text-dark");
-
+        $("#documents_menu > a > .menu-text").addClass("text-light");
+        $("#document_operator_menu_div").addClass("sub-subsection-active-menu");
 
         $("#forklift_table").DataTable({
              scrollX: true,

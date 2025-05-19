@@ -613,7 +613,7 @@
                                         $cornering = 0;
                                         $accelerations = 0;
                                     @endphp
-                                
+
                                     @foreach ($response as $value)
                                         @php
                                             $document = 0;
@@ -631,8 +631,9 @@
                                             $daily_inspection = ($value->daily_inspection == null) ? 1 : $value->daily_inspection;
                                             $score = $value->impacts + $value->speed + $value->braking + $value->idle + $daily_inspection + $document;
                                         @endphp
-                                
-                                        <tr class="operators" data="{{ json_encode($value) }}" style="cursor:pointer" score="{{ $score }}">
+
+                                        <tr class="operators" data="{{ json_encode($value) }}" style="cursor:pointer"
+                                            score="{{ $score }}">
                                             <td>{{ $value->company ? $value->company->name : '-' }}</td>
                                             <td>{{ $value->name }}</td>
                                             <td>{{ $value->impacts }}</td>
@@ -644,7 +645,7 @@
                                             <td>{{ $value->cornering ?? 0 }}</td>
                                             <td>{{ $value->accelerations ?? 0 }}</td>
                                         </tr>
-                                
+
                                         @php
                                             $impacts += $value->impacts;
                                             $idle += $value->idle; // Fixed from $value->id
@@ -656,7 +657,7 @@
                                             $accelerations += $value->accelerations ?? 0;
                                         @endphp
                                     @endforeach
-                                
+
                                     <tr class="font-weight-bold bg-secondary">
                                         <td colspan="2" class="text-right">Average</td>
                                         <td>{{ number_format($impacts / count($response), 0) }}</td>
@@ -669,13 +670,14 @@
                                         <td>{{ number_format($accelerations / count($response), 0) }}</td>
                                     </tr>
                                 </tbody>
-                    </table>
+                            </table>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-</div>
-{{-- </div> --}}
+        {{--
+    </div> --}}
 
 </div>
 </div>
@@ -685,9 +687,15 @@
 <script>
     $(document).on('ready', function () {
 
+        $("#real_time_main_menu").addClass("menu-item-open");
+        $("#dashboard_toggle_menu").addClass("menu-item-open");
+        $("#dashboard_toggle_menu").addClass("menu-item-active");
+        $("#performance_menu").addClass("menu-item-open");
+        $("#performance_menu > a > .menu-text").addClass("text-light");
+        $("#performance_warehouse_menu_div").addClass("sub-subsection-active-menu");
 
         $("#forklift_table").DataTable({
-             scrollX: true,
+            scrollX: true,
             scrollY: '500px',
             scrollCollapse: true,
             scrollX: true,
@@ -736,12 +744,6 @@
             ],
         });
 
-
-        $("#real_time_main_menu").addClass("menu-item-open");
-        $("#dashboard_toggle_menu").addClass("menu-item-open");
-        $("#performance_menu").addClass("menu-item-open");
-        $("#performance_warehouse_menu").addClass("menu-item-active");
-        $("#performance_warehouse_menu .menu-text").addClass("text-dark");
 
         const firstForklift = document.querySelector('.operators:first-child');
         if (firstForklift) {

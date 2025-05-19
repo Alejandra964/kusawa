@@ -475,8 +475,8 @@
 
     $("#historical_main_menu").addClass("menu-item-open");
     $("#historical_dashboard_toggle_menu").addClass("menu-item-open");
-    $("#historical_geoliftCare_menu").addClass("menu-item-active");
-    $("#historical_geoliftCare_menu .menu-text").addClass("text-dark");
+    $("#historical_dashboard_toggle_menu").addClass("menu-item-active");
+    $("#historical_geoliftCare_menu").addClass("subsection-active-menu");
 
     $(".type-maintenance").change(function() {
         if ($(this).val() == "Distance") {
