@@ -246,9 +246,10 @@
 
 
 <script type="text/javascript">
+    $("#real_time_main_menu").addClass("menu-item-open");
+    $("#stats_main_menu").addClass("menu-item-open");
     $("#stats_main_menu").addClass("menu-item-active");
-    $("#stats_sub_menu").attr('style', "");
-    $("#stats_maintenance_menu").addClass("menu-item-active");
+    $("#stats_maintenance_menu").addClass("subsection-active-menu");
     
     $("#search").on('click', function() {
         alarms()

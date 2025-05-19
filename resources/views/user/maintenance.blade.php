@@ -599,11 +599,8 @@
 
 
     });
+    $("#users_main_menu").addClass("menu-item-open");
     $("#maintenance_menu").addClass("menu-item-active");
-    $("#users_main_menu").addClass("menu-item-active");
-
-
-
 
     $(document).on('click', '.edit-status', function () {
         let id = $(this).attr('maintenance_id')

@@ -174,9 +174,8 @@
 <script>
     $("#real_time_main_menu").addClass("menu-item-open");
     $("#dashboard_toggle_menu").addClass("menu-item-open");
+    $("#dashboard_toggle_menu").addClass("menu-item-active");
     $("#geolift_menu").addClass("menu-item-open");
-
-
 
     $(document).ready(function() {
         var table = $('#inspections_datatable').DataTable({

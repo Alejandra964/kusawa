@@ -332,7 +332,8 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.js"></script>
 <script>
-    $("#users_main_menu").addClass("menu-item-active");
+    $("#users_main_menu").addClass("menu-item-open");
+    $("#warehouse_menu").addClass("menu-item-active");
     var leaflet = L.map('map', {
         center: [-16.887074, -64.709964],
         zoom: 9,

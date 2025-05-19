@@ -542,10 +542,11 @@
 
 
     });
-    // $("#maintenance_menu").addClass("menu-item-active");
     $("#real_time_main_menu").addClass("menu-item-open");
     $("#dashboard_toggle_menu").addClass("menu-item-open");
-    $("#GeoliftCare_menu").addClass("menu-item-active");
+    $("#dashboard_toggle_menu").addClass("menu-item-active");
+    $("#GeoliftCare_menu").addClass("subsection-active-menu");
+    
     $("#GeoliftCare_menu .menu-text").addClass("text-dark");
 
     $(".type-maintenance").change(function() {
