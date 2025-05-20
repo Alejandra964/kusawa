@@ -838,9 +838,10 @@
                                         $preventive_maintenance_count_total = 0;
                                         $general_maintenance_count_total = 0;
                                     @endphp
-                                
+
                                     @foreach ($forklift as $value)
-                                        <tr class="forklifts" data="{{ json_encode($value) }}" style="cursor:pointer" event-data="{{ isset($value->events) ? $value->events : '' }}">
+                                        <tr class="forklifts" data="{{ json_encode($value) }}" style="cursor:pointer"
+                                            event-data="{{ isset($value->events) ? $value->events : '' }}">
                                             <td>{{ $value->warehouse_names ?? '-' }}</td>
                                             <td>{{ $value->forklift->reg_no ?? '-' }}</td>
                                             <td>{{ $value['working_hours'] }}</td>
@@ -858,7 +859,7 @@
                                             <td>{{ $value->forklift->make ?? '-' }}</td>
                                             <td>{{ $value->forklift->model ?? '-' }}</td>
                                         </tr>
-                                
+
                                         @php
                                             // Sum up each column's value
                                             $working_hours_total += $value['working_hours'] ?? 0;
@@ -875,7 +876,7 @@
                                             $general_maintenance_count_total += $value['general_maintenance_count'] ?? 0;
                                         @endphp
                                     @endforeach
-                                
+
                                     {{-- Add a Totals row at the end --}}
                                     <tr class="font-weight-bold bg-secondary">
                                         <td colspan="2">TOTAL</td>
@@ -957,8 +958,16 @@
 <script>
     $(document).ready(function () {
 
+
+        $("#historical_main_menu").addClass("menu-item-open");
+        $("#historical_dashboard_toggle_menu").addClass("menu-item-open");
+        $("#historical_dashboard_toggle_menu").addClass("menu-item-active");
+        $("#historical_performance_menu").addClass("menu-item-open");
+        $("#historical_performance_menu > a > .menu-text").addClass("text-light");
+        $("#historical_performance_equipment_menu").addClass("sub-subsection-active-menu");
+
         $("#forklift_table").DataTable({
-             scrollX: true,
+            scrollX: true,
             scrollY: '500px',
             scrollCollapse: true,
             scrollX: true,
@@ -1057,12 +1066,6 @@
 
     $(document).on('ready', function () {
 
-        $("#historical_main_menu").addClass("menu-item-open");
-        $("#historical_dashboard_toggle_menu").addClass("menu-item-open");
-        $("#historical_performance_menu").addClass("menu-item-open");
-        $("#historical_performance_equipment_menu").addClass("menu-item-active");
-        $("#historical_performance_equipment_menu .menu-text").addClass("text-dark");
-
         const firstForklift = document.querySelector('.forklifts:first-child');
         if (firstForklift) {
             firstForklift.click();
@@ -1117,7 +1120,7 @@
             $("#fork_type").html("Type 1")
         } else {
             $("#fork_type").html("Type 2")
-        } 
+        }
         $("#fork_id").html(data.forklift.reg_no)
         $("#fork_brand").html(data.forklift.make)
         $("#fork_model").html(data.forklift.model)
@@ -1199,4 +1202,3 @@
 </script>
 
 @include('user.include.footer')
-

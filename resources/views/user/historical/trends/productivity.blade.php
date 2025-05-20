@@ -137,12 +137,11 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> --}}
 
 <script type="text/javascript">
-    $("#historical_main_menu").addClass("menu-item-open");
-    $("#historical_dashboard_toggle_menu").addClass("menu-item-open");
-    $("#historical_trends_main_menu").addClass("menu-item-open");
-    $("#historical_trends_productivity_menu").addClass("menu-item-active");
-    $("#historical_trends_productivity_menu .menu-text").addClass("text-dark");
 
+    $("#historical_main_menu").addClass("menu-item-open");
+    $("#historical_trends_main_menu").addClass("menu-item-open");
+    $("#historical_trends_main_menu").addClass("menu-item-active");
+    $("#historical_trends_productivity_menu").addClass("subsection-active-menu");
 
     var months = [];
     var years = [];

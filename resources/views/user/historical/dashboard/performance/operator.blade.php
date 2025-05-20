@@ -676,9 +676,10 @@
                                         $geofence_exit_count_total = 0;
                                         $ignition_contact_count_total = 0;
                                     @endphp
-                                
+
                                     @foreach ($operator as $value)
-                                        <tr class="forklifts" style="cursor:pointer" event-data="{{ isset($value->events) ? $value->events : '' }}">
+                                        <tr class="forklifts" style="cursor:pointer"
+                                            event-data="{{ isset($value->events) ? $value->events : '' }}">
                                             <td>{{ $value->warehouse_names ?? '-' }}</td>
                                             <td>{{ $value->name ?? '-' }}</td>
                                             <td>{{ $value['working_hours'] }}</td>
@@ -691,7 +692,7 @@
                                             <td>{{ $value['geofence_exit_count'] }}</td>
                                             <td>{{ $value['ignition_contact_count'] ?? '-' }}</td>
                                         </tr>
-                                
+
                                         @php
                                             // Sum up each column's value (skip if value is non-numeric)
                                             $working_hours_total += $value['working_hours'] ?? 0;
@@ -705,7 +706,7 @@
                                             $ignition_contact_count_total += is_numeric($value['ignition_contact_count'] ?? null) ? $value['ignition_contact_count'] : 0;
                                         @endphp
                                     @endforeach
-                                
+
                                     {{-- Add a Totals row at the end --}}
                                     <tr class="font-weight-bold bg-secondary">
                                         <td colspan="2">TOTAL</td>
@@ -717,7 +718,8 @@
                                         <td>{{ $excessive_acceleration_count_total }}</td>
                                         <td>{{ $harsh_cornering_count_total }}</td>
                                         <td>{{ $geofence_exit_count_total }}</td>
-                                        <td>{{ is_numeric($ignition_contact_count_total) ? $ignition_contact_count_total : '-' }}</td>
+                                        <td>{{ is_numeric($ignition_contact_count_total) ? $ignition_contact_count_total : '-' }}
+                                        </td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -760,8 +762,15 @@
     $(document).on('ready', function () {
 
 
+        $("#historical_main_menu").addClass("menu-item-open");
+        $("#historical_dashboard_toggle_menu").addClass("menu-item-open");
+        $("#historical_dashboard_toggle_menu").addClass("menu-item-active");
+        $("#historical_performance_menu").addClass("menu-item-open");
+        $("#historical_performance_menu > a > .menu-text").addClass("text-light");
+        $("#historical_performance_operator_menu").addClass("sub-subsection-active-menu");
+
         $("#forklift_table").DataTable({
-             scrollX: true,
+            scrollX: true,
             scrollY: '500px',
             scrollCollapse: true,
             scrollX: true,
@@ -809,12 +818,6 @@
 
             ],
         });
-
-        $("#historical_main_menu").addClass("menu-item-open");
-        $("#historical_dashboard_toggle_menu").addClass("menu-item-open");
-        $("#historical_performance_menu").addClass("menu-item-open");
-        $("#historical_performance_operator_menu").addClass("menu-item-active");
-        $("#historical_performance_operator_menu .menu-text").addClass("text-dark");
 
         const firstForklift = document.querySelector('.operators:first-child');
         if (firstForklift) {

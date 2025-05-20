@@ -760,8 +760,8 @@
 <script type="text/javascript">
     $("#historical_main_menu").addClass("menu-item-open");
     $("#historical_stats_main_menu").addClass("menu-item-open");
-    $("#historical_stats_control_menu").addClass("menu-item-active");
-    $("#historical_stats_control_menu .menu-text").addClass("text-dark");
+    $("#historical_stats_main_menu").addClass("menu-item-active");
+    $("#historical_stats_control_menu").addClass("subsection-active-menu");
 
     var leaflet = L.map('map', {
         center: [-16.887074, -64.709964],
