@@ -2078,13 +2078,13 @@ class DashboardController extends Controller
             $expired = 0;
             $totalDocs = 3;
 
-            if ($user->training_expiry && Carbon::parse($user->training_expiry)->lt($now)) {
+            if ($user && $user->training_expiry && Carbon::parse($user->training_expiry)->lt($now)) {
                 $expired++;
             }
-            if ($user->id_expiry && Carbon::parse($user->id_expiry)->lt($now)) {
+            if ($user && $user->id_expiry && Carbon::parse($user->id_expiry)->lt($now)) {
                 $expired++;
             }
-            if ($user->license_expiry && Carbon::parse($user->license_expiry)->lt($now)) {
+            if ($user && $user->license_expiry && Carbon::parse($user->license_expiry)->lt($now)) {
                 $expired++;
             }
 
