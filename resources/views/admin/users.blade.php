@@ -701,9 +701,10 @@
     $(document).ready(function () {
         KTProfile.init();
     });
-    $("#users_menu").addClass("menu-item-active");
-    $("#users_main_menu").addClass("menu-item-active");
-    $("#users_sub_menu").attr('style', "");
+    $("#users_main_menu").addClass("menu-item-open");
+    $("#operational_menu").addClass("menu-item-open");
+    $("#operational_menu").addClass("menu-item-active");
+    $("#user_control_menu").addClass("subsection-active-menu");
 
     $(document).on('click', '.edit-user', function () {
         let user = $(this).attr('user_id');

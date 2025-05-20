@@ -141,11 +141,13 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.js"></script>
 <script>
+
     $("#real_time_main_menu").addClass("menu-item-open");
     $("#dashboard_toggle_menu").addClass("menu-item-open");
+    $("#dashboard_toggle_menu").addClass("menu-item-active");
     $("#geolift_menu").addClass("menu-item-open");
-    $("#type1_menu").addClass("menu-item-active");
-    $("#type1_menu .menu-text").addClass("text-dark");
+    $("#geolift_menu > a > .menu-text").addClass("text-light");
+    $("#type1_menu").addClass("sub-subsection-active-menu");
 
     $('body').on('click', '.inputRemove', function () {
         $(this).parent('div.required_inp').remove()

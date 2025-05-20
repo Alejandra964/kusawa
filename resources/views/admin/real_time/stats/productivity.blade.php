@@ -265,8 +265,8 @@
     var months = [];
     $("#real_time_main_menu").addClass("menu-item-open");
     $("#stats_main_menu").addClass("menu-item-open");
-    $("#stats_productivity_menu").addClass("menu-item-active");
-
+    $("#stats_main_menu > a > .menu-text").addClass("text-light");
+    $("#stats_productivity_menu").addClass("sub-subsection-active-menu");
 
     $("#warehouse").on('change', function() {
         grossUtilization()

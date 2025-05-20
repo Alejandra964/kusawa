@@ -151,9 +151,11 @@
 <script>
     $("#historical_main_menu").addClass("menu-item-open");
     $("#historical_dashboard_toggle_menu").addClass("menu-item-open");
+    $("#historical_dashboard_toggle_menu").addClass("menu-item-active");
     $("#historical_geolift_menu").addClass("menu-item-open");
-    $("#historical_type1_menu").addClass("menu-item-active");
-    $("#historical_type1_menu .menu-text").addClass("text-dark");
+    $("#historical_geolift_menu > a > .menu-text").addClass("text-light");
+    $("#historical_type1_menu").addClass("sub-subsection-active-menu");
+
 
     $('body').on('click', '.inputRemove', function () {
         $(this).parent('div.required_inp').remove()

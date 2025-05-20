@@ -222,16 +222,10 @@
     });
 
 
-
-
-
-
     $("#historical_main_menu").addClass("menu-item-open");
-    $("#historical_dashboard_toggle_menu").addClass("menu-item-open");
     $("#historical_trends_main_menu").addClass("menu-item-open");
-    $("#historical_trends_maintenance_menu").addClass("menu-item-active");
-    $("#historical_trends_maintenance_menu .menu-text").addClass("text-dark");
-
+    $("#historical_trends_main_menu").addClass("menu-item-active");
+    $("#historical_trends_maintenance_menu").addClass("subsection-active-menu");
 
     // odometer()
 

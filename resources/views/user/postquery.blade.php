@@ -329,8 +329,10 @@
 
 
     });
-    $("#maintenance_menu").addClass("menu-item-active");
-    $("#users_main_menu").addClass("menu-item-active");
+
+    $("#users_main_menu").addClass("menu-item-open");
+    $("#post_quest_menu").addClass("menu-item-active");
+
 
     $(document).ready(function () {
         var table = $('#maintenance_datatable').DataTable({

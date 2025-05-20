@@ -683,7 +683,7 @@
     $(document).ready(function () {
 
         var table = $("#forklift_table").DataTable({
-             scrollX: true,
+            scrollX: true,
             scrollY: '500px',
             scrollCollapse: true,
             scrollX: true,
@@ -793,9 +793,10 @@
 
         $("#historical_main_menu").addClass("menu-item-open");
         $("#historical_dashboard_toggle_menu").addClass("menu-item-open");
+        $("#historical_dashboard_toggle_menu").addClass("menu-item-active");
         $("#historical_productivity_menu").addClass("menu-item-open");
-        $("#historical_productivity_forklift_menu").addClass("menu-item-active");
-        $("#historical_productivity_forklift_menu .menu-text").addClass("text-dark");
+        $("#historical_productivity_menu > a > .menu-text").addClass("text-light");
+        $("#historical_productivity_forklift_menu").addClass("sub-subsection-active-menu");
 
         const firstForklift = document.querySelector('.forklifts:first-child');
         if (firstForklift) {
@@ -1090,7 +1091,7 @@
             $("#fork_type").html("Type 1")
         } else {
             $("#fork_type").html("Type 2")
-        } 
+        }
         $("#fork_id").html(data.forklift.reg_no)
         $("#fork_loc").html(address)
         $("#fork_brand").html(data.forklift.make)
@@ -1121,7 +1122,7 @@
         }, 2000);
 
     });
-    
+
     var isFirstClickHandled = false;
     $(document).on('click', '.forklifts', function () {
         if (!isFirstClickHandled) {

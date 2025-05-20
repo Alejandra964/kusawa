@@ -911,15 +911,15 @@
                                             <td>{{ $value->forklift->make ?? '-' }}</td>
                                             <td>{{ $value->forklift->model ?? '-' }}</td>
                                             <!-- <td>
-                                                                                                                                    //@php
-                                                                                                                                    //    echo $gas;
-                                                                                                                                    //@endphp
-                                                                                                                                </td>
-                                                                                                                                <td>
-                                                                                                                                    //@php
-                                                                                                                                    //    echo $ability;
-                                                                                                                                    //@endphp
-                                                                                                                                </td> -->
+                                                                                                                                        //@php
+                                                                                                                                        //    echo $gas;
+                                                                                                                                        //@endphp
+                                                                                                                                    </td>
+                                                                                                                                    <td>
+                                                                                                                                        //@php
+                                                                                                                                        //    echo $ability;
+                                                                                                                                        //@endphp
+                                                                                                                                    </td> -->
                                         </tr>
                                     @endforeach
                                 </tbody>
@@ -986,7 +986,7 @@
     $(document).ready(function () {
 
         $("#forklift_table").DataTable({
-             scrollX: true,
+            scrollX: true,
             scrollY: '500px',
             scrollCollapse: true,
             scrollX: true,
@@ -1085,11 +1085,13 @@
 
     $(document).on('ready', function () {
 
+
         $("#historical_main_menu").addClass("menu-item-open");
         $("#historical_dashboard_toggle_menu").addClass("menu-item-open");
+        $("#historical_dashboard_toggle_menu").addClass("menu-item-active");
         $("#historical_performance_menu").addClass("menu-item-open");
-        $("#historical_performance_equipment_menu").addClass("menu-item-active");
-        $("#historical_performance_equipment_menu .menu-text").addClass("text-dark");
+        $("#historical_performance_menu > a > .menu-text").addClass("text-light");
+        $("#historical_performance_equipment_menu").addClass("sub-subsection-active-menu");
 
         const firstForklift = document.querySelector('.forklifts:first-child');
         if (firstForklift) {
@@ -1145,7 +1147,7 @@
             $("#fork_type").html("Type 1")
         } else {
             $("#fork_type").html("Type 2")
-        } 
+        }
         $("#fork_id").html(data.forklift.reg_no)
         $("#fork_brand").html(data.forklift.make)
         $("#fork_model").html(data.forklift.model)
@@ -1194,7 +1196,7 @@
 
     $(document).on('click', '.forklifts', function () {
         if (!isFirstClickHandled) {
-            isFirstClickHandled = true; 
+            isFirstClickHandled = true;
             console.log("First click detected. Modal will not open.");
             return;
         }
@@ -1210,7 +1212,7 @@
 
         data.forEach(record => {
             var eventData = JSON.parse(record.event);
-            var eventDate = eventData.eventtime.split(' ')[0]; 
+            var eventDate = eventData.eventtime.split(' ')[0];
 
             content += `<tr class="event-row">
             <td>${eventDate}</td>

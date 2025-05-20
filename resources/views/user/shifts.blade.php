@@ -448,7 +448,8 @@
     }
 
 
-    $("#users_main_menu").addClass("menu-item-active");
+    $("#users_main_menu").addClass("menu-item-open");
+    $("#shifts_menu").addClass("menu-item-active");
 
     $(document).on('click', '.edit-shift', function () {
         let shift = $(this).attr('shift_id');

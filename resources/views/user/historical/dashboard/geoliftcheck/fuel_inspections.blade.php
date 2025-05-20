@@ -89,7 +89,7 @@
                     </div>
                     <div class="card-toolbar">
                         <!--begin::Button-->
- 
+
 
                         <!--end::Button-->
                     </div>
@@ -135,7 +135,7 @@
     <!--end::Entry-->
 </div>
 
- 
+
 <!--end::Content-->
 @include('user.include.footer')
 
@@ -155,9 +155,10 @@
 <script>
     $("#historical_main_menu").addClass("menu-item-open");
     $("#historical_dashboard_toggle_menu").addClass("menu-item-open");
+    $("#historical_dashboard_toggle_menu").addClass("menu-item-active");
     $("#historical_geolift_menu").addClass("menu-item-open");
-    $("#historical_type1_menu").addClass("menu-item-active");
-    $("#historical_type1_menu .menu-text").addClass("text-dark");
+    $("#historical_geolift_menu > a > .menu-text").addClass("text-light");
+    $("#historical_type1_menu").addClass("sub-subsection-active-menu");
 
     $(document).ready(function () {
         var table = $('#inspections_datatable').DataTable({
@@ -194,7 +195,7 @@
                         return row.forklift.reg_no
                     }
                 }
-            }, 
+            },
             {
                 data: 'group',
                 title: '{{ __('messages.group') }}',

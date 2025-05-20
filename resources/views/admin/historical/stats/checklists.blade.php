@@ -38,11 +38,13 @@
             <div class="row">
                 <label class="col-md-1" style="  font-weight: bold;  margin-top: 10px;"
                     for="">{{ __('messages.from') }}:</label>
-                <input class="col-md-4 form-control " id="from" type="date" value="{{ date('Y-m-d',strtotime('-1 day')) }}">
+                <input class="col-md-4 form-control " id="from" type="date"
+                    value="{{ date('Y-m-d', strtotime('-1 day')) }}">
 
                 <label class="col-md-1" style="font-weight: bold;margin-left: 80px;margin-top: 10px;"
                     for="">{{ __('messages.to') }}:</label>
-                <input class="col-md-4 form-control" id="to" value="{{ date('Y-m-d',strtotime('-1 day')) }}" type="date">
+                <input class="col-md-4 form-control" id="to" value="{{ date('Y-m-d', strtotime('-1 day')) }}"
+                    type="date">
                 <div class="col-md-1">
                     <button id="search" class="btn btn-sm btn-primary mt-1">{{ __('messages.search') }}</button>
                 </div>
@@ -211,9 +213,8 @@
     <script type="text/javascript">
         $("#historical_main_menu").addClass("menu-item-open");
         $("#historical_stats_main_menu").addClass("menu-item-open");
-        $("#historical_stats_checklists_menu").addClass("menu-item-active");
-        $("#historical_stats_checklists_menu .menu-text").addClass("text-dark");
-
+        $("#historical_stats_main_menu").addClass("menu-item-active");
+        $("#historical_stats_checklists_menu").addClass("subsection-active-menu");
 
         $("#search").on('click', function () {
             countChecklists()

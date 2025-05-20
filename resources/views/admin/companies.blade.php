@@ -507,7 +507,8 @@
     jQuery(document).ready(function () {
         KTProfile.init();
     });
-    $("#users_main_menu").addClass("menu-item-active");
+    $("#users_main_menu").addClass("menu-item-open");
+    $("#companies_menu").addClass("menu-item-active");
 
     $(document).on('click', '.edit-user', function () {
         let user = $(this).attr('user_id');

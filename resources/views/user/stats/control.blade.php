@@ -735,10 +735,10 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.37.1/apexcharts.min.js"></script>
 
 <script type="text/javascript">
+    $("#real_time_main_menu").addClass("menu-item-open");
     $("#stats_main_menu").addClass("menu-item-open");
-    $("#stats_sub_menu").attr('style', "");
-    $("#stats_control_menu").addClass("menu-item-active");
-
+    $("#stats_main_menu").addClass("menu-item-active");
+    $("#stats_control_menu").addClass("subsection-active-menu");
 
 
     var leaflet = L.map('map', {

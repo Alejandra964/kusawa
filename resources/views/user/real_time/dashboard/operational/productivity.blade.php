@@ -1048,12 +1048,12 @@
     L.control.layers(baseMaps).addTo(leaflet);
 
     $(document).on('ready', function() {
-
         $("#real_time_main_menu").addClass("menu-item-open");
         $("#dashboard_toggle_menu").addClass("menu-item-open");
-        $("#operational_menu").addClass("menu-item-open");
-        $("#productivity_menu").addClass("menu-item-active");
-        $("#productivity_menu .menu-text").addClass("text-dark");
+        $("#dashboard_toggle_menu").addClass("menu-item-active");
+        $("#operational_menu_div").addClass("menu-item-open");
+        $("#operational_menu_div > a > .menu-text").addClass("text-light");
+        $("#productivity_menu_div").addClass("sub-subsection-active-menu");
 
         const firstForklift = document.querySelector('.forklifts:first-child');
         if (firstForklift) {

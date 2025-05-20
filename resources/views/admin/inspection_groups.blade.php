@@ -69,8 +69,8 @@
                     <ul class="nav align-items-center">
 
                         <li class="nav-item dropdown">
-                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#"
-                                role="button" aria-haspopup="true" aria-expanded="false">
+                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#" role="button"
+                                aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.users') }}
                             </a>
                             <span class="mx-2 text-muted"></span>
@@ -82,9 +82,10 @@
                                     {{ __('messages.operator') }}</a>
                                 <a class="dropdown-item" href="{{ url('admin/maintenance/technician') }}">
                                     {{ __('messages.maintenance_technician') }}</a>
-                                {{-- <a class="dropdown-item" href="{{ url('admin/operational/productivity') }}">{{__('messages.productivity')}}</a>
-                                <a class="dropdown-item "
-                                    href="{{ url('admin/operational/security') }}">{{ __('messages.security') }}</a> --}}
+                                {{-- <a class="dropdown-item"
+                                    href="{{ url('admin/operational/productivity') }}">{{__('messages.productivity')}}</a>
+                                <a class="dropdown-item " href="{{ url('admin/operational/security') }}">{{
+                                    __('messages.security') }}</a> --}}
                             </div>
                         </li>
                         {{-- text-white mx-2 bg-primary rounded-0 --}}
@@ -103,8 +104,7 @@
 
                         </li>
                         <li class="nav-item ">
-                            <a class="nav-link" href="{{ url('admin/warehouses') }}" role="button"
-                                aria-haspopup="true">
+                            <a class="nav-link" href="{{ url('admin/warehouses') }}" role="button" aria-haspopup="true">
                                 {!! __('messages.warehouse') !!}
                             </a>
                             <span class="mx-2 text-muted"></span>
@@ -135,8 +135,8 @@
                                 href="#" role="button" aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.inspections') }}
                             </a>
-                            <span class="mx-2 text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="16"
-                                    height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0"
+                            <span class="mx-2 text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                    viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0"
                                     stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M5 12h13M12 5l7 7-7 7" />
                                 </svg>Inspection Groups</span>
@@ -177,8 +177,7 @@
                             </div>
                         </li>
                         <li class="nav-item ">
-                            <a class="nav-link" href="{{ url('admin/post/query') }}" role="button"
-                                aria-haspopup="true">
+                            <a class="nav-link" href="{{ url('admin/post/query') }}" role="button" aria-haspopup="true">
                                 {!! __('messages.post_query') !!}
                             </a>
                             <span class="mx-2 text-muted"></span>
@@ -222,7 +221,8 @@
                 <div class="card-header flex-wrap border-0 pt-6 pb-0">
                     <div class="card-title">
                         <h3 class="card-label">{{ __('messages.inspections') }} Groups
-                            {{-- <span class="d-block text-muted pt-2 font-size-sm">Warehouse management made easy</span> --}}
+                            {{-- <span class="d-block text-muted pt-2 font-size-sm">Warehouse management made
+                                easy</span> --}}
                         </h3>
                     </div>
                     <div class="card-toolbar">
@@ -303,8 +303,8 @@
                         <div class="form-group subgroup-input">
                             <label for="subgroupName0">Sub group 1</label>
                             <div class="input-group">
-                                <input type="text" class="form-control" id="subgroupName0"
-                                    name="subgroups[0][name]" required placeholder="Enter sub group name">
+                                <input type="text" class="form-control" id="subgroupName0" name="subgroups[0][name]"
+                                    required placeholder="Enter sub group name">
                                 <div class="input-group-append">
                                     <button type="button" class="btn btn-danger removeSubgroupBtn">Remove</button>
                                 </div>
@@ -334,8 +334,7 @@
                 </button>
             </div>
             <div class="modal-body">
-                <form class="form" id="editGroupForm" action="{{ url('admin/update/inspection/group') }}"
-                    method="POST">
+                <form class="form" id="editGroupForm" action="{{ url('admin/update/inspection/group') }}" method="POST">
                     @csrf
                     <input type="hidden" id="editGroupId" name="group_id">
                     <div class="form-group">
@@ -374,7 +373,8 @@
 @include('admin.includes.footer')
 
 <script src="{{ asset('/assets/plugins/custom/datatables/datatables.bundle.js?v=7.0.5') }}"></script>
-{{-- <script src="{{ asset('/assets/js/pages/crud/datatables/basic/paginations.js?v=7.0.5') }}"></script> --}}
+{{--
+<script src="{{ asset('/assets/js/pages/crud/datatables/basic/paginations.js?v=7.0.5') }}"></script> --}}
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.8.0/dist/leaflet.css"
     integrity="sha512-hoalWLoI8r4UszCkZ5kL8vayOGVae1oxXe/2A4AO6J9+580uKHDO3JdHb7NzwwzK5xr/Fs0W40kiNHxM9vyTtQ=="
     crossorigin="" />
@@ -386,15 +386,15 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.js"></script>
 <script>
-    $("#inspection_menu").addClass("menu-item-active");
-    $("#inspections_main_menu").addClass("menu-item-open");
-    $("#inspections_sub_menu").attr('style', "");
-    $("#users_main_menu").addClass("menu-item-active");
+    $("#users_main_menu").addClass("menu-item-open");
+    $("#inspections_menu").addClass("menu-item-open");
+    $("#inspections_menu").addClass("menu-item-active");
+    $("#inspections_groups_menu").addClass("subsection-active-menu");
 
-    $(document).ready(function() {
+    $(document).ready(function () {
 
 
-        document.getElementById('addSubgroupBtn').addEventListener('click', function() {
+        document.getElementById('addSubgroupBtn').addEventListener('click', function () {
             const subgroupsContainer = document.getElementById('subgroupsContainer');
             const subgroupCount = subgroupsContainer.getElementsByClassName('subgroup-input').length;
 
@@ -416,7 +416,7 @@
         });
 
 
-        $(document).on('click', '.edit-group', function() {
+        $(document).on('click', '.edit-group', function () {
             var groupId = $(this).attr('group_id')
             // Fetch group data from the server
             fetch(`{{ url('admin/edit/inspection/group') }}/${groupId}`)
@@ -459,7 +459,7 @@
         })
 
         // Add new subgroup input on button click
-        document.getElementById('addEditSubgroupBtn').addEventListener('click', function() {
+        document.getElementById('addEditSubgroupBtn').addEventListener('click', function () {
             const editSubgroupsContainer = document.getElementById('editSubgroupsContainer');
             const subgroupCount = editSubgroupsContainer.getElementsByClassName('subgroup-input')
                 .length;
@@ -481,7 +481,7 @@
             editSubgroupsContainer.appendChild(newSubgroupDiv);
         });
 
-        document.getElementById('editSubgroupsContainer').addEventListener('click', function(event) {
+        document.getElementById('editSubgroupsContainer').addEventListener('click', function (event) {
             if (event.target.classList.contains('removeSubgroupBtn')) {
                 event.target.closest('.subgroup-input').remove();
             }
@@ -489,13 +489,13 @@
 
 
         // Event delegation for removing subgroup input fields
-        document.getElementById('subgroupsContainer').addEventListener('click', function(event) {
+        document.getElementById('subgroupsContainer').addEventListener('click', function (event) {
             if (event.target.classList.contains('removeSubgroupBtn')) {
                 event.target.closest('.subgroup-input').remove();
             }
         });
 
-        $('body').on('click', '.inputRemove', function() {
+        $('body').on('click', '.inputRemove', function () {
             $(this).parent('div.required_inp').remove()
         });
         var table = $('#inspections_datatable').DataTable({
@@ -514,7 +514,7 @@
             columns: [{
                 "data": "id",
                 "title": "#",
-                render: function(data, type, row, meta) {
+                render: function (data, type, row, meta) {
                     return meta.row + meta.settings._iDisplayStart + 1;
                 }
             }, {
@@ -523,13 +523,13 @@
             }, {
                 data: 'type',
                 title: 'Type',
-                render:function(data,type,row){
+                render: function (data, type, row) {
                     return `Type ${data}`
                 }
-            },  {
+            }, {
                 data: 'sub_groups',
                 title: 'Sub Group',
-                render: function(data, type, row) {
+                render: function (data, type, row) {
                     if (data == null) {
                         return "<span class='text-danger'>No Sub Groups</span>"
                     } else {
@@ -546,7 +546,7 @@
                 data: "id",
                 title: "Action",
                 width: 150,
-                render: function(data, type, row) {
+                render: function (data, type, row) {
 
                     var html = ''
                     html += '<div class="row">'
@@ -572,46 +572,46 @@
             },
             dom: 'Bfrtip',
             buttons: [{
-                    extend: 'pdfHtml5',
-                    text: '{{ __('messages.export') }}',
-                    title: $('h3').text(),
-                    orientation: 'landscape',
-                    pageSize: 'LEGAL',
-                    exportOptions: {
-                        columns: ':visible:not(:last-child):not(:first-child)'
-                    },
-                    customize: function(doc) {
-                        doc.content[1].table.widths = Array(doc.content[1].table.body[0]
-                            .length + 1).join('*').split('');
-                        doc.defaultStyle.alignment = 'center';
-                        doc.styles.tableHeader.alignment = 'center';
-
-                    },
-
-                }, {
-                    extend: 'print',
-                    text: '{{ __('messages.print_pdf') }}',
-                    title: $('h3').text(),
-                    // pageSize: 'LEGAL',
-                    exportOptions: {
-                        columns: ':visible:not(:last-child):not(:first-child)',
-                    },
-                }, {
-                    extend: 'excel',
-                    text: '{{ __('messages.Excel') }}',
-                    title: $('h3').text(),
-                    exportOptions: {
-                        columns: ':visible:not(:last-child):not(:first-child)'
-                    }
+                extend: 'pdfHtml5',
+                text: '{{ __('messages.export') }}',
+                title: $('h3').text(),
+                orientation: 'landscape',
+                pageSize: 'LEGAL',
+                exportOptions: {
+                    columns: ':visible:not(:last-child):not(:first-child)'
                 },
-                {
-                    extend: 'copy',
-                    text: '{{ __('messages.Copy') }}',
-                    title: $('h3').text(),
-                    exportOptions: {
-                        columns: ':visible:not(:last-child):not(:first-child)'
-                    }
+                customize: function (doc) {
+                    doc.content[1].table.widths = Array(doc.content[1].table.body[0]
+                        .length + 1).join('*').split('');
+                    doc.defaultStyle.alignment = 'center';
+                    doc.styles.tableHeader.alignment = 'center';
+
+                },
+
+            }, {
+                extend: 'print',
+                text: '{{ __('messages.print_pdf') }}',
+                title: $('h3').text(),
+                // pageSize: 'LEGAL',
+                exportOptions: {
+                    columns: ':visible:not(:last-child):not(:first-child)',
+                },
+            }, {
+                extend: 'excel',
+                text: '{{ __('messages.Excel') }}',
+                title: $('h3').text(),
+                exportOptions: {
+                    columns: ':visible:not(:last-child):not(:first-child)'
                 }
+            },
+            {
+                extend: 'copy',
+                text: '{{ __('messages.Copy') }}',
+                title: $('h3').text(),
+                exportOptions: {
+                    columns: ':visible:not(:last-child):not(:first-child)'
+                }
+            }
 
             ],
 

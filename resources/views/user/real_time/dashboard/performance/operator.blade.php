@@ -823,12 +823,12 @@
             ],
         });
 
-
         $("#real_time_main_menu").addClass("menu-item-open");
         $("#dashboard_toggle_menu").addClass("menu-item-open");
+        $("#dashboard_toggle_menu").addClass("menu-item-active");
         $("#performance_menu").addClass("menu-item-open");
-        $("#performance_operator_menu").addClass("menu-item-active");
-        $("#performance_operator_menu .menu-text").addClass("text-dark");
+        $("#performance_menu > a > .menu-text").addClass("text-light");
+        $("#performance_operator_menu_div").addClass("sub-subsection-active-menu");
 
         const firstForklift = document.querySelector('.operators:first-child');
         if (firstForklift) {

@@ -957,7 +957,8 @@
 
     }
 
-    $("#users_main_menu").addClass("menu-item-active");
+    $("#users_main_menu").addClass("menu-item-open");
+    $("#forklifts_menu").addClass("menu-item-active");
 
     $('#forklift_create').on('change', function () {
         var value = this.value;

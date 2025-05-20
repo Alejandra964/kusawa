@@ -1165,9 +1165,10 @@
 
         $("#real_time_main_menu").addClass("menu-item-open");
         $("#dashboard_toggle_menu").addClass("menu-item-open");
+        $("#dashboard_toggle_menu").addClass("menu-item-active");
         $("#performance_menu").addClass("menu-item-open");
-        $("#performance_equipment_menu").addClass("menu-item-active");
-        $("#performance_equipment_menu .menu-text").addClass("text-dark");
+        $("#performance_menu > a > .menu-text").addClass("text-light");
+        $("#performance_equipment_menu_div").addClass("sub-subsection-active-menu");
 
         const firstForklift = document.querySelector('.forklifts:first-child');
         if (firstForklift) {

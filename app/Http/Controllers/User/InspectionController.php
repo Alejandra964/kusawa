@@ -205,7 +205,7 @@ class InspectionController extends Controller
         $questions = InspectionQuestion::where('company_id', Auth::user()->company_id)
             ->where('type', 'fuel')
             ->get();
-        return view('user/inspection_groups',compact('groups','questions'));
+        return view('user.inspection_groups',compact('groups','questions'));
     }
 
 

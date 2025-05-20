@@ -220,9 +220,8 @@
 <script type="text/javascript">
     $("#historical_main_menu").addClass("menu-item-open");
     $("#historical_stats_main_menu").addClass("menu-item-open");
-    $("#historical_stats_checklists_menu").addClass("menu-item-active");
-    $("#historical_stats_checklists_menu .menu-text").addClass("text-dark");
-
+    $("#historical_stats_main_menu").addClass("menu-item-active");
+    $("#historical_stats_checklists_menu").addClass("subsection-active-menu");
 
     $("#search").on('click', function() {
         countChecklists()

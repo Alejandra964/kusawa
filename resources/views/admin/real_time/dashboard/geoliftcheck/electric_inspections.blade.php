@@ -137,9 +137,10 @@
 <script>
     $("#real_time_main_menu").addClass("menu-item-open");
     $("#dashboard_toggle_menu").addClass("menu-item-open");
+    $("#dashboard_toggle_menu").addClass("menu-item-active");
     $("#geolift_menu").addClass("menu-item-open");
-    $("#type2_menu").addClass("menu-item-active");
-    $("#type2_menu .menu-text").addClass("text-dark");
+    $("#geolift_menu > a > .menu-text").addClass("text-light");
+    $("#type2_menu").addClass("sub-subsection-active-menu");
 
     $(document).ready(function () {
 

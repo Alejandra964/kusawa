@@ -77,7 +77,7 @@
         }
 
         .aside-menu .menu-nav>.menu-item.menu-item-open>.menu-link {
-            background-color: #8db1cc !important;
+            background-color: #3e4e5b !important;
         }
 
         .aside-menu .menu-nav>.menu-item .menu-submenu .menu-item.menu-item-active>.menu-heading,
@@ -128,8 +128,25 @@
             position: relative;
             z-index: 2;
         }
-    </style>
-    <style>
+
+        .subsection-active-menu {
+            background-color: #8db1cc;
+        }
+
+        .subsection-active-menu>a>span,
+        .subsection-active-menu a .menu-text {
+            color: #ffffff !important;
+        }
+
+        .sub-subsection-active-menu {
+            background-color: #c8d4d2;
+        }
+
+        .sub-subsection-active-menu>a>span,
+        .sub-subsection-active-menu a .menu-text {
+            color: #ffffff !important;
+        }
+
         /* 		@media  screen and (max-width:992px) {
    .responsivequery {
     margin-top: 60px;
@@ -159,7 +176,7 @@
     <script type="text/javascript">
         var url = "{{ route('LangChange') }}";
 
-        window.languageChange = function(e) {
+        window.languageChange = function (e) {
             window.location.href = url + "?lang=" + e.value;
         }
     </script>
@@ -221,8 +238,8 @@
                     <!--begin::Logo-->
                     <a href="{{ url('admin/dashboard') }}" class="brand-logo">
                         {{-- <h3 class=" font-weigth-bold">Wito X-LPG<h3> --}}
-                        <img class="w-100 p-8" alt="Logo"
-                            src="{{ asset('/assets/media/logos/geoliftec-logo.png') }}" />
+                                <img class="w-100 p-8" alt="Logo"
+                                    src="{{ asset('/assets/media/logos/geoliftec-logo.png') }}" />
 
                     </a>
                     <!--end::Logo-->
@@ -323,7 +340,7 @@
                                             </a>
                                             <div class="menu-submenu">
                                                 <ul class="menu-subnav">
-                                                    <li class="menu-item" id="control_menu">
+                                                    <li class="menu-item" id="user_control_menu">
                                                         <a href="{{ url('admin/users') }}" class="menu-link">
                                                             <span
                                                                 class="menu-text">&nbsp;{{ __('messages.user_managment') }}</span>
@@ -388,7 +405,8 @@
                                                     <li class="menu-item" id="inspections_groups_menu">
                                                         <a href="{{ url('admin/inspections/groups') }}"
                                                             class="menu-link">
-                                                            <span class="menu-text">&nbsp;{{ __("messages.inspection_groups")}}</span>
+                                                            <span
+                                                                class="menu-text">&nbsp;{{ __("messages.inspection_groups")}}</span>
                                                         </a>
                                                     </li>
                                                     <li class="menu-item" id="document_operator_menu">
@@ -401,8 +419,8 @@
                                                 </ul>
                                             </div>
                                         </li>
-                                        <li class="menu-item menu-item-submenu" id="scoring_menu"
-                                            aria-haspopup="true" data-menu-toggle="hover">
+                                        <li class="menu-item menu-item-submenu" id="scoring_menu" aria-haspopup="true"
+                                            data-menu-toggle="hover">
                                             <a href="javascript:void(0);" class="menu-link menu-toggle">
                                                 <span class="menu-text">&nbsp;{{ __('messages.scoring') }}</span>
                                                 <i class="menu-arrow"></i>
@@ -470,7 +488,7 @@
                                             </a>
                                             <div class="menu-submenu">
                                                 <ul class="menu-subnav">
-                                                    <li class="menu-item menu-item-submenu" id="operational_menu"
+                                                    <li class="menu-item menu-item-submenu" id="operational_menu_div"
                                                         aria-haspopup="true" data-menu-toggle="hover">
                                                         <a href="javascript:;" class="menu-link menu-toggle">
                                                             <span
@@ -486,15 +504,14 @@
                                                                             class="menu-text">&nbsp;{{ __('messages.control') }}</span>
                                                                     </a>
                                                                 </li>
-                                                                <li class="menu-item"
-                                                                    id="operational_maintenance_menu">
+                                                                <li class="menu-item" id="operational_maintenance_menu_div">
                                                                     <a href="{{ url('admin/operational/maintenance') }}"
                                                                         class="menu-link">
                                                                         <span
                                                                             class="menu-text">&nbsp;{{ __('messages.maintenance') }}</span>
                                                                     </a>
                                                                 </li>
-                                                                <li class="menu-item" id="productivity_menu">
+                                                                <li class="menu-item" id="productivity_menu_div">
                                                                     <a href="{{ url('admin/operational/productivity') }}"
                                                                         class="menu-link">
                                                                         <span
@@ -527,7 +544,7 @@
                                                                             class="menu-text">&nbsp;{{ __('messages.forklifts') }}</span>
                                                                     </a>
                                                                 </li>
-                                                                <li class="menu-item" id="document_operator_menu">
+                                                                <li class="menu-item" id="document_operator_menu_div">
                                                                     <a href="{{ url('admin/documents/operator') }}"
                                                                         class="menu-link">
                                                                         <span
@@ -547,21 +564,21 @@
                                                         </a>
                                                         <div class="menu-submenu">
                                                             <ul class="menu-subnav">
-                                                                <li class="menu-item" id="performance_equipment_menu">
+                                                                <li class="menu-item" id="performance_equipment_menu_div">
                                                                     <a href="{{ url('admin/performance/forklifts') }}"
                                                                         class="menu-link">
                                                                         <span
                                                                             class="menu-text">&nbsp;{{ __('messages.forklifts') }}</span>
                                                                     </a>
                                                                 </li>
-                                                                <li class="menu-item" id="performance_operator_menu">
+                                                                <li class="menu-item" id="performance_operator_menu_div">
                                                                     <a href="{{ url('admin/performance/operator') }}"
                                                                         class="menu-link">
                                                                         <span
                                                                             class="menu-text">&nbsp;{{ __('messages.operator') }}</span>
                                                                     </a>
                                                                 </li>
-                                                                <li class="menu-item" id="performance_warehouse_menu">
+                                                                <li class="menu-item" id="performance_warehouse_menu_div">
                                                                     <a href="{{ url('admin/performance/warehouse') }}"
                                                                         class="menu-link">
                                                                         <span
@@ -571,7 +588,7 @@
                                                             </ul>
                                                         </div>
                                                     </li>
-                                                    <li class="menu-item menu-item-submenu" id="scoring_menu"
+                                                    <li class="menu-item menu-item-submenu" id="scoring_menu_div"
                                                         aria-haspopup="true" data-menu-toggle="hover">
                                                         <a href="javascript:void(0);" class="menu-link menu-toggle">
                                                             <span
@@ -652,8 +669,7 @@
                                             <div class="menu-submenu">
                                                 <ul class="menu-subnav">
 
-                                                    <li class="menu-item" aria-haspopup="true"
-                                                        id="stats_control_menu">
+                                                    <li class="menu-item" aria-haspopup="true" id="stats_control_menu">
                                                         <a href="{{ url('admin/stats/control') }}" class="menu-link">
                                                             <span
                                                                 class="menu-text">&nbsp;{{ __('messages.control') }}</span>
@@ -675,24 +691,19 @@
                                                                 class="menu-text">&nbsp;{{ __('messages.productivity') }}</span>
                                                         </a>
                                                     </li>
-                                                    <li class="menu-item" aria-haspopup="true"
-                                                        id="stats_security_menu">
-                                                        <a href="{{ url('admin/stats/security') }}"
-                                                            class="menu-link">
+                                                    <li class="menu-item" aria-haspopup="true" id="stats_security_menu">
+                                                        <a href="{{ url('admin/stats/security') }}" class="menu-link">
                                                             <span
                                                                 class="menu-text">&nbsp;{{ __('messages.security') }}</span>
                                                         </a>
                                                     </li>
-                                                    <li class="menu-item" aria-haspopup="true"
-                                                        id="stats_document_menu">
-                                                        <a href="{{ url('admin/stats/documents') }}"
-                                                            class="menu-link">
+                                                    <li class="menu-item" aria-haspopup="true" id="stats_document_menu">
+                                                        <a href="{{ url('admin/stats/documents') }}" class="menu-link">
                                                             <span
                                                                 class="menu-text">&nbsp;{{ __('messages.documents') }}</span>
                                                         </a>
                                                     </li>
-                                                    <li class="menu-item" aria-haspopup="true"
-                                                        id="stats_scoring_menu">
+                                                    <li class="menu-item" aria-haspopup="true" id="stats_scoring_menu">
                                                         <a href="{{ url('admin/stats/scoring') }}" class="menu-link">
                                                             <span
                                                                 class="menu-text">&nbsp;{{ __('messages.scoring') }}</span>
@@ -701,8 +712,7 @@
 
                                                     <li class="menu-item" aria-haspopup="true"
                                                         id="stats_checklists_menu">
-                                                        <a href="{{ url('admin/stats/checklists') }}"
-                                                            class="menu-link">
+                                                        <a href="{{ url('admin/stats/checklists') }}" class="menu-link">
                                                             <span
                                                                 class="menu-text">&nbsp;{{ __('messages.checklist') }}</span>
                                                         </a>
@@ -857,9 +867,8 @@
                                                         </div>
                                                     </li>
 
-                                                    <li class="menu-item menu-item-submenu"
-                                                        id="historical_scoring_menu" aria-haspopup="true"
-                                                        data-menu-toggle="hover">
+                                                    <li class="menu-item menu-item-submenu" id="historical_scoring_menu"
+                                                        aria-haspopup="true" data-menu-toggle="hover">
                                                         <a href="javascript:void(0);" class="menu-link menu-toggle">
                                                             <span
                                                                 class="menu-text">&nbsp;{{ __('messages.scoring') }}</span>
@@ -941,7 +950,7 @@
                                             </a>
                                             <div class="menu-submenu">
                                                 <ul class="menu-subnav">
-                                                   
+
                                                     <li class="menu-item" aria-haspopup="true"
                                                         id="historical_stats_control_menu">
                                                         <a href="{{ url('admin/historical/stats/control') }}"
@@ -990,15 +999,15 @@
                                                                 class="menu-text">&nbsp;{{ __('messages.scoring') }}</span>
                                                         </a>
                                                     </li>
-                                                    
+
                                                     <li class="menu-item" aria-haspopup="true"
-                                                    id="historical_stats_checklists_menu">
-                                                    <a href="{{ url('admin/historical/stats/checklists') }}"
-                                                        class="menu-link">
-                                                        <span
-                                                            class="menu-text">&nbsp;{{ __('messages.checklist') }}</span>
-                                                    </a>
-                                                </li>
+                                                        id="historical_stats_checklists_menu">
+                                                        <a href="{{ url('admin/historical/stats/checklists') }}"
+                                                            class="menu-link">
+                                                            <span
+                                                                class="menu-text">&nbsp;{{ __('messages.checklist') }}</span>
+                                                        </a>
+                                                    </li>
                                                 </ul>
                                             </div>
                                         </li>

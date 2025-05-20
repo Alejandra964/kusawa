@@ -143,13 +143,10 @@
     });
     // console.log(months_labels);
 
-
-
     $("#historical_main_menu").addClass("menu-item-open");
-    $("#historical_dashboard_toggle_menu").addClass("menu-item-open");
     $("#historical_trends_main_menu").addClass("menu-item-open");
-    $("#historical_geoliftcheck_menu").addClass("menu-item-active");
-    $("#historical_geoliftcheck_menu .menu-text").addClass("text-dark");
+    $("#historical_trends_main_menu").addClass("menu-item-active");
+    $("#historical_geoliftcheck_menu").addClass("subsection-active-menu");
 
     noObservations()
 

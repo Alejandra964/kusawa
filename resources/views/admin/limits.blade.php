@@ -310,8 +310,10 @@
     "use strict";
 
 
-
-    $("#users_main_menu").addClass("menu-item-active");
+    $("#users_main_menu").addClass("menu-item-open");
+    $("#scoring_menu").addClass("menu-item-open");
+    $("#scoring_menu").addClass("menu-item-active");
+    $("#performance_operator_menu").addClass("subsection-active-menu");
 
 
     var types = {

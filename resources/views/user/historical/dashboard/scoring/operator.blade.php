@@ -928,12 +928,12 @@
             ],
         });
 
-
         $("#historical_main_menu").addClass("menu-item-open");
         $("#historical_dashboard_toggle_menu").addClass("menu-item-open");
+        $("#historical_dashboard_toggle_menu").addClass("menu-item-active");
         $("#historical_scoring_menu").addClass("menu-item-open");
-        $("#historical_scoring_operator_menu").addClass("menu-item-active");
-        $("#historical_scoring_operator_menu .menu-text").addClass("text-dark");
+        $("#historical_scoring_menu > a > .menu-text").addClass("text-light");
+        $("#historical_scoring_operator_menu").addClass("sub-subsection-active-menu");
 
         const firstForklift = document.querySelector('.operators:first-child');
         if (firstForklift) {

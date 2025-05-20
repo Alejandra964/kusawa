@@ -276,9 +276,10 @@
     "use strict";
 
 
-
-    $("#users_main_menu").addClass("menu-item-active");
-
+    $("#users_main_menu").addClass("menu-item-open");
+    $("#scoring_menu").addClass("menu-item-open");
+    $("#scoring_menu").addClass("menu-item-active");
+    $("#performance_warehouse_menu").addClass("subsection-active-menu");
 
     document.addEventListener('DOMContentLoaded', function () {
         const form = document.getElementById('shiftForm'); // Select the form

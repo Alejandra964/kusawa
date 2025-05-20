@@ -199,8 +199,8 @@
 <script type="text/javascript">
     $("#historical_main_menu").addClass("menu-item-open");
     $("#historical_stats_main_menu").addClass("menu-item-open");
-    $("#historical_stats_scoring_menu").addClass("menu-item-active");
-    $("#historical_stats_scoring_menu .menu-text").addClass("text-dark");
+    $("#historical_stats_main_menu").addClass("menu-item-active");
+    $("#historical_stats_scoring_menu").addClass("subsection-active-menu");
 
     var forkliftScoreChart
     var operatorScoreChart
