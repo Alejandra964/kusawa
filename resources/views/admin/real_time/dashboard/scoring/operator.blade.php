@@ -802,7 +802,8 @@
                                             <td>{{ $value->warehouse != null ? $value->warehouse->name : '-' }}</td>
                                             <td>{{ number_format($value->score_details['working_hours'], 2) }}</td>
                                             <td>{{ number_format($value->score_details['details']['impacts'], 2) }}</td>
-                                            <td>{{ number_format($value->score_details['details']['idle'], 2) }}</td>
+                                            <!-- <td>{{ number_format($value->score_details['details']['idle'], 2) }}</td> -->
+                                             <td>{{ number_format($value->score_details['details']['idle'] ?? 0, 2) }}</td>
                                             <td>{{ number_format($value->score_details['details']['speeding'], 2) }}
                                             </td>
                                             <td>{{ number_format($value->score_details['details']['cornering'], 2) }}
