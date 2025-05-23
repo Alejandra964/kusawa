@@ -36,6 +36,28 @@
     <link href="{{ asset('/assets/css/themes/layout/aside/light.css?v=7.0.5') }}" rel="stylesheet" type="text/css" />
     <!--end::Layout Themes-->
     <link rel="shortcut icon" href="{{ asset('/assets/media/logos/geoliftec-title-logo.png') }}" />
+
+        <style>
+        th:nth-child(2),
+        td:nth-child(2) {
+            position: sticky;
+            left: 0;
+            background-color: white;
+            /* Set background color so the sticky column looks natural */
+            z-index: 1;
+            /* Ensure it stays on top */
+        }
+
+        th:nth-child(1),
+        td:nth-child(1) {
+            position: sticky;
+            left: 0;
+            background-color: white;
+            /* Set background color so the sticky column looks natural */
+            z-index: 1;
+            /* Ensure it stays on top */
+        }
+    </style>
 </head>
 
 <div id="kt_app_content " class="app-content  flex-column-fluid pt-0">
@@ -179,28 +201,23 @@
                                             @csrf
                                             <label class="col-md-1" style="    margin-top: 10px;"
                                                 for="">{{ __('messages.from') }}:</label>
-                                            <input class="col-md-4 form-control " name="from" type="date"
+                                            <input class="col-md-2 form-control " name="from" style="font-size: 11px;" type="date"
                                                 value="{{ $from }}">
                                             <label class="col-md-1" style="    margin-top: 10px;"
                                                 for="">{{ __('messages.to') }}:</label>
-                                            <input class="col-md-4 form-control" name="to"
+                                            <input class="col-md-2 form-control" name="to" style="font-size: 11px;"
                                                 value="{{ $to }}" type="date">
-                                            <div class="col-md-1">
+                                            <div class="col-md-2">
                                                 <button type="submit"
                                                     class="btn btn-sm btn-primary">{{ __('messages.search') }}</button>
                                             </div>
-
+                                            <div class="col-md-3">
+                                                <a href="{{ request()->fullUrlWithQuery(['by_warehouse' => true]) }}"
+                                                    class="btn text-light"
+                                                    style="background-color:#6B869B; border-radius: 20px;">{{ __('messages.by_warehouse') }}</a>
+                                            </div>
                                         </div>
                                     </form>
-                                    <div class="row mt-5">
-                                        <div class="col-md-9"></div>
-                                        <div class="col-md-3">
-                                            <a href="{{ request()->fullUrlWithQuery(['by_warehouse' => true]) }}"
-                                                class="btn text-light"
-                                                style="background-color:#6B869B; border-radius: 20px;">By
-                                                Warehouse</a>
-                                        </div>
-                                    </div>
                                 </div>
                             </div>
                             <table id="forklift_table" class="table mb-0">

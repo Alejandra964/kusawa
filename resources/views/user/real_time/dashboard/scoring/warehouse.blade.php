@@ -779,6 +779,13 @@
     $(document).on('ready', function() {
 
 
+        $("#real_time_main_menu").addClass("menu-item-open");
+        $("#dashboard_toggle_menu").addClass("menu-item-open");
+        $("#dashboard_toggle_menu").addClass("menu-item-active");
+        $("#scoring_menu_div").addClass("menu-item-open");
+        $("#scoring_menu_div > a > .menu-text").addClass("text-light");
+        $("#scoring_warehouse_menu").addClass("sub-subsection-active-menu");
+
         $("#forklift_table").DataTable({
             scrollX: true,
             scrollY: '500px',
@@ -828,14 +835,6 @@
 
             ],
         });
-
-
-        $("#real_time_main_menu").addClass("menu-item-open");
-        $("#dashboard_toggle_menu").addClass("menu-item-open");
-        $("#dashboard_toggle_menu").addClass("menu-item-active");
-        $("#scoring_menu_div").addClass("menu-item-open");
-        $("#scoring_menu_div > a > .menu-text").addClass("text-light");
-        $("#scoring_warehouse_menu").addClass("sub-subsection-active-menu");
 
         const firstForklift = document.querySelector('.operators:first-child');
         if (firstForklift) {

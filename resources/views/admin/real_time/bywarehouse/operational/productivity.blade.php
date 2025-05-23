@@ -524,7 +524,7 @@
                                         <td>{{ number_format($value['total_movement_hours'], 2) }}</td>
                                         <td>{{ number_format($value['total_working_hours'], 2) }}</td>
                                         <td>{{ number_format($value['average_potential_use'], 2) }}</td>
-                                        <td>{{ number_format($value['total_idle_alarms'], 2) }}</td>
+                                        <td>{{ number_format($value['total_idle'], 2) }}</td>
                                         <td>{{ number_format($value['average_working_productivity'], 2) }}%</td>
                                         <td>{{ number_format($value['average_driving_productivity'], 2) }}%</td>
                                         <td>{{ number_format($value['average_load_productivity'], 2) }}%</td>
@@ -533,7 +533,7 @@
                                             @php($total_movement_hours += $value['total_movement_hours'])
                                             @php($total_working_hours += $value['total_working_hours'])
                                             @php($average_potential_use += $value['average_potential_use'])
-                                            @php($total_idle_alarms += $value['total_idle_alarms'])
+                                            @php($total_idle_alarms += $value['total_idle'])
                                             @php($average_working_productivity += $value['average_working_productivity'])
                                             @php($average_driving_productivity += $value['average_driving_productivity'])
                                             @php($average_load_productivity += $value['average_load_productivity'])

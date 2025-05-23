@@ -109,11 +109,11 @@
                         </div>
                         <div class="col-md-3">
                             <label for="from">{{__('messages.from')}}</label>
-                            <input type="date" name="from" id="from" class="form-control">
+                            <input type="date" name="from" id="from" class="form-control" value="{{ date('Y-m-d', strtotime('-1 day')) }}">
                         </div>
                         <div class="col-md-3">
                             <label for="to">{{__('messages.to')}}</label>
-                            <input type="date" name="to" id="to" class="form-control">
+                            <input type="date" name="to" id="to" class="form-control" value="{{ date('Y-m-d') }}">
                         </div>
                         <div class="col-md-2 mt-8">
                             <button id="search_btn" class="btn btn-success">{{__('messages.search')}}</button>

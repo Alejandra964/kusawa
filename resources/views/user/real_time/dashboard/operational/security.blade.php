@@ -758,7 +758,7 @@
                                                                                 $preventive = '-';
                                                                                 $preventive_count = '0';
                                                                                 if ($value->forklift->pending_maintenance != null) {
-                                                                                    $preventive_count = $value->current_engine_hours - $value->forklift->pending_maintenance->engine_hours;
+                                                                                    $preventive_count = $value->current_engine_hours ?? 0 - $value->forklift->pending_maintenance->engine_hours;
                                                                                     $preventive_count = $value->forklift->pending_maintenance->hours - $preventive_count;
                                                                                     if ($preventive_count < 0) {
                                                                                         $preventive = '<span class="badge badge-danger">' . $preventive_count . '</span>';

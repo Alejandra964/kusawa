@@ -87,6 +87,7 @@ class InspectionController extends Controller
     {
         $detail = ForkliftInspection::where('id', $id)->with('forklift', 'operator')->first();
         $questions = CustomInspectionQuestions::where('inspection_id', $id)->with('group','subgroup')->get();
+        // dd($questions);
         return view('admin.real_time.dashboard.geoliftcheck.inspection_detail', compact('detail', 'questions'));
     }
 

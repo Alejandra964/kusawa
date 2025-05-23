@@ -130,7 +130,7 @@
                                     <td>{{ $question->question }}</td>
                                     <td>{{ $question->condition == 'Good' ? __('messages.good') : __('messages.bad') }}
                                     </td>
-                                    <td>{{ $question->remark }}</td>
+                                    <td>{{ $question->remark ?? '-'}}</td>
                                 </tr>
                             @endforeach
                         </tbody>

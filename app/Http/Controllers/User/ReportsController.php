@@ -362,24 +362,24 @@ class ReportsController extends Controller
         // $data =  $this->TcDeviceService->maintenanceAlarms("deviceId=" . $request->deviceId, $from, $to);
         $data = [];
         $data['preventive'] = Maintenance::where('forklift_id', $request->forklift_id)
-            ->where('status', 1)
+            ->where('status', 0)
             ->where('preventive', 1)
-            ->where('completed_at', '>', $from)
-            ->where('completed_at', '<', $to)
+            ->where('created_at', '>=', $from)
+            ->where('created_at', '<=', $to)
             ->count();
 
         $data['general'] = Maintenance::where('forklift_id', $request->forklift_id)
-            ->where('status', 1)
+            ->where('status', 0)
             ->where('preventive', 0)
-            ->where('completed_at', '>', $from)
-            ->where('completed_at', '<', $to)
+            ->where('created_at', '>=', $from)
+            ->where('created_at', '<=', $to)
             ->count();
 
         $data['corrective'] = Maintenance::where('forklift_id', $request->forklift_id)
             ->where('status', 1)
             ->where('preventive', 2)
-            ->where('completed_at', '>', $from)
-            ->where('completed_at', '<', $to)
+            ->where('created_at', '>=', $from)
+            ->where('created_at', '<=', $to)
             ->count();
 
 

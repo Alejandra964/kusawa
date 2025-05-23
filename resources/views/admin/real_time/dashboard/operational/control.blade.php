@@ -1720,18 +1720,11 @@
     var dateSelectors = document.getElementById('date-selectors');
 
     $(document).on('ready', function () {
-        // $("#real_time_main_menu").addClass("menu-item-open");
-        // $("#dashboard_toggle_menu").addClass("menu-item-open");
-        // $("#dashboard_toggle_menu").addClass("menu-item-active");
-        // $("#operational_menu").addClass("menu-item-open");
-        // $("#subsection-active-menu").addClass("menu-item-active");
-        // $("#control_menu .menu-text").addClass("text-dark");
-
         $("#real_time_main_menu").addClass("menu-item-open");
         $("#dashboard_toggle_menu").addClass("menu-item-open");
         $("#dashboard_toggle_menu").addClass("menu-item-active");
         $("#operational_menu_div").addClass("menu-item-open");
-        $("#operational_menu_div > a > .menu-text").addClass("subsection-active-menu");
+        $("#operational_menu_div > a > .menu-text").addClass("text-light");
         $("#control_menu").addClass("sub-subsection-active-menu");
 
         const firstForklift = document.querySelector('.forklifts:first-child');

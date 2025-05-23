@@ -211,6 +211,8 @@
             },
             dataType: "json",
             success: function (data) {
+                console.log(data);
+                
                 $("#maintenance_count").html(data.maintenance.length)
                 let percentage = (data.maintenance.length / data.all) * 100
                 $("#fleet_percentage").html(percentage.toFixed(0) + "%")

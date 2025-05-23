@@ -110,7 +110,7 @@ class ReportController extends Controller
         return $data;
     }
 
-    public function distribution(Request $request,$from, $to)
+    public function distribution(Request $request, $from, $to)
     {
         $columns = ['radiator_level', 'engine_oil', 'hydraulic_oil', 'brake_fluid', 'battery_electrolyte', 'fuel', 'Leaks', 'mast_chains', 'hydraulic_drive', 'hydraulic_hoses', 'mirrors', 'pedals', 'tires', 'forks', 'retro_horn', 'flasher_beacon'];
         $data = [];
@@ -150,12 +150,12 @@ class ReportController extends Controller
         return $data;
     }
 
-    public function remark(Request $request,$from, $to)
+    public function remark(Request $request, $from, $to)
     {
         $columns = [];
 
         $data = [];
-         $forklift = Forklift::where('id', '>', 0);
+        $forklift = Forklift::where('id', '>', 0);
         if ($request->has('warehouse') && request()->warehouse != null) {
             $forklift = $forklift->where('warehouse_id', request()->warehouse);
         }
@@ -397,9 +397,12 @@ class ReportController extends Controller
         $geofence_ids = Warehouse::where('id', '>', 0)->pluck('geofence_id')->toArray();
 
         $from = $from . ' 04:00:00';
+        // $from = '2025-05-22 04:00:00';
         $to = $to . ' 23:59:59';
-        $events = $this->TcDeviceService->eventsLocations($devices, $from, date('Y-m-d', strtotime($to . " +1 day")) . " 04:00:00", $geofence_ids);
+        // dd($from);
 
+        $events = $this->TcDeviceService->eventsLocations($devices, $from, date('Y-m-d', strtotime($to . " +1 day")) . " 04:00:00", $geofence_ids);
+        // dd($events);
         $operators = User::where('type', 'Forklift Operator');
         if (request()->has('warehouse') && request()->warehouse != null) {
             $operators = $operators->where('warehouse_id', request()->warehouse);
@@ -470,6 +473,8 @@ class ReportController extends Controller
             }
         }
 
+        // dd($events);
+
         return $events;
     }
 
@@ -490,26 +495,25 @@ class ReportController extends Controller
         $forklifts['all'] = count($forklift_id);
         $forklifts['maintenance'] = Forklift::whereIn('id', $forklift_id)->where('status', 'Maintenance')->with('closest_maintenance')->get();
         $forklifts['preventive'] = Maintenance::whereIn('forklift_id', $forklift_id)
-            ->where('status', 1)
+            ->where('status', 0)
             ->where('preventive', 1)
-            ->where('completed_at', '>', $from)
-            ->where('completed_at', '<', $to)
+            ->where('created_at', '>=', $from)
+            ->where('created_at', '<=', $to)
             ->count();
 
         $forklifts['general'] = Maintenance::whereIn('forklift_id', $forklift_id)
-            ->where('status', 1)
+            ->where('status', 0)
             ->where('preventive', 0)
-            ->where('completed_at', '>', $from)
-            ->where('completed_at', '<', $to)
+            ->where('created_at', '>=', $from)
+            ->where('created_at', '<=', $to)
             ->count();
 
         $forklifts['corrective'] = Maintenance::whereIn('forklift_id', $forklift_id)
             ->where('status', 1)
             ->where('preventive', 2)
-            ->where('completed_at', '>', $from)
-            ->where('completed_at', '<', $to)
+            ->where('created_at', '>=', $from)
+            ->where('created_at', '<=', $to)
             ->count();
-
         return $forklifts;
     }
 
@@ -935,10 +939,12 @@ class ReportController extends Controller
             $from = $current_date . 'T04:00:00Z';
             $to = $current_date . 'T23:59:59Z';
         }
-        $forklift  = Forklift::where('id', '>', 0)
-            ->withCount(['corrective' => function ($query) use ($from, $to) {
-                $query->whereBetween('created_at', [$from, $to]);
-            }]);
+        $forklift = Forklift::where('id', '>', 0)
+            ->withCount([
+                'corrective' => function ($query) use ($from, $to) {
+                    $query->whereBetween('created_at', [$from, $to]);
+                }
+            ]);
         if ($request->has('warehouse') && $request->warehouse != null) {
             $forklift = $forklift->where('warehouse_id', $request->warehouse);
         }
@@ -1022,22 +1028,22 @@ class ReportController extends Controller
 
 
 
-        $data =  $this->TcDeviceService->operatorAlarms($device_ids, $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
+        $data = $this->TcDeviceService->operatorAlarms($device_ids, $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
 
         foreach ($operator as $key => $value) {
             $response[$key] = $value;
-            $response[$key]->braking  = 0;
-            $braking_event  = [];
-            $response[$key]->impacts  = 0;
-            $impacts_event  = [];
-            $response[$key]->accelerations  = 0;
-            $accelerations_event  = [];
-            $response[$key]->cornering  = 0;
-            $cornering_event  = [];
-            $response[$key]->speed  = 0;
-            $speed_event  = [];
-            $response[$key]->idle  = 0;
-            $idle_event  = [];
+            $response[$key]->braking = 0;
+            $braking_event = [];
+            $response[$key]->impacts = 0;
+            $impacts_event = [];
+            $response[$key]->accelerations = 0;
+            $accelerations_event = [];
+            $response[$key]->cornering = 0;
+            $cornering_event = [];
+            $response[$key]->speed = 0;
+            $speed_event = [];
+            $response[$key]->idle = 0;
+            $idle_event = [];
 
 
             $response[$key]->daily_inspection = $difference;
@@ -1052,7 +1058,7 @@ class ReportController extends Controller
                     $response[$key]->daily_inspection = $ins_count > 0 ? round(($ins_count / count($op_fork_array)), 2) : 0;
                 }
             }
-            $response[$key]->daily_inspection  = $response[$key]->daily_inspection > 1 ? 1 : 0;
+            $response[$key]->daily_inspection = $response[$key]->daily_inspection > 1 ? 1 : 0;
 
             foreach ($data as $d) {
                 foreach ($d['hardBreaking'] as $val) {
@@ -1291,14 +1297,14 @@ class ReportController extends Controller
             // Total Score Calculation
             $score = number_format(
                 100 -
-                    ($impactScore +
-                        $speedScore +
-                        $brakingScore +
-                        $idleScore +
-                        $accelerationScore +
-                        $corneringScore) +
-                    (($value->daily_inspection * $weights['daily_checklist']) - $weights['daily_checklist']) +
-                    ($document != 0 ? 0 : (0 - $weights['documentation'])),
+                ($impactScore +
+                    $speedScore +
+                    $brakingScore +
+                    $idleScore +
+                    $accelerationScore +
+                    $corneringScore) +
+                (($value->daily_inspection * $weights['daily_checklist']) - $weights['daily_checklist']) +
+                ($document != 0 ? 0 : (0 - $weights['documentation'])),
                 2,
             );
 

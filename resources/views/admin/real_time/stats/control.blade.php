@@ -1088,7 +1088,6 @@
             success: function(data) {
 
                 allAlarms = data
-
                 $("#acceleration").html(data.harshAcceleration.length)
                 $("#braking").html(data.hardBreaking.length)
                 $("#impacts").html(data.impacts.length)
@@ -1107,18 +1106,14 @@
 
                 leafletTitleLayer.addTo(leaflet)
                 // L.control.layers(baseMaps).addTo(leaflet);
-
                 addGeofences(data.geofences)
-
-
-
-
             }
         });
     }
 
 
     function addGeofences(geofences) {
+        
         if (geofences !== undefined) {
 
             geofences.forEach(element => {
@@ -1126,7 +1121,6 @@
                 // Sample geofence data
                 var geofenceData = element
 
-                // Check if the geofence is a polygon and has defined coordinates
                 if (geofenceData.type === "POLYGON" && Array.isArray(geofenceData.latLongs) &&
                     geofenceData.latLongs.length >= 3) {
                     // Initialize Leaflet map
@@ -1226,16 +1220,17 @@
 
     // Modified event functions
     function brakingLocations() {
-        console.log(allAlarms);
 
         clearExistingLayers();
         leafletTitleLayer.addTo(leaflet);
         addGeofences(allAlarms.geofences);
 
-        if (allAlarms.hardBraking && allAlarms.hardBraking.length !== 0) {
+        console.log(allAlarms);
+
+        if (allAlarms.hardBreaking && allAlarms.hardBreaking.length !== 0) {
             heatmapData = [];
 
-            allAlarms.hardBraking.forEach((item) => {
+            allAlarms.hardBreaking.forEach((item) => {
                 if (item.latitude !== null && item.longitude !== null) {
                     // Create marker
                     const marker = L.marker([item.latitude, item.longitude], {
@@ -1244,7 +1239,7 @@
 
                     let operator_name = item?.operator?.name ?? 'No Operator';
                     marker.bindPopup(
-                        `Operator: ${operator_name}<br>Forklift: ${item.forklift.make} - ${item.forklift.reg_no}<br>Speed: ${(item.speed * 1.85).toFixed(1)} km/h<br>Event Time: ${item.eventDetails.eventtime}`
+                        `Operator: ${operator_name}<br>Forklift: ${item.forklift.make} - ${item.forklift.reg_no}<br>Speed: ${(item.speed * 1.85).toFixed(1)} km/h<br>Event Time: ${item.eventtime}`
                     );
 
                     // Add to map only if markers are enabled
@@ -1258,7 +1253,7 @@
                 }
             });
 
-            leaflet.setView([allAlarms.hardBraking[0].latitude, allAlarms.hardBraking[0].longitude], 17);
+            leaflet.setView([allAlarms.hardBreaking[0].latitude, allAlarms.hardBreaking[0].longitude], 17);
 
             setTimeout(() => {
                 leaflet.invalidateSize();
@@ -1286,16 +1281,17 @@
     }
 
     function accelerationLocations() {
-        console.log(allAlarms);
 
         clearExistingLayers();
         leafletTitleLayer.addTo(leaflet);
         addGeofences(allAlarms.geofences);
 
-        if (allAlarms.hardAcceleration && allAlarms.hardAcceleration.length !== 0) {
+        console.log(allAlarms);
+
+        if (allAlarms.harshAcceleration && allAlarms.harshAcceleration.length !== 0) {
             heatmapData = [];
 
-            allAlarms.hardAcceleration.forEach((item) => {
+            allAlarms.harshAcceleration.forEach((item) => {
                 if (item.latitude !== null && item.longitude !== null) {
                     // Create marker
                     const marker = L.marker([item.latitude, item.longitude], {
@@ -1304,7 +1300,7 @@
 
                     let operator_name = item?.operator?.name ?? 'No Operator';
                     marker.bindPopup(
-                        `Operator: ${operator_name}<br>Forklift: ${item.forklift.make} - ${item.forklift.reg_no}<br>Speed: ${(item.speed * 1.85).toFixed(1)} km/h<br>Event Time: ${item.eventDetails.eventtime}`
+                        `Operator: ${operator_name}<br>Forklift: ${item.forklift.make} - ${item.forklift.reg_no}<br>Speed: ${(item.speed * 1.85).toFixed(1)} km/h<br>Event Time: ${item.eventtime}`
                     );
 
                     // Add to map only if markers are enabled
@@ -1318,7 +1314,7 @@
                 }
             });
 
-            leaflet.setView([allAlarms.hardAcceleration[0].latitude, allAlarms.hardAcceleration[0].longitude], 17);
+            leaflet.setView([allAlarms.harshAcceleration[0].latitude, allAlarms.harshAcceleration[0].longitude], 17);
 
             setTimeout(() => {
                 leaflet.invalidateSize();
@@ -1345,17 +1341,16 @@
         }, 1500);
     }
 
-    function impactLocations() {
-        console.log(allAlarms);
+        function impactLocations() {
 
         clearExistingLayers();
         leafletTitleLayer.addTo(leaflet);
         addGeofences(allAlarms.geofences);
 
-        if (allAlarms['crash detection'] && allAlarms['crash detection'].length !== 0) {
+        if (allAlarms.impacts && allAlarms.impacts.length !== 0) {
             heatmapData = [];
 
-            allAlarms['crash detection'].forEach((item) => {
+            allAlarms.impacts.forEach((item) => {
                 if (item.latitude !== null && item.longitude !== null) {
                     // Create marker
                     const marker = L.marker([item.latitude, item.longitude], {
@@ -1364,7 +1359,7 @@
 
                     let operator_name = item?.operator?.name ?? 'No Operator';
                     marker.bindPopup(
-                        `Operator: ${operator_name}<br>Forklift: ${item.forklift.make} - ${item.forklift.reg_no}<br>Speed: ${(item.speed * 1.85).toFixed(1)} km/h<br>Event Time: ${item.eventDetails.eventtime}`
+                        `Operator: ${operator_name}<br>Forklift: ${item.forklift.make} - ${item.forklift.reg_no}<br>Speed: ${(item.speed * 1.85).toFixed(1)} km/h<br>Event Time: ${item.eventtime}`
                     );
 
                     // Add to map only if markers are enabled
@@ -1378,7 +1373,7 @@
                 }
             });
 
-            leaflet.setView([allAlarms['crash detection'][0].latitude, allAlarms['crash detection'][0].longitude], 17);
+            leaflet.setView([allAlarms.impacts[0].latitude, allAlarms.impacts[0].longitude], 17);
 
             setTimeout(() => {
                 leaflet.invalidateSize();
@@ -1404,18 +1399,76 @@
             leaflet.invalidateSize();
         }, 1500);
     }
+
+    // function impactLocations() {
+
+    //     clearExistingLayers();
+    //     leafletTitleLayer.addTo(leaflet);
+    //     addGeofences(allAlarms.geofences);
+
+    //     if (allAlarms['crash detection'] && allAlarms['crash detection'].length !== 0) {
+    //         heatmapData = [];
+
+    //         allAlarms['crash detection'].forEach((item) => {
+    //             if (item.latitude !== null && item.longitude !== null) {
+    //                 // Create marker
+    //                 const marker = L.marker([item.latitude, item.longitude], {
+    //                     icon: redIcon
+    //                 });
+
+    //                 let operator_name = item?.operator?.name ?? 'No Operator';
+    //                 marker.bindPopup(
+    //                     `Operator: ${operator_name}<br>Forklift: ${item.forklift.make} - ${item.forklift.reg_no}<br>Speed: ${(item.speed * 1.85).toFixed(1)} km/h<br>Event Time: ${item.eventDetails.eventtime}`
+    //                 );
+
+    //                 // Add to map only if markers are enabled
+    //                 if (showMarkers) {
+    //                     marker.addTo(leaflet);
+    //                 }
+    //                 currentMarkers.push(marker);
+
+    //                 // Add heatmap data point
+    //                 heatmapData.push([item.latitude, item.longitude, 1]);
+    //             }
+    //         });
+
+    //         leaflet.setView([allAlarms['crash detection'][0].latitude, allAlarms['crash detection'][0].longitude], 17);
+
+    //         setTimeout(() => {
+    //             leaflet.invalidateSize();
+
+    //             // Create heatmap
+    //             currentHeatmap = L.heatLayer(heatmapData, {
+    //                 radius: 10,
+    //                 blur: 15,
+    //                 maxZoom: 17,
+    //                 max: 1
+    //             });
+
+    //             // Add to map only if heatmap is enabled
+    //             if (showHeatmap) {
+    //                 currentHeatmap.addTo(leaflet);
+    //             }
+    //         }, 500);
+    //     } else {
+    //         toastr.error('{{ __('messages.no_data_found') }}');
+    //     }
+
+    //     setTimeout(() => {
+    //         leaflet.invalidateSize();
+    //     }, 1500);
+    // }
 
     function overspeedLocations() {
-        console.log(allAlarms);
 
         clearExistingLayers();
         leafletTitleLayer.addTo(leaflet);
         addGeofences(allAlarms.geofences);
 
-        if (allAlarms.OverSpeed && allAlarms.OverSpeed.length !== 0) {
+        if (allAlarms.overspeed && allAlarms.overspeed.length !== 0) {
             heatmapData = [];
 
-            allAlarms.OverSpeed.forEach((item) => {
+            allAlarms.overspeed.forEach((item) => {
                 if (item.latitude !== null && item.longitude !== null) {
                     // Create marker
                     const marker = L.marker([item.latitude, item.longitude], {
@@ -1424,10 +1477,9 @@
 
                     let operator_name = item?.operator?.name ?? 'No Operator';
                     marker.bindPopup(
-                        `Operator: ${operator_name}<br>Forklift: ${item.forklift.make} - ${item.forklift.reg_no}<br>Speed: ${(item.speed * 1.85).toFixed(1)} km/h<br>Event Time: ${item.eventDetails.eventtime}`
+                        `Operator: ${operator_name}<br>Forklift: ${item.forklift.make} - ${item.forklift.reg_no}<br>Speed: ${(item.speed * 1.85).toFixed(1)} km/h<br>Event Time: ${item.eventtime}`
                     );
 
-                    // Add to map only if markers are enabled
                     if (showMarkers) {
                         marker.addTo(leaflet);
                     }
@@ -1438,7 +1490,7 @@
                 }
             });
 
-            leaflet.setView([allAlarms.OverSpeed[0].latitude, allAlarms.OverSpeed[0].longitude], 17);
+            leaflet.setView([allAlarms.overspeed[0].latitude, allAlarms.overspeed[0].longitude], 17);
 
             setTimeout(() => {
                 leaflet.invalidateSize();

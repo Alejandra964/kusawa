@@ -1179,13 +1179,11 @@
     L.control.layers(baseMaps).addTo(leaflet);
 
     $(document).on('ready', function () {
-
-
         $("#real_time_main_menu").addClass("menu-item-open");
         $("#dashboard_toggle_menu").addClass("menu-item-open");
         $("#dashboard_toggle_menu").addClass("menu-item-active");
         $("#operational_menu_div").addClass("menu-item-open");
-        $("#operational_menu_div > a > .menu-text").addClass("subsection-active-menu");
+        $("#operational_menu_div > a > .menu-text").addClass("text-light");
         $("#operational_maintenance_menu_div").addClass("sub-subsection-active-menu");
 
         const firstForklift = document.querySelector('.forklifts:first-child');
@@ -1227,7 +1225,7 @@
                 break;
         }
         var date_range = starting_date + ' - ' + ending_date;
-
+        console.log(date_range);
         ajaxCall(starting_date, ending_date)
         // Set the date range in the time cell
         $('td[colspan="5"]').text(date_range);
@@ -1239,7 +1237,7 @@
     });
 
     function ajaxCall(from, to) {
-        // Send the AJAX request
+        // Send the AJAX request        
         $.ajax({
             type: "POST",
             url: "{{ url('admin/get/maintenance/alarms') }}",
@@ -1344,15 +1342,14 @@
                 to: to
             },
             success: function (response) {
+
                 $("#preventive_maintenance").html(response.preventive);
                 $("#general_maintenance").html(response.general);
                 $("#corrective_maintenance").html(response.corrective);
             },
             error: function () {
-                // Handle errors
             }
         });
-
     }
 
     function addTableRow(data) {
@@ -1380,6 +1377,13 @@
 
     var selected = null
     $(".forklifts").on('click', function () {
+        let startDate, endDate, dateRange;
+        var today = new Date();
+        var starting_date = today.toLocaleDateString();
+        var ending_date = today.toLocaleDateString();
+        var date_range = starting_date + ' - ' + ending_date;
+        ajaxCall(starting_date, ending_date)
+
         $(".forklifts").css("background-color", "");
         $(this).css("background-color", "#cfe4fd");
         var data = JSON.parse($(this).attr('data'));
@@ -1480,11 +1484,11 @@
         }
 
 
-        if (today_navigate != from_navigate) {
-            $(".info-table-header:last").trigger("click");
-        } else {
-            $(".info-table-header:first").trigger("click");
-        }
+        // if (today_navigate != from_navigate) {
+        //     $(".info-table-header:last").trigger("click");
+        // } else {
+        //     $(".info-table-header:first").trigger("click");
+        // }
     });
 
     $("#fork_loc").on('click', function () {

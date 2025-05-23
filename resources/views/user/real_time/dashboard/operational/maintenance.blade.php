@@ -1417,6 +1417,14 @@
 
     var selected = null
     $(".forklifts").on('click', function() {
+
+        let startDate, endDate, dateRange;
+        var today = new Date();
+        var starting_date = today.toLocaleDateString();
+        var ending_date = today.toLocaleDateString();
+        var date_range = starting_date + ' - ' + ending_date;
+        ajaxCall(starting_date, ending_date)
+
         $(".forklifts").css("background-color", "");
         $(this).css("background-color", "#cfe4fd");
         var data = JSON.parse($(this).attr('data'));
@@ -1517,11 +1525,11 @@
         }
 
 
-        if (today_navigate != from_navigate) {
-            $(".info-table-header:last").trigger("click");
-        } else {
-            $(".info-table-header:first").trigger("click");
-        }
+        // if (today_navigate != from_navigate) {
+        //     $(".info-table-header:last").trigger("click");
+        // } else {
+        //     $(".info-table-header:first").trigger("click");
+        // }
     });
 
     $("#fork_loc").on('click', function() {

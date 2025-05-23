@@ -348,7 +348,7 @@
                                             <li class="menu-item" id="forklifts_menu">
                                                 <a href="{{ url('/forklifts') }}" class=" menu-link">
                                                     <span
-                                                        class="menu-text">&nbsp;{{ __('messages.forklifts') }}</span>
+                                                        class="menu-text">&nbsp;{{ __('messages.equipment') }}</span>
                                                 </a>
                                             </li>
                                             <li class="menu-item" id="maintenance_menu">
