@@ -115,7 +115,7 @@
                                     {{ __('messages.sub_group') }}
                                 </th>
                                 <th>
-                                    {{ __('messages.name') }}
+                                    {{ __('messages.question') }}
                                 </th>
                                 <th>
                                     {{ __('messages.condition') }}
