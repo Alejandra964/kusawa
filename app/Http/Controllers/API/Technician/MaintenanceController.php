@@ -487,7 +487,7 @@ class MaintenanceController extends Controller
             $postQuery->Save();
  
             try {
-                if(count($emails) > 0){
+                if($emails != null) {
                     $emails = explode(',',$emails->emails);
                     foreach ($emails as $email) {
                         if($email != '')
