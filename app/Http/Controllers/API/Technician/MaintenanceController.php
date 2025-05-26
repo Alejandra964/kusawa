@@ -477,7 +477,7 @@ class MaintenanceController extends Controller
         }
         try {
             $forklift = Forklift::where('id', $request->forklift_id)->first();
-            $emails = CompanyEmail::where('company_id', $request->user()->company_id)->pluck('emails')->first();
+            $emails = CompanyEmail::where('company_id', $request->user()->company_id)->first();
             $postQuery = new PostQuery();
             $postQuery->company_id = $request->user()->company_id;
             $postQuery->forklift_id = $request->forklift_id;
