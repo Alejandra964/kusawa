@@ -131,10 +131,9 @@
                                     <td>{{ $question->group->name ?? 'N/A' }}</td>
                                     <td>{{ $question->subgroup->name ?? 'N/A' }}</td>
                                     <td>{{ $question->question }}</td>
-                                    <td>{{ $question->question }}</td>
                                     <td>{{ $question->condition == 'Good' ? __('messages.good') : __('messages.bad') }}
                                     </td>
-                                    <td>{{ $question->remark }}</td>
+                                    <td>{{ $question->remark ?? '-' }}</td>
                                 </tr>
                             @endforeach
 

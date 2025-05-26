@@ -657,4 +657,8 @@ return [
     "date" => "Fecha",
     "toggle_markers" => "Marcadores de alternancia",
     "toggle_heat_map" => "Cambiar mapa de calor",
+    "administrator" => "Administrador",
+    "user" => "Usuaria",
+    "maintenance_registered" => "Mantenimiento registrado",
+    "accumulated_hours_corrective" => "Horas acumuladas de mantenimiento correctivo",
 ];

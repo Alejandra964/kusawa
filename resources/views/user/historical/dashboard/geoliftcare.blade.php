@@ -613,7 +613,7 @@
                     }
                 }, {
                     data: 'maintenance_at',
-                    title: '{{ __('messages.maintenance_date') }}',
+                    title: '{{ __('messages.maintenance_registered') }}',
                     render: function(data, type, row) {
                         if (row.completed_at != null) {
                             let date = row.completed_at != null ? row

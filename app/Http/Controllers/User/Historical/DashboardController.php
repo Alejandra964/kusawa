@@ -1300,7 +1300,8 @@ class DashboardController extends Controller
         foreach ($forkliftWorkingHours as $forkliftId => $wh) {
             $finalScores[$forkliftId] = [
                 'final'   => 0,
-                'details' => []
+                'details' => [],
+                'working_hours' => $wh
             ];
         }
 
@@ -1400,6 +1401,11 @@ class DashboardController extends Controller
         // Attach score details to each forklift
         foreach ($response as $forklift) {
             $forklift->score_details = $finalScores[$forklift->id] ?? null;
+            if (isset($forklift->score_details['working_hours'])) {
+                $forklift->working_hours = number_format($forklift->score_details['working_hours'], 2);
+            } else {
+                $forklift->working_hours = 0.00;
+            }
         }
         $warehouses = Warehouse::where('company_id', Auth::user()->company_id)->get();
 
@@ -1648,13 +1654,13 @@ class DashboardController extends Controller
             $expired = 0;
             $totalDocs = 3;
 
-            if ($user->training_expiry && Carbon::parse($user->training_expiry)->lt($now)) {
+            if ($user && $user->training_expiry && Carbon::parse($user->training_expiry)->lt($now)) {
                 $expired++;
             }
-            if ($user->id_expiry && Carbon::parse($user->id_expiry)->lt($now)) {
+            if ($user && $user->id_expiry && Carbon::parse($user->id_expiry)->lt($now)) {
                 $expired++;
             }
-            if ($user->license_expiry && Carbon::parse($user->license_expiry)->lt($now)) {
+            if ($user && $user->license_expiry && Carbon::parse($user->license_expiry)->lt($now)) {
                 $expired++;
             }
 

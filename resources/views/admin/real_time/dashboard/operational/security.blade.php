@@ -759,7 +759,7 @@
                                                                                 $preventive = '-';
                                                                                 $preventive_count = '0';
                                                                                 if ($value->forklift->pending_maintenance != null) {
-                                                                                    $preventive_count = $value->current_engine_hours - $value->forklift->pending_maintenance->engine_hours;
+                                                                                    $preventive_count = $value->current_engine_hours ?? 0 - $value->forklift->pending_maintenance->engine_hours;
                                                                                     $preventive_count = $value->forklift->pending_maintenance->hours - $preventive_count;
                                                                                     if ($preventive_count < 0) {
                                                                                         $preventive = '<span class="badge badge-danger">' . $preventive_count . '</span>';
@@ -941,7 +941,7 @@
         $("#dashboard_toggle_menu").addClass("menu-item-open");
         $("#dashboard_toggle_menu").addClass("menu-item-active");
         $("#operational_menu_div").addClass("menu-item-open");
-        $("#operational_menu_div > a > .menu-text").addClass("subsection-active-menu");
+        $("#operational_menu_div > a > .menu-text").addClass("text-light");
         $("#security_menu").addClass("sub-subsection-active-menu");
 
         const firstForklift = document.querySelector('.forklifts:first-child');

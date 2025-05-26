@@ -99,9 +99,10 @@ class DashboardController extends Controller
         $forklift = $forkliftQuery->paginate($request->input('perPage', 10));
 
         $current_date = date('Y-m-d', strtotime('-4 hours'));
-        $from = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours', strtotime($current_date . 'T00:00:00Z')));
+        // $from = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours', strtotime($current_date . 'T00:00:00Z')));
+        $from = date('2025-05-22\TH:i:s\Z', strtotime('+4 hours', strtotime($current_date . 'T00:00:00Z')));
         $to = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours'));
-
+        // dd($from, $to);
         $operators = User::where('type', 'Forklift Operator')->get()->keyBy('ibutton_key');
 
         $data = $this->TcDeviceService->positions();
@@ -138,6 +139,7 @@ class DashboardController extends Controller
 
         $device_ids_str = 'deviceId=' . implode('&deviceId=', $device_ids);
         $data = $this->TcDeviceService->alarms($device_ids_str, $from, $to);
+        // dd($data);
         $events = $this->TcDeviceService->getExitGeofence($device_ids_str, $from, $to);
         $summary = $this->TcDeviceService->summary($device_ids_str, $from, $to);
 
@@ -541,7 +543,8 @@ class DashboardController extends Controller
                             // dd($start_position);
                             $object->movement_hours = ($endattributes->io449 - $attributes->io449) / 3600;
                             $object->working_hours = ($endattributes->hours - $attributes->hours) / 3600000;
-                            $object->workingProductivity =  $object->working_hours * 100 / $operatingHours;
+                            $operatingHours = $operatingHours == 0 ? 1 : $operatingHours;
+                            $object->workingProductivity =  $object->working_hours * 100 / $operatingHours == 0 ? 1 : $operatingHours;
                             $object->workingProductivity = $object->workingProductivity > 100 ? 100 : $object->workingProductivity;
                             $object->drivingProductivity =  $object->working_hours > 0 ?  $object->movement_hours * 100 / $object->working_hours : 0;
                             $object->drivingProductivity = $object->drivingProductivity > 100 ? 100 : $object->drivingProductivity;
@@ -869,11 +872,11 @@ class DashboardController extends Controller
                     'query' => $request->query(),
                 ]
             );
-
+            
             // Return the view with the grouped and paginated data
             return view('admin.real_time.bywarehouse.operational.security', compact('response', 'forklift', 'warehouses', 'warehouse_id'));
         }
-
+        // dd($response);
         return view('admin.real_time.dashboard.operational.security', compact('response', 'forklift', 'warehouses', 'warehouse_id'));
     }
 
@@ -1316,7 +1319,6 @@ class DashboardController extends Controller
 
     function scoringForklift(Request $request)
     {
-
         // --- STEP 1: Fetch Forklifts and Weights ---
         $companyForklifts = Forklift::all();
         $forklifts = $companyForklifts->pluck('id')->toArray(); // Get forklift IDs
@@ -1511,7 +1513,7 @@ class DashboardController extends Controller
             $forklift->score_details = $finalScores[$forklift->id] ?? null;
         }
         $warehouses = Warehouse::all();
-
+        // dd($response);
         return view('admin.real_time.dashboard.scoring.equipment', compact('response', 'warehouses', 'parameters', 'warehouse_id'));
     }
 
@@ -1577,7 +1579,6 @@ class DashboardController extends Controller
 
     function scoringOperator(Request $request)
     {
-
         // --- STEP 1: Fetch Operators and Weights ---
         $companyOperators = User::where('type', "Forklift Operator");
         if ($request->has('warehouse') && request()->warehouse != null) {
@@ -1683,7 +1684,7 @@ class DashboardController extends Controller
         $finalScores = [];
         foreach ($operatorWorkingHours as $operatorId => $wh) {
             $finalScores[$operatorId] = [
-                'working_hours'   => 0,
+                'working_hours' => 0,
                 'final'   => 0,
                 'details' => []
             ];
@@ -1769,7 +1770,6 @@ class DashboardController extends Controller
             }
         }
 
-
         // --- STEP 6: Documentation and Daily Checklist Overrides ---
         foreach ($finalScores as $operatorId => &$scoreData) {
             $user = $companyOperators->where('id', $operatorId)->first();
@@ -1778,13 +1778,13 @@ class DashboardController extends Controller
             $expired = 0;
             $totalDocs = 3;
 
-            if ($user->training_expiry && Carbon::parse($user->training_expiry)->lt($now)) {
+            if ($user && $user->training_expiry && Carbon::parse($user->training_expiry)->lt($now)) {
                 $expired++;
             }
-            if ($user->id_expiry && Carbon::parse($user->id_expiry)->lt($now)) {
+            if ($user && $user->id_expiry && Carbon::parse($user->id_expiry)->lt($now)) {
                 $expired++;
             }
-            if ($user->license_expiry && Carbon::parse($user->license_expiry)->lt($now)) {
+            if ($user && $user->license_expiry && Carbon::parse($user->license_expiry)->lt($now)) {
                 $expired++;
             }
 
@@ -1844,7 +1844,7 @@ class DashboardController extends Controller
 
         $perPage = request()->input('perPage', 10);
         $response = $operatorQuery->paginate($perPage);
-
+        
         foreach ($response as $operator) {
             $operator->score_details = $finalScores[$operator->id] ?? null;
         }
@@ -1852,7 +1852,6 @@ class DashboardController extends Controller
         if ($request->ajax()) {
             return [$response, $parameters];
         }
-
         $warehouses = Warehouse::all();
 
         // dd($response[0]);
@@ -2115,7 +2114,6 @@ class DashboardController extends Controller
         }
         // dd($warehouse_hours,$response);
 
-        // dd($response);
         return view('admin.real_time.dashboard.scoring.warehouse', compact('response', 'parameters'));
     }
 

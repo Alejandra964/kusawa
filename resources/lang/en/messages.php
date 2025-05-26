@@ -650,4 +650,8 @@ return [
     "date" => "Date",
     "toggle_markers" => "Toggle Markers",
     "toggle_heat_map" => "Toggle Heat Map",
+    "administrator" => "Administrator",
+    "user" => "User",
+    "maintenance_registered" => "Maintenance Registered",
+    "accumulated_hours_corrective" => "Accumulated Hours Corrective",
 ];

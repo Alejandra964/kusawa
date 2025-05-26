@@ -654,7 +654,7 @@
                                     </tr>
                                 </thead>
                                 <tbody class="text-left">
-                                    @php($counter = 0)
+                                    @php($counter = 1)
                                     @php($total_hours = 0)
                                     @php($total_impacts = 0)
                                     @php($total_idle = 0)
@@ -746,6 +746,12 @@
 <script>
     $(document).on('ready', function () {
 
+        $("#real_time_main_menu").addClass("menu-item-open");
+        $("#dashboard_toggle_menu").addClass("menu-item-open");
+        $("#dashboard_toggle_menu").addClass("menu-item-active");
+        $("#scoring_menu_div").addClass("menu-item-open");
+        $("#scoring_menu_div > a > .menu-text").addClass("text-light");
+        $("#scoring_warehouse_menu").addClass("sub-subsection-active-menu");
 
         $("#forklift_table").DataTable({
             scrollX: true,
@@ -796,13 +802,6 @@
 
             ],
         });
-
-        $("#real_time_main_menu").addClass("menu-item-open");
-        $("#dashboard_toggle_menu").addClass("menu-item-open");
-        $("#dashboard_toggle_menu").addClass("menu-item-active");
-        $("#scoring_menu_div").addClass("menu-item-open");
-        $("#scoring_menu_div > a > .menu-text").addClass("text-light");
-        $("#scoring_warehouse_menu").addClass("sub-subsection-active-menu");
 
         const firstForklift = document.querySelector('.operators:first-child');
         if (firstForklift) {
