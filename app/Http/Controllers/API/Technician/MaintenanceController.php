@@ -499,6 +499,7 @@ class MaintenanceController extends Controller
             }
             return $this->apiJsonResponseError(200, "Query submitted successfully", "", "");
         } catch (\Throwable $e) {
+            Log::error("Post query error: " . $e->getMessage());
             return $this->apiJsonResponseError(400, "Something went wrong", '', $e->getMessage());
         }
     }
