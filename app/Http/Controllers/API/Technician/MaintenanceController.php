@@ -488,7 +488,9 @@ class MaintenanceController extends Controller
  
             try {
                 if(count($emails) > 0){
+                    $emails = explode(',',$emails->emails);
                     foreach ($emails as $email) {
+                        if($email != '')
                         Mail::to($email)->queue(new PostQueryMail($request->title, $request->description, $forklift));
                     }
                 }
