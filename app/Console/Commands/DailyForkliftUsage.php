@@ -59,7 +59,7 @@ class DailyForkliftUsage extends Command
 
         $deviceIdsFormatted = implode('&', array_map(fn($id) => "deviceId=$id", $deviceIds));
         // dd($forkliftIds);
-        ForkliftUsage::where('usage_date',$from->toDateString())->delete();
+        // ForkliftUsage::where('usage_date',$from->toDateString())->delete();
         $fromDate = $startDate->format('Y-m-d') . 'T04:00:00Z';
         $toDate = $endDate->format('Y-m-d') . 'T04:00:00Z';
         // dd($from, $to,$fromDate,$toDate);
