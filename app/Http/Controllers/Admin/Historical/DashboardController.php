@@ -29,7 +29,6 @@ class DashboardController extends Controller
         ini_set('max_execution_time', 300);
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
-        
         $forklift_ids = Forklift::pluck('id');
         
         $query = ForkliftUsage::whereBetween('forklift_usages.usage_date', [$from, $to])
