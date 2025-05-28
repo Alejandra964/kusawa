@@ -661,4 +661,6 @@ return [
     "user" => "Usuaria",
     "maintenance_registered" => "Mantenimiento registrado",
     "accumulated_hours_corrective" => "Horas acumuladas de mantenimiento correctivo",
+    'by_warehouse' => "Por área de operación",
+    "by_forklift" => "Por equipo",
 ];

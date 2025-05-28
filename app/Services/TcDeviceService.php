@@ -392,7 +392,7 @@ class TcDeviceService
         }else{
             $geofence_array = $geofences;
         }
-        $geofences = $this->geofences($geofences);
+        $geofence_array = $this->geofences($geofences);
         // dd($geofences);
         // dd($events[0]->attributes);
         // $data['harshAcceleration'] = 0;
