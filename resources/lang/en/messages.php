@@ -462,6 +462,8 @@ return [
     'bad' => 'Bad',
     'good' => 'Good',
 
+    'by_warehouse' => "By Warehouse",
+    "by_forklift" => "By Forklift",
 
     'trends' => 'Trends',
     'number_of_events' => 'Number of events',

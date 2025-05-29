@@ -283,8 +283,7 @@
                                  
                                 <div class="col-md-2">
                                     <a href="{{ url('admin/operational/security') }}" class="btn text-light"
-                                        style="background-color:#6B869B; border-radius: 20px;">By
-                                        Forklift</a>
+                                        style="background-color:#6B869B; border-radius: 20px;">{{ __("messages.by_forklift") }}</a>
                                 </div>
                             </div>
                             <table id="forklift_table" class="table mb-0">
