@@ -203,7 +203,7 @@
 
                 var not_observed_months = [0, 3, 5, 12, 5, 1]
 
-                $("#not-observed").html('')
+                // $("#not-observed").html('')
                 $("#overpeed-count").html('')
                 // console.log(data);
                 // var options1 = {
@@ -463,6 +463,8 @@
             method: "GET",
             dataType: "json",
             success: function(data) {
+
+                $("#geofenes-chart").html('')
                 var geofences = []
                 months.forEach(function(month, index) {
 
@@ -531,6 +533,7 @@
             method: "GET",
             dataType: "json",
             success: function(data) {
+                $("#braking-chart").html('')
                 var braking = []
                 months.forEach(function(month, index) {
 
@@ -599,6 +602,7 @@
             method: "GET",
             dataType: "json",
             success: function(data) {
+                $("#impact-chart").html('')
                 var impact = []
                 months.forEach(function(month, index) {
 

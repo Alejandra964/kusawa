@@ -486,30 +486,34 @@ class ReportController extends Controller
 
     public function maintenanceCount(Request $request, $from, $to)
     {
-        $from .= " 00:00:00";
-        $to .= " 23:59:00";
-        $forklift_id = Forklift::pluck('id')->toArray();
+        $from .= " 04:00:00";
+        $to =  date('Y-m-d 04:00:00', strtotime($to . " +1 day"));
+
+        $forklift = Forklift::pluck('id')->toArray();
+        
         if ($request->has('warehouse') && request()->warehouse != null) {
-            $forklift_id = Forklift::where('warehouse_id', request()->warehouse)->pluck('id')->toArray();
+            $forklift_id = $forklift->where('warehouse_id', request()->warehouse)->pluck('id')->toArray();
+        }else{
+            $forklift_id = $forklift->pluck('id')->toArray();
+
         }
         $forklifts['all'] = count($forklift_id);
-        $forklifts['maintenance'] = Forklift::whereIn('id', $forklift_id)->where('status', 'Maintenance')->with('closest_maintenance')->get();
+ 
+        $forklifts['maintenance'] = $forklift-> whereIn('id',$forklift_id)->where('status','Maintenance')->get();
+
         $forklifts['preventive'] = Maintenance::whereIn('forklift_id', $forklift_id)
-            ->where('status', 0)
             ->where('preventive', 1)
             ->where('created_at', '>=', $from)
             ->where('created_at', '<=', $to)
             ->count();
 
         $forklifts['general'] = Maintenance::whereIn('forklift_id', $forklift_id)
-            ->where('status', 0)
             ->where('preventive', 0)
             ->where('created_at', '>=', $from)
             ->where('created_at', '<=', $to)
             ->count();
 
         $forklifts['corrective'] = Maintenance::whereIn('forklift_id', $forklift_id)
-            ->where('status', 1)
             ->where('preventive', 2)
             ->where('created_at', '>=', $from)
             ->where('created_at', '<=', $to)
@@ -1297,14 +1301,14 @@ class ReportController extends Controller
             // Total Score Calculation
             $score = number_format(
                 100 -
-                ($impactScore +
-                    $speedScore +
-                    $brakingScore +
-                    $idleScore +
-                    $accelerationScore +
-                    $corneringScore) +
-                (($value->daily_inspection * $weights['daily_checklist']) - $weights['daily_checklist']) +
-                ($document != 0 ? 0 : (0 - $weights['documentation'])),
+                    ($impactScore +
+                        $speedScore +
+                        $brakingScore +
+                        $idleScore +
+                        $accelerationScore +
+                        $corneringScore) +
+                    (($value->daily_inspection * $weights['daily_checklist']) - $weights['daily_checklist']) +
+                    ($document != 0 ? 0 : (0 - $weights['documentation'])),
                 2,
             );
 

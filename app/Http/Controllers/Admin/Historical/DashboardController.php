@@ -25,14 +25,14 @@ class DashboardController extends Controller
 {
     public function performanceForklift(Request $request)
     {
-        ini_set('memory_limit', '2048M');
+        ini_set('memory_limit', '4096M');
         ini_set('max_execution_time', 300);
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
         $forklift_ids = Forklift::pluck('id');
-        
+
         $query = ForkliftUsage::whereBetween('forklift_usages.usage_date', [$from, $to])
-        ->whereIn('forklift_usages.forklift_id', $forklift_ids)
+            ->whereIn('forklift_usages.forklift_id', $forklift_ids)
             ->with([
                 'forklift.daily_checklist',
                 'events',
@@ -52,9 +52,9 @@ class DashboardController extends Controller
                 'forklifts.id',
                 '=',
                 'operator_names.id'
-                )
-                ->leftJoin(
-                    DB::raw('(SELECT forklift_usages.forklift_id, 
+            )
+            ->leftJoin(
+                DB::raw('(SELECT forklift_usages.forklift_id, 
                         GROUP_CONCAT(DISTINCT warehouses.name) as warehouse_names 
                     FROM forklift_usages 
                     LEFT JOIN warehouses
@@ -64,9 +64,9 @@ class DashboardController extends Controller
                 '=',
                 'warehouse_names.forklift_id'
             );
-            
-            
-            // dd($query->exists());
+
+
+        // dd($query->exists());
         if (!$query->exists()) {
             $defaultData = [];
             foreach ($forklift_ids as $forklift_id) {
@@ -143,7 +143,7 @@ class DashboardController extends Controller
 
     public function performanceOperator(Request $request)
     {
-        ini_set('memory_limit', '2048M');
+        ini_set('memory_limit', '4096M');
         ini_set('max_execution_time', 300);
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
@@ -243,7 +243,7 @@ class DashboardController extends Controller
 
     public function performanceWarehouse(Request $request)
     {
-        ini_set('memory_limit', '2048M');
+        ini_set('memory_limit', '4096M');
         ini_set('max_execution_time', 300);
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
@@ -348,7 +348,7 @@ class DashboardController extends Controller
 
     public function productivityForklift(Request $request)
     {
-        ini_set('memory_limit', '2048M');
+        ini_set('memory_limit', '4096M');
         ini_set('max_execution_time', 300);
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
@@ -450,7 +450,7 @@ class DashboardController extends Controller
 
     public function productivityOperator(Request $request)
     {
-        ini_set('memory_limit', '2048M');
+        ini_set('memory_limit', '4096M');
         ini_set('max_execution_time', 300);
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
@@ -547,7 +547,7 @@ class DashboardController extends Controller
 
     public function productivityWarehouse(Request $request)
     {
-        ini_set('memory_limit', '2048M');
+        ini_set('memory_limit', '4096M');
         ini_set('max_execution_time', 300);
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
@@ -631,7 +631,7 @@ class DashboardController extends Controller
 
     public function maintenanceForklift(Request $request)
     {
-        ini_set('memory_limit', '2048M');
+        ini_set('memory_limit', '4096M');
         ini_set('max_execution_time', 300);
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
@@ -805,7 +805,7 @@ class DashboardController extends Controller
 
     // public function scoringForklift(Request $request)
     // {
-    //     ini_set('memory_limit', '2048M');
+    //     ini_set('memory_limit', '4096M');
     //     $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
     //     $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
 
@@ -902,7 +902,7 @@ class DashboardController extends Controller
 
     // public function scoringOperator(Request $request)
     // {
-    //     ini_set('memory_limit', '2048M');
+    //     ini_set('memory_limit', '4096M');
     //     $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
     //     $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
 
@@ -1515,26 +1515,29 @@ class DashboardController extends Controller
         // dd($finalScores);
 
         // --- STEP 6: Documentation and Daily Checklist Overrides ---
-        foreach ($finalScores as $operatorId => &$scoreData) {
-            $user = $companyOperators->where('id', $operatorId)->first();
+        foreach ($finalScores as $operatorId => &$scoreData) { 
+            $user = (clone $companyOperators)->where('id', $operatorId)->first();
+            // dd($companyOperators->get());
             $now = Carbon::now();
             $docScore = $weights['documentation'];
             $expired = 0;
             $totalDocs = 3;
 
-            if ($user && $user->training_expiry && Carbon::parse($user->training_expiry)->lt($now)) {
+            if ($user && ($user->training_image == null || $user->training_expiry == null || strtotime($user->training_expiry) < time())) {
                 $expired++;
             }
-            if ($user && $user->id_expiry && Carbon::parse($user->id_expiry)->lt($now)) {
+            if ($user && ($user->id_card == null || $user->id_expiry == null || strtotime($user->training_expiry) < time())) {
                 $expired++;
             }
-            if ($user && $user->license_expiry && Carbon::parse($user->license_expiry)->lt($now)) {
+            if ($user && ($user->license_image == null || $user->license_expiry == null || strtotime($user->training_expiry) < time())) {
                 $expired++;
             }
 
             $docScore = $docScore * (($totalDocs - $expired) / $totalDocs);
-            $scoreData['details']['documentation'] = $docScore;
+
+            $scoreData['details']['documentation'] = number_format($docScore,2);
             $scoreData['final'] = array_sum($scoreData['details']);
+                // dd($docScore, $totalDocs, $expired, $user, $scoreData);
         }
         unset($scoreData);
 
@@ -1833,8 +1836,8 @@ class DashboardController extends Controller
     public function fuel(Request $request)
     {
         if ($request->ajax()) {
-            $from = $request->from;
-            $to = $request->to;
+            $from = date('Y-m-d 04:00:00' ,strtotime($request->from));
+            $to = date('Y-m-d 04:00:00' ,strtotime($request->to . " +1 day"));
 
             if ($request->company_id && $request->company_id != 0) {
                 $forklift_ids = Forklift::where('company_id', $request->company_id)->pluck('id');
@@ -1846,9 +1849,7 @@ class DashboardController extends Controller
                 ->where('custom', 1)
                 ->where('forklift_type', 'fuel')
                 ->where('rotuine', 1)
-                ->when($from && $to, function ($query) use ($from, $to) {
-                    return $query->whereBetween('created_at', [$from, $to]);
-                })
+                ->whereBetween('created_at', [$from, $to])
                 ->with('forklift.company', 'operator', 'bad', 'group', 'subgroup')
                 ->orderBy('created_at', 'desc')
                 ->get();
@@ -1863,8 +1864,8 @@ class DashboardController extends Controller
     public function electric(Request $request)
     {
         if ($request->ajax()) {
-            $from = $request->from;
-            $to = $request->to;
+            $from = date('Y-m-d 04:00:00' ,strtotime($request->from));
+            $to = date('Y-m-d 04:00:00' ,strtotime($request->to . " +1 day"));
 
             if ($request->company_id && $request->company_id != 0) {
                 $forklift_ids = Forklift::where('company_id', $request->company_id)->pluck('id');
@@ -1874,9 +1875,7 @@ class DashboardController extends Controller
             $users = ForkliftInspection::whereIn('forklift_id', $forklift_ids)
                 ->where('custom', 1)
                 ->where('forklift_type', 'electric')
-                ->when($from && $to, function ($query) use ($from, $to) {
-                    return $query->whereBetween('created_at', [$from, $to]);
-                })
+                ->whereBetween('created_at', [$from, $to])
                 ->where('rotuine', 1)->with('forklift.company', 'operator', 'bad', 'group', 'subgroup')
                 ->orderBy('created_at', 'desc')
                 ->get();

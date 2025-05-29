@@ -73,16 +73,23 @@
 
                 <div class="row">
                     <div class="col-md-4" style=" display: flex;">
-                        {{-- <h3>Operators</h3> --}}
                         <div style=" flex-grow: 1;display: flex;">
-                            <div class="card p-2" style=" flex-grow: 1;height: 100%;">
+                            <div class="card p-2" style=" flex-grow: 1;height: 100%;    justify-content: center;">
                                 <div class="row">
-                                    <div class="mb-2 col-md-12">
+                                    <div class="mb-2 col-md-12 text-center">
                                         <h4 class="fs-4 bold-20"> {{ __('messages.fleet_utilization') }}
                                         </h4>
-                                        <div id="statusChart" height="300" width="300"></div>
-                                        <div id="total-fleet-status"></div>
-
+                                        
+                                    </div>
+                                    <h1 class="col-md-12 text-center text-primary my-10" id="forkliftUsage" style="font-size: 40px;">
+                                    </h1>
+                                    <div class="col-md-6 text-center my-10">
+                                        <h2>{{__("messages.totals")}}</h2>
+                                        <h1 class="text-secondary"  id="forkliftTotal"> </h1>
+                                    </div>
+                                    <div class="col-md-6 text-center my-10" >
+                                        <h2>{{__("messages.working")}}</h2>
+                                        <h1 class=" text-success" id="forkliftWorking"></h1>
                                     </div>
                                 </div>
                             </div>
@@ -92,16 +99,23 @@
 
 
                     <div class="col-md-4" style=" display: flex;">
-                        {{-- <h3>Operators</h3> --}}
                         <div style=" flex-grow: 1;display: flex;">
-                            <div class="card p-2" style=" flex-grow: 1;height: 100%;">
+                            <div class="card p-2" style=" flex-grow: 1;height: 100%;    justify-content: center;">
                                 <div class="row">
-                                    <div class="mb-2 col-md-12  ">
+                                    <div class="mb-2 col-md-12 text-center">
                                         <h4 class="fs-4 bold-20"> {{ __('messages.operators_working') }}
                                         </h4>
-                                        <div id="operatorChart" height="300" width="300"></div>
-                                        <div id="total-fleet-operator"></div>
-
+                                        
+                                    </div>
+                                    <h1 class="col-md-12 text-center text-primary my-10" id="operatorsUsage" style="font-size: 40px;">
+                                    </h1>
+                                    <div class="col-md-6 text-center my-10">
+                                        <h2>{{__("messages.totals")}}</h2>
+                                        <h1 class="text-secondary"  id="operatorsTotal"> </h1>
+                                    </div>
+                                    <div class="col-md-6 text-center my-10" >
+                                        <h2>{{__("messages.working")}}</h2>
+                                        <h1 class=" text-success" id="operatorsWorking"></h1>
                                     </div>
                                 </div>
                             </div>
@@ -791,211 +805,152 @@
 
     status()
 
-    function status() {
+    // function status() {
+    //     $.ajax({
+    //         url: "{{ url('historical/stats/control/status') }}",
+    //         method: "GET",
+    //         data: {
+    //             warehouse: $("#warehouse").val(),
+    //         },
+    //         dataType: "json",
+    //         success: function(data) {
+
+    //             $("#working_count").html(data.moving)
+    //             $("#idling_count").html(data.idle)
+    //             $("#in_active_count").html((data.inActive + data.stopped))
+    //             $("#maintenance_count").html(data.maintenance)
+    //             $("#transit_count").html(data.in_transit)
+    //             $("#no_data_count").html(data.no_data)
+
+    //             var labels = [];
+    //             var values = [];
+    //             for (let property in data) {
+    //                 var modifiedProperty = property.replace(/_/g, ' ');
+    //                 modifiedProperty = modifiedProperty.charAt(0).toUpperCase() + modifiedProperty.slice(1);
+    //                 if (modifiedProperty == "Moving") {
+    //                     labels.push("Working");
+    //                     values.push(data[property]);
+    //                 } else if (modifiedProperty == "Idle") {
+    //                     labels.push("Idling");
+    //                     values.push(data[property]);
+    //                 } else if (modifiedProperty == "InActive") {
+    //                     labels.push("Shutdown");
+    //                     values.push(data[property]);
+    //                 } else if (modifiedProperty == "Transit") {
+    //                     labels.push("Transit");
+    //                     values.push(data[property]);
+    //                 } else if (modifiedProperty == "No data") {
+    //                     labels.push("No Data");
+    //                     values.push(data[property]);
+    //                 }
+    //             }
+    //             labels.push("Maintenance");
+    //             values.push(data.maintenance);
+
+
+    //             var chart = new ApexCharts(document.querySelector("#statusChart"), {
+    //                 series: values,
+    //                 chart: {
+    //                     // width: 400,
+    //                     height: 350,
+    //                     type: "donut",
+    //                 },
+    //                 colors: ["#8c6d73", "#dddbdc", "#6b869b", "#d70504", "#98b6b0", "#d7d29f"],
+    //                 plotOptions: {
+    //                     pie: {
+    //                         donut: {
+    //                             labels: {
+
+    //                             }
+    //                         }
+    //                     }
+    //                 },
+    //                 labels: [
+    //                     '<div class="d-inline-block p-2" style="background-color: #8c6d73;"><span class="fs-5 bold-20 d-inline-block ">' +
+    //                     data.moving + ' </span>&nbsp;{{ __('messages.working') }}</div>',
+    //                     '<div class="d-inline-block p-2" style="background-color: #dddbdc;"><span class="fs-5 bold-20 d-inline-block ">' +
+    //                     data.idle + ' </span>&nbsp;{{ __('messages.status_idling') }}</div>',
+    //                     '<div class="d-inline-block p-2" style="background-color: #6b869b;"><span class="fs-5 bold-20 d-inline-block ">' +
+    //                     data.shutdown + ' </span>&nbsp;{{ __('messages.shutdown') }}</div>',
+    //                     '<div class="d-inline-block p-2" style="  background-color: #d70504;"><span class="fs-5 bold-20 d-inline-block ">' +
+    //                     data.maintenance +
+    //                     ' </span>&nbsp;{{ __('messages.in_maintenance') }}</div>',
+    //                     '<div class="d-inline-block p-2" style="  background-color: #98b6b0;"><span class="fs-5 bold-20 d-inline-block ">' +
+    //                     data.transit + ' </span>&nbsp;{{ __('messages.in_transit') }}</div>',
+    //                     '<div class="d-inline-block p-2" style="  background-color: #d7d29f;"><span class="fs-5 bold-20 d-inline-block ">' +
+    //                     data.no_data + ' </span>&nbsp;{{ __('messages.no_data') }}</div>'
+    //                 ],
+    //                 dataLabels: {
+    //                     enabled: true,
+    //                     formatter: function(val, opts) {
+    //                         return val.toFixed(0) + '%';
+    //                     },
+    //                     style: {
+    //                         fontSize: '14px',
+    //                         fontWeight: 'bold'
+    //                     }
+    //                 },
+    //                 tooltip: {},
+    //                 legend: {
+    //                     show: true,
+    //                     position: 'bottom',
+    //                     horizontalAlign: 'center',
+    //                     fontSize: '14px',
+    //                     markers: {
+    //                         width: 12,
+    //                         height: 12,
+    //                         radius: 12,
+    //                     },
+    //                     itemMargin: {
+    //                         horizontal: 10,
+    //                         vertical: 5
+    //                     }
+    //                 }
+    //             });
+    //             chart.render();
+    //             var total_fleet = data.moving + data.idle + data.maintenance + data.transit + data.no_data +
+    //                 data.shutdown
+    //             $("#total-fleet-status").html("<h2 class='px-5'>" + (total_fleet) +
+    //                 "</h2>{{ __('messages.forklifts') }}")
+    //             chart.updateSeries([data.moving, data.idle, data.shutdown, data.maintenance, data.transit,
+    //                 data.no_data
+    //             ]);
+    //         }
+    //     });
+
+    // }
+    function status(){
         $.ajax({
-            url: "{{ url('historical/stats/control/status') }}",
+            url: "{{ url('historical/stats/control/forklift/utilization') }}",
             method: "GET",
             data: {
                 warehouse: $("#warehouse").val(),
+                from: $("#from").val(),
+                to: $("#to").val(),
             },
             dataType: "json",
             success: function(data) {
-
-                $("#working_count").html(data.moving)
-                $("#idling_count").html(data.idle)
-                $("#in_active_count").html((data.inActive + data.stopped))
-                $("#maintenance_count").html(data.maintenance)
-                $("#transit_count").html(data.in_transit)
-                $("#no_data_count").html(data.no_data)
-
-                var labels = [];
-                var values = [];
-                for (let property in data) {
-                    var modifiedProperty = property.replace(/_/g, ' ');
-                    modifiedProperty = modifiedProperty.charAt(0).toUpperCase() + modifiedProperty.slice(1);
-                    if (modifiedProperty == "Moving") {
-                        labels.push("Working");
-                        values.push(data[property]);
-                    } else if (modifiedProperty == "Idle") {
-                        labels.push("Idling");
-                        values.push(data[property]);
-                    } else if (modifiedProperty == "InActive") {
-                        labels.push("Shutdown");
-                        values.push(data[property]);
-                    } else if (modifiedProperty == "Transit") {
-                        labels.push("Transit");
-                        values.push(data[property]);
-                    } else if (modifiedProperty == "No data") {
-                        labels.push("No Data");
-                        values.push(data[property]);
-                    }
-                }
-                labels.push("Maintenance");
-                values.push(data.maintenance);
-
-
-                var chart = new ApexCharts(document.querySelector("#statusChart"), {
-                    series: values,
-                    chart: {
-                        // width: 400,
-                        height: 350,
-                        type: "donut",
-                    },
-                    colors: ["#8c6d73", "#dddbdc", "#6b869b", "#d70504", "#98b6b0", "#d7d29f"],
-                    plotOptions: {
-                        pie: {
-                            donut: {
-                                labels: {
-
-                                }
-                            }
-                        }
-                    },
-                    labels: [
-                        '<div class="d-inline-block p-2" style="background-color: #8c6d73;"><span class="fs-5 bold-20 d-inline-block ">' +
-                        data.moving + ' </span>&nbsp;{{ __('messages.working') }}</div>',
-                        '<div class="d-inline-block p-2" style="background-color: #dddbdc;"><span class="fs-5 bold-20 d-inline-block ">' +
-                        data.idle + ' </span>&nbsp;{{ __('messages.status_idling') }}</div>',
-                        '<div class="d-inline-block p-2" style="background-color: #6b869b;"><span class="fs-5 bold-20 d-inline-block ">' +
-                        data.shutdown + ' </span>&nbsp;{{ __('messages.shutdown') }}</div>',
-                        '<div class="d-inline-block p-2" style="  background-color: #d70504;"><span class="fs-5 bold-20 d-inline-block ">' +
-                        data.maintenance +
-                        ' </span>&nbsp;{{ __('messages.in_maintenance') }}</div>',
-                        '<div class="d-inline-block p-2" style="  background-color: #98b6b0;"><span class="fs-5 bold-20 d-inline-block ">' +
-                        data.transit + ' </span>&nbsp;{{ __('messages.in_transit') }}</div>',
-                        '<div class="d-inline-block p-2" style="  background-color: #d7d29f;"><span class="fs-5 bold-20 d-inline-block ">' +
-                        data.no_data + ' </span>&nbsp;{{ __('messages.no_data') }}</div>'
-                    ],
-                    dataLabels: {
-                        enabled: true,
-                        formatter: function(val, opts) {
-                            return val.toFixed(0) + '%';
-                        },
-                        style: {
-                            fontSize: '14px',
-                            fontWeight: 'bold'
-                        }
-                    },
-                    tooltip: {},
-                    legend: {
-                        show: true,
-                        position: 'bottom',
-                        horizontalAlign: 'center',
-                        fontSize: '14px',
-                        markers: {
-                            width: 12,
-                            height: 12,
-                            radius: 12,
-                        },
-                        itemMargin: {
-                            horizontal: 10,
-                            vertical: 5
-                        }
-                    }
-                });
-                chart.render();
-                var total_fleet = data.moving + data.idle + data.maintenance + data.transit + data.no_data +
-                    data.shutdown
-                $("#total-fleet-status").html("<h2 class='px-5'>" + (total_fleet) +
-                    "</h2>{{ __('messages.forklifts') }}")
-                chart.updateSeries([data.moving, data.idle, data.shutdown, data.maintenance, data.transit,
-                    data.no_data
-                ]);
-            }
-        });
-
+                $("#forkliftUsage").html(data.usage.toFixed(2) + "%")
+                $("#forkliftWorking").html(data.working)
+                $("#forkliftTotal").html(data.forklifts)
+            }})
+                
     }
 
     operator();
 
     function operator() {
         $.ajax({
-            url: "{{ url('historical/stats/control/operator') }}",
+            url: "{{ url('historical/stats/control/operator/utilization') }}",
             method: "GET",
             data: {
                 warehouse: $("#warehouse").val(),
             },
             dataType: "json",
             success: function(data) {
-                // Update the total operators count
-                $("#total-fleet-operator").html("<h2 class='px-5'>" + data.total_operators +
-                    "</h2>{{ __('messages.operators') }}");
-
-                // Define labels and values for the chart
-
-                var labels = [
-                    '{{ __('messages.active_operators') }}',
-                    '{{ __('messages.not_active_operators') }}'
-                ];
-
-                var values = [data.average_active_operators, data.average_non_active_operators];
-                var colors = ['#6b869b', '#8c6d73'];
-
-                // Render the chart
-                var chart = new ApexCharts(document.querySelector("#operatorChart"), {
-                    series: values,
-                    chart: {
-                        // width: 400,
-                        height: 350,
-                        type: "donut",
-                    },
-                    colors: colors,
-                    plotOptions: {
-                        pie: {
-                            donut: {
-                                labels: {
-                                    show: true,
-                                    total: {
-                                        show: true,
-                                        label: 'Total Operators',
-                                        formatter: function(w) {
-                                            return data.total_operators;
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    },
-                    labels: labels,
-                    dataLabels: {
-                        enabled: true,
-                        formatter: function(val, opts) {
-                            return val.toFixed(0) + '%';
-                        },
-                        style: {
-                            fontSize: '14px',
-                            fontWeight: 'bold'
-                        }
-                    },
-                    tooltip: {
-                        enabled: true,
-                        y: {
-                            formatter: function(val) {
-                                return val + ' operators';
-                            }
-                        }
-                    },
-                    legend: {
-                        show: true,
-                        position: 'bottom',
-                        horizontalAlign: 'center',
-                        fontSize: '14px',
-                        markers: {
-                            width: 12,
-                            height: 12,
-                            radius: 12,
-                        },
-                        itemMargin: {
-                            horizontal: 10,
-                            vertical: 5
-                        }
-                    }
-                });
-
-                chart.render();
-
-                // Update the chart series with the latest data
-                chart.updateSeries([data.average_active_operators, data.average_non_active_operators]);
+                $("#operatorsUsage").html(data.usage.toFixed(2) + "%")
+                $("#operatorsWorking").html(data.working)
+                $("#operatorsTotal").html(data.operators)
             }
         });
     }

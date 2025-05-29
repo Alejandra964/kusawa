@@ -52,7 +52,7 @@ class InspectionController extends Controller
     public function fuel(Request $request)
     {
         if ($request->ajax()) {
-            $nowInBolivia = Carbon::now()->subHours(4);
+            $nowInBolivia = Carbon::now()->addHours(4);
             $startOfDay = $nowInBolivia->copy()->startOfDay();
             $endOfDay = $nowInBolivia->copy()->endOfDay();
             $forklift_ids = Forklift::where('company_id', Auth::user()->company_id)
@@ -82,7 +82,7 @@ class InspectionController extends Controller
     public function electric(Request $request)
     {
         if ($request->ajax()) {
-            $nowInBolivia = Carbon::now()->subHours(4);
+            $nowInBolivia = Carbon::now()->addHours(4);
             $startOfDay = $nowInBolivia->copy()->startOfDay();
             $endOfDay = $nowInBolivia->copy()->endOfDay();
             $forklift_ids = Forklift::where('company_id', Auth::user()->company_id)

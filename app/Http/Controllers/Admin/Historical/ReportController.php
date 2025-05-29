@@ -152,6 +152,57 @@ class ReportController extends Controller
         return $status;
     }
 
+    public function forkliftUsage(Request $request)
+    {
+        $forklifts = Forklift::where('id','>',0);
+
+        if ($request->has('warehouse') && $request->warehouse != null) {
+            $forklifts = $forklifts->where('warehouse_id', $request->warehouse);
+        }
+        $forklifts = $forklifts->pluck('id')->toArray();
+
+        // dd($request->all());
+        $events = Event::whereIn('forklift_id', $forklifts)
+            ->whereBetween(DB::raw('DATE(event_time)'), [
+                $request->input('from', Carbon::today()->toDateString()),
+                $request->input('to', Carbon::today()->toDateString())
+            ])->select('forklift_id')
+            ->groupBy('forklift_id')
+            ->pluck('forklift_id')->toArray();
+
+        $data['working'] = count($events);
+        $data['forklifts'] = count($forklifts);
+        $data['usage'] = count($forklifts) > 0 ? (count($events) / count($forklifts)) * 100 : 0;
+        // dd($events,$forklifts,$usage);
+
+        return response()->json($data);
+    }
+
+    public function operatorUsage(Request $request)
+    {
+        $operators = User::where('type', 'Forklift Operator');
+
+        if ($request->has('warehouse') && $request->warehouse != null) {
+            $operators = $operators->where('warehouse_id', $request->warehouse);
+        }
+        $operators = $operators->pluck('id')->toArray();
+
+        $events = Event::whereIn('operator_id', $operators)
+            ->whereBetween(DB::raw('DATE(event_time)'), [
+                $request->input('from', Carbon::today()->toDateString()),
+                $request->input('to', Carbon::today()->toDateString())
+            ])->select('operator_id')
+            ->groupBy('operator_id')
+            ->pluck('operator_id')->toArray();
+
+        $data['working'] = count($events);
+        $data['operators'] = count($operators);
+        $data['usage'] = count($operators) > 0 ? (count($events) / count($operators)) * 100 : 0;
+        // dd($events,$forklifts,$usage);
+
+        return response()->json($data);
+    }
+
     public function getOperatorStats(Request $request)
     {
         $startDate = $request->input('from', Carbon::today()->toDateString());
@@ -235,7 +286,8 @@ class ReportController extends Controller
 
     public function eventsLocations($from, $to)
     {
-        // Fetch all forklifts with their associated devices
+        ini_set('memory_limit', '4096M');
+        ini_set('max_execution_time', 300);
         $forklifts = Forklift::where('id', '>', 0)->with('device')->get();
         $devices = [];
         foreach ($forklifts as $value) {
@@ -405,7 +457,7 @@ class ReportController extends Controller
         ->leftJoin('maintenances', function ($join) use ($from, $to) {
             $join->on('forklifts.id', '=', 'maintenances.forklift_id')
                 ->where('maintenances.status', 1)
-                ->whereBetween('maintenances.completed_at', [$from , $to ]);
+                ->whereBetween('maintenances.created_at', [$from , $to ]);
         })
         ->select(
             'forklifts.reg_no',

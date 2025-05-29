@@ -213,13 +213,13 @@
                         <div class="table-responsive scroll-inner p-5">
                             <div class="row">
                                 <div class="nav col-md-7 align-items-center">
-                                    <div class="pagination-links text-center">
+                                    <div class="pagination-links text-center table-items" style="display:contents;">
                                         <span>
                                             {{ __('messages.showing_entries', ['from' => $response->firstItem(), 'to' => $response->lastItem(), 'total' => $response->total()]) }}
                                         </span>
                                         <form method="GET" action="{{ request()->url() }}" id="recordsPerPageForm"
-                                            class="d-inline-block">
-                                            <label for="recordsPerPage">Show:</label>
+                                            class="d-inline-block pr-2">
+                                            <label for="recordsPerPage">{{ __("messages.view") }}:</label>
                                             <select id="recordsPerPage" name="perPage"
                                                 class="form-control d-inline-block w-auto"
                                                 onchange="this.form.submit()">

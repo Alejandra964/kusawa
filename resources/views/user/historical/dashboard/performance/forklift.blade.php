@@ -49,14 +49,14 @@
                         <!-- table responsive -->
                         <div class="table-responsive scroll-inner p-5">
                             <div class="row">
-                                <div class="nav col-md-4 align-items-center">
+                                <div class="nav col-md-4 align-items-center"  style="display:contents;">
                                     <div class="pagination-links text-center">
-                                        <span>
+                                        <span class="pr-5">
                                             {{ __('messages.showing_entries', ['from' => $forklift->firstItem(), 'to' => $forklift->lastItem(), 'total' => $forklift->total()]) }}
                                         </span>
                                         <form method="GET" action="{{ request()->url() }}" id="recordsPerPageForm"
-                                            class="d-inline-block">
-                                            <label for="recordsPerPage">Show:</label>
+                                            class="d-inline-block pr-2">
+                                            <label for="recordsPerPage">{{ __("messages.view") }}:</label>
                                             <select id="recordsPerPage" name="perPage"
                                                 class="form-control d-inline-block w-auto"
                                                 onchange="this.form.submit()">
@@ -68,6 +68,8 @@
 
                                             <input type="hidden" name="page" value="1">
                                             <input type="hidden" name="from" value="{{ $from }}">
+                                            <input type="hidden" name="warehouse_id" value="{{ request()->query('warehouse') ?? '' }}">
+
                                             <input type="hidden" name="to" value="{{ $to }}">
                                         </form>
 

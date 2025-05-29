@@ -416,7 +416,7 @@ class DashboardController extends Controller
 
     public function operationalProductivity(Request $request)
     {
-        ini_set('memory_limit', '2048M');
+        ini_set('memory_limit', '4096M');
         $current_date = date('Y-m-d', strtotime('-4 hours'));
         $from = date('Y-m-d\T04:00:00\Z', strtotime($current_date));
         $to = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours'));
@@ -872,7 +872,7 @@ class DashboardController extends Controller
                     'query' => $request->query(),
                 ]
             );
-            
+
             // Return the view with the grouped and paginated data
             return view('admin.real_time.bywarehouse.operational.security', compact('response', 'forklift', 'warehouses', 'warehouse_id'));
         }
@@ -992,7 +992,7 @@ class DashboardController extends Controller
 
     public function performanceForklift(Request $request)
     {
-        ini_set('memory_limit', '2048M');
+        ini_set('memory_limit', '4096M');
 
 
         $current_date = date('Y-m-d', strtotime('-4 hours'));
@@ -1090,7 +1090,7 @@ class DashboardController extends Controller
 
     public function performanceOperator(Request $request)
     {
-        ini_set('memory_limit', '2048M');
+        ini_set('memory_limit', '4096M');
         $operatorQuery = User::where('type', "Forklift Operator")->with('company', 'warehouse', 'daily_inspection');
         $forklift = Forklift::where('id', '>', 0)->with('device', 'warehouse')->get();
 
@@ -1214,7 +1214,7 @@ class DashboardController extends Controller
 
     public function performanceWarehouse(Request $request)
     {
-        ini_set('memory_limit', '2048M');
+        ini_set('memory_limit', '4096M');
         $warehouse = Warehouse::with('company')->paginate($request->input('perPage', 10));
         $forklift = Forklift::where('id', '>', 0)->with('device', 'warehouse')->get();
 
@@ -1326,14 +1326,14 @@ class DashboardController extends Controller
         // Fetch alarm weights and merge with defaults.
         $alarmWeights = Weight::whereNull('company_id')->pluck('value', 'name');
         $defaultWeights = [
-            'impacts'         => 10,
+            'impacts' => 10,
             'daily_checklist' => 20,
-            'speed'           => 10,
-            'idle'            => 10,
-            'hardBraking'     => 10,
-            'cornering'       => 10,
-            'accelerations'   => 10,
-            'documentation'   => 20,
+            'speeding' => 10,
+            'idling' => 10,
+            'hardBraking' => 10,
+            'hardCornering' => 10,
+            'excessiveAcceleration' => 10,
+            'documentation' => 20,
         ];
         $weights = array_merge($defaultWeights, $alarmWeights->toArray());
 
@@ -1421,7 +1421,17 @@ class DashboardController extends Controller
         $I28 = 30; // Minimum base score constant
 
         foreach ($weights as $weightKey => $weightValue) {
-            $eventType = ($weightKey === 'impacts') ? 'crash detection' : $weightKey;
+            if ($weightKey == 'impacts') {
+                $eventType = 'crash detection';
+            } elseif ($weightKey == 'idling') {
+                $eventType = 'Idle';
+            } elseif ($weightKey == 'speeding') {
+                $eventType = 'OverSpeed';
+            } elseif ($weightKey == 'excessiveAcceleration') {
+                $eventType = 'hardAcceleration';
+            } else {
+                $eventType = $weightKey;
+            }
             $H11_all = [];
             $H11_per_forklift = [];
 
@@ -1431,6 +1441,26 @@ class DashboardController extends Controller
                 $H11_per_forklift[$forkliftId] = $H11;
                 $H11_all[] = $H11;
             }
+
+
+
+            $allZero = empty(array_filter($H11_all, function ($value) {
+                return $value != 0; // Loose comparison (0.0 == 0 is true)
+            }));
+
+            // dd($operatorWorkingHours);
+            if ($allZero == true) {
+                foreach ($forkliftWorkingHours as $forkliftId => $wh) {
+                    // $baseScore = ($wh > 0) ? $I28 : 0;
+                    // $finalScores[$operatorId]['details'][$weightKey] = ($weightValue / 100) * $baseScore;
+                    // $finalScores[$operatorId]['final'] += ($weightValue / 100) * $baseScore;
+                    $finalScores[$forkliftId]['details'][$weightKey] = $weightValue;
+                    $finalScores[$forkliftId]['final'] += $weightValue;
+                    $finalScores[$forkliftId]['working_hours'] = $wh;
+                }
+                continue;
+            }
+
 
             if (count($H11_all) < 2) {
                 foreach ($forkliftWorkingHours as $forkliftId => $wh) {
@@ -1477,9 +1507,10 @@ class DashboardController extends Controller
                 if ($driverChangedCount < $checklistCount) {
                     $driverChangedCount = $checklistCount;
                 }
-                $checklistScore = ($checklistCount / $driverChangedCount) * ($weights['daily_checklist'] ?? 20);
+                $checklistScore = ($checklistCount / $driverChangedCount) * 100;
+                $checklistScore = (($weights['daily_checklist'] ?? 20) / 100) * $checklistScore;
             } else {
-                $checklistScore = $weights['daily_checklist'] ?? 20;
+                $checklistScore = 0;
             }
 
             // Store checklist score
@@ -1772,24 +1803,28 @@ class DashboardController extends Controller
 
         // --- STEP 6: Documentation and Daily Checklist Overrides ---
         foreach ($finalScores as $operatorId => &$scoreData) {
-            $user = $companyOperators->where('id', $operatorId)->first();
+            $user = (clone $companyOperators)->where('id', $operatorId)->first();
+            // dd($companyOperators->get());
             $now = Carbon::now();
             $docScore = $weights['documentation'];
             $expired = 0;
             $totalDocs = 3;
 
-            if ($user && $user->training_expiry && Carbon::parse($user->training_expiry)->lt($now)) {
+            if ($user && ($user->training_image == null || $user->training_expiry == null || strtotime($user->training_expiry) < time())) {
                 $expired++;
             }
-            if ($user && $user->id_expiry && Carbon::parse($user->id_expiry)->lt($now)) {
+            if ($user && ($user->id_card == null || $user->id_expiry == null || strtotime($user->training_expiry) < time())) {
                 $expired++;
             }
-            if ($user && $user->license_expiry && Carbon::parse($user->license_expiry)->lt($now)) {
+            if ($user && ($user->license_image == null || $user->license_expiry == null || strtotime($user->training_expiry) < time())) {
                 $expired++;
             }
 
             $docScore = $docScore * (($totalDocs - $expired) / $totalDocs);
+
+            $scoreData['details']['documentation'] = number_format($docScore, 2);
             $scoreData['final'] = array_sum($scoreData['details']);
+            // dd($docScore, $totalDocs, $expired, $user, $scoreData);
         }
         unset($scoreData);
 
@@ -1844,7 +1879,7 @@ class DashboardController extends Controller
 
         $perPage = request()->input('perPage', 10);
         $response = $operatorQuery->paginate($perPage);
-        
+
         foreach ($response as $operator) {
             $operator->score_details = $finalScores[$operator->id] ?? null;
         }

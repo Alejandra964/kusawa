@@ -299,7 +299,7 @@
 
                                                         <a class="dropdown-item {{ is_null($selectedWarehouse) ? 'active' : '' }}"
                                                             href="{{ url('admin/documents/operator') }}">
-                                                            All Warehouses
+                                                            {{__("messages.select_all")}}
                                                         </a>
 
                                                         @foreach ($warehouses as $item)

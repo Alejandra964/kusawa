@@ -76,14 +76,14 @@
                         <!-- table responsive -->
                         <div class="table-responsive scroll-inner p-5">
                             <div class="row">
-                                <div class="nav col-md-4 align-items-center">
+                                <div class="nav col-md-4 align-items-center"  style="display:contents;">
                                     <div class="pagination-links text-center">
                                         <span>
                                             {{ __('messages.showing_entries', ['from' => $response->firstItem(), 'to' => $response->lastItem(), 'total' => $response->total()]) }}
                                         </span>
                                         <form method="GET" action="{{ request()->url() }}" id="recordsPerPageForm"
-                                            class="d-inline-block">
-                                            <label for="recordsPerPage">Show:</label>
+                                            class="d-inline-block pr-2">
+                                            <label for="recordsPerPage">{{ __("messages.view") }}:</label>
                                             <select id="recordsPerPage" name="perPage"
                                                 class="form-control d-inline-block w-auto"
                                                 onchange="this.form.submit()">
@@ -99,6 +99,8 @@
 
                                             <input type="hidden" name="page" value="1">
                                             <input type="hidden" name="from" value="{{ $from }}">
+                                            <input type="hidden" name="warehouse_id" value="{{ request()->query('warehouse') ?? '' }}">
+
                                             <input type="hidden" name="to" value="{{ $to }}">
                                         </form>
 
@@ -257,7 +259,7 @@
 
                                                     <a class="dropdown-item {{ is_null($selectedWarehouse) ? 'active' : '' }}"
                                                         href="{{ url('historical/scoring/forklifts') }}">
-                                                        All Warehouses
+                                                        {{__("messages.select_all")}}
                                                     </a>
 
                                                     @foreach ($warehouses as $item)
@@ -850,10 +852,10 @@
                                             <td>{{ $value->working_hours ?? '-' }}</td>
                                             <td>{{ number_format($value->score_details['details']['impacts'], 2) }}
                                             </td>
-                                            <td>{{ number_format($value->score_details['details']['idle'], 2) }}</td>
+                                            <td>{{ number_format($value->score_details['details']['idling'], 2) }}</td>
                                             <td>{{ number_format($value->score_details['details']['speeding'], 2) }}
                                             </td>
-                                            <td>{{ number_format($value->score_details['details']['cornering'], 2) }}
+                                            <td>{{ number_format($value->score_details['details']['hardCornering'], 2) }}
                                             </td>
                                             <td>{{ number_format($value->score_details['details']['excessiveAcceleration'], 2) }}
                                             </td>

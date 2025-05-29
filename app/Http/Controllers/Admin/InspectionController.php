@@ -50,7 +50,7 @@ class InspectionController extends Controller
     {
         if ($request->ajax()) {
 
-            $nowInBolivia = Carbon::now()->subHours(4);
+            $nowInBolivia = Carbon::now()->addHours(4);
             $startOfDay = $nowInBolivia->copy()->startOfDay();
             $endOfDay = $nowInBolivia->copy()->endOfDay();
             if ($request->company_id && $request->company_id != 0) {
@@ -77,7 +77,7 @@ class InspectionController extends Controller
     public function electric(Request $request)
     {
         if ($request->ajax()) {
-            $nowInBolivia = Carbon::now()->subHours(4);
+            $nowInBolivia = Carbon::now()->addHours(4);
             $startOfDay = $nowInBolivia->copy()->startOfDay();
             $endOfDay = $nowInBolivia->copy()->endOfDay();
             if ($request->company_id && $request->company_id != 0) {
