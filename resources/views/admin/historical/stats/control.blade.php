@@ -1324,8 +1324,8 @@
         const markersBtn = document.getElementById('toggleMarkersBtn');
         const heatmapBtn = document.getElementById('toggleHeatmapBtn');
 
-        if (markersBtn) markersBtn.className = showMarkers ? 'active' : '';
-        if (heatmapBtn) heatmapBtn.className = showHeatmap ? 'active' : '';
+        if (markersBtn) markersBtn.className = showMarkers ? 'btn btn-primary active' : 'btn btn-primary';
+        if (heatmapBtn) heatmapBtn.className = showHeatmap ? 'btn btn-primary active' : 'btn btn-primary';
     }
 
     // Modified event functions

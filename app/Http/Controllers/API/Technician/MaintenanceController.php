@@ -477,7 +477,7 @@ class MaintenanceController extends Controller
         }
         try {
             $forklift = Forklift::where('id', $request->forklift_id)->first();
-            $emails = CompanyEmail::where('company_id', $request->user()->company_id)->pluck('emails')->toArray();
+            $emails = CompanyEmail::where('company_id', $request->user()->company_id)->first();
             $postQuery = new PostQuery();
             $postQuery->company_id = $request->user()->company_id;
             $postQuery->forklift_id = $request->forklift_id;
@@ -487,8 +487,10 @@ class MaintenanceController extends Controller
             $postQuery->Save();
  
             try {
-                if(count($emails) > 0){
+                if($emails != null) {
+                    $emails = explode(',',$emails->emails);
                     foreach ($emails as $email) {
+                        if($email != '')
                         Mail::to($email)->queue(new PostQueryMail($request->title, $request->description, $forklift));
                     }
                 }
@@ -497,6 +499,7 @@ class MaintenanceController extends Controller
             }
             return $this->apiJsonResponseError(200, "Query submitted successfully", "", "");
         } catch (\Throwable $e) {
+            Log::error("Post query error: " . $e->getMessage());
             return $this->apiJsonResponseError(400, "Something went wrong", '', $e->getMessage());
         }
     }
