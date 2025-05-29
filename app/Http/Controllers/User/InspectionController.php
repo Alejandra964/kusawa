@@ -11,6 +11,7 @@ use App\Models\InspectionGroup;
 use App\Models\InspectionQuestion;
 use App\Models\InspectionSubGroup;
 use App\Models\Warehouse;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Yajra\DataTables\DataTables;
 use Illuminate\Support\Facades\Auth;
@@ -51,6 +52,9 @@ class InspectionController extends Controller
     public function fuel(Request $request)
     {
         if ($request->ajax()) {
+            $nowInBolivia = Carbon::now()->subHours(4);
+            $startOfDay = $nowInBolivia->copy()->startOfDay();
+            $endOfDay = $nowInBolivia->copy()->endOfDay();
             $forklift_ids = Forklift::where('company_id', Auth::user()->company_id)
                 ->when($request->company_id && $request->company_id != 0, function ($query) use ($request) {
                     return $query->where('company_id', $request->company_id);
@@ -63,6 +67,7 @@ class InspectionController extends Controller
                     ['forklift_type', 'fuel'],
                     ['rotuine', 1]
                 ])
+                ->whereBetween('created_at', [$startOfDay, $endOfDay])
                 ->with(['forklift.warehouse', 'operator', 'bad', 'group', 'subgroup'])
                 ->orderByDesc('created_at')
                 ->get();
@@ -72,30 +77,33 @@ class InspectionController extends Controller
 
         $warehouses = Warehouse::where('company_id', Auth::user()->company_id)->get();
 
-        return view('user.real_time.dashboard.geoliftcheck.fuel_inspections', compact( 'warehouses'));
+        return view('user.real_time.dashboard.geoliftcheck.fuel_inspections', compact('warehouses'));
     }
     public function electric(Request $request)
     {
         if ($request->ajax()) {
+            $nowInBolivia = Carbon::now()->subHours(4);
+            $startOfDay = $nowInBolivia->copy()->startOfDay();
+            $endOfDay = $nowInBolivia->copy()->endOfDay();
             $forklift_ids = Forklift::where('company_id', Auth::user()->company_id)
                 ->when($request->company_id && $request->company_id != 0, function ($query) use ($request) {
                     return $query->where('company_id', $request->company_id);
                 })
                 ->pluck('id');
 
-            $users = ForkliftInspection::whereIn('forklift_id', $forklift_ids)->where('custom', 1)->where('forklift_type', 'electric')->where('rotuine', 1)->with('forklift.warehouse', 'operator', 'bad', 'group', 'subgroup')->orderBy('created_at', 'desc')->get();
+            $users = ForkliftInspection::whereIn('forklift_id', $forklift_ids)->where('custom', 1)->where('forklift_type', 'electric')->where('rotuine', 1)->whereBetween('created_at', [$startOfDay, $endOfDay])->with('forklift.warehouse', 'operator', 'bad', 'group', 'subgroup')->orderBy('created_at', 'desc')->get();
             return DataTables::of($users)->make(true);
         }
 
         $warehouses = Warehouse::where('company_id', Auth::user()->company_id)->get();
 
-        return view('user.real_time.dashboard.geoliftcheck.electric_inspections', compact( 'warehouses'));
+        return view('user.real_time.dashboard.geoliftcheck.electric_inspections', compact('warehouses'));
     }
 
     public function details($id)
     {
         $detail = ForkliftInspection::where('id', $id)->with('forklift', 'operator')->first();
-        $questions = CustomInspectionQuestions::where('inspection_id', $id)->with('group','subgroup')->get();
+        $questions = CustomInspectionQuestions::where('inspection_id', $id)->with('group', 'subgroup')->get();
         // dd($questions);
         return view('user.real_time.dashboard.geoliftcheck.inspection_detail', compact('detail', 'questions'));
     }
@@ -118,8 +126,8 @@ class InspectionController extends Controller
     public function storeCustomQuestions(Request $request)
     {
         // dd($request->all());
-        $operators_not_found ='';
-        $operators_found ='';
+        $operators_not_found = '';
+        $operators_found = '';
         foreach ($request->operators as $operator) {
             // $forklift = Forklift::where('operator_id',$operator)->with('warehouse','operator')->first();
             // $forklift = Forklift::where(function ($query) use ($operator) {
@@ -133,10 +141,10 @@ class InspectionController extends Controller
             })->with('warehouse')->first();
 
             $user = User::find($operator);
-            if($forklift == null){
+            if ($forklift == null) {
                 $operators_not_found .= $user->name . ', ';
                 continue;
-            }else{
+            } else {
                 $operators_found .= $user->name . ', ';
 
             }
@@ -164,15 +172,15 @@ class InspectionController extends Controller
                 $customInspectionQuestion->save();
             }
         }
-        if($operators_not_found != ''){
+        if ($operators_not_found != '') {
             $operators_not_found = rtrim($operators_not_found, ', ');
             $message['error'] = 'Inspections not created for: ' . $operators_not_found . " no forklift assigned";
         }
-        if($operators_found != ''){
+        if ($operators_found != '') {
             $operators_found = rtrim($operators_found, ', ');
             $message['success'] = 'Custom Inspection created successfully for: ' . $operators_found;
         }
-        
+
         return redirect()->back()->with($message);
     }
 
@@ -198,14 +206,14 @@ class InspectionController extends Controller
             $groups = InspectionGroup::where('company_id', Auth::user()->company_id)->with('subGroups')->get();
             return DataTables::of($groups)->make(true);
         }
-          $groups = InspectionGroup::where('company_id', Auth::user()->company_id)
+        $groups = InspectionGroup::where('company_id', Auth::user()->company_id)
             ->with('subGroups')
             ->get();
 
         $questions = InspectionQuestion::where('company_id', Auth::user()->company_id)
             ->where('type', 'fuel')
             ->get();
-        return view('user.inspection_groups',compact('groups','questions'));
+        return view('user.inspection_groups', compact('groups', 'questions'));
     }
 
 
@@ -242,11 +250,11 @@ class InspectionController extends Controller
     public function deleteGroup($id)
     {
         $group = InspectionGroup::findOrFail($id);
-        if($group){
+        if ($group) {
             $group->delete();
-            InspectionSubGroup::where('inspection_group_id',$id)->delete();
+            InspectionSubGroup::where('inspection_group_id', $id)->delete();
         }
-        return redirect()->back()->with('success','Deleted Successfully');
+        return redirect()->back()->with('success', 'Deleted Successfully');
     }
 
 
@@ -254,7 +262,7 @@ class InspectionController extends Controller
     {
 
         $group = InspectionGroup::findOrFail($request->input('group_id'));
-        $group->update(['name' => $request->input('group_name'),'type' => $request->input('type')]);
+        $group->update(['name' => $request->input('group_name'), 'type' => $request->input('type')]);
 
         $submittedSubgroupIds = [];
 

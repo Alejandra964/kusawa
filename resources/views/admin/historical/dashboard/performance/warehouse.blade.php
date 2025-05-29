@@ -128,30 +128,26 @@
                                             @csrf
                                             <label class="col-md-1" style="    margin-top: 10px;"
                                                 for="">{{ __('messages.from') }}:</label>
-                                            <input class="col-md-4 form-control " name="from" type="date"
+                                            <input class="col-md-3 form-control " name="from" type="date"
                                                 value="{{ $from }}">
                                             {{--
                                         </div>
                                         <div class="row"> --}}
                                             <label class="col-md-1" style="    margin-top: 10px;"
                                                 for="">{{ __('messages.to') }}:</label>
-                                            <input class="col-md-4 form-control" name="to" value="{{ $to }}"
+                                            <input class="col-md-3 form-control" name="to" value="{{ $to }}"
                                                 type="date">
                                             <div class="col-md-1">
                                                 <button type="submit"
                                                     class="btn btn-sm btn-primary">{{ __('messages.search') }}</button>
                                             </div>
-
+                                            <!-- <div class="col-md-3">
+                                                <a href="{{ request()->fullUrlWithQuery(['by_warehouse' => true]) }}"
+                                                    class="btn text-light"
+                                                    style="background-color:#6B869B; border-radius: 20px;">{{ __('messages.by_warehouse') }}</a>
+                                            </div> -->
                                         </div>
                                     </form>
-                                    <!-- <div class="row mt-5">
-                                        <div class="col-md-9"></div>
-                                        <div class="col-md-2">
-                                            <a href="{{ request()->fullUrlWithQuery(['by_warehouse' => true]) }}"
-                                                class="btn text-light"
-                                                style="background-color:#6B869B; border-radius: 20px;">{{ __('messages.by_warehouse') }}</a>
-                                        </div>
-                                    </div> -->
                                 </div>
                             </div>
                             <table id="forklift_table" class="table mb-0">
@@ -676,7 +672,7 @@
 
 
         $("#forklift_table").DataTable({
-             scrollX: true,
+            scrollX: true,
             scrollY: '500px',
             scrollCollapse: true,
             scrollX: true,

@@ -248,8 +248,9 @@ class DashboardController extends Controller
         ini_set('max_execution_time', 300);
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
-
-        $warehouse_ids = Warehouse::where('company_id', Auth::user()->company_id)->pluck('id')->toArray();
+        // dd($from, $to);
+        // $warehouse_ids = Warehouse::where('company_id', Auth::user()->company_id)->pluck('id')->toArray();
+        $warehouse_ids = Warehouse::pluck('id')->toArray();
 
         $query = WarehouseUsage::whereBetween('usage_date', [$from, $to])
             ->whereIn('warehouse_id', $warehouse_ids)

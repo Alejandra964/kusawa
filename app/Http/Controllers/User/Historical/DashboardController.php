@@ -272,9 +272,11 @@ class DashboardController extends Controller
                 DB::raw('SUM(ignition_contact_count) as ignition_contact_count')
             ])
             ->groupBy('warehouse_id')
-            ->with(['warehouse' => function ($q) {
-                $q->select('id', 'name');
-            }]);
+            ->with([
+                'warehouse' => function ($q) {
+                    $q->select('id', 'name');
+                }
+            ]);
 
         if (!$query->exists()) {
             $defaultData = [];
@@ -597,9 +599,11 @@ class DashboardController extends Controller
                 DB::raw('SUM(ignition_contact_count) as ignition_contact_count')
             ])
             ->groupBy('warehouse_id')
-            ->with(['warehouse' => function ($q) {
-                $q->select('id', 'name');
-            }]);
+            ->with([
+                'warehouse' => function ($q) {
+                    $q->select('id', 'name');
+                }
+            ]);
 
         if (!$query->exists()) {
             $defaultData = [];
@@ -1210,14 +1214,14 @@ class DashboardController extends Controller
         // Fetch alarm weights and merge with defaults.
         $alarmWeights = Weight::where('company_id', $companyId)->pluck('value', 'name');
         $defaultWeights = [
-            'impacts'         => 10,
+            'impacts' => 10,
             'daily_checklist' => 20,
-            'speed'           => 10,
-            'idle'            => 10,
-            'hardBraking'     => 10,
-            'cornering'       => 10,
-            'accelerations'   => 10,
-            'documentation'   => 20,
+            'speed' => 10,
+            'idle' => 10,
+            'hardBraking' => 10,
+            'cornering' => 10,
+            'accelerations' => 10,
+            'documentation' => 20,
         ];
         $weights = array_merge($defaultWeights, $alarmWeights->toArray());
 
@@ -1234,7 +1238,7 @@ class DashboardController extends Controller
         $to = $request->to ? Carbon::parse(date('Y-m-d', strtotime($request->to . "+1 day")))->toDateString() : Carbon::now()->toDateString();
 
         $from = Carbon::parse($from . ' 04:00:00');
-        $to   = Carbon::parse($to . ' 04:00:00');
+        $to = Carbon::parse($to . ' 04:00:00');
 
         $eventTypes = [
             "hardBraking",
@@ -1271,7 +1275,7 @@ class DashboardController extends Controller
             if (!isset($attributes->io449)) {
                 continue;
             }
-            $currentIo449 = (int)$attributes->io449;
+            $currentIo449 = (int) $attributes->io449;
             $forkliftId = $event->forklift_id;
 
             if (isset($lastIo449[$forkliftId])) {
@@ -1299,7 +1303,7 @@ class DashboardController extends Controller
         $finalScores = [];
         foreach ($forkliftWorkingHours as $forkliftId => $wh) {
             $finalScores[$forkliftId] = [
-                'final'   => 0,
+                'final' => 0,
                 'details' => [],
                 'working_hours' => $wh
             ];
@@ -1493,14 +1497,14 @@ class DashboardController extends Controller
 
         $alarmWeights = Weight::where('company_id', $companyId)->pluck('value', 'name');
         $defaultWeights = [
-            'impacts'         => 10,
+            'impacts' => 10,
             'daily_checklist' => 20,
-            'speeding'           => 10,
-            'idling'            => 10,
-            'hardBraking'     => 10,
-            'hardCornering'       => 10,
-            'excessiveAcceleration'   => 10,
-            'documentation'   => 20,
+            'speeding' => 10,
+            'idling' => 10,
+            'hardBraking' => 10,
+            'hardCornering' => 10,
+            'excessiveAcceleration' => 10,
+            'documentation' => 20,
         ];
         $weights = array_merge($defaultWeights, $alarmWeights->toArray());
 
@@ -1517,7 +1521,7 @@ class DashboardController extends Controller
         $to = $request->to ? Carbon::parse(date('Y-m-d', strtotime($request->to . "+1 day")))->toDateString() : Carbon::now()->toDateString();
 
         $from = Carbon::parse($from . ' 04:00:00');
-        $to   = Carbon::parse($to . ' 04:00:00');
+        $to = Carbon::parse($to . ' 04:00:00');
 
 
         $eventTypes = [
@@ -1560,7 +1564,7 @@ class DashboardController extends Controller
         $finalScores = [];
         foreach ($operatorWorkingHours as $operatorId => $wh) {
             $finalScores[$operatorId] = [
-                'final'   => 0,
+                'final' => 0,
                 'details' => []
             ];
         }
@@ -1568,13 +1572,13 @@ class DashboardController extends Controller
 
         foreach ($weights as $weightKey => $weightValue) {
             if ($weightKey == 'impacts') {
-                $eventType =  'crash detection';
+                $eventType = 'crash detection';
             } elseif ($weightKey == 'idling') {
-                $eventType =  'Idle';
+                $eventType = 'Idle';
             } elseif ($weightKey == 'speeding') {
-                $eventType =  'OverSpeed';
+                $eventType = 'OverSpeed';
             } elseif ($weightKey == 'excessiveAcceleration') {
-                $eventType =  'hardAcceleration';
+                $eventType = 'hardAcceleration';
             } else {
                 $eventType = $weightKey;
             }
@@ -1762,14 +1766,14 @@ class DashboardController extends Controller
         // Fetch alarm weights and merge with defaults.
         $alarmWeights = Weight::where('company_id', $companyId)->pluck('value', 'name');
         $defaultWeights = [
-            'impacts'         => 10,
+            'impacts' => 10,
             'daily_checklist' => 20,
-            'speed'           => 10,
-            'idle'            => 10,
-            'hardBraking'     => 10,
-            'cornering'       => 10,
-            'accelerations'   => 10,
-            'documentation'   => 20,
+            'speed' => 10,
+            'idle' => 10,
+            'hardBraking' => 10,
+            'cornering' => 10,
+            'accelerations' => 10,
+            'documentation' => 20,
         ];
         $weights = array_merge($defaultWeights, $alarmWeights->toArray());
 
@@ -1786,7 +1790,7 @@ class DashboardController extends Controller
         $to = $request->to ? Carbon::parse(date('Y-m-d', strtotime($request->to . "+1 day")))->toDateString() : Carbon::now()->toDateString();
 
         $from = Carbon::parse($from . ' 04:00:00');
-        $to   = Carbon::parse($to . ' 04:00:00');
+        $to = Carbon::parse($to . ' 04:00:00');
 
         $eventTypes = [
             "hardBraking",
@@ -1823,7 +1827,7 @@ class DashboardController extends Controller
             if (!isset($attributes->io449)) {
                 continue;
             }
-            $currentIo449 = (int)$attributes->io449;
+            $currentIo449 = (int) $attributes->io449;
             $forkliftId = $event->forklift_id;
 
             if (isset($lastIo449[$forkliftId])) {
@@ -1851,7 +1855,7 @@ class DashboardController extends Controller
         $finalScores = [];
         foreach ($forkliftWorkingHours as $forkliftId => $wh) {
             $finalScores[$forkliftId] = [
-                'final'   => 0,
+                'final' => 0,
                 'details' => []
             ];
         }
@@ -1973,6 +1977,8 @@ class DashboardController extends Controller
     public function fuel(Request $request)
     {
         if ($request->ajax()) {
+            $from = $request->from;
+            $to = $request->to;
             $forklift_ids = Forklift::where('company_id', Auth::user()->company_id)
                 ->when($request->company_id && $request->company_id != 0, function ($query) use ($request) {
                     return $query->where('company_id', $request->company_id);
@@ -1980,18 +1986,14 @@ class DashboardController extends Controller
                 ->pluck('id');
 
             $inspections = ForkliftInspection::whereIn('forklift_id', $forklift_ids)
-                ->where([
-                    ['custom', 1],
-                    ['forklift_type', 'fuel'],
-                    ['rotuine', 1]
-                ])
-                ->when($request->from && $request->to, function ($query) use ($request) {
-                    $from = Carbon::parse($request->from)->startOfDay();
-                    $to = Carbon::parse($request->to)->endOfDay();
-                    return $query->whereBetween('created_at', [$to, $from]);
+                ->where('custom', 1)
+                ->where('forklift_type', 'fuel')
+                ->where('rotuine', 1)
+                ->when($from && $to, function ($query) use ($from, $to) {
+                    return $query->whereBetween('created_at', [$from, $to]);
                 })
-                ->with(['forklift.warehouse', 'operator', 'bad', 'group', 'subgroup'])
-                ->orderByDesc('created_at')
+                ->with('forklift.company', 'operator', 'bad', 'group', 'subgroup')
+                ->orderBy('created_at', 'desc')
                 ->get();
 
             return DataTables::of($inspections)->make(true);
