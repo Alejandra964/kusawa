@@ -389,8 +389,7 @@
                                 <div class="col-md-2">
                                     <a href="{{ request()->fullUrlWithQuery(['by_warehouse' => true]) }}"
                                         class="btn text-light"
-                                        style="background-color:#6B869B; border-radius: 20px;">By
-                                        Warehouse</a>
+                                        style="background-color:#6B869B; border-radius: 20px;">{{ __('messages.by_warehouse') }}</a>
                                 </div>
                             </div>
                             <table id="forklift_table" class="table mb-0">
@@ -1750,32 +1749,32 @@
                     title: $('h3').text(),
                     orientation: 'landscape',
                     pageSize: 'LEGAL',
-                    exportOptions: {
-                        columns: ':visible:not(:nth-child(6))'
-                    },
+                    // exportOptions: {
+                    //     columns: ':visible:not(:nth-child(6))'
+                    // },
 
                 }, {
                     extend: 'print',
                     text: '{{ __('messages.print_pdf') }}',
                     title: $('h3').text(),
-                    exportOptions: {
-                        columns: ':visible:not(:nth-child(6))',
-                    },
+                    // exportOptions: {
+                    //     columns: ':visible:not(:nth-child(6))',
+                    // },
                 }, {
                     extend: 'excel',
                     text: '{{ __('messages.Excel') }}',
                     title: $('h3').text(),
-                    exportOptions: {
-                        columns: ':visible:not(:nth-child(6))'
-                    }
+                    // exportOptions: {
+                    //     columns: ':visible:not(:nth-child(6))'
+                    // }
                 },
                 {
                     extend: 'copy',
                     text: '{{ __('messages.Copy') }}',
                     title: $('h3').text(),
-                    exportOptions: {
-                        columns: ':visible:not(:nth-child(6))'
-                    }
+                    // exportOptions: {
+                    //     columns: ':visible:not(:nth-child(6))'
+                    // }
                 }
 
             ],

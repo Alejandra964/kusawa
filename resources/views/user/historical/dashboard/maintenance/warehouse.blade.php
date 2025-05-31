@@ -1,4 +1,4 @@
-@include('user.include.sidebar')
+    @include('user.include.sidebar')
 @include('user.include.header')
 
 <head>

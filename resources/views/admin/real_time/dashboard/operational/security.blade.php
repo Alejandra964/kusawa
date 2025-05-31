@@ -285,8 +285,7 @@
                                
                                 <div class="col-md-2">
                                     <a href="{{ request()->fullUrlWithQuery(['by_warehouse' => true]) }}"
-                                        class="btn text-light" style="background-color:#6B869B; border-radius: 20px;">By
-                                        Warehouse</a>
+                                        class="btn text-light" style="background-color:#6B869B; border-radius: 20px;">{{ __('messages.by_warehouse') }}</a>
                                 </div>
                             </div>
                             <table id="forklift_table" class="table mb-0">

@@ -280,8 +280,7 @@
                                 <div class="col-md-2">
                                     <a href="{{ request()->fullUrlWithQuery(['by_warehouse' => true]) }}"
                                         class="btn text-light"
-                                        style="background-color:#6B869B; border-radius: 20px;">By
-                                        Warehouse</a>
+                                        style="background-color:#6B869B; border-radius: 20px;">{{ __('messages.by_warehouse') }}</a>
                                 </div>
                                 <div class="col-md-3">
                                     <a href="{{url('admin/historical/productivity/forklifts')}}" class="btn text-light"

@@ -877,7 +877,6 @@
                 // Get the canvas element
                 var ctx = document.getElementById('ignitionOnChart').getContext('2d');
 
-                // Destroy the previous chart if it exists
                 if (myCignitionOnCharthart) {
                     myCignitionOnCharthart.destroy();
                 }

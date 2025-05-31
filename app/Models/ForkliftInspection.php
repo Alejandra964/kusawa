@@ -19,6 +19,10 @@ class ForkliftInspection extends Model
         return $this->belongsTo(User::class, 'operator_id');
     }
 
+    public function operatorUsage()
+    {
+        return $this->belongsTo(OperatorUsage::class, 'operator_id');
+    }
     public function inspection()
     {
         return $this->hasMany(CustomInspectionQuestions::class, 'inspection_id');

@@ -8,7 +8,7 @@
             <!--begin::Info-->
             <div class="d-flex align-items-center flex-wrap mr-2">
                 <!--begin::Page Title-->
-                <h5 class="text-dark font-weight-bold mt-2 mb-2 mr-5">{{ __('messages.companies') }}</h5>
+                <h5 class="text-dark font-weight-bold mt-2 mb-2 mr-5">{{ __('messages.inspection_details') }}</h5>
                 <!--end::Page Title-->
                 <!--begin::Actions-->
                 <div class="subheader-separator subheader-separator-ver mt-2 mb-2 mr-4 bg-gray-200"></div>
@@ -28,8 +28,8 @@
                     <ul class="nav align-items-center">
 
                         <li class="nav-item dropdown">
-                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#" role="button"
-                                aria-haspopup="true" aria-expanded="false">
+                            <a class="nav-link h-100 dropdown-toggle" data-toggle="dropdown" href="#"
+                                role="button" aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.users') }}
                             </a>
                             <span class="mx-2 text-muted"></span>
@@ -55,14 +55,16 @@
 
                         </li>
                         <li class="nav-item ">
-                            <a class="nav-link" href="{{ url('admin/companies') }}" role="button" aria-haspopup="true">
+                            <a class="nav-link" href="{{ url('admin/companies') }}" role="button"
+                                aria-haspopup="true">
                                 {!! __('messages.companies') !!}
                             </a>
                             <span class="mx-2 text-muted"></span>
                         </li>
                         {{-- text-white mx-2 bg-primary rounded-0 --}}
                         <li class="nav-item ">
-                            <a class="nav-link" href="{{ url('admin/warehouses') }}" role="button" aria-haspopup="true">
+                            <a class="nav-link" href="{{ url('admin/warehouses') }}" role="button"
+                                aria-haspopup="true">
                                 {!! __('messages.warehouse') !!}
                             </a>
                             <span class="mx-2 text-muted"></span>
@@ -94,13 +96,13 @@
                                 href="#" role="button" aria-haspopup="true" aria-expanded="false">
                                 {{ __('messages.inspections') }}
                             </a>
-                            <span class="mx-2 text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                    viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0"
+                            <span class="mx-2 text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="16"
+                                    height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0"
                                     stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M5 12h13M12 5l7 7-7 7" />
                                 </svg>{{ __('messages.custom_inspections') }}</span>
-                            <span class="mx-2 text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                    viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0"
+                            <span class="mx-2 text-muted"><svg xmlns="http://www.w3.org/2000/svg" width="16"
+                                    height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="0"
                                     stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M5 12h13M12 5l7 7-7 7" />
                                 </svg>{{ __('messages.view') }}</span>
@@ -183,16 +185,13 @@
                 @endif
                 <div class="card-header flex-wrap border-0 pt-6 pb-0">
                     <div class="card-title">
-                        <h3 class="card-label">Inspection Details
+                        <h3 class="card-label">{{ __('messages.inspection_details') }}
                             {{-- <span class="d-block text-muted pt-2 font-size-sm">Warehouse management made
                                 easy</span> --}}
                         </h3>
                     </div>
                     <div class="card-toolbar">
-                        <!--begin::Button-->
-
-
-                        <!--end::Button-->
+                        <a href="{{ URL::previous() }}" class="btn btn-primary">Back</a>
                     </div>
                 </div>
                 <!--end::Header-->
@@ -203,7 +202,8 @@
 
                         <div class="col-xl-3">
                             <!--begin::Stats Widget 13-->
-                            <a href="#" class="card card-custom  card-stretch gutter-b" style="background: #6b869b">
+                            <a href="#" class="card card-custom  card-stretch gutter-b"
+                                style="background: #6b869b">
                                 <!--begin::Body-->
                                 <div class="card-body">
 
@@ -220,7 +220,8 @@
 
                         <div class="col-xl-3">
                             <!--begin::Stats Widget 13-->
-                            <a href="#" class="card card-custom   card-stretch gutter-b" style="background: #8db1cc">
+                            <a href="#" class="card card-custom   card-stretch gutter-b"
+                                style="background: #8db1cc">
                                 <!--begin::Body-->
                                 <div class="card-body">
 
@@ -307,9 +308,13 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.js"></script>
 <script>
-    $("#users_main_menu").addClass("menu-item-active");
+    $("#users_main_menu").addClass("menu-item-open");
+    $("#inspections_menu").addClass("menu-item-open");
+    $("#inspections_menu").addClass("menu-item-active");
+    $("#document_operator_menu").addClass("subsection-active-menu");
 
-    $(document).ready(function () {
+
+    $(document).ready(function() {
         var table = $('#inspections_datatable').DataTable({
             "autoWidth": false,
 
@@ -322,36 +327,36 @@
             },
             dom: 'Bfrtip',
             buttons: [{
-                extend: 'pdfHtml5',
-                text: '{{ __('messages.export') }} ',
-                title: $('h3').text(),
-                orientation: 'landscape',
-                pageSize: 'LEGAL',
-                customize: function (doc) {
-                    doc.content[1].table.widths = Array(doc.content[1].table.body[0]
-                        .length + 1).join('*').split('');
-                    doc.defaultStyle.alignment = 'center';
-                    doc.styles.tableHeader.alignment = 'center';
+                    extend: 'pdfHtml5',
+                    text: '{{ __('messages.export') }} ',
+                    title: $('h3').text(),
+                    orientation: 'landscape',
+                    pageSize: 'LEGAL',
+                    customize: function(doc) {
+                        doc.content[1].table.widths = Array(doc.content[1].table.body[0]
+                            .length + 1).join('*').split('');
+                        doc.defaultStyle.alignment = 'center';
+                        doc.styles.tableHeader.alignment = 'center';
 
+                    },
+
+                }, {
+                    extend: 'print',
+                    text: '{{ __('messages.print_pdf') }}',
+                    title: $('h3').text() + " - {{ __('messages.operator') }}: " + $("#operator")
+                        .html() + "- {{ __('messages.forklifts') }}: " + $("#forklift").html(),
+                }, {
+                    extend: 'excel',
+                    text: '{{ __('messages.Excel') }}',
+                    title: $('h3').text() + " - {{ __('messages.operator') }}: " + $("#operator")
+                        .html() + "- {{ __('messages.forklifts') }}: " + $("#forklift").html(),
                 },
-
-            }, {
-                extend: 'print',
-                text: '{{ __('messages.print_pdf') }}',
-                title: $('h3').text() + " - {{ __('messages.operator') }}: " + $("#operator")
-                    .html() + "- {{ __('messages.forklifts') }}: " + $("#forklift").html(),
-            }, {
-                extend: 'excel',
-                text: '{{ __('messages.Excel') }}',
-                title: $('h3').text() + " - {{ __('messages.operator') }}: " + $("#operator")
-                    .html() + "- {{ __('messages.forklifts') }}: " + $("#forklift").html(),
-            },
-            {
-                extend: 'copy',
-                text: '{{ __('messages.Copy') }}',
-                title: $('h3').text() + " - {{ __('messages.operator') }}: " + $("#operator")
-                    .html() + "- {{ __('messages.forklifts') }}: " + $("#forklift").html(),
-            }
+                {
+                    extend: 'copy',
+                    text: '{{ __('messages.Copy') }}',
+                    title: $('h3').text() + " - {{ __('messages.operator') }}: " + $("#operator")
+                        .html() + "- {{ __('messages.forklifts') }}: " + $("#forklift").html(),
+                }
 
             ],
         });

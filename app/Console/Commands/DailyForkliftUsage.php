@@ -51,7 +51,6 @@ class DailyForkliftUsage extends Command
             ->pluck('total_hours', 'company_id');
         // dd($totalHoursByCompany);
 
-        // dd($from, $to);
         $startDate = new DateTime($from);
         $endDate = new DateTime($to);
         $forkliftIds = Forklift::pluck('id');
@@ -59,10 +58,11 @@ class DailyForkliftUsage extends Command
         $deviceIds = $forkliftDevices->pluck('device.tc_device_id')->toArray();
 
         $deviceIdsFormatted = implode('&', array_map(fn($id) => "deviceId=$id", $deviceIds));
-        // dd($deviceIdsFormatted);
-
+        // dd($forkliftIds);
+        // ForkliftUsage::where('usage_date',$from->toDateString())->delete();
         $fromDate = $startDate->format('Y-m-d') . 'T04:00:00Z';
-        $toDate = $endDate->format('Y-m-d') . 'T23:59:59Z';
+        $toDate = $endDate->format('Y-m-d') . 'T04:00:00Z';
+        // dd($from, $to,$fromDate,$toDate);
 
         $tripData = $this->deviceService->summary($deviceIdsFormatted, $fromDate, $toDate);
         $tripData = collect($tripData);
@@ -76,6 +76,7 @@ class DailyForkliftUsage extends Command
                 ->whereBetween('event_time', [$from, $to])
                 ->get();
 
+                // dd($events->toArray(),$forkliftId,count($events));
             $operatorIds = [];
             $warehouseIds = [];
             $workingHours = 0;
@@ -165,7 +166,7 @@ class DailyForkliftUsage extends Command
 
             $operating_hours = $totalHoursByCompany[$forklift->company_id] ?? 8;
             $working_productivity = $workingHours * 100 / ($operating_hours);
-            $driving_productivity = $displacementHours * 100 / ($workingHours ?? 8);
+            $driving_productivity = $operating_hours > 0 ? $displacementHours * 100 / ($operating_hours ?? 8) : 0;
 
 
             DB::table('forklift_usages')->insert([

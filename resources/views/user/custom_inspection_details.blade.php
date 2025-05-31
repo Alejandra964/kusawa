@@ -8,7 +8,7 @@
             <!--begin::Info-->
             <div class="d-flex align-items-center flex-wrap mr-2">
                 <!--begin::Page Title-->
-                <h5 class="text-dark font-weight-bold mt-2 mb-2 mr-5">{{ __('messages.companies') }}</h5>
+                <h5 class="text-dark font-weight-bold mt-2 mb-2 mr-5">{{ __('messages.inspection_details') }}</h5>
                 <!--end::Page Title-->
                 <!--begin::Actions-->
                 <div class="subheader-separator subheader-separator-ver mt-2 mb-2 mr-4 bg-gray-200"></div>
@@ -171,16 +171,13 @@
                 @endif
                 <div class="card-header flex-wrap border-0 pt-6 pb-0">
                     <div class="card-title">
-                        <h3 class="card-label">Inspection Details
+                        <h3 class="card-label">{{__('messages.inspection_details')}}
                             {{-- <span class="d-block text-muted pt-2 font-size-sm">Warehouse management made
                                 easy</span> --}}
                         </h3>
                     </div>
                     <div class="card-toolbar">
-                        <!--begin::Button-->
-
-
-                        <!--end::Button-->
+                        <a href="{{URL::previous()}}" class="btn btn-primary" >Back</a>
                     </div>
                 </div>
                 <!--end::Header-->
@@ -295,7 +292,10 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.js"></script>
 <script>
-    $("#users_main_menu").addClass("menu-item-active");
+     $("#users_main_menu").addClass("menu-item-open");
+    $("#inspections_menu").addClass("menu-item-open");
+    $("#inspections_menu").addClass("menu-item-active");
+    $("#custom_inspection_menu").addClass("subsection-active-menu");
 
     $(document).ready(function () {
         var table = $('#inspections_datatable').DataTable({

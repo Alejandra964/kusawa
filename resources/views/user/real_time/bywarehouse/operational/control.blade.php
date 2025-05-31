@@ -370,8 +370,7 @@
                                  
                                 <div class="col-md-2">
                                     <a href="{{ url('operational/control') }}"
-                                        class="btn text-light" style="background-color:#6B869B; border-radius: 20px;">By
-                                        Forklift</a>
+                                        class="btn text-light" style="background-color:#6B869B; border-radius: 20px;">{{ __("messages.by_forklift") }}</a>
                                 </div>
                             </div>
                             <table id="forklift_table" class="table mb-0">
@@ -1627,9 +1626,10 @@
 
         $("#real_time_main_menu").addClass("menu-item-open");
         $("#dashboard_toggle_menu").addClass("menu-item-open");
-        $("#operational_menu").addClass("menu-item-open");
-        $("#control_menu").addClass("menu-item-active");
-        $("#control_menu .menu-text").addClass("text-dark");
+        $("#dashboard_toggle_menu").addClass("menu-item-active");
+        $("#operational_menu_div").addClass("menu-item-open");
+        $("#operational_menu_div > a > .menu-text").addClass("text-light");
+        $("#control_menu").addClass("sub-subsection-active-menu");
 
         const firstForklift = document.querySelector('.forklifts:first-child');
         if (firstForklift) {
