@@ -416,7 +416,7 @@ class DashboardController extends Controller
 
     public function operationalProductivity(Request $request)
     {
-        ini_set('memory_limit', '512M');
+        ini_set('memory_limit', '2048M');
         $current_date = date('Y-m-d', strtotime('-4 hours'));
         $from = date('Y-m-d\T04:00:00\Z', strtotime($current_date));
         $to = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours'));
@@ -992,7 +992,7 @@ class DashboardController extends Controller
 
     public function performanceForklift(Request $request)
     {
-        ini_set('memory_limit', '512M');
+        ini_set('memory_limit', '2048M');
 
 
         $current_date = date('Y-m-d', strtotime('-4 hours'));
@@ -1090,7 +1090,7 @@ class DashboardController extends Controller
 
     public function performanceOperator(Request $request)
     {
-        ini_set('memory_limit', '512M');
+        ini_set('memory_limit', '2048M');
         $operatorQuery = User::where('type', "Forklift Operator")->with('company', 'warehouse', 'daily_inspection');
         $forklift = Forklift::where('id', '>', 0)->with('device', 'warehouse')->get();
 
@@ -1214,7 +1214,7 @@ class DashboardController extends Controller
 
     public function performanceWarehouse(Request $request)
     {
-        ini_set('memory_limit', '512M');
+        ini_set('memory_limit', '2048M');
         $warehouse = Warehouse::with('company')->paginate($request->input('perPage', 10));
         $forklift = Forklift::where('id', '>', 0)->with('device', 'warehouse')->get();
 
@@ -1708,7 +1708,7 @@ class DashboardController extends Controller
 
 
             foreach ($operatorWorkingHours as $operatorId => $wh) {
-                if ($wh < 0.01) {
+                if ($wh < 0.1) {
                     unset($operatorWorkingHours[$operatorId]);
                     continue;
                 }
