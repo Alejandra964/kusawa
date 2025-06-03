@@ -25,7 +25,7 @@ class DashboardController extends Controller
 {
     public function performanceForklift(Request $request)
     {
-        ini_set('memory_limit', '512M');
+        ini_set('memory_limit', '2048M');
         ini_set('max_execution_time', 300);
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
@@ -143,7 +143,7 @@ class DashboardController extends Controller
 
     public function performanceOperator(Request $request)
     {
-        ini_set('memory_limit', '512M');
+        ini_set('memory_limit', '2048M');
         ini_set('max_execution_time', 300);
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
@@ -243,7 +243,7 @@ class DashboardController extends Controller
 
     public function performanceWarehouse(Request $request)
     {
-        ini_set('memory_limit', '512M');
+        ini_set('memory_limit', '2048M');
         ini_set('max_execution_time', 300);
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
@@ -348,7 +348,7 @@ class DashboardController extends Controller
 
     public function productivityForklift(Request $request)
     {
-        ini_set('memory_limit', '512M');
+        ini_set('memory_limit', '2048M');
         ini_set('max_execution_time', 300);
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
@@ -450,7 +450,7 @@ class DashboardController extends Controller
 
     public function productivityOperator(Request $request)
     {
-        ini_set('memory_limit', '512M');
+        ini_set('memory_limit', '2048M');
         ini_set('max_execution_time', 300);
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
@@ -547,7 +547,7 @@ class DashboardController extends Controller
 
     public function productivityWarehouse(Request $request)
     {
-        ini_set('memory_limit', '512M');
+        ini_set('memory_limit', '2048M');
         ini_set('max_execution_time', 300);
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
@@ -631,7 +631,7 @@ class DashboardController extends Controller
 
     public function maintenanceForklift(Request $request)
     {
-        ini_set('memory_limit', '512M');
+        ini_set('memory_limit', '2048M');
         ini_set('max_execution_time', 300);
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
@@ -805,7 +805,7 @@ class DashboardController extends Controller
 
     // public function scoringForklift(Request $request)
     // {
-    //     ini_set('memory_limit', '512M');
+    //     ini_set('memory_limit', '2048M');
     //     $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
     //     $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
 
@@ -902,7 +902,7 @@ class DashboardController extends Controller
 
     // public function scoringOperator(Request $request)
     // {
-    //     ini_set('memory_limit', '512M');
+    //     ini_set('memory_limit', '2048M');
     //     $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
     //     $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
 
@@ -1453,6 +1453,10 @@ class DashboardController extends Controller
 
 
             foreach ($operatorWorkingHours as $operatorId => $wh) {
+                if ($wh < 0.1) {
+                    unset($operatorWorkingHours[$operatorId]);
+                    continue;
+                }
                 $count = isset($eventCounts[$operatorId][$eventType]) ? $eventCounts[$operatorId][$eventType] : 0;
                 // dd($eventCounts[$operatorId][$eventType] );
                 $H11 = ($wh > 0) ? ($count / $wh) : 0;
