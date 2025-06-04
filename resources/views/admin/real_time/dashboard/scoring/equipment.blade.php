@@ -151,8 +151,8 @@
                                             {{ __('messages.showing_entries', ['from' => $response->firstItem(), 'to' => $response->lastItem(), 'total' => $response->total()]) }}
                                         </span>
                                         <form method="GET" action="{{ request()->url() }}" id="recordsPerPageForm"
-                                            class="d-inline-block">
-                                            <label for="recordsPerPage">Show:</label>
+                                            class="d-inline-block pr-2">
+                                            <label for="recordsPerPage">{{ __("messages.view") }}:</label>
                                             <select id="recordsPerPage" name="perPage"
                                                 class="form-control d-inline-block w-auto"
                                                 onchange="this.form.submit()">
@@ -297,7 +297,7 @@
 
                                                     <a class="dropdown-item {{ is_null($selectedWarehouse) ? 'active' : '' }}"
                                                         href="{{ url('scoring/forklifts') }}">
-                                                        All Warehouses
+                                                        {{__("messages.select_all")}}
                                                     </a>
 
                                                     @foreach ($warehouses as $item)
@@ -825,10 +825,10 @@
                                             <td>{{ $value->model }}</td>
                                             <td>{{ number_format($value->score_details['details']['impacts'], 2) }}
                                             </td>
-                                            <td>{{ number_format($value->score_details['details']['idle'], 2) }}</td>
+                                            <td>{{ number_format($value->score_details['details']['idling'], 2) }}</td>
                                             <td>{{ number_format($value->score_details['details']['speeding'], 2) }}
                                             </td>
-                                            <td>{{ number_format($value->score_details['details']['cornering'], 2) }}
+                                            <td>{{ number_format($value->score_details['details']['hardCornering'], 2) }}
                                             </td>
                                             <td>{{ number_format($value->score_details['details']['excessiveAcceleration'], 2) }}
                                             </td>

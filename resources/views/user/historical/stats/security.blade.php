@@ -287,8 +287,8 @@
             dataType: "json",
             success: function(data) {
 
-                $("#no_comments_count").html(data.no_comments)
-                $("#observed_count").html(data.observed)
+                $("#no_comments_count").html(data.fuel.no_comments + data.electric.no_comments)
+                $("#observed_count").html(data.fuel.observed + data.electric.observed)
             }
         });
 

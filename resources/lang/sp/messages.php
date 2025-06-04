@@ -420,6 +420,7 @@ return [
     'first' => 'Primero',
     'last' => 'Último',
     'showing_entries' => 'Mostrando :from a :to de :total registros',
+    "view" => "Vista",
     'page_no' => 'Página :current de :total ',
     'no_data' => 'Sin datos',
 

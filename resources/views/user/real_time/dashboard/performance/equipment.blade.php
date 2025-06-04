@@ -142,12 +142,12 @@
                             <div class="row">
                                 <div class="nav col-md-9 align-items-center">
                                     <div class="pagination-links text-center">
-                                        <span>
+                                        <span class="pr-5">
                                             {{ __('messages.showing_entries', ['from' => $forklift->firstItem(), 'to' => $forklift->lastItem(), 'total' => $forklift->total()]) }}
                                         </span>
                                         <form method="GET" action="{{ request()->url() }}" id="recordsPerPageForm"
-                                            class="d-inline-block">
-                                            <label for="recordsPerPage">Show:</label>
+                                            class="d-inline-block pr-2">
+                                            <label for="recordsPerPage">{{ __("messages.view") }}:</label>
                                             <select id="recordsPerPage" name="perPage"
                                                 class="form-control d-inline-block w-auto"
                                                 onchange="this.form.submit()">
@@ -292,7 +292,7 @@
 
                                                     <a class="dropdown-item {{ is_null($selectedWarehouse) ? 'active' : '' }}"
                                                         href="{{ url('performance/forklifts') }}">
-                                                        All Warehouses
+                                                        {{__("messages.select_all")}}
                                                     </a>
 
                                                     @foreach ($warehouses as $item)

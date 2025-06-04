@@ -449,7 +449,7 @@ class TrendsController extends Controller
             ->pluck('id')
             ->toArray();
 
-// dd($forklifts);
+        // dd($forklifts);
         $countArray = [];
 
         for ($i = 0; $i <= 5; $i++) {
@@ -556,6 +556,78 @@ class TrendsController extends Controller
         }
         return $response;
     }
+    public function drivingShift()
+    {
+        $monthNames = [
+            'January',
+            'February',
+            'March',
+            'April',
+            'May',
+            'June',
+            'July',
+            'August',
+            'September',
+            'October',
+            'November',
+            'December'
+        ];
+        $forklift_ids = Forklift::where('company_id', Auth::user()->company_id)->pluck('id')->toArray();
+
+        $usageData = [];
+
+        for ($i = 5; $i >= 0; $i--) {
+            $monthStart = now()->startOfMonth()->subMonths($i);
+            $monthEnd = now()->startOfMonth()->subMonths($i)->endOfMonth();
+
+            $sum = DB::table('forklift_usages')
+                ->whereIn('forklift_id', $forklift_ids)
+                ->whereBetween('created_at', [$monthStart, $monthEnd])
+                ->sum('displacement_hours');
+
+            $monthLabel = $monthNames[$monthStart->month - 1];
+            $usageData[$monthLabel] = (int) $sum;
+        }
+
+        return $usageData;
+    }
+
+    public function drivingIgnition()
+    {
+        $monthNames = [
+            'January',
+            'February',
+            'March',
+            'April',
+            'May',
+            'June',
+            'July',
+            'August',
+            'September',
+            'October',
+            'November',
+            'December'
+        ];
+        $usageData = [];
+        $forklift_ids = Forklift::where('company_id', Auth::user()->company_id)->pluck('id')->toArray();
+
+        for ($i = 5; $i >= 0; $i--) {
+            $monthStart = now()->startOfMonth()->subMonths($i);
+            $monthEnd = now()->startOfMonth()->subMonths($i)->endOfMonth();
+
+            $sum = DB::table('events')
+                ->whereIn('forklift_id', $forklift_ids)
+                ->whereBetween('event_time', [$monthStart, $monthEnd])
+                ->where('event_type','ignitionOn')
+                ->count();
+
+            $monthLabel = $monthNames[$monthStart->month - 1];
+            $usageData[$monthLabel] = (int) $sum;
+        }
+
+        return $usageData;
+    }
+
     public function idleProductivity()
     {
         $forklifts = Forklift::where('company_id', Auth::user()->company_id)->whereNotNull('device_id')->pluck('device_id');

@@ -481,6 +481,72 @@ class TrendsController extends Controller
         }
         return $response;
     }
+    public function drivingShift()
+    {
+        $monthNames = [
+            'January',
+            'February',
+            'March',
+            'April',
+            'May',
+            'June',
+            'July',
+            'August',
+            'September',
+            'October',
+            'November',
+            'December'
+        ];
+        $usageData = [];
+
+        for ($i = 5; $i >= 0; $i--) {
+            $monthStart = now()->startOfMonth()->subMonths($i);
+            $monthEnd = now()->startOfMonth()->subMonths($i)->endOfMonth();
+
+            $sum = DB::table('forklift_usages')
+                ->whereBetween('created_at', [$monthStart, $monthEnd])
+                ->sum('displacement_hours');
+
+            $monthLabel = $monthNames[$monthStart->month - 1];
+            $usageData[$monthLabel] = (int) $sum;
+        }
+
+        return $usageData;
+    }
+
+    public function drivingIgnition()
+    {
+        $monthNames = [
+            'January',
+            'February',
+            'March',
+            'April',
+            'May',
+            'June',
+            'July',
+            'August',
+            'September',
+            'October',
+            'November',
+            'December'
+        ];
+        $usageData = [];
+
+        for ($i = 5; $i >= 0; $i--) {
+            $monthStart = now()->startOfMonth()->subMonths($i);
+            $monthEnd = now()->startOfMonth()->subMonths($i)->endOfMonth();
+
+            $sum = DB::table('events')
+                ->whereBetween('event_time', [$monthStart, $monthEnd])
+                ->where('event_type','ignitionOn')
+                ->count();
+
+            $monthLabel = $monthNames[$monthStart->month - 1];
+            $usageData[$monthLabel] = (int) $sum;
+        }
+
+        return $usageData;
+    }
     public function idleProductivity()
     {
         // $forklifts = Forklift::whereNotNull('device_id')->pluck('device_id');

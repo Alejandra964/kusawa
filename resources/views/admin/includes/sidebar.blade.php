@@ -1050,7 +1050,7 @@
                                                         <a href="{{ url('admin/historical/trends/control') }}"
                                                             class="menu-link">
                                                             <span
-                                                                class="menu-text">&nbsp;{{ __('messages.by_warehouse') }}</span>
+                                                                class="menu-text">&nbsp;{{ __('messages.control') }}</span>
                                                         </a>
                                                     </li>
                                                 </ul>

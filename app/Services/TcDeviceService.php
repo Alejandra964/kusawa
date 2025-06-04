@@ -1190,7 +1190,7 @@ class TcDeviceService
             ->get();
 
 
-        dd($positions);
+        // dd($positions);
     }
 
     public function overspeedCount($devices)
@@ -1206,7 +1206,7 @@ class TcDeviceService
         // ->orderBy('year')
         // ->orderBy('month')
         // ->get();
-        $overspeedCounts = DB::table('traccar.tc_events')
+        $overspeedCounts = DB::connection('server_db')->table('traccar.tc_events')
             ->select(DB::raw('COUNT(*) as count'), DB::raw('YEAR(eventtime) as year, MONTH(eventtime) as month'))
             ->whereIn('deviceid', $devices)
             ->whereRaw('JSON_EXTRACT(attributes, "$.alarm") = "OverSpeed"')

@@ -173,7 +173,6 @@
             ajax: {
                 url: "{{ url('/historical/inspections/fuel') }}",
                 data: function (d) {
-                    d.company_id = $('#company_name').val();
                     d.from = $('#from').val();
                     d.to = $('#to').val();
                 }

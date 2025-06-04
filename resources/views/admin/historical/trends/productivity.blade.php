@@ -118,222 +118,149 @@
                 {{--
             </div>
         </div> --}}
+            </div>
+        </div>
     </div>
-</div>
-</div>
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.37.1/apexcharts.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@3.6.0/dist/chart.min.js"></script>
-{{--
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.37.1/apexcharts.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.6.0/dist/chart.min.js"></script>
+    {{--
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> --}}
 
-<script type="text/javascript">
-    $("#historical_main_menu").addClass("menu-item-open");
-    $("#historical_trends_main_menu").addClass("menu-item-open");
-    $("#historical_trends_main_menu").addClass("menu-item-active");
-    $("#historical_trends_productivity_menu").addClass("subsection-active-menu");
+    <script type="text/javascript">
+        $("#historical_main_menu").addClass("menu-item-open");
+        $("#historical_trends_main_menu").addClass("menu-item-open");
+        $("#historical_trends_main_menu").addClass("menu-item-active");
+        $("#historical_trends_productivity_menu").addClass("subsection-active-menu");
 
-    var months = [];
-    var years = [];
-    const date = new Date();
-    // date.setDate(10);
-    for (let i = 0; i < 6; i++) {
-        const monthName = date.toLocaleString('default', {
-            month: 'long'
+        var months = [];
+        var years = [];
+        const date = new Date();
+        // date.setDate(10);
+        for (let i = 0; i < 6; i++) {
+            const monthName = date.toLocaleString('default', {
+                month: 'long'
+            });
+            months.push(monthName);
+            const year = date.getFullYear().toString().slice(-2);
+            years.push(year);
+            date.setMonth(date.getMonth() - 1);
+        }
+        months = months.reverse()
+        years = years.reverse()
+
+        var months_labels = []
+        months.forEach((element, index) => {
+            if (element == "January")
+                months_labels.push("{{ __('messages.January') }}" + "-" + years[index]);
+            if (element == "February")
+                months_labels.push("{{ __('messages.February') }}" + "-" + years[index]);
+            if (element == "March")
+                months_labels.push("{{ __('messages.March') }}" + "-" + years[index]);
+            if (element == "April")
+                months_labels.push("{{ __('messages.April') }}" + "-" + years[index]);
+            if (element == "May")
+                months_labels.push("{{ __('messages.May') }}" + "-" + years[index]);
+            if (element == "June")
+                months_labels.push("{{ __('messages.June') }}" + "-" + years[index]);
+            if (element == "July")
+                months_labels.push("{{ __('messages.July') }}" + "-" + years[index]);
+            if (element == "August")
+                months_labels.push("{{ __('messages.August') }}" + "-" + years[index]);
+            if (element == "September")
+                months_labels.push("{{ __('messages.September') }}" + "-" + years[index]);
+            if (element == "October")
+                months_labels.push("{{ __('messages.October') }}" + "-" + years[index]);
+            if (element == "November")
+                months_labels.push("{{ __('messages.November') }}" + "-" + years[index]);
+            if (element == "December")
+                months_labels.push("{{ __('messages.December') }}" + "-" + years[index]);
         });
-        months.push(monthName);
-        const year = date.getFullYear().toString().slice(-2);
-        years.push(year);
-        date.setMonth(date.getMonth() - 1);
-    }
-    months = months.reverse()
-    years = years.reverse()
-
-    var months_labels = []
-    months.forEach((element, index) => {
-        if (element == "January")
-            months_labels.push("{{ __('messages.January') }}" + "-" + years[index]);
-        if (element == "February")
-            months_labels.push("{{ __('messages.February') }}" + "-" + years[index]);
-        if (element == "March")
-            months_labels.push("{{ __('messages.March') }}" + "-" + years[index]);
-        if (element == "April")
-            months_labels.push("{{ __('messages.April') }}" + "-" + years[index]);
-        if (element == "May")
-            months_labels.push("{{ __('messages.May') }}" + "-" + years[index]);
-        if (element == "June")
-            months_labels.push("{{ __('messages.June') }}" + "-" + years[index]);
-        if (element == "July")
-            months_labels.push("{{ __('messages.July') }}" + "-" + years[index]);
-        if (element == "August")
-            months_labels.push("{{ __('messages.August') }}" + "-" + years[index]);
-        if (element == "September")
-            months_labels.push("{{ __('messages.September') }}" + "-" + years[index]);
-        if (element == "October")
-            months_labels.push("{{ __('messages.October') }}" + "-" + years[index]);
-        if (element == "November")
-            months_labels.push("{{ __('messages.November') }}" + "-" + years[index]);
-        if (element == "December")
-            months_labels.push("{{ __('messages.December') }}" + "-" + years[index]);
-    });
-
-    // function fleet() {
-    //     return new Promise((resolve, reject) => {
-    //         $.ajax({
-    //                 url: "{{ url('admin/trends/productivity/distance') }}",
-    //                 method: "GET",
-    //                 dataType: "json",
-    //                 success: function(data) {
-    //                     $("#fleet-utilization").html('');
-    //                     var labels = []
-    //                     var values = []
-    //                     // data.forEach((element, index) => {
-    //                     //     labels.push(index)
-    //                     //     values.push(element)
-    //                     // });
-
-    //                     // for (var month in data) {
-    //                     if (data.hasOwnProperty(month)) {
-    //                         var records = data[month];
-    //                         values.push(records)
-    //                         labels.push(month)
-    //                     }
-    //                     // }
 
 
-    //                     $("#driving-productivity").html('');
+        activity()
 
-    //                     var options1 = {
-    //                         chart: {
-    //                             height: 280,
-    //                             type: "area",
-    //                             toolbar: {
-    //                                 show: false
-    //                             },
-    //                             zoom: {
-    //                                 enabled: false
-    //                             }
-    //                         },
-    //                         dataLabels: {
-    //                             enabled: false
-    //                         },
-    //                         series: [{
-    //                             name: "{{ __('messages.hours') }}",
-    //                             data: inactivity
-    //                         }],
-    //                         fill: {
-    //                             type: "gradient",
-    //                             gradient: {
-    //                                 shadeIntensity: 1,
-    //                                 opacityFrom: 0.7,
-    //                                 opacityTo: 0.9,
-    //                                 stops: months_labels
-    //                             }
-    //                         },
-    //                         xaxis: {
-    //                             title: 'Months',
-    //                             categories: months_labels
-    //                         },
+        function activity() {
+            $.ajax({
+                url: "{{ url('admin/trends/productivity/activity') }}",
+                method: "GET",
+                dataType: "json",
+                success: function(data) {
+                    $("#fleet-activity").html('');
+                    var labels = [];
+                    var values = [];
 
-    //                         colors: ['#8C6D73']
-    //                     };
-
-    //                     var chart1 = new ApexCharts(document.querySelector("#driving-productivity"),
-    //                         options1);
-    //                     chart1.render();
-
-    //                 }
-    //             })
-    //             .done(data => resolve(data))
-    //             .fail(error => reject(error));
-    //     });
-    // }
-
-
-    activity()
-
-    function activity() {
-        $.ajax({
-            url: "{{ url('admin/trends/productivity/activity') }}",
-            method: "GET",
-            dataType: "json",
-            success: function (data) {
-                $("#fleet-activity").html('');
-                var labels = [];
-                var values = [];
-
-                for (var month in data) {
-                    if (data.hasOwnProperty(month)) {
-                        var records = data[month];
-                        values.push(records)
-                        labels.push(month)
+                    for (var month in data) {
+                        if (data.hasOwnProperty(month)) {
+                            var records = data[month];
+                            values.push(records)
+                            labels.push(month)
+                        }
                     }
-                }
 
-                var options1 = {
-                    chart: {
-                        height: 280,
-                        type: "area",
-                        toolbar: {
-                            show: false
+                    var options1 = {
+                        chart: {
+                            height: 280,
+                            type: "area",
+                            toolbar: {
+                                show: false
+                            },
+                            zoom: {
+                                enabled: false
+                            }
                         },
-                        zoom: {
+                        dataLabels: {
                             enabled: false
-                        }
-                    },
-                    dataLabels: {
-                        enabled: false
-                    },
-                    series: [{
-                        name: "{{ __('messages.alarms') }}",
-                        data: values
-                    }],
-                    fill: {
-                        type: "gradient",
-                        gradient: {
-                            shadeIntensity: 1,
-                            opacityFrom: 0.7,
-                            opacityTo: 0.9,
-                            stops: months_labels
-                        }
-                    },
-                    xaxis: {
-                        categories: months_labels,
-                        title: {
-                            text: '{{ __('messages.months') }}',
-                            style: {
-                                fontSize: '14px'
+                        },
+                        series: [{
+                            name: "{{ __('messages.alarms') }}",
+                            data: values
+                        }],
+                        fill: {
+                            type: "gradient",
+                            gradient: {
+                                shadeIntensity: 1,
+                                opacityFrom: 0.7,
+                                opacityTo: 0.9,
+                                stops: months_labels
                             }
-                        }
-                    },
-                    yaxis: {
-                        title: {
-                            text: '{{ __('messages.alarms') }}',
-                            style: {
-                                fontSize: '14px'
+                        },
+                        xaxis: {
+                            categories: months_labels,
+                            title: {
+                                text: '{{ __('messages.months') }}',
+                                style: {
+                                    fontSize: '14px'
+                                }
                             }
-                        }
-                    },
+                        },
+                        yaxis: {
+                            title: {
+                                text: '{{ __('messages.alarms') }}',
+                                style: {
+                                    fontSize: '14px'
+                                }
+                            }
+                        },
 
-                    colors: ['#9e9d9e']
-                };
+                        colors: ['#9e9d9e']
+                    };
 
-                var chart1 = new ApexCharts(document.querySelector("#fleet-activity"), options1);
-                chart1.render();
-            }
-        })
-    }
+                    var chart1 = new ApexCharts(document.querySelector("#fleet-activity"), options1);
+                    chart1.render();
+                }
+            })
+        }
 
-    // idling()
+        // idling()
 
-    function idling() {
-        return new Promise((resolve, reject) => {
+        function idling() {
             $.ajax({
                 url: "{{ url('admin/trends/productivity/idle') }}",
                 method: "GET",
                 dataType: "json",
-                success: function (data) {
+                success: function(data) {
                     $("#idling").html('');
                     var values = []
                     var inactivity = []
@@ -398,194 +325,172 @@
 
                     var chart1 = new ApexCharts(document.querySelector("#idling"), options1);
                     chart1.render();
-
-                    // $("#fleet-inactivity").html('');
-                    // var options1 = {
-                    //     chart: {
-                    //         height: 280,
-                    //         type: "area",
-                    //         toolbar: {
-                    //             show: false
-                    //         },
-                    //         zoom: {
-                    //             enabled: false
-                    //         }
-                    //     },
-                    //     dataLabels: {
-                    //         enabled: false
-                    //     },
-                    //     series: [{
-                    //         name: "{{ __('messages.hours') }}",
-                    //         data: inactivity
-                    //     }],
-                    //     fill: {
-                    //         type: "gradient",
-                    //         gradient: {
-                    //             shadeIntensity: 1,
-                    //             opacityFrom: 0.7,
-                    //             opacityTo: 0.9,
-                    //             stops: months_labels
-                    //         }
-                    //     },
-                    //     xaxis: {
-                    //         title: 'Months',
-                    //         categories: months_labels
-                    //     },
-
-                    //     colors: ['#d70504']
-                    // };
-
-                    // var chart1 = new ApexCharts(document.querySelector("#fleet-inactivity"),
-                    //     options1);
-                    // chart1.render();
+ 
                 }
-            })
-                .done(data => resolve(data))
-                .fail(error => reject(error));
-        });
+            });
 
-    }
-
-    $("#driving-productivity").html('');
-    $("#ignition-productivity").html('');
-
-
-
-    var options1 = {
-        chart: {
-            height: 280,
-            type: "area",
-            toolbar: {
-                show: false
-            },
-            zoom: {
-                enabled: false
-            }
-        },
-        dataLabels: {
-            enabled: false
-        },
-        series: [{
-            name: "{{ __('messages.hours') }}",
-            data: [0, 2, 3, 3, 1, 3]
-        }],
-        fill: {
-            type: "gradient",
-            gradient: {
-                shadeIntensity: 1,
-                opacityFrom: 0.7,
-                opacityTo: 0.9,
-                stops: months_labels
-            }
-        },
-        xaxis: {
-            categories: months_labels,
-            title: {
-                text: '{{ __('messages.months') }}',
-                style: {
-                    fontSize: '14px'
-                }
-            }
-        },
-        yaxis: {
-            title: {
-                text: '{{ __('messages.hours') }}',
-                style: {
-                    fontSize: '14px'
-                }
-            }
-        },
-
-        colors: ['#8C6D73']
-    };
-
-    var chart1 = new ApexCharts(document.querySelector("#driving-productivity"),
-        options1);
-    chart1.render();
-
-
-
-
-    var options1 = {
-        chart: {
-            height: 280,
-            type: "area",
-            toolbar: {
-                show: false
-            },
-            zoom: {
-                enabled: false
-            }
-        },
-        dataLabels: {
-            enabled: false
-        },
-        series: [{
-            name: "{{ __('messages.hours') }}",
-            data: [0, 2, 3, 3, 1, 3]
-        }],
-        fill: {
-            type: "gradient",
-            gradient: {
-                shadeIntensity: 1,
-                opacityFrom: 0.7,
-                opacityTo: 0.9,
-                stops: months_labels
-            }
-        },
-        xaxis: {
-            categories: months_labels,
-            title: {
-                text: '{{ __('messages.months') }}',
-                style: {
-                    fontSize: '14px'
-                }
-            }
-        },
-        yaxis: {
-            title: {
-                text: '{{ __('messages.hours') }}',
-                style: {
-                    fontSize: '14px'
-                }
-            }
-        },
-
-        colors: ['#8C6D73']
-    };
-
-    var chart1 = new ApexCharts(document.querySelector("#ignition-productivity"),
-        options1);
-    chart1.render();
-
-
-
-
-    // Usage
-    Promise.all([idling(), fleet()]).then(results => {
-        // Both Ajax calls have completed successfully, and you can perform your calculations here
-        const result1 = results[0];
-        const result2 = results[1];
-        console.log(results);
-
-        var labels = []
-        var inactivity = []
-        for (var month in result1) {
-            if (result1.hasOwnProperty(month)) {
-                var records = result1[month];
-                var driving = result2[month] - (records / 60).toFixed(0)
-                driving = driving >= 0 ? driving : 0
-                inactivity.push(driving)
-                // labels.push(month)
-            }
         }
 
+     
 
-        // Perform calculations on result1 and result2
-    }).catch(error => {
-        // Handle errors from either of the Ajax calls
-    });
-</script>
+    drivingShift()
+
+function drivingShift() {
+
+    $.ajax({
+        url: "{{ url('admin/trends/productivity/driving/shift') }}",
+        success: function(data) {
+
+            $("#driving-productivity").html('');
 
 
-@include('admin.includes.footer')
+            var labels = [];
+            var values = []
+            var hours = []
+
+            for (var month in data) {
+                if (data.hasOwnProperty(month)) {
+                    var records = data[month];
+                    hours.push(records / 60)
+                    values.push(records)
+                    labels.push(month)
+                }
+            }
+
+            var options1 = {
+                chart: {
+                    height: 280,
+                    type: "area",
+                    toolbar: {
+                        show: false
+                    },
+                    zoom: {
+                        enabled: false
+                    }
+                },
+                dataLabels: {
+                    enabled: false
+                },
+                series: [{
+                    name: "{{ __('messages.hours') }}",
+                    data: values
+                }],
+                fill: {
+                    type: "gradient",
+                    gradient: {
+                        shadeIntensity: 1,
+                        opacityFrom: 0.7,
+                        opacityTo: 0.9,
+                        stops: months_labels
+                    }
+                },
+                xaxis: {
+                    categories: months_labels,
+                    title: {
+                        text: '{{ __('messages.months') }}',
+                        style: {
+                            fontSize: '14px'
+                        }
+                    }
+                },
+                yaxis: {
+                    title: {
+                        text: '{{ __('messages.hours') }}',
+                        style: {
+                            fontSize: '14px'
+                        }
+                    }
+                },
+
+                colors: ['#8C6D73']
+            };
+
+            var chart1 = new ApexCharts(document.querySelector("#driving-productivity"),
+                options1);
+            chart1.render();
+
+        }
+    })
+
+}
+
+ignition()
+
+function ignition() {
+    $.ajax({
+        url: "{{ url('admin/trends/productivity/driving/ignition') }}",
+        success: function(data) {
+            $("#ignition-productivity").html('');
+
+            var labels = [];
+            var values = []
+            var hours = []
+
+            for (var month in data) {
+                if (data.hasOwnProperty(month)) {
+                    var records = data[month];
+                    hours.push(records / 60)
+                    values.push(records)
+                    labels.push(month)
+                }
+            }
+
+
+            var options1 = {
+                chart: {
+                    height: 280,
+                    type: "area",
+                    toolbar: {
+                        show: false
+                    },
+                    zoom: {
+                        enabled: false
+                    }
+                },
+                dataLabels: {
+                    enabled: false
+                },
+                series: [{
+                    name: "{{ __('messages.alarms') }}",
+                    data: data
+                }],
+                fill: {
+                    type: "gradient",
+                    gradient: {
+                        shadeIntensity: 1,
+                        opacityFrom: 0.7,
+                        opacityTo: 0.9,
+                        stops: months_labels
+                    }
+                },
+                xaxis: {
+                    categories: months_labels,
+                    title: {
+                        text: '{{ __('messages.months') }}',
+                        style: {
+                            fontSize: '14px'
+                        }
+                    }
+                },
+                yaxis: {
+                    title: {
+                        text: '{{ __('messages.alarms') }}',
+                        style: {
+                            fontSize: '14px'
+                        }
+                    }
+                },
+
+                colors: ['#8C6D73']
+            };
+
+            var chart1 = new ApexCharts(document.querySelector("#ignition-productivity"),
+                options1);
+            chart1.render();
+        }
+    })
+}
+    </script>
+
+
+    @include('admin.includes.footer')
