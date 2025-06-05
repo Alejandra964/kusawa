@@ -339,6 +339,8 @@ Route::group(['prefix' => 'admin', 'middleware' => ['adminauth']], function () {
   Route::get('historical/stats/productivity/gross/utilization/{from}/{to}', [AdminHistoricalReportController::class, 'grossUtilization']);
   Route::get('historical/equipment-hours/{from}/{to}', [AdminHistoricalReportController::class, 'equipmentHours']);
 
+  Route::get('/events/list', [AdminHistoricalReportController::class, 'eventsList']);
+
   Route::get('/stats/checklists', [AdminRealTimeReportController::class, 'checklists']);
   Route::get('/stats/checklists/distribution/{from}/{to}', [AdminRealTimeReportController::class, 'distribution']);
   Route::get('/stats/checklists/remark/{from}/{to}', [AdminRealTimeReportController::class, 'remark']);
@@ -666,6 +668,7 @@ Route::group(['middleware' => ['userauth']], function () {
   Route::get('historical/stats/productivity/gross/utilization/{from}/{to}', [UserHistoricalReportController::class, 'grossUtilization']);
   Route::get('historical/equipment-hours/{from}/{to}', [UserHistoricalReportController::class, 'equipmentHours']);
 
+  Route::get('/events/list', [UserHistoricalReportController::class, 'eventsList']);
 
   Route::get('/stats/checklists', [UserRealTimeReportController::class, 'checklists']);
   Route::get('/stats/checklists/distribution/{from}/{to}', [UserRealTimeReportController::class, 'distribution']);

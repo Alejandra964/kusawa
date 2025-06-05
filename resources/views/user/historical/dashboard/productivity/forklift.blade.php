@@ -73,8 +73,8 @@
                         <!-- table responsive -->
                         <div class="table-responsive scroll-inner p-5">
                             <div class="row">
-                                <div class="nav col-md-4 align-items-center"  style="display:contents;">
-                                    <div class="pagination-links text-center">
+                                <div class="nav col-md-4 align-items-center"  >
+                                    <div class="pagination-links text-center"   style="display:contents;">
                                         <span class="pr-5">
                                             {{ __('messages.showing_entries', ['from' => $forklift->firstItem(), 'to' => $forklift->lastItem(), 'total' => $forklift->total()]) }}
                                         </span>

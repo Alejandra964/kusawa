@@ -46,8 +46,8 @@
                     <div class="card-content">
                         <div class="table-responsive scroll-inner p-5">
                             <div class="row">
-                                <div class="nav col-md-4 align-items-center"  style="display:contents;">
-                                    <div class="pagination-links text-center">
+                                <div class="nav col-md-4 align-items-center"  >
+                                    <div class="pagination-links text-center"   style="display:contents;">
                                         <span class="pr-4">
                                             {{ __('messages.showing_entries', ['from' => $operator->firstItem(), 'to' => $operator->lastItem(), 'total' => $operator->total()]) }}
                                         </span>
@@ -130,14 +130,14 @@
                                             @csrf
                                             <label class="col-md-1" style="    margin-top: 10px;"
                                                 for="">{{ __('messages.from') }}:</label>
-                                            <input class="col-md-3 form-control " name="from" type="date"
+                                            <input class="col-md-3 form-control " name="from" id="from" type="date"
                                                 value="{{ $from }}">
                                             {{--
                                         </div>
                                         <div class="row"> --}}
                                             <label class="col-md-1" style="    margin-top: 10px;"
                                                 for="">{{ __('messages.to') }}:</label>
-                                            <input class="col-md-3 form-control" name="to" value="{{ $to }}"
+                                            <input class="col-md-3 form-control" name="to" id="to" value="{{ $to }}"
                                                 type="date">
                                             <div class="col-md-1">
                                                 <button type="submit"
@@ -662,19 +662,18 @@
                                 </thead>
                                 <tbody class="text-left">
                                     @foreach ($operator as $value)
-                                        <tr class="forklifts" style="cursor:pointer"
-                                            event-data="{{ isset($value->events) ? $value->events : '' }}">
+                                        <tr class="forklifts" data="{{ json_encode($value) }}" style="cursor:pointer">
                                             <td>{{ $value->warehouse_names ?? '-' }}</td>
                                             <td>{{ $value->name ?? '-' }}</td>
                                             <td>{{ $value['working_hours'] }}</td>
-                                            <td>{{ $value['impact_count'] }}</td>
-                                            <td>{{ $value['idling_count'] }}</td>
-                                            <td>{{ $value['overspeed_count'] }}</td>
-                                            <td>{{ $value['harsh_braking_count'] }}</td>
-                                            <td>{{ $value['excessive_acceleration_count'] }}</td>
-                                            <td>{{ $value['harsh_cornering_count'] }}</td>
-                                            <td>{{ $value['geofence_exit_count'] }}</td>
-                                            <td>{{ $value['ignition_contact_count'] ?? '-'}}</td>
+                                            <td class="view-events" data-type="crash detection">{{ $value['impact_count'] }}</td>
+                                            <td class="view-events" data-type="Idle">{{ $value['idling_count'] }}</td>
+                                            <td class="view-events" data-type="OverSpeed">{{ $value['overspeed_count'] }}</td>
+                                            <td class="view-events" data-type="hardBraking">{{ $value['harsh_braking_count'] }}</td>
+                                            <td class="view-events" data-type="hardAcceleration">{{ $value['excessive_acceleration_count'] }}</td>
+                                            <td class="view-events" data-type="hardCornering">{{ $value['harsh_cornering_count'] }}</td>
+                                            <td class="view-events" data-type="geofenceExit">{{ $value['geofence_exit_count'] }}</td>
+                                            <td class="view-events" data-type="ignitionOn">{{ $value['ignition_contact_count'] ?? '-' }}</td>
                                         </tr>
                                     @endforeach
                                 </tbody>
@@ -701,8 +700,10 @@
                 <table class="table table-striped table-bordered">
                     <thead>
                         <tr>
-                            <th>Event Time</th>
-                            <th>Type</th>
+                            <th>{{__("messages.time")}}</th>
+                            <th>{{__("messages.type")}}</th>
+                            <th>{{__("messages.operator")}}</th>
+                            <th>{!! __("messages.warehouse") !!}</th>
                         </tr>
                     </thead>
                     <tbody id="tc_event_data"></tbody>
@@ -820,38 +821,52 @@
         }
     });
 
-    var isFirstClickHandled = false;
-    $(document).on('click', '.forklifts', function () {
-        if (!isFirstClickHandled) {
-            isFirstClickHandled = true;
-            console.log("First click detected. Modal will not open.");
-            return;
-        }
+    $(document).on('click', '.view-events', function(e) {
+            e.stopPropagation(); // Prevent parent row click
 
-        var data = JSON.parse($(this).attr('event-data'));
-        console.log(data);
+            const eventType = $(this).data('type');
+            const parentRow = $(this).closest('.forklifts');
+            const rowData = JSON.parse(parentRow.attr('data') || '{}');
+            const operatorId = rowData?.operator_id;
 
-        if (!Array.isArray(data) || data.length === 0) {
-            console.error("Invalid data format: Expected a non-empty array of records.");
-            return;
-        }
+            if (!operatorId) {
+                toastr.error("Operator ID not found!");
+                return;
+            }
 
-        var content = '<table class="table table-striped table-bordered"><tbody>';
+            $.ajax({
+                url: '{{ url("admin/events/list") }}',
+                method: 'GET',
+                data: {
+                    operator_id: operatorId,
+                    type: eventType,
+                    from: $("#from").val(),
+                    to: $("#to").val()
+                },
+                success: function(data) {
+                    var content = '<table class="table table-striped table-bordered"><tbody>';
 
-        data.forEach(record => {
-            var eventData = JSON.parse(record.event);
-            var eventDate = eventData.eventtime.split(' ')[0];
+                    data.forEach(record => { 
+                        var eventDate = new Date(record.event_time);
+                        eventDate.setHours(eventDate.getHours() - 5);
+                        content += `<tr class="event-row">
+                            <td>${eventDate}</td>
+                            <td>${record.event_type}</td>
+                            <td>${record.operator.name ?? '-' }</td>
+                            <td>${record.warehouse != null ? record.warehouse.name : '-' }</td>
+                        </tr>`;
+                    });
 
-            content += `<tr class="event-row">
-        <td>${eventDate}</td>
-        <td>${eventData.type}</td>
-    </tr>`;
+                    content += '</tbody></table>';
+                    $('#tc_event_data').html(content);
+
+                    $('#eventDataModal').modal('show');
+                },
+                error: function(xhr) {
+                    console.error("Failed to fetch events", xhr);
+                    toastr.error("Error fetching events");
+                }
+            });
         });
-
-        content += '</tbody></table>';
-        $('#tc_event_data').html(content);
-
-        $('#eventDataModal').modal('show');
-    });
 </script>
 @include('admin.includes.footer')

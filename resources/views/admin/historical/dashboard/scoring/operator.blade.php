@@ -116,8 +116,8 @@
                         <!-- table responsive -->
                         <div class="table-responsive scroll-inner p-5">
                             <div class="row">
-                                <div class="nav col-md-4 align-items-center"  style="display:contents;">
-                                    <div class="pagination-links text-center">
+                                <div class="nav col-md-4 align-items-center"  >
+                                    <div class="pagination-links text-center"   style="display:contents;">
                                         <span>
                                             {{ __('messages.showing_entries', ['from' => $response->firstItem(), 'to' => $response->lastItem(), 'total' => $response->total()]) }}
                                         </span>

@@ -939,4 +939,36 @@ class ReportController extends Controller
             'averageDailyUse' => $averageDailyUse,
         ]);
     }
+
+    public function eventsList(Request $request)
+    {
+        $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
+        $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::yesterday()->toDateString();
+        $from .= ' 04:00:00';
+        $to = date('Y-m-d 04:00:00', strtotime($to . " +1 day")); 
+
+        if ($request->has('forklift_id') && $request->forklift_id != null) {
+            $events = Event::where('forklift_id', $request->forklift_id)
+                ->where('event_type', $request->type)
+                ->whereBetween('event_time', [$from, $to])
+                ->with('forklift', 'operator', 'warehouse')
+                ->get();
+        } elseif ($request->has('operator_id') && $request->operator_id != null) {
+            $events = Event::where('operator_id', $request->operator_id)
+                ->where('event_type', $request->type)
+                ->whereBetween('event_time', [$from, $to])
+                ->with('forklift', 'operator', 'warehouse')
+                ->get();
+        } elseif ($request->has('warehouse_id') && $request->warehouse_id != null) {
+            $events = Event::where('warehouse_id', $request->warehouse_id)
+                ->where('event_type', $request->type)
+                ->whereBetween('event_time', [$from, $to])
+                ->with('forklift', 'operator', 'warehouse')
+                ->get();
+        }
+        else{
+            $events = [];
+        }
+        return response()->json($events);
+    }
 }
