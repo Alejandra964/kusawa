@@ -18,4 +18,9 @@ class Event extends Model
     {
         return $this->hasOne(User::class, 'id', 'operator_id');
     }
+
+    public function warehouse()
+    {
+        return $this->hasOne(Warehouse::class, 'id', 'warehouse_id');
+    }
 }

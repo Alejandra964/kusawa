@@ -387,6 +387,8 @@ class DailyForkliftUsage extends Command
 
             $potentialUtilization = $potentialUtilization / count($forkliftUsages);
             $productivity = $productivity / count($forkliftUsages);
+            $working_productivity = $working_productivity / count($forkliftUsages);
+            $driving_productivity = $driving_productivity / count($forkliftUsages);
 
             DB::table('warehouse_usages')->insert([
                 'warehouse_id' => $warehouseId,

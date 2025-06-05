@@ -31,67 +31,124 @@ class DashboardController extends Controller
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::now()->toDateString();
         $forklift_ids = Forklift::pluck('id');
 
-        $query = ForkliftUsage::whereBetween('forklift_usages.usage_date', [$from, $to])
+        // $query = ForkliftUsage::whereBetween('forklift_usages.usage_date', [$from, $to])
+        //     ->whereIn('forklift_usages.forklift_id', $forklift_ids)
+        //     ->with([
+        //         'forklift.daily_checklist',
+        //         'events',
+        //         'forklift',
+        //         'forklift.device',
+        //         'forklift.company',
+        //         'forklift.warehouse'
+        //     ])
+        //     ->leftJoin('forklifts', 'forklift_usages.forklift_id', '=', 'forklifts.id')
+        //     ->leftJoin(
+        //         DB::raw('(SELECT forklifts.id, 
+        //         GROUP_CONCAT(DISTINCT users.name) as operator_names 
+        //         FROM forklifts 
+        //         LEFT JOIN users 
+        //                 ON JSON_CONTAINS(forklifts.operator_id, CAST(users.id AS JSON)) 
+        //             GROUP BY forklifts.id) as operator_names'),
+        //         'forklifts.id',
+        //         '=',
+        //         'operator_names.id'
+        //     )
+        //     ->leftJoin(
+        //         DB::raw('(SELECT forklift_usages.forklift_id, 
+        //                 GROUP_CONCAT(DISTINCT warehouses.name) as warehouse_names 
+        //             FROM forklift_usages 
+        //             LEFT JOIN warehouses
+        //                 ON JSON_CONTAINS(forklift_usages.warehouse_ids, CAST(warehouses.id AS JSON)) 
+        //             GROUP BY forklift_usages.forklift_id) as warehouse_names'),
+        //         'forklift_usages.forklift_id',
+        //         '=',
+        //         'warehouse_names.forklift_id'
+        //     );
+        $query = ForkliftUsage::query()
+            ->selectRaw('
+                forklift_usages.forklift_id,
+                SUM(forklift_usages.working_hours) as working_hours,
+                SUM(forklift_usages.displacement_hours) as displacement_hours,
+                AVG(forklift_usages.potential_utilization) as potential_utilization,
+                SUM(forklift_usages.inspection_count) as inspection_count,
+                SUM(forklift_usages.impact_count) as impact_count,
+                SUM(forklift_usages.idling_count) as idling_count,
+                SUM(forklift_usages.overspeed_count) as overspeed_count,
+                SUM(forklift_usages.harsh_braking_count) as harsh_braking_count,
+                SUM(forklift_usages.harsh_cornering_count) as harsh_cornering_count,
+                SUM(forklift_usages.excessive_acceleration_count) as excessive_acceleration_count,
+                SUM(forklift_usages.geofence_exit_count) as geofence_exit_count,
+                SUM(forklift_usages.ignition_contact_count) as ignition_contact_count,
+                AVG(forklift_usages.productivity) as productivity,
+                SUM(forklift_usages.corrective_maintenance_count) as corrective_maintenance_count,
+                SUM(forklift_usages.traveling_hours) as traveling_hours,
+                SUM(forklift_usages.preventive_maintenance_count) as preventive_maintenance_count,
+                SUM(forklift_usages.general_maintenance_count) as general_maintenance_count,
+                AVG(forklift_usages.working_productivity) as working_productivity,
+                AVG(forklift_usages.driving_productivity) as driving_productivity,
+                AVG(forklift_usages.operating_hours) as operating_hours,
+                operator_names.operator_names,
+                warehouse_names.warehouse_names
+            ')
+            ->whereBetween('forklift_usages.usage_date', [$from, $to])
             ->whereIn('forklift_usages.forklift_id', $forklift_ids)
-            ->with([
-                'forklift.daily_checklist',
-                'events',
-                'forklift',
-                'forklift.device',
-                'forklift.company',
-                'forklift.warehouse'
-            ])
             ->leftJoin('forklifts', 'forklift_usages.forklift_id', '=', 'forklifts.id')
             ->leftJoin(
                 DB::raw('(SELECT forklifts.id, 
-                GROUP_CONCAT(DISTINCT users.name) as operator_names 
-                FROM forklifts 
-                LEFT JOIN users 
-                        ON JSON_CONTAINS(forklifts.operator_id, CAST(users.id AS JSON)) 
-                    GROUP BY forklifts.id) as operator_names'),
+                    GROUP_CONCAT(DISTINCT users.name) as operator_names 
+               FROM forklifts 
+               LEFT JOIN users 
+                   ON JSON_CONTAINS(forklifts.operator_id, CAST(users.id AS JSON)) 
+               GROUP BY forklifts.id) as operator_names'),
                 'forklifts.id',
                 '=',
                 'operator_names.id'
             )
             ->leftJoin(
                 DB::raw('(SELECT forklift_usages.forklift_id, 
-                        GROUP_CONCAT(DISTINCT warehouses.name) as warehouse_names 
-                    FROM forklift_usages 
-                    LEFT JOIN warehouses
-                        ON JSON_CONTAINS(forklift_usages.warehouse_ids, CAST(warehouses.id AS JSON)) 
-                    GROUP BY forklift_usages.forklift_id) as warehouse_names'),
+                    GROUP_CONCAT(DISTINCT warehouses.name) as warehouse_names 
+               FROM forklift_usages 
+               JOIN warehouses 
+                   ON JSON_CONTAINS(forklift_usages.warehouse_ids, CAST(warehouses.id AS JSON)) 
+               GROUP BY forklift_usages.forklift_id) as warehouse_names'),
                 'forklift_usages.forklift_id',
                 '=',
                 'warehouse_names.forklift_id'
-            );
+            )
+            ->groupBy('forklift_usages.forklift_id')
+            ->with([
+                'forklift.device',
+                'forklift.company',
+                'forklift.daily_checklist',
+            ]);
 
 
         // dd($query->exists());
         if (!$query->exists()) {
             $defaultData = [];
-            foreach ($forklift_ids as $forklift_id) {
-                $defaultData[] = [
-                    'forklift_id' => $forklift_id,
-                    'operator_names' => '',
-                    'warehouse_names' => '',
-                    'working_hours' => 0,
-                    'displacement_hours' => 0,
-                    'potential_utilization' => 0,
-                    'inspection_count' => 0,
-                    'impact_count' => 0,
-                    'idling_count' => 0,
-                    'overspeed_count' => 0,
-                    'harsh_braking_count' => 0,
-                    'harsh_cornering_count' => 0,
-                    'excessive_acceleration_count' => 0,
-                    'geofence_exit_count' => 0,
-                    'ignition_contact_count' => 0,
-                    'productivity' => 0,
-                    'corrective_maintenance_count' => 0,
-                    'preventive_maintenance_count' => 0,
-                    'general_maintenance_count' => 0,
-                ];
-            }
+            // foreach ($forklift_ids as $forklift_id) {
+            //     $defaultData[] = [
+            //         'forklift_id' => $forklift_id,
+            //         'operator_names' => '',
+            //         'warehouse_names' => '',
+            //         'working_hours' => 0,
+            //         'displacement_hours' => 0,
+            //         'potential_utilization' => 0,
+            //         'inspection_count' => 0,
+            //         'impact_count' => 0,
+            //         'idling_count' => 0,
+            //         'overspeed_count' => 0,
+            //         'harsh_braking_count' => 0,
+            //         'harsh_cornering_count' => 0,
+            //         'excessive_acceleration_count' => 0,
+            //         'geofence_exit_count' => 0,
+            //         'ignition_contact_count' => 0,
+            //         'productivity' => 0,
+            //         'corrective_maintenance_count' => 0,
+            //         'preventive_maintenance_count' => 0,
+            //         'general_maintenance_count' => 0,
+            //     ];
+            // }
 
             $collection = collect($defaultData);
 
@@ -150,50 +207,90 @@ class DashboardController extends Controller
 
         $forklift_ids = Forklift::pluck('id');
 
-        $query = OperatorUsage::whereBetween('operator_usages.usage_date', [$from, $to])
-            ->with('events')
-            // ->where(function ($q) use ($forklift_ids) {
-            //     // More efficient JSON filtering using JSON_OVERLAPS
-            //     $q->whereRaw(
-            //         "JSON_OVERLAPS(operator_usages.forklift_ids, ?)",
-            //         [json_encode($forklift_ids)]
-            //     );
-            // })
+        // $query = OperatorUsage::whereBetween('operator_usages.usage_date', [$from, $to])
+        //     ->with('events')
+        //     // ->where(function ($q) use ($forklift_ids) {
+        //     //     // More efficient JSON filtering using JSON_OVERLAPS
+        //     //     $q->whereRaw(
+        //     //         "JSON_OVERLAPS(operator_usages.forklift_ids, ?)",
+        //     //         [json_encode($forklift_ids)]
+        //     //     );
+        //     // })
+        //     ->leftJoin('users', 'operator_usages.operator_id', '=', 'users.id')
+        //     ->leftJoin(
+        //         DB::raw('(SELECT operator_usages.operator_id, 
+        //             GROUP_CONCAT(DISTINCT warehouses.name ORDER BY warehouses.name) as warehouse_names 
+        //            FROM operator_usages 
+        //            LEFT JOIN warehouses 
+        //                ON JSON_CONTAINS(operator_usages.warehouse_ids, CAST(warehouses.id AS JSON)) 
+        //            GROUP BY operator_usages.operator_id) as warehouse_names'),
+        //         'operator_usages.operator_id',
+        //         '=',
+        //         'warehouse_names.operator_id'
+        //     );
+
+        $query = OperatorUsage::query()
+            ->selectRaw('
+                    operator_usages.operator_id,
+                    SUM(operator_usages.working_hours) as working_hours,
+                    SUM(operator_usages.displacement_hours) as displacement_hours,
+                    AVG(operator_usages.potential_utilization) as potential_utilization,
+                    SUM(operator_usages.inspection_count) as inspection_count,
+                    SUM(operator_usages.impact_count) as impact_count,
+                    SUM(operator_usages.idling_count) as idling_count,
+                    SUM(operator_usages.overspeed_count) as overspeed_count,
+                    SUM(operator_usages.harsh_braking_count) as harsh_braking_count,
+                    SUM(operator_usages.harsh_cornering_count) as harsh_cornering_count,
+                    SUM(operator_usages.excessive_acceleration_count) as excessive_acceleration_count,
+                    SUM(operator_usages.geofence_exit_count) as geofence_exit_count,
+                    SUM(operator_usages.ignition_contact_count) as ignition_contact_count,
+                    AVG(operator_usages.productivity) as productivity,
+                    AVG(operator_usages.working_productivity) as working_productivity,
+                    AVG(operator_usages.driving_productivity) as driving_productivity,
+                    AVG(operator_usages.operating_hours) as operating_hours,
+                    users.name as operator_name,
+                    warehouse_names.warehouse_names
+                ')
+            ->whereBetween('operator_usages.usage_date', [$from, $to])
             ->leftJoin('users', 'operator_usages.operator_id', '=', 'users.id')
             ->leftJoin(
                 DB::raw('(SELECT operator_usages.operator_id, 
-                    GROUP_CONCAT(DISTINCT warehouses.name ORDER BY warehouses.name) as warehouse_names 
-                   FROM operator_usages 
-                   LEFT JOIN warehouses 
-                       ON JSON_CONTAINS(operator_usages.warehouse_ids, CAST(warehouses.id AS JSON)) 
-                   GROUP BY operator_usages.operator_id) as warehouse_names'),
+                  GROUP_CONCAT(DISTINCT warehouses.name ORDER BY warehouses.name) as warehouse_names 
+                  FROM operator_usages 
+                  LEFT JOIN warehouses 
+                      ON JSON_CONTAINS(operator_usages.warehouse_ids, CAST(warehouses.id AS JSON)) 
+                  GROUP BY operator_usages.operator_id) as warehouse_names'),
                 'operator_usages.operator_id',
                 '=',
                 'warehouse_names.operator_id'
-            );
+            )
+            ->with([
+                'user',
+            ])
+            ->groupBy('operator_usages.operator_id');
 
         if (!$query->exists()) {
             $defaultData = [];
-            foreach ($forklift_ids as $forklift_id) {
-                $defaultData[] = [
-                    'operator_names' => '',
-                    'warehouse_names' => '',
-                    'working_hours' => 0,
-                    'displacement_hours' => 0,
-                    'potential_utilization' => 0,
-                    'inspection_count' => 0,
-                    'impact_count' => 0,
-                    'idling_count' => 0,
-                    'overspeed_count' => 0,
-                    'harsh_braking_count' => 0,
-                    'harsh_cornering_count' => 0,
-                    'excessive_acceleration_count' => 0,
-                    'geofence_exit_count' => 0,
-                    'ignition_contact_count' => 0,
-                    'productivity' => 0,
-                    'forklift_ids' => json_encode([$forklift_id]),
-                ];
-            }
+            // foreach ($forklift_ids as $forklift_id) {
+            //     $defaultData[] = [
+            //         'operator_names' => '',
+            //         'warehouse_names' => '',
+            //         'working_hours' => 0,
+            //         'displacement_hours' => 0,
+            //         'potential_utilization' => 0,
+            //         'inspection_count' => 0,
+            //         'impact_count' => 0,
+            //         'idling_count' => 0,
+            //         'overspeed_count' => 0,
+            //         'harsh_braking_count' => 0,
+            //         'harsh_cornering_count' => 0,
+            //         'excessive_acceleration_count' => 0,
+            //         'geofence_exit_count' => 0,
+            //         'ignition_contact_count' => 0,
+            //         'productivity' => 0,
+            //         'forklift_ids' => json_encode([$forklift_id]),
+            //     ];
+            // }
 
             $collection = collect($defaultData);
 
@@ -214,29 +311,13 @@ class DashboardController extends Controller
         }
 
         if ($request->by_warehouse) {
-            $operator = $query->selectRaw('
-                warehouse_names.warehouse_names,
-                SUM(operator_usages.working_hours) as working_hours,
-                SUM(operator_usages.displacement_hours) as displacement_hours,
-                SUM(operator_usages.potential_utilization) as potential_utilization,
-                SUM(operator_usages.inspection_count) as inspection_count,
-                SUM(operator_usages.impact_count) as impact_count,
-                SUM(operator_usages.idling_count) as idling_count,
-                SUM(operator_usages.overspeed_count) as overspeed_count,
-                SUM(operator_usages.harsh_braking_count) as harsh_braking_count,
-                SUM(operator_usages.harsh_cornering_count) as harsh_cornering_count,
-                SUM(operator_usages.excessive_acceleration_count) as excessive_acceleration_count,
-                SUM(operator_usages.geofence_exit_count) as geofence_exit_count,
-                SUM(operator_usages.ignition_contact_count) as ignition_contact_count,
-                SUM(operator_usages.productivity) as productivity
-            ')
+            $operator = $query
                 ->groupBy('warehouse_names.warehouse_names')
                 ->whereNotNull('warehouse_names')
                 ->paginate($request->input('perPage', 10));
             return view('admin.historical.dashboard.warehouse.performance.operator', compact('operator', 'from', 'to'));
         } else {
-            $operator = $query->select('operator_usages.*', 'users.name', 'warehouse_names.warehouse_names')
-                ->paginate($request->input('perPage', 10));
+            $operator = $query->paginate($request->input('perPage', 10));
         }
         return view('admin.historical.dashboard.performance.operator', compact('operator', 'from', 'to'));
     }
@@ -1515,7 +1596,7 @@ class DashboardController extends Controller
         // dd($finalScores);
 
         // --- STEP 6: Documentation and Daily Checklist Overrides ---
-        foreach ($finalScores as $operatorId => &$scoreData) { 
+        foreach ($finalScores as $operatorId => &$scoreData) {
             $user = (clone $companyOperators)->where('id', $operatorId)->first();
             // dd($companyOperators->get());
             $now = Carbon::now();
@@ -1535,9 +1616,9 @@ class DashboardController extends Controller
 
             $docScore = $docScore * (($totalDocs - $expired) / $totalDocs);
 
-            $scoreData['details']['documentation'] = number_format($docScore,2);
+            $scoreData['details']['documentation'] = number_format($docScore, 2);
             $scoreData['final'] = array_sum($scoreData['details']);
-                // dd($docScore, $totalDocs, $expired, $user, $scoreData);
+            // dd($docScore, $totalDocs, $expired, $user, $scoreData);
         }
         unset($scoreData);
 
@@ -1836,8 +1917,8 @@ class DashboardController extends Controller
     public function fuel(Request $request)
     {
         if ($request->ajax()) {
-            $from = date('Y-m-d 04:00:00' ,strtotime($request->from));
-            $to = date('Y-m-d 04:00:00' ,strtotime($request->to . " +1 day"));
+            $from = date('Y-m-d 04:00:00', strtotime($request->from));
+            $to = date('Y-m-d 04:00:00', strtotime($request->to . " +1 day"));
 
             if ($request->company_id && $request->company_id != 0) {
                 $forklift_ids = Forklift::where('company_id', $request->company_id)->pluck('id');
@@ -1864,8 +1945,8 @@ class DashboardController extends Controller
     public function electric(Request $request)
     {
         if ($request->ajax()) {
-            $from = date('Y-m-d 04:00:00' ,strtotime($request->from));
-            $to = date('Y-m-d 04:00:00' ,strtotime($request->to . " +1 day"));
+            $from = date('Y-m-d 04:00:00', strtotime($request->from));
+            $to = date('Y-m-d 04:00:00', strtotime($request->to . " +1 day"));
 
             if ($request->company_id && $request->company_id != 0) {
                 $forklift_ids = Forklift::where('company_id', $request->company_id)->pluck('id');

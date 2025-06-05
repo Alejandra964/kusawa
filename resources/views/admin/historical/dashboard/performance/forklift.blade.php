@@ -49,8 +49,8 @@
                         <!-- table responsive -->
                         <div class="table-responsive scroll-inner p-5">
                             <div class="row">
-                                <div class="nav col-md-4 align-items-center"  style="display:contents;">
-                                    <div class="pagination-links text-center">
+                                <div class="nav col-md-4 align-items-center"  >
+                                    <div class="pagination-links text-center"   style="display:contents;">
                                         <span class="pr-5">
                                             {{ __('messages.showing_entries', ['from' => $forklift->firstItem(), 'to' => $forklift->lastItem(), 'total' => $forklift->total()]) }}
                                         </span>
@@ -127,11 +127,11 @@
                                             @csrf
                                             <label class="col-md-1" style="    margin-top: 10px;"
                                                 for="">{{ __('messages.from') }}:</label>
-                                            <input class="col-md-3 form-control " name="from" type="date"
+                                            <input class="col-md-3 form-control " name="from" id="from" type="date"
                                                 value="{{ $from }}">
                                             <label class="col-md-1" style="    margin-top: 10px;"
                                                 for="">{{ __('messages.to') }}:</label>
-                                            <input class="col-md-3 form-control" name="to" value="{{ $to }}"
+                                            <input class="col-md-3 form-control" name="to" id="to" value="{{ $to }}"
                                                 type="date">
                                             <div class="col-md-1">
                                                 <button type="submit"
@@ -899,36 +899,60 @@
                                 </thead>
                                 <tbody class="text-left">
                                     @foreach ($forklift as $value)
-                                        <tr class="forklifts" data="{{ json_encode($value) }}" style="cursor:pointer"
-                                            event-data="{{ isset($value->events) ? $value->events : '' }}">
-                                            <td>{{ $value['warehouse_names'] ?? '-' }}</td>
+                                        <tr class="forklifts" data="{{ json_encode($value) }}" style="cursor:pointer">
+                                            <td>{{ $value->warehouse_names ?? '-' }}</td>
                                             <td>{{ $value->forklift->reg_no ?? '-' }}</td>
                                             <td>{{ $value['working_hours'] }}</td>
                                             <td>{{ $value['inspection_count'] }}</td>
-                                            <td>{{ $value['impact_count'] }}</td>
-                                            <td>{{ $value['idling_count'] }}</td>
-                                            <td>{{ $value['overspeed_count'] }}</td>
-                                            <td>{{ $value['harsh_braking_count'] }}</td>
-                                            <td>{{ $value['excessive_acceleration_count'] }}</td>
-                                            <td>{{ $value['harsh_cornering_count'] }}</td>
-                                            <td>{{ $value['geofence_exit_count'] }}</td>
+                                            <td class="view-events" data-type="crash detection">{{ $value['impact_count'] }}</td>
+                                            <td class="view-events" data-type="Idle">{{ $value['idling_count'] }}</td>
+                                            <td class="view-events" data-type="OverSpeed">{{ $value['overspeed_count'] }}</td>
+                                            <td class="view-events" data-type="hardBraking">{{ $value['harsh_braking_count'] }}</td>
+                                            <td class="view-events" data-type="hardAcceleration">{{ $value['excessive_acceleration_count'] }}</td>
+                                            <td class="view-events" data-type="hardCornering">{{ $value['harsh_cornering_count'] }}</td>
+                                            <td class="view-events" data-type="geofenceExit">{{ $value['geofence_exit_count'] }}</td>
                                             <td>{{ $value['corrective_maintenance_count'] }}</td>
                                             <td>{{ $value['preventive_maintenance_count'] }}</td>
                                             <td>{{ $value['general_maintenance_count'] }}</td>
                                             <td>{{ $value->forklift->make ?? '-' }}</td>
                                             <td>{{ $value->forklift->model ?? '-' }}</td>
-                                            <!-- <td>
-                                                                                                                                            //@php
-                                                                                                                                            //    echo $gas;
-                                                                                                                                            //@endphp
-                                                                                                                                        </td>
-                                                                                                                                        <td>
-                                                                                                                                            //@php
-                                                                                                                                            //    echo $ability;
-                                                                                                                                            //@endphp
-                                                                                                                                        </td> -->
                                         </tr>
+                                        @php
+                                        // Sum up each column's value
+                                        $working_hours_total += $value['working_hours'] ?? 0;
+                                        $inspection_count_total += $value['inspection_count'] ?? 0;
+                                        $impact_count_total += $value['impact_count'] ?? 0;
+                                        $idling_count_total += $value['idling_count'] ?? 0;
+                                        $overspeed_count_total += $value['overspeed_count'] ?? 0;
+                                        $harsh_braking_count_total += $value['harsh_braking_count'] ?? 0;
+                                        $excessive_acceleration_count_total +=
+                                        $value['excessive_acceleration_count'] ?? 0;
+                                        $harsh_cornering_count_total += $value['harsh_cornering_count'] ?? 0;
+                                        $geofence_exit_count_total += $value['geofence_exit_count'] ?? 0;
+                                        $corrective_maintenance_count_total +=
+                                        $value['corrective_maintenance_count'] ?? 0;
+                                        $preventive_maintenance_count_total +=
+                                        $value['preventive_maintenance_count'] ?? 0;
+                                        $general_maintenance_count_total +=
+                                        $value['general_maintenance_count'] ?? 0;
+                                    @endphp
                                     @endforeach
+                                    <tr class="font-weight-bold bg-secondary">
+                                        <td colspan="2">TOTAL</td>
+                                        <td>{{ $working_hours_total }}</td>
+                                        <td>{{ $inspection_count_total }}</td>
+                                        <td>{{ $impact_count_total }}</td>
+                                        <td>{{ $idling_count_total }}</td>
+                                        <td>{{ $overspeed_count_total }}</td>
+                                        <td>{{ $harsh_braking_count_total }}</td>
+                                        <td>{{ $excessive_acceleration_count_total }}</td>
+                                        <td>{{ $harsh_cornering_count_total }}</td>
+                                        <td>{{ $geofence_exit_count_total }}</td>
+                                        <td>{{ $corrective_maintenance_count_total }}</td>
+                                        <td>{{ $preventive_maintenance_count_total }}</td>
+                                        <td>{{ $general_maintenance_count_total }}</td>
+                                        <td colspan="2">-</td>
+                                    </tr>
                                 </tbody>
                             </table>
                         </div>
@@ -970,8 +994,10 @@
                 <table class="table table-striped table-bordered">
                     <thead>
                         <tr>
-                            <th>Event Time</th>
-                            <th>Type</th>
+                            <th>{{__("messages.time")}}</th>
+                            <th>{{__("messages.type")}}</th>
+                            <th>{{__("messages.operator")}}</th>
+                            <th>{!! __("messages.warehouse") !!}</th>
                         </tr>
                     </thead>
                     <tbody id="tc_event_data"></tbody>
@@ -1199,39 +1225,54 @@
 
     });
 
-    var isFirstClickHandled = false;
+   
+    $(document).on('click', '.view-events', function(e) {
+            e.stopPropagation(); // Prevent parent row click
 
-    $(document).on('click', '.forklifts', function () {
-        if (!isFirstClickHandled) {
-            isFirstClickHandled = true;
-            console.log("First click detected. Modal will not open.");
-            return;
-        }
+            const eventType = $(this).data('type');
+            const parentRow = $(this).closest('.forklifts');
+            const rowData = JSON.parse(parentRow.attr('data') || '{}');
+            const forkliftId = rowData?.forklift?.id;
 
-        var data = JSON.parse($(this).attr('event-data'));
+            if (!forkliftId) {
+                toastr.error("Forklift ID not found!");
+                return;
+            }
 
-        if (!Array.isArray(data) || data.length === 0) {
-            console.error("Invalid data format: Expected a non-empty array of records.");
-            return;
-        }
+            $.ajax({
+                url: '{{ url("admin/events/list") }}', 
+                method: 'GET',
+                data: {
+                    forklift_id: forkliftId,
+                    type: eventType,
+                    from: $("#from").val(),
+                    to: $("#to").val()
+                },
+                success: function(data) {
+                    var content = '<table class="table table-striped table-bordered"><tbody>';
 
-        var content = '<table class="table table-striped table-bordered"><tbody>';
+                    data.forEach(record => { 
+                        var eventDate = new Date(record.event_time);
+                        eventDate.setHours(eventDate.getHours() - 5);
+                        content += `<tr class="event-row">
+                            <td>${eventDate}</td>
+                            <td>${record.event_type}</td>
+                            <td>${record.operator.name ?? '-' }</td>
+                            <td>${record.warehouse != null ? record.warehouse.name : '-' }</td>
+                        </tr>`;
+                    });
 
-        data.forEach(record => {
-            var eventData = JSON.parse(record.event);
-            var eventDate = eventData.eventtime.split(' ')[0];
+                    content += '</tbody></table>';
+                    $('#tc_event_data').html(content);
 
-            content += `<tr class="event-row">
-            <td>${eventDate}</td>
-            <td>${eventData.type}</td>
-        </tr>`;
+                    $('#eventDataModal').modal('show');
+                },
+                error: function(xhr) {
+                    console.error("Failed to fetch events", xhr);
+                    toastr.error("Error fetching events");
+                }
+            });
         });
-
-        content += '</tbody></table>';
-        $('#tc_event_data').html(content);
-
-        $('#eventDataModal').modal('show');
-    });
 </script>
 
 @include('admin.includes.footer')
