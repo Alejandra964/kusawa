@@ -511,7 +511,7 @@ Route::group(['middleware' => ['userauth']], function () {
   Route::get('performance/operator', [UserRealTimeDashboardController::class, 'performanceOperator']);
   Route::get('performance/warehouse', [UserRealTimeDashboardController::class, 'performanceWarehouse']);
   Route::get('scoring/forklifts', [UserRealTimeDashboardController::class, 'scoringForklift']);
-  Route::get('scoring/operator', [UserRealTimeDashboardController::class, 'scoweightringOperator']);
+  Route::get('scoring/operator', [UserRealTimeDashboardController::class, 'scoringOperator']);
   Route::get('scoring/warehouse', [UserRealTimeDashboardController::class, 'scoringWarehouse']);
 
   //  historical dashboard
