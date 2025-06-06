@@ -1257,7 +1257,7 @@
                         content += `<tr class="event-row">
                             <td>${eventDate}</td>
                             <td>${record.event_type}</td>
-                            <td>${record.operator.name ?? '-' }</td>
+                            <td>${record.operator != null ? record.operator.name : '-' }</td>
                             <td>${record.warehouse != null ? record.warehouse.name : '-' }</td>
                         </tr>`;
                     });
