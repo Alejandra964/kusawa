@@ -491,7 +491,7 @@ class MaintenanceController extends Controller
                     $emails = explode(',',$emails->emails);
                     foreach ($emails as $email) {
                         if($email != '')
-                        Mail::to($email)->queue(new PostQueryMail($request->title, $request->description, $forklift,$request->user()));
+                        Mail::to($email)->queue(new PostQueryMail($request->title, $request->description, $forklift,$request->user()-toArray()));
                     }
                 }
             } catch (\Throwable $th) {
