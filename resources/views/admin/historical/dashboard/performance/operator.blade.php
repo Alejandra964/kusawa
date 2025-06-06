@@ -664,7 +664,7 @@
                                     @foreach ($operator as $value)
                                         <tr class="forklifts" data="{{ json_encode($value) }}" style="cursor:pointer">
                                             <td>{{ $value->warehouse_names ?? '-' }}</td>
-                                            <td>{{ $value->name ?? '-' }}</td>
+                                            <td>{{ $value->user->name ?? '-' }}</td>
                                             <td>{{ $value['working_hours'] }}</td>
                                             <td class="view-events" data-type="crash detection">{{ $value['impact_count'] }}</td>
                                             <td class="view-events" data-type="Idle">{{ $value['idling_count'] }}</td>
