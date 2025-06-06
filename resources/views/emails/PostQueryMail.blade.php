@@ -67,7 +67,7 @@
         <h1>New Post Query: {{ $title }}</h1>
         <p class="description"><strong>Description:</strong><br> {{ $description }}</p>
         
-        <h2>Operator: </h2><h3>{{ $operator{'name'} }}</h3>
+        <h2>Operator: </h2><h3>{{ $operator }}</h3>
         <h2>Forklift Details</h2>
         <table>
             <tr>

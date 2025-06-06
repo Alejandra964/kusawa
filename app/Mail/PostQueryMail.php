@@ -41,7 +41,7 @@ class PostQueryMail extends Mailable implements ShouldQueue
                 'title' => $this->title,
                 'description' => $this->description,
                 'forklift' => $this->forklift->toArray(),
-                'operator' => $this->operator->toArray(),
+                'operator' => $this->operator,
             ]
         );
     }
