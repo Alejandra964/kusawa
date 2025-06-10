@@ -663,7 +663,7 @@ class TcDeviceService
             if ($event->type == 'alarm' && json_decode($event->attributes)->alarm == "Idle") {
                 $data[$i]['idle'][] = $event;
             }
-            if ($event->type == 'alarm' && json_decode($event->attributes)->alarm == "Hard Cornering") {
+            if ($event->type == 'alarm' && json_decode($event->attributes)->alarm == "hardCornering") {
                 $data[$i]['hardCornering'][] = $event;
             }
             if ($key > 0 && !in_array($event->deviceid, $device_array)) {

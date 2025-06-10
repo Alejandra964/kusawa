@@ -1419,6 +1419,8 @@ class DashboardController extends Controller
                 $eventType = 'OverSpeed';
             } elseif ($weightKey == 'excessiveAcceleration') {
                 $eventType = 'hardAcceleration';
+            } elseif ($weightKey == 'daily_checklist') {
+                continue;
             } else {
                 $eventType = $weightKey;
             }
@@ -1893,6 +1895,13 @@ class DashboardController extends Controller
         $companyForklifts = Forklift::where('company_id', $companyId)->get();
         $companyWarehouses = Warehouse::where('company_id', $companyId)->get();
         $warehouse = $companyWarehouses->pluck('id')->toArray();
+
+        $warehouse_forklift = [];
+        foreach ($companyForklifts as $forklift) {
+            $warehouse_forklift[$forklift->warehouse_id][] = $forklift->id;
+        }
+
+        
         $forklifts = $companyForklifts->pluck('id')->toArray();
 
 
@@ -1996,7 +2005,19 @@ class DashboardController extends Controller
         $I28 = 30; // Minimum base score constant
 
         foreach ($weights as $weightKey => $weightValue) {
-            $eventType = ($weightKey === 'impacts') ? 'crash detection' : $weightKey;
+            if ($weightKey == 'impacts') {
+                $eventType = 'crash detection';
+            } elseif ($weightKey == 'idling') {
+                $eventType = 'Idle';
+            } elseif ($weightKey == 'speeding') {
+                $eventType = 'OverSpeed';
+            } elseif ($weightKey == 'excessiveAcceleration') {
+                $eventType = 'hardAcceleration';
+            } elseif ($weightKey == 'daily_checklist') {
+                continue;
+            } else {
+                $eventType = $weightKey;
+            }
             $H11_all = [];
             $H11_per_forklift = [];
 
@@ -2006,6 +2027,25 @@ class DashboardController extends Controller
                 $H11_per_forklift[$forkliftId] = $H11;
                 $H11_all[] = $H11;
             }
+
+            $allZero = empty(array_filter($H11_all, function ($value) {
+                return $value != 0;
+            }));
+
+            // dd($allZero);
+            if ($allZero == true) {
+                foreach ($forkliftWorkingHours as $operatorId => $wh) {
+                    // $baseScore = ($wh > 0) ? $I28 : 0;
+                    // $finalScores[$operatorId]['details'][$weightKey] = ($weightValue / 100) * $baseScore;
+                    // $finalScores[$operatorId]['final'] += ($weightValue / 100) * $baseScore;
+                    $finalScores[$operatorId]['details'][$weightKey] = $weightValue;
+                    $finalScores[$operatorId]['final'] += $weightValue;
+                    $finalScores[$operatorId]['working_hours'] = $wh;
+                }
+                continue;
+            }
+
+
 
             if (count($H11_all) < 2) {
                 foreach ($forkliftWorkingHours as $forkliftId => $wh) {
@@ -2072,11 +2112,14 @@ class DashboardController extends Controller
 
         $sortedIds = array_keys($finalScores);
 
+
         // --- STEP 7: Fetch Forklifts in Sorted Order ---
         $forkliftQuery = Forklift::whereIn('id', $sortedIds)
             ->where('company_id', Auth::user()->company_id)
             ->orderByRaw("FIELD(id, " . implode(',', $sortedIds) . ")");
+        // dd($forkliftQuery->toSql());
 
+        // dd($forkliftQuery->get());
         // --- STEP 9: Paginate Data ---
         $forkliftScores = $forkliftQuery->get();
 
@@ -2084,21 +2127,68 @@ class DashboardController extends Controller
         foreach ($forkliftScores as $forklift) {
             $forklift->score_details = $finalScores[$forklift->id] ?? null;
         }
-
-        $warehouseQuery = Warehouse::whereIn('id', $sortedIds)
-            ->where('company_id', Auth::user()->company_id)
-            ->orderByRaw("FIELD(id, " . implode(',', $sortedIds) . ")");
-
         // --- STEP 5: Paginate Data ---
         $perPage = $request->input('perPage', 10);
-        $response = $warehouseQuery->paginate($perPage);
+        $response = Warehouse::where('company_id', Auth::user()->company_id)->paginate($perPage);
 
-        // --- STEP 6: Attach Score Details ---
-        foreach ($response as $warehouse) {
-            $warehouse->score_details = $finalScores[$warehouse->id] ?? null;
+
+        $warehouse_hours = [];
+        foreach ($warehouse_forklift as $warehouse_id => $value) {
+            foreach ($forkliftWorkingHours as $forkliftId => $wh) {
+                if (in_array($forkliftId, $value)) {
+                    if (!isset($warehouse_hours[$warehouse_id])) {
+                        $warehouse_hours[$warehouse_id] = 0;
+                    }
+                    $warehouse_hours[$warehouse_id] += $wh;
+                }
+            }
         }
+        // dd($finalScores);
 
+        $warehouse_scores = [];
+        foreach ($warehouse_forklift as $warehouse_id => $forks) {
+            $details = [
+                "impacts" => 0,
+                "daily_checklist" => 0,
+                "hardBraking" => 0,
+                "documentation" => 0,
+                "speeding" => 0,
+                "idling" => 0,
+                "hardCornering" => 0,
+                "excessiveAcceleration" => 0,
+            ];
+            foreach ($forks as $counter => $forkId) {
 
+                if (isset($finalScores[$forkId])) {
+                    $details['impacts'] += $finalScores[$forkId]['details']['impacts'];
+                    $details['daily_checklist'] += $finalScores[$forkId]['details']['daily_checklist'];
+                    $details['hardBraking'] += $finalScores[$forkId]['details']['hardBraking'];
+                    $details['documentation'] += $finalScores[$forkId]['details']['documentation'];
+                    $details['speeding'] += $finalScores[$forkId]['details']['speeding'];
+                    $details['idling'] += $finalScores[$forkId]['details']['idling'];
+                    $details['hardCornering'] += $finalScores[$forkId]['details']['hardCornering'];
+                    $details['excessiveAcceleration'] += $finalScores[$forkId]['details']['excessiveAcceleration'];
+                } else {
+                    // dd($forkId);
+                }
+            }
+            $details['impacts'] = $details['impacts'] / count($forks);
+            $details['daily_checklist'] = $details['daily_checklist'] / count($forks);
+            $details['hardBraking'] = $details['hardBraking'] / count($forks);
+            $details['documentation'] = $details['documentation'] / count($forks);
+            $details['speeding'] = $details['speeding'] / count($forks);
+            $details['idling'] = $details['idling'] / count($forks);
+            $details['hardCornering'] = $details['hardCornering'] / count($forks);
+            $details['excessiveAcceleration'] = $details['excessiveAcceleration'] / count($forks);
+            $warehouse_scores[$warehouse_id]['final'] = $total = array_sum($details);
+            $warehouse_scores[$warehouse_id]['details'] = $details;
+        }
+        // dd($warehouse_scores);
+
+        foreach ($response as $warehouse) {
+            $warehouse->score_details = $warehouse_scores[$warehouse->id];
+            $warehouse->hours = isset($warehouse_hours[$warehouse->id]) ? $warehouse_hours[$warehouse->id] : 0;
+        }
         $from = date("Y-m-d", strtotime($from));
         $to = date("Y-m-d", strtotime($to . ' -1 day'));
 

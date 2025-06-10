@@ -722,10 +722,10 @@
                                            
                                             <td>{{ number_format($value->score_details['details']['impacts'], 2) }}
                                             </td>
-                                            <td>{{ number_format($value->score_details['details']['idle'], 2) }}</td>
+                                            <td>{{ number_format($value->score_details['details']['idling'], 2) }}</td>
                                             <td>{{ number_format($value->score_details['details']['speeding'], 2) }}
                                             </td>
-                                            <td>{{ number_format($value->score_details['details']['cornering'], 2) }}
+                                            <td>{{ number_format($value->score_details['details']['hardCornering'], 2) }}
                                             </td>
                                             <td>{{ number_format($value->score_details['details']['excessiveAcceleration'], 2) }}
                                             </td>
@@ -737,9 +737,9 @@
                                             </td>
                                             @php($total_hours += $value->hours)
                                             @php($total_impacts += $value->score_details['details']['impacts'])
-                                            @php($total_idle += $value->score_details['details']['idle'])
+                                            @php($total_idle += $value->score_details['details']['idling'])
                                             @php($total_speeding += $value->score_details['details']['speeding'])
-                                            @php($total_cornering += $value->score_details['details']['cornering'])
+                                            @php($total_cornering += $value->score_details['details']['hardCornering'])
                                             @php($total_excessiveAcceleration += $value->score_details['details']['excessiveAcceleration'])
                                             @php($total_hardBraking += $value->score_details['details']['hardBraking'])
                                             @php($total_daily_checklist += $value->score_details['details']['daily_checklist'])
