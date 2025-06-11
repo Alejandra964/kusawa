@@ -1814,9 +1814,11 @@ class DashboardController extends Controller
 
         foreach ($finalScores as $operatorId => &$scoreData) {
             
-            $driverChanged = array_filter($operatorEvents[$operatorId], function ($row) {
-                return $row['event_type'] === 'driverChanged';
-            });
+            if(isset($operatorEvents[$operatorId])){
+                $driverChanged = array_filter($operatorEvents[$operatorId], function ($row) {
+                    return $row['event_type'] === 'driverChanged';
+                });
+            }
 
             $insCount = $inspectionCounts[$operatorId] ?? 0;
  
