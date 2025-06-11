@@ -504,7 +504,7 @@ class TcDeviceService
         $events = static::curl('/api/reports/events?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
         $events = json_decode($events->response);
         $device_array = [];
-        // print_r($events);die();
+        // dd($events,$from,$to);
         // $data['harshAcceleration'] = 0;
         $i = 0;
         $data = [];

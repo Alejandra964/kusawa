@@ -1951,6 +1951,10 @@
         refreshMap()
         getPath(device, $("#start-date").val(), $("#end-date").val())
     });
+
+    $('#start-date, #end-date').on('change',function(){
+        ajaxCall($("#start-date").val(),$("#end-date").val())
+    })
     $(".info-table-header").on('click', function() {
         $(".info-table-header").not(this).removeClass("active");
         $(this).addClass('active');
@@ -2002,8 +2006,8 @@
             },
             data: {
                 deviceId: $("#tc_device_id").val(),
-                from: from,
-                to: to
+                from: $("#start-date").val(),
+                to: $("#end-date").val()
             },
             success: function(response) {
                 // Do something with the response
