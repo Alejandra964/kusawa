@@ -7,6 +7,7 @@ use App\Models\CompanyEmail;
 use App\Models\Forklift;
 use App\Models\Maintenance;
 use App\Models\MaintenanceParameter;
+use App\Models\User;
 use App\Services\TcDeviceService;
 use Auth;
 use Carbon\Carbon;
@@ -46,7 +47,8 @@ class MaintenanceController extends Controller
         $pending = Maintenance::whereIn('forklift_id', $forklift_ids)->where('status', 0)->count();
         $performed = Maintenance::whereIn('forklift_id', $forklift_ids)->where('completed_at', '!=', null)->count();
         $forklifts = Forklift::where('company_id', Auth::user()->company_id)->with('parameter')->get();
-        return view('user.real_time.dashboard.geoliftcare', compact('forklifts', 'pending', 'performed'));
+        $technicians = User::where('type','Technician')->where('company_id',Auth::user()->company_id)->get();
+        return view('user.real_time.dashboard.geoliftcare', compact('forklifts', 'pending', 'performed','technicians'));
     }
 
     public function historicalMaintenancePerformed(Request $request)
@@ -86,6 +88,8 @@ class MaintenanceController extends Controller
     }
     public function create(Request $request)
     {
+
+        // dd($request->all());
         $parameter = MaintenanceParameter::where('forklift_id', $request->forklift_id)->first();
         if ($request->preventive != 2 && $parameter == null) {
             return redirect('/real/time/maintenance/performed')->with('error', 'No parammeter found for selected forklift');
@@ -111,6 +115,7 @@ class MaintenanceController extends Controller
 
         $data = new Maintenance();
         $data->forklift_id = $request->forklift_id;
+        $data->technician = $request->technician;
         $data->preventive = $request->preventive;
         if ($request->preventive == 1) {
             $data->hours = $parameter->preventive_hours;
@@ -123,9 +128,14 @@ class MaintenanceController extends Controller
         } elseif ($request->preventive == 2) {
             $data->status = 1;
         }
-        $data->maintenance_at = date('Y-m-d H:i:s', strtotime($request->end_date));
-        $data->end_date = date('Y-m-d', strtotime($request->end_date));
-        $data->start_date = date('Y-m-d', strtotime($request->start_date));
+        if(isset($request->end_date) && $request->end_date != null){
+            $data->maintenance_at = date('Y-m-d H:i:s', strtotime($request->end_date));
+            $data->end_date = date('Y-m-d', strtotime($request->end_date));
+        }
+        if(isset($request->start_date) && $request->start_date != null){
+            $data->start_date = date('Y-m-d', strtotime($request->start_date));
+        }
+
         if ($request->hasFile('image')) {
             $file = $request->file('image');
             $extension = $file->getClientOriginalExtension();
@@ -172,6 +182,7 @@ class MaintenanceController extends Controller
 
         $data = Maintenance::find($request->maintenance_id);
         $data->forklift_id = $request->forklift_id;
+        $data->technician = $request->technician;
         $data->preventive = $request->preventive;
         if ($request->preventive == 1) {
             $data->hours = $parameter->preventive_hours;

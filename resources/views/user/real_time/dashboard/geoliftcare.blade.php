@@ -190,6 +190,18 @@
                                 </select>
                             </div>
                             <div class="form-group col-md-12">
+                                <label>{{ __('messages.technician') }}:</label>
+                                <select class="form-control form-control-solid" name="technician" >
+                                    <option value="" selected hidden>-- {{ __('messages.technician') }} --
+                                    </option>
+                                    @foreach ($technicians as $key => $value)
+                                        <option value="{{ $value->id }}">
+                                            {{ $value->name }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="form-group col-md-12">
                                 <label>{{ __('messages.select_type') }}:</label>
                                 <select class="form-control form-control-solid" name="preventive" required>
                                     <option value="0" selected>{{ __('messages.general') }}</option>
@@ -266,6 +278,18 @@
                                     @foreach ($forklifts as $key => $value)
                                         <option value="{{ $value->id }}">
                                             {{ $value->reg_no . ' -- ' . $value->make . ' ' . $value->model . ' - ' }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="form-group col-md-12">
+                                <label>{{ __('messages.technician') }}:</label>
+                                <select class="form-control form-control-solid" name="technician" id="technician_id">
+                                    <option value="" selected hidden>-- {{ __('messages.technician') }} --
+                                    </option>
+                                    @foreach ($technicians as $key => $value)
+                                        <option value="{{ $value->id }}">
+                                            {{ $value->name }}
                                         </option>
                                     @endforeach
                                 </select>
@@ -619,6 +643,7 @@
                 $("#duration").val(data.days)
                 $("#date").val(date)
                 $("#description").val(data.description)
+                $("#technician_id").val(data.technician)
                 $("#start_date").val(data.start_date)
                 $("#end_date").val(data.end_date)
                 $("#preventive").val(data.preventive)

@@ -88,7 +88,7 @@ class MaintenanceController extends Controller
     public function getPending(Request $request, Validate $validate)
     {
         try {
-            $maintenances = Maintenance::where('technician', $request->user()->id)->where('status', 0)->with('forklift', 'user')->orderBy('id','desc')->get();
+            $maintenances = Maintenance::where('technician', $request->user()->id)->where('status', 0)->with('forklift', 'user')->orderBy('id', 'desc')->get();
 
             if ($maintenances->isEmpty()) {
                 return $this->apiJsonResponse(200, "No record found", "", "");
@@ -110,7 +110,7 @@ class MaintenanceController extends Controller
     public function getComplete(Request $request, Validate $validate)
     {
         try {
-            $maintenances = Maintenance::where('technician', $request->user()->id)->where('status', 1)->with('forklift', 'user')->orderBy('id','desc')->get();
+            $maintenances = Maintenance::where('technician', $request->user()->id)->where('status', 1)->with('forklift', 'user')->orderBy('id', 'desc')->get();
 
             if ($maintenances->isEmpty()) {
                 return $this->apiJsonResponse(200, "No record found", "", "");
@@ -410,6 +410,7 @@ class MaintenanceController extends Controller
                 }
                 $newMaintenance = new Maintenance();
                 $newMaintenance->forklift_id = $maintenance->forklift_id;
+                $newMaintenance->technician = $maintenance->technician;
                 $newMaintenance->preventive = $maintenance->preventive;
                 if ($maintenance->preventive == 1) {
                     $newMaintenance->hours = $parameter->preventive_hours;
@@ -485,13 +486,13 @@ class MaintenanceController extends Controller
             $postQuery->title = $request->title;
             $postQuery->description = $request->description;
             $postQuery->Save();
- 
+
             try {
-                if($emails != null) {
-                    $emails = explode(',',$emails->emails);
+                if ($emails != null) {
+                    $emails = explode(',', $emails->emails);
                     foreach ($emails as $email) {
-                        if($email != '')
-                        Mail::to($email)->queue(new PostQueryMail($request->title, $request->description, $forklift,$request->user()->name));
+                        if ($email != '')
+                            Mail::to($email)->queue(new PostQueryMail($request->title, $request->description, $forklift, $request->user()->name));
                     }
                 }
             } catch (\Throwable $th) {
