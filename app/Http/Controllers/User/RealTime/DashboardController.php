@@ -2015,7 +2015,7 @@ class DashboardController extends Controller
                 $operatorEvents[$operatorId][] = $event->toArray();
             }
         }
- 
+
         // --- STEP 3: Calculate Working Hours ---
         // $operatorWorkingHours = array_fill_keys($operators->keys()->all(), 0.0);
         // $lastIo449 = [];
@@ -2185,26 +2185,26 @@ class DashboardController extends Controller
             ->whereBetween('created_at', [$from, $to])
             ->get();
 
-            $inspectionCounts = $inspections->groupBy('operator_id')->map(fn($group) => $group->count())->toArray();
- 
+        $inspectionCounts = $inspections->groupBy('operator_id')->map(fn($group) => $group->count())->toArray();
+
+        $driverChanged = [];
         foreach ($finalScores as $operatorId => &$scoreData) {
 
-            if(isset($operatorEvents[$operatorId])){
+            if (isset($operatorEvents[$operatorId])) {
                 $driverChanged = array_filter($operatorEvents[$operatorId], function ($row) {
                     return $row['event_type'] === 'driverChanged';
                 });
             }
 
             $insCount = $inspectionCounts[$operatorId] ?? 0;
- 
+
             if (count($driverChanged) != 0) {
-                $checklistScore =   ($insCount / count($driverChanged)  ) * 100  ;
+                $checklistScore =   ($insCount / count($driverChanged)) * 100;
                 $scoreData['details']['daily_checklist'] = ($weights['daily_checklist'] / 100) * $checklistScore;
                 $scoreData['final'] = array_sum($scoreData['details']);
-            }else{
+            } else {
                 $scoreData['details']['daily_checklist'] = 0;
                 $scoreData['final'] = array_sum($scoreData['details']);
-
             }
         }
 

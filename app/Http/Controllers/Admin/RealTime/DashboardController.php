@@ -1812,6 +1812,7 @@ class DashboardController extends Controller
 
         
 
+        $driverChanged = [];
         foreach ($finalScores as $operatorId => &$scoreData) {
             
             if(isset($operatorEvents[$operatorId])){
