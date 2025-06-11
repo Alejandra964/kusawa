@@ -202,7 +202,7 @@
 
     function forklift() {
         $.ajax({
-            url: "{{ url('/stats/scoring/forklift') }}",
+            url: "{{ url('/scoring/forklifts') }}",
             method: "GET",
             dataType: "json",
             data: {
@@ -210,9 +210,66 @@
             },
             success: function(data) {
 
-                let optimum = (data.optimum * 100) / (data.optimum + data.medium + data.defficient)
-                let medium = (data.medium * 100) / (data.optimum + data.medium + data.defficient)
-                let defficient = (data.defficient * 100) / (data.optimum + data.medium + data.defficient)
+
+
+                const parameters = {
+                    parameter_model_operator: data[1].parameter_model_operator,
+                    parameter_safe_operator: data[1].parameter_safe_operator,
+                    parameter_risky_operator: data[1].parameter_risky_operator
+                };
+
+                let forklifts = data[0].data
+
+                const categories = {
+                    optimum: [],
+                    medium: [],
+                    deficient: [],
+                    counts: {
+                        optimum: 0,
+                        medium: 0,
+                        deficient: 0
+                    }
+                };
+
+                forklifts.forEach(forklift => {
+                    const score = forklift.score_details.final;
+
+                    if (score >= parameters.parameter_model_operator) {
+                        categories.optimum.push(forklift);
+                        categories.counts.optimum++;
+                    } else if (score >= parameters.parameter_safe_operator) {
+                        categories.medium.push(forklift);
+                        categories.counts.medium++;
+                    } else if (score >= parameters.parameter_risky_operator) {
+                        categories.medium.push(
+                            forklift); 
+                        categories.counts.medium++;
+                    } else {
+                        categories.deficient.push(forklift);
+                        categories.counts.deficient++;
+                    }
+                });
+
+                // 2. Sort all operators by score (ascending)
+                const sortedForklifts = [...forklifts].sort((a, b) =>
+                    a.score_details.final - b.score_details.final
+                );
+
+                
+                
+                // 3. Sort each category by score (ascending)
+                categories.optimum.sort((a, b) => a.score_details.final - b.score_details.final);
+                categories.medium.sort((a, b) => a.score_details.final - b.score_details.final);
+                categories.deficient.sort((a, b) => a.score_details.final - b.score_details.final);
+                
+                // console.log('Category counts:', categories.counts);
+                // console.log('All operators sorted by score:', sortedOperators);
+                // console.log('Categorized and sorted operators:', categories);
+
+                let optimum = categories.counts.optimum
+                let medium = categories.counts.medium
+                let defficient = categories.counts.deficient
+ 
 
                 forkliftScoreChart = new ApexCharts(document.querySelector("#forklift"), {
                     series: [optimum, medium, defficient],
@@ -233,11 +290,11 @@
                     },
                     labels: [
                         '<div class="d-inline-block p-2" style="background-color: #6f8e84;"><span class="fs-5 bold-20 d-inline-block ">' +
-                        data.optimum + ' </span>&nbsp;{{ __('messages.optimum') }}</div>',
+                        optimum + ' </span>&nbsp;{{ __('messages.optimum') }}</div>',
                         '<div class="d-inline-block p-2" style="background-color: #f9c95b;"><span class="fs-5 bold-20 d-inline-block ">' +
-                        data.medium + ' </span>&nbsp;{{ __('messages.medium') }}</div>',
+                        medium + ' </span>&nbsp;{{ __('messages.medium') }}</div>',
                         '<div class="d-inline-block p-2" style="background-color: #d70504;"><span class="fs-5 bold-20 d-inline-block ">' +
-                        data.defficient + ' </span>&nbsp;{{ __('messages.defficient') }}</div>'
+                        defficient + ' </span>&nbsp;{{ __('messages.defficient') }}</div>'
                     ],
                     dataLabels: {
                         enabled: true,
@@ -258,17 +315,30 @@
                 });
                 forkliftScoreChart.render();
                 forkliftScoreChart.updateSeries([optimum, medium, defficient]);
-
-                const sortedData = data.list.sort((a, b) => b.score - a.score);
-
+                let array = []
                 let html = ''
-                for (let i = 0; i < sortedData.length; i++) {
-                    html += ' <tr><td>' + sortedData[i].id + '</td><td>' + sortedData[i].score +
+                for (let i = 0; i < sortedForklifts.length; i++) {
+                    array.push({
+                        'name': sortedForklifts[i].reg_no,
+                        'score': sortedForklifts[i].score_details.final.toFixed(1)
+                    })
+                }
+                const sortedData = array.sort((a, b) => b.score - a.score);
+                
+                 let total = 0.0;
+                 let i = 0
+                
+                for (; i < sortedData.length; i++) {
+                    if (i == 9) {
+                        break;
+                    }
+                    total += parseFloat(sortedData[i].score)
+                    html += ' <tr><td>' + sortedData[i].name + '</td><td>' + sortedData[i].score +
                         '</td></tr>'
                 }
-                // html += ' <tr><th>Average</th><th>' + data.avg + '</th></tr>'
+
                 $("#fleet_score_body").html(html)
-                $("#avg_forklift").html("(" + data.avg + ")")
+                $("#avg_forklift").html("(" + (total / (i)).toFixed(1) + ")")
             }
         });
 

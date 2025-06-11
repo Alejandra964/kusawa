@@ -362,6 +362,8 @@
                 $("#activities_table_body").html('');
                 let type = $(this).attr('type');
 
+                console.log(geoLocations);
+                
                 if (type == "geofence") {
                     for (let i = 0; i < geoLocations.length; i++) {
                         const utcTime = new Date(geoLocations[i].eventtime);

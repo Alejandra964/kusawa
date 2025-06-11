@@ -34,7 +34,7 @@
     <div class="col-md-8">
     </div>
     <div class="col-md-2">
-         <select id="warehouse" class="form-control">
+        <select id="warehouse" class="form-control">
             <option value="">All Warehouse</option>
             @foreach ($warehouses as $item)
                 <option value="{{ $item->id }}">{{ $item->name }}</option>
@@ -42,8 +42,8 @@
         </select>
     </div>
     <div class="col-md-2">
-        <a href="{{url('admin/historical/stats/scoring')}}" class="btn text-light"
-                                        style="background-color:#6B869B; border-radius: 20px;">{{__('messages.previous_periods')}}</a>
+        <a href="{{ url('admin/historical/stats/scoring') }}" class="btn text-light"
+            style="background-color:#6B869B; border-radius: 20px;">{{ __('messages.previous_periods') }}</a>
     </div>
 </div>
 <div id="kt_app_content " class="app-content  flex-column-fluid pt-0">
@@ -149,8 +149,8 @@
 </div>
 
 
-<div class="modal fade p-5" id="observationModal" tabindex="-1" role="dialog"
-    aria-labelledby="activitiesModalLabel" aria-hidden="true">
+<div class="modal fade p-5" id="observationModal" tabindex="-1" role="dialog" aria-labelledby="activitiesModalLabel"
+    aria-hidden="true">
     <div class="modal-dialog " role="document">
         <div class="modal-content">
             <button type="button" class="close" data-dismiss="modal" aria-label="Close">
@@ -190,10 +190,10 @@
     var forkliftScoreChart
     var operatorScoreChart
 
-  
+
     $("#warehouse").on('change', function() {
         forklift()
-    operator()
+        operator()
     });
 
 
@@ -210,9 +210,65 @@
             dataType: "json",
             success: function(data) {
 
-                let optimum = (data.optimum * 100) / (data.optimum + data.medium + data.defficient)
-                let medium = (data.medium * 100) / (data.optimum + data.medium + data.defficient)
-                let defficient = (data.defficient * 100) / (data.optimum + data.medium + data.defficient)
+
+
+                const parameters = {
+                    parameter_model_operator: data[1].parameter_model_operator,
+                    parameter_safe_operator: data[1].parameter_safe_operator,
+                    parameter_risky_operator: data[1].parameter_risky_operator
+                };
+
+                let forklifts = data[0].data
+
+                const categories = {
+                    optimum: [],
+                    medium: [],
+                    deficient: [],
+                    counts: {
+                        optimum: 0,
+                        medium: 0,
+                        deficient: 0
+                    }
+                };
+
+                forklifts.forEach(forklift => {
+                    const score = forklift.score_details.final;
+
+                    if (score >= parameters.parameter_model_operator) {
+                        categories.optimum.push(forklift);
+                        categories.counts.optimum++;
+                    } else if (score >= parameters.parameter_safe_operator) {
+                        categories.medium.push(forklift);
+                        categories.counts.medium++;
+                    } else if (score >= parameters.parameter_risky_operator) {
+                        categories.medium.push(
+                            forklift);
+                        categories.counts.medium++;
+                    } else {
+                        categories.deficient.push(forklift);
+                        categories.counts.deficient++;
+                    }
+                });
+
+                // 2. Sort all operators by score (ascending)
+                const sortedForklifts = [...forklifts].sort((a, b) =>
+                    a.score_details.final - b.score_details.final
+                );
+
+
+
+                // 3. Sort each category by score (ascending)
+                categories.optimum.sort((a, b) => a.score_details.final - b.score_details.final);
+                categories.medium.sort((a, b) => a.score_details.final - b.score_details.final);
+                categories.deficient.sort((a, b) => a.score_details.final - b.score_details.final);
+
+                // console.log('Category counts:', categories.counts);
+                // console.log('All operators sorted by score:', sortedOperators);
+                // console.log('Categorized and sorted operators:', categories);
+
+                let optimum = categories.counts.optimum
+                let medium = categories.counts.medium
+                let defficient = categories.counts.deficient
 
                 forkliftScoreChart = new ApexCharts(document.querySelector("#forklift"), {
                     series: [optimum, medium, defficient],
@@ -258,16 +314,30 @@
                 });
                 forkliftScoreChart.render();
                 forkliftScoreChart.updateSeries([optimum, medium, defficient]);
-                const sortedData = data.list.sort((a, b) => b.score - a.score);
-
+                let array = []
                 let html = ''
-                for (let i = 0; i < sortedData.length; i++) {
-                    html += ' <tr><td>' + sortedData[i].id + '</td><td>' + sortedData[i].score +
+                for (let i = 0; i < sortedForklifts.length; i++) {
+                    array.push({
+                        'name': sortedForklifts[i].reg_no,
+                        'score': sortedForklifts[i].score_details.final.toFixed(1)
+                    })
+                }
+                const sortedData = array.sort((a, b) => b.score - a.score);
+
+                let total = 0.0;
+                let i = 0
+
+                for (; i < sortedData.length; i++) {
+                    if (i == 9) {
+                        break;
+                    }
+                    total += parseFloat(sortedData[i].score)
+                    html += ' <tr><td>' + sortedData[i].name + '</td><td>' + sortedData[i].score +
                         '</td></tr>'
                 }
-                // html += ' <tr><th>Average</th><th>' + data.avg + '</th></tr>'
+
                 $("#fleet_score_body").html(html)
-                $("#avg_forklift").html("(" + data.avg + ")")
+                $("#avg_forklift").html("(" + (total / (i)).toFixed(1) + ")")
             }
         });
 
@@ -279,18 +349,18 @@
 
     function operator() {
         $.ajax({
-            url: "{{ url('admin/scoring/operator') }}" ,
+            url: "{{ url('admin/scoring/operator') }}",
             method: "GET",
             data: {
                 warehouse: $("#warehouse").val(),
             },
             dataType: "json",
-            beforeSend: function(){
+            beforeSend: function() {
                 $("#operator_score_body").html('')
                 $("#avg_operator").html(0)
             },
             success: function(data) {
-  const parameters = {
+                const parameters = {
                     parameter_model_operator: data[1].parameter_model_operator,
                     parameter_safe_operator: data[1].parameter_safe_operator,
                     parameter_risky_operator: data[1].parameter_risky_operator
@@ -392,7 +462,7 @@
                 operatorScoreChart.render();
                 operatorScoreChart.updateSeries([optimum, medium, defficient]);
 
-               let array = []
+                let array = []
                 let html = ''
                 for (let i = 0; i < sortedOperators.length; i++) {
                     array.push({
@@ -412,7 +482,7 @@
                         '</td></tr>'
                 }
                 $("#operator_score_body").html(html)
-                $("#avg_operator").html( "(" +  (total / (i)).toFixed(1) + ")")
+                $("#avg_operator").html("(" + (total / (i)).toFixed(1) + ")")
             }
         });
 

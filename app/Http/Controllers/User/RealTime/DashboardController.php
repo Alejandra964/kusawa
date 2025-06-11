@@ -1887,6 +1887,11 @@ class DashboardController extends Controller
         }
         $warehouses = Warehouse::where('company_id', Auth::user()->company_id)->get();
 
+
+        if ($request->ajax()) {
+            return [$response, $parameters];
+        }
+
         return view('user.real_time.dashboard.scoring.equipment', compact('response', 'warehouses', 'parameters', 'warehouse_id'));
     }
 
