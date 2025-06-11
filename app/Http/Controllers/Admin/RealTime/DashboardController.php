@@ -1244,9 +1244,9 @@ class DashboardController extends Controller
         // $exitGeofenceEvents = $this->TcDeviceService->getExitGeofence($device_ids_str, $from, $to);
 
         $events = Event::whereBetween('event_time', [$fromDate, $toDate])
-        ->whereIn('warehouse_id', $warehouse_ids)
-        ->whereIn('event_type', ['hardCornering', 'hardBraking','crash detection','OverSpeed','Idle','hardAcceleration','geofenceExit'])
-        ->get();
+            ->whereIn('warehouse_id', $warehouse_ids)
+            ->whereIn('event_type', ['hardCornering', 'hardBraking', 'crash detection', 'OverSpeed', 'Idle', 'hardAcceleration', 'geofenceExit'])
+            ->get();
 
         $counter = 0;
         foreach ($warehouse as $key => $value) {
@@ -1262,7 +1262,7 @@ class DashboardController extends Controller
             $response[$key]->daily_inspection = $difference;
             $response[$key]->total_inspection = 0;
 
-            foreach ($events as $d) { 
+            foreach ($events as $d) {
                 if ($d->event_type == "hardCornering") {
                     $response[$key]->cornering++;
                 }
@@ -1810,27 +1810,26 @@ class DashboardController extends Controller
 
         $inspectionCounts = $inspections->groupBy('operator_id')->map(fn($group) => $group->count())->toArray();
 
-        
+
 
         $driverChanged = [];
         foreach ($finalScores as $operatorId => &$scoreData) {
-            
-            if(isset($operatorEvents[$operatorId])){
+
+            if (isset($operatorEvents[$operatorId])) {
                 $driverChanged = array_filter($operatorEvents[$operatorId], function ($row) {
                     return $row['event_type'] === 'driverChanged';
                 });
             }
 
             $insCount = $inspectionCounts[$operatorId] ?? 0;
- 
+
             if (count($driverChanged) != 0) {
-                $checklistScore =   ($insCount / count($driverChanged)  ) * 100  ;
+                $checklistScore =   ($insCount / count($driverChanged)) * 100;
                 $scoreData['details']['daily_checklist'] = ($weights['daily_checklist'] / 100) * $checklistScore;
                 $scoreData['final'] = array_sum($scoreData['details']);
-            }else{
+            } else {
                 $scoreData['details']['daily_checklist'] = 0;
                 $scoreData['final'] = array_sum($scoreData['details']);
-
             }
         }
 
@@ -2008,7 +2007,7 @@ class DashboardController extends Controller
                 $H11_all[] = $H11;
             }
 
-             $allZero = empty(array_filter($H11_all, function ($value) {
+            $allZero = empty(array_filter($H11_all, function ($value) {
                 return $value != 0;
             }));
 
@@ -2098,7 +2097,7 @@ class DashboardController extends Controller
             $details = [
                 "impacts" => 0,
                 "daily_checklist" => 0,
-                "hardBraking" => 0,  
+                "hardBraking" => 0,
                 "documentation" => 0,
                 "speeding" => 0,
                 "idling" => 0,
