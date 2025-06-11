@@ -1098,7 +1098,7 @@ class DashboardController extends Controller
         $alarms = $this->TcDeviceService->alarms($device_ids_str, $from, $to);
         $exitGeofenceEvents = $this->TcDeviceService->getExitGeofence($device_ids_str, $from, $to);
 
-        // dd($alarms);
+        dd($alarms);
         foreach ($response as &$res) {
             $res->totalExitGeofence = 0;
             foreach ($exitGeofenceEvents as $event) {
@@ -1791,6 +1791,8 @@ class DashboardController extends Controller
                 $eventType = 'OverSpeed';
             } elseif ($weightKey == 'excessiveAcceleration') {
                 $eventType = 'hardAcceleration';
+            } elseif ($weightKey == 'daily_checklist') {
+                continue;
             } else {
                 $eventType = $weightKey;
             }
@@ -2303,7 +2305,6 @@ class DashboardController extends Controller
             'documentation' => 20,
         ];
         $weights = array_merge($defaultWeights, $alarmWeights->toArray());
-
         $alarmParameters = Parameter::where('company_id', $companyId)->pluck('value', 'name')->toArray();
         $defaultParameters = [
             'parameter_model_operator' => 80,
@@ -2332,6 +2333,7 @@ class DashboardController extends Controller
             ->whereIn('forklift_id', $forklifts)
             ->orderBy('event_time')
             ->get();
+        // dd($events);
 
         // Organize events by forklift id.
         $forkliftEvents = [];
@@ -2388,7 +2390,19 @@ class DashboardController extends Controller
         $I28 = 30; // Minimum base score constant
 
         foreach ($weights as $weightKey => $weightValue) {
-            $eventType = ($weightKey === 'impacts') ? 'crash detection' : $weightKey;
+            if ($weightKey == 'impacts') {
+                $eventType = 'crash detection';
+            } elseif ($weightKey == 'idling') {
+                $eventType = 'Idle';
+            } elseif ($weightKey == 'speeding') {
+                $eventType = 'OverSpeed';
+            } elseif ($weightKey == 'excessiveAcceleration') {
+                $eventType = 'hardAcceleration';
+            } elseif ($weightKey == 'daily_checklist') {
+                continue;
+            } else {
+                $eventType = $weightKey;
+            }
             $H11_all = [];
             $H11_per_forklift = [];
 
@@ -2397,6 +2411,23 @@ class DashboardController extends Controller
                 $H11 = ($wh > 0) ? ($count / $wh) : 0;
                 $H11_per_forklift[$forkliftId] = $H11;
                 $H11_all[] = $H11;
+            }
+
+            $allZero = empty(array_filter($H11_all, function ($value) {
+                return $value != 0;
+            }));
+
+            // dd($allZero);
+            if ($allZero == true) {
+                foreach ($forkliftWorkingHours as $operatorId => $wh) {
+                    // $baseScore = ($wh > 0) ? $I28 : 0;
+                    // $finalScores[$operatorId]['details'][$weightKey] = ($weightValue / 100) * $baseScore;
+                    // $finalScores[$operatorId]['final'] += ($weightValue / 100) * $baseScore;
+                    $finalScores[$operatorId]['details'][$weightKey] = $weightValue;
+                    $finalScores[$operatorId]['final'] += $weightValue;
+                    $finalScores[$operatorId]['working_hours'] = $wh;
+                }
+                continue;
             }
 
             if (count($H11_all) < 2) {
@@ -2419,6 +2450,7 @@ class DashboardController extends Controller
             $I26 = max($I11_all);
             $I27 = min($I11_all);
 
+            // dd($I11_all);
             foreach ($I11_all as $forkliftId => $I11) {
                 $J11 = ($I27 != $I26) ? (($I11 - $I26) / ($I27 - $I26)) * 100 : 0;
                 $K11 = ((($J11) * (100 - $I28)) / 100) + $I28;
@@ -2435,7 +2467,7 @@ class DashboardController extends Controller
             ->pluck('checklist_count', 'forklift_id');
 
 
-        // dd($forkliftWorkingHours);
+        // dd($finalScores);
         foreach ($forkliftWorkingHours as $forkliftId => $wh) {
             // Get counts
             $driverChangedCount = $eventCounts[$forkliftId]['driverChanged'] ?? 0;
@@ -2450,6 +2482,7 @@ class DashboardController extends Controller
             } else {
                 $checklistScore = 0;
             }
+            // dd($driverChangedCount, $checklistScore, $checklistCount);
 
 
             // Store checklist score
@@ -2503,11 +2536,7 @@ class DashboardController extends Controller
             $details = [
                 "impacts" => 0,
                 "daily_checklist" => 0,
-                "speed" => 0,
-                "idle" => 0,
-                "hardBraking" => 0,
-                "cornering" => 0,
-                "accelerations" => 0,
+                "hardBraking" => 0,  
                 "documentation" => 0,
                 "speeding" => 0,
                 "idling" => 0,
@@ -2519,11 +2548,7 @@ class DashboardController extends Controller
                 if (isset($finalScores[$forkId])) {
                     $details['impacts'] += $finalScores[$forkId]['details']['impacts'];
                     $details['daily_checklist'] += $finalScores[$forkId]['details']['daily_checklist'];
-                    $details['speed'] += $finalScores[$forkId]['details']['speed'];
-                    $details['idle'] += $finalScores[$forkId]['details']['idle'];
                     $details['hardBraking'] += $finalScores[$forkId]['details']['hardBraking'];
-                    $details['cornering'] += $finalScores[$forkId]['details']['cornering'];
-                    $details['accelerations'] += $finalScores[$forkId]['details']['accelerations'];
                     $details['documentation'] += $finalScores[$forkId]['details']['documentation'];
                     $details['speeding'] += $finalScores[$forkId]['details']['speeding'];
                     $details['idling'] += $finalScores[$forkId]['details']['idling'];
@@ -2535,11 +2560,7 @@ class DashboardController extends Controller
             }
             $details['impacts'] = $details['impacts'] / count($forks);
             $details['daily_checklist'] = $details['daily_checklist'] / count($forks);
-            $details['speed'] = $details['speed'] / count($forks);
-            $details['idle'] = $details['idle'] / count($forks);
             $details['hardBraking'] = $details['hardBraking'] / count($forks);
-            $details['cornering'] = $details['cornering'] / count($forks);
-            $details['accelerations'] = $details['accelerations'] / count($forks);
             $details['documentation'] = $details['documentation'] / count($forks);
             $details['speeding'] = $details['speeding'] / count($forks);
             $details['idling'] = $details['idling'] / count($forks);
@@ -2556,7 +2577,7 @@ class DashboardController extends Controller
         }
         // dd($warehouse_hours,$response);
 
-        // dd($response);
+        // dd($response->toArray());
 
         return view('user.real_time.dashboard.scoring.warehouse', compact('response', 'parameters'));
     }

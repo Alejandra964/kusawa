@@ -63,7 +63,7 @@
 <div id="kt_app_content " class="app-content  flex-column-fluid pt-0">
     <div id="kt_app_content_container" class="app-container  mx-5">
         <div class="row" id="table-responsive">
-            <div class="col-lg-4 mb-5">
+            <div class="col-lg-4 mb-5" style="display: none">
                 <div class="card">
                     <div class="card-header pb-0">
                         <h4 class="card-title"> {{ __('messages.operator_name') }}: <span id="operator_name"> SURMER
@@ -111,7 +111,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-lg-8 mb-5">
+            <div class="col-lg-12 mb-5">
                 <div class="card">
                     <div class="card-content">
                         <!-- table responsive -->

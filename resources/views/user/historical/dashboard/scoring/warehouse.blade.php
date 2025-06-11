@@ -661,10 +661,10 @@
 
                                             <td>{{ number_format($value->score_details['details']['impacts'], 2) }}
                                             </td>
-                                            <td>{{ number_format($value->score_details['details']['idle'], 2) }}</td>
+                                            <td>{{ number_format($value->score_details['details']['idling'], 2) }}</td>
                                             <td>{{ number_format($value->score_details['details']['speeding'], 2) }}
                                             </td>
-                                            <td>{{ number_format($value->score_details['details']['cornering'], 2) }}
+                                            <td>{{ number_format($value->score_details['details']['hardCornering'], 2) }}
                                             </td>
                                             <td>{{ number_format($value->score_details['details']['excessiveAcceleration'], 2) }}
                                             </td>
