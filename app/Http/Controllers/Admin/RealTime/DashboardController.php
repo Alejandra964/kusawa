@@ -1707,6 +1707,8 @@ class DashboardController extends Controller
                 $eventType =  'OverSpeed';
             } elseif ($weightKey == 'excessiveAcceleration') {
                 $eventType =  'hardAcceleration';
+            } elseif ($weightKey == 'daily_checklist') {
+                continue;
             } else {
                 $eventType = $weightKey;
             }
@@ -1823,7 +1825,7 @@ class DashboardController extends Controller
 
             $insCount = $inspectionCounts[$operatorId] ?? 0;
 
-            if (count($driverChanged) != 0) {
+            if (count($driverChanged) > 0) {
                 $checklistScore =   ($insCount / count($driverChanged)) * 100;
                 $scoreData['details']['daily_checklist'] = ($weights['daily_checklist'] / 100) * $checklistScore;
                 $scoreData['final'] = array_sum($scoreData['details']);

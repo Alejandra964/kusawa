@@ -2078,6 +2078,8 @@ class DashboardController extends Controller
                 $eventType = 'OverSpeed';
             } elseif ($weightKey == 'excessiveAcceleration') {
                 $eventType = 'hardAcceleration';
+            } elseif ($weightKey == 'daily_checklist') {
+                continue;
             } else {
                 $eventType = $weightKey;
             }
