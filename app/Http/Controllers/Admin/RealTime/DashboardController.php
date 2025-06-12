@@ -1807,6 +1807,7 @@ class DashboardController extends Controller
         unset($scoreData);
 
         $inspections = ForkliftInspection::whereIn('operator_id', array_keys($operatorWorkingHours))
+            ->where('rotuine', 1)
             ->whereBetween('created_at', [$from, $to])
             ->get();
 
