@@ -1098,7 +1098,7 @@ class DashboardController extends Controller
         $alarms = $this->TcDeviceService->alarms($device_ids_str, $from, $to);
         $exitGeofenceEvents = $this->TcDeviceService->getExitGeofence($device_ids_str, $from, $to);
 
-        dd($alarms);
+        // dd($alarms);
         foreach ($response as &$res) {
             $res->totalExitGeofence = 0;
             foreach ($exitGeofenceEvents as $event) {
@@ -2189,9 +2189,11 @@ class DashboardController extends Controller
  
         foreach ($finalScores as $operatorId => &$scoreData) {
 
-            $driverChanged = array_filter($operatorEvents[$operatorId], function ($row) {
-                return $row['event_type'] === 'driverChanged';
-            });
+            if(isset($operatorEvents[$operatorId])){
+                $driverChanged = array_filter($operatorEvents[$operatorId], function ($row) {
+                    return $row['event_type'] === 'driverChanged';
+                });
+            }
 
             $insCount = $inspectionCounts[$operatorId] ?? 0;
  
