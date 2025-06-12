@@ -1240,8 +1240,13 @@ class DashboardController extends Controller
         $difference = $fromDate->diff($toDate)->days + 1;
 
         $device_ids_str = 'deviceId=' . implode('&deviceId=', $device_ids);
-        $data = $this->TcDeviceService->operatorAlarms($device_ids, $from, $to);
-        $exitGeofenceEvents = $this->TcDeviceService->getExitGeofence($device_ids_str, $from, $to);
+        // $data = $this->TcDeviceService->operatorAlarms($device_ids, $from, $to);
+        // $exitGeofenceEvents = $this->TcDeviceService->getExitGeofence($device_ids_str, $from, $to);
+
+        $events = Event::whereBetween('event_time', [$fromDate, $toDate])
+        ->whereIn('warehouse_id', $warehouse_ids)
+        ->whereIn('event_type', ['hardCornering', 'hardBraking','crash detection','OverSpeed','Idle','hardAcceleration','geofenceExit'])
+        ->get();
 
         $counter = 0;
         foreach ($warehouse as $key => $value) {
@@ -1257,58 +1262,27 @@ class DashboardController extends Controller
             $response[$key]->daily_inspection = $difference;
             $response[$key]->total_inspection = 0;
 
-            foreach ($data as $d) {
-                foreach ($d['hardBreaking'] as $val) {
-                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
-                    if ($value->ibutton_key == $result) {
-                        $response[$key]->braking++;
-                        $counter++;
-                    }
+            foreach ($events as $d) { 
+                if ($d->event_type == "hardCornering") {
+                    $response[$key]->cornering++;
                 }
-                foreach ($d['impacts'] as $val) {
-                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
-                    if ($value->ibutton_key == $result) {
-                        $response[$key]->impacts++;
-                        $counter++;
-                    }
+                if ($d->event_type == "hardBraking") {
+                    $response[$key]->braking++;
                 }
-                foreach ($d['harshAcceleration'] as $val) {
-                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
-                    if ($value->ibutton_key == $result) {
-                        $response[$key]->accelerations++;
-                        $counter++;
-                    }
+                if ($d->event_type == "crash detection") {
+                    $response[$key]->impacts++;
                 }
-                foreach ($d['OverSpeed'] as $val) {
-                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
-                    if ($value->ibutton_key == $result) {
-                        $response[$key]->speed++;
-                        $counter++;
-                    }
+                if ($d->event_type == "OverSpeed") {
+                    $response[$key]->speed++;
                 }
-                foreach ($d['idle'] as $val) {
-                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
-                    if ($value->ibutton_key == $result) {
-                        $response[$key]->idle++;
-                        $counter++;
-                    }
+                if ($d->event_type == "Idle") {
+                    $response[$key]->idle++;
                 }
-                foreach ($d['hardCornering'] as $val) {
-                    $result = $this->convertStringToPattern(json_decode($val->p_attributes)->driverUniqueId);
-                    if ($value->ibutton_key == $result) {
-                        $response[$key]->cornering++;
-                        $counter++;
-                    }
+                if ($d->event_type == "hardAcceleration") {
+                    $response[$key]->accelerations++;
                 }
-            }
-
-            foreach ($exitGeofenceEvents as $event) {
-                foreach ($forklift as $fl) {
-                    if ($fl->device && $fl->device->tc_device_id == $event->deviceid) {
-                        if ($fl->operator_id == $value->id) {
-                            $response[$key]->totalExitGeofence++;
-                        }
-                    }
+                if ($d->event_type == "geofenceExit") {
+                    $response[$key]->totalExitGeofence++;
                 }
             }
         }
@@ -1667,7 +1641,7 @@ class DashboardController extends Controller
         foreach ($events as $event) {
             $operatorId = $operators->search($event->operator_key);
             if ($operatorId !== false) {
-                $operatorEvents[$operatorId][] = $event;
+                $operatorEvents[$operatorId][] = $event->toArray();
             }
         }
 
@@ -1836,31 +1810,25 @@ class DashboardController extends Controller
 
         $inspectionCounts = $inspections->groupBy('operator_id')->map(fn($group) => $group->count())->toArray();
 
-        $operatorForklifts = [];
-        foreach ($events as $event) {
-            $operatorId = $operators->search($event->operator_key);
-            if ($operatorId !== false) {
-                $operatorForklifts[$operatorId][] = $event->forklift_id;
-            }
-        }
-
-        $uniqueForklifts = [];
-        foreach ($operatorForklifts as $operatorId => $forklifts) {
-            $uniqueForklifts[$operatorId] = count(array_unique($forklifts));
-        }
+        
 
         foreach ($finalScores as $operatorId => &$scoreData) {
-            $uniqueCount = $uniqueForklifts[$operatorId] ?? 0;
+            
+            $driverChanged = array_filter($operatorEvents[$operatorId], function ($row) {
+                return $row['event_type'] === 'driverChanged';
+            });
+
             $insCount = $inspectionCounts[$operatorId] ?? 0;
+ 
+            if (count($driverChanged) != 0) {
+                $checklistScore =   ($insCount / count($driverChanged)  ) * 100  ;
+                $scoreData['details']['daily_checklist'] = ($weights['daily_checklist'] / 100) * $checklistScore;
+                $scoreData['final'] = array_sum($scoreData['details']);
+            }else{
+                $scoreData['details']['daily_checklist'] = 0;
+                $scoreData['final'] = array_sum($scoreData['details']);
 
-            if ($uniqueCount < $insCount) {
-                $uniqueCount = $insCount;
             }
-            $checklistScore = ($uniqueCount > 0) ? ($insCount / $uniqueCount) * 100 : 0;
-
-            $scoreData['details']['daily_checklist'] = ($weights['daily_checklist'] / 100) * $checklistScore;
-
-            $scoreData['final'] = array_sum($scoreData['details']);
         }
 
         unset($scoreData);
