@@ -754,18 +754,28 @@
                                                                             </td> --}}
                                                                             {{-- <td>{{ isset($value->braking) ? $value->braking : 0 }}</td> --}}
                                                                             @php
-                                                                                $preventive = '-';
-                                                                                $preventive_count = '0';
-                                                                                if ($value->forklift->pending_maintenance != null) {
-                                                                                    $preventive_count = $value->current_engine_hours ?? 0 - $value->forklift->pending_maintenance->engine_hours;
-                                                                                    $preventive_count = $value->forklift->pending_maintenance->hours - $preventive_count;
-                                                                                    if ($preventive_count < 0) {
-                                                                                        $preventive = '<span class="badge badge-danger">' . $preventive_count . '</span>';
-                                                                                    } else {
-                                                                                        $preventive = '<span class=""> ' . $preventive_count . '</span>';
-                                                                                    }
+                                                                            $preventive = '-';
+                                                                            $preventive_count = '0';
+                                                                            $preventive_acc = '0';
+                                                                            if (
+                                                                                $value->forklift->pending_maintenance != null &&
+                                                                                $value->position != null
+                                                                            ) {
+                                                                                $preventive_acc =
+                                                                                    $value->current_engine_hours -
+                                                                                    $value->forklift->pending_maintenance->engine_hours;
+                                                                                $preventive_count =
+                                                                                    $value->forklift->pending_maintenance->hours - $preventive_acc;
+                                                                                if ($preventive_count < 0) {
+                                                                                    $preventive =
+                                                                                        '<span class="badge badge-danger">' .
+                                                                                        $preventive_acc .
+                                                                                        '</span>';
+                                                                                } else {
+                                                                                    $preventive = '<span class=""> ' . $preventive_acc . '</span>';
                                                                                 }
-                                                                            @endphp
+                                                                            }
+                                                                        @endphp
                                                                             <td id="{{ 'remaining-hours-' . $value->forklift->id }}"
                                                                                 data-preventive="{{ $preventive_count }}">
                                                                                 {!! $preventive !!}

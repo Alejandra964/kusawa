@@ -61,7 +61,7 @@
         }
     </style>
 </head>
-<div class="row mb-2">
+<div class="row  m-0 mb-2">
     <div class="col-md-8">
     </div>
     <div class="col-md-2">
