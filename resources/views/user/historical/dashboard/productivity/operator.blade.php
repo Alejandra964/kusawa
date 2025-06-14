@@ -487,7 +487,7 @@
                                     <tr class="forklifts" data="{{ json_encode($value) }}" style="cursor:pointer"
                                         event-data="{{ isset($value->events) ? $value->events : '' }}">
 
-                                        <td>{{ $value->name ?? '' }}
+                                        <td>{{ $value->user->name ?? '' }}
                                         </td>
 
                                         <td>{{ $value['displacement_hours'] }}
