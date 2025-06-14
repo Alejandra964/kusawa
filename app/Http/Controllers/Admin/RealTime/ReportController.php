@@ -761,14 +761,14 @@ class ReportController extends Controller
         $device_ids = substr($device_ids, 0, -1);
         if (isset($from)) {
             $from = $from . 'T04:00:00Z';
-            $to = $to . 'T23:59:59Z';
+            $to   = date('Y-m-d\T04:00:00\Z', strtotime('+1 day'));
         } else {
             $current_date = date('Y-m-d', strtotime('-4 hours'));
-            $from = $current_date . 'T04:00:00Z';
-            $to = $current_date . 'T23:59:59Z';
+            $from = date('Y-m-d\T04:00:00\Z', strtotime($current_date));
+            $to   = date('Y-m-d\TH:i:s\Z', strtotime('now'));
         }
         $idle = $this->TcDeviceService->idleTime($device_array, $from, $to);
-        $trips = $this->TcDeviceService->trips($device_ids, $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z");
+        $trips = $this->TcDeviceService->trips($device_ids, $from, $to);
 
         $dateTime1 = new DateTime($from);
         $dateTime2 = new DateTime($to);

@@ -98,9 +98,11 @@ class DailyOperatorUsage extends Command
                 $workingHours = $this->calculateWorkingHours($filteredEvents);
                 $displacementHours = $this->calculateDisplacementHours($filteredEvents);
                 $productivity = $this->calculateProductivity($filteredEvents,$workingHours);
+                $productivity = $productivity > 100 ? 100 : $productivity;
 
                 $operating_hours = $opreratorShifts[$operatorId] ?? 8;
                 $working_productivity = $workingHours * 100  / $operating_hours;
+                $working_productivity = $working_productivity > 100 ? 100 : $working_productivity;
                 $driving_productivity = $working_productivity;
 
                 $potentialUtilization = ($workingHours / 24) * 100;
