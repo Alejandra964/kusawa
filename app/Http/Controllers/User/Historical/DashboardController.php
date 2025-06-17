@@ -35,7 +35,7 @@ class DashboardController extends Controller
         $forklift_ids = Forklift::where('company_id', Auth::user()->company_id)->pluck('id')->toArray();
         // dd($from,$to,$forklift_ids);
 
- 
+
         $query = ForkliftUsage::query()
             ->selectRaw('
                     forklift_usages.forklift_id,
@@ -592,7 +592,7 @@ class DashboardController extends Controller
             ])
             ->groupBy('operator_usages.operator_id');
 
-            // dd($query->get());
+        // dd($query->get());
         if (!$query->exists()) {
             $defaultData = [];
             // foreach ($forklift_ids as $forklift_id) {
@@ -1357,13 +1357,14 @@ class DashboardController extends Controller
 
             if (isset($lastIo449[$forkliftId])) {
                 $workedHours = abs($currentIo449 - $lastIo449[$forkliftId]) / 3600;
-                $forkliftWorkingHours[$forkliftId] += $workedHours;
+                if (isset($forkliftWorkingHours[$forkliftId]))
+                    $forkliftWorkingHours[$forkliftId] += $workedHours;
             }
             $lastIo449[$forkliftId] = $currentIo449;
         }
 
         foreach ($forkliftWorkingHours as $forkliftId => $hours) {
-            if ($hours <= 0) {
+            if ($hours <= 0.1) {
                 unset($forkliftWorkingHours[$forkliftId]);
             }
         }
@@ -1520,10 +1521,16 @@ class DashboardController extends Controller
                 $forklift->working_hours = 0.00;
             }
         }
+
+        // dd($finalScores, $forkliftWorkingHours, $eventCounts, $weights, $parameters,$forklifts,$companyForklifts, $response);
+        if ($request->ajax()) {
+            return [$response, $parameters];
+        }
         $warehouses = Warehouse::where('company_id', Auth::user()->company_id)->get();
 
         $from = date("Y-m-d", strtotime($from));
         $to = date("Y-m-d", strtotime($to . ' -1 day'));
+        
 
         return view('user.historical.dashboard.scoring.forklift', compact('response', 'warehouses', 'warehouse_id', 'from', 'to', 'parameters'));
     }
@@ -1816,6 +1823,8 @@ class DashboardController extends Controller
             $checklistScore = ($uniqueCount > 0) ? ($insCount / $uniqueCount) * 100 : 0;
 
             $scoreData['details']['daily_checklist'] = ($weights['daily_checklist'] / 100) * $checklistScore;
+                $scoreData['details']['daily_checklist'] = $scoreData['details']['daily_checklist'] > $weights['daily_checklist'] ? $weights['daily_checklist'] : $scoreData['details']['daily_checklist'];
+
 
             $scoreData['final'] = array_sum($scoreData['details']);
         }
@@ -1952,13 +1961,14 @@ class DashboardController extends Controller
 
             if (isset($lastIo449[$forkliftId])) {
                 $workedHours = abs($currentIo449 - $lastIo449[$forkliftId]) / 3600;
-                $forkliftWorkingHours[$forkliftId] += $workedHours;
+                if (isset($forkliftWorkingHours[$forkliftId]))
+                    $forkliftWorkingHours[$forkliftId] += $workedHours;
             }
             $lastIo449[$forkliftId] = $currentIo449;
         }
 
         foreach ($forkliftWorkingHours as $forkliftId => $hours) {
-            if ($hours <= 0) {
+            if ($hours <= 0.1) {
                 unset($forkliftWorkingHours[$forkliftId]);
             }
         }
@@ -2091,15 +2101,20 @@ class DashboardController extends Controller
         $sortedIds = array_keys($finalScores);
 
 
+        $forkliftQuery = [];
+        $forkliftScores = [];
         // --- STEP 7: Fetch Forklifts in Sorted Order ---
-        $forkliftQuery = Forklift::whereIn('id', $sortedIds)
-            ->where('company_id', Auth::user()->company_id)
-            ->orderByRaw("FIELD(id, " . implode(',', $sortedIds) . ")");
+        if (count($sortedIds) > 0) {
+            $forkliftQuery = Forklift::whereIn('id', $sortedIds)
+                ->where('c$forkliftWorkingHours[$forkliftId]ompany_id', Auth::user()->company_id)
+                ->orderByRaw("FIELD(id, " . implode(',', $sortedIds) . ")");
+            $forkliftScores = $forkliftQuery->get();
+        }
         // dd($forkliftQuery->toSql());
 
         // dd($forkliftQuery->get());
         // --- STEP 9: Paginate Data ---
-        $forkliftScores = $forkliftQuery->get();
+        // dd($forkliftQuery->toSql(), $sortedIds, count($sortedIds),$forkliftWorkingHours,$finalScores);
 
         // Attach score details to each forklift
         foreach ($forkliftScores as $forklift) {
