@@ -1732,7 +1732,7 @@ class DashboardController extends Controller
         }
 
         foreach ($forkliftWorkingHours as $forkliftId => $hours) {
-            if ($hours <= 0) {
+            if ($hours <= 0.1) {
                 unset($forkliftWorkingHours[$forkliftId]);
             }
         }
@@ -2047,7 +2047,7 @@ class DashboardController extends Controller
         //     $lastIo449[$operatorId] = $currentIo449;
         // }
         // foreach ($operatorWorkingHours as $operatorId => $hours) {
-        //     if ($hours <= 0) {
+        //     if ($hours <= 0.1) {
         //         unset($operatorWorkingHours[$operatorId]);
         //     }
         // }
@@ -2209,12 +2209,17 @@ class DashboardController extends Controller
             if (count($driverChanged) != 0) {
                 $checklistScore =   ($insCount / count($driverChanged)) * 100;
                 $scoreData['details']['daily_checklist'] = ($weights['daily_checklist'] / 100) * $checklistScore;
+                $scoreData['details']['daily_checklist'] = $scoreData['details']['daily_checklist'] > $weights['daily_checklist'] ? $weights['daily_checklist'] : $scoreData['details']['daily_checklist'];
+
                 $scoreData['final'] = array_sum($scoreData['details']);
+                // dd($insCount, $finalScores, $driverChanged, $checklistScore, $weights);
             } else {
                 $scoreData['details']['daily_checklist'] = 0;
                 $scoreData['final'] = array_sum($scoreData['details']);
             }
         }
+
+
 
         unset($scoreData);
 
@@ -2344,7 +2349,7 @@ class DashboardController extends Controller
         }
 
         foreach ($forkliftWorkingHours as $forkliftId => $hours) {
-            if ($hours <= 0) {
+            if ($hours <= 0.1) {
                 unset($forkliftWorkingHours[$forkliftId]);
             }
         }
