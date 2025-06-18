@@ -168,7 +168,7 @@ class ReportsController extends Controller
         // $from = $from_date . 'T04:00:00Z';
         // $to = $to_date . 'T04:00:59Z';
 
-        $current_date = date('Y-m-d');
+        $current_date = date('Y-m-d',strtotime("-4 hours"));
         if($request->from){
             $from = date('Y-m-d\TH:i:s\Z', strtotime( $request->from . '+4 hours'));
             $to = date('Y-m-d\TH:i:s\Z', strtotime( $request->to .'+4 hours'));
