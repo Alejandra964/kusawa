@@ -936,6 +936,8 @@
                                     @endforeach
 
                                     {{-- Add a Totals row at the end --}}
+                                </tbody>
+                                <tfoot>
                                     <tr class="font-weight-bold bg-secondary">
                                         <td colspan="2">TOTAL</td>
                                         <td>{{ $working_hours_total }}</td>
@@ -952,7 +954,7 @@
                                         <td>{{ $general_maintenance_count_total }}</td>
                                         <td colspan="2">-</td> {{-- Empty for non-numeric columns --}}
                                     </tr>
-                                </tbody>
+                                </tfoot>
                             </table>
                         </div>
                     </div>

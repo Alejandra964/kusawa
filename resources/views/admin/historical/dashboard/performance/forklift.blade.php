@@ -937,23 +937,25 @@
                                         $value['general_maintenance_count'] ?? 0;
                                     @endphp
                                     @endforeach
-                                    <tr class="font-weight-bold bg-secondary">
-                                        <td colspan="2">TOTAL</td>
-                                        <td>{{ $working_hours_total }}</td>
-                                        <td>{{ $inspection_count_total }}</td>
-                                        <td>{{ $impact_count_total }}</td>
-                                        <td>{{ $idling_count_total }}</td>
-                                        <td>{{ $overspeed_count_total }}</td>
-                                        <td>{{ $harsh_braking_count_total }}</td>
-                                        <td>{{ $excessive_acceleration_count_total }}</td>
-                                        <td>{{ $harsh_cornering_count_total }}</td>
-                                        <td>{{ $geofence_exit_count_total }}</td>
-                                        <td>{{ $corrective_maintenance_count_total }}</td>
-                                        <td>{{ $preventive_maintenance_count_total }}</td>
-                                        <td>{{ $general_maintenance_count_total }}</td>
-                                        <td colspan="2">-</td>
-                                    </tr>
                                 </tbody>
+                                <tfoot>
+                                <tr class="font-weight-bold bg-secondary">
+                                    <td colspan="2">TOTAL</td>
+                                    <td>{{ $working_hours_total }}</td>
+                                    <td>{{ $inspection_count_total }}</td>
+                                    <td>{{ $impact_count_total }}</td>
+                                    <td>{{ $idling_count_total }}</td>
+                                    <td>{{ $overspeed_count_total }}</td>
+                                    <td>{{ $harsh_braking_count_total }}</td>
+                                    <td>{{ $excessive_acceleration_count_total }}</td>
+                                    <td>{{ $harsh_cornering_count_total }}</td>
+                                    <td>{{ $geofence_exit_count_total }}</td>
+                                    <td>{{ $corrective_maintenance_count_total }}</td>
+                                    <td>{{ $preventive_maintenance_count_total }}</td>
+                                    <td>{{ $general_maintenance_count_total }}</td>
+                                    <td colspan="2">-</td>
+                                </tr>
+                                </tfoot>
                             </table>
                         </div>
                     </div>

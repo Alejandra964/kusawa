@@ -705,6 +705,8 @@
                                     @endforeach
 
                                     {{-- Add an AVG row at the end --}}
+                                </tbody>
+                                <tfoot>
                                     <tr class="font-weight-bold bg-secondary">
                                         <td>AVG</td>
                                         <td>{{ $count > 0 ? number_format($working_hours_total / $count, 2) : 0 }}</td>
@@ -721,7 +723,7 @@
                                         <td>{{ $count > 0 ? number_format($geofence_exit_count_total / $count, 0) : 0 }}
                                         </td>
                                     </tr>
-                                </tbody>
+                                </tfoot>
                             </table>
                         </div>
                     </div>

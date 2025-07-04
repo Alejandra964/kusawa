@@ -705,6 +705,8 @@
                                     @endforeach
 
                                     {{-- Add a Totals row at the end --}}
+                                </tbody>
+                                <tfoot>
                                     <tr class="font-weight-bold bg-secondary">
                                         <td colspan="2">TOTAL</td>
                                         <td>{{ $working_hours_total }}</td>
@@ -718,7 +720,7 @@
                                         <td>{{ is_numeric($ignition_contact_count_total) ? $ignition_contact_count_total : '-' }}
                                         </td>
                                     </tr>
-                                </tbody>
+                                </tfoot>
                             </table>
                         </div>
                     </div>
