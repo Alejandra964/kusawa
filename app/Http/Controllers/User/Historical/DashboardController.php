@@ -1499,7 +1499,7 @@ class DashboardController extends Controller
         $sortedIds = array_keys($finalScores);
 
         // --- STEP 7: Fetch Forklifts in Sorted Order ---
-        $forkliftQuery = Forklift::whereIn('id', $sortedIds)
+        $forkliftQuery = Forklift::whereIn('id', $sortedIds)->where('company_id', $companyId)
             ->orderByRaw("FIELD(id, " . implode(',', $sortedIds) . ")");
 
         // --- STEP 8: Apply Warehouse Filter if Provided ---
@@ -1851,7 +1851,7 @@ class DashboardController extends Controller
         });
         $sortedIds = array_keys($finalScores);
 
-        $operatorQuery = User::whereIn('id', $sortedIds)
+        $operatorQuery = User::whereIn('id', $sortedIds)->where('company_id', $companyId)
             ->orderByRaw("FIELD(id, " . implode(',', $sortedIds) . ")");
 
         $warehouse_id = 0;
@@ -1873,7 +1873,7 @@ class DashboardController extends Controller
             return [$response, $parameters];
         }
         $from = date("Y-m-d", strtotime($from));
-        $to = date("Y-m-d", strtotime($to . ' -1 day'));
+        $to = date("Y-m-d", strtotime($to));
         // dd($response);
 
         return view('user.historical.dashboard.scoring.operator', compact('response', 'warehouses', 'parameters', 'warehouse_id', 'from', 'to'));
@@ -2121,7 +2121,7 @@ class DashboardController extends Controller
         // --- STEP 7: Fetch Forklifts in Sorted Order ---
         if (count($sortedIds) > 0) {
             $forkliftQuery = Forklift::whereIn('id', $sortedIds)
-                ->where('c$forkliftWorkingHours[$forkliftId]ompany_id', Auth::user()->company_id)
+                ->where('company_id', Auth::user()->company_id)
                 ->orderByRaw("FIELD(id, " . implode(',', $sortedIds) . ")");
             $forkliftScores = $forkliftQuery->get();
         }
