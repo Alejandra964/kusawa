@@ -55,7 +55,7 @@ class InspectionController extends Controller
             $nowInBolivia = Carbon::now()->addHours(4);
             $startOfDay = $nowInBolivia->copy()->startOfDay();
             $endOfDay = $nowInBolivia->copy()->endOfDay();
-            dd($nowInBolivia,$startOfDay,$endOfDay);
+            // dd($nowInBolivia,$startOfDay,$endOfDay);
             $forklift_ids = Forklift::where('company_id', Auth::user()->company_id)
                 ->when($request->company_id && $request->company_id != 0, function ($query) use ($request) {
                     return $query->where('company_id', $request->company_id);

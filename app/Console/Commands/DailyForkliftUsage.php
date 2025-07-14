@@ -54,7 +54,7 @@ class DailyForkliftUsage extends Command
         $startDate = new DateTime($from);
         $endDate = new DateTime($to);
         $forkliftIds = Forklift::pluck('id');
-        $forkliftDevices = Forklift::with('device')->get();
+        $forkliftDevices = Forklift::with('device')->whereHas('device')->get();
         $deviceIds = $forkliftDevices->pluck('device.tc_device_id')->toArray();
 
         $deviceIdsFormatted = implode('&', array_map(fn($id) => "deviceId=$id", $deviceIds));
@@ -67,6 +67,7 @@ class DailyForkliftUsage extends Command
         $tripData = $this->deviceService->summary($deviceIdsFormatted, $fromDate, $toDate);
         $tripData = collect($tripData);
 
+        // dd($forkliftDevices->toArray());
 
 
         foreach ($forkliftIds as $forkliftId) {
@@ -76,7 +77,7 @@ class DailyForkliftUsage extends Command
                 ->whereBetween('event_time', [$from, $to])
                 ->get();
 
-                // dd($events->toArray(),$forkliftId,count($events));
+            // dd($events->toArray(),$forkliftId,count($events));
             $operatorIds = [];
             $warehouseIds = [];
             $workingHours = 0;
@@ -105,6 +106,9 @@ class DailyForkliftUsage extends Command
                         break;
                     }
                 }
+            }
+            if ($forklift == null) {
+                continue;
             }
 
             if ($device != null) {
@@ -163,6 +167,7 @@ class DailyForkliftUsage extends Command
             $potentialUtilization = ($workingHours / 24) * 100;
 
             $productivity = $this->calculateProductivity($events);
+
 
             $operating_hours = $totalHoursByCompany[$forklift->company_id] ?? 8;
             $working_productivity = $workingHours * 100 / ($operating_hours);
@@ -355,7 +360,7 @@ class DailyForkliftUsage extends Command
             $operating_hours = 0;
             $working_productivity = 0;
             $driving_productivity = 0;
-            
+
             $forkliftIds = [];
             $operatorIds = [];
 
