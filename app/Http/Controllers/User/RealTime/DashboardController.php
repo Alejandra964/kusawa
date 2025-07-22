@@ -1251,6 +1251,7 @@ class DashboardController extends Controller
 
     public function performanceWarehouse(Request $request)
     {
+        // dd($request->all());
         ini_set('memory_limit', '4096M');
         $warehouseQuery = Warehouse::where('company_id', Auth::user()->company_id)->with('company');
         $forklift = Forklift::where('company_id', Auth::user()->company_id)->with('device')->get();
@@ -1292,7 +1293,7 @@ class DashboardController extends Controller
             ->whereIn('warehouse_id', $warehouse_ids)
             ->whereIn('event_type', ['hardCornering', 'hardBraking', 'crash detection', 'OverSpeed', 'Idle', 'hardAcceleration', 'geofenceExit'])
             ->get();
-        // dd($events,$from,$to);
+        // dd($events->toArray(),$from,$to);
 
         $counter = 0;
         foreach ($warehouse as $key => $value) {
@@ -1309,6 +1310,10 @@ class DashboardController extends Controller
             $response[$key]->total_inspection = 0;
 
             foreach ($events as $d) {
+                // dd($d,$value);
+                if($d->warehouse_id != $value->id) {
+                    continue;
+                }
                 if ($d->event_type == "hardCornering") {
                     $response[$key]->cornering++;
                 }
