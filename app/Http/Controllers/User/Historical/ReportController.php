@@ -1154,6 +1154,7 @@ class ReportController extends Controller
                 'reg_no' => $usages->first()->forklift->reg_no,
                 'working_hours' => $totalWorkingHours,
                 'average_daily_use' => $averageDailyUse,
+                'ignition_count' => $ignitionContactCount,
             ];
         });
 
@@ -1161,11 +1162,13 @@ class ReportController extends Controller
         $forkliftCount = $forkliftData->isNotEmpty() ? $forkliftData->count() : 1;
         $averageWorkingHours = $totalWorkingHours / $forkliftCount;
         $averageDailyUse = $forkliftData->sum('average_daily_use') / $forkliftCount;
+        $averageIgnition_count = $forkliftData->sum('ignition_count') / $forkliftCount;
 
         return response()->json([
             'forklift' => $forkliftData->values(),
             'averageWorkingHours' => $averageWorkingHours,
             'averageDailyUse' => $averageDailyUse,
+            'averageIgnition_count' => $averageIgnition_count,
         ]);
     }
 
