@@ -202,7 +202,7 @@
                                                     ID</span></div>
                                         </th>
 
-                                        <th width="20%" class="th-lg" scope="col">
+                                        {{-- <th width="20%" class="th-lg" scope="col">
                                             <div>
                                                 <svg width="24" height="23" viewBox="0 0 24 23" fill="none"
                                                     xmlns="http://www.w3.org/2000/svg">
@@ -264,7 +264,7 @@
                                                 </svg>
                                                 <span style="color:white"> {{ __('messages.movement_hours') }}</span>
                                             </div>
-                                        </th>
+                                        </th> --}}
 
                                         <th width="20%" class="th-lg" scope="col">
                                             <div>
@@ -541,8 +541,8 @@
 
                                         <td>{{ $value->forklift->reg_no ?? '-' }}</td>
 
-                                        <td>{{ $value['displacement_hours'] ?? '-' }}
-                                        </td>
+                                        {{-- <td>{{ $value['displacement_hours'] ?? '-' }}
+                                        </td> --}}
 
                                         <td>{{ $value['working_hours'] ?? '-' }}
                                         </td>
@@ -553,13 +553,13 @@
                                         <td>{{ $value['operator_names'] ?? 'Not Assigned' }}
                                         </td>
 
-                                        <td>{{ $value['potential_utilization'] ?? '-' }}%</td>
+                                        <td>{{ (int) $value['potential_utilization'] ?? '-' }}%</td>
 
                                         <td>{{ (int) $value['idling_count'] }}</td>
 
                                         <td>{{ (int) $value['productivity'] }}%</td>
                                         <td>{{ (int) $value['driving_productivity'] }}%</td>
-                                        <td>{{ (int) $value['load_productivity'] }}%</td>
+                                        <td>0%</td>
                                     </tr>
                                     @if (isset($value->forklift))
                                     @php($total_utilization += $value->forklift->status == 'Maintenance' ? 0 : 100)

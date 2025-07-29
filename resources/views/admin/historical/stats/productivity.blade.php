@@ -431,7 +431,7 @@
             type: 'GET',
             success: function (response) {
                 console.log(response);
-                updateTable(response.forklift, response.averageWorkingHours, response.averageDailyUse);
+                updateTable(response.forklift, response.averageWorkingHours, response.averageIgnition_count);
             },
             error: function (xhr) {
                 console.log('Error: ' + xhr.statusText);
@@ -439,14 +439,14 @@
         });
     }
 
-    function updateTable(forkliftData, averageWorkingHours, averageDailyUse) {
+    function updateTable(forkliftData, averageWorkingHours, averageIgnition_count) {
         $('#equipment_hours_data').empty();
 
         forkliftData.forEach(function (usage) {
             var row = '<tr>' +
                 '<td>' + usage.reg_no + '</td>' +
                 '<td>' + usage.working_hours.toFixed(2) + '</td>' +
-                '<td>' + usage.average_daily_use.toFixed(2) + '%</td>' +
+                '<td>' + usage.ignition_count.toFixed(2) + '</td>' +
                 '</tr>';
             $('#equipment_hours_data').append(row);
         });
@@ -454,7 +454,7 @@
         var averageRow = '<tr>' +
             '<td><strong>Fleet Average</strong></td>' +
             '<td><strong>' + averageWorkingHours.toFixed(2) + '</strong></td>' +
-            '<td><strong>' + averageDailyUse.toFixed(2) + '%</strong></td>' +
+            '<td><strong>' + averageIgnition_count.toFixed(2) + '</strong></td>' +
             '</tr>';
         $('#equipment_hours_data').append(averageRow);
     }

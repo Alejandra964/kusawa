@@ -603,18 +603,18 @@
                                     </tr>
                                 </thead>
                                 <tbody class="text-left">
-                                    @php
-                                        $impacts = 0;
-                                        $idle = 0;
-                                        $speed = 0;
-                                        $braking = 0;
-                                        $total_inspection = 0;
-                                        $totalExitGeofence = 0;
-                                        $cornering = 0;
-                                        $accelerations = 0;
-                                    @endphp
 
                                     @foreach ($response as $value)
+                                        @php
+                                            $impacts = 0;
+                                            $idle = 0;
+                                            $speed = 0;
+                                            $braking = 0;
+                                            $total_inspection = 0;
+                                            $totalExitGeofence = 0;
+                                            $cornering = 0;
+                                            $accelerations = 0;
+                                        @endphp
                                         @php
                                             $document = 0;
                                             if (in_array(null, [$value->id_card, $value->license_image, $value->training_image])) {
