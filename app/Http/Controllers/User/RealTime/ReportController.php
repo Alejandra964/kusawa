@@ -382,6 +382,7 @@ class ReportController extends Controller
 
         $geofence_ids = Warehouse::where('company_id', Auth::user()->company_id)->pluck('geofence_id')->toArray();
 
+        // dd($geofence_ids);
         $from = $from . ' 04:00:00';
         $to = $to . ' 23:59:59';
         $events = $this->TcDeviceService->eventsLocations($devices, $from, date('Y-m-d', strtotime($to . " +1 day")) . "T04:00:00Z", $geofence_ids);
