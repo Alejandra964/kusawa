@@ -378,7 +378,6 @@ class TcDeviceService
         $geofences = static::curl('/api/geofences?', 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
         // dd($geofences);
         $geofences = json_decode($geofences->response);
-        // dd($geofences);
         
         $geofence_array = [];
         if(count($geofences_ids) > 0){
@@ -392,7 +391,8 @@ class TcDeviceService
         }else{
             $geofence_array = $geofences;
         }
-        $geofence_array = $this->geofences($geofences);
+        $geofence_array = $this->geofences($geofence_array);
+        // dd($geofences, count($geofences_ids),$geofence_array);
         // dd($geofences);
         // dd($events[0]->attributes);
         // $data['harshAcceleration'] = 0;
