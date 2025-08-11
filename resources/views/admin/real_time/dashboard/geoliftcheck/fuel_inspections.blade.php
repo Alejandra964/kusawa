@@ -97,16 +97,16 @@
                 <div class="card-body " style="overflow: auto;">
                     <div class="row">
                         <div class="col-md-4">
-                            <label for="company">{{__('messages.company')}}</label>
+                            <label for="company">{{ __('messages.company') }}</label>
                             <select name="company_name" id="company_name" class="form-control">
                                 <option value="0">All Companies</option>
-                                @foreach($companies as $company)
+                                @foreach ($companies as $company)
                                     <option value="{{ $company->id }}">{{ $company->name }}</option>
                                 @endforeach
                             </select>
                         </div>
                         <div class="col-md-2 mt-8">
-                            <button id="search_btn" class="btn btn-success">{{__('messages.search')}}</button>
+                            <button id="search_btn" class="btn btn-success">{{ __('messages.search') }}</button>
                         </div>
                     </div>
                     <table class="table table-separate table-head-custom table-checkable" id="inspections_datatable">
@@ -141,7 +141,6 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.js"></script>
 <script>
-
     $("#real_time_main_menu").addClass("menu-item-open");
     $("#dashboard_toggle_menu").addClass("menu-item-open");
     $("#dashboard_toggle_menu").addClass("menu-item-active");
@@ -149,11 +148,11 @@
     $("#geolift_menu > a > .menu-text").addClass("text-light");
     $("#type1_menu").addClass("sub-subsection-active-menu");
 
-    $('body').on('click', '.inputRemove', function () {
+    $('body').on('click', '.inputRemove', function() {
         $(this).parent('div.required_inp').remove()
     });
 
-    $(document).ready(function () {
+    $(document).ready(function() {
         var table = $('#inspections_datatable').DataTable({
             paging: true,
             responsive: false,
@@ -165,123 +164,125 @@
             }],
             ajax: {
                 url: "{{ url('admin/inspections/fuel') }}",
-                data: function (d) {
+                data: function(d) {
                     d.company_id = $('#company_name').val();
                 }
             },
 
             columns: [{
-                "data": "id",
-                "title": "#",
-                render: function (data, type, row, meta) {
-                    return meta.row + meta.settings._iDisplayStart + 1;
-                }
-            },
-            {
-                data: 'forklift_id',
-                title: '{{ __('messages.equipment_id') }}',
-                render: function (data, type, row) {
-                    if (row.forklift == null) {
-                        return "<span class='text-danger'>Not Assigned</span>"
-                    } else {
-                        return row.forklift.reg_no
+                    "data": "id",
+                    "title": "#",
+                    render: function(data, type, row, meta) {
+                        return meta.row + meta.settings._iDisplayStart + 1;
+                    }
+                },
+                {
+                    data: 'forklift_id',
+                    title: '{{ __('messages.equipment_id') }}',
+                    render: function(data, type, row) {
+                        if (row.forklift == null) {
+                            return "<span class='text-danger'>Not Assigned</span>"
+                        } else {
+                            return row.forklift.reg_no
+                        }
+                    }
+                },
+
+                {
+                    data: null,
+                    title: '{{ __('messages.company') }}',
+                    render: function(data, type, row) {
+                        return (row.forklift && row.forklift.company ? row.forklift.company
+                            .name : '-');
+                    }
+                }, {
+                    data: 'group',
+                    title: '{{ __('messages.group') }}',
+                    render: function(data, type, row) {
+                        if (data == null) {
+                            return "<span class='text-danger'>No Group</span>"
+                        } else {
+                            return data.name
+                        }
+                    }
+                },
+
+                {
+                    data: 'operator_id',
+                    title: '{{ __('messages.operator') }}',
+                    render: function(data, type, row) {
+                        if (row.operator == null) {
+                            return "<span class='text-danger'>Not Assigned</span>"
+                        } else {
+                            return row.operator.name
+                        }
+                    }
+
+                },
+                // {
+                //     data: 'group',
+                //     title: 'Group',
+                //     render: function(data, type, row) {
+                //         if (data == null) {
+                //             return "<span class='text-danger'>No Group</span>"
+                //         } else {
+                //             return `<span class='font-weight-bold'>Group:${data.name}</span><br><span class='font-weight-bold'>Sub Group:${row.subgroup.name}</span>`
+                //         }
+                //     }
+
+                // }, 
+                {
+                    data: 'shift',
+                    title: '{{ __('messages.shift') }}',
+                }, {
+                    data: 'shift_hours',
+                    title: '{{ __('messages.hourometer') }}'
+                }, {
+                    data: 'created_at',
+                    title: '{{ __('messages.time') }}',
+                    render: function(data, type, row) {
+                        const dateString = data;
+                        const date = new Date(dateString);
+
+                        const day = date.getDate().toString().padStart(2, '0');
+                        const month = (date.getMonth() + 1).toString().padStart(2, '0');
+                        const year = date.getFullYear().toString();
+                        const hours = date.getHours().toString().padStart(2, '0');
+                        const minutes = date.getMinutes().toString().padStart(2, '0');
+
+                        const formattedDate = `${day}/${month}/${year} ${hours}:${minutes}`;
+                        return formattedDate;
+                    }
+
+                },
+                {
+                    data: 'bad',
+                    title: '{{ __('messages.observations') }}',
+                    render: function(data, type, row) {
+                        let html =
+                            '<span class="text-success">{{ __('messages.observation') }}</span>'
+                        if (data.length > 0) {
+                            html =
+                                '<span class="text-danger">{{ __('messages.with_observation') }}</span>'
+                        }
+                        return html
+                    }
+
+                },
+                {
+                    data: "id",
+                    title: "{{ __('messages.operator') }}",
+                    width: 150,
+                    render: function(data, type, row) {
+                        let url = "{{ url('admin/inspection/details') }}" + "/" + data;
+                        html = '<a href="' + url +
+                            '" class="btn btn-sm btn-clean btn-icon" title="View Details"><span class="svg-icon svg-icon-primary svg-icon-2x"><!--begin::Svg Icon | path:C:\wamp64\www\keenthemes\themes\metronic\theme\html\demo1\dist/../src/media/svg/icons\General\Visible.svg--><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1"> <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">        <rect x="0" y="0" width="24" height="24"/>        <path d="M3,12 C3,12 5.45454545,6 12,6 C16.9090909,6 21,12 21,12 C21,12 16.9090909,18 12,18 C5.45454545,18 3,12 3,12 Z" fill="#000000" fill-rule="nonzero" opacity="0.3"/>        <path d="M12,15 C10.3431458,15 9,13.6568542 9,12 C9,10.3431458 10.3431458,9 12,9 C13.6568542,9 15,10.3431458 15,12 C15,13.6568542 13.6568542,15 12,15 Z" fill="#000000" opacity="0.3"/>    </g></svg><!--end::Svg Icon--></span> </a>'
+
+                        html += '</div>'
+                        return html;
                     }
                 }
-            },
-
-            {
-                data: null,
-                title: '{{ __('messages.company') }}',
-                render: function (data, type, row) {
-                    return (row.forklift && row.forklift.company ? row.forklift.company.name : '-');
-                }
-            }, {
-                data: 'group',
-                title: '{{ __('messages.group') }}',
-                render: function (data, type, row) {
-                    if (data == null) {
-                        return "<span class='text-danger'>No Group</span>"
-                    } else {
-                        return data.name
-                    }
-                }
-            },
-
-            {
-                data: 'operator_id',
-                title: '{{ __('messages.operator') }}',
-                render: function (data, type, row) {
-                    if (row.operator == null) {
-                        return "<span class='text-danger'>Not Assigned</span>"
-                    } else {
-                        return row.operator.name
-                    }
-                }
-
-            },
-            // {
-            //     data: 'group',
-            //     title: 'Group',
-            //     render: function(data, type, row) {
-            //         if (data == null) {
-            //             return "<span class='text-danger'>No Group</span>"
-            //         } else {
-            //             return `<span class='font-weight-bold'>Group:${data.name}</span><br><span class='font-weight-bold'>Sub Group:${row.subgroup.name}</span>`
-            //         }
-            //     }
-
-            // }, 
-            {
-                data: 'shift',
-                title: '{{ __('messages.shift') }}',
-            }, {
-                data: 'shift_hours',
-                title: '{{ __('messages.hourometer') }}'
-            }, {
-                data: 'created_at',
-                title: '{{ __('messages.time') }}',
-                render: function (data, type, row) {
-                    const dateString = data;
-                    const date = new Date(dateString);
-
-                    const day = date.getDate().toString().padStart(2, '0');
-                    const month = (date.getMonth() + 1).toString().padStart(2, '0');
-                    const year = date.getFullYear().toString();
-                    const hours = date.getHours().toString().padStart(2, '0');
-                    const minutes = date.getMinutes().toString().padStart(2, '0');
-
-                    const formattedDate = `${day}/${month}/${year} ${hours}:${minutes}`;
-                    return formattedDate;
-                }
-
-            },
-            {
-                data: 'bad',
-                title: '{{ __('messages.observations') }}',
-                render: function (data, type, row) {
-                    let html =
-                        '<span class="text-success">{{ __('messages.observation') }}</span>'
-                    if (data.length > 0) {
-                        html =
-                            '<span class="text-danger">{{ __('messages.with_observation') }}</span>'
-                    }
-                    return html
-                }
-
-            },
-            {
-                data: "id",
-                title: "{{ __('messages.operator') }}",
-                width: 150,
-                render: function (data, type, row) {
-                    let url = "{{ url('admin/inspection/details') }}" + "/" + data;
-                    html = '<a href="' + url +
-                        '" class="btn btn-sm btn-clean btn-icon" title="View Details"><span class="svg-icon svg-icon-primary svg-icon-2x"><!--begin::Svg Icon | path:C:\wamp64\www\keenthemes\themes\metronic\theme\html\demo1\dist/../src/media/svg/icons\General\Visible.svg--><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1"> <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">        <rect x="0" y="0" width="24" height="24"/>        <path d="M3,12 C3,12 5.45454545,6 12,6 C16.9090909,6 21,12 21,12 C21,12 16.9090909,18 12,18 C5.45454545,18 3,12 3,12 Z" fill="#000000" fill-rule="nonzero" opacity="0.3"/>        <path d="M12,15 C10.3431458,15 9,13.6568542 9,12 C9,10.3431458 10.3431458,9 12,9 C13.6568542,9 15,10.3431458 15,12 C15,13.6568542 13.6568542,15 12,15 Z" fill="#000000" opacity="0.3"/>    </g></svg><!--end::Svg Icon--></span> </a>'
-
-                    html += '</div>'
-                    return html;
-                }
-            }],
+            ],
 
             "autoWidth": false,
 
@@ -294,53 +295,53 @@
             },
             dom: 'Bfrtip',
             buttons: [{
-                extend: 'pdfHtml5',
-                text: '{{ __('messages.export') }}',
-                title: $('h3').text(),
-                orientation: 'landscape',
-                pageSize: 'LEGAL',
-                exportOptions: {
-                    columns: ':visible:not(:last-child):not(:first-child)'
-                },
-                customize: function (doc) {
-                    doc.content[1].table.widths = Array(doc.content[1].table.body[0]
-                        .length + 1).join('*').split('');
-                    doc.defaultStyle.alignment = 'center';
-                    doc.styles.tableHeader.alignment = 'center';
+                    extend: 'pdfHtml5',
+                    text: '{{ __('messages.export') }}',
+                    title: $('h3').text(),
+                    orientation: 'landscape',
+                    pageSize: 'LEGAL',
+                    exportOptions: {
+                        columns: ':visible:not(:last-child):not(:first-child)'
+                    },
+                    customize: function(doc) {
+                        doc.content[1].table.widths = Array(doc.content[1].table.body[0]
+                            .length + 1).join('*').split('');
+                        doc.defaultStyle.alignment = 'center';
+                        doc.styles.tableHeader.alignment = 'center';
 
-                },
+                    },
 
-            }, {
-                extend: 'print',
-                text: '{{ __('messages.print_pdf') }}',
-                title: $('h3').text(),
-                // pageSize: 'LEGAL',
-                exportOptions: {
-                    columns: ':visible:not(:last-child):not(:first-child)',
+                }, {
+                    extend: 'print',
+                    text: '{{ __('messages.print_pdf') }}',
+                    title: $('h3').text(),
+                    // pageSize: 'LEGAL',
+                    exportOptions: {
+                        columns: ':visible:not(:last-child):not(:first-child)',
+                    },
+                }, {
+                    extend: 'excel',
+                    text: '{{ __('messages.Excel') }}',
+                    title: $('h3').text(),
+                    exportOptions: {
+                        columns: ':visible:not(:last-child):not(:first-child)'
+                    }
                 },
-            }, {
-                extend: 'excel',
-                text: '{{ __('messages.Excel') }}',
-                title: $('h3').text(),
-                exportOptions: {
-                    columns: ':visible:not(:last-child):not(:first-child)'
+                {
+                    extend: 'copy',
+                    text: '{{ __('messages.Copy') }}',
+                    title: $('h3').text(),
+                    exportOptions: {
+                        columns: ':visible:not(:last-child):not(:first-child)'
+                    }
                 }
-            },
-            {
-                extend: 'copy',
-                text: '{{ __('messages.Copy') }}',
-                title: $('h3').text(),
-                exportOptions: {
-                    columns: ':visible:not(:last-child):not(:first-child)'
-                }
-            }
 
             ],
 
         });
     });
 
-    $(document).on('click', '#search_btn', function () {
+    $(document).on('click', '#search_btn', function() {
         $('#inspections_datatable').DataTable().ajax.reload();
     });
 </script>

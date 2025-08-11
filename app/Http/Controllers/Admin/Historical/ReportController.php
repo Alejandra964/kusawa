@@ -112,7 +112,7 @@ class ReportController extends Controller
             }
         ]);
 
-        
+
 
         $status = [
             'no_data' => 0,
@@ -154,7 +154,7 @@ class ReportController extends Controller
 
     public function forkliftUsage(Request $request)
     {
-        $forklifts = Forklift::where('id','>',0);
+        $forklifts = Forklift::where('id', '>', 0);
 
         if ($request->has('warehouse') && $request->warehouse != null) {
             $forklifts = $forklifts->where('warehouse_id', $request->warehouse);
@@ -388,7 +388,7 @@ class ReportController extends Controller
                         }
                         break;
                     case 'crash detection':
-                        if (!in_array($driverUniqueId, $impacts_operators)) { 
+                        if (!in_array($driverUniqueId, $impacts_operators)) {
                             $eventsData['impacts_operators']++;
                             array_push($impacts_operators, $driverUniqueId);
                         }
@@ -451,31 +451,31 @@ class ReportController extends Controller
         return $forklift;
     }
 
-    public function getMaintenanceByEquipment(Request $request,$from,$to)
+    public function getMaintenanceByEquipment(Request $request, $from, $to)
     {
-        $maintenanceData = Forklift::where('id','>',0)
-        ->leftJoin('maintenances', function ($join) use ($from, $to) {
-            $join->on('forklifts.id', '=', 'maintenances.forklift_id')
-                ->where('maintenances.status', 1)
-                ->whereBetween('maintenances.created_at', [$from , $to ]);
-        })
-        ->select(
-            'forklifts.reg_no',
-            DB::raw('SUM(CASE WHEN maintenances.preventive = 0 THEN 1 ELSE 0 END) as general'),
-            DB::raw('SUM(CASE WHEN maintenances.preventive = 1 THEN 1 ELSE 0 END) as preventive'),
-            DB::raw('SUM(CASE WHEN maintenances.preventive = 2 THEN 1 ELSE 0 END) as corrective')
-        )
-        ->groupBy('forklifts.reg_no')
-        ->get()
-        ->mapWithKeys(function ($item) {
-            return [
-                $item->reg_no => [
-                    'general' => (int)$item->general,
-                    'preventive' => (int)$item->preventive,
-                    'corrective' => (int)$item->corrective
-                ]
-            ];
-        });
+        $maintenanceData = Forklift::where('id', '>', 0)
+            ->leftJoin('maintenances', function ($join) use ($from, $to) {
+                $join->on('forklifts.id', '=', 'maintenances.forklift_id')
+                    ->where('maintenances.status', 1)
+                    ->whereBetween('maintenances.created_at', [$from, $to]);
+            })
+            ->select(
+                'forklifts.reg_no',
+                DB::raw('SUM(CASE WHEN maintenances.preventive = 0 THEN 1 ELSE 0 END) as general'),
+                DB::raw('SUM(CASE WHEN maintenances.preventive = 1 THEN 1 ELSE 0 END) as preventive'),
+                DB::raw('SUM(CASE WHEN maintenances.preventive = 2 THEN 1 ELSE 0 END) as corrective')
+            )
+            ->groupBy('forklifts.reg_no')
+            ->get()
+            ->mapWithKeys(function ($item) {
+                return [
+                    $item->reg_no => [
+                        'general' => (int)$item->general,
+                        'preventive' => (int)$item->preventive,
+                        'corrective' => (int)$item->corrective
+                    ]
+                ];
+            });
         return $maintenanceData;
     }
 
@@ -485,48 +485,48 @@ class ReportController extends Controller
 
         $maintenanceData = Forklift::with(['device', 'maintenances' => function ($query) use ($from, $to) {
             $query->whereBetween('created_at', [$from, $to])
-                ->where('status', 0) 
+                ->where('status', 0)
                 ->whereIn('preventive', [0, 1])
-                ->orderBy('created_at', 'asc'); 
+                ->orderBy('created_at', 'asc');
         }])
-        ->get()
-        ->map(function ($forklift) use ($response) {
-            // Get current engine hours
-            $currentHours = 0;
-            if ($forklift->device) {
-                foreach ($response as $val) {
-                    if ($forklift->device->tc_device_id == $val->deviceId) {
-                        $currentHours = isset($val->attributes->io449)
-                            ? round($val->attributes->io449 / 3600)
-                            : 0;
-                        break;
+            ->get()
+            ->map(function ($forklift) use ($response) {
+                // Get current engine hours
+                $currentHours = 0;
+                if ($forklift->device) {
+                    foreach ($response as $val) {
+                        if ($forklift->device->tc_device_id == $val->deviceId) {
+                            $currentHours = isset($val->attributes->io449)
+                                ? round($val->attributes->io449 / 3600)
+                                : 0;
+                            break;
+                        }
                     }
                 }
-            }
 
-            // Get one maintenance of each type
-            $general = $forklift->maintenances->firstWhere('preventive', 0);
-            $preventive = $forklift->maintenances->firstWhere('preventive', 1);
+                // Get one maintenance of each type
+                $general = $forklift->maintenances->firstWhere('preventive', 0);
+                $preventive = $forklift->maintenances->firstWhere('preventive', 1);
 
-            // Calculate remaining hours
-            $generalRemaining = $general
-                ? max(0, $general->hours - ($currentHours - $general->engine_hours))
-                : 0;
+                // Calculate remaining hours
+                $generalRemaining = $general
+                    ? max(0, $general->hours - ($currentHours - $general->engine_hours))
+                    : 0;
 
-            $preventiveRemaining = $preventive
-                ? max(0, $preventive->hours - ($currentHours - $preventive->engine_hours))
-                : 0;
+                $preventiveRemaining = $preventive
+                    ? max(0, $preventive->hours - ($currentHours - $preventive->engine_hours))
+                    : 0;
 
-            return [
-                'reg_no' => $forklift->reg_no,
-                'general_remaining_hours' => $generalRemaining,
-                'preventive_remaining_hours' => $preventiveRemaining,
-                'current_engine_hours' => $currentHours,
-                'has_general' => !is_null($general),
-                'has_preventive' => !is_null($preventive)
-            ];
-        })
-        ->keyBy('reg_no');
+                return [
+                    'reg_no' => $forklift->reg_no,
+                    'general_remaining_hours' => $generalRemaining,
+                    'preventive_remaining_hours' => $preventiveRemaining,
+                    'current_engine_hours' => $currentHours,
+                    'has_general' => !is_null($general),
+                    'has_preventive' => !is_null($preventive)
+                ];
+            })
+            ->keyBy('reg_no');
 
         return response()->json($maintenanceData);
     }
@@ -885,7 +885,6 @@ class ReportController extends Controller
 
             $shift_hours = ($trip['totalDuration'] / $daysDifference) > 8 ? 16 : $shift_hours;
             $percent_utilization += (int) ($trip['totalDuration'] * 100 / ($shift_hours * $daysDifference));
-
         }
         $percent_utilization = $percent_utilization / $counter;
 
@@ -948,7 +947,7 @@ class ReportController extends Controller
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::yesterday()->toDateString();
         $from .= ' 04:00:00';
-        $to = date('Y-m-d 04:00:00', strtotime($to . " +1 day")); 
+        $to = date('Y-m-d 04:00:00', strtotime($to . " +1 day"));
 
         if ($request->has('forklift_id') && $request->forklift_id != null) {
             $events = Event::where('forklift_id', $request->forklift_id)
@@ -968,8 +967,7 @@ class ReportController extends Controller
                 ->whereBetween('event_time', [$from, $to])
                 ->with('forklift', 'operator', 'warehouse')
                 ->get();
-        }
-        else{
+        } else {
             $events = [];
         }
         return response()->json($events);
