@@ -73,11 +73,13 @@
             <div class="row">
                 <label class="col-md-1" style="  font-weight: bold;  margin-top: 10px;"
                     for="">{{ __('messages.from') }}:</label>
-                <input class="col-md-4 form-control " id="from" type="date" value="{{ date('Y-m-d',strtotime('-1 day')) }}">
+                <input class="col-md-4 form-control " id="from" type="date"
+                    value="{{ date('Y-m-d', strtotime('-1 day')) }}">
 
                 <label class="col-md-1" style="font-weight: bold;margin-left: 80px;margin-top: 10px;"
                     for="">{{ __('messages.to') }}:</label>
-                <input class="col-md-4 form-control" id="to" value="{{ date('Y-m-d',strtotime('-1 day')) }}" type="date">
+                <input class="col-md-4 form-control" id="to" value="{{ date('Y-m-d', strtotime('-1 day')) }}"
+                    type="date">
                 <div class="col-md-1">
                     <button id="search" class="btn btn-sm btn-primary mt-1">{{ __('messages.search') }}</button>
                 </div>
@@ -99,7 +101,7 @@
                             <thead>
                                 <tr>
                                     <th>Forklift ID</th>
-                                    <th>{{__('messages.use_hours')}}</th>
+                                    <th>{{ __('messages.use_hours') }}</th>
                                     <th>{{ __('messages.days_worked') }}</th>
                                 </tr>
                             </thead>
@@ -293,7 +295,7 @@
     $("#historical_stats_main_menu").addClass("menu-item-active");
     $("#historical_stats_productivity_menu").addClass("subsection-active-menu");
 
-    $("#search").on('click', function () {
+    $("#search").on('click', function() {
         grossUtilization()
         idle_events()
         fetchEquipmentHours()
@@ -302,11 +304,12 @@
 
     function utilization() {
         $.ajax({
-            url: "{{ url('admin/historical/stats/productivity/utilization') }}" + "/" + $("#from").val() + "/" + $("#to")
+            url: "{{ url('admin/historical/stats/productivity/utilization') }}" + "/" + $("#from").val() +
+                "/" + $("#to")
                 .val(),
             method: "GET",
             dataType: "json",
-            success: function (data) {
+            success: function(data) {
                 var percentage = 100 * data.fit / (data.fit + data.not)
                 var value = data.fit.toFixed(0);
                 var minValue = 0;
@@ -322,7 +325,7 @@
                 }, {
                     duration: 1500,
                     easing: "swing",
-                    step: function (p) {
+                    step: function(p) {
                         bar.css({
                             transform: "rotate(" + (45 + p * 1.8) + "deg)",
                         });
@@ -339,11 +342,12 @@
 
 
         $.ajax({
-            url: "{{ url('admin/historical/stats/productivity/idle/events') }}" + "/" + $("#from").val() + "/" + $("#to")
+            url: "{{ url('admin/historical/stats/productivity/idle/events') }}" + "/" + $("#from").val() +
+                "/" + $("#to")
                 .val(),
             method: "GET",
             dataType: "json",
-            success: function (data) {
+            success: function(data) {
                 $("#idle_events").html(data);
             }
         });
@@ -357,11 +361,12 @@
 
 
         $.ajax({
-            url: "{{ url('admin/historical/stats/productivity/gross/utilization') }}" + "/" + $("#from").val() + "/" + $(
-                "#to").val(),
+            url: "{{ url('admin/historical/stats/productivity/gross/utilization') }}" + "/" + $("#from")
+            .val() + "/" + $(
+                    "#to").val(),
             method: "GET",
             dataType: "json",
-            success: function (data) {
+            success: function(data) {
 
                 $("#heading_five").html(data.moving);
 
@@ -377,7 +382,7 @@
                 }, {
                     duration: 700,
                     easing: "swing",
-                    step: function (p) {
+                    step: function(p) {
                         bar1.css({
                             transform: "rotate(" + (45 + p * 1.8) +
                                 "deg)",
@@ -405,7 +410,7 @@
                     }, {
                         duration: 500,
                         easing: "swing",
-                        step: function (p) {
+                        step: function(p) {
                             $bar.css({
                                 transform: "rotate(" + (45 + p * 1.8) +
                                     "deg)",
@@ -427,13 +432,15 @@
 
     function fetchEquipmentHours() {
         $.ajax({
-            url: "{{ url('/admin/historical/equipment-hours/') }}" + "/" + $("#from").val() + "/" + $("#to").val(),
+            url: "{{ url('/admin/historical/equipment-hours/') }}" + "/" + $("#from").val() + "/" + $("#to")
+                .val(),
             type: 'GET',
-            success: function (response) {
+            success: function(response) {
                 console.log(response);
-                updateTable(response.forklift, response.averageWorkingHours, response.averageIgnition_count);
+                updateTable(response.forklift, response.averageWorkingHours, response
+                .averageIgnition_count);
             },
-            error: function (xhr) {
+            error: function(xhr) {
                 console.log('Error: ' + xhr.statusText);
             }
         });
@@ -442,7 +449,7 @@
     function updateTable(forkliftData, averageWorkingHours, averageIgnition_count) {
         $('#equipment_hours_data').empty();
 
-        forkliftData.forEach(function (usage) {
+        forkliftData.forEach(function(usage) {
             var row = '<tr>' +
                 '<td>' + usage.reg_no + '</td>' +
                 '<td>' + usage.working_hours.toFixed(2) + '</td>' +

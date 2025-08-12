@@ -17,6 +17,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use DateTime;
+
 class ReportController extends Controller
 {
 
@@ -94,7 +95,7 @@ class ReportController extends Controller
             ->with('bad')
             ->get();
 
-            // dd($response);
+        // dd($response);
         $data['observed'] = 0;
         $data['no_comments'] = 0;
 
@@ -463,7 +464,7 @@ class ReportController extends Controller
     public function maintenanceCount(Request $request, $from, $to)
     {
         $from .= " 04:00:00";
-        $to =  date('Y-m-d 04:00:00',strtotime($to . " +1 day"));
+        $to =  date('Y-m-d 04:00:00', strtotime($to . " +1 day"));
 
         // dd($from,$to);
         $query = Forklift::where('company_id', Auth::user()->company_id);
@@ -477,7 +478,7 @@ class ReportController extends Controller
 
         $forklifts['all'] = $query->count();
 
-        $forklifts['maintenance'] = $query->where('status','Maintenance')->get();
+        $forklifts['maintenance'] = $query->where('status', 'Maintenance')->get();
 
         $forklifts['preventive'] = Maintenance::whereIn('forklift_id', $forklift_id)
             ->where('preventive', 1)
@@ -999,7 +1000,6 @@ class ReportController extends Controller
             $current_date = date('Y-m-d', strtotime('-4 hours'));
             $from = $current_date . 'T04:00:00Z';
             $to = date('Y-m-d', strtotime($current_date . "+1 day")) . 'T04:00:00Z';
-
         }
 
         $fromDate = new DateTime($from);
@@ -1273,14 +1273,14 @@ class ReportController extends Controller
                 : 0;
             $score = number_format(
                 100 -
-                ($impactScore +
-                    $speedScore +
-                    $brakingScore +
-                    $idleScore +
-                    $accelerationScore +
-                    $corneringScore) +
-                (($value->daily_inspection * $weights['daily_checklist']) - $weights['daily_checklist']) +
-                ($document != 0 ? 0 : (0 - $weights['documentation'])),
+                    ($impactScore +
+                        $speedScore +
+                        $brakingScore +
+                        $idleScore +
+                        $accelerationScore +
+                        $corneringScore) +
+                    (($value->daily_inspection * $weights['daily_checklist']) - $weights['daily_checklist']) +
+                    ($document != 0 ? 0 : (0 - $weights['documentation'])),
                 2,
             );
 

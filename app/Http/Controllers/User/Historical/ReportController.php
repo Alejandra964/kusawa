@@ -555,11 +555,11 @@ class ReportController extends Controller
     public function getMaintenanceByEquipment(Request $request, $from, $to)
     {
         $from .= " 04:00:00";
-        $to =  date('Y-m-d 04:00:00',strtotime($to . " +1 day"));
+        $to =  date('Y-m-d 04:00:00', strtotime($to . " +1 day"));
         // dd($from,$to);
 
         $maintenanceData = Forklift::where('company_id', Auth::user()->company->id);
-        
+
         if ($request->has('warehouse') && $request->warehouse != null) {
             $maintenanceData = $maintenanceData->where('warehouse_id', $request->warehouse);
         }
@@ -585,7 +585,7 @@ class ReportController extends Controller
                     ]
                 ];
             });
-            // dd($maintenanceData,$from,$to);
+        // dd($maintenanceData,$from,$to);
         return $maintenanceData;
     }
 
@@ -1201,8 +1201,7 @@ class ReportController extends Controller
                 ->whereBetween('event_time', [$from, $to])
                 ->with('forklift', 'operator', 'warehouse')
                 ->get();
-        }
-        else{
+        } else {
             $events = [];
         }
 

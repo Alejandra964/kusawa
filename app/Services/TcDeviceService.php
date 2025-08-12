@@ -160,7 +160,7 @@ class TcDeviceService
             $latlongs[$i]['speed'] = $value->speed * 1.852;
             $latlongs[$i]['address'] = $value->address;
             // $latlongs[$i]['updatedTime'] = $dateTime->format('M d, Y H:i ');
-            $latlongs[$i]['updatedTime'] = date('M d, Y H:i',strtotime($value->serverTime . '-4 hours'));
+            $latlongs[$i]['updatedTime'] = date('M d, Y H:i', strtotime($value->serverTime . '-4 hours'));
             $latlongs[$i]['course'] = $value->course;
         }
         // dd($latlongs);
@@ -378,17 +378,17 @@ class TcDeviceService
         $geofences = static::curl('/api/geofences?', 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
         // dd($geofences);
         $geofences = json_decode($geofences->response);
-        
+
         $geofence_array = [];
-        if(count($geofences_ids) > 0){
+        if (count($geofences_ids) > 0) {
             foreach ($geofences as $key => $value) {
                 foreach ($geofences_ids as $geo_id) {
-                    if($value->id == $geo_id){
+                    if ($value->id == $geo_id) {
                         array_push($geofence_array, $value);
                     }
                 }
             }
-        }else{
+        } else {
             $geofence_array = $geofences;
         }
         $geofence_array = $this->geofences($geofence_array);
@@ -480,15 +480,15 @@ class TcDeviceService
         $geofences = static::curl('/api/geofences?', 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
         $geofences = json_decode($geofences->response);
         $geofence_array = [];
-        if(count($geofence_ids) > 0){
+        if (count($geofence_ids) > 0) {
             foreach ($geofences as $key => $value) {
                 foreach ($geofence_ids as $geo_id) {
-                    if($value->id == $geo_id){
+                    if ($value->id == $geo_id) {
                         array_push($geofence_array, $value);
                     }
                 }
             }
-        }else{
+        } else {
             $geofence_array = $geofences;
         }
         $geofences = $this->geofences($geofence_array);
@@ -500,7 +500,7 @@ class TcDeviceService
         $this->adminLogin();
         $sessionId = session('cookie');
         $events = [];
-        $data =  $device_ids . '&from=' . $from . '&to=' . $to ;
+        $data =  $device_ids . '&from=' . $from . '&to=' . $to;
         $events = static::curl('/api/reports/events?' . $data, 'GET', $sessionId, '', array('Content-Type: application/json', 'Accept: application/json'));
         $events = json_decode($events->response);
         $device_array = [];

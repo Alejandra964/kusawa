@@ -92,7 +92,7 @@ class DashboardController extends Controller
             ->leftJoin(DB::raw('(SELECT forklifts.id, GROUP_CONCAT(users.name) as operator_names FROM forklifts LEFT JOIN users ON FIND_IN_SET(users.id, forklifts.operator_id) > 0 GROUP BY forklifts.id) as operator_names'), 'forklifts.id', '=', 'operator_names.id')
             ->with('device', 'daily_checklist', 'company', 'warehouse', 'daily_observed.bad', 'last_time_checklist.operator');
 
-        $warehouses = User::where('type', "Forklift Operator")->where('company_id',Auth::user()->company_id)->pluck('warehouse_id')->toArray();
+        $warehouses = User::where('type', "Forklift Operator")->where('company_id', Auth::user()->company_id)->pluck('warehouse_id')->toArray();
         $warehouses = Warehouse::whereIn('id', $warehouses)->where('company_id', Auth::user()->company_id)->get();
         $warehouse_id = $request->warehouse_id ?? 0;
         if ($warehouse_id != 0) {
@@ -1311,7 +1311,7 @@ class DashboardController extends Controller
 
             foreach ($events as $d) {
                 // dd($d,$value);
-                if($d->warehouse_id != $value->id) {
+                if ($d->warehouse_id != $value->id) {
                     continue;
                 }
                 if ($d->event_type == "hardCornering") {
@@ -1909,7 +1909,7 @@ class DashboardController extends Controller
             ->orderBy('event_time')
             ->get();
 
-            // dd($fromDate, $toDate);
+        // dd($fromDate, $toDate);
 
         $operatorWorkingHours = [];
         $lastOperatorForklift = []; // Tracks last seen operator/forklift combination
@@ -1972,13 +1972,13 @@ class DashboardController extends Controller
         $companyOperators = User::where('company_id', $companyId)
             ->where('type', "Forklift Operator");
 
-            if ($request->has('warehouse') && request()->warehouse != null) {
-                $companyOperators = $companyOperators->where('warehouse_id', request()->warehouse);
-            }
-            
-            
-            $operators = $companyOperators->pluck('ibutton_key', 'id'); // key: operator id, value: ibutton_key
-            // dd($operators);
+        if ($request->has('warehouse') && request()->warehouse != null) {
+            $companyOperators = $companyOperators->where('warehouse_id', request()->warehouse);
+        }
+
+
+        $operators = $companyOperators->pluck('ibutton_key', 'id'); // key: operator id, value: ibutton_key
+        // dd($operators);
 
         $alarmWeights = Weight::where('company_id', $companyId)->pluck('value', 'name');
         $defaultWeights = [
@@ -2306,7 +2306,7 @@ class DashboardController extends Controller
         $parameters = array_merge($defaultParameters, $alarmParameters);
 
         // --- STEP 2: Set Time Range and Fetch Events ---
-         $current_date = date('Y-m-d', strtotime('-4 hours'));
+        $current_date = date('Y-m-d', strtotime('-4 hours'));
         $from = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours', strtotime($current_date . 'T00:00:00Z')));
         $to = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours', strtotime('now')));
 
