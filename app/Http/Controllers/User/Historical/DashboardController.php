@@ -15,6 +15,7 @@ use App\Models\User;
 use App\Models\Warehouse;
 use App\Models\WarehouseUsage;
 use App\Models\Weight;
+use App\Services\TcDeviceService;
 use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -31,9 +32,28 @@ class DashboardController extends Controller
         $from = $request->from ? Carbon::parse($request->from)->toDateString() : Carbon::yesterday()->toDateString();
         $to = $request->to ? Carbon::parse($request->to)->toDateString() : Carbon::yesterday()->toDateString();
 
+        // $service = new TcDeviceService();
+        // $positions  =  $service->devicePositions('deviceId=39','2025-07-20T00:00:00Z','2025-07-31T00:00:00Z');   
+
+        // $positions = DB::connection('server_db')->table('tc_positions')
+        //     ->where('deviceId', 39)
+        //     ->whereBetween('serverTime', ['2025-07-01 00:00:00', '2025-07-31 00:00:00'])
+        //     ->get();
+
+        // foreach ($positions as $key => $value) {
+        //     // dd($value);
+        //     print_r(json_decode($value->attributes)->io449 ?? "n/a");
+        //     print_r(PHP_EOL);
+        // }
+        // die();
+        
 
         $forklift_ids = Forklift::where('company_id', Auth::user()->company_id)->pluck('id')->toArray();
         // dd($from,$to,$forklift_ids);
+
+        $warehouseIds = Warehouse::where('company_id', Auth::user()->company_id)
+            ->pluck('id')
+            ->toArray();
 
 
         $query = ForkliftUsage::query()
@@ -82,6 +102,7 @@ class DashboardController extends Controller
                    FROM forklift_usages 
                    JOIN warehouses 
                        ON JSON_CONTAINS(forklift_usages.warehouse_ids, CAST(warehouses.id AS JSON)) 
+                        WHERE warehouses.id IN (' . implode(',', $warehouseIds) . ')
                    GROUP BY forklift_usages.forklift_id) as warehouse_names'),
                 'forklift_usages.forklift_id',
                 '=',
@@ -195,6 +216,7 @@ class DashboardController extends Controller
         $to = $request->to ? Carbon::parse($request->to)->toDateString() :  Carbon::yesterday()->toDateString();
         $operator_ids = User::where('company_id', Auth::user()->company_id)->where('type', 'Forklift Operator')->pluck('id')->toArray();
 
+        // dd( Auth::user()->company_id);
         // $query = OperatorUsage::whereBetween('operator_usages.usage_date', [$from, $to])
         //     // ->with('events')
         //     ->whereIn('operator_usages.operator_id', $operator_ids)
@@ -1027,7 +1049,7 @@ class DashboardController extends Controller
         $forklift_ids = Forklift::where('company_id', Auth::user()->company_id)->pluck('id')->toArray();
 
         $warehouse = WarehouseUsage::whereBetween('usage_date', [$from, $to])
-            ->with('events', 'warehouse')
+            ->with('warehouse')
             ->where(function ($query) use ($forklift_ids) {
                 foreach ($forklift_ids as $id) {
                     $query->orWhereRaw("JSON_CONTAINS(warehouse_usages.forklift_ids, ?, '$')", [json_encode($id)]);
@@ -1903,8 +1925,8 @@ class DashboardController extends Controller
             ->orderByRaw("FIELD(id, " . implode(',', $sortedIds) . ")");
 
         $warehouse_id = 0;
-        if (isset($request->warehouse_id) && $request->warehouse_id != 0) {
-            $warehouse_id = $request->warehouse_id;
+        if (isset($request->warehouse) && $request->warehouse != 0) {
+            $warehouse_id = $request->warehouse;
             $operatorQuery->where('warehouse_id', $warehouse_id);
         }
 

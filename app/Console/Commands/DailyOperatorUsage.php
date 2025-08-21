@@ -183,6 +183,7 @@ class DailyOperatorUsage extends Command
             $operatorId = $event->operator_id;
             $forkliftId = $event->forklift_id;
 
+            // dd($events->toArray());
             // Initialize if not exists
             if (!isset($operatorWorkingHours[$operatorId])) {
                 $operatorWorkingHours[$operatorId] = [

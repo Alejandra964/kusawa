@@ -969,6 +969,7 @@ class ReportController extends Controller
 
             $total += $score;
         }
+        // dd($data);
         $data['avg'] = number_format(($total / count($forklift)), 1);
         return $data;
     }

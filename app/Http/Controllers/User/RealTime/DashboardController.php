@@ -16,7 +16,7 @@ use App\Models\Warehouse;
 use App\Models\Weight;
 use App\Services\TcDeviceService;
 use Carbon\Carbon;
-use DB;
+use Illuminate\Support\Facades\DB;
 use DateTime;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -1702,10 +1702,12 @@ class DashboardController extends Controller
         ];
 
         $events = Event::whereBetween('event_time', [$from, $to])
-            ->whereIn('event_type', $eventTypes)
+            // ->whereIn('event_type', $eventTypes)
             ->whereIn('forklift_id', $forklifts)
             ->orderBy('event_time')
             ->get();
+
+        // dd($from, $to, $events[0],$events[count($events) -1]);
 
         // Organize events by forklift id.
         $forkliftEvents = [];
@@ -1742,7 +1744,6 @@ class DashboardController extends Controller
             }
         }
 
-        // --- STEP 4: Compute Event Counts per Forklift ---
         $eventCounts = [];
         foreach ($forkliftEvents as $forkliftId => $fkEvents) {
             foreach ($eventTypes as $type) {
@@ -1893,6 +1894,7 @@ class DashboardController extends Controller
         $warehouses = Warehouse::where('company_id', Auth::user()->company_id)->get();
 
 
+        // dd($response);
         if ($request->ajax()) {
             return [$response, $parameters];
         }
@@ -1903,65 +1905,124 @@ class DashboardController extends Controller
 
     public function calculateOperatorWorkingHours($fromDate, $toDate, $operators_keys)
     {
-        // Get all events in chronological order between dates
+        // Get all events in order
         $events = Event::whereBetween('event_time', [$fromDate, $toDate])
             ->whereIn('operator_key', $operators_keys)
             ->orderBy('event_time')
             ->get();
 
-        // dd($fromDate, $toDate);
-
         $operatorWorkingHours = [];
-        $lastOperatorForklift = []; // Tracks last seen operator/forklift combination
+        $lastIo449 = [];              // last io449 per forklift
+        $currentOperator = [];        // current active operator per forklift
 
         foreach ($events as $event) {
             $position = json_decode($event->position, true);
-            $attributes = json_decode($position['attributes'] ?? '{}', true);
-
-            $currentIo449 = $attributes['io449'] ?? 0;
-            $operatorId = $event->operator_id;
-            $forkliftId = $event->forklift_id;
-
-            // Initialize if not exists
-            if (!isset($operatorWorkingHours[$operatorId])) {
-                $operatorWorkingHours[$operatorId] = [
-                    'total_hours' => 0,
-                    'forklifts' => []
-                ];
+            if (!isset($position['attributes'])) {
+                continue;
             }
 
-            if (!isset($operatorWorkingHours[$operatorId]['forklifts'][$forkliftId])) {
-                $operatorWorkingHours[$operatorId]['forklifts'][$forkliftId] = [
-                    'hours' => 0,
-                    'last_io449' => null
-                ];
+            $attributes = json_decode($position['attributes'], true);
+            if (!isset($attributes['io449'])) {
+                continue;
             }
 
-            $currentForkliftData = &$operatorWorkingHours[$operatorId]['forklifts'][$forkliftId];
+            $currentIo449 = (int) $attributes['io449'];
+            $forkliftId   = $event->forklift_id;
+            $operatorId   = $event->operator_id;
 
-            // If we have a previous reading for this operator/forklift combo
-            if ($currentForkliftData['last_io449'] !== null) {
-                $hoursDifference = ($currentIo449 - $currentForkliftData['last_io449']) / 3600;
+            // --- Driver change handling ---
+            if (!isset($currentOperator[$forkliftId]) || $currentOperator[$forkliftId] !== $operatorId) {
+                // Switch driver for this forklift
+                $currentOperator[$forkliftId] = $operatorId;
+                $lastIo449[$forkliftId] = $currentIo449;
+                continue; // skip until we have next difference
+            }
 
-                // Only add positive differences (ignore counter resets or invalid data)
-                if ($hoursDifference > 0) {
-                    $currentForkliftData['hours'] += $hoursDifference;
-                    $operatorWorkingHours[$operatorId]['total_hours'] += $hoursDifference;
+            // --- If same driver continues, calculate difference ---
+            if (isset($lastIo449[$forkliftId])) {
+                $diff = $currentIo449 - $lastIo449[$forkliftId];
+                if ($diff > 0) {
+                    if (!isset($operatorWorkingHours[$operatorId])) {
+                        $operatorWorkingHours[$operatorId] = 0;
+                    }
+                    $operatorWorkingHours[$operatorId] += $diff;
                 }
             }
 
-            // Update last io449 value for this operator/forklift combo
-            $currentForkliftData['last_io449'] = $currentIo449;
+            $lastIo449[$forkliftId] = $currentIo449;
         }
 
-        // Simplify the output if needed (just total hours per operator)
-        $result = [];
-        foreach ($operatorWorkingHours as $operatorId => $data) {
-            $result[$operatorId] = $data['total_hours'];
+        // Convert seconds → hours
+        foreach ($operatorWorkingHours as $operatorId => $seconds) {
+            $operatorWorkingHours[$operatorId] = $seconds / 3600;
         }
 
-        return $result;
+        return $operatorWorkingHours;
     }
+
+
+    // public function calculateOperatorWorkingHours($fromDate, $toDate, $operators_keys)
+    // {
+    //     // dd($fromDate,$toDate,$operators_keys);  
+    //     // Get all events in chronological order between dates
+    //     $events = Event::whereBetween('event_time', [$fromDate, $toDate])
+    //         ->whereIn('operator_key', $operators_keys)
+    //         ->orderBy('event_time')
+    //         ->get();
+
+    //     // dd($fromDate, $toDate, $events[0],$events[count($events) -1]);
+
+    //     $operatorWorkingHours = [];
+    //     $lastOperatorForklift = []; // Tracks last seen operator/forklift combination
+
+    //     foreach ($events as $event) {
+    //         $position = json_decode($event->position, true);
+    //         $attributes = json_decode($position['attributes'] ?? '{}', true);
+
+    //         $currentIo449 = $attributes['io449'] ?? 0;
+    //         $operatorId = $event->operator_id;
+    //         $forkliftId = $event->forklift_id;
+
+    //         // Initialize if not exists
+    //         if (!isset($operatorWorkingHours[$operatorId])) {
+    //             $operatorWorkingHours[$operatorId] = [
+    //                 'total_hours' => 0,
+    //                 'forklifts' => []
+    //             ];
+    //         }
+
+    //         if (!isset($operatorWorkingHours[$operatorId]['forklifts'][$forkliftId])) {
+    //             $operatorWorkingHours[$operatorId]['forklifts'][$forkliftId] = [
+    //                 'hours' => 0,
+    //                 'last_io449' => null
+    //             ];
+    //         }
+
+    //         $currentForkliftData = &$operatorWorkingHours[$operatorId]['forklifts'][$forkliftId];
+
+    //         // If we have a previous reading for this operator/forklift combo
+    //         if ($currentForkliftData['last_io449'] !== null) {
+    //             $hoursDifference = ($currentIo449 - $currentForkliftData['last_io449']) / 3600;
+
+    //             // Only add positive differences (ignore counter resets or invalid data)
+    //             if ($hoursDifference > 0) {
+    //                 $currentForkliftData['hours'] += $hoursDifference;
+    //                 $operatorWorkingHours[$operatorId]['total_hours'] += $hoursDifference;
+    //             }
+    //         }
+
+    //         // Update last io449 value for this operator/forklift combo
+    //         $currentForkliftData['last_io449'] = $currentIo449;
+    //     }
+
+    //     // Simplify the output if needed (just total hours per operator)
+    //     $result = [];
+    //     foreach ($operatorWorkingHours as $operatorId => $data) {
+    //         $result[$operatorId] = $data['total_hours'];
+    //     }
+
+    //     return $result;
+    // }
 
     function scoringOperator(Request $request)
     {
@@ -2564,11 +2625,16 @@ class DashboardController extends Controller
         }
         // dd($warehouse_scores);
 
-        foreach ($response as $warehouse) {
+        foreach ($response as $key => $warehouse) {
+            // dd($warehouse_scores, $warehouse);
+            if (!isset($warehouse_scores[$warehouse->id])) {
+                unset($response[$key]); // remove this warehouse
+                continue;
+            }
             $warehouse->score_details = $warehouse_scores[$warehouse->id];
             $warehouse->hours = isset($warehouse_hours[$warehouse->id]) ? $warehouse_hours[$warehouse->id] : 0;
         }
-        // dd($warehouse_hours,$response);
+        // dd($warehouse_hours,$response,$warehouse_forklift);
 
         // dd($response->toArray());
 

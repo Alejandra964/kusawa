@@ -132,7 +132,6 @@ class TcDeviceService
         foreach ($data as $value) {
             array_push($latlongs, [$value->latitude, $value->longitude]);
         }
-        // dd($latlongs);
         return $latlongs;
     }
     public function playback($id, $fromTime, $toTime)
