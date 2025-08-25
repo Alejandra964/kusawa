@@ -18,7 +18,7 @@ use App\Models\Weight;
 use App\Services\TcDeviceService;
 use Carbon\Carbon;
 use DateTime;
-use DB;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 
 class ReportController extends Controller
@@ -401,6 +401,10 @@ class ReportController extends Controller
 
     public function countChecklists($from, $to)
     {
+        $from = $from . ' 04:00:00';
+        $to = date('Y-m-d 04:00:00', strtotime($to . " +1 day"));
+
+
         $inspections = ForkliftInspection::where('rotuine', 1)
             ->whereDate('forklift_inspections.created_at', '>=', $from)
             ->whereDate('forklift_inspections.created_at', '<=', $to)
@@ -441,13 +445,36 @@ class ReportController extends Controller
 
     public function inspection_operator($from, $to)
     {
-        $operator = OperatorUsage::whereBetween('usage_date', [$from, $to])->with('user')->get();
+        // $operator = OperatorUsage::whereBetween('usage_date', [$from, $to])->with('user')->get();
+        $from = $from . ' 04:00:00';
+        $to = date('Y-m-d 04:00:00', strtotime($to . " +1 day"));
+
+
+
+        $operator = ForkliftInspection::where('rotuine', 1)
+            ->whereDate('forklift_inspections.created_at', '>=', $from)
+            ->whereDate('forklift_inspections.created_at', '<=', $to)
+            ->with('operator')
+            ->get();
+
+
         return $operator;
     }
 
     public function forklift_operator($from, $to)
     {
-        $forklift = ForkliftUsage::whereBetween('usage_date', [$from, $to])->get();
+        // $forklift = ForkliftUsage::whereBetween('usage_date', [$from, $to])->get();
+          $from = $from . ' 04:00:00';
+        $to = date('Y-m-d 04:00:00', strtotime($to . " +1 day"));
+
+
+
+        $forklift = ForkliftInspection::where('rotuine', 1)
+            ->whereDate('forklift_inspections.created_at', '>=', $from)
+            ->whereDate('forklift_inspections.created_at', '<=', $to)
+            ->with('forklift')
+            ->get();
+
         return $forklift;
     }
 

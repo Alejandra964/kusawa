@@ -16,11 +16,11 @@ use App\Models\Shift;
 use App\Models\User;
 use App\Models\Warehouse;
 use App\Models\Weight;
-use Auth;
+use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
 use DateTime;
 use App\Services\TcDeviceService;
-use DB;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use phpseclib3\Crypt\RC2;
 
@@ -488,6 +488,10 @@ class ReportController extends Controller
         }
         $forkliftId = $forkliftId->pluck('id')->toArray();
 
+        $from = $from . ' 04:00:00';
+        $to = date('Y-m-d 04:00:00', strtotime($to . " +1 day"));
+
+
         $inspections = ForkliftInspection::where('rotuine', 1)
             ->whereIn('forklift_id', $forkliftId)
             ->whereDate('forklift_inspections.created_at', '>=', $from)
@@ -534,21 +538,56 @@ class ReportController extends Controller
         }
         $operator_id = $operator_id->pluck('id')->toArray();
 
-        $operator = OperatorUsage::whereBetween('usage_date', [$from, $to])
+        $forkliftId = Forklift::where('company_id', Auth::user()->company->id);
+        if (request()->has('warehouse') && request()->warehouse != null) {
+            $forkliftId = $forkliftId->where('warehouse_id', request()->warehouse);
+        }
+        $forkliftId = $forkliftId->pluck('id')->toArray();
+
+        $from = $from . ' 04:00:00';
+        $to = date('Y-m-d 04:00:00', strtotime($to . " +1 day"));
+
+
+
+        $operator = ForkliftInspection::where('rotuine', 1)
+            ->whereIn('forklift_id', $forkliftId)
             ->whereIn('operator_id', $operator_id)
-            ->with('user')
+            ->whereDate('forklift_inspections.created_at', '>=', $from)
+            ->whereDate('forklift_inspections.created_at', '<=', $to)
+            ->with('operator')
             ->get();
+
+
+        // $operator = OperatorUsage::whereBetween('usage_date', [$from, $to])
+        //     ->whereIn('operator_id', $operator_id)
+        //     ->with('user')
+        //     ->get();
+        // dd(count($operator));
+
         return $operator;
     }
 
     public function forklift_operator(Request $request, $from, $to)
     {
         $forkliftId = Forklift::where('company_id', Auth::user()->company->id);
-        if ($request->has('warehouse') && request()->warehouse != null) {
+        if (request()->has('warehouse') && request()->warehouse != null) {
             $forkliftId = $forkliftId->where('warehouse_id', request()->warehouse);
         }
         $forkliftId = $forkliftId->pluck('id')->toArray();
-        $forklift = ForkliftUsage::whereBetween('usage_date', [$from, $to])->with('forklift')->whereIn('forklift_id', $forkliftId)->get();
+
+        $from = $from . ' 04:00:00';
+        $to = date('Y-m-d 04:00:00', strtotime($to . " +1 day"));
+
+
+
+        $forklift = ForkliftInspection::where('rotuine', 1)
+            ->whereIn('forklift_id', $forkliftId)
+            ->whereDate('forklift_inspections.created_at', '>=', $from)
+            ->whereDate('forklift_inspections.created_at', '<=', $to)
+            ->with('forklift')
+            ->get();
+
+
         return $forklift;
     }
 

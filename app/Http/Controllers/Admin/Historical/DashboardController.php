@@ -15,7 +15,7 @@ use App\Models\Warehouse;
 use App\Models\WarehouseUsage;
 use App\Models\Weight;
 use Carbon\Carbon;
-use DB;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Auth;
@@ -900,7 +900,6 @@ class DashboardController extends Controller
         $forklift_ids = Forklift::pluck('id');
 
         $warehouse = WarehouseUsage::whereBetween('usage_date', [$from, $to])->with('warehouse')
-            // ->with('events')
             ->paginate($request->input('perPage', 10));
         // dd($warehouse);
         if ($warehouse->isEmpty()) {
@@ -1780,8 +1779,8 @@ class DashboardController extends Controller
             ->orderByRaw("FIELD(id, " . implode(',', $sortedIds) . ")");
 
         $warehouse_id = 0;
-        if (isset($request->warehouse_id) && $request->warehouse_id != 0) {
-            $warehouse_id = $request->warehouse_id;
+        if (isset($request->warehouse) && $request->warehouse != 0) {
+            $warehouse_id = $request->warehouse;
             $operatorQuery->where('warehouse_id', $warehouse_id);
         }
 

@@ -360,10 +360,20 @@
                 var operators = [];
                 var inspectionOperator = [];
 
-                data.forEach(function(operator) {
-                    operators.push(operator.user ? operator.user.name : '');
-                    inspectionOperator.push(operator.inspection_count);
+
+                data.forEach(function(inspection) {
+                    const name = inspection.operator ? inspection.operator.name : '';
+
+                    const index = operators.indexOf(name);
+
+                    if (index === -1) {
+                        operators.push(name);
+                        inspectionOperator.push(1);
+                    } else {
+                        inspectionOperator[index] += 1;
+                    }
                 });
+
 
                 if (inspectionOperatorChart) {
                     inspectionOperatorChart.destroy();
@@ -407,9 +417,9 @@
                                 return value.toFixed(0); // Keep one decimal for clarity
                             }
                         },
-                        min: 0, // Adjust as needed
-                        max: 3, // Adjust as needed
-                        tickAmount: 3,
+                        // min: 0, // Adjust as needed
+                        // max: 3, // Adjust as needed
+                        // tickAmount: 3,
                     },
                     fill: {
                         opacity: 1
@@ -450,9 +460,18 @@
                 var operators = [];
                 var forkliftInspection = [];
 
-                data.forEach(function(operator) {
-                    operators.push(operator.forklift ? operator.forklift.reg_no : '');
-                    forkliftInspection.push(operator.inspection_count);
+
+                data.forEach(function(inspection) {
+                    const name = inspection.forklift ? inspection.forklift.reg_no : '';
+
+                    const index = operators.indexOf(name);
+
+                    if (index === -1) {
+                        operators.push(name);
+                        forkliftInspection.push(1);
+                    } else {
+                        forkliftInspection[index] += 1;
+                    }
                 });
 
                 console.log(operators);
@@ -502,8 +521,8 @@
                             },
                         },
                         min: 0, // Adjust as needed
-                        max: 3, // Adjust as needed
-                        tickAmount: 3,
+                        // max: 3, // Adjust as needed
+                        // tickAmount: 3,
                     },
                     fill: {
                         opacity: 1
