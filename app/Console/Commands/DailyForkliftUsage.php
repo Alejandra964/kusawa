@@ -9,7 +9,7 @@ use App\Models\Maintenance;
 use App\Models\Shift;
 use App\Services\TcDeviceService;
 use Carbon\Carbon;
-use DB;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Console\Command;
 use DateTime;
 
@@ -95,6 +95,14 @@ class DailyForkliftUsage extends Command
             $preventiveMaintenanceCount = 0;
             $generalMaintenanceCount = 0;
             $travelingHours = 0;
+
+            $inspectionCount = DB::table('forklift_inspections')
+                ->where('rotuine', 1)
+                ->whereBetween('created_at', [$fromDate, $toDate])
+                ->where('forklift_id', $forkliftId)
+                ->count();
+
+
 
             $device = null;
             $forklift = null;
