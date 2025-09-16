@@ -439,20 +439,20 @@ class DashboardController extends Controller
        $query = ForkliftUsage::whereBetween('forklift_usages.usage_date', [$from, $to])
             ->whereIn('forklift_usages.forklift_id', $forklift_ids)
             ->leftJoin('forklifts', 'forklift_usages.forklift_id', '=', 'forklifts.id')
-            ->leftJoin(
-                DB::raw('(
-                    SELECT 
-                        forklift_usages.forklift_id, 
-                        GROUP_CONCAT(DISTINCT users.name ORDER BY users.name) as operator_names 
-                    FROM forklift_usages
-                    LEFT JOIN users 
-                        ON JSON_CONTAINS(forklift_usages.operator_ids, CAST(users.id AS JSON))
-                    GROUP BY forklift_usages.forklift_id
-                ) as operator_names'),
-                'forklift_usages.forklift_id',
-                '=',
-                'operator_names.forklift_id'
-            )
+            // ->leftJoin(
+            //     DB::raw('(
+            //         SELECT 
+            //             forklift_usages.forklift_id, 
+            //             GROUP_CONCAT(DISTINCT users.name ORDER BY users.name) as operator_names 
+            //         FROM forklift_usages
+            //         LEFT JOIN users 
+            //             ON JSON_CONTAINS(forklift_usages.operator_ids, CAST(users.id AS JSON))
+            //         GROUP BY forklift_usages.forklift_id
+            //     ) as operator_names'),
+            //     'forklift_usages.forklift_id',
+            //     '=',
+            //     'operator_names.forklift_id'
+            // )
             ->leftJoin(
                 DB::raw('(SELECT forklift_usages.forklift_id, 
                         GROUP_CONCAT(DISTINCT warehouses.name ORDER BY warehouses.name) as warehouse_names 
