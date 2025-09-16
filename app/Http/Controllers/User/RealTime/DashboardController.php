@@ -99,7 +99,10 @@ class DashboardController extends Controller
             $forkliftQuery->where('warehouse_id', $warehouse_id);
         }
 
-        $forklift = $forkliftQuery->paginate($request->input('perPage', 10));
+        $perPage = $request->input('perPage', 10);
+        // dd($perPage ?? 10);
+        $perPage = $perPage ?? 10;
+        $forklift = $forkliftQuery->paginate($perPage);
 
         $current_date = date('Y-m-d', strtotime('-4 hours'));
         $from = date('Y-m-d\TH:i:s\Z', strtotime('+4 hours', strtotime($current_date . 'T00:00:00Z')));
@@ -223,7 +226,6 @@ class DashboardController extends Controller
 
             $groupedResponse = array_values($groupedResponse);
 
-            $perPage = $request->input('perPage', 10);
             $currentPage = $request->input('page', 1);
             $offset = ($currentPage - 1) * $perPage;
             $paginatedData = array_slice($groupedResponse, $offset, $perPage);
@@ -238,6 +240,7 @@ class DashboardController extends Controller
                     'query' => $request->query(),
                 ]
             );
+            // dd($paginatedData,$groupedResponse);
 
             return view('user.real_time.bywarehouse.operational.control', compact('response', 'forklift', 'warehouses', 'warehouse_id'));
         }
@@ -275,7 +278,11 @@ class DashboardController extends Controller
             $forkliftQuery->where('warehouse_id', $warehouse_id);
         }
 
-        $forklift = $forkliftQuery->paginate($request->input('perPage', 10));
+
+        $perPage = $request->input('perPage', 10);
+        // dd($perPage ?? 10);
+        $perPage = $perPage ?? 10;
+        $forklift = $forkliftQuery->paginate($perPage);
 
         $device_ids = '';
         $data = $this->TcDeviceService->positions();
@@ -381,7 +388,6 @@ class DashboardController extends Controller
             $groupedResponse = array_values($groupedResponse);
 
             // Paginate the grouped data
-            $perPage = $request->input('perPage', 10);
             $currentPage = $request->input('page', 1);
             $offset = ($currentPage - 1) * $perPage;
             $paginatedData = array_slice($groupedResponse, $offset, $perPage);
@@ -442,10 +448,14 @@ class DashboardController extends Controller
             $forkliftQuery->where('warehouse_id', $warehouse_id);
         }
 
+
+        $perPage = $request->input('perPage', 10);
+        $perPage = $perPage ?? 10;
+
         if ($request->has('by_warehouse')) {
             $forklift = $forkliftQuery->get();
         } else {
-            $forklift = $forkliftQuery->paginate($request->input('perPage', 10));
+            $forklift = $forkliftQuery->paginate($perPage);
         }
         // dd($forklift);
 
@@ -719,7 +729,6 @@ class DashboardController extends Controller
 
             $groupedResponse = array_values($groupedResponse);
 
-            $perPage = $request->input('perPage', 10);
             $currentPage = $request->input('page', 1);
             $offset = ($currentPage - 1) * $perPage;
             $paginatedData = array_slice($groupedResponse, $offset, $perPage);
@@ -771,7 +780,10 @@ class DashboardController extends Controller
             $forkliftQuery->where('warehouse_id', $warehouse_id);
         }
 
-        $forklift = $forkliftQuery->paginate($request->input('perPage', 10));
+        $perPage = $request->input('perPage', 10);
+        $perPage = $perPage ?? 10;
+
+        $forklift = $forkliftQuery->paginate($perPage);
 
         $device_ids = '';
         $data = $this->TcDeviceService->positions();
@@ -889,7 +901,6 @@ class DashboardController extends Controller
             $groupedResponse = array_values($groupedResponse);
 
             // Paginate the grouped data
-            $perPage = $request->input('perPage', 10);
             $currentPage = $request->input('page', 1);
             $offset = ($currentPage - 1) * $perPage;
             $paginatedData = array_slice($groupedResponse, $offset, $perPage);
@@ -1046,6 +1057,10 @@ class DashboardController extends Controller
             $warehouse_id = $request->warehouse_id;
             $forkliftQuery->where('warehouse_id', $warehouse_id);
         }
+
+         $perPage = $request->input('perPage', 10);
+        $perPage = $perPage ?? 10;
+
         $forklift = $forkliftQuery->paginate($request->input('perPage', 10));
 
         $device_ids = '';
@@ -1137,6 +1152,9 @@ class DashboardController extends Controller
             $warehouse_id = $request->warehouse_id;
             $operatorQuery->where('warehouse_id', $warehouse_id);
         }
+         $perPage = $request->input('perPage', 10);
+        $perPage = $perPage ?? 10;
+
         $operator = $operatorQuery->paginate($request->input('perPage', 10));
 
         $device_ids = [];
@@ -1834,6 +1852,29 @@ class DashboardController extends Controller
                 $finalScores[$forkliftId]['details'][$weightKey] = $eventScore;
                 $finalScores[$forkliftId]['final'] += $eventScore;
             }
+        }
+
+        foreach ($finalScores as $forkliftId => &$scoreData) {
+            $user = (clone $companyForklifts)->where('id', $forkliftId)->first();
+            // dd($companyOperators->get());
+            $now = Carbon::now();
+            $docScore = $weights['documentation'];
+            $expired = 0;
+            $totalDocs = 2;
+
+            if ($user && ($user->gas_certificate == null || $user->gas_certificate_expiry == null || strtotime($user->gas_certificate_expiry) < time())) {
+                $expired++;
+            }
+            if ($user && ($user->ability_certificate == null || $user->ability_certificate_expiry == null || strtotime($user->ability_certificate_expiry) < time())) {
+                $expired++;
+            }
+           
+
+            $docScore = $docScore * (($totalDocs - $expired) / $totalDocs);
+
+            $scoreData['details']['documentation'] = number_format($docScore, 2);
+            $scoreData['final'] = array_sum($scoreData['details']);
+            // dd($docScore, $totalDocs, $expired, $user, $scoreData);
         }
 
         // dd($finalScores);

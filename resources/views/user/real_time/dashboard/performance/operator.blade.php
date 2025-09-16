@@ -755,6 +755,22 @@
 
                                                         </tr>
                                     @endforeach
+                                    <tr class="bg-gray-200 font-bold">
+                                        @php($collection = collect($response))
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td>Average</td>
+                                        <td>{{ number_format($collection->avg('impacts'), 2) }}</td>
+                                        <td>{{ number_format($collection->avg('idle'), 2) }}</td>
+                                        <td>{{ number_format($collection->avg('speed'), 2) }}</td>
+                                        <td>{{ number_format($collection->avg('braking'), 2) }}</td>
+                                        <td>{{ number_format($collection->avg('total_inspection'), 2) }}</td>
+                                        <td>{{ number_format($collection->avg('totalExitGeofence'), 2) }}</td>
+                                        <td>{{ number_format($collection->avg('cornering'), 2) }}</td>
+                                        <td>{{ number_format($collection->avg('accelerations'), 2) }}</td>
+                                        <td></td>
+                                    </tr>
                     </tbody>
                     </table>
                 </div>

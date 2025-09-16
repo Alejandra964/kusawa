@@ -222,8 +222,8 @@ class Forklift extends Model
     {
         return $this->hasOne(Maintenance::class, 'forklift_id')
             ->where('preventive', 2)
-            ->where('status', 0)
-            ->whereDate('maintenance_at', '<', date('Y-m-d', strtotime('+ ' . $this->duration . ' days')));
+            // ->where('status', 0)
+            ->whereDate('created_at', '<', date('Y-m-d', strtotime('-4 hours')));
     }
 
     public function pending_maintenance()
