@@ -387,7 +387,7 @@
                                 </div>
                                 
                                 <div class="col-md-2">
-                                    <a href="{{ request()->fullUrlWithQuery(['by_warehouse' => true]) }}"
+                                    <a href="{{ request()->fullUrlWithQuery(['by_warehouse' => true, 'page' => 1]) }}"
                                         class="btn text-light"
                                         style="background-color:#6B869B; border-radius: 20px;">{{ __('messages.by_warehouse') }}</a>
                                 </div>

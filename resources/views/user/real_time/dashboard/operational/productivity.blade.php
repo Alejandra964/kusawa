@@ -278,7 +278,7 @@
                                 </div>
 
                                 <div class="col-md-2">
-                                    <a href="{{ request()->fullUrlWithQuery(['by_warehouse' => true]) }}"
+                                    <a href="{{ request()->fullUrlWithQuery(['by_warehouse' => true, 'page' => 1]) }}"
                                         class="btn text-light"
                                         style="background-color:#6B869B; border-radius: 20px;">{{ __('messages.by_warehouse') }}</a>
                                 </div>
@@ -559,7 +559,7 @@
                                             </div>
                                         </th>
 
-                                        <th width="20%" class="th-lg" scope="col">
+                                        {{-- <th width="20%" class="th-lg" scope="col">
                                             <div>
                                                 <svg width="24" height="23" viewBox="0 0 24 23"
                                                     fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -624,7 +624,7 @@
                                                 </svg>
                                                 <span style="color:white"> {{ __('messages.movement_hours') }}</span>
                                             </div>
-                                        </th>
+                                        </th> --}}
 
 
 
@@ -857,15 +857,13 @@
                                             <td>0 kg</td>
                                             <td>{{ number_format($value->distanceTravelled, 2) }} km</td>
 
-
-                                            <td>{{ $value->working_hours ? number_format($value->working_hours /24, 1) : '0' }}%
+                                            <td>{{ $value->working_hours ? number_format($value->working_hours *100 /24, 2) : '0' }}%
                                             </td>
-
                                             
                                             <td>{{ $value->working_hours ? number_format($value->working_hours, 2) : '-' }}
                                             </td>
-                                            <td>{{ $value->movement_hours ? number_format($value->movement_hours, 2) : '-' }}
-                                            </td>
+                                            {{-- <td>{{ $value->movement_hours ? number_format($value->movement_hours, 2) : '-' }}
+                                            </td> --}}
 
 
                                             <td>{{ (int) $value->idle }}</td>
@@ -899,13 +897,13 @@
                                         <th></th>
                                         <th></th>
                                         <th>TOTAL&nbsp;{{ $counter == 0 ? 1 : $counter }}&nbsp;EQUIPOS</th>
-                                        <th>{{ number_format($total_workingProductivity / ($counter == 0 ? 1 : $counter), 0) }}%</th>
-                                        <th>{{ number_format($total_drivingProductivity / ($counter == 0 ? 1 : $counter), 0) }}%</th>
+                                        <th>{{ number_format($total_workingProductivity / ($counter == 0 ? 1 : $counter), 2) }}%</th>
+                                        <th>{{ number_format($total_drivingProductivity / ($counter == 0 ? 1 : $counter), 2) }}%</th>
                                         <th>0 kg</th>
-                                        <th>{{ number_format($total_driving, 1) }} km </th>
-                                        <th>{{ number_format($total_use / ($counter == 0 ? 1 : $counter), 1) }}%</th>
-                                        <th>{{ number_format($total_movement, 1) }}  </th>
-                                        <th>{{ number_format($total_working, 1) }}  </th>
+                                        <th>{{ number_format($total_driving, 0) }} km </th>
+                                        <th>{{ number_format($total_use / ($counter == 0 ? 1 : $counter), 2) }}%</th>
+                                        <th>{{ number_format($total_movement, 2) }}  </th>
+                                        {{-- <th>{{ number_format($total_working, 2) }}  </th> --}}
                                         <th>{{ number_format($total_idle, 0) }} </th>
                                         <th> </th>
                                     </tr>

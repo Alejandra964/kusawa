@@ -211,7 +211,7 @@ class ForkliftController extends Controller
     public function updateRestriction($forklift, $status)
     {
         $forklift = Forklift::find($forklift);
-        $forklift->restricted = $status;
+        $forklift->disabled = $status;
         return $forklift->save();
     }
 

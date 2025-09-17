@@ -184,7 +184,7 @@ class InspectionController extends Controller
     }
     public function disableChecklist($forklift)
     {
-        $inspection = ForkliftInspection::where('forklift_id', $forklift)->where('created_at', '>=', date('Y-m-d', strtotime('now')))->where('custom', null)->first();
+        $inspection = ForkliftInspection::where('forklift_id', $forklift)->where('created_at', '>=', date('Y-m-d', strtotime('now')))->where('custom', 1)->where('rotuine',1)->first();
         if ($inspection != null) {
             return $inspection->delete();
         }
