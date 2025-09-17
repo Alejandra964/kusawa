@@ -353,7 +353,7 @@
                                                 <span style="color:white"> {{ __('messages.location') }}</span>
                                         </th>
 
-                                        <th class="th-lg" scope="col">
+                                        {{-- <th class="th-lg" scope="col">
                                             <div><svg width="16" height="25" viewBox="0 0 16 25" fill="none"
                                                     xmlns="http://www.w3.org/2000/svg">
                                                     <path
@@ -362,7 +362,7 @@
                                                 </svg>
                                                 <span style="color:white"> {{ __('messages.operator') }}</span>
                                             </div>
-                                        </th>
+                                        </th> --}}
 
                                         <th class="th-lg" scope="col">
                                             <div>
@@ -550,8 +550,8 @@
                                         <td>{{ $value['warehouse_names'] ?? '-' }}
                                         </td>
 
-                                        <td>{{ $value['operator_names'] ?? 'Not Assigned' }}
-                                        </td>
+                                        {{-- <td>{{ $value['operator_names'] ?? 'Not Assigned' }}
+                                        </td> --}}
 
                                         <td>{{ (int) $value['potential_utilization'] ?? '-' }}%</td>
 

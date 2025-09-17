@@ -324,7 +324,7 @@ class DailyForkliftUsage extends Command
         foreach ($events as $event) {
             $maintenanceCount += Maintenance::where('forklift_id', $event->forklift_id)
                 ->where('status', 1)
-                ->whereDate('created_at', $today)
+                ->whereDate('completed_at', $today)
                 ->count();
         }
         return $maintenanceCount;
