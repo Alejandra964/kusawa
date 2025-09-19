@@ -1024,12 +1024,12 @@
                                             $score =
                                                 $general +
                                                 $preventive +
-                                                $value->forklift->expired_corrective +
+                                                $value->forklift->expired_corrective_count +
                                                 $gas +
                                                 $ability;
                                         @endphp
                                         <tr class="forklifts" data="{{ json_encode($value) }}"
-                                            score={{ $score }} style="cursor:pointer">
+                                            score="{{ $score }}" style="cursor:pointer">
                                             <td>{{ $value->forklift->reg_no }}</td>
                                             <td>
                                                 {{ $value->forklift->warehouse != null ? $value->forklift->warehouse->name : '-' }}
